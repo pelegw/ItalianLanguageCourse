@@ -2,12 +2,14 @@
 
 The course material in `content/` (vocabulary lists, grammar notes, dialogues, drills, reading
 texts, writing and speaking tasks, and any language packs in `content/lang/`) is licensed under
-the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence
+(CC BY-NC-SA 4.0).
 
-You may copy, share and adapt it, including commercially, as long as you credit this project
-and release your adapted version under the same licence.
+You may copy, share and adapt it for non-commercial purposes, as long as you credit this
+project and release your adapted version under the same licence. Commercial use is not
+permitted without written permission from the copyright holder.
 
-Full text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Full text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
-Everything else in this repository (the application code, tools and tests) is under the MIT
-licence in `LICENSE`.
+Everything else in this repository (the application code, tools and tests) is under the
+PolyForm Noncommercial License 1.0.0 in `LICENSE`.

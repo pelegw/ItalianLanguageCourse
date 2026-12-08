@@ -15,4 +15,5 @@ and progress saved in the browser.
 
 ## Licence
 
-Code: MIT (`LICENSE`). Course content in `content/`: CC BY-SA 4.0 (`LICENSE-CONTENT.md`).
+Free for non-commercial use. Code: PolyForm Noncommercial 1.0.0 (`LICENSE`). Course content in
+`content/`: CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`). Commercial use needs written permission.
