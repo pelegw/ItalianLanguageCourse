@@ -320,7 +320,8 @@
       return Speech.device(lines, rate, opts);
     },
     italianVoices() { try { return (window.speechSynthesis.getVoices() || []).filter((v) => /^it/i.test(v.lang)); } catch (e) { return []; } },
-    claudeVoice(g) { const p = state.prefs; return g === "m" ? p.claudeM || "rounded" : p.claudeF || "airy"; },
+    // One Claude voice for everyone unless the learner has picked a separate one for men that sounds right to them.
+    claudeVoice(g) { const p = state.prefs, f = p.claudeF || "airy"; return g === "m" ? p.claudeM2 || f : f; },
     // Which of this device's Italian voices play men and women. cast.split says they really differ.
     deviceCast() {
       const all = Speech.italianVoices(), p = state.prefs;
@@ -355,8 +356,7 @@
           const u = new SpeechSynthesisUtterance(lines[i].text);
           const g = lines[i].g, v = cast[g];
           u.lang = "it-IT"; if (v) u.voice = v; u.rate = rate;
-          // No separate male and female voice on this device: tell them apart by pitch instead.
-          u.pitch = (cast.split ? 1 : g === "m" ? 0.7 : 1.15) + (lines[i].alt ? (g === "m" ? 0.18 : -0.15) : 0);
+          u.pitch = 1; // never fake a second voice by shifting pitch: it does not sound Italian
           const n = i++;
           u.onstart = () => opts.onLine && opts.onLine(n);
           u.onend = next; u.onerror = () => res(false);

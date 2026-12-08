@@ -330,10 +330,10 @@
       h("select", { id, onchange: (e) => { Store.setPref(key, e.target.value); Speech.say([{ text: sample[g], g }]); } }, list.map((n) => h("option", { value: n, selected: n === cur }, n))));
     if (claude) {
       const names = ["airy", "buttery", "glassy", "rounded"];
-      return h("div.field", h("div.row.wrap", pickSel("f", "opt-claude-f", names, Speech.claudeVoice("f"), "claudeF"), pickSel("m", "opt-claude-m", names, Speech.claudeVoice("m"), "claudeM")),
-        h("small.muted", t("Choose which Claude voice plays women and which plays men. For Italian the platform may substitute its own voice, so listen to both.")));
+      return h("div.field", h("div.row.wrap", pickSel("f", "opt-claude-f", names, Speech.claudeVoice("f"), "claudeF"), pickSel("m", "opt-claude-m", names, Speech.claudeVoice("m"), "claudeM2")),
+        h("small.muted", t("Men and women share one Claude voice unless you pick a second one here. Only do that if it sounds like natural Italian to you.")));
     }
-    if (dv.length < 2) return h("div.field", h("small.muted", t("This device has one Italian voice, so men and women are told apart by pitch. Installing more Italian voices in your system settings gives real male and female voices.")));
+    if (dv.length < 2) return h("div.field", h("small.muted", t("This device has one Italian voice, so everyone is read in it. To get a real male voice as well, install a second Italian voice in your system settings (for example Luca on Apple devices, or Cosimo or Diego on Windows), then reload.")));
     const names = dv.map((v) => v.name);
     return h("div.field", h("div.row.wrap", pickSel("f", "opt-device-f", names, (cast.f || {}).name, "deviceF"), pickSel("m", "opt-device-m", names, (cast.m || {}).name, "deviceM")),
       h("small.muted", t("Each speaker in a dialogue gets the voice that matches them. Single sentences alternate, so you hear both.")));
