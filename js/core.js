@@ -232,7 +232,13 @@
   const Speech = {
     tts: null, dict: null, ttsOff: false, warned: false, handler: null, buffer: "", partial: "", listening: false,
     async init() {
-      use("tts").then((t) => { Speech.tts = t; changed(); });
+      use("tts").then(async (t) => {
+        Speech.tts = t;
+        // Does the Claude voice know Italian here? If not, it guesses the language word by word.
+        const langs = t && t.languages ? await t.languages().catch(() => null) : null;
+        Speech.itOK = Array.isArray(langs) && langs.some((l) => /^it\b/i.test(l));
+        changed();
+      });
       use("dictation").then((d) => {
         if (!d) return;
         Speech.dict = d;
@@ -279,12 +285,13 @@
       opts = opts || {};
       if (Speech.ttsOff) return false;
       const rate = Math.max(0.7, Math.min(1.5, (state.prefs.rate || 0.9) * (opts.slow ? 0.8 : 1)));
-      const lines = (Array.isArray(what) ? what : [{ text: what }]).map((l, i) => ({ text: l.text, voice: l.voice, id: "l" + i }));
-      if (Speech.tts && state.prefs.voice !== "device") {
+      // One voice for everything, and the language named on every line, so the sound stays consistent.
+      const lines = (Array.isArray(what) ? what : [{ text: what }]).map((l, i) => ({ text: l.text, language: "it", id: "l" + i }));
+      if (Speech.useClaude()) {
         let off = null;
         try {
           if (opts.onLine) off = Speech.tts.onLine(({ line }) => opts.onLine(line));
-          await Speech.tts.speak(lines.length === 1 && !lines[0].voice ? lines[0].text : lines, { language: "it", rate });
+          await Speech.tts.speak(lines, { language: "it", rate });
           return true;
         } catch (e) {
           const code = e && e.code;
@@ -295,11 +302,22 @@
       }
       return Speech.device(lines, rate, opts);
     },
+    italianVoices() { try { return (window.speechSynthesis.getVoices() || []).filter((v) => /^it/i.test(v.lang)); } catch (e) { return []; } },
+    voiceMode() { const v = state.prefs.voice2; return v === "claude" || v === "device" ? v : "auto"; },
+    // Automatic: the Claude voice only where it speaks Italian natively, otherwise this device's Italian voice.
+    useClaude() {
+      if (!Speech.tts) return false;
+      const m = Speech.voiceMode();
+      if (m === "claude") return true;
+      if (m === "device") return !window.speechSynthesis;
+      return Speech.itOK || !Speech.italianVoices().length;
+    },
     device(lines, rate, opts) {
       const synth = window.speechSynthesis;
       if (!synth || !window.SpeechSynthesisUtterance) { if (!Speech.warned) { Speech.warned = true; toast("No voice is available in this view. Open the page in Chrome or the Claude desktop app to hear Italian."); } return Promise.resolve(false); }
       synth.cancel();
-      const voice = (synth.getVoices() || []).filter((v) => /^it/i.test(v.lang)).sort((a, b) => (/google|natural|premium|enhanced/i.test(b.name) ? 1 : 0) - (/google|natural|premium|enhanced/i.test(a.name) ? 1 : 0))[0];
+      const chosen = Speech.italianVoices().find((v) => v.name === state.prefs.deviceVoice);
+      const voice = chosen || (synth.getVoices() || []).filter((v) => /^it/i.test(v.lang)).sort((a, b) => (/google|natural|premium|enhanced/i.test(b.name) ? 1 : 0) - (/google|natural|premium|enhanced/i.test(a.name) ? 1 : 0))[0];
       return new Promise((res) => {
         let i = 0;
         const next = () => {
