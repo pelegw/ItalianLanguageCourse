@@ -54,7 +54,8 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   can still score well, so the drill is lenient about single-word substitutions.
 - Sync is whole-document, newest wins. A browser that has never been in step with an account cannot overwrite it
   (marker `italiano.based.v1`), but a device that was in step long ago and saves before its first load finishes
-  can still replace newer server progress. A change made during sign-out's own requests is dropped.
+  can still replace newer server progress. A change made during sign-out's own requests is kept in the browser
+  (with the learner's email) until that learner signs in again or someone else does.
 - The Russian and Hebrew packs were translated by Claude without native-speaker review. Known unevenness in
   Hebrew: personal names are in Latin script in some units and Hebrew script in others.
 - Self-hosted copy: accounts and sync exist; the tutor does not yet (planned: a proxy to

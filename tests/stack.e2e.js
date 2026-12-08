@@ -176,7 +176,8 @@ function client() {
     await p.waitForTimeout(300);
     await tidy('1200px ' + code + ' xp 99999 streak 365', false);
     const slack = await p.evaluate(() => { const top = document.getElementById('top'), cs = getComputedStyle(top), w = (q) => document.querySelector(q).getBoundingClientRect().width; return top.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - w('.brand') - w('.tabs') - w('.stats') - 2 * parseFloat(cs.columnGap); });
-    ok(slack >= 25, '1200px ' + code + ' xp 99999 streak 365: the header has only ' + Math.round(slack) + 'px to spare');
+    const webFont = await p.evaluate(() => { const loaded = (re) => [...document.fonts].some((f) => re.test(f.family) && f.status === 'loaded'); return loaded(/Source Serif/) && loaded(/Figtree/); }); // the header width depends on both families (tab labels and the rest); offline, the fallback fonts are wider
+    ok(slack >= (webFont ? 25 : 0), '1200px ' + code + ' xp 99999 streak 365: the header has only ' + Math.round(slack) + 'px to spare');
     if (code === 'ru') await p.screenshot({ path: OUT + 'home-1200-ru-wide.png', clip: { x: 0, y: 0, width: 1200, height: 100 } });
     await p.evaluate((m) => { ITALIANO.Store.s.xp = m.xp; ITALIANO.Store.s.streak = m.streak; }, mine);
   }
@@ -295,6 +296,32 @@ function client() {
   ok(!(await tryOut(g.pg)) && (await localXp(g.pg)) === base + 5, 'sign-out when progress never loaded stays signed in with the progress kept');
   await g.pg.unroute('**/api/progress'); await g.pg.waitForSelector('#toast:not(.on)');
   ok((await tryOut(g.pg)) && (await serverXp()) === base + 5, 'once the server answers, the sign-out loads, uploads, then leaves: ' + (await serverXp()) + ' vs ' + (base + 5));
+  await g.c.close();
+  // a change made while sign-out's own requests are running is kept, not wiped, and the same learner's next sign-in uploads it
+  g = await signInGina(); base = await serverXp();
+  await g.pg.route('**/api/auth/logout', async (rt) => { await new Promise((r) => setTimeout(r, 1500)); return rt.continue(); });
+  await g.pg.click('#top-signout'); await g.pg.waitForSelector('#top-signout.sure'); await g.pg.waitForTimeout(500); await g.pg.click('#top-signout');
+  await g.pg.waitForTimeout(400); await g.pg.evaluate(() => ITALIANO.Store.addXP(5));
+  await g.pg.waitForURL(/\/login$/, { timeout: 10000 });
+  await g.pg.fill('#dev-email', 'gina@example.com'); await g.pg.click('#dev button');
+  await g.pg.waitForSelector('.dot.synced'); await g.pg.waitForTimeout(3500);
+  ok((await serverXp()) === base + 5, 'a change made during sign-out is uploaded at the next sign-in: ' + (await serverXp()) + ' vs ' + (base + 5));
+  await g.c.close();
+  // a request that never answers: the button comes back with the toast after about 15 s, still signed in
+  g = await signInGina();
+  await g.pg.route('**/api/auth/logout', () => {}); // never answered
+  await g.pg.click('#top-signout'); await g.pg.waitForSelector('#top-signout.sure'); await g.pg.waitForTimeout(500); await g.pg.click('#top-signout');
+  ok(await g.pg.isDisabled('#top-signout'), 'sign-out waits on the request');
+  await g.pg.waitForSelector('#toast.on', { timeout: 20000 });
+  ok(!/\/login$/.test(g.pg.url()) && await g.pg.isEnabled('#top-signout'), 'an unanswered logout request ends in the toast with the button usable again');
+  await g.c.close();
+  // the same for a save that never answers
+  g = await signInGina();
+  await g.pg.route('**/api/progress/state', () => {});
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(5));
+  await g.pg.click('#top-signout'); await g.pg.waitForSelector('#top-signout.sure'); await g.pg.waitForTimeout(500); await g.pg.click('#top-signout');
+  await g.pg.waitForSelector('#toast.on', { timeout: 20000 });
+  ok(!/\/login$/.test(g.pg.url()) && await g.pg.isEnabled('#top-signout') && (await localXp(g.pg)) >= 5, 'an unanswered save ends in the toast, progress kept');
   await g.c.close();
   // ---- a browser copy that was never in step with the account must not replace its saved history ----
   const history = () => gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 500, units: { 'a1-01': { done: 1 } }, prefs: { lang: 'en' } });

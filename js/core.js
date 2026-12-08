@@ -251,15 +251,20 @@
   /* ---------- account: who is signed in when the course runs on its own server ---------- */
   // nginx adds <meta name="italiano-backend"> to the page it serves; the published artifact has none.
   const backend = (() => { const m = document.querySelector('meta[name="italiano-backend"]'); return m ? m.content : ""; })();
+  const SIGNOUT_WAIT = 15000;
   const Account = {
     backend: !!backend, me: null,
-    async api(method, path, body) {
-      const r = await fetch(backend + path, { method, credentials: "same-origin", body: body ? JSON.stringify(body) : undefined,
-        headers: Object.assign({ "X-Requested-With": "italiano" }, body ? { "Content-Type": "application/json" } : {}) });
-      const data = await r.json().catch(() => null);
-      if (r.status === 401 && Account.me) { Account.me = null; changed(); }
-      if (!r.ok) throw { code: r.status, data };
-      return data;
+    // ms (optional): give up after that long. Only sign-out sets it; other calls, such as audio uploads, may be slow.
+    async api(method, path, body, ms) {
+      const ctl = ms ? new AbortController() : null, timer = ms ? setTimeout(() => ctl.abort(), ms) : 0;
+      try {
+        const r = await fetch(backend + path, { method, credentials: "same-origin", signal: ctl ? ctl.signal : undefined, body: body ? JSON.stringify(body) : undefined,
+          headers: Object.assign({ "X-Requested-With": "italiano" }, body ? { "Content-Type": "application/json" } : {}) });
+        const data = await r.json().catch(() => null);
+        if (r.status === 401 && Account.me) { Account.me = null; changed(); }
+        if (!r.ok) throw { code: r.status, data };
+        return data;
+      } finally { clearTimeout(timer); }
     },
     async init() {
       try { Account.me = await Account.api("GET", "me"); } catch (e) { Account.me = null; }
@@ -275,18 +280,26 @@
       const loaded = () => cloud.ready.state && cloud.ready.srs;
       // Progress that was never fetched is not safe to leave behind: fetch it first, so local changes are compared with it
       // (the newer copy wins; a newer local copy is then queued for upload below) instead of being wiped unseen.
-      if (cloud.pull && !loaded()) await cloud.pull();
-      let ok = loaded();
-      for (const which of ok ? ["state", "srs"] : []) {
-        clearTimeout(cloud.timer[which]);
-        while (cloud.busy[which]) await cloud.busy[which];
-        if (!(await push(which)) || cloud.dirty[which]) ok = false;
-      }
+      // A request that never answers must not leave the button disabled for ever: after SIGNOUT_WAIT the flush counts as failed.
+      const flush = async () => {
+        if (cloud.pull && !loaded()) await cloud.pull();
+        let all = loaded();
+        for (const which of all ? ["state", "srs"] : []) {
+          clearTimeout(cloud.timer[which]);
+          while (cloud.busy[which]) await cloud.busy[which];
+          if (!(await push(which)) || cloud.dirty[which]) all = false;
+        }
+        return all;
+      };
+      let ok = await Promise.race([flush(), new Promise((r) => setTimeout(() => r(false), SIGNOUT_WAIT))]);
       // Session already gone (401): the server stored nothing, so keep the local copy for this learner's next sign-in.
       if (cloud.lost) { cloud.refs = null; location.href = "login"; return true; }
-      if (ok) ok = await Account.api("POST", "auth/logout").then(() => true, (e) => !!e && e.code === 401); // 2xx or 401 (already out); anything else, stay
+      if (ok) ok = await Account.api("POST", "auth/logout", null, SIGNOUT_WAIT).then(() => true, (e) => !!e && e.code === 401); // 2xx or 401 (already out); anything else, stay
       if (!ok) { toast(I.t("Could not reach the server, so you are still signed in. Your progress on this device is kept.")); return false; }
-      cloud.refs = null; wipeLocal();
+      // Something changed while the requests above ran: it was never sent, so keep the copy, as after a 401. The same learner's
+      // next sign-in uploads it (marker and owner key stay); anyone else's sign-in wipes it.
+      const unsent = cloud.dirty.state || cloud.dirty.srs || cloud.busy.state || cloud.busy.srs;
+      cloud.refs = null; if (!unsent) wipeLocal();
       location.href = "login";
       return true;
     },
