@@ -103,6 +103,18 @@
     return { score: a.length ? t[0][0] / a.length : 0, hits, tokens: a };
   }
 
+  const hash = (str) => { let x = 0; for (let i = 0; i < str.length; i++) x = (x * 31 + str.charCodeAt(i)) >>> 0; return x; };
+  // Speaker labels in the dialogues are Italian first names or roles.
+  const MALE = /^(andrea|luca|nicola|mattia|elia|guida|barista|cameriere|venditore|fruttivendolo|signore|reed|tom)\b/i;
+  const FEMALE = /^(irene|conti|beatrice|alice|rachele|adele|ester|carmen|signora|dottoressa|commessa|impiegata)\b/i;
+  const genderOf = (name) => (MALE.test(name) ? "m" : FEMALE.test(name) ? "f" : /a$/i.test(name.trim()) ? "f" : "m");
+  // Dialogue lines [[speaker, italian, ...]] -> lines to read, each with its speaker's voice.
+  function cast(lines) {
+    const names = [...new Set(lines.map((l) => l[0]))];
+    const same = names.length > 1 && genderOf(names[0]) === genderOf(names[1]);
+    return lines.map((l) => ({ text: l[1], g: l[0] ? genderOf(l[0]) : undefined, alt: same && l[0] === names[1] }));
+  }
+
   /* ---------- curriculum lookups ---------- */
   const allUnits = () => I.order.flatMap((L) => (I.levels[L] ? I.levels[L].units : []));
   const unitById = (id) => allUnits().find((u) => u.id === id);
@@ -286,12 +298,17 @@
       if (Speech.ttsOff) return false;
       const rate = Math.max(0.7, Math.min(1.5, (state.prefs.rate || 0.9) * (opts.slow ? 0.8 : 1)));
       // One voice for everything, and the language named on every line, so the sound stays consistent.
-      const lines = (Array.isArray(what) ? what : [{ text: what }]).map((l, i) => ({ text: l.text, language: "it", id: "l" + i }));
+      // Every line gets a male or female voice: the speaker's in a dialogue, otherwise a fixed pick per sentence
+      // so the same sentence always sounds the same and both kinds of voice are heard.
+      const lines = (Array.isArray(what) ? what : [{ text: what }]).map((l, i) => {
+        const g = l.g || (hash(l.text) % 2 ? "f" : "m");
+        return { text: l.text, language: "it", id: "l" + i, g, alt: !!l.alt, voice: Speech.claudeVoice(g) };
+      });
       if (Speech.useClaude()) {
         let off = null;
         try {
           if (opts.onLine) off = Speech.tts.onLine(({ line }) => opts.onLine(line));
-          await Speech.tts.speak(lines, { language: "it", rate });
+          await Speech.tts.speak(lines.map((l) => ({ text: l.text, language: l.language, id: l.id, voice: l.voice })), { language: "it", rate });
           return true;
         } catch (e) {
           const code = e && e.code;
@@ -303,6 +320,20 @@
       return Speech.device(lines, rate, opts);
     },
     italianVoices() { try { return (window.speechSynthesis.getVoices() || []).filter((v) => /^it/i.test(v.lang)); } catch (e) { return []; } },
+    claudeVoice(g) { const p = state.prefs; return g === "m" ? p.claudeM || "rounded" : p.claudeF || "airy"; },
+    // Which of this device's Italian voices play men and women. cast.split says they really differ.
+    deviceCast() {
+      const all = Speech.italianVoices(), p = state.prefs;
+      const good = (v) => (/google|natural|premium|enhanced|neural|online/i.test(v.name) ? 1 : 0);
+      const sorted = all.slice().sort((a, b) => good(b) - good(a));
+      const M = /luca|cosimo|diego|giuseppe|benigno|calimero|cataldo|gianni|lisandro|rinaldo|roberto|marcello|alessio|eddy|grandpa|reed|rocko|\bmale\b|uomo|maschile/i;
+      const F = /alice|federica|elsa|isabella|paola|emma|silvia|carla|lucia|fiamma|fabiola|imelda|irma|palmira|pierina|bianca|flo|grandma|sandy|shelley|female|donna|femminile|google italiano/i;
+      const byName = (n) => all.find((v) => v.name === n);
+      const m = byName(p.deviceM) || sorted.find((v) => M.test(v.name) && !F.test(v.name));
+      const f = byName(p.deviceF) || sorted.find((v) => F.test(v.name)) || sorted.find((v) => v !== m);
+      const any = sorted[0] || null;
+      return { m: m || f || any, f: f || m || any, split: !!(m && f && m !== f) };
+    },
     voiceMode() { const v = state.prefs.voice2; return v === "claude" || v === "device" ? v : "auto"; },
     // Automatic: the Claude voice only where it speaks Italian natively, otherwise this device's Italian voice.
     useClaude() {
@@ -316,14 +347,16 @@
       const synth = window.speechSynthesis;
       if (!synth || !window.SpeechSynthesisUtterance) { if (!Speech.warned) { Speech.warned = true; toast("No voice is available in this view. Open the page in Chrome or the Claude desktop app to hear Italian."); } return Promise.resolve(false); }
       synth.cancel();
-      const chosen = Speech.italianVoices().find((v) => v.name === state.prefs.deviceVoice);
-      const voice = chosen || (synth.getVoices() || []).filter((v) => /^it/i.test(v.lang)).sort((a, b) => (/google|natural|premium|enhanced/i.test(b.name) ? 1 : 0) - (/google|natural|premium|enhanced/i.test(a.name) ? 1 : 0))[0];
+      const cast = Speech.deviceCast();
       return new Promise((res) => {
         let i = 0;
         const next = () => {
           if (i >= lines.length) return res(true);
           const u = new SpeechSynthesisUtterance(lines[i].text);
-          u.lang = "it-IT"; if (voice) u.voice = voice; u.rate = rate;
+          const g = lines[i].g, v = cast[g];
+          u.lang = "it-IT"; if (v) u.voice = v; u.rate = rate;
+          // No separate male and female voice on this device: tell them apart by pitch instead.
+          u.pitch = (cast.split ? 1 : g === "m" ? 0.7 : 1.15) + (lines[i].alt ? (g === "m" ? 0.18 : -0.15) : 0);
           const n = i++;
           u.onstart = () => opts.onLine && opts.onLine(n);
           u.onend = next; u.onerror = () => res(false);
@@ -362,6 +395,6 @@
     B2: "B2: natural adult Italian with idioms, subjunctive and hypotheticals, at a normal conversational length.",
   };
 
-  Object.assign(I, { h, add, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, levelGuide });
+  Object.assign(I, { genderOf, cast, h, add, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, levelGuide });
   I.boot = function () { initCloud(); Speech.init(); AI.init(); };
 })();

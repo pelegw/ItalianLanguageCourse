@@ -139,7 +139,7 @@
   };
   function audioContext(u) {
     const names = [...new Set(u.dialogue.lines.map((l) => l[0]))];
-    return { kind: "audio", title: u.dialogue.title, note: u.dialogue.setting, lines: u.dialogue.lines.map((l) => ({ text: l[1], voice: l[0] === names[0] ? "buttery" : "airy" })) };
+    return { kind: "audio", title: u.dialogue.title, note: u.dialogue.setting, lines: I.cast(u.dialogue.lines) };
   }
 
   /* ---------- the runner ---------- */

@@ -11,12 +11,12 @@
   function dialoguePlayer(d, opts) {
     opts = opts || {};
     const names = [...new Set(d.lines.map((l) => l[0]))];
-    const voice = (n) => (names.indexOf(n) === 0 ? "buttery" : "airy");
-    const rows = d.lines.map((l) => h("li.dl", h("span.who", l[0]),
-      h("div.dl-text", h("div.it.dl-it", l[1]), h("div.dl-en", { dir: "auto" }, l[2])), sayBtn([{ text: l[1], voice: voice(l[0]) }])));
+    const read = I.cast(d.lines);
+    const rows = d.lines.map((l, i) => h("li.dl", h("span.who", l[0]),
+      h("div.dl-text", h("div.it.dl-it", l[1]), h("div.dl-en", { dir: "auto" }, l[2])), sayBtn([read[i]])));
     const list = h("ol.dlg.hide-it.hide-en", rows);
     const mark = (i) => rows.forEach((r, j) => r.classList.toggle("now", j === i));
-    const all = () => d.lines.map((l) => ({ text: l[1], voice: voice(l[0]) }));
+    const all = () => read;
     const play = (slow) => h("button.btn" + (slow ? ".ghost" : ".primary"), { type: "button", onclick: () => Speech.say(all(), { slow, onLine: mark }).finally(() => mark(-1)) }, icon(slow ? "slow" : "play"), slow ? t("Play slowly") : t("Play the dialogue"));
     return h("div.player", h("div.player-head", h("div", h("h3.it", d.title), d.setting ? h("p.muted", { dir: "auto" }, d.setting) : null)),
       h("p.tip", { dir: "auto" }, t("Listen first without the text. Then show the Italian, and only then the translation.")),
