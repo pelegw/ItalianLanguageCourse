@@ -10,6 +10,16 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
 - `js/app.js` — screens and hash router (`#a1-03`, `#a1-03-p1`, `#esame-a1`, `#review`, `#tutor`, `#listen`, `#speak`, `#options`).
 - `content/<level>.js` — one module per level; format and rules in `tools/SCHEMA.md`.
+- `content/lang/ru.js`, `content/lang/he.js` — Russian and Hebrew packs (interface and every lesson explanation).
+  After changing English UI strings or course content, run `node tools/make-pack.js ru` and `… he` and translate
+  what comes back as `"EN: ..."` or `""`; `tests/lang.test.js` fails until nothing is left.
+- `server/` (Node + Postgres), `nginx/`, `public/` (sign-in page), `compose.yml`, `.env.example` — the self-hosted
+  stack: Google sign-in, invite code (only its SHA-512 is kept), per-learner progress. `Account` in `js/core.js` is
+  its client side and is inert on the artifact (nginx marks its page with `<meta name="italiano-backend">`).
+  `server/src/speech.js` is the Azure Speech side (voice with an on-disk cache, speaking check, daily limits per
+  learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `SETUP-CLOUD.md` lists the outside
+  services. To make all course audio ahead of time: `node tools/voice-list.js | docker compose exec -T app node
+  src/prerecord.js` (the list comes from driving the real app; rerun after content changes). `nginx/default.conf.template` takes its rate limits from the environment.
 - `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling.
 
 ## Course structure
@@ -20,6 +30,8 @@ Each level ends with a mock exam in the five CILS sections; pass = 11/20 in ever
 ## Checks (run before every commit)
 `tests/run.sh` — validates content, syntax-checks JS, and plays through the app in headless Chromium.
 It must end with `ALL CHECKS PASSED`.
+After touching `server/`, `nginx/`, `public/`, `compose.yml` or `Account`/sync in `js/core.js`, also run
+`tests/stack.sh` (needs Docker); it must end with `STACK CHECKS PASSED`.
 
 ## Process
 - `main` is what is published. Work on a branch; merge via pull request.
@@ -35,10 +47,15 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
 
 ## Known gaps
 - Italian content was written by Claude and has not had a native-speaker review.
-- Real male and female Italian voices depend on the device; pre-generated audio (Azure Speech was the
-  recommendation) is the planned fix.
-- No Russian or Hebrew language pack exists yet; only the tutor explains in those languages.
-- Self-hosting needs a tutor proxy, browser speech recognition and a sync backend (see README).
+- On the artifact, real male and female Italian voices depend on the device. The self-hosted copy uses Azure
+  Speech when a key is set. The automated tests use stand-ins (`tests/mock-services.js`); both Google sign-in and
+  Azure (four voices, scored and free speaking check) were also tried by hand against the real services on 2026-12-08.
+- In a scored speaking check Azure's "heard" text leans towards the expected sentence, and a wrong short word
+  can still score well, so the drill is lenient about single-word substitutions.
+- The Russian and Hebrew packs were translated by Claude without native-speaker review. Known unevenness in
+  Hebrew: personal names are in Latin script in some units and Hebrew script in others.
+- Self-hosted copy: accounts and sync exist; the tutor does not yet (planned: a proxy to
+  the Anthropic API). Free speaking tasks get the transcript only after the learner stops, not live. The sign-in page is English only.
 
 ## Licence
 Non-commercial: code under PolyForm Noncommercial 1.0.0, content under CC BY-NC-SA 4.0.

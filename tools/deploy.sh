@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Puts the course on a fresh Amazon Linux server and starts it (or updates a server set up this way before).
+#
+#   tools/deploy.sh ec2-user@SERVER-ADDRESS [path-to-private-key]
+#   PUBLIC_URL=https://italian.example.org tools/deploy.sh ec2-user@SERVER-ADDRESS ~/.ssh/key
+#
+# What it does on the server: installs Docker with the Compose and Buildx plugins and rsync, adds 1 GB of swap
+# if there is none, copies this folder to ~/italiano, writes ~/italiano/.env the first time only (a new database
+# password; the Google, Azure, admin and invite-code settings from the local .env; DEV_LOGIN off), then builds
+# and starts the containers on ports 80 and 443 (443 with a self-signed certificate, for Cloudflare's "Full" mode).
+# An existing .env on the server is kept; only a missing COMPOSE_FILE line is added to it.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+TARGET="${1:?usage: tools/deploy.sh user@server [private-key]}"; KEY="${2:-}"
+PUBLIC_URL="${PUBLIC_URL:-https://italian.wasserman.me}"
+SSH=(ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15); [ -n "$KEY" ] && SSH+=(-i "$KEY")
+[ -f .env ] || { echo "No local .env to take the Google, Azure and invite-code settings from."; exit 1; }
+remote() { "${SSH[@]}" "$TARGET" "$@"; }
+
+echo "== 1/4 Docker, Compose, swap"
+remote 'bash -s' <<'REMOTE'
+set -euo pipefail
+PM=$(command -v dnf || command -v yum)
+command -v docker >/dev/null || sudo "$PM" install -y -q docker
+command -v rsync >/dev/null || sudo "$PM" install -y -q rsync
+sudo systemctl enable --now docker >/dev/null 2>&1
+sudo usermod -aG docker "$USER"
+ARCH=$(uname -m); case "$ARCH" in aarch64) GO=arm64 ;; x86_64) GO=amd64 ;; *) echo "unsupported machine: $ARCH"; exit 1 ;; esac
+DIR=/usr/local/lib/docker/cli-plugins; sudo mkdir -p "$DIR"
+if ! sudo docker compose version >/dev/null 2>&1; then
+  sudo curl -fsSL "https://github.com/docker/compose/releases/latest/download/docker-compose-linux-$ARCH" -o "$DIR/docker-compose"; sudo chmod +x "$DIR/docker-compose"
+fi
+# The Buildx that comes with Amazon Linux's Docker is older than Compose accepts (it wants 0.17 or later).
+if [ ! -x "$DIR/docker-buildx" ]; then
+  URL=$(curl -fsSL https://api.github.com/repos/docker/buildx/releases/latest | grep -o "https://[^\"]*linux-$GO\"" | tr -d '"' | head -1)
+  sudo curl -fsSL "$URL" -o "$DIR/docker-buildx"; sudo chmod +x "$DIR/docker-buildx"
+fi
+if [ "$(swapon --noheadings | wc -l)" = 0 ]; then
+  sudo dd if=/dev/zero of=/swapfile bs=1M count=1024 status=none; sudo chmod 600 /swapfile; sudo mkswap /swapfile >/dev/null; sudo swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
+fi
+mkdir -p ~/italiano
+echo "$(sudo docker --version); $(sudo docker compose version); $(uname -m); swap $(free -m | awk '/Swap/{print $2}') MB; disk free $(df -h --output=avail / | tail -1)"
+REMOTE
+
+echo "== 2/4 Course files"
+rsync -az --delete -e "${SSH[*]}" \
+  --exclude .git --exclude .env --exclude node_modules --exclude tests/out --exclude tools/.packwork --exclude nginx/certs --exclude '*.log' \
+  ./ "$TARGET:italiano/"
+
+echo "== 3/4 Settings"
+# Only these lines travel, and only when the server has no .env yet. Nothing is printed.
+grep -E '^(GOOGLE_CLIENT_ID|GOOGLE_CLIENT_SECRET|ADMIN_EMAILS|INVITE_CODE_SHA512|AZURE_SPEECH_KEY|AZURE_SPEECH_REGION|AZURE_SPEECH_ENDPOINT|AZURE_STT_CONCURRENCY|AZURE_VOICE_[A-Z0-9]+)=' .env |
+  remote "PUBLIC_URL='$PUBLIC_URL' bash -c '
+    cd ~/italiano
+    if [ -f .env ]; then cat >/dev/null; echo \"kept the .env already on the server\"; exit 0; fi
+    umask 077
+    { echo \"PUBLIC_URL=\$PUBLIC_URL\"; echo BIND=0.0.0.0; echo HTTP_PORT=80; echo DEV_LOGIN=0
+      echo \"POSTGRES_PASSWORD=\$(head -c 24 /dev/urandom | od -An -tx1 | tr -d \" \\n\")\"; cat; } > .env
+    echo \"wrote .env (\$(wc -l < .env) lines)\"'"
+
+# HTTPS on 443 for the connection from Cloudflare: a self-signed certificate unless one is already there.
+remote "cd ~/italiano && mkdir -p nginx/certs && { [ -f nginx/certs/origin.crt ] || openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \
+  -subj '/CN=$(echo "$PUBLIC_URL" | sed -E 's#^https?://([^/:]+).*#\1#')' -keyout nginx/certs/origin.key -out nginx/certs/origin.crt 2>/dev/null; } \
+  && chmod 644 nginx/certs/origin.crt nginx/certs/origin.key \
+  && { grep -q '^COMPOSE_FILE=' .env || echo 'COMPOSE_FILE=compose.yml:compose.tls.yml' >> .env; } && echo 'certificate in place, 443 enabled'"
+
+echo "== 4/4 Build and start"
+remote 'cd ~/italiano && sudo docker compose up -d --build --wait 2>&1 | tail -4 && sudo docker compose ps --format "{{.Service}}: {{.Status}}" && curl -s -o /dev/null -w "sign-in page on the server -> HTTP %{http_code}\n" http://localhost/login && sudo docker compose logs app 2>&1 | grep "italiano server" | tail -1'

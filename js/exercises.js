@@ -41,17 +41,19 @@
     const b = h("button.mic", { type: "button", onclick: () => {
       if (on) { Speech.stopListening(); return; }
       const ok = Speech.listen({
+        autoStop: !!opts.autoStop, ref: opts.ref, // used by the course server's speaking check
         onState: (st) => { on = st !== "idle"; b.classList.toggle("on", on); label.textContent = on ? t("Stop") : t("Speak"); },
         onText: (text, final) => {
           handlers.onText && handlers.onText(text);
           clearTimeout(timer);
           if (opts.autoStop && text) timer = setTimeout(() => Speech.stopListening(), final ? 1400 : 2600);
         },
-        onEnd: (text, reason) => {
+        onEnd: (text, reason, score) => {
           clearTimeout(timer); on = false; b.classList.remove("on"); label.textContent = t("Speak");
           if (reason === "not_granted" || reason === "unavailable") I.toast(t("The microphone is not available here, so type instead."));
           else if (reason === "rate_limited") I.toast(t("Speech recognition is busy. Try again in a moment."));
-          handlers.onEnd && handlers.onEnd(text, reason);
+          else if (reason === "daily_limit") I.toast(t("You have reached today's limit for the speaking check. Try again tomorrow."));
+          handlers.onEnd && handlers.onEnd(text, reason, score);
         },
       });
       if (!ok) I.toast(t("The microphone is not available here, so type instead."));
@@ -290,19 +292,25 @@
       const heard = h("div.heard", { "aria-live": "polite" }), tries = { n: 0 };
       const target = h("div.prompt.it.speak-target", it.it.split(/\s+/).map((w) => h("span", w + " ")));
       const actions = h("div.row.wrap");
-      const judge = (text) => {
+      const judge = (text, reason, score) => {
         if (!text) { heard.textContent = t("Nothing heard. Try again, a little closer to the microphone."); return; }
         tries.n++;
         const m = I.speechMatch(text, it.it);
+        // With pronunciation scores (the course server), a word counts only if it was heard and said well.
+        if (score) {
+          const poor = score.words.filter((w) => w.error === "Mispronunciation" || w.error === "Omission").flatMap((w) => I.speechMatch("", w.word).tokens);
+          m.hits = m.hits.map((hit, i) => { const at = poor.indexOf(m.tokens[i]); if (at < 0) return hit; poor.splice(at, 1); return false; });
+          m.score = m.hits.length ? m.hits.filter(Boolean).length / m.hits.length : 0;
+        }
         // colour each written word by whether its tokens were heard
         let k = 0;
         [...target.children].forEach((span) => { const n = I.speechMatch("", span.textContent).tokens.length; const ok = m.hits.slice(k, k + n).every(Boolean); k += n; span.className = ok ? "hit" : "miss"; });
-        heard.textContent = t("Heard:") + " " + text;
+        heard.textContent = t("Heard:") + " " + text + (score && score.overall != null ? " · " + t("Pronunciation: {n} out of 100", { n: score.overall }) : "");
         if (m.score >= 0.75) api.answer(true, { title: m.score === 1 ? "Perfetto!" : "Bene!", detail: it.it + " = " + it.en });
         else if (tries.n >= 3) api.answer(false, { title: "Ci riproviamo dopo", detail: it.it + " = " + it.en });
       };
       if (Speech.canListen()) {
-        actions.append(micBtn({ onText: (x) => { heard.textContent = x; }, onEnd: judge }, { autoStop: true }),
+        actions.append(micBtn({ onText: (x) => { heard.textContent = x; }, onEnd: judge }, { autoStop: true, ref: it.it }),
           h("button.btn.ghost.small", { type: "button", onclick: () => api.skip() }, t("I can't speak right now")));
       } else {
         actions.append(h("div.selfrate", h("span.muted", t("Say it aloud, compare with the recording, then rate yourself:")),

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sign in · Italiano A1–B2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  .signin { max-width: 420px; margin: 12vh auto 0; padding: 0 20px; display: flex; flex-direction: column; gap: 18px; }
+  .signin h1 { margin: 0; font-size: 2.6rem; } .signin h1 small { font-size: 1rem; margin-inline-start: 8px; }
+  .signin .note { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .signin form { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .signin input { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px; font: inherit; background: var(--card); color: var(--ink); }
+  .signin [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="signin">
+  <h1><span class="it">Italiano</span><small class="muted">A1 → B2</small></h1>
+  <p id="intro" class="muted" data-t="intro">This course is open to invited learners. Sign in with your Google account; the first time, you will be asked for the invite code you were given.</p>
+  <p id="note" class="note" role="status" hidden></p>
+  <a id="google" class="btn primary big" href="api/auth/google" hidden data-t="google">Continue with Google</a>
+  <form id="code" hidden>
+    <label class="field"><span data-t="code_label">Invite code</span>
+      <input id="code-value" type="password" dir="ltr" required autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <button class="btn primary big" type="submit" data-t="join">Join the course</button>
+    <a class="link" href="login" data-t="other">Use a different account</a>
+  </form>
+  <form id="dev" hidden>
+    <label class="field"><span>Development sign-in</span>
+      <input id="dev-email" type="email" dir="ltr" required autocomplete="email" placeholder="you@example.com"></label>
+    <button class="btn ghost" type="submit">Sign in without Google</button>
+    <small class="muted">Shown only because this server runs on localhost with DEV_LOGIN=1.</small>
+  </form>
+  <p class="row wrap"><a class="link" href="privacy" data-t="privacy">Privacy</a><a class="link" href="terms" data-t="terms">Terms</a></p>
+</main>
+<script src="public/login.js"></script>
+</body>
+</html>

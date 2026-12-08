@@ -1,0 +1,78 @@
+# The self-hosted course: nginx in front, the app behind it, Postgres behind that.
+#   cp .env.example .env    then    docker compose up --build    and open http://localhost:8080
+name: italiano
+
+services:
+  nginx:
+    image: nginx:1.29-alpine
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "${BIND:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+    environment:
+      # How fast one address may hit the sign-in endpoints before nginx answers 503.
+      SIGNIN_RATE: ${SIGNIN_RATE:-30r/m}
+      SIGNIN_BURST: ${SIGNIN_BURST:-60}
+      # The same for the rest of the API (progress, voice, speaking check).
+      API_RATE: ${API_RATE:-10r/s}
+      API_BURST: ${API_BURST:-40}
+      TLS_CONFIG: ""
+    volumes:
+      - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./nginx/proxy.inc:/etc/nginx/proxy.inc:ro
+      - ./nginx/headers.inc:/etc/nginx/headers.inc:ro
+      - ./nginx/cloudflare.inc:/etc/nginx/cloudflare.inc:ro
+      - ./index.html:/srv/www/index.html:ro
+      - ./css:/srv/www/css:ro
+      - ./js:/srv/www/js:ro
+      - ./content:/srv/www/content:ro
+      - ./public:/srv/www/public:ro
+
+  app:
+    build: ./server
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://italiano:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/italiano
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
+      INVITE_CODE_SHA512: ${INVITE_CODE_SHA512:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      DEV_LOGIN: ${DEV_LOGIN:-0}
+      AZURE_SPEECH_KEY: ${AZURE_SPEECH_KEY:-}
+      AZURE_SPEECH_REGION: ${AZURE_SPEECH_REGION:-}
+      AZURE_SPEECH_ENDPOINT: ${AZURE_SPEECH_ENDPOINT:-}
+      AZURE_VOICE_F: ${AZURE_VOICE_F:-}
+      AZURE_VOICE_M: ${AZURE_VOICE_M:-}
+      AZURE_VOICE_F2: ${AZURE_VOICE_F2:-}
+      AZURE_VOICE_M2: ${AZURE_VOICE_M2:-}
+      AZURE_STT_CONCURRENCY: ${AZURE_STT_CONCURRENCY:-}
+      SPEECH_DAILY_CHARS: ${SPEECH_DAILY_CHARS:-}
+      SPEECH_DAILY_SECONDS: ${SPEECH_DAILY_SECONDS:-}
+      SPEECH_DOUBLE_CHECK: ${SPEECH_DOUBLE_CHECK:-}
+    volumes:
+      - media:/data/media
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: italiano
+      POSTGRES_DB: italiano
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U italiano -d italiano"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  dbdata:
+  media:

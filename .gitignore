@@ -2,3 +2,6 @@
 node_modules/
 content/lang/zz.js
 tests/out/
+.env
+server/node_modules/
+nginx/certs/

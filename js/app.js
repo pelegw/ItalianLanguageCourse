@@ -1,7 +1,7 @@
 /* Screens and navigation. */
 (function () {
   "use strict";
-  const I = window.ITALIANO, { h, add, clear, Store, Speech, AI, sayBtn, icon, pick } = I;
+  const I = window.ITALIANO, { h, add, clear, Store, Speech, AI, Account, sayBtn, icon, pick } = I;
   const t = (...a) => I.t(...a);
   const main = () => document.getElementById("main");
   let live = null; // running activity with a stop()
@@ -152,7 +152,7 @@
             e.target.disabled = false;
           } }, t("Explain more")) : null, more));
       });
-      host.querySelectorAll(".md").forEach((m) => m.setAttribute("dir", "auto"));
+      host.querySelectorAll(".md").forEach((m) => m.setAttribute("dir", I.dirOf(m.textContent)));
       host.append(after()); first(10);
     } else if (b === "p1" || b === "p2") {
       intro(b === "p1" ? t("A round on this week's words and forms: matching, listening, meaning and gap fills. Anything you miss comes back once at the end.") : t("Sentence building, gap fills and translation, with a few questions from earlier weeks mixed in."), t("Start"), () => round(I.Rounds[b](u)));
@@ -328,6 +328,7 @@
     const sample = { m: "Buongiorno, mi chiamo Marco e sono di Roma.", f: "Buongiorno, mi chiamo Giulia e sono di Milano." };
     const pickSel = (g, id, list, cur, key) => h("label.field", h("span", g === "m" ? t("Voice for men") : t("Voice for women")),
       h("select", { id, onchange: (e) => { Store.setPref(key, e.target.value); Speech.say([{ text: sample[g], g }]); } }, list.map((n) => h("option", { value: n, selected: n === cur }, n))));
+    if (Speech.useRemote()) return h("div.field", h("small.muted", t("Dialogues are read by Italian voices from the course server, a man's and a woman's.")));
     if (claude) {
       const names = ["airy", "buttery", "glassy", "rounded"];
       return h("div.field", h("div.row.wrap", pickSel("f", "opt-claude-f", names, Speech.claudeVoice("f"), "claudeF"), pickSel("m", "opt-claude-m", names, Speech.claudeVoice("m"), "claudeM2")),
@@ -338,6 +339,50 @@
     return h("div.field", h("div.row.wrap", pickSel("f", "opt-device-f", names, (cast.f || {}).name, "deviceF"), pickSel("m", "opt-device-m", names, (cast.m || {}).name, "deviceM")),
       h("small.muted", t("Each speaker in a dialogue gets the voice that matches them. Single sentences alternate, so you hear both.")));
   }
+  // Only on the self-hosted course: who is signed in, and for admins the way to the people list.
+  function accountField() {
+    if (!Account.backend) return null;
+    const me = Account.me;
+    if (!me) return h("div.field", h("span", t("Account")), h("p.muted", t("You are signed out.")), h("div.row", h("button.btn.ghost", { type: "button", id: "opt-signin", onclick: () => Account.signIn() }, t("Sign in"))));
+    return h("div.field", h("span", t("Account")), h("p.muted", { id: "opt-account" }, t("Signed in as {who}", { who: me.name ? me.name + " (" + me.email + ")" : me.email })),
+      h("div.row.wrap", me.role === "admin" && link("people", ".btn.ghost", { id: "opt-people" }, t("People and access")),
+        h("button.btn.ghost", { type: "button", id: "opt-signout", onclick: () => Account.signOut() }, t("Sign out"))),
+      h("div.row.wrap", ["privacy", "terms"].map((page) => h("a.link", { href: page + "?lang=" + I.lang(), target: "_blank", rel: "noopener" }, page === "privacy" ? t("Privacy") : t("Terms of use")))));
+  }
+
+  /* ---------- people: admins see who has joined and can shut an account out ---------- */
+  function peopleView() {
+    const list = h("div.people"), note = h("p.muted", { role: "status" });
+    const fail = (e) => { note.textContent = e && e.code === 409 ? t("This person is managed in the server settings and cannot be changed here.") : t("That did not work. Check your connection and try again."); };
+    const act = (job) => { note.textContent = ""; return job.then(load, fail); };
+    const row = (u) => {
+      const set = (patch) => act(Account.api("PATCH", "admin/users/" + u.id, patch));
+      const btn = (label, cls, fn) => h("button.btn.small" + cls, { type: "button", onclick: fn }, label);
+      const seen = u.last_seen_at ? t("last seen {when}", { when: new Date(u.last_seen_at).toLocaleDateString() }) : t("has not signed in yet");
+      const mine = Account.me && u.email === Account.me.email;
+      return h("div.person." + u.status, { "data-email": u.email },
+        h("div.person-who", h("b", { dir: "auto" }, u.name || u.email), u.name ? h("small.muted", u.email) : null,
+          h("small.muted", (u.status === "blocked" ? t("Blocked") : t("Has access")) + (u.role === "admin" ? " · " + t("Admin") : "") + " · " + seen)),
+        mine || u.fixed ? h("small.muted", mine ? t("You") : t("Set in the server settings")) : h("div.row.wrap",
+          u.status === "blocked" ? btn(t("Unblock"), ".primary", () => set({ status: "active" })) : btn(t("Block"), ".ghost", () => set({ status: "blocked" })),
+          u.status === "active" && btn(u.role === "admin" ? t("Remove admin") : t("Make admin"), ".ghost", () => set({ role: u.role === "admin" ? "learner" : "admin" })),
+          btn(t("Delete"), ".ghost.bad", (e) => {
+            const b = e.currentTarget;
+            if (b.dataset.sure) return act(Account.api("DELETE", "admin/users/" + u.id));
+            b.dataset.sure = "1"; b.textContent = t("Delete this person and their progress?");
+          })));
+    };
+    function load() {
+      return Account.api("GET", "admin/users").then((r) => { clear(list).append(...r.users.map(row)); },
+        () => { clear(list).append(h("p.muted", t("Only admins can see this page."))); });
+    }
+    load();
+    return h("div.block-page", h("header.block-head", h("div.eyebrow", t("People and access")), h("h1.it", "Persone")),
+      h("div.block-body.options",
+        h("p.muted", t("Everyone who joined with the invite code. Block someone to shut them out and keep them out; a deleted account can join again with the code.")),
+        note, list, link("options", ".link", "← " + t("Options"))));
+  }
+
   function optionsView() {
     const p = Store.s.prefs, confirmBox = h("div");
     const sel = (id, opts, val, fn) => h("select", { id, onchange: (e) => fn(e.target.value) }, opts.map(([v, label]) => h("option", { value: v, selected: v === val }, label)));
@@ -349,10 +394,12 @@
         h("label.field", h("span", t("The tutor explains in")), sel("opt-explain", I.tutorLanguages().map((l) => [l.code, l.name]), I.explainCode(), (v) => Store.setPref("explain", v)),
           h("small.muted", t("Corrections, grammar answers and feedback from the tutor use this language."))),
         h("label.field", h("span", t("Speaking speed")), h("div.row", h("input", { type: "range", id: "opt-rate", min: 0.7, max: 1.2, step: 0.05, value: p.rate, oninput: (e) => { rateOut.textContent = Math.round(e.target.value * 100) + "%"; }, onchange: (e) => { Store.setPref("rate", Number(e.target.value)); Speech.say("Così va bene?"); } }), rateOut)),
-        h("label.field", h("span", t("Voice")), sel("opt-voice", [["auto", t("Automatic (most natural Italian available)")], ["device", t("This device's Italian voice")], ["claude", t("Claude voice")]], Speech.voiceMode(), (v) => { Store.setPref("voice2", v); render(); Speech.say("Buongiorno, come stai? Oggi impariamo l'italiano."); }),
+        h("label.field", h("span", t("Voice")), sel("opt-voice", [["auto", t("Automatic (most natural Italian available)")], ["device", t("This device's Italian voice")]].concat(Speech.tts || Speech.voiceMode() === "claude" ? [["claude", t("Claude voice")]] : []), Speech.voiceMode(), (v) => { Store.setPref("voice2", v); render(); Speech.say("Buongiorno, come stai? Oggi impariamo l'italiano."); }),
           h("small.muted", Speech.tts && !Speech.itOK ? t("The Claude voice has no native Italian here, so Automatic uses this device's Italian voice when it has one.") : t("Pick whichever sounds most natural to you."))),
         voicePair(),
-        h("div.field", h("span", t("Your progress")), h("p.muted", { claude: Store.cloud === "synced" ? t("Saved to your Claude account, so it follows you between your computer and phone.") : Store.cloud === "local" ? t("Saved in this browser only. Open the page signed in to Claude to sync between devices.") : t("Connecting to your saved progress…") }.claude),
+        accountField(),
+        h("div.field", h("span", t("Your progress")), h("p.muted", Store.cloud === "synced" ? (Account.backend ? t("Saved to your account, so it follows you between your computer and phone.") : t("Saved to your Claude account, so it follows you between your computer and phone."))
+          : Store.cloud === "local" ? (Account.backend ? t("Saved in this browser only. Sign in to sync between devices.") : t("Saved in this browser only. Open the page signed in to Claude to sync between devices.")) : t("Connecting to your saved progress…")),
           h("button.btn.ghost.bad", { type: "button", onclick: () => clear(confirmBox).append(h("div.confirm", h("p", t("Erase all progress, scores and review history? This cannot be undone.")), h("div.row", h("button.btn.ghost", { type: "button", onclick: () => clear(confirmBox) }, t("Keep my progress")), h("button.btn.primary.danger", { type: "button", onclick: () => { Store.reset(); go("path"); } }, t("Erase everything"))))) }, t("Reset progress")), confirmBox)));
   }
 
@@ -370,6 +417,7 @@
     else if (hash === "listen") { view = listenView(); active = hash; }
     else if (hash === "speak") { view = speakView(); active = hash; }
     else if (hash === "options") { view = optionsView(); active = hash; }
+    else if (hash === "people" && Account.admin) { view = peopleView(); active = "options"; }
     else view = home();
     header(active);
     clear(main()).append(view);
@@ -377,7 +425,7 @@
     if (render.last !== hash) window.scrollTo(0, 0);
     render.last = hash;
   }
-  let lastCloud = "";
+  let lastCloud = "", lastWho = "";
   function start() {
     I.applyLanguage();
     I.boot();
@@ -387,6 +435,8 @@
       header(document.getElementById("main").dataset.view || "path");
       // Progress arriving from another device: refresh the course overview if that is what is on screen.
       if (Store.cloud !== lastCloud) { lastCloud = Store.cloud; if (hash === "" || hash === "path") render(); }
+      const who = Account.me ? Account.me.email + Account.me.role : "";
+      if (who !== lastWho) { lastWho = who; if (hash === "options" || hash === "people") render(); }
     });
     render();
   }

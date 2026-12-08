@@ -26,8 +26,12 @@
       else el.setAttribute(k, v === true ? "" : v);
     }
     add(el, kids);
+    // dir="auto" goes by the first letter, which is wrong for a Hebrew sentence that opens with an Italian word.
+    if (attrs && attrs.dir === "auto" && el.textContent) el.setAttribute("dir", dirOf(el.textContent));
     return el;
   }
+  // Right-to-left as soon as the text has any Hebrew or Arabic letter; Italian inside it is isolated by its own class.
+  const dirOf = (text) => (/[\u0590-\u08FF]/.test(text) ? "rtl" : "ltr");
   function add(el, ...kids) {
     for (const k of kids.flat(Infinity)) {
       if (k == null || k === false) continue;
@@ -49,6 +53,7 @@
       });
       wrap.append(p);
     });
+    wrap.setAttribute("dir", dirOf(wrap.textContent));
     return wrap;
   }
 
@@ -121,7 +126,7 @@
   const levelOf = (u) => u.id.slice(0, 2).toUpperCase();
 
   /* ---------- saved progress ---------- */
-  const K_STATE = "italiano.state.v1", K_SRS = "italiano.srs.v1";
+  const K_STATE = "italiano.state.v1", K_SRS = "italiano.srs.v1", K_OWNER = "italiano.owner.v1";
   const blank = () => ({ v: 1, t: 0, xp: 0, streak: { last: "", n: 0, best: 0 }, units: {}, tests: {}, days: {}, prefs: { rate: 0.9, voice: "claude", autoSpeak: true } });
   const read = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : def; } catch (e) { return def; } };
   let state = Object.assign(blank(), read(K_STATE, {}));
@@ -138,6 +143,10 @@
     try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(obj)); } catch (e) { /* storage may be off */ }
     pushSoon(which);
   }
+  function wipeLocal() {
+    state = blank(); srs = { t: 0, c: {} };
+    try { [K_STATE, K_SRS, K_OWNER].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+  }
   function pushSoon(which) {
     if (!cloud.refs || !cloud.ready[which]) return;
     cloud.dirty[which] = true;
@@ -148,13 +157,36 @@
     if (cloud.busy[which] || !cloud.dirty[which]) return;
     cloud.busy[which] = true; cloud.dirty[which] = false;
     try { await cloud.refs[which].set(JSON.parse(JSON.stringify(which === "srs" ? srs : state))); setCloud("synced"); }
-    catch (e) { if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")) setCloud("local"); }
+    catch (e) {
+      if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted" || e.code === 401)) setCloud("local");
+      else if (e && e.code === 409 && e.data) arrive(which, e.data.current, true); // another device saved something newer
+    }
     cloud.busy[which] = false;
     if (cloud.dirty[which]) pushSoon(which);
   }
   function setCloud(s) { if (cloud.status !== s) { cloud.status = s; changed(); } }
 
+  // A copy of one saved document has arrived from the account. full: the store answered in full, not from a cache.
+  function arrive(which, remote, full) {
+    const local = which === "srs" ? srs : state;
+    if (remote && (remote.t || 0) > (local.t || 0)) {
+      const copy = JSON.parse(JSON.stringify(remote));
+      if (which === "srs") srs = Object.assign({ t: 0, c: {} }, copy);
+      else { state = Object.assign(blank(), copy); state.prefs = Object.assign(blank().prefs, state.prefs || {}); }
+      try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(copy)); } catch (e) { /* ignore */ }
+      changed();
+    }
+    if (full) {
+      const first = !cloud.ready[which];
+      cloud.ready[which] = true;
+      // Only now is it safe to write: the store has answered in full.
+      if (first && (local.t || 0) > ((remote && remote.t) || 0)) pushSoon(which);
+      if (cloud.ready.state && cloud.ready.srs) setCloud("synced");
+    }
+  }
+
   async function initCloud() {
+    if (Account.backend) return initServer();
     const use = (n) => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
     const [db, user] = await Promise.all([use("db"), use("user")]);
     const id = db && user ? await user.id().catch(() => null) : null;
@@ -163,26 +195,66 @@
     cloud.refs = { state: col.doc("progress"), srs: col.doc("srs") };
     const slow = setTimeout(() => { if (cloud.status === "checking") setCloud("waiting"); }, 10000);
     const watch = (which) => cloud.refs[which].onSnapshot((snap) => {
-      const remote = snap.exists ? snap.data() : null;
-      const local = which === "srs" ? srs : state;
-      if (remote && (remote.t || 0) > (local.t || 0)) {
-        const copy = JSON.parse(JSON.stringify(remote));
-        if (which === "srs") srs = Object.assign({ t: 0, c: {} }, copy);
-        else { state = Object.assign(blank(), copy); state.prefs = Object.assign(blank().prefs, state.prefs || {}); }
-        try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(copy)); } catch (e) { /* ignore */ }
-        changed();
-      }
-      if (!snap.metadata || !snap.metadata.fromCache) {
-        clearTimeout(slow);
-        const first = !cloud.ready[which];
-        cloud.ready[which] = true;
-        // Only now is it safe to write: the store has answered in full.
-        if (first && (local.t || 0) > ((remote && remote.t) || 0)) pushSoon(which);
-        if (cloud.ready.state && cloud.ready.srs) setCloud("synced");
-      }
+      const full = !snap.metadata || !snap.metadata.fromCache;
+      if (full) clearTimeout(slow);
+      arrive(which, snap.exists ? snap.data() : null, full);
     }, () => { clearTimeout(slow); setCloud("local"); });
     watch("state"); watch("srs");
   }
+  // The self-hosted server: same documents, fetched when the page opens and whenever it comes back into view.
+  async function initServer() {
+    const me = await Account.init();
+    if (!me) return setCloud("local");
+    // One browser, several learners: what is kept here belongs to whoever signed in last, so start
+    // clean for anyone else instead of handing them (and saving to their account) another person's progress.
+    let owner = null; try { owner = localStorage.getItem(K_OWNER); } catch (e) { /* storage may be off */ }
+    if (owner !== me.email) {
+      if (owner || state.t || srs.t) { wipeLocal(); changed(); }
+      try { localStorage.setItem(K_OWNER, me.email); } catch (e) { /* ignore */ }
+    }
+    Account.api("GET", "speech/config").then((c) => { Speech.remote = c; changed(); }, () => {});
+    const ref = (which) => ({ set: (obj) => Account.api("PUT", "progress/" + which, obj) });
+    cloud.refs = { state: ref("state"), srs: ref("srs") };
+    let busy = false;
+    const pull = async () => {
+      if (busy) return;
+      busy = true;
+      try { const r = await Account.api("GET", "progress"); arrive("state", r.state, true); arrive("srs", r.srs, true); }
+      catch (e) { setCloud(e && e.code === 401 ? "local" : cloud.status === "checking" ? "waiting" : cloud.status); }
+      busy = false;
+    };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+    return pull();
+  }
+
+  /* ---------- account: who is signed in when the course runs on its own server ---------- */
+  // nginx adds <meta name="italiano-backend"> to the page it serves; the published artifact has none.
+  const backend = (() => { const m = document.querySelector('meta[name="italiano-backend"]'); return m ? m.content : ""; })();
+  const Account = {
+    backend: !!backend, me: null,
+    async api(method, path, body) {
+      const r = await fetch(backend + path, { method, credentials: "same-origin", body: body ? JSON.stringify(body) : undefined,
+        headers: Object.assign({ "X-Requested-With": "italiano" }, body ? { "Content-Type": "application/json" } : {}) });
+      const data = await r.json().catch(() => null);
+      if (r.status === 401 && Account.me) { Account.me = null; changed(); }
+      if (!r.ok) throw { code: r.status, data };
+      return data;
+    },
+    async init() {
+      try { Account.me = await Account.api("GET", "me"); } catch (e) { Account.me = null; }
+      changed();
+      return Account.me;
+    },
+    get admin() { return !!Account.me && Account.me.role === "admin"; },
+    signIn() { location.href = "login"; },
+    // Saves anything still waiting, then leaves nothing of this learner behind in the browser.
+    async signOut() {
+      for (const which of ["state", "srs"]) { clearTimeout(cloud.timer[which]); await push(which); }
+      await Account.api("POST", "auth/logout").catch(() => {});
+      cloud.refs = null; wipeLocal();
+      location.href = "login";
+    },
+  };
 
   const Store = {
     get s() { return state; },
@@ -241,8 +313,53 @@
 
   /* ---------- speech out (listening) and in (speaking) ---------- */
   const use = (n) => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
+  // The microphone as a 16 kHz mono WAV, which is what the course server's speaking check takes.
+  // ctl.stop() ends it; with ctl.autoStop it also ends after a pause once something was said.
+  async function recordWav(ctl) {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(stream), node = ctx.createScriptProcessor(4096, 1, 1);
+    const chunks = []; let n = 0, spoke = false, quiet = 0, done = false;
+    return new Promise((resolve) => {
+      const finish = () => {
+        if (done) return; done = true;
+        clearTimeout(timer); node.onaudioprocess = null;
+        try { node.disconnect(); src.disconnect(); } catch (e) { /* already gone */ }
+        stream.getTracks().forEach((t) => t.stop()); ctx.close().catch(() => {});
+        resolve(wav16k(chunks, n, ctx.sampleRate));
+      };
+      const timer = setTimeout(finish, ctl.max || 25000);
+      node.onaudioprocess = (e) => {
+        const d = e.inputBuffer.getChannelData(0);
+        chunks.push(new Float32Array(d)); n += d.length;
+        let sum = 0; for (let i = 0; i < d.length; i++) sum += d[i] * d[i];
+        if (Math.sqrt(sum / d.length) > 0.02) { spoke = true; quiet = 0; }
+        else if (spoke) { quiet += d.length / ctx.sampleRate; if (ctl.autoStop && quiet > 1.6) finish(); }
+      };
+      src.connect(node); node.connect(ctx.destination); // the node only runs while connected; it outputs silence
+      ctl.stop = finish;
+      ctl.onStart && ctl.onStart();
+    });
+  }
+  function wav16k(chunks, n, rate) {
+    const all = new Float32Array(n); let at = 0;
+    for (const c of chunks) { all.set(c, at); at += c.length; }
+    const step = rate / 16000, len = Math.floor(n / step), view = new DataView(new ArrayBuffer(44 + len * 2));
+    const str = (o, x) => { for (let i = 0; i < x.length; i++) view.setUint8(o + i, x.charCodeAt(i)); };
+    str(0, "RIFF"); view.setUint32(4, 36 + len * 2, true); str(8, "WAVE"); str(12, "fmt "); view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, 16000, true); view.setUint32(28, 32000, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true); str(36, "data"); view.setUint32(40, len * 2, true);
+    for (let i = 0; i < len; i++) { // average each stretch of input samples into one output sample
+      const a = Math.floor(i * step), b = Math.max(a + 1, Math.min(n, Math.floor((i + 1) * step)));
+      let x = 0; for (let j = a; j < b; j++) x += all[j];
+      view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x / (b - a))) * 0x7fff, true);
+    }
+    return new Blob([view.buffer], { type: "audio/wav" });
+  }
+
   const Speech = {
     tts: null, dict: null, ttsOff: false, warned: false, handler: null, buffer: "", partial: "", listening: false,
+    remote: null, audio: null, turn: 0, rec: null, settle: null, // the self-hosted course server's voice and speaking check
     async init() {
       use("tts").then(async (t) => {
         Speech.tts = t;
@@ -272,10 +389,32 @@
       if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) { /* ignore */ } }
     },
     emit(final) { const hd = Speech.handler; if (hd && hd.onText) hd.onText((Speech.buffer + " " + Speech.partial).trim(), !!final); },
-    canListen() { return !!Speech.dict; },
+    canRecord() { return !!(Speech.remote && Speech.remote.listen && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); },
+    canListen() { return !!Speech.dict || Speech.canRecord(); },
+    // The course server: record, send, and get back what was heard, with pronunciation scores when handler.ref
+    // names the sentence the learner is reading. There is no live text while speaking.
+    listenRemote(handler) {
+      Speech.stop();
+      const ctl = { autoStop: !!handler.autoStop, max: handler.ref ? 28000 : 55000, onStart: () => { Speech.listening = true; handler.onState && handler.onState("listening"); } };
+      Speech.rec = ctl; Speech.handler = handler;
+      const end = (text, reason, score) => {
+        Speech.listening = false; if (Speech.rec === ctl) Speech.rec = null; if (Speech.handler === handler) Speech.handler = null;
+        handler.onState && handler.onState("idle");
+        handler.onEnd && handler.onEnd(text, reason, score);
+      };
+      recordWav(ctl).then(async (wav) => {
+        const r = await fetch(backend + "speech/assess" + (handler.ref ? "?ref=" + encodeURIComponent(handler.ref) : ""),
+          { method: "POST", credentials: "same-origin", headers: { "Content-Type": "audio/wav", "X-Requested-With": "italiano" }, body: wav });
+        const out = await r.json().catch(() => null);
+        if (!r.ok || !out) return end("", out && out.error === "daily_limit" ? "daily_limit" : r.status === 429 || r.status === 503 ? "rate_limited" : "upstream_error");
+        if (out.text && handler.onText) handler.onText(out.text, true);
+        end(out.text || "", undefined, out.score ? Object.assign({ words: out.words || [] }, out.score) : null);
+      }).catch((e) => end("", e && /NotAllowed|NotFound|Security/.test(e.name) ? "not_granted" : "unavailable"));
+      return true;
+    },
     // Must be called directly from a click or key press.
     listen(handler) {
-      if (!Speech.dict) return false;
+      if (!Speech.dict) return Speech.canRecord() ? Speech.listenRemote(handler) : false;
       Speech.stop();
       Speech.buffer = ""; Speech.partial = ""; Speech.handler = handler;
       Speech.dict.start({ language: "it" }).catch((e) => {
@@ -286,9 +425,38 @@
       });
       return true;
     },
-    stopListening() { if (Speech.dict) Speech.dict.stop().catch(() => {}); },
-    canSpeak() { return (!!Speech.tts && !Speech.ttsOff) || (!!window.speechSynthesis && !Speech.ttsOff); },
+    stopListening() { if (Speech.rec && Speech.rec.stop) Speech.rec.stop(); if (Speech.dict) Speech.dict.stop().catch(() => {}); },
+    canSpeak() { return Speech.useRemote() || (!!Speech.tts && !Speech.ttsOff) || (!!window.speechSynthesis && !Speech.ttsOff); },
+    useRemote() { return !!(Speech.remote && Speech.remote.voice) && Speech.voiceMode() !== "device"; },
+    // The course server's voices: one stored recording per sentence, played in order. Speed is set on playback,
+    // so the server keeps a single copy of each sentence.
+    async sayRemote(lines, rate, opts) {
+      const mine = ++Speech.turn, a = Speech.audio || (Speech.audio = new Audio());
+      if (Speech.settle) Speech.settle(null);
+      for (let i = 0; i < lines.length; i++) {
+        const l = lines[i];
+        a.src = backend + "speech/tts?" + new URLSearchParams({ t: l.text, g: l.g, alt: l.alt ? "1" : "0" });
+        a.defaultPlaybackRate = rate; a.playbackRate = rate;
+        opts.onLine && opts.onLine(i);
+        const how = await new Promise((res) => {
+          Speech.settle = res;
+          a.onended = () => res(true); a.onerror = () => res(false);
+          a.play().catch((e) => res(e && e.name === "AbortError" ? null : false));
+        });
+        Speech.settle = null;
+        if (how === null || mine !== Speech.turn) return false; // stopped, or something else started speaking
+        if (!how) { // could not get or play it: let the device read the rest
+          if (!window.speechSynthesis) return false;
+          if (!Speech.warned) { Speech.warned = true; toast(I.t("The course voice is not available right now. Using your device's Italian voice for now.")); }
+          return Speech.device(lines.slice(i), rate, { onLine: (n) => opts.onLine && opts.onLine(n + i) });
+        }
+      }
+      return true;
+    },
     stop() {
+      Speech.turn++;
+      if (Speech.audio) { try { Speech.audio.pause(); } catch (e) { /* ignore */ } }
+      if (Speech.settle) Speech.settle(null);
       if (Speech.tts) Speech.tts.stop().catch(() => {});
       if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
     },
@@ -304,6 +472,7 @@
         const g = l.g || (hash(l.text) % 2 ? "f" : "m");
         return { text: l.text, language: "it", id: "l" + i, g, alt: !!l.alt, voice: Speech.claudeVoice(g) };
       });
+      if (Speech.useRemote()) return Speech.sayRemote(lines, rate, opts);
       if (Speech.useClaude()) {
         let off = null;
         try {
@@ -312,9 +481,9 @@
           return true;
         } catch (e) {
           const code = e && e.code;
-          if (code === "not_granted") { Speech.ttsOff = true; changed(); toast("Reading aloud is switched off for this page. Turn it back on in the page's Permissions menu."); return false; }
+          if (code === "not_granted") { Speech.ttsOff = true; changed(); toast(I.t("Reading aloud is switched off for this page. Turn it back on in the page's Permissions menu.")); return false; }
           if (code === "stopped" || code === "no_gesture" || code === "busy") return false;
-          if (!Speech.warned && window.speechSynthesis) { Speech.warned = true; toast("The Claude voice is taking a break. Using your device's Italian voice for now."); }
+          if (!Speech.warned && window.speechSynthesis) { Speech.warned = true; toast(I.t("The Claude voice is taking a break. Using your device's Italian voice for now.")); }
         } finally { if (off) off(); }
       }
       return Speech.device(lines, rate, opts);
@@ -346,7 +515,7 @@
     },
     device(lines, rate, opts) {
       const synth = window.speechSynthesis;
-      if (!synth || !window.SpeechSynthesisUtterance) { if (!Speech.warned) { Speech.warned = true; toast("No voice is available in this view. Open the page in Chrome or the Claude desktop app to hear Italian."); } return Promise.resolve(false); }
+      if (!synth || !window.SpeechSynthesisUtterance) { if (!Speech.warned) { Speech.warned = true; toast(I.t("No voice is available in this view. Open the page in Chrome or the Claude desktop app to hear Italian.")); } return Promise.resolve(false); }
       synth.cancel();
       const cast = Speech.deviceCast();
       return new Promise((res) => {
@@ -380,11 +549,15 @@
     text(input, opts) { return AI.fn(input, opts).catch((e) => { throw { code: AI.fail(e), text: e && e.text }; }); },
     json(input, opts) { return AI.fn.json(input, opts).catch((e) => { throw { code: AI.fail(e), text: e && e.text }; }); },
     say(code) {
-      return ({
+      /* i18n:start */
+      const SAY = {
         cancelled: "", rate_limited: "The tutor is busy or you have reached a usage limit. Try again in a little while.",
         session_expired: "Your Claude session expired. Sign in again, then retry.", refused: "The tutor could not answer that. Try rephrasing.",
         invalid_json: "The tutor's answer came back garbled. Try again.", not_granted: "The tutor is switched off for this page. Allow it in the page's Permissions menu to use this.",
-      })[code] ?? "The tutor could not be reached. Check your connection and try again.";
+        other: "The tutor could not be reached. Check your connection and try again.",
+      };
+      /* i18n:end */
+      return code === "cancelled" ? "" : I.t(SAY[code] ?? SAY.other);
     },
   };
 
@@ -395,6 +568,6 @@
     B2: "B2: natural adult Italian with idioms, subjunctive and hypotheticals, at a normal conversational length.",
   };
 
-  Object.assign(I, { genderOf, cast, h, add, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, levelGuide });
+  Object.assign(I, { genderOf, cast, h, add, dirOf, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, levelGuide });
   I.boot = function () { initCloud(); Speech.init(); AI.init(); };
 })();

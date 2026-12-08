@@ -5,7 +5,7 @@
 // after the content scripts in index.html. Anything left as "" falls back to English.
 const fs = require("fs"), path = require("path");
 const [code, name, english, rtl] = process.argv.slice(2);
-if (!code || !name) { console.error("usage: node tools/make-pack.js <code> <Native name> <English name> [rtl]"); process.exit(1); }
+if (!code || (!name && !fs.existsSync(path.join(__dirname, "..", "content", "lang", code + ".js")))) { console.error("usage: node tools/make-pack.js <code> <Native name> <English name> [rtl]"); process.exit(1); }
 const root = path.join(__dirname, "..");
 const levels = {};
 global.ITALIANO = { register: (m) => { levels[m.level] = m; } };
@@ -39,8 +39,26 @@ for (const L in levels) {
     };
   }
 }
-const pack = { code, name, english: english || name, dir: rtl === "rtl" ? "rtl" : "ltr", ui, levels: lv, units };
 const out = path.join(root, "content", "lang", code + ".js");
+// An existing pack is updated, not replaced: every translation already made is kept and only strings that are
+// new (or whose list changed length) come back as "EN: ..." or "". If you reword English in the course, delete
+// the old translation of that string in the pack so it is offered again.
+let old = null;
+if (fs.existsSync(out)) { global.ITALIANO.addLanguage = (p) => { old = p; }; new Function("ITALIANO", fs.readFileSync(out, "utf8"))(global.ITALIANO); }
+const done = (v) => typeof v === "string" && v !== "" && !/^EN: /.test(v);
+const keep = (fresh, was) => {
+  if (typeof fresh === "string") return done(was) ? was : fresh;
+  if (Array.isArray(fresh)) return Array.isArray(was) && was.length === fresh.length ? fresh.map((v, i) => keep(v, was[i])) : fresh;
+  if (fresh && typeof fresh === "object") { const o = {}; for (const k in fresh) o[k] = keep(fresh[k], was && typeof was === "object" ? was[k] : undefined); return o; }
+  return fresh;
+};
+let kept = 0;
+if (old) {
+  for (const k in ui) if (done((old.ui || {})[k])) { ui[k] = old.ui[k]; kept++; }
+  for (const L in lv) lv[L] = keep(lv[L], (old.levels || {})[L]);
+  for (const id in units) { const t = units[id].grammar.map((g) => g.table); units[id] = keep(units[id], (old.units || {})[id]); units[id].grammar.forEach((g, i) => { const was = (((old.units || {})[id] || {}).grammar || [])[i]; if (t[i] && was && was.table && JSON.stringify(was.table.map((r) => r.length)) === JSON.stringify(t[i].map((r) => r.length))) g.table = was.table; }); }
+}
+const pack = { code: code, name: name || (old && old.name), english: english || (old && old.english) || name, dir: rtl === "rtl" || (old && old.dir === "rtl" && rtl !== "ltr") ? "rtl" : "ltr", ui, levels: lv, units };
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, "/* Language pack: " + name + ". Replace every \"EN: ...\" value with its translation (drop the EN: prefix).\n   In `ui`, fill in the empty strings. Grammar `table` rows: translate only the cells that are English.\n   Never translate Italian. Values still starting with \"EN: \" or left empty fall back to English. */\nITALIANO.addLanguage(" + JSON.stringify(pack, null, 1) + ");\n");
-console.log("wrote", out, Object.keys(ui).length, "interface strings,", Object.keys(units).length, "units");
+fs.writeFileSync(out, "/* Language pack: " + pack.name + ". Replace every \"EN: ...\" value with its translation (drop the EN: prefix).\n   In `ui`, fill in the empty strings. Grammar `table` rows: translate only the cells that are English.\n   Never translate Italian. Values still starting with \"EN: \" or left empty fall back to English. */\nITALIANO.addLanguage(" + JSON.stringify(pack, null, 1) + ");\n");
+console.log("wrote", out, Object.keys(ui).length, "interface strings,", Object.keys(units).length, "units" + (old ? ", kept " + kept + " interface translations and the unit translations already made" : ""));

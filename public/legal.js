@@ -1,0 +1,126 @@
+/* The privacy notice (/privacy) and the terms (/terms) of the self-hosted course, in English, Russian and Hebrew.
+   Generic wording for a free, invite-only, volunteer-run course. If what the server keeps or who it talks to
+   changes (see server/src), change these texts and UPDATED with it. */
+(function () {
+  "use strict";
+  const UPDATED = "2026-12-08";
+  const DOCS = {
+    en: {
+      name: "English", updated: "Last updated: {date}", back: "Back to the course", privacy_link: "Privacy", terms_link: "Terms",
+      privacy: { title: "Privacy", parts: [
+        ["Who runs this", ["Italiano A1–B2 is a free, non-commercial Italian course run by a volunteer for people who were personally invited. There is no company behind it. If you have a question about your data, ask the person who gave you the invite code."]],
+        ["What is kept about you", [
+          "When you sign in with Google, the course receives and keeps your name, your email address and the identifier Google uses for your account. It never sees your Google password and asks Google for nothing else.",
+          "It keeps your course progress (lessons done, exercise results, review schedule, settings), when your account was created and when you last used it.",
+          "If the course voice is switched on, it keeps a daily count of how much voice and speaking check you used, so that no one can run up the bill.",
+          "Like any web server, it writes technical logs: internet address, time and the page requested."]],
+        ["Your voice", ["If the speaking check is switched on and you press the microphone button, your recording is sent through the course server to Microsoft Azure Speech, which returns the words it heard and a pronunciation score. The course server does not store the recording. If you prefer not to send your voice, use the “I can't speak right now” button or type instead."]],
+        ["What is not done", ["No advertising, no analytics, no tracking, and your data is not sold or handed to anyone for their own use. The people who run the course can see the list of learners (name, email, last visit) in order to manage access."]],
+        ["Other services involved", [
+          "Google: sign-in, and the fonts on these pages, which your browser loads from Google.",
+          "Microsoft Azure Speech: the Italian voices and the speaking check, when switched on.",
+          "A hosting provider, and possibly a network provider in front of it, run the server and carry the traffic. They may be in another country than yours."]],
+        ["Cookies and your browser", ["The course sets only the cookies needed to sign you in and keep you signed in. Your progress is also kept in your browser's storage so the course responds quickly; signing out removes it from that browser."]],
+        ["Keeping and deleting", ["Your data is kept for as long as you have an account. To have your account and progress deleted, ask the person who invited you; deleting is immediate, though copies may stay in backups for a limited time."]],
+        ["Changes", ["If this notice changes in a way that matters, the date at the top changes with it."]],
+      ] },
+      terms: { title: "Terms of use", parts: [
+        ["What this is", ["Italiano A1–B2 is a free Italian course run by a volunteer, with no commercial purpose. By using it you agree to these few terms."]],
+        ["Access", ["The course is for people who were invited. Your account is for you; please do not pass the invite code on without asking. Access can be withdrawn at any time, for example if the course is misused."]],
+        ["No guarantees", [
+          "The course is provided as it is. It may be unavailable, change or stop without notice, and saved progress may be lost.",
+          "The Italian content and the translations were written with the help of AI and have not been fully reviewed by native speakers, so mistakes are possible. The voice and the pronunciation scores are automatic and can be wrong.",
+          "The course prepares for the CILS and CELI exams but is not connected to, or endorsed by, the bodies that run them, and it does not promise any exam result."]],
+        ["Fair use", ["Use the course to learn. Do not try to break it, get around its limits, reach other learners' data, or load it automatically."]],
+        ["Reusing the material", ["The course content is under the Creative Commons BY-NC-SA 4.0 licence and the code under the PolyForm Noncommercial 1.0.0 licence: you may share and adapt them for non-commercial purposes under those licences."]],
+        ["Responsibility", ["As far as the law allows, the people who run the course are not liable for any loss arising from using it or from not being able to use it."]],
+        ["Changes", ["These terms may change; the date at the top shows the latest version. Continuing to use the course means you accept them."]],
+      ] },
+    },
+    ru: {
+      name: "Русский", updated: "Обновлено: {date}", back: "Вернуться к курсу", privacy_link: "Конфиденциальность", terms_link: "Условия",
+      privacy: { title: "Конфиденциальность", parts: [
+        ["Кто ведёт курс", ["Italiano A1–B2 — бесплатный некоммерческий курс итальянского языка, который ведёт волонтёр для лично приглашённых людей. За ним не стоит никакая компания. Если у вас есть вопрос о ваших данных, обратитесь к тому, кто дал вам код приглашения."]],
+        ["Что о вас хранится", [
+          "Когда вы входите через Google, курс получает и хранит ваше имя, адрес электронной почты и идентификатор вашей учётной записи Google. Пароль от Google курс не видит и ничего больше у Google не запрашивает.",
+          "Хранятся ваши успехи в курсе (пройденные уроки, результаты упражнений, расписание повторений, настройки), дата создания учётной записи и дата последнего посещения.",
+          "Если включён голос курса, ведётся ежедневный счёт того, сколько озвучивания и проверки речи вы использовали, чтобы никто не мог чрезмерно увеличить расходы.",
+          "Как и любой веб-сервер, он ведёт технические журналы: интернет-адрес, время и запрошенная страница."]],
+        ["Ваш голос", ["Если включена проверка речи и вы нажимаете кнопку микрофона, запись передаётся через сервер курса в Microsoft Azure Speech, который возвращает распознанные слова и оценку произношения. Сервер курса запись не хранит. Если вы не хотите отправлять свой голос, нажмите кнопку «Сейчас не могу говорить» или печатайте."]],
+        ["Чего здесь нет", ["Нет рекламы, аналитики и отслеживания; ваши данные не продаются и не передаются никому для их собственных целей. Те, кто ведёт курс, видят список учащихся (имя, адрес почты, последнее посещение), чтобы управлять доступом."]],
+        ["Какие ещё сервисы участвуют", [
+          "Google: вход, а также шрифты на этих страницах, которые ваш браузер загружает с серверов Google.",
+          "Microsoft Azure Speech: итальянские голоса и проверка речи, если они включены.",
+          "Хостинг-провайдер и, возможно, сетевой провайдер перед ним обеспечивают работу сервера и передачу данных. Они могут находиться в другой стране."]],
+        ["Файлы cookie и ваш браузер", ["Курс использует только те файлы cookie, которые нужны для входа и сохранения сеанса. Ваши успехи хранятся также в памяти браузера, чтобы курс работал быстро; при выходе они удаляются из этого браузера."]],
+        ["Хранение и удаление", ["Данные хранятся, пока у вас есть учётная запись. Чтобы удалить учётную запись и успехи, обратитесь к тому, кто вас пригласил; удаление происходит сразу, но копии могут некоторое время оставаться в резервных копиях."]],
+        ["Изменения", ["Если это уведомление существенно изменится, изменится и дата вверху страницы."]],
+      ] },
+      terms: { title: "Условия использования", parts: [
+        ["Что это", ["Italiano A1–B2 — бесплатный курс итальянского языка, который ведёт волонтёр без коммерческих целей. Пользуясь им, вы соглашаетесь с этими краткими условиями."]],
+        ["Доступ", ["Курс предназначен для приглашённых. Учётная запись — только для вас; пожалуйста, не передавайте код приглашения дальше без разрешения. Доступ может быть отозван в любое время, например при злоупотреблении."]],
+        ["Без гарантий", [
+          "Курс предоставляется как есть. Он может быть недоступен, измениться или прекратить работу без предупреждения, а сохранённые успехи могут быть потеряны.",
+          "Итальянские материалы и переводы написаны с помощью ИИ и не проверены полностью носителями языка, поэтому возможны ошибки. Озвучивание и оценки произношения автоматические и могут быть неверными.",
+          "Курс готовит к экзаменам CILS и CELI, но не связан с организациями, которые их проводят, не одобрен ими и не обещает какого-либо результата на экзамене."]],
+        ["Добросовестное использование", ["Используйте курс для учёбы. Не пытайтесь нарушить его работу, обойти ограничения, получить доступ к данным других учащихся или обращаться к нему автоматически."]],
+        ["Использование материалов", ["Материалы курса распространяются по лицензии Creative Commons BY-NC-SA 4.0, а код — по лицензии PolyForm Noncommercial 1.0.0: их можно распространять и перерабатывать в некоммерческих целях на условиях этих лицензий."]],
+        ["Ответственность", ["В пределах, допускаемых законом, те, кто ведёт курс, не несут ответственности за какие-либо потери, связанные с его использованием или невозможностью им пользоваться."]],
+        ["Изменения", ["Условия могут меняться; дата вверху показывает актуальную версию. Продолжая пользоваться курсом, вы принимаете их."]],
+      ] },
+    },
+    he: {
+      name: "עברית", updated: "עודכן לאחרונה: {date}", back: "חזרה לקורס", privacy_link: "פרטיות", terms_link: "תנאים",
+      privacy: { title: "פרטיות", parts: [
+        ["מי מפעיל את הקורס", ["Italiano A1–B2 הוא קורס איטלקית חינמי וללא מטרות רווח, שמופעל בהתנדבות עבור אנשים שהוזמנו אישית. אין מאחוריו חברה. אם יש לכם שאלה על המידע שלכם, פנו למי שנתן לכם את קוד ההזמנה."]],
+        ["מה נשמר עליכם", [
+          "כשאתם נכנסים עם Google, הקורס מקבל ושומר את שמכם, את כתובת הדוא״ל שלכם ואת המזהה ש־Google משתמשת בו לחשבון שלכם. הקורס אינו רואה את סיסמת Google שלכם ואינו מבקש מ־Google דבר נוסף.",
+          "נשמרת ההתקדמות שלכם בקורס (שיעורים שהושלמו, תוצאות תרגילים, לוח החזרות, הגדרות), מועד יצירת החשבון ומועד השימוש האחרון.",
+          "אם קול הקורס מופעל, נשמרת ספירה יומית של כמות ההקראה ובדיקת הדיבור שבהן השתמשתם, כדי שאף אחד לא יוכל לנפח את העלויות.",
+          "כמו כל שרת אינטרנט, הוא כותב יומנים טכניים: כתובת אינטרנט, שעה והדף שהתבקש."]],
+        ["הקול שלכם", ["אם בדיקת הדיבור מופעלת ואתם לוחצים על כפתור המיקרופון, ההקלטה נשלחת דרך שרת הקורס אל Microsoft Azure Speech, שמחזיר את המילים שזוהו וציון הגייה. שרת הקורס אינו שומר את ההקלטה. אם אתם מעדיפים לא לשלוח את קולכם, השתמשו בכפתור ״אני לא יכול/ה לדבר עכשיו״ או הקלידו."]],
+        ["מה לא נעשה", ["אין פרסום, אין ניתוח שימוש ואין מעקב, והמידע שלכם אינו נמכר ואינו נמסר לאיש לשימושו. מפעילי הקורס רואים את רשימת הלומדים (שם, דוא״ל, ביקור אחרון) כדי לנהל את הגישה."]],
+        ["שירותים נוספים שמעורבים", [
+          "Google: הכניסה, וכן הגופנים בדפים האלה, שהדפדפן שלכם טוען מ־Google.",
+          "Microsoft Azure Speech: הקולות האיטלקיים ובדיקת הדיבור, כשהם מופעלים.",
+          "ספק אירוח, ואולי ספק רשת שלפניו, מפעילים את השרת ומעבירים את התעבורה. ייתכן שהם נמצאים במדינה אחרת משלכם."]],
+        ["עוגיות והדפדפן שלכם", ["הקורס משתמש רק בעוגיות הדרושות לכניסה ולשמירה על החיבור. ההתקדמות שלכם נשמרת גם באחסון של הדפדפן כדי שהקורס יגיב מהר; יציאה מהחשבון מוחקת אותה מאותו דפדפן."]],
+        ["שמירה ומחיקה", ["המידע נשמר כל עוד יש לכם חשבון. כדי למחוק את החשבון ואת ההתקדמות, פנו למי שהזמין אתכם; המחיקה מיידית, אך עותקים עשויים להישאר בגיבויים לזמן מוגבל."]],
+        ["שינויים", ["אם ההודעה הזאת תשתנה באופן מהותי, התאריך שבראש הדף ישתנה איתה."]],
+      ] },
+      terms: { title: "תנאי שימוש", parts: [
+        ["מה זה", ["Italiano A1–B2 הוא קורס איטלקית חינמי שמופעל בהתנדבות, ללא מטרה מסחרית. השימוש בו מהווה הסכמה לתנאים הקצרים האלה."]],
+        ["גישה", ["הקורס מיועד למוזמנים. החשבון שלכם מיועד לכם בלבד; אנא אל תעבירו את קוד ההזמנה הלאה בלי לשאול. הגישה יכולה להישלל בכל עת, למשל במקרה של שימוש לרעה."]],
+        ["ללא אחריות", [
+          "הקורס ניתן כמות שהוא. הוא עשוי לא להיות זמין, להשתנות או להיפסק ללא הודעה, וההתקדמות השמורה עלולה ללכת לאיבוד.",
+          "התוכן האיטלקי והתרגומים נכתבו בעזרת בינה מלאכותית ולא נבדקו במלואם בידי דוברים ילידיים, ולכן ייתכנו טעויות. ההקראה וציוני ההגייה אוטומטיים ועלולים לטעות.",
+          "הקורס מכין לבחינות CILS ו־CELI, אך אינו קשור לגופים שעורכים אותן, אינו מאושר על ידיהם ואינו מבטיח תוצאה כלשהי בבחינה."]],
+        ["שימוש הוגן", ["השתמשו בקורס כדי ללמוד. אל תנסו לשבש אותו, לעקוף את מגבלותיו, להגיע למידע של לומדים אחרים או לפנות אליו באופן אוטומטי."]],
+        ["שימוש חוזר בחומרים", ["תוכן הקורס מופץ ברישיון Creative Commons BY-NC-SA 4.0 והקוד ברישיון PolyForm Noncommercial 1.0.0: מותר לשתף ולעבד אותם למטרות לא מסחריות בהתאם לרישיונות האלה."]],
+        ["אחריות", ["ככל שהחוק מתיר, מפעילי הקורס אינם אחראים לכל נזק שנובע מהשימוש בקורס או מחוסר האפשרות להשתמש בו."]],
+        ["שינויים", ["התנאים עשויים להשתנות; התאריך שבראש הדף מציין את הגרסה העדכנית. המשך השימוש בקורס פירושו שאתם מקבלים אותם."]],
+      ] },
+    },
+  };
+  const $ = (id) => document.getElementById(id);
+  const which = /terms/.test(location.pathname) ? "terms" : "privacy";
+  const asked = new URLSearchParams(location.search).get("lang");
+  const want = (asked ? [asked] : []).concat(navigator.languages || [navigator.language || "en"]).map((l) => String(l).slice(0, 2).toLowerCase().replace("iw", "he"));
+  const lang = want.find((l) => DOCS[l]) || "en", T = DOCS[lang], doc = T[which];
+  const el = (tag, text) => { const x = document.createElement(tag); x.textContent = text; return x; };
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+  document.title = doc.title + " · Italiano A1–B2";
+  $("title").textContent = doc.title;
+  $("updated").textContent = T.updated.replace("{date}", new Date(UPDATED + "T12:00:00Z").toLocaleDateString(lang, { year: "numeric", month: "long", day: "numeric" }));
+  doc.parts.forEach(([head, paras]) => { $("body").append(el("h2", head), ...paras.map((p) => el("p", p))); });
+  for (const code in DOCS) {
+    const a = el(code === lang ? "b" : "a", DOCS[code].name);
+    if (code !== lang) { a.className = "link"; a.href = which + "?lang=" + code; }
+    a.lang = code; $("langs").append(a);
+  }
+  const keep = asked ? "?lang=" + lang : "";
+  $("other").textContent = which === "terms" ? T.privacy_link : T.terms_link;
+  $("other").href = (which === "terms" ? "privacy" : "terms") + keep;
+  $("back").textContent = T.back;
+})();

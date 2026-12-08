@@ -1,0 +1,12 @@
+# Added on a public server (COMPOSE_FILE=compose.yml:compose.tls.yml in .env): nginx also answers on 443 with the
+# certificate in nginx/certs/ (origin.crt and origin.key). tools/deploy.sh creates a self-signed one, which is
+# enough for Cloudflare's "Full" mode; for "Full (strict)" replace the two files with a Cloudflare Origin
+# Certificate and restart nginx.
+services:
+  nginx:
+    ports:
+      - "${BIND:-127.0.0.1}:${HTTPS_PORT:-443}:443"
+    environment:
+      TLS_CONFIG: "listen 443 ssl; ssl_certificate /etc/nginx/certs/origin.crt; ssl_certificate_key /etc/nginx/certs/origin.key; ssl_protocols TLSv1.2 TLSv1.3;"
+    volumes:
+      - ./nginx/certs:/etc/nginx/certs:ro

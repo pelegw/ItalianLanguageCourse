@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+/* Lists every sentence the course can read aloud, with the voice the app would pick for it, as JSON on standard
+   output: [{ "t": "Buongiorno!", "g": "f", "alt": false }, ...]. It runs the real app in a headless browser
+   (needs Playwright, as the tests do) and records what it asks to have spoken, so the list cannot drift from
+   the app: every Listen button on every lesson page is pressed, and every exercise the builders can produce is
+   built. Text made on the spot (tutor replies, corrections) cannot be listed and is synthesised when first used.
+
+     node tools/voice-list.js > voices.json
+     node tools/voice-list.js | docker compose exec -T app node src/prerecord.js */
+"use strict";
+const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
+const { chromium } = require("playwright");
+const ROOT = path.join(__dirname, "..");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+
+(async () => {
+  // the course's own files, served to the browser from this folder
+  const server = http.createServer((req, res) => {
+    const file = path.join(ROOT, path.normalize(decodeURIComponent(req.url.split("?")[0])).replace(/^([/\\]|\.\.)+/, "") || "index.html");
+    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" }); fs.createReadStream(file).pipe(res);
+  });
+  await new Promise((go) => server.listen(0, "127.0.0.1", go));
+  const base = `http://127.0.0.1:${server.address().port}/index.html`;
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    page.on("pageerror", (e) => { throw e; });
+    await page.goto(base); await page.waitForFunction(() => window.ITALIANO && ITALIANO.allUnits && ITALIANO.allUnits().length);
+    const list = await page.evaluate(async () => {
+      const I = ITALIANO, S = I.Speech, seen = new Map();
+      // Pretend the course server's voice is there, and note what would be fetched instead of fetching it.
+      S.remote = { voice: true, listen: false }; S.ttsOff = false;
+      S.sayRemote = (lines) => { for (const l of lines) { const t = String(l.text || "").normalize("NFC").replace(/\s+/g, " ").trim(); if (t) seen.set(l.g + (l.alt ? "2" : "") + "\n" + t, { t, g: l.g, alt: !!l.alt }); } return Promise.resolve(true); };
+      if (!S.useRemote()) throw new Error("the app would not use the course voice; is the voice set to this device only?");
+      const say = (x) => { if (x && (typeof x === "string" || x.length)) S.say(x); };
+      const pause = (ms) => new Promise((go) => setTimeout(go, ms));
+      const blocks = ["", "w", "g", "p1", "d", "dt", "sh", "p2", "r", "wr", "or", "c", "q"];
+      const press = async (hash) => {
+        location.hash = hash; await pause(40);
+        document.querySelectorAll("#main button.say:not(.slow), #main .vcard, #main .hello").forEach((b) => b.click());
+      };
+      for (const u of I.allUnits()) {
+        // every exercise the builders can make from this unit
+        for (const v of u.vocab) { for (const dir of ["it-en", "listen", "en-it"]) { const q = I.Q.vocab(u, v, dir); say(q.audio); say(q.sayAfter); } say(I.Q.translate(u, v).answer); say(v[0]); say(v[2]); }
+        for (const d of u.drills) say(I.Q.drill(u, d).sayAfter);
+        for (const ph of u.phrases) { say(I.Q.dictation(u, ph).audio); say(I.Q.speak(u, ph).it); say(I.Q.build(u, ph).it); }
+        say(I.audioContext(u).lines);
+        // every Listen button on the unit's pages
+        for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
+      }
+      for (const r of ["", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
+      await pause(100);
+      return [...seen.values()];
+    });
+    const chars = list.reduce((n, l) => n + l.t.length, 0), by = {};
+    for (const l of list) by[l.g + (l.alt ? "2" : "")] = (by[l.g + (l.alt ? "2" : "")] || 0) + 1;
+    console.error(`${list.length} sentences, ${chars} characters; by voice: ${JSON.stringify(by)}`);
+    process.stdout.write(JSON.stringify(list));
+  } finally { await browser.close(); server.close(); }
+})().catch((e) => { console.error(e.stack || e); process.exit(1); });
