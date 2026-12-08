@@ -126,14 +126,14 @@
   const levelOf = (u) => u.id.slice(0, 2).toUpperCase();
 
   /* ---------- saved progress ---------- */
-  const K_STATE = "italiano.state.v1", K_SRS = "italiano.srs.v1", K_OWNER = "italiano.owner.v1";
+  const K_STATE = "italiano.state.v1", K_SRS = "italiano.srs.v1", K_OWNER = "italiano.owner.v1", K_BASED = "italiano.based.v1";
   const blank = () => ({ v: 1, t: 0, xp: 0, streak: { last: "", n: 0, best: 0 }, units: {}, tests: {}, days: {}, prefs: { rate: 0.9, voice: "claude", autoSpeak: true } });
   const read = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : def; } catch (e) { return def; } };
   let state = Object.assign(blank(), read(K_STATE, {}));
   state.prefs = Object.assign(blank().prefs, state.prefs || {});
   let srs = Object.assign({ t: 0, c: {} }, read(K_SRS, {}));
 
-  const cloud = { status: "checking", refs: null, ready: { state: false, srs: false }, busy: {}, dirty: {}, timer: {} };
+  const cloud = { status: "checking", refs: null, pull: null, lost: false, ready: { state: false, srs: false }, busy: {}, dirty: {}, timer: {} };
   const listeners = new Set();
   const changed = () => listeners.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
 
@@ -145,7 +145,7 @@
   }
   function wipeLocal() {
     state = blank(); srs = { t: 0, c: {} };
-    try { [K_STATE, K_SRS, K_OWNER].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+    try { [K_STATE, K_SRS, K_OWNER, K_BASED].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
   }
   function pushSoon(which) {
     if (!cloud.refs || !cloud.ready[which]) return;
@@ -153,23 +153,38 @@
     clearTimeout(cloud.timer[which]);
     cloud.timer[which] = setTimeout(() => push(which), 2500);
   }
-  async function push(which) {
-    if (cloud.busy[which] || !cloud.dirty[which]) return;
-    cloud.busy[which] = true; cloud.dirty[which] = false;
-    try { await cloud.refs[which].set(JSON.parse(JSON.stringify(which === "srs" ? srs : state))); setCloud("synced"); }
-    catch (e) {
-      if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted" || e.code === 401)) setCloud("local");
-      else if (e && e.code === 409 && e.data) arrive(which, e.data.current, true); // another device saved something newer
-    }
-    cloud.busy[which] = false;
-    if (cloud.dirty[which]) pushSoon(which);
+  // cloud.busy[which] is the running save (a promise) so a sign-out can wait for it. Resolves false when the save did not
+  // reach the server; the change then stays marked as unsaved and the dot says so. Never rejects, and busy always clears.
+  function push(which) {
+    if (!cloud.refs || cloud.busy[which] || !cloud.dirty[which]) return Promise.resolve(true);
+    cloud.dirty[which] = false;
+    const run = (async () => {
+      let ok = true;
+      try { await cloud.refs[which].set(JSON.parse(JSON.stringify(which === "srs" ? srs : state))); setCloud("synced"); }
+      catch (e) {
+        if (e && e.code === 401) { cloud.lost = true; ok = false; setCloud("local"); } // the session is gone: nothing was stored
+        else if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")) setCloud("local");
+        else if (e && e.code === 409 && e.data) arrive(which, e.data.current, true); // another device saved something newer
+        else { ok = false; setCloud("waiting"); }
+      }
+      if (cloud.dirty[which]) pushSoon(which);
+      if (!ok) cloud.dirty[which] = true;
+      return ok;
+    })().catch(() => { cloud.dirty[which] = true; return false; });
+    cloud.busy[which] = run;
+    run.then(() => { if (cloud.busy[which] === run) cloud.busy[which] = null; }); // after the assignment, so even an instant failure clears it
+    return run;
   }
   function setCloud(s) { if (cloud.status !== s) { cloud.status = s; changed(); } }
 
   // A copy of one saved document has arrived from the account. full: the store answered in full, not from a cache.
+  // On the self-hosted server a browser copy that has never been in step with this account (K_BASED holds the e-mail once both
+  // documents have arrived in full) must not replace what the account has saved, however new its timestamp: it may be a blank copy
+  // stamped "now" by a first save made before the load finished. Whatever such a copy held is dropped, including a language picked meanwhile.
+  const basedOn = () => { try { return !Account.backend || (!!Account.me && localStorage.getItem(K_BASED) === Account.me.email); } catch (e) { return true; } };
   function arrive(which, remote, full) {
-    const local = which === "srs" ? srs : state;
-    if (remote && (remote.t || 0) > (local.t || 0)) {
+    let local = which === "srs" ? srs : state;
+    if (remote && ((remote.t || 0) > (local.t || 0) || !basedOn())) {
       const copy = JSON.parse(JSON.stringify(remote));
       if (which === "srs") srs = Object.assign({ t: 0, c: {} }, copy);
       else { state = Object.assign(blank(), copy); state.prefs = Object.assign(blank().prefs, state.prefs || {}); }
@@ -177,11 +192,15 @@
       changed();
     }
     if (full) {
+      local = which === "srs" ? srs : state;
       const first = !cloud.ready[which];
       cloud.ready[which] = true;
       // Only now is it safe to write: the store has answered in full.
       if (first && (local.t || 0) > ((remote && remote.t) || 0)) pushSoon(which);
-      if (cloud.ready.state && cloud.ready.srs) setCloud("synced");
+      if (cloud.ready.state && cloud.ready.srs) {
+        if (Account.backend && Account.me) try { localStorage.setItem(K_BASED, Account.me.email); } catch (e) { /* ignore */ }
+        setCloud("synced");
+      }
     }
   }
 
@@ -210,20 +229,22 @@
     let owner = null; try { owner = localStorage.getItem(K_OWNER); } catch (e) { /* storage may be off */ }
     if (owner !== me.email) {
       if (owner || state.t || srs.t) { wipeLocal(); changed(); }
-      try { localStorage.setItem(K_OWNER, me.email); } catch (e) { /* ignore */ }
+      try { localStorage.setItem(K_OWNER, me.email); localStorage.removeItem(K_BASED); } catch (e) { /* ignore */ }
     }
     Account.api("GET", "speech/config").then((c) => { Speech.remote = c; changed(); }, () => {});
     const ref = (which) => ({ set: (obj) => Account.api("PUT", "progress/" + which, obj) });
     cloud.refs = { state: ref("state"), srs: ref("srs") };
-    let busy = false;
-    const pull = async () => {
-      if (busy) return;
-      busy = true;
-      try { const r = await Account.api("GET", "progress"); arrive("state", r.state, true); arrive("srs", r.srs, true); }
-      catch (e) { setCloud(e && e.code === 401 ? "local" : cloud.status === "checking" ? "waiting" : cloud.status); }
-      busy = false;
-    };
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) pull(); });
+    let pulling = null;
+    const pull = () => pulling || (pulling = (async () => {
+      try { const r = await Account.api("GET", "progress"); if (cloud.refs) { arrive("state", r.state, true); arrive("srs", r.srs, true); } } // not after sign-out: that would put progress back
+      catch (e) { if (e && e.code === 401) cloud.lost = true; setCloud(e && e.code === 401 ? "local" : cloud.status === "checking" ? "waiting" : cloud.status); }
+      pulling = null;
+    })());
+    cloud.pull = pull;
+    // Back in view or back online: look again, and send whatever a failed save left behind (no retry loop while offline).
+    const again = () => { pull(); for (const which of ["state", "srs"]) if (cloud.dirty[which]) pushSoon(which); };
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) again(); });
+    window.addEventListener("online", again);
     return pull();
   }
 
@@ -247,12 +268,27 @@
     },
     get admin() { return !!Account.me && Account.me.role === "admin"; },
     signIn() { location.href = "login"; },
-    // Saves anything still waiting, then leaves nothing of this learner behind in the browser.
+    // Saves anything still waiting, then leaves nothing of this learner behind in the browser. If the server cannot be reached
+    // the learner stays signed in with their progress intact; resolves whether they left.
     async signOut() {
-      for (const which of ["state", "srs"]) { clearTimeout(cloud.timer[which]); await push(which); }
-      await Account.api("POST", "auth/logout").catch(() => {});
+      cloud.lost = false;
+      const loaded = () => cloud.ready.state && cloud.ready.srs;
+      // Progress that was never fetched is not safe to leave behind: fetch it first, so local changes are compared with it
+      // (the newer copy wins; a newer local copy is then queued for upload below) instead of being wiped unseen.
+      if (cloud.pull && !loaded()) await cloud.pull();
+      let ok = loaded();
+      for (const which of ok ? ["state", "srs"] : []) {
+        clearTimeout(cloud.timer[which]);
+        while (cloud.busy[which]) await cloud.busy[which];
+        if (!(await push(which)) || cloud.dirty[which]) ok = false;
+      }
+      // Session already gone (401): the server stored nothing, so keep the local copy for this learner's next sign-in.
+      if (cloud.lost) { cloud.refs = null; location.href = "login"; return true; }
+      if (ok) ok = await Account.api("POST", "auth/logout").then(() => true, (e) => !!e && e.code === 401); // 2xx or 401 (already out); anything else, stay
+      if (!ok) { toast(I.t("Could not reach the server, so you are still signed in. Your progress on this device is kept.")); return false; }
       cloud.refs = null; wipeLocal();
       location.href = "login";
+      return true;
     },
   };
 

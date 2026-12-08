@@ -37,9 +37,19 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     await p.click('.intro .btn.primary.big'); await p.waitForTimeout(150);
     if (s < 3) await answerAll();
     else { await p.click('text=Show the model answer'); await p.click('text=Partly'); await p.click('text=Next section'); }
+    if (s === 0) { // between sections the exam is still in progress: the header language switch must not throw the scores away
+      await p.waitForTimeout(150);
+      const before = await p.evaluate(() => (document.querySelector('.intro h2') || {}).textContent);
+      await p.selectOption('#top-lang', 'ru'); await p.waitForTimeout(300);
+      const after = await p.evaluate(() => ({ lang: ITALIANO.lang(), h2: (document.querySelector('.intro h2') || {}).textContent, toast: (document.getElementById('toast') || {}).textContent }));
+      if (after.lang !== 'en' || after.h2 !== before || !/Finish or leave/.test(after.toast)) errs.push('language switch between exam sections must be refused: ' + JSON.stringify(after) + ' vs ' + before);
+    }
   }
   await p.waitForTimeout(200);
   console.log('exam:', JSON.stringify(await p.evaluate(() => (document.querySelector('.result') || {}).innerText)));
+  await p.selectOption('#top-lang', 'ru'); await p.waitForTimeout(300); // the finished exam is not in progress
+  if ((await p.evaluate(() => ITALIANO.lang())) !== 'ru') errs.push('language switch after the exam should work');
+  await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(300);
   await p.goto(base + '#review'); await p.waitForTimeout(200);
   await p.click('.card .btn.primary'); await p.waitForTimeout(200);
   await p.click('text=Show answer'); await p.screenshot({ path: OUT + 'flash.png' }); await p.click('text=Good');

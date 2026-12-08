@@ -52,6 +52,9 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   Azure (four voices, scored and free speaking check) were also tried by hand against the real services on 2026-12-08.
 - In a scored speaking check Azure's "heard" text leans towards the expected sentence, and a wrong short word
   can still score well, so the drill is lenient about single-word substitutions.
+- Sync is whole-document, newest wins. A browser that has never been in step with an account cannot overwrite it
+  (marker `italiano.based.v1`), but a device that was in step long ago and saves before its first load finishes
+  can still replace newer server progress. A change made during sign-out's own requests is dropped.
 - The Russian and Hebrew packs were translated by Claude without native-speaker review. Known unevenness in
   Hebrew: personal names are in Latin script in some units and Hebrew script in others.
 - Self-hosted copy: accounts and sync exist; the tutor does not yet (planned: a proxy to

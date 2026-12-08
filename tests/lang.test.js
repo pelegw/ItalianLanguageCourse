@@ -20,12 +20,19 @@ const OUT = (process.env.OUT || path.join(__dirname, 'out')) + '/'; fs.mkdirSync
   let s = await state();
   if (s.lang !== 'en' || s.dir !== 'ltr') errs.push('English should be the default: ' + JSON.stringify(s));
   if (s.packs !== 'en,ru,he') errs.push('expected packs en,ru,he, got ' + s.packs);
+  const topLang = () => p.evaluate(() => { const e = document.getElementById('top-lang'); return e && { value: e.value, opts: [...e.options].map((o) => o.value).join(), label: e.getAttribute('aria-label') }; });
+  const tl = await topLang();
+  if (!tl || tl.value !== 'en' || tl.opts !== 'en,ru,he' || !tl.label) errs.push('header language control missing or wrong: ' + JSON.stringify(tl));
+  if (await p.$('#top-signout')) errs.push('sign-out must not appear without accounts');
 
   for (const [code, script, dir] of [['ru', /[Ѐ-ӿ]/, 'ltr'], ['he', /[֐-׿]/, 'rtl']]) {
     await p.goto(base + '#options'); await p.waitForTimeout(200);
     await p.selectOption('#opt-lang', code); await p.waitForTimeout(300);
     s = await state();
     if (s.lang !== code || s.dir !== dir) errs.push(code + ': language or direction not applied: ' + JSON.stringify(s));
+    const tl2 = await topLang();
+    if (!tl2 || tl2.value !== code) errs.push(code + ': header language control out of step: ' + JSON.stringify(tl2));
+    if (!script.test(await p.evaluate(() => ITALIANO.t('Sign out?')))) errs.push(code + ': "Sign out?" is not translated');
     if (!script.test(s.nav) || !/Percorso/.test(s.nav)) errs.push(code + ': header should show translated labels next to the Italian ones: ' + s.nav);
     // every unit: the translated copy keeps the Italian and replaces the explanations
     const cov = await p.evaluate((re) => {
@@ -56,6 +63,59 @@ const OUT = (process.env.OUT || path.join(__dirname, 'out')) + '/'; fs.mkdirSync
     const overflow = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 2) errs.push(code + ': page overflows sideways by ' + overflow + 'px');
   }
+  // the header control will not throw away a running round or typed text
+  await p.goto(base + '#options'); await p.waitForTimeout(200); await p.selectOption('#opt-lang', 'en'); await p.waitForTimeout(200);
+  await p.goto(base + '#a1-01-p1'); await p.waitForTimeout(200);
+  await p.click('.intro .btn.primary'); await p.waitForSelector('.stage .q');
+  await p.selectOption('#top-lang', 'ru'); await p.waitForTimeout(300);
+  if ((await state()).lang !== 'en' || !(await p.$('.stage .q')) || !/Finish or leave/.test(await p.textContent('#toast')) || (await p.inputValue('#top-lang')) !== 'en') errs.push('header language switch must refuse during a live round');
+  await p.goto(base + '#a1-01-wr'); await p.waitForTimeout(200);
+  await p.fill('textarea', 'Ciao a tutti');
+  await p.selectOption('#top-lang', 'ru'); await p.waitForTimeout(300);
+  if ((await state()).lang !== 'en' || (await p.inputValue('textarea')) !== 'Ciao a tutti') errs.push('header language switch must refuse while text is typed');
+  // ...but a round that was left, a fresh tutor and a finished round are not in progress
+  await p.evaluate(() => ITALIANO.Store.mark('a1-01', { w: 1 })); // a started week, so the Review menu offers mixed practice
+  await p.goto(base + '#review'); await p.waitForTimeout(300);
+  await p.click('text=Start mixed practice'); await p.waitForSelector('.stage .q'); await p.click('.rtop .icon-btn'); await p.waitForTimeout(300); // X returns to the menu without navigating
+  await p.selectOption('#top-lang', 'ru'); await p.waitForTimeout(300);
+  if ((await state()).lang !== 'ru') errs.push('header language switch should work after leaving a mixed round with X');
+  await p.goto(base + '#tutor'); await p.waitForTimeout(300);
+  await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(300);
+  if ((await state()).lang !== 'en') errs.push('header language switch should work on a fresh tutor tab');
+  const busy = await p.evaluate(() => { const d = document.createElement('div'), r = ITALIANO.run(d, [], {}), r2 = ITALIANO.run(document.createElement('div'), [{ type: 'choice', ask: 'a', prompt: 'b', options: [{ label: 'x' }, { label: 'y' }], answer: 0 }], {}); const mid = r2.busy; r2.stop(); return [r.busy, mid, r2.busy]; });
+  if (busy.join() !== 'false,true,false') errs.push('a round is busy only while it is running: ' + busy);
+  // switching from the header, in the middle of a lesson page
+  await p.goto(base + '#a1-01-g'); await p.waitForTimeout(200);
+  await p.evaluate(() => { window.__builds = 0; new MutationObserver((rs) => { window.__builds += rs.filter((r) => r.addedNodes.length).length; }).observe(document.getElementById('main'), { childList: true }); });
+  await p.selectOption('#top-lang', 'he'); await p.waitForTimeout(300);
+  if ((await p.evaluate(() => window.__builds)) !== 1) errs.push('a language switch should rebuild the screen once, not ' + (await p.evaluate(() => window.__builds)));
+  s = await state();
+  if (s.lang !== 'he' || s.dir !== 'rtl' || !/[֐-׿]/.test(await p.textContent('#main')) || !/#a1-01-g$/.test(p.url())) errs.push('header switch to Hebrew failed: ' + JSON.stringify(s) + ' ' + p.url());
+  await p.goto(base + '#options'); await p.waitForTimeout(200);
+  if ((await p.inputValue('#opt-lang')) !== 'he') errs.push('Options does not follow the header language');
+  await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(300);
+  if ((await p.inputValue('#opt-lang')) !== 'en') errs.push('Options does not follow the header switching back');
+  // phone width: brand and stats share row one, tabs sit below, nothing runs off the side
+  for (const code of ['en', 'ru', 'he']) {
+    await p.setViewportSize({ width: 360, height: 740 });
+    await p.selectOption('#top-lang', code); await p.waitForTimeout(300);
+    for (const r of ['', 'a1-01', 'a1-01-g', 'options']) {
+      await p.goto(base + '#' + r); await p.waitForTimeout(200);
+      const m = await p.evaluate(() => {
+        const box = (q) => document.querySelector(q).getBoundingClientRect(), W = window.innerWidth;
+        return { over: document.documentElement.scrollWidth - W, rows: [box('.brand').top, box('.stats').top, box('.tabs').top], bottoms: [box('.brand').bottom, box('.stats').bottom], out: [...document.querySelectorAll('#top, #top *')].filter((e) => e.getBoundingClientRect().right > W + 0.5 || e.getBoundingClientRect().left < -0.5).map((e) => e.tagName + '.' + e.className + ':' + e.textContent.slice(0, 14)).join(' | ') };
+      });
+      if (m.over > 2) errs.push('360px ' + code + ' #' + r + ': overflows sideways by ' + m.over + 'px');
+      if (Math.abs(m.rows[0] - m.rows[1]) > 20 || m.rows[2] < Math.max(...m.bottoms) - 1) errs.push('360px ' + code + ' #' + r + ': header rows wrong ' + JSON.stringify(m.rows));
+      if (m.out) errs.push('360px ' + code + ' #' + r + ': header item outside the screen: ' + m.out);
+      if (r === '') await p.screenshot({ path: OUT + 'home-360-' + code + '.png' });
+    }
+  }
+  await p.setViewportSize({ width: 402, height: 740 });
+  await p.selectOption('#top-lang', 'ru'); await p.waitForTimeout(300);
+  const o402 = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  if (o402 > 2) errs.push('402px ru: header overflows sideways by ' + o402 + 'px');
+  await p.setViewportSize({ width: 1200, height: 900 });
   await p.goto(base + '#options'); await p.waitForTimeout(200);
   await p.selectOption('#opt-lang', 'en'); await p.waitForTimeout(200);
   s = await state();

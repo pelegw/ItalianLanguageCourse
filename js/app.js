@@ -36,14 +36,49 @@
   /* i18n:start */
   const NAV = [["path", "Percorso", "Course"], ["review", "Ripasso", "Review"], ["tutor", "Tutor", "Tutor"], ["listen", "Ascolto", "Listening"], ["speak", "Parlato", "Speaking"]];
   /* i18n:end */
+  const setLang = (code) => { render.lang = code; Store.setPref("lang", code); I.applyLanguage(); render(); };
+  // Switching rebuilds the screen, which would throw away a running round, a started conversation or half-typed text, so those wait.
+  const unsaved = () => !!(live && live.busy) || [...main().querySelectorAll("textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button])")].some((x) => x.value.trim());
+  let asking = 0, askedAt = 0, leaving = false; // asking: timer while the header button shows "Sign out?"
+  const calm = () => { clearTimeout(asking); asking = 0; };
+  async function leave() {
+    if (leaving) return;
+    leaving = true; header();
+    let left = false;
+    try { left = await Account.signOut(); } finally { if (!left) { leaving = false; header(); } }
+  }
+  function langTool() {
+    const label = t("Interface and lesson language");
+    return h("span.tool.top-lang", { title: label }, icon("globe"), h("span", { "aria-hidden": "true" }, I.lang().toUpperCase()),
+      h("select", { id: "top-lang", "aria-label": label, autocomplete: "off",
+        onchange: (e) => { if (unsaved()) { e.target.value = I.lang(); I.toast(t("Finish or leave this activity before changing the language.")); } else setLang(e.target.value); } },
+      I.languages().map((l) => h("option", { value: l.code, lang: l.code, selected: l.code === I.lang() }, l.name))));
+  }
+  // Signing out wipes this browser's copy of progress, so the first press only asks; the 400 ms guard stops a double-tap from confirming.
+  function signOutTool() {
+    if (!Account.backend || (!Account.me && Store.cloud !== "checking")) return null;
+    const label = asking ? t("Sign out?") : t("Sign out");
+    return h("button.tool.top-out" + (asking ? ".sure" : ""), { type: "button", id: "top-signout", title: label, "aria-label": label, disabled: leaving || !Account.me,
+      onkeydown: (e) => { if (e.repeat) e.preventDefault(); }, // a held Enter must not confirm
+      onclick: () => {
+        if (asking) { if (Date.now() - askedAt < 400) return; calm(); leave(); return; }
+        askedAt = Date.now(); asking = setTimeout(() => { asking = 0; header(); }, 6000); header();
+      } }, icon("out"), h("span.lbl", h("span.l-calm", t("Sign out")), h("span.l-ask", t("Sign out?"))));
+  }
   function header(active) {
-    const top = document.getElementById("top");
+    active = active || main().dataset.view || "path";
+    I.applyLanguage(); // progress arriving from another device can change the language
+    const top = document.getElementById("top"), tabbable = () => [...top.querySelectorAll("a,button,select")], at = tabbable().indexOf(document.activeElement);
     const sync = { synced: t("Saved to your account"), local: t("Saved on this device only"), checking: t("Connecting…"), waiting: t("Can't reach your saved progress yet") }[Store.cloud];
+    const out = signOutTool();
+    if (!out) calm();
     clear(top).append(
       link("path", ".brand", h("span.it", "Italiano"), h("small", "A1 → B2")),
       h("nav.tabs", { "aria-label": t("Sections") }, NAV.map(([id, it, en]) => link(id, active === id ? ".on" : "", h("span.it", it), h("small", t(en))))),
-      h("div.stats", h("span.stat", { title: t("Days in a row") }, h("b", String(Store.streak())), " ", t("day streak")), h("span.stat", h("b", String(Store.s.xp)), " XP"),
-        link("options", ".stat.opt-link" + (active === "options" ? ".on" : ""), { title: sync }, h("i.dot." + Store.cloud), t("Options"))));
+      h("div.stats" + (out ? ".has-out" : "") + (asking ? ".asking" : ""), h("span.stat", { title: t("Days in a row") }, h("b", String(Store.streak())), " ", t("day streak")), h("span.stat", h("b", String(Store.s.xp)), " XP"), langTool(),
+        link("options", ".stat.opt-link" + (active === "options" ? ".on" : ""), { title: sync }, h("i.dot." + Store.cloud), t("Options")),
+        asking ? h("span.ask-q", { "aria-hidden": "true" }, t("Sign out?")) : null, out));
+    const again = at >= 0 && tabbable()[at]; if (again) again.focus({ preventScroll: true });
   }
 
   /* ---------- home: the whole course ---------- */
@@ -197,12 +232,15 @@
     const SECT = [["a", "Ascolto", "Listening"], ["l", "Comprensione della lettura", "Reading"], ["s", "Analisi delle strutture", "Grammar and vocabulary"], ["w", "Produzione scritta", "Writing"], ["o", "Produzione orale", "Speaking"]];
     /* i18n:end */
     const scores = {};
+    let inner = null; // the running section's round; the exam itself is what counts as in progress, so a switch cannot discard earlier scores
+    const exam = { get busy() { return true; }, stop() { inner && inner.stop(); } };
     const table = (sc) => h("table.gt.exam-table", SECT.filter(([k]) => sc[k] != null).map(([k, it, en]) => h("tr" + (sc[k] >= 11 ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", sc[k] + " / 20"))));
     function stage(i) {
       if (i >= SECT.length) return finish();
+      live = exam;
       const [k, it, en] = SECT[i];
       const next = (score) => { if (score != null) scores[k] = score; stage(i + 1); };
-      const quiz = (items) => { live = I.run(host, items, { quiet: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
+      const quiz = (items) => { inner = I.run(host, items, { quiet: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
       const start = () => {
         if (k === "a") quiz(pick(units, 2).flatMap((u) => I.Rounds.listening(u)));
         else if (k === "l") quiz(pick(units.filter((u) => u.reading), 2).flatMap((u) => I.Rounds.reading(u)));
@@ -219,6 +257,7 @@
         h("button.btn.primary.big", { type: "button", onclick: start }, t("Start section"), icon("next"))));
     }
     function finish() {
+      live = null;
       const pass = Object.values(scores).every((s) => s >= 11);
       Store.s.tests[Lv] = { t: Date.now(), s: scores, pass }; Store.addXP(100);
       clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? "Esame superato!" : "Non ancora."), table(scores),
@@ -346,7 +385,7 @@
     if (!me) return h("div.field", h("span", t("Account")), h("p.muted", t("You are signed out.")), h("div.row", h("button.btn.ghost", { type: "button", id: "opt-signin", onclick: () => Account.signIn() }, t("Sign in"))));
     return h("div.field", h("span", t("Account")), h("p.muted", { id: "opt-account" }, t("Signed in as {who}", { who: me.name ? me.name + " (" + me.email + ")" : me.email })),
       h("div.row.wrap", me.role === "admin" && link("people", ".btn.ghost", { id: "opt-people" }, t("People and access")),
-        h("button.btn.ghost", { type: "button", id: "opt-signout", onclick: () => Account.signOut() }, t("Sign out"))),
+        h("button.btn.ghost", { type: "button", id: "opt-signout", onclick: leave }, t("Sign out"))),
       h("div.row.wrap", ["privacy", "terms"].map((page) => h("a.link", { href: page + "?lang=" + I.lang(), target: "_blank", rel: "noopener" }, page === "privacy" ? t("Privacy") : t("Terms of use")))));
   }
 
@@ -389,7 +428,7 @@
     const rateOut = h("output", { for: "opt-rate" }, Math.round(p.rate * 100) + "%");
     return h("div.block-page", h("header.block-head", h("div.eyebrow", t("Options")), h("h1.it", "Opzioni")),
       h("div.block-body.options",
-        h("label.field", h("span", t("Interface and lesson language")), sel("opt-lang", I.languages().map((l) => [l.code, l.name]), I.lang(), (v) => { Store.setPref("lang", v); I.applyLanguage(); render(); }),
+        h("label.field", h("span", t("Interface and lesson language")), sel("opt-lang", I.languages().map((l) => [l.code, l.name]), I.lang(), setLang),
           h("small.muted", t("More languages can be added as language packs."))),
         h("label.field", h("span", t("The tutor explains in")), sel("opt-explain", I.tutorLanguages().map((l) => [l.code, l.name]), I.explainCode(), (v) => Store.setPref("explain", v)),
           h("small.muted", t("Corrections, grammar answers and feedback from the tutor use this language."))),
@@ -405,7 +444,7 @@
 
   /* ---------- router ---------- */
   function render() {
-    stopLive();
+    stopLive(); calm(); render.lang = I.lang(); // before building: building may save, which must not re-enter
     const hash = (location.hash || "").replace(/^#/, "");
     let m, view, active = "path";
     if ((m = hash.match(/^(a1|a2|b1|b2)-(\d\d)(?:-([a-z0-9]+))?$/)) && I.unitById(m[1] + "-" + m[2])) {
@@ -433,6 +472,7 @@
     Store.onChange(() => {
       const hash = (location.hash || "").replace(/^#/, "");
       header(document.getElementById("main").dataset.view || "path");
+      if (render.lang && I.lang() !== render.lang && !unsaved()) return render(); // the saved language arrived from another device
       // Progress arriving from another device: refresh the course overview if that is what is on screen.
       if (Store.cloud !== lastCloud) { lastCloud = Store.cloud; if (hash === "" || hash === "path") render(); }
       const who = Account.me ? Account.me.email + Account.me.role : "";

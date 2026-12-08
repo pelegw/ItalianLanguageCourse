@@ -101,7 +101,7 @@ function client() {
   p.setDefaultTimeout(15000);
   const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; require('fs').mkdirSync(OUT, { recursive: true });
   p.on('console', (m) => { // ERR_NETWORK_CHANGED is this machine's network (Docker creating or removing interfaces), not the app.
-    if (m.type() === 'error' && !/40[13]|409|ERR_NETWORK_CHANGED/.test(m.text())) errs.push('console: ' + m.text() + ' @ ' + (m.location().url || '')); });
+    if (m.type() === 'error' && !/40[13]|409|ERR_NETWORK_CHANGED|ERR_FAILED/.test(m.text())) errs.push('console: ' + m.text() + ' @ ' + (m.location().url || '')); });
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
   await p.goto(BASE + '/');
   ok(/\/login$/.test(p.url()), 'browser is sent to the sign-in page: ' + p.url());
@@ -120,6 +120,68 @@ function client() {
   await p.waitForSelector('.home');
   await p.waitForSelector('.dot.synced');
   ok((await p.evaluate(() => ITALIANO.Store.s.xp)) === 50, 'progress saved on the server arrives in the page');
+  // header: language and sign-out reachable from every screen, and the header stays tidy in every language and width
+  const headerShape = () => p.evaluate(() => {
+    const box = (q) => document.querySelector(q).getBoundingClientRect(), W = window.innerWidth, [b, s, t] = ['.brand', '.stats', '.tabs'].map(box);
+    const kids = [...document.getElementById('top').children, ...document.querySelector('.stats').children].map((e) => e.getBoundingClientRect());
+    return { over: document.documentElement.scrollWidth - W, brandStats: Math.abs(b.top - s.top) < 20, tabsBelow: t.top >= Math.max(b.bottom, s.bottom) - 1, oneRow: Math.abs(b.top - t.top) < 20 && Math.abs(s.top - t.top) < 20, out: kids.some((k) => k.left < -0.5 || k.right > W + 0.5) };
+  });
+  const tidy = async (what, narrow) => {
+    const m = await headerShape();
+    ok(m.over <= 2 && !m.out, what + ': header overflows ' + JSON.stringify(m));
+    ok(narrow ? m.brandStats && m.tabsBelow : m.oneRow, what + ': header rows wrong ' + JSON.stringify(m));
+  };
+  ok(await p.isVisible('#top-signout') && await p.isEnabled('#top-signout'), 'signed in: header sign-out is visible and enabled');
+  // a held Enter and a fast double click only arm; nothing is sent to the server
+  let logouts = 0; const countLogout = (rq) => { if (/auth\/logout/.test(rq.url())) logouts++; }; p.on('request', countLogout);
+  await p.focus('#top-signout'); await p.keyboard.down('Enter'); await p.waitForSelector('#top-signout.sure'); await p.waitForTimeout(600);
+  await p.keyboard.down('Enter'); await p.keyboard.down('Enter'); await p.waitForTimeout(300); await p.keyboard.up('Enter');
+  ok(!/\/login$/.test(p.url()) && logouts === 0 && await p.isVisible('#top-signout.sure'), 'a held Enter only arms sign-out');
+  await p.evaluate(() => { location.hash = 'listen'; }); await p.waitForTimeout(300);
+  await p.dblclick('#top-signout'); await p.waitForTimeout(700);
+  ok(!/\/login$/.test(p.url()) && logouts === 0 && await p.isVisible('#top-signout.sure'), 'a fast double click only arms sign-out');
+  p.off('request', countLogout);
+  await p.evaluate(() => { location.hash = 'review'; }); await p.waitForTimeout(300);
+  await p.selectOption('#top-lang', 'ru'); await p.waitForTimeout(300);
+  await tidy('1200px ru', false);
+  await p.screenshot({ path: OUT + 'home-1200-ru-signedin.png', clip: { x: 0, y: 0, width: 1200, height: 100 } });
+  const box = (q) => p.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: document.getElementById('top').getBoundingClientRect().height }; }, q);
+  const meets = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+  for (const code of ['en', 'ru', 'he']) {
+    await p.setViewportSize({ width: 900, height: 800 });
+    await p.selectOption('#top-lang', code); await p.waitForTimeout(300);
+    const calm900 = await box('#top-signout'); await p.click('#top-signout'); await p.waitForSelector('#top-signout.sure');
+    const armed900 = await box('#top-signout');
+    ok(calm900.h === armed900.h && Math.abs(calm900.w - armed900.w) < 1, '900px ' + code + ': arming changes the header (' + calm900.h + 'x' + calm900.w + ' -> ' + armed900.h + 'x' + armed900.w + ')');
+    await p.evaluate(() => { location.hash = location.hash === '#review' ? 'listen' : 'review'; }); await p.waitForTimeout(300);
+    await p.setViewportSize({ width: 360, height: 740 });
+    await tidy('360px ' + code, true);
+    await p.screenshot({ path: OUT + 'hdr-360-' + code + '-calm.png', clip: { x: 0, y: 0, width: 360, height: 110 } });
+    const opt = await box('.opt-link'), before = await box('#top-signout');
+    await p.click('#top-signout'); await p.waitForSelector('#top-signout.sure');
+    await tidy('360px ' + code + ' asking', true);
+    const armed = await box('#top-signout');
+    ok(!meets(armed, opt), '360px ' + code + ': the armed button covers where Options was');
+    ok(Math.abs(armed.l - before.l) < 1 && Math.abs(armed.r - before.r) < 1, '360px ' + code + ': the armed button moved (' + before.l + ' -> ' + armed.l + ')');
+    await p.screenshot({ path: OUT + 'hdr-360-' + code + '-armed.png', clip: { x: 0, y: 0, width: 360, height: 110 } });
+    await p.evaluate(() => { location.hash = location.hash === '#review' ? 'listen' : 'review'; }); await p.waitForTimeout(300);
+    ok(!(await p.$('#top-signout.sure')), code + ': navigating disarms the sign-out button');
+  }
+  // the widest header there is: five-digit XP, a year of streak, in every language, signed in
+  await p.setViewportSize({ width: 1200, height: 900 });
+  const mine = await p.evaluate(() => ({ xp: ITALIANO.Store.s.xp, streak: ITALIANO.Store.s.streak }));
+  for (const code of ['en', 'ru', 'he']) {
+    await p.selectOption('#top-lang', code); await p.waitForTimeout(300);
+    await p.evaluate(() => { const S = ITALIANO.Store.s; S.xp = 99999; S.streak = { last: new Date().toISOString().slice(0, 10), n: 365, best: 365 }; location.hash = location.hash === '#review' ? 'listen' : 'review'; }); // in memory only: nothing is saved
+    await p.waitForTimeout(300);
+    await tidy('1200px ' + code + ' xp 99999 streak 365', false);
+    const slack = await p.evaluate(() => { const top = document.getElementById('top'), cs = getComputedStyle(top), w = (q) => document.querySelector(q).getBoundingClientRect().width; return top.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - w('.brand') - w('.tabs') - w('.stats') - 2 * parseFloat(cs.columnGap); });
+    ok(slack >= 25, '1200px ' + code + ' xp 99999 streak 365: the header has only ' + Math.round(slack) + 'px to spare');
+    if (code === 'ru') await p.screenshot({ path: OUT + 'home-1200-ru-wide.png', clip: { x: 0, y: 0, width: 1200, height: 100 } });
+    await p.evaluate((m) => { ITALIANO.Store.s.xp = m.xp; ITALIANO.Store.s.streak = m.streak; }, mine);
+  }
+  await p.setViewportSize({ width: 1200, height: 900 });
+  await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(300);
   await p.evaluate(() => ITALIANO.Store.addXP(7));
   await p.waitForTimeout(4000);
   await ada.dev('ada@example.com');
@@ -129,7 +191,22 @@ function client() {
   ok(!(await p.$('#opt-people')), 'a learner sees no people link');
   await p.goto(BASE + '/#people'); await p.waitForTimeout(300);
   ok(!(await p.$('.people')), 'a learner cannot open the people screen');
-  await p.goto(BASE + '/#options'); await p.click('#opt-signout'); await p.waitForURL(/\/login$/);
+  // signing out with the server out of reach keeps the learner signed in with their progress
+  await p.goto(BASE + '/#review'); await p.waitForSelector('.dot.synced');
+  const xpBefore = await p.evaluate(() => ITALIANO.Store.s.xp);
+  await p.evaluate(() => ITALIANO.Store.addXP(11));
+  await p.route('**/api/**', (rt) => rt.abort());
+  await p.click('#top-signout'); await p.waitForSelector('#top-signout.sure'); await p.waitForTimeout(500); await p.click('#top-signout');
+  await p.waitForFunction(() => /still signed in/.test((document.getElementById('toast') || {}).textContent || ''));
+  ok(!/\/login$/.test(p.url()) && await p.isEnabled('#top-signout'), 'a failed sign-out leaves the learner on the page with a working button');
+  ok((await p.evaluate(() => ITALIANO.Store.s.xp)) === xpBefore + 11 && (await p.evaluate(() => JSON.parse(localStorage.getItem(Object.keys(localStorage).find((k) => /state/.test(k)) || '') || '{}').xp)) === xpBefore + 11, 'a failed sign-out keeps the progress on this device');
+  await p.unroute('**/api/**');
+  // sign out from the header: the first press only asks, the second leaves; and the sign-in gate is back
+  await p.goto(BASE + '/#review'); await p.click('#top-signout'); await p.waitForSelector('#top-signout.sure');
+  ok(!/\/login$/.test(p.url()), 'the first press on header sign-out does not leave');
+  await p.waitForTimeout(500); await p.click('#top-signout'); await p.waitForURL(/\/login$/);
+  await p.goto(BASE + '/'); await p.waitForURL(/\/login$/);
+  ok((await ada('GET', '/api/progress')).data.state.xp === xpBefore + 11, 'progress made while the server was out of reach is saved by the later sign-out');
   // the admin blocks someone from the people screen
   await p.fill('#dev-email', 'boss@example.com'); await p.click('#dev button');
   await p.waitForSelector('.home');
@@ -166,6 +243,104 @@ function client() {
   const gina2 = client();
   ok((await google(gina2, { email: 'gina@example.com', name: 'Gina Verdi' })) === '/', 'next time Google alone is enough');
   ok((await gina2('GET', '/api/me')).data.email === 'gina@example.com', 'and it is the same account');
+  // a learner whose saved language is Hebrew gets the right-to-left page on a fresh browser, without a reload
+  ok((await gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 1, units: {}, prefs: { lang: 'he' } })).status === 200, 'save a Hebrew preference');
+  const ctx2 = await b.newContext({ viewport: { width: 1200, height: 900 } }), p2 = await ctx2.newPage(); p2.setDefaultTimeout(15000);
+  await p2.goto(BASE + '/login'); await p2.fill('#dev-email', 'gina@example.com'); await p2.click('#dev button');
+  await p2.waitForSelector('.dot.synced'); await p2.waitForTimeout(300);
+  ok(await p2.evaluate(() => document.documentElement.dir === 'rtl' && document.documentElement.lang === 'he'), 'a stored Hebrew preference sets lang and dir without a reload');
+  // the saved language arrives on a screen other than the home page: the whole page follows, not just the header
+  await gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 1, units: {}, prefs: { lang: 'en' } });
+  await p2.goto(BASE + '/#options'); await p2.reload();
+  await p2.waitForFunction(() => (document.getElementById('opt-lang') || {}).value === 'en' && document.documentElement.dir === 'ltr');
+  ok((await p2.textContent('.block-head .eyebrow')) === 'Options', 'a saved language arriving on Options turns the whole page, not only the header');
+  await ctx2.close();
+  // ---- signing out never wipes progress the server has not stored ----
+  const serverXp = async () => (await gina2('GET', '/api/progress')).data.state.xp;
+  const signInGina = async () => {
+    const c = await b.newContext({ viewport: { width: 1200, height: 900 } }), pg = await c.newPage(); pg.setDefaultTimeout(15000);
+    pg.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+    await pg.goto(BASE + '/login'); await pg.fill('#dev-email', 'gina@example.com'); await pg.click('#dev button');
+    await pg.waitForSelector('.dot.synced'); await pg.waitForSelector('#top-signout:not([disabled])');
+    return { c, pg };
+  };
+  const tryOut = async (pg) => {
+    await pg.click('#top-signout'); await pg.waitForSelector('#top-signout.sure'); await pg.waitForTimeout(500); await pg.click('#top-signout');
+    await Promise.race([pg.waitForURL(/\/login$/, { timeout: 14000 }), pg.waitForSelector('#toast.on', { timeout: 14000 })]).catch(() => {});
+    await pg.waitForTimeout(300);
+    return /\/login$/.test(pg.url());
+  };
+  const localXp = (pg) => pg.evaluate(() => ITALIANO.Store.s.xp);
+  const slow = (ms, status) => async (rt) => { if (rt.request().method() !== 'PUT') return rt.continue(); await new Promise((r) => setTimeout(r, ms)); return status ? rt.fulfill({ status, contentType: 'application/json', body: '{}' }) : rt.continue(); };
+  let g = await signInGina(), base = await serverXp();
+  // a: a save is in flight and then fails
+  await g.pg.route('**/api/progress/state', slow(2500, 500));
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(5)); await g.pg.waitForTimeout(2900);
+  ok(!(await tryOut(g.pg)) && (await localXp(g.pg)) === base + 5, 'sign-out while a save is failing stays signed in with the progress kept');
+  await g.pg.unroute('**/api/progress/state'); await g.pg.waitForSelector('#toast:not(.on)');
+  ok((await tryOut(g.pg)) && (await serverXp()) === base + 5, 'after the failed save, the next sign-out uploads it first: ' + (await serverXp()) + ' vs ' + (base + 5));
+  await g.c.close();
+  // b: a newer change is made while a slow save is running
+  g = await signInGina(); base = await serverXp();
+  await g.pg.route('**/api/progress/state', slow(2500));
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(5)); await g.pg.waitForTimeout(2900);
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(7));
+  ok((await tryOut(g.pg)) && (await serverXp()) === base + 12, 'sign-out during a slow save also uploads the newer change: ' + (await serverXp()) + ' vs ' + (base + 12));
+  await g.c.close();
+  // c: saved progress could not be loaded when the page opened
+  g = await signInGina(); base = await serverXp();
+  await g.pg.route('**/api/progress', (rt) => rt.fulfill({ status: 500, contentType: 'application/json', body: '{}' }));
+  await g.pg.reload(); await g.pg.waitForSelector('.dot.waiting'); await g.pg.waitForSelector('#top-signout:not([disabled])');
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(5));
+  ok(!(await tryOut(g.pg)) && (await localXp(g.pg)) === base + 5, 'sign-out when progress never loaded stays signed in with the progress kept');
+  await g.pg.unroute('**/api/progress'); await g.pg.waitForSelector('#toast:not(.on)');
+  ok((await tryOut(g.pg)) && (await serverXp()) === base + 5, 'once the server answers, the sign-out loads, uploads, then leaves: ' + (await serverXp()) + ' vs ' + (base + 5));
+  await g.c.close();
+  // ---- a browser copy that was never in step with the account must not replace its saved history ----
+  const history = () => gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 500, units: { 'a1-01': { done: 1 } }, prefs: { lang: 'en' } });
+  const intact = async (what) => { const s = (await gina2('GET', '/api/progress')).data.state; ok(s.xp === 500 && s.units['a1-01'] && s.units['a1-01'].done, what + ': the account keeps its history, has ' + JSON.stringify({ xp: s.xp, units: Object.keys(s.units) })); };
+  const blankGina = async (route) => { // a fresh browser, signed in, with the first load of saved progress held up or failing
+    const c = await b.newContext({ viewport: { width: 1200, height: 900 } }), pg = await c.newPage(); pg.setDefaultTimeout(15000);
+    pg.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+    await pg.route('**/api/progress', route);
+    await pg.goto(BASE + '/login'); await pg.fill('#dev-email', 'gina@example.com'); await pg.click('#dev button');
+    await pg.waitForSelector('.home'); await pg.waitForSelector('#top-signout:not([disabled])');
+    return { c, pg };
+  };
+  const fail = (rt) => rt.fulfill({ status: 500, contentType: 'application/json', body: '{}' });
+  // first load fails, work is done, the server comes back: sign-out
+  await history();
+  g = await blankGina(fail); await g.pg.waitForSelector('.dot.waiting');
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(5));
+  ok(!(await tryOut(g.pg)), 'blank browser, first load failed: sign-out stays while the server is out of reach');
+  await g.pg.unroute('**/api/progress'); await g.pg.waitForSelector('#toast:not(.on)');
+  await tryOut(g.pg); await intact('blank browser, sign-out after a failed first load');
+  await g.c.close();
+  // the same, recovered by the browser coming back online
+  await history();
+  g = await blankGina(fail); await g.pg.waitForSelector('.dot.waiting');
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(5));
+  await g.pg.unroute('**/api/progress'); await g.pg.evaluate(() => window.dispatchEvent(new Event('online')));
+  await g.pg.waitForSelector('.dot.synced'); await g.pg.waitForTimeout(3500);
+  await intact('blank browser, recovery by the online event');
+  ok((await localXp(g.pg)) === 500, 'the blank browser takes the account copy: ' + await localXp(g.pg));
+  await g.c.close();
+  // a language picked while the first load is still running (the pick is lost: it lives in the document that is replaced)
+  await history();
+  g = await blankGina(async (rt) => { await new Promise((r) => setTimeout(r, 2500)); return rt.continue(); });
+  await g.pg.selectOption('#top-lang', 'ru');
+  await g.pg.waitForSelector('.dot.synced'); await g.pg.waitForTimeout(3500);
+  await intact('blank browser, language picked during the first load');
+  ok(await g.pg.evaluate(() => ITALIANO.lang()) === 'en', 'the language picked during the first load is lost, the saved one stands');
+  await g.c.close();
+  // an in-step browser (it has loaded this account before) goes offline, reloads, earns XP: that is kept and uploaded
+  await history();
+  g = await signInGina();
+  await g.pg.route(/\/api\/progress/, (rt) => rt.abort()); await g.pg.reload(); await g.pg.waitForSelector('.dot.waiting'); // the account is reachable, its saved progress is not
+  await g.pg.evaluate(() => ITALIANO.Store.addXP(5));
+  await g.pg.unroute(/\/api\/progress/); await g.pg.waitForSelector('#top-signout:not([disabled])');
+  ok((await tryOut(g.pg)) && (await serverXp()) === 505, 'in-step browser, offline reload then sign-out: server has old + new: ' + (await serverXp()));
+  await g.c.close();
   const boss2 = client();
   ok((await google(boss2, { email: 'boss@example.com' })) === '/' && (await boss2('GET', '/api/me')).data.role === 'admin', 'the admin signs in with Google without a code');
   await boss('POST', '/api/auth/dev', { email: 'boss@example.com' });

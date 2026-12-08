@@ -11,6 +11,8 @@
     mic: "M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3m-6-3a6 6 0 0 0 12 0m-6 6v3",
     stop: "M7 7h10v10H7z", check: "M5 12.5l4.5 4.5L19 7.5", x: "M6 6l12 12M18 6L6 18",
     next: "M5 12h14m-6-6l6 6-6 6", back: "M19 12H5m6 6l-6-6 6-6",
+    globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9",
+    out: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14l5-5-5-5m5 5H9",
   };
   function icon(name) {
     const fill = name === "play" || name === "stop";
@@ -162,7 +164,8 @@
       if (keyHandler && !answered) keyHandler(e);
     };
     document.addEventListener("keydown", onKey);
-    function done() { document.removeEventListener("keydown", onKey); Speech.stop(); }
+    let over = false;
+    function done() { over = true; document.removeEventListener("keydown", onKey); Speech.stop(); }
 
     const api = {
       keys(f) { keyHandler = f; },
@@ -218,9 +221,9 @@
         opts.resultNote ? h("p.muted", opts.resultNote(res)) : null,
         h("div.row.center", h("button.btn.primary", { type: "button", onclick: () => opts.onFinish && opts.onFinish(res) }, t("Continue"), icon("next")))));
     }
-    if (!total) { finish(); return { stop: done }; }
+    if (!total) { finish(); return { stop: done, get busy() { return !over; } }; }
     show();
-    return { stop: done };
+    return { stop: done, get busy() { return !over; } };
   }
 
   function contextPanel(c, fresh) {

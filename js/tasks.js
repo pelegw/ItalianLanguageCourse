@@ -178,7 +178,7 @@
       log, hints, h("div.composer", input, h("div.row.wrap.between", h("div.row.wrap", mic, hintBtn, speakToggle), send)), accentBar(input),
       AI.ok ? null : h("p.muted", t("The tutor is not available in this view. Open the page in the Claude app or on claude.ai while signed in."))));
     tutorBubble({ it: starter, en: "" });
-    return { stop() { ctl && ctl.abort(); Speech.stop(); } };
+    return { stop() { ctl && ctl.abort(); Speech.stop(); }, get busy() { return busy || userTurns > 0; } };
   }
 
   // Free question to the teacher, answered in the explanation language.
