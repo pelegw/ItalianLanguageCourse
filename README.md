@@ -12,3 +12,7 @@ Run locally: `python3 -m http.server` in this folder, then open http://localhost
 Voice by Claude, the microphone check, the AI tutor and synced progress run when the page is
 published as a Claude artifact; elsewhere the app falls back to the browser voice, self-rating
 and progress saved in the browser.
+
+## Licence
+
+Code: MIT (`LICENSE`). Course content in `content/`: CC BY-SA 4.0 (`LICENSE-CONTENT.md`).
