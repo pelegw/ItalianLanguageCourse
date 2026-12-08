@@ -1,0 +1,376 @@
+/* Screens and navigation. */
+(function () {
+  "use strict";
+  const I = window.ITALIANO, { h, add, clear, Store, Speech, AI, sayBtn, icon, pick } = I;
+  const t = (...a) => I.t(...a);
+  const main = () => document.getElementById("main");
+  let live = null; // running activity with a stop()
+  const stopLive = () => { if (live && live.stop) live.stop(); live = null; Speech.stop(); };
+
+  /* ---------- course structure: one unit = one week = three sessions of short blocks ---------- */
+  /* i18n:start */
+  const SESSIONS = [
+    { it: "Impara", en: "Learn", blocks: ["w", "g", "p1"] },
+    { it: "Ascolta e parla", en: "Listen and speak", blocks: ["d", "dt", "sh", "p2"] },
+    { it: "Verso l'esame", en: "Exam skills", blocks: ["r", "wr", "or", "c", "q"] },
+  ];
+  const BLOCKS = {
+    w: ["Parole", "Words", 10], g: ["Grammatica", "Grammar", 10], p1: ["Pratica 1", "Practice: words and forms", 10],
+    d: ["Dialogo", "Listening: dialogue", 10], dt: ["Dettato", "Dictation", 8], sh: ["Ripeti", "Speaking: repeat aloud", 8], p2: ["Pratica 2", "Practice: sentences", 12],
+    r: ["Lettura", "Reading", 10], wr: ["Scrittura", "Writing task", 15], or: ["Orale", "Speaking task", 10], c: ["Conversazione", "Conversation with the tutor", 15], q: ["Verifica", "Weekly check", 10],
+  };
+  /* i18n:end */
+  const has = (u, b) => (b === "r" ? !!u.reading : b === "wr" ? !!u.writing : b === "or" ? !!u.speaking : true);
+  const blocksOf = (u) => SESSIONS.flatMap((s) => s.blocks).filter((b) => has(u, b));
+  const nextBlock = (u) => blocksOf(u).find((b) => !Store.unit(u.id)[b]);
+  const unitPct = (u) => { const bs = blocksOf(u); return Math.round((bs.filter((b) => Store.unit(u.id)[b]).length / bs.length) * 100); };
+  const weekOf = (u) => Number(u.id.slice(3));
+  const go = (hash) => { location.hash = hash; };
+  const link = (hash, cls, ...kids) => {
+    const a = h("a" + (cls || ""), { href: "#" + hash });
+    if (kids[0] && typeof kids[0] === "object" && !kids[0].nodeType && !Array.isArray(kids[0])) { const at = kids.shift(); for (const k in at) a.setAttribute(k, at[k]); }
+    return add(a, kids);
+  };
+
+  /* ---------- header ---------- */
+  /* i18n:start */
+  const NAV = [["path", "Percorso", "Course"], ["review", "Ripasso", "Review"], ["tutor", "Tutor", "Tutor"], ["listen", "Ascolto", "Listening"], ["speak", "Parlato", "Speaking"]];
+  /* i18n:end */
+  function header(active) {
+    const top = document.getElementById("top");
+    const sync = { synced: t("Saved to your account"), local: t("Saved on this device only"), checking: t("Connecting…"), waiting: t("Can't reach your saved progress yet") }[Store.cloud];
+    clear(top).append(
+      link("path", ".brand", h("span.it", "Italiano"), h("small", "A1 → B2")),
+      h("nav.tabs", { "aria-label": t("Sections") }, NAV.map(([id, it, en]) => link(id, active === id ? ".on" : "", h("span.it", it), h("small", t(en))))),
+      h("div.stats", h("span.stat", { title: t("Days in a row") }, h("b", String(Store.streak())), " ", t("day streak")), h("span.stat", h("b", String(Store.s.xp)), " XP"),
+        link("options", ".stat.opt-link" + (active === "options" ? ".on" : ""), { title: sync }, h("i.dot." + Store.cloud), t("Options"))));
+  }
+
+  /* ---------- home: the whole course ---------- */
+  function home() {
+    const hour = new Date().getHours();
+    const hello = hour < 13 ? "Buongiorno" : hour < 18 ? "Buon pomeriggio" : "Buonasera";
+    const nu = I.loc(Store.nextUnit()), nb = nextBlock(nu) || "w", L = I.levelOf(nu);
+    const { due, fresh } = Store.due();
+    const fresh0 = !Object.keys(Store.s.units).length;
+    const el = h("div.home",
+      h("section.hero",
+        h("div.hero-main",
+          h("button.hello.it", { type: "button", title: t("Listen"), onclick: () => Speech.say(hello + "!") }, hello, h("span.dotmark", ".")),
+          h("p.lead", { dir: "auto" }, fresh0 ? t("Italian from zero to B2, built around the CILS exam. One unit a week, three sessions a week, each made of short blocks you can stop between.")
+            : t("{level}, week {n}: you are {p}% through this week's unit.", { level: L, n: weekOf(nu), p: unitPct(nu) })),
+          h("div.next-card", h("div", h("div.eyebrow", L + " · " + t("Week {n}", { n: weekOf(nu) }) + " · " + t(BLOCKS[nb][1])), h("div.it.next-title", nu.title), h("div.muted", { dir: "auto" }, nu.subtitle)),
+            link(nu.id + "-" + nb, ".btn.primary.big", fresh0 ? t("Start lesson one") : t("Continue"), icon("next")))),
+        h("div.hero-side",
+          h("div.tile-stat", h("b.it", String(Store.todayXP())), h("span", t("XP today"))),
+          h("div.tile-stat", h("b.it", String(Store.streak())), h("span", t("day streak"))),
+          link("review", ".tile-stat.linky", h("b.it", String(due.length + Math.min(15, fresh.length))), h("span", t("words to review"))))),
+      I.order.filter((x) => I.levels[x]).map((Lv) => {
+        const m = I.levels[Lv], p = Store.levelProgress(Lv), test = Store.s.tests[Lv];
+        return h("section.level", { id: "level-" + Lv.toLowerCase() },
+          h("header.level-head", h("div.level-code.it", Lv),
+            h("div.level-info", h("h2.it", m.title), h("p", { dir: "auto" }, I.levelBlurb(Lv)),
+              h("div.meter", { role: "img", "aria-label": t("{d} of {n} weeks done", { d: p.done, n: p.total }) }, h("i", { style: "width:" + (p.total ? (p.done / p.total) * 100 : 0) + "%" })),
+              h("small.muted", t("{d} of {n} weeks done", { d: p.done, n: p.total }) + " · " + t("about {n} weeks at 2-3 sessions a week", { n: p.total + 1 }))),
+            link("esame-" + Lv.toLowerCase(), ".btn.ghost", test ? (test.pass ? t("Mock exam passed") : t("Retake the mock exam")) : t("Mock exam"))),
+          h("ol.units", m.units.map((raw) => {
+            const u = I.loc(raw), pct = unitPct(u), done = Store.isDone(u.id);
+            return h("li", link(u.id, ".unit" + (done ? ".done" : pct ? ".going" : "") + (u.id === nu.id ? ".current" : ""),
+              h("span.wk", t("Week {n}", { n: weekOf(u) })), h("span.it.ut", u.title), h("span.us", { dir: "auto" }, u.subtitle),
+              h("span.umeter", h("i", { style: "width:" + pct + "%" })), done ? h("span.tick", icon("check")) : null));
+          })));
+      }));
+    return el;
+  }
+
+  /* ---------- unit overview ---------- */
+  function unitView(raw) {
+    const u = I.loc(raw), L = I.levelOf(u), st = Store.unit(u.id), nb = nextBlock(u);
+    return h("div.unit-page",
+      link("path", ".back", icon("back"), t("Course")),
+      h("header.unit-head", h("div.eyebrow", L + " · " + t("Week {n}", { n: weekOf(u) })), h("h1.it", u.title), h("p.lead", { dir: "auto" }, u.subtitle),
+        h("ul.goals", u.goals.map((g) => h("li", { dir: "auto" }, g)))),
+      h("div.sessions", SESSIONS.map((s, i) => {
+        const bs = s.blocks.filter((b) => has(u, b));
+        return h("section.session", h("div.eyebrow", t("Session {n}", { n: i + 1 }) + " · " + t("about {n} min", { n: bs.reduce((a, b) => a + BLOCKS[b][2], 0) })),
+          h("h2.it", s.it), h("p.muted", t(s.en)),
+          h("ol.blocks", bs.map((b) => {
+            const v = st[b];
+            return h("li", link(u.id + "-" + b, ".block" + (v ? ".done" : "") + (b === nb ? ".current" : ""),
+              h("span.b-name", h("span.it", BLOCKS[b][0]), h("small", t(BLOCKS[b][1]))),
+              h("span.b-state", v ? (typeof v === "number" && v > 1 ? v + "%" : icon("check")) : BLOCKS[b][2] + " min")));
+          })));
+      })),
+      Store.isDone(u.id) ? h("p.note.good", t("Week complete. Repeat any block whenever you like: practice rounds change every time.")) : h("p.note", { dir: "auto" }, t("The week counts as complete when you score 70% or more in the weekly check.")),
+      h("aside.culture", h("div.eyebrow", t("Good to know")), h("p", { dir: "auto" }, u.culture)));
+  }
+
+  /* ---------- one block ---------- */
+  function blockView(raw, b) {
+    const u = I.loc(raw), host = h("div.block-body");
+    const mark = (v) => Store.mark(u.id, { [b]: typeof v === "number" ? Math.max(Store.unit(u.id)[b] > 1 ? Store.unit(u.id)[b] : 0, Math.max(2, v)) : 1 });
+    const first = (xp) => { if (!Store.unit(u.id)[b]) Store.addXP(xp); mark(); };
+    const after = () => {
+      const bs = blocksOf(u), nx = bs[bs.indexOf(b) + 1];
+      const nextUnit = I.allUnits()[I.allUnits().indexOf(raw) + 1];
+      return h("div.row.wrap.after", nx ? link(u.id + "-" + nx, ".btn.primary", t("Next: {x}", { x: t(BLOCKS[nx][1]) }), icon("next")) : nextUnit && Store.isDone(u.id) ? link(nextUnit.id, ".btn.primary", t("Next week"), icon("next")) : null,
+        link(u.id, ".btn.ghost", t("Back to the week")));
+    };
+    const round = (items, opts) => {
+      live = I.run(host, items, Object.assign({ quiet: true, retry: true, onExit: () => go(u.id),
+        onFinish: (res) => {
+          mark(res.pct);
+          clear(host).append(h("div.result", h("div.eyebrow", BLOCKS[b][0]), h("div.score", h("span.it", String(res.pct)), h("small", "%")),
+            h("p.lead", opts && opts.note ? opts.note(res) : res.pct >= 90 ? "Bravissimo!" : res.pct >= 70 ? "Ben fatto!" : "Continua così, ci sei quasi."),
+            h("p.muted", t("{r} of {n} right on the first try", { r: res.right, n: res.total }) + " · +" + res.xp + " XP"),
+            res.pct < 70 ? h("button.btn.ghost", { type: "button", onclick: () => render() }, t("Try this round again")) : null, after()));
+        } }, opts));
+    };
+    const intro = (text, label, start) => clear(host).append(h("div.intro", h("p.lead", { dir: "auto" }, text), h("button.btn.primary.big", { type: "button", onclick: start }, label, icon("next"))));
+
+    if (b === "w") {
+      const grid = h("div.vocab");
+      u.vocab.forEach((v) => grid.append(h("button.vcard", { type: "button", onclick: () => Speech.say(v[0]) },
+        h("span.it.vw", v[0]), h("span.ve", { dir: "auto" }, v[1]), h("span.vx", h("span.it", v[2]), h("small", { dir: "auto" }, v[3]), sayBtn(v[2])))));
+      add(host, h("p.tip", { dir: "auto" }, t("Tap a word to hear it and say it back aloud. Hide the meanings to test yourself. These words go into your review deck.")),
+        h("div.row.wrap", I.toggle(t("Hide meanings"), false, (on) => grid.classList.toggle("hide-en", on), "hide-meanings"),
+          h("button.btn.ghost", { type: "button", onclick: () => Speech.say(u.vocab.map((v) => ({ text: v[0] }))) }, icon("play"), t("Play all words")),
+          h("button.btn.ghost", { type: "button", onclick: () => Speech.stop() }, icon("stop"), t("Stop"))), grid, after());
+      first(10);
+    } else if (b === "g") {
+      u.grammar.forEach((g) => {
+        const more = h("div.md.more", { dir: "auto" });
+        host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), add(I.md(g.body), []),
+          g.table ? h("div.table-wrap", h("table.gt", g.table.map((r) => h("tr", r.map((c, i) => h("td" + (i === 1 || (i === 0 && r.length === 2) ? ".it" : ""), { dir: "auto" }, c)), h("td.tsay", sayBtn(r.length === 2 ? r[0] : (r[0] + " " + r[1]))))))) : null,
+          h("ul.examples", g.examples.map((e) => h("li", h("span.it", e[0]), sayBtn(e[0]), h("small", { dir: "auto" }, e[1])))),
+          AI.ok ? h("button.btn.ghost.small", { type: "button", onclick: async (e) => {
+            e.target.disabled = true; more.textContent = t("Thinking…");
+            try {
+              const { text } = await AI.text("You are an Italian teacher. A learner at level " + I.levelOf(u) + " has read this short grammar note and wants more.\nTopic: " + g.h + "\nNote: " + g.body + "\nIn " + I.explainIn() + ", in at most 180 words: explain it another way, name the one mistake speakers of " + I.explainIn() + " most often make, and give 4 new Italian examples with translations in brackets. Mark Italian with **double asterisks**. No headings or tables.", { onText: ({ text: x }) => { more.textContent = x; } });
+              clear(more).append(...I.md(text).childNodes);
+            } catch (err) { more.textContent = AI.say(err.code); }
+            e.target.disabled = false;
+          } }, t("Explain more")) : null, more));
+      });
+      host.querySelectorAll(".md").forEach((m) => m.setAttribute("dir", "auto"));
+      host.append(after()); first(10);
+    } else if (b === "p1" || b === "p2") {
+      intro(b === "p1" ? t("A round on this week's words and forms: matching, listening, meaning and gap fills. Anything you miss comes back once at the end.") : t("Sentence building, gap fills and translation, with a few questions from earlier weeks mixed in."), t("Start"), () => round(I.Rounds[b](u)));
+    } else if (b === "dt") {
+      intro(t("You hear six sentences. Type each one exactly. Use the slow button as often as you need."), t("Start"), () => round(I.Rounds.dictation(u)));
+    } else if (b === "sh") {
+      intro(Speech.canListen() ? t("You hear six sentences. Repeat each one aloud and the app checks which words it heard.") : t("You hear six sentences. Repeat each one aloud and rate yourself. (Automatic checking needs Chrome on a computer or the Claude desktop app.)"), t("Start"), () => round(I.Rounds.shadow(u)));
+    } else if (b === "q") {
+      intro(t("Sixteen questions, no second tries. Score 70% or more to complete the week."), t("Start the check"), () => round(I.Rounds.quiz(u), { retry: false, note: (r) => (r.pct >= 70 ? "Settimana completata!" : t("Not there yet. Review the grammar and practice rounds, then try again.")) }));
+    } else if (b === "d") {
+      const qh = h("div.inline-runner");
+      add(host, I.dialoguePlayer(u.dialogue, { id: u.id }), h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
+        e.target.hidden = true;
+        live = I.run(qh, I.Rounds.listening(u), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
+      } }, t("Answer the questions"))), qh);
+    } else if (b === "r") {
+      const qh = h("div.inline-runner"), tr = h("div.reading-en", { hidden: true, dir: "auto" }, (u.reading.en || "").split(/\n{2,}/).map((p) => h("p", p)));
+      add(host, h("article.reading-card", h("h3.it", u.reading.title), h("div.reading.it", u.reading.text.split(/\n{2,}/).map((p) => h("p", p))),
+        h("div.row.wrap", sayBtn(u.reading.text.split(/\n{2,}/).map((p) => ({ text: p })), { label: t("Listen") }), u.reading.en ? h("button.btn.ghost.small", { type: "button", onclick: () => { tr.hidden = !tr.hidden; } }, t("Show translation")) : null), tr),
+        h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
+          e.target.hidden = true;
+          live = I.run(qh, u.reading.questions.map((q) => I.Q.comp(q)), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
+        } }, t("Answer the questions"))), qh);
+    } else if (b === "wr" || b === "or") {
+      const th = h("div"), done = h("div");
+      add(host, th, done);
+      I.productionTask(th, b === "wr" ? "write" : "speak", u, b === "wr" ? u.writing : u.speaking, () => { mark(); clear(done).append(after()); });
+    } else if (b === "c") {
+      const ch = h("div"), done = h("div");
+      add(host, ch, done);
+      live = I.chat(ch, { level: I.levelOf(u), roleplay: u.roleplay, onTurns: (n) => { if (n === 4) { mark(); clear(done).append(h("p.note.good", t("Four exchanges done: this block is complete. Keep talking as long as you like.")), after()); } } });
+      if (!AI.ok) done.append(after());
+    }
+    return h("div.block-page", link(u.id, ".back", icon("back"), u.title),
+      h("header.block-head", h("div.eyebrow", I.levelOf(u) + " · " + t("Week {n}", { n: weekOf(u) }) + " · " + t(BLOCKS[b][1])), h("h1.it", BLOCKS[b][0])), host);
+  }
+
+  /* ---------- mock exam: the five CILS sections ---------- */
+  function examView(Lv) {
+    const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv];
+    /* i18n:start */
+    const SECT = [["a", "Ascolto", "Listening"], ["l", "Comprensione della lettura", "Reading"], ["s", "Analisi delle strutture", "Grammar and vocabulary"], ["w", "Produzione scritta", "Writing"], ["o", "Produzione orale", "Speaking"]];
+    /* i18n:end */
+    const scores = {};
+    const table = (sc) => h("table.gt.exam-table", SECT.filter(([k]) => sc[k] != null).map(([k, it, en]) => h("tr" + (sc[k] >= 11 ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", sc[k] + " / 20"))));
+    function stage(i) {
+      if (i >= SECT.length) return finish();
+      const [k, it, en] = SECT[i];
+      const next = (score) => { if (score != null) scores[k] = score; stage(i + 1); };
+      const quiz = (items) => { live = I.run(host, items, { quiet: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
+      const start = () => {
+        if (k === "a") quiz(pick(units, 2).flatMap((u) => I.Rounds.listening(u)));
+        else if (k === "l") quiz(pick(units.filter((u) => u.reading), 2).flatMap((u) => I.Rounds.reading(u)));
+        else if (k === "s") quiz(I.shuffle(pick(units.flatMap((u) => u.drills.map((d) => I.Q.drill(u, d))), 16).concat(pick(units, 4).map((u) => I.Q.vocab(u, pick(u.vocab, 1)[0], "en-it")))));
+        else {
+          const pool = units.filter((u) => (k === "w" ? u.writing : u.speaking)), u = pick(pool, 1)[0], th = h("div"), done = h("div");
+          clear(host).append(th, done);
+          I.productionTask(th, k === "w" ? "write" : "speak", u, k === "w" ? u.writing : u.speaking, (score) => clear(done).append(h("div.row.after", h("button.btn.primary", { type: "button", onclick: () => next(score == null ? 12 : score) }, t("Next section"), icon("next")))));
+        }
+      };
+      const missing = (k === "l" && !units.some((u) => u.reading)) || (k === "w" && !units.some((u) => u.writing)) || (k === "o" && !units.some((u) => u.speaking));
+      if (missing) return stage(i + 1);
+      clear(host).append(h("div.intro", h("div.eyebrow", t("Section {n} of 5", { n: i + 1 })), h("h2.it", it), h("p.lead", t(en)),
+        h("button.btn.primary.big", { type: "button", onclick: start }, t("Start section"), icon("next"))));
+    }
+    function finish() {
+      const pass = Object.values(scores).every((s) => s >= 11);
+      Store.s.tests[Lv] = { t: Date.now(), s: scores, pass }; Store.addXP(100);
+      clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? "Esame superato!" : "Non ancora."), table(scores),
+        h("p.muted", { dir: "auto" }, pass ? t("You reached the pass mark in every section. You are ready for the next level.") : t("In CILS you need 11 out of 20 in every section. Rework the sections below 11, then retake the exam: the questions change each time.")),
+        h("div.row.center", link("path", ".btn.primary", t("Back to the course")))));
+    }
+    clear(host).append(h("div.intro",
+      h("p.lead", { dir: "auto" }, t("A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes. You pass with 11 out of 20 in every section.")),
+      prev ? h("div", h("div.eyebrow", t("Your last result") + " · " + new Date(prev.t).toLocaleDateString()), table(prev.s)) : null,
+      Store.levelProgress(Lv).done < I.levels[Lv].units.length ? h("p.note", { dir: "auto" }, t("You have not finished every week of this level yet. You can still sit the exam to see where you stand.")) : null,
+      h("button.btn.primary.big", { type: "button", onclick: () => stage(0) }, t("Start the exam"), icon("next"))));
+    return h("div.block-page", link("path", ".back", icon("back"), t("Course")),
+      h("header.block-head", h("div.eyebrow", Lv + " · " + I.levels[Lv].title), h("h1.it", "Esame " + Lv)), host);
+  }
+
+  /* ---------- review ---------- */
+  const startedUnits = () => { const s = I.allUnits().filter((u) => Store.started(u.id)); return (s.length ? s : I.allUnits().slice(0, 1)).map(I.loc); };
+  function reviewView() {
+    const host = h("div.block-body");
+    const menu = () => {
+      const { due, fresh, total } = Store.due(), n = due.length + Math.min(15, fresh.length);
+      clear(host).append(h("div.cards2",
+        h("section.card", h("h2.it", "Parole"), h("p", { dir: "auto" }, t("Flashcards on a schedule: each word comes back just before you would forget it. {d} due today, {f} new, {t} in your deck.", { d: due.length, f: Math.min(15, fresh.length), t: total })),
+          h("button.btn.primary", { type: "button", disabled: !n, onclick: () => I.review(host, (seen) => { clear(host).append(h("div.result", h("p.lead.it", "Fatto!"), h("p.muted", t("{n} cards reviewed.", { n: seen })), h("div.row.center", h("button.btn.primary", { type: "button", onclick: menu }, t("Continue"))))); }) }, n ? t("Review {n} words", { n }) : total ? t("Nothing due today") : t("Start a lesson to fill your deck"))),
+        h("section.card", h("h2.it", "Ripasso misto"), h("p", { dir: "auto" }, t("Fifteen mixed questions from every week you have started: listening, sentence building, grammar and vocabulary.")),
+          h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, I.Rounds.mixed(startedUnits(), 15), { retry: true, title: "Ripasso misto", onExit: menu, onFinish: menu }); } }, t("Start mixed practice")))));
+    };
+    menu();
+    return h("div.block-page", h("header.block-head", h("div.eyebrow", t("Review")), h("h1.it", "Ripasso")), host);
+  }
+
+  /* ---------- tutor ---------- */
+  const levelSelect = (id, val, fn) => h("select", { id, onchange: (e) => fn(e.target.value) }, I.order.filter((x) => I.levels[x]).map((x) => h("option", { value: x, selected: x === val }, x)));
+  function tutorView() {
+    let Lv = I.levelOf(Store.nextUnit()), mode = "talk";
+    const host = h("div.block-body"), scen = h("select", { id: "tutor-scenario" });
+    const fill = () => { clear(scen).append(h("option", { value: "" }, t("Free conversation")), I.levels[Lv].units.map(I.loc).map((u) => h("option", { value: u.id }, u.title + ": " + u.roleplay.scenario.slice(0, 70)))); };
+    const start = () => {
+      stopLive();
+      if (mode === "ask") return I.ask(host, Lv);
+      const u = scen.value ? I.loc(I.unitById(scen.value)) : null;
+      live = I.chat(host, { level: Lv, roleplay: u ? u.roleplay : null });
+    };
+    fill();
+    const tabs = h("div.seg", [["talk", t("Conversation")], ["ask", t("Ask the teacher")]].map(([m, label]) => h("button" + (m === mode ? ".on" : ""), { type: "button", onclick: (e) => { mode = m; [...tabs.children].forEach((c) => c.classList.toggle("on", c === e.target)); scenWrap.hidden = m !== "talk"; start(); } }, label)));
+    const scenWrap = h("label.field", h("span", t("Situation")), scen);
+    scen.addEventListener("change", start);
+    setTimeout(start, 0);
+    return h("div.block-page", h("header.block-head", h("div.eyebrow", t("Tutor")), h("h1.it", "Parliamo!"),
+      h("p.lead", { dir: "auto" }, t("Talk or type in Italian. The tutor answers at your level, corrects each message and can explain any rule."))),
+      h("div.row.wrap.controls", tabs, h("label.field", h("span", t("Level")), levelSelect("tutor-level", Lv, (v) => { Lv = v; fill(); start(); })), scenWrap), host);
+  }
+
+  /* ---------- listening lab ---------- */
+  function listenView() {
+    const host = h("div.block-body");
+    let Lv = I.levelOf(Store.nextUnit());
+    const topic = h("input", { type: "text", id: "story-topic", dir: "auto", placeholder: t("Topic (optional): a train journey, football, my city…") });
+    const menu = () => clear(host).append(h("div.cards2",
+      h("section.card", h("h2.it", "Dettato"), h("p", { dir: "auto" }, t("Eight sentences from the weeks you have started. Listen and type exactly what you hear.")),
+        h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, pick(startedUnits().flatMap((u) => I.Rounds.dictation(u)), 8), { retry: true, title: "Dettato", onExit: menu, onFinish: menu }); } }, t("Start dictation"))),
+      h("section.card", h("h2.it", "Un testo nuovo"), h("p", { dir: "auto" }, t("The tutor writes a new listening text at your level, with exam-style questions. Different every time.")),
+        h("div.row.wrap", h("label.field", h("span", t("Level")), levelSelect("story-level", Lv, (v) => { Lv = v; })), h("label.field.grow", h("span", t("Topic")), topic)),
+        AI.ok ? h("button.btn.primary", { type: "button", onclick: () => { const sh = h("div"); clear(host).append(h("button.btn.ghost.small", { type: "button", onclick: () => { stopLive(); menu(); } }, icon("back"), t("Listening")), sh); I.story(sh, Lv, topic.value.trim().slice(0, 120)); } }, t("Write me a text")) : h("p.muted", t("Needs the tutor, which is not available in this view.")))),
+      h("section.card", h("h2.it", "Tutti i dialoghi"), h("p", { dir: "auto" }, t("Every dialogue in the course. Replay the ones you know until you catch every word.")),
+        I.order.filter((x) => I.levels[x]).map((x) => h("div.lib", h("b.it", x), h("div.lib-list", I.levels[x].units.map(I.loc).map((u) => link(u.id + "-d", ".chip" + (Store.unit(u.id).d ? ".done" : ""), u.dialogue.title)))))));
+    menu();
+    return h("div.block-page", h("header.block-head", h("div.eyebrow", t("Listening")), h("h1.it", "Ascolto")), host);
+  }
+
+  /* ---------- speaking lab ---------- */
+  /* i18n:start */
+  const SOUNDS = [
+    ["a e i o u", "Five pure, short vowels. Never glide into a second vowel as English does.", ["amore", "sera", "vino", "sole", "luna"]],
+    ["c + e, i", "Like ch in church.", ["cena", "ciao", "amici"]],
+    ["c + a, o, u · ch", "Like k.", ["casa", "come", "chi", "anche"]],
+    ["g + e, i", "Like j in jam.", ["gelato", "giorno", "oggi"]],
+    ["g + a, o, u · gh", "Hard g as in go.", ["gatto", "prego", "spaghetti"]],
+    ["gn", "Like ny in canyon.", ["gnocchi", "bagno", "signora"]],
+    ["gli", "Close to lli in million.", ["famiglia", "figlio", "voglio"]],
+    ["sc + e, i", "Like sh.", ["pesce", "uscita", "scienza"]],
+    ["sch", "Like sk.", ["schermo", "pesche", "maschio"]],
+    ["h", "Always silent.", ["ho", "hanno", "hotel"]],
+    ["r", "Tapped or rolled with the tip of the tongue.", ["Roma", "sera", "arrivederci"]],
+    ["z", "ts or dz.", ["pizza", "grazie", "zero"]],
+    ["doppie", "Double consonants are held longer, and they change the meaning.", ["pala, palla", "sete, sette", "nono, nonno"]],
+    ["accento", "Stress usually falls on the second-to-last syllable. A written accent marks a stressed final vowel.", ["amico", "città", "perché", "telefono"]],
+  ];
+  /* i18n:end */
+  function speakView() {
+    const host = h("div.block-body");
+    const menu = () => clear(host).append(
+      h("div.cards2",
+        h("section.card", h("h2.it", "Ripeti"), h("p", { dir: "auto" }, Speech.canListen() ? t("Eight sentences from the weeks you have started. Say each aloud and see which words were understood.") : t("Eight sentences from the weeks you have started. Say each aloud and rate yourself. Automatic checking needs Chrome on a computer or the Claude desktop app.")),
+          h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, pick(startedUnits().flatMap((u) => I.Rounds.shadow(u)), 8), { title: "Ripeti", onExit: menu, onFinish: menu }); } }, t("Start speaking practice"))),
+        h("section.card", h("h2.it", "Conversazione"), h("p", { dir: "auto" }, t("Role-play real situations with the tutor by voice or keyboard, with a correction after every message.")), link("tutor", ".btn.primary", t("Open the tutor")))),
+      h("section.card.sounds", h("h2.it", "I suoni dell'italiano"), h("p", { dir: "auto" }, t("Italian is spelled as it sounds. Learn these few rules and you can read any word aloud. Tap a word to hear it.")),
+        h("div.table-wrap", h("table.gt", SOUNDS.map(([k, d, ex]) => h("tr", h("td.it.key", k), h("td", { dir: "auto" }, t(d)), h("td.ex", ex.map((w) => h("button.chip.it", { type: "button", onclick: () => Speech.say(w) }, w)))))))));
+    menu();
+    return h("div.block-page", h("header.block-head", h("div.eyebrow", t("Speaking")), h("h1.it", "Parlato")), host);
+  }
+
+  /* ---------- options ---------- */
+  function optionsView() {
+    const p = Store.s.prefs, confirmBox = h("div");
+    const sel = (id, opts, val, fn) => h("select", { id, onchange: (e) => fn(e.target.value) }, opts.map(([v, label]) => h("option", { value: v, selected: v === val }, label)));
+    const rateOut = h("output", { for: "opt-rate" }, Math.round(p.rate * 100) + "%");
+    return h("div.block-page", h("header.block-head", h("div.eyebrow", t("Options")), h("h1.it", "Opzioni")),
+      h("div.block-body.options",
+        h("label.field", h("span", t("Interface and lesson language")), sel("opt-lang", I.languages().map((l) => [l.code, l.name]), I.lang(), (v) => { Store.setPref("lang", v); I.applyLanguage(); render(); }),
+          h("small.muted", t("More languages can be added as language packs."))),
+        h("label.field", h("span", t("The tutor explains in")), sel("opt-explain", I.tutorLanguages().map((l) => [l.code, l.name]), I.explainCode(), (v) => Store.setPref("explain", v)),
+          h("small.muted", t("Corrections, grammar answers and feedback from the tutor use this language."))),
+        h("label.field", h("span", t("Speaking speed")), h("div.row", h("input", { type: "range", id: "opt-rate", min: 0.7, max: 1.2, step: 0.05, value: p.rate, oninput: (e) => { rateOut.textContent = Math.round(e.target.value * 100) + "%"; }, onchange: (e) => { Store.setPref("rate", Number(e.target.value)); Speech.say("Così va bene?"); } }), rateOut)),
+        h("label.field", h("span", t("Voice")), sel("opt-voice", [["claude", t("Claude voice")], ["device", t("This device's Italian voice")]], p.voice, (v) => { Store.setPref("voice", v); Speech.say("Buongiorno, come stai?"); })),
+        h("div.field", h("span", t("Your progress")), h("p.muted", { claude: Store.cloud === "synced" ? t("Saved to your Claude account, so it follows you between your computer and phone.") : Store.cloud === "local" ? t("Saved in this browser only. Open the page signed in to Claude to sync between devices.") : t("Connecting to your saved progress…") }.claude),
+          h("button.btn.ghost.bad", { type: "button", onclick: () => clear(confirmBox).append(h("div.confirm", h("p", t("Erase all progress, scores and review history? This cannot be undone.")), h("div.row", h("button.btn.ghost", { type: "button", onclick: () => clear(confirmBox) }, t("Keep my progress")), h("button.btn.primary.danger", { type: "button", onclick: () => { Store.reset(); go("path"); } }, t("Erase everything"))))) }, t("Reset progress")), confirmBox)));
+  }
+
+  /* ---------- router ---------- */
+  function render() {
+    stopLive();
+    const hash = (location.hash || "").replace(/^#/, "");
+    let m, view, active = "path";
+    if ((m = hash.match(/^(a1|a2|b1|b2)-(\d\d)(?:-([a-z0-9]+))?$/)) && I.unitById(m[1] + "-" + m[2])) {
+      const u = I.unitById(m[1] + "-" + m[2]);
+      view = m[3] && BLOCKS[m[3]] && has(u, m[3]) ? blockView(u, m[3]) : unitView(u);
+    } else if ((m = hash.match(/^esame-(a1|a2|b1|b2)$/)) && I.levels[m[1].toUpperCase()]) view = examView(m[1].toUpperCase());
+    else if (hash === "review") { view = reviewView(); active = hash; }
+    else if (hash === "tutor") { view = tutorView(); active = hash; }
+    else if (hash === "listen") { view = listenView(); active = hash; }
+    else if (hash === "speak") { view = speakView(); active = hash; }
+    else if (hash === "options") { view = optionsView(); active = hash; }
+    else view = home();
+    header(active);
+    clear(main()).append(view);
+    main().dataset.view = active;
+    if (render.last !== hash) window.scrollTo(0, 0);
+    render.last = hash;
+  }
+  let lastCloud = "";
+  function start() {
+    I.applyLanguage();
+    I.boot();
+    window.addEventListener("hashchange", render);
+    Store.onChange(() => {
+      const hash = (location.hash || "").replace(/^#/, "");
+      header(document.getElementById("main").dataset.view || "path");
+      // Progress arriving from another device: refresh the course overview if that is what is on screen.
+      if (Store.cloud !== lastCloud) { lastCloud = Store.cloud; if (hash === "" || hash === "path") render(); }
+    });
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
