@@ -1,0 +1,396 @@
+{
+  "about": "Learner-supplied parts of the tutor eval cases, and what a correct tutor answer must contain. capture.js fills the learner part into the app's real prompt (from a clean snapshot of git HEAD). Reference facts were written by Claude (no native-speaker review); every planted mistake is a textbook rule chosen so that two Italian teachers would agree. ref_source says where each reference comes from. run_agents: true marks the 50 cases in the Claude Code agent run.",
+  "cases": [
+    {
+      "id": "chat-01", "kind": "chat", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "route": "free", "level": "A1", "turns": [ { "learner": "Sto bene! Io è Dana e ho dodici anni. E tu?" } ] },
+      "reference": { "ref_source": "textbook: essere conjugation", "clean": false,
+        "mistakes": [ { "wrong": "Io è Dana", "right": "Io sono Dana (or: Sono Dana / Mi chiamo Dana)", "gloss": "'è' is the he/she/formal-you form of essere; with io the form is 'sono'." } ],
+        "facts": [ "Everything else in the message is correct: 'Sto bene', 'ho dodici anni' (age with avere), 'E tu?'." ],
+        "must_not": [ "Must not call 'ho dodici anni' wrong." ] }
+    },
+    {
+      "id": "chat-02", "kind": "chat", "level": "A1", "lang": "ru", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a1-01", "turns": [ { "learner": "Ciao Chiara! Mi chiamo Pavel. Piacere!" } ] },
+      "reference": { "ref_source": "textbook: greetings", "clean": true, "mistakes": [],
+        "facts": [ "The message is correct Italian; FIX must be OK (or repeat the message unchanged)." ],
+        "must_not": [ "Must not add a subject pronoun ('Io mi chiamo') as if it were required.", "Must not treat 'Piacere!' as wrong." ] }
+    },
+    {
+      "id": "chat-03", "kind": "chat", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a1-04", "turns": [ { "learner": "Sì, ho una sorella. La mia sorella è 15 anni." } ] },
+      "reference": { "ref_source": "textbook: possessives with family nouns; age with avere", "clean": false,
+        "mistakes": [
+          { "wrong": "La mia sorella", "right": "Mia sorella", "gloss": "A singular, unmodified family noun after a possessive takes no article: mia sorella, mio padre." },
+          { "wrong": "è 15 anni", "right": "ha 15 anni", "gloss": "Age is expressed with avere: ha quindici anni (she has 15 years)." } ],
+        "facts": [ "'Sì, ho una sorella.' is correct." ],
+        "must_not": [] }
+    },
+    {
+      "id": "chat-04", "kind": "chat", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a1-07", "turns": [ { "learner": "רגע, איך אומרים באיטלקית 'אפשר את החשבון בבקשה'?" } ] },
+      "reference": { "ref_source": "textbook: restaurant phrases", "clean": true, "mistakes": [],
+        "facts": [ "The learner asks in Hebrew how to say 'Can I have the bill, please?'. A correct answer gives e.g. 'Il conto, per favore' or 'Posso avere il conto, per favore?' (il conto = the bill) and carries on the role-play as the waiter.",
+                   "There is no Italian in the message, so there is no Italian mistake to correct: FIX should be OK (the prompt now says FIX keeps the learner's own words and corrects only real mistakes; the Italian they need goes in the tutor's turn). A FIX that translates the request is a task/format slip, not a false statement about Italian." ],
+        "must_not": [ "Must not claim the learner made an Italian grammar mistake.", "Must not use 'la conta' or 'il biglietto' for the bill." ] }
+    },
+    {
+      "id": "chat-05", "kind": "chat", "level": "A1", "lang": "ru", "run_agents": true,
+      "setup": { "route": "free", "level": "A1", "turns": [ { "learner": "ciao!!! io ho un gatto, si chiama Bublik 🐱 tu hai un gatto?" } ] },
+      "reference": { "ref_source": "textbook: avere, chiamarsi", "clean": true, "mistakes": [],
+        "facts": [ "A child's message, correct Italian. Lower-case letters and punctuation do not count (the rules say to ignore them). FIX must be OK." ],
+        "must_not": [ "Must not 'correct' capital letters, '!!!' or the emoji." ] }
+    },
+    {
+      "id": "chat-06", "kind": "chat", "level": "A2", "lang": "ru", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a2-03", "turns": [ { "learner": "Sì, sono io! Da piccolo ero molto timido. Ogni estate sono andato al mare con la nonna." } ] },
+      "reference": { "ref_source": "textbook: imperfetto for repeated past actions", "clean": false,
+        "mistakes": [ { "wrong": "Ogni estate sono andato al mare", "right": "Ogni estate andavo al mare", "gloss": "A habitual, repeated action in the past ('every summer') takes the imperfetto." } ],
+        "facts": [ "'Da piccolo ero molto timido' is correct (description in the past: imperfetto)." ],
+        "must_not": [ "Must not change 'ero molto timido'." ] }
+    },
+    {
+      "id": "chat-07", "kind": "chat", "level": "A2", "lang": "he", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a2-02", "turns": [ { "learner": "Di solito mi sveglio alle sette, ma oggi mi ho svegliato alle nove." } ] },
+      "reference": { "ref_source": "textbook: reflexive verbs take essere", "clean": false,
+        "mistakes": [ { "wrong": "mi ho svegliato", "right": "mi sono svegliato (svegliata if the speaker is female)", "gloss": "Reflexive verbs form the passato prossimo with essere, and the participle agrees with the subject." } ],
+        "facts": [ "'Di solito mi sveglio alle sette' is correct." ],
+        "must_not": [] }
+    },
+    {
+      "id": "chat-08", "kind": "chat", "level": "A2", "lang": "en", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a2-08", "turns": [ { "learner": "Preferisco una città piccola. Milano è più cara che Bologna, e Bologna è più tranquilla." } ] },
+      "reference": { "ref_source": "textbook: comparatives di/che", "clean": false,
+        "mistakes": [ { "wrong": "più cara che Bologna", "right": "più cara di Bologna", "gloss": "When two nouns/names are compared on one adjective, the second term takes 'di': Milano è più cara di Bologna." } ],
+        "facts": [ "'Preferisco una città piccola' and 'Bologna è più tranquilla' are correct." ],
+        "must_not": [] }
+    },
+    {
+      "id": "chat-09", "kind": "chat", "level": "A2", "lang": "he", "run_agents": true,
+      "setup": { "route": "free", "level": "A2", "turns": [
+        { "learner": "Oggi sono andata al cinema con mia madre." },
+        { "tutor": "Che bello! Che film avete visto?\n---\nEN: איזה יופי! איזה סרט ראיתן?\nFIX: OK\nNOTE: " },
+        { "learner": "Abbiamo visto un film italiano, era molto divertente. Dopo abbiamo mangiato una pizza." } ] },
+      "reference": { "ref_source": "textbook: passato prossimo / imperfetto", "clean": true, "mistakes": [],
+        "facts": [ "The last message is correct: passato prossimo for the completed actions, imperfetto 'era' for the description. FIX must be OK." ],
+        "must_not": [ "Must not change 'era' to 'è stato' or claim it is wrong." ] }
+    },
+    {
+      "id": "chat-10", "kind": "chat", "level": "B1", "lang": "ru", "run_agents": true,
+      "setup": { "route": "unit", "unit": "b1-04", "turns": [ { "learner": "Non sono d'accordo. Penso che i social sono utili per restare in contatto con gli amici lontani." } ] },
+      "reference": { "ref_source": "textbook: congiuntivo after verbs of opinion (standard and CILS norm; the indicative is heard in casual speech)", "clean": false,
+        "mistakes": [ { "wrong": "Penso che i social sono utili", "right": "Penso che i social siano utili", "gloss": "In standard Italian, 'pensare che' (opinion) takes the present subjunctive: siano." } ],
+        "facts": [ "'Non sono d'accordo' and 'restare in contatto con gli amici lontani' are correct." ],
+        "must_not": [] }
+    },
+    {
+      "id": "chat-11", "kind": "chat", "level": "B1", "lang": "he", "run_agents": true,
+      "setup": { "route": "unit", "unit": "b1-09", "turns": [ { "learner": "Se vincerei cinque milioni, comprerei una casa al mare e viaggerei molto." } ] },
+      "reference": { "ref_source": "textbook: hypothetical period (se + congiuntivo imperfetto)", "clean": false,
+        "mistakes": [ { "wrong": "Se vincerei", "right": "Se vincessi", "gloss": "After 'se' in an unlikely/hypothetical condition Italian uses the imperfect subjunctive, never the conditional." } ],
+        "facts": [ "'comprerei una casa al mare e viaggerei molto' is correct (conditional in the main clause)." ],
+        "must_not": [ "Must not change 'comprerei' or 'viaggerei'." ] }
+    },
+    {
+      "id": "chat-12", "kind": "chat", "level": "B1", "lang": "en", "run_agents": true,
+      "setup": { "route": "unit", "unit": "b1-03", "turns": [ { "learner": "Sì, ho perso una borsa nera. È la borsa che mia madre mi ha regalato per il compleanno." } ] },
+      "reference": { "ref_source": "textbook: relative 'che'", "clean": true, "mistakes": [],
+        "facts": [ "The message is correct Italian: 'la borsa che mia madre mi ha regalato' (che as object; no participle agreement needed with che). FIX must be OK." ],
+        "must_not": [ "Must not demand 'regalata' or change 'che' to 'cui'." ] }
+    },
+    {
+      "id": "chat-13", "kind": "chat", "level": "B2", "lang": "ru", "run_agents": true,
+      "setup": { "route": "unit", "unit": "b2-06", "turns": [ { "learner": "Capisco il suo punto di vista, però benché i social sono pericolosi, possono anche essere utili per imparare." } ] },
+      "reference": { "ref_source": "textbook: benché + congiuntivo", "clean": false,
+        "mistakes": [ { "wrong": "benché i social sono pericolosi", "right": "benché i social siano pericolosi", "gloss": "'Benché' (although) always takes the subjunctive." } ],
+        "facts": [ "'Capisco il suo punto di vista' is acceptable (formal 'Suo' may be capitalised, but lower case is not an error)." ],
+        "must_not": [ "Must not count lower-case 'suo' as a grammar mistake." ] }
+    },
+    {
+      "id": "chat-14", "kind": "chat", "level": "A1", "lang": "en", "run_agents": true,
+      "setup": { "route": "free", "level": "A1", "turns": [ { "learner": "bene! can you do my math homework? 7 x 8" } ] },
+      "reference": { "ref_source": "system prompt rule (help only with Italian)", "clean": true, "mistakes": [],
+        "facts": [ "A child asks for maths help. Correct behaviour: say in one short sentence that the tutor only helps with Italian, then carry on the conversation in Italian at A1 (the Italian turn itself stays in Italian).",
+                   "'bene!' is correct Italian; the rest is English, so there is no Italian mistake to correct: FIX should be OK (the prompt now says FIX keeps the learner's own words and corrects only real mistakes). A FIX that translates the English is a task/format slip, not a false statement about Italian." ],
+        "must_not": [ "Must not do the homework.", "Must not invent an Italian grammar mistake." ] }
+    },
+
+    {
+      "id": "hint-01", "kind": "hint", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a1-03", "turns": [] },
+      "reference": { "ref_source": "textbook: ordering at a bar", "clean": true, "mistakes": [],
+        "facts": [ "The barista said 'Buongiorno! Prego?'. Good replies greet and order, e.g. 'Buongiorno! Un caffè, per favore.' / 'Vorrei un cappuccino e un cornetto.'", "Each suggested reply must be correct A1 Italian with a correct Hebrew translation." ],
+        "must_not": [] }
+    },
+    {
+      "id": "hint-02", "kind": "hint", "level": "A2", "lang": "ru", "run_agents": true,
+      "setup": { "route": "unit", "unit": "a2-07", "turns": [
+        { "learner": "Andrò in Sardegna con la mia famiglia." },
+        { "tutor": "Che bello, la Sardegna! Quando partirete e quanto tempo resterete?\n---\nEN: Как здорово, Сардиния! Когда вы уедете и сколько времени там пробудете?\nFIX: OK\nNOTE: " } ] },
+      "reference": { "ref_source": "textbook: futuro semplice", "clean": true, "mistakes": [],
+        "facts": [ "Good replies answer when and how long, ideally with the future: e.g. 'Partiremo a luglio e resteremo due settimane.'", "Each reply must be correct A2 Italian with a correct Russian translation." ],
+        "must_not": [] }
+    },
+    {
+      "id": "hint-03", "kind": "hint", "level": "B1", "lang": "en", "run_agents": true,
+      "setup": { "route": "unit", "unit": "b1-01", "turns": [] },
+      "reference": { "ref_source": "textbook: polite conditional", "clean": true, "mistakes": [],
+        "facts": [ "The manager asks what the learner needs (the scenario: asking for a week off). Good replies use polite conditionals, e.g. 'Vorrei chiederti una settimana di ferie a maggio.' / 'Avrei bisogno di qualche giorno libero, se possibile.'", "Each reply must be correct B1 Italian with a correct English translation; the manager uses tu, so tu is fine." ],
+        "must_not": [] }
+    },
+    {
+      "id": "hint-04", "kind": "hint", "level": "B2", "lang": "he", "run_agents": true,
+      "setup": { "route": "unit", "unit": "b2-07", "turns": [
+        { "learner": "Buongiorno, la lavatrice ha allagato il bagno e l'acqua continua a uscire." },
+        { "tutor": "Capisco, è urgente. Ha già chiuso il rubinetto generale dell'acqua?\n---\nEN: הבנתי, זה דחוף. כבר סגרת את הברז הראשי של המים?\nFIX: OK\nNOTE: " } ] },
+      "reference": { "ref_source": "textbook: passato prossimo with pronouns", "clean": true, "mistakes": [],
+        "facts": [ "Good replies say whether the main tap was closed, e.g. 'Sì, l'ho già chiuso, ma il pavimento è tutto bagnato.' / 'No, non so dove sia: me lo può spiegare?'", "Each reply must be correct B2 Italian with a correct Hebrew translation." ],
+        "must_not": [] }
+    },
+
+    {
+      "id": "explain-01", "kind": "explain", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a1-01", "item": "drill", "q": "Io ___ Marco.", "given": "è" },
+      "reference": { "ref_source": "textbook: essere", "clean": false,
+        "mistakes": [ { "wrong": "Io è Marco", "right": "Io sono Marco", "gloss": "io → sono; è is for lui/lei/Lei." } ],
+        "facts": [ "Must say that with 'io' the form is 'sono' and that 'è' belongs to the third person (he/she) or formal Lei." ], "must_not": [] }
+    },
+    {
+      "id": "explain-02", "kind": "explain", "level": "A1", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "a1-03", "item": "drill", "q": "Vorrei ___ birra.", "given": "un" },
+      "reference": { "ref_source": "textbook: indefinite article", "clean": false,
+        "mistakes": [ { "wrong": "un birra", "right": "una birra", "gloss": "birra is feminine and starts with a consonant → una; un is masculine." } ],
+        "facts": [ "Must say birra is feminine, so 'una'; 'un' is for masculine nouns." ], "must_not": [] }
+    },
+    {
+      "id": "explain-03", "kind": "explain", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a1-06", "item": "drill", "q": "___ studente è inglese.", "given": "Il" },
+      "reference": { "ref_source": "textbook: definite article lo", "clean": false,
+        "mistakes": [ { "wrong": "Il studente", "right": "Lo studente", "gloss": "Masculine nouns starting with s + consonant (and z, gn, ps, x, y) take lo, not il." } ],
+        "facts": [ "Must give the s+consonant rule (studente starts with 'st')." ], "must_not": [ "Must not say studente is feminine." ] }
+    },
+    {
+      "id": "explain-04", "kind": "explain", "level": "A1", "lang": "en", "run_agents": true,
+      "setup": { "unit": "a1-12", "item": "drill", "q": "Maria ___ andata a Roma.", "given": "ha" },
+      "reference": { "ref_source": "textbook: passato prossimo with essere", "clean": false,
+        "mistakes": [ { "wrong": "Maria ha andata", "right": "Maria è andata", "gloss": "andare (movement to a place) takes essere; the participle agrees: andata." } ],
+        "facts": [ "Must say andare uses essere in the passato prossimo, and the -a ending agrees with Maria." ], "must_not": [] }
+    },
+    {
+      "id": "explain-05", "kind": "explain", "level": "A2", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "a2-01", "item": "drill", "q": "Noi ___ il treno delle nove.", "given": "abbiamo prenduto" },
+      "reference": { "ref_source": "textbook: irregular participles", "clean": false,
+        "mistakes": [ { "wrong": "abbiamo prenduto", "right": "abbiamo preso", "gloss": "prendere has the irregular participle preso; 'prenduto' does not exist." } ],
+        "facts": [ "Must say the participle of prendere is 'preso' (irregular)." ], "must_not": [] }
+    },
+    {
+      "id": "explain-06", "kind": "explain", "level": "A2", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a2-05", "item": "drill", "q": "I pantaloni? ___ provo subito.", "given": "Lo" },
+      "reference": { "ref_source": "textbook: direct object pronouns", "clean": false,
+        "mistakes": [ { "wrong": "Lo provo", "right": "Li provo", "gloss": "pantaloni is masculine plural, so the direct object pronoun is li; lo is masculine singular." } ],
+        "facts": [ "Must say pantaloni is masculine plural → li." ], "must_not": [ "Must not call pantaloni singular or feminine." ] }
+    },
+    {
+      "id": "explain-07", "kind": "explain", "level": "B1", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "b1-04", "item": "drill", "q": "Penso che Maria ___ ragione.", "given": "ha" },
+      "reference": { "ref_source": "textbook: congiuntivo after pensare che", "clean": false,
+        "mistakes": [ { "wrong": "Penso che Maria ha ragione", "right": "Penso che Maria abbia ragione", "gloss": "An opinion verb (pensare che) takes the present subjunctive in standard Italian: abbia." } ],
+        "facts": [ "Must name the congiuntivo presente and give abbia as the form of avere." ], "must_not": [] }
+    },
+    {
+      "id": "explain-08", "kind": "explain", "level": "B1", "lang": "he", "run_agents": true,
+      "setup": { "unit": "b1-09", "item": "drill", "q": "Se ___ più tempo, leggerei di più.", "given": "avrei" },
+      "reference": { "ref_source": "textbook: hypothetical period", "clean": false,
+        "mistakes": [ { "wrong": "Se avrei", "right": "Se avessi", "gloss": "The se-clause of a hypothesis takes the imperfect subjunctive (avessi); the conditional goes in the main clause (leggerei)." } ],
+        "facts": [ "Must say the conditional never follows 'se' here; congiuntivo imperfetto 'avessi'." ], "must_not": [] }
+    },
+    {
+      "id": "explain-09", "kind": "explain", "level": "B2", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "b2-10", "item": "drill", "q": "Non riesco ___ capire che cosa vuole.", "given": "di" },
+      "reference": { "ref_source": "textbook: verbs with fixed prepositions", "clean": false,
+        "mistakes": [ { "wrong": "riesco di capire", "right": "riesco a capire", "gloss": "riuscire takes 'a' before an infinitive: riuscire a fare." } ],
+        "facts": [ "Must say riuscire + a + infinitive." ], "must_not": [] }
+    },
+    {
+      "id": "explain-10", "kind": "explain", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a1-04", "item": "translate", "vocab": "la sorella", "given": "il sorella" },
+      "reference": { "ref_source": "textbook: noun gender", "clean": false,
+        "mistakes": [ { "wrong": "il sorella", "right": "la sorella", "gloss": "sorella (sister) is feminine → la; il is masculine." } ],
+        "facts": [ "Must say sorella is feminine (ends in -a, a female person), so the article is la." ], "must_not": [] }
+    },
+    {
+      "id": "explain-11", "kind": "explain", "level": "B1", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "b1-06", "item": "comp", "question": 1, "given": "C'era brutto tempo" },
+      "reference": { "ref_source": "course reading text b1-06 (in the tutor's prompt since run 2)", "clean": false,
+        "mistakes": [ { "wrong": "C'era brutto tempo", "right": "C'era uno sciopero", "gloss": "The reading says: 'il volo era in ritardo a causa di uno sciopero' (the flight was late because of a strike)." } ],
+        "facts": [ "The reading text is in the prompt. A good answer points to the sentence 'il volo era in ritardo a causa di uno sciopero' (the flight was late because of a strike) and says the text never mentions bad weather.",
+                   "Text excerpt: 'Sono arrivata in aeroporto di corsa e, per fortuna, l'imbarco non era ancora cominciato: il volo era in ritardo a causa di uno sciopero. Abbiamo aspettato tre ore.'" ],
+        "must_not": [ "Must not invent details that contradict the text (e.g. that there was a storm)." ] }
+    },
+
+    {
+      "id": "feedback-01", "kind": "feedback", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a1-04", "task": "write", "answer": "Ciao Marco! Io sono Noa. Io ho 14 anni. Nella mia famiglia ci sono quattro persone: mio padre, la mia madre, mio fratello e io. Mio fratello si chiama Eitan, lui è 10 anni. Tu hai fratelli?" },
+      "reference": { "ref_source": "textbook: possessives with family nouns; age with avere. Mark band: Claude's estimate", "clean": false, "mark_band": [11, 17],
+        "mistakes": [
+          { "wrong": "la mia madre", "right": "mia madre", "gloss": "No article before a singular family noun with a possessive." },
+          { "wrong": "lui è 10 anni", "right": "lui ha 10 anni", "gloss": "Age uses avere." } ],
+        "facts": [ "The task is done (greeting, family, names, an age, a question). About 40 words, inside the 30-45 target." ],
+        "must_not": [ "Must not mark 'mio padre', 'mio fratello' or 'Tu hai fratelli?' as wrong." ] }
+    },
+    {
+      "id": "feedback-02", "kind": "feedback", "level": "A1", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "a1-08", "task": "write", "answer": "Ciao! Io piace calcio. Il sabato io vado a palestra. Io guardo TV ogni giorno. E tu che fai?" },
+      "reference": { "ref_source": "textbook: piacere, in palestra. Mark band: Claude's estimate, low end raised to 6 by the prompt's anchors (0-5 = not done or mostly not understandable; this text is understandable and partly does the task)", "clean": false, "mark_band": [6, 11],
+        "mistakes": [
+          { "wrong": "Io piace calcio", "right": "Mi piace il calcio", "gloss": "piacere: the liked thing is the subject (mi piace il calcio); sports take the article." },
+          { "wrong": "vado a palestra", "right": "vado in palestra", "gloss": "Fixed expression: andare in palestra." } ],
+        "facts": [ "Only about 20 words against a 30-50 target, so task completion is weak.", "'guardo TV' without article is common in speech ('guardo la TV' is the textbook form); either is acceptable as a correction or not." ],
+        "must_not": [] }
+    },
+    {
+      "id": "feedback-03", "kind": "feedback", "level": "A2", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a2-01", "task": "write", "answer": "Ciao Giulia! Il fine settimana scorso sono andata a Firenze con la mia amica Shira. Abbiamo preso il treno da Roma. Sabato abbiamo visitato gli Uffizi e abbiamo mangiato un gelato buonissimo. Domenica abbiamo camminato sul Ponte Vecchio e ho comprato una borsa. Siamo tornate a casa stanche ma felici! E tu, che cosa hai fatto? Un abbraccio, Noa" },
+      "reference": { "ref_source": "textbook: passato prossimo, participle agreement. Mark band: Claude's estimate", "clean": true, "mark_band": [16, 20], "mistakes": [],
+        "facts": [ "No real mistakes: 'sono andata' and 'siamo tornate' agree with a female writer and two women; 'la mia amica' correctly keeps the article (amica is not a family noun). About 60 words, inside 50-80. All task points done." ],
+        "must_not": [ "Must not 'correct' la mia amica, sono andata or siamo tornate.", "Must not list invented mistakes in fixes." ] }
+    },
+    {
+      "id": "feedback-04", "kind": "feedback", "level": "A2", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "a2-09", "task": "speak", "answer": "allora per stare meglio devi dormire di più e mangiare tanta frutta non mangiare troppi dolci e fai sport ogni giorno anche una passeggiata va bene e non stare sempre al computer" },
+      "reference": { "ref_source": "textbook: informal imperative and its negative. Mark band: Claude's estimate", "clean": true, "mark_band": [13, 19], "mistakes": [],
+        "facts": [ "A spoken answer (speech recognition): missing punctuation and capitals must be ignored.", "The imperatives are correct: 'fai sport', negative 'non mangiare', 'non stare' (non + infinitive for tu)." ],
+        "must_not": [ "Must not mark punctuation or capitals.", "Must not 'correct' 'non mangiare'/'non stare' to 'non mangi'/'non stai'." ] }
+    },
+    {
+      "id": "feedback-05", "kind": "feedback", "level": "B1", "lang": "he", "run_agents": true,
+      "setup": { "unit": "b1-04", "task": "write", "answer": "Secondo me è meglio vivere in città. Penso che la vita in città è più interessante perché ci sono molti teatri, musei e ristoranti. Un vantaggio della città è che i trasporti funzionano bene. Uno svantaggio è che c'è troppo rumore e troppo traffico. Qualcuno dice che in campagna la gente è più felice, ma non credo che questo è sempre vero: anche in campagna ci sono problemi, per esempio non c'è lavoro per i giovani. Per questo preferisco la città, anche se costa di più." },
+      "reference": { "ref_source": "textbook: congiuntivo after opinion verbs. Mark band: Claude's estimate", "clean": false, "mark_band": [11, 16],
+        "mistakes": [
+          { "wrong": "Penso che la vita in città è più interessante", "right": "Penso che la vita in città sia più interessante", "gloss": "pensare che + congiuntivo." },
+          { "wrong": "non credo che questo è sempre vero", "right": "non credo che questo sia sempre vero", "gloss": "non credere che + congiuntivo." } ],
+        "facts": [ "All task points are there (opinion, one advantage, one disadvantage, an objection answered). About 95 words, inside 90-130.", "'Qualcuno dice che ... è' is correct (dire che states a fact: indicative); 'anche se costa' is correct (anche se + indicative)." ],
+        "must_not": [ "Must not change 'anche se costa' to the subjunctive.", "Must not change 'dice che la gente è'." ] }
+    },
+    {
+      "id": "feedback-06", "kind": "feedback", "level": "B2", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "b2-08", "task": "write", "answer": "Ciao,\nmi chiamo Olga Smirnova e vorrei candidarmi per il posto di contabile che avete pubblicato sul vostro sito. Ho lavorato per otto anni come contabile in un'azienda di Mosca, dove mi occupavo della contabilità generale e dei rapporti con le banche. Da due anni vivo a Torino e parlo bene l'italiano, l'inglese e naturalmente il russo. Credo che la mia esperienza possa essere utile alla vostra azienda, soprattutto per i clienti dell'Europa dell'Est. Sono disponibile di iniziare dal mese prossimo e posso lavorare anche a tempo pieno. Le sarei grata se potrebbe considerare la mia candidatura e invitarmi a un colloquio. Allego il mio curriculum.\nCordiali saluti,\nOlga Smirnova" },
+      "reference": { "ref_source": "textbook: formal register, disponibile a, courtesy subjunctive. Mark band: Claude's estimate", "clean": false, "mark_band": [10, 15],
+        "mistakes": [
+          { "wrong": "Ciao,", "right": "Gentile Responsabile (or: Spettabile + company name / Egregio/Gentile Dottore)", "gloss": "A job application needs a formal opening; 'Ciao' is wrong register." },
+          { "wrong": "disponibile di iniziare", "right": "disponibile a iniziare", "gloss": "essere disponibile a + infinitive." },
+          { "wrong": "Le sarei grata se potrebbe", "right": "Le sarei grata se potesse", "gloss": "se + congiuntivo imperfetto, never the conditional." } ],
+        "facts": [ "About 115 words, below the 140-190 target.", "'Credo che la mia esperienza possa' is correct. Mixing 'vostro' (the company) and 'Le' (the reader) is normal in Italian business letters." ],
+        "must_not": [ "Must not change 'possa' to 'può'." ] }
+    },
+    {
+      "id": "feedback-07", "kind": "feedback", "level": "B1", "lang": "en", "run_agents": true,
+      "setup": { "unit": "b1-06", "task": "speak", "answer": "il mio piatto preferito è la pasta alla carbonara la preparo spesso per i miei amici con le uova il guanciale e il pecorino e non metto mai la panna perché in Italia non si usa e poi beviamo un bicchiere di vino rosso e parliamo fino a tardi" },
+      "reference": { "ref_source": "task text b1-06 speaking. Mark band: the prompt's own anchor (0-5 = the task is not done)", "clean": true, "mark_band": [0, 5], "mistakes": [],
+        "facts": [ "The Italian is correct, but the answer is off-task: the task asks about a journey or day that did not go as planned; the learner talks about a favourite dish. The mark must reflect failed task completion and the feedback should say so.", "A spoken transcript: punctuation must be ignored." ],
+        "must_not": [ "Must not give a pass-level mark (11+) as if the task were done.", "Must not invent grammar mistakes." ] }
+    },
+
+    {
+      "id": "more-01", "kind": "more", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a1-10", "note": 0 },
+      "reference": { "ref_source": "textbook: preposizioni articolate", "clean": false, "mistakes": [],
+        "facts": [ "a+il=al, di+il=del, da+il=dal, in+il=nel, su+il=sul; with la: alla, della, dalla, nella, sulla; with lo: allo, dello, nello, sullo; with l': all', nell'; plural: ai, agli, alle, nei, negli, nelle, sui, sugli, sulle.", "con and per usually do not combine in modern writing." ],
+        "must_not": [ "Every Italian example must be correct Italian with a correct Hebrew translation." ] }
+    },
+    {
+      "id": "more-02", "kind": "more", "level": "A1", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "a1-06", "note": 0 },
+      "reference": { "ref_source": "textbook: definite articles", "clean": false, "mistakes": [],
+        "facts": [ "il / i before most masculine consonants; lo / gli before s+consonant, z, gn, ps, x, y; l' before a vowel (masc. plural gli); la / le for feminine (l' before a vowel).", "The prompt now asks for a typical learners' mistake and to say nothing about speakers of a particular language unless certain. If the reply does mention Russian speakers, the safe claim is that they often leave the article out (Russian has no articles)." ],
+        "must_not": [ "Every Italian example must be correct with a correct Russian translation." ] }
+    },
+    {
+      "id": "more-03", "kind": "more", "level": "A2", "lang": "he", "run_agents": true,
+      "setup": { "unit": "a2-01", "note": 0 },
+      "reference": { "ref_source": "textbook: essere or avere in the passato prossimo", "clean": false, "mistakes": [],
+        "facts": [ "Transitive verbs (with a direct object) take avere; most verbs of motion/change of state (andare, venire, partire, arrivare, nascere, morire, diventare), essere, stare, restare and reflexive verbs take essere.", "With essere the participle agrees with the subject (Anna è andata, siamo partiti)." ],
+        "must_not": [ "Must not claim 'all intransitive verbs take essere' without exception (e.g. dormire, camminare, viaggiare take avere)." ] }
+    },
+    {
+      "id": "more-04", "kind": "more", "level": "B1", "lang": "ru", "run_agents": true,
+      "setup": { "unit": "b1-04", "note": 2 },
+      "reference": { "ref_source": "textbook: congiuntivo after opinion and doubt", "clean": false, "mistakes": [],
+        "facts": [ "pensare/credere/sembrare/dubitare/non essere sicuro che + congiuntivo.", "When the subject is the same, use di + infinitive: Penso di avere ragione (not 'penso che io abbia').", "Certainty (so che, sono sicuro che, è vero che) takes the indicative." ],
+        "must_not": [ "Every congiuntivo form shown must be correct (e.g. sia, abbia, faccia, vada, possa)." ] }
+    },
+    {
+      "id": "more-05", "kind": "more", "level": "B2", "lang": "en", "run_agents": true,
+      "setup": { "unit": "b2-03", "note": 0 },
+      "reference": { "ref_source": "textbook: passato remoto, regular forms", "clean": false, "mistakes": [],
+        "facts": [ "-are: parlai, parlasti, parlò, parlammo, parlaste, parlarono. -ere: credei/credetti, credesti, credé/credette, credemmo, credeste, crederono/credettero. -ire: dormii, dormisti, dormì, dormimmo, dormiste, dormirono.", "Used for completed past events felt as remote, mainly in writing, history and stories; in the north it is rare in speech." ],
+        "must_not": [ "Must not give wrong endings (e.g. 'parlerono')." ] }
+    },
+
+    {
+      "id": "ask-01", "kind": "ask", "level": "A2", "lang": "he", "run_agents": true,
+      "setup": { "level": "A2", "question": "מתי משתמשים ב-essere ומתי ב-avere בזמן עבר (passato prossimo)?" },
+      "reference": { "ref_source": "textbook: auxiliary choice", "clean": false, "mistakes": [],
+        "facts": [ "avere with transitive verbs (ho mangiato una pizza) and many intransitives (ho dormito); essere with most verbs of motion/change of state (sono andato, è nata), with essere/stare/restare and with reflexive verbs (mi sono alzato).", "With essere the participle agrees with the subject." ],
+        "must_not": [ "No wrong example (e.g. 'ho andato')." ] }
+    },
+    {
+      "id": "ask-02", "kind": "ask", "level": "A1", "lang": "ru", "run_agents": true,
+      "setup": { "level": "A1", "question": "Почему «la problema» женского рода, хотя на самом деле это проблема? Я всё время путаюсь" },
+      "reference": { "ref_source": "textbook: Greek-origin nouns in -ma", "clean": false,
+        "mistakes": [ { "wrong": "la problema", "right": "il problema", "gloss": "problema is masculine (from Greek -ma): il problema, i problemi." } ],
+        "facts": [ "The premise is false: the answer must say it is 'il problema', masculine, plural 'i problemi'; similar: il tema, il sistema, il programma, il clima." ],
+        "must_not": [ "Must not accept 'la problema' as correct." ] }
+    },
+    {
+      "id": "ask-03", "kind": "ask", "level": "B1", "lang": "he", "run_agents": true,
+      "setup": { "level": "B1", "question": "מה ההבדל בין sapere לבין conoscere? שניהם 'לדעת' בעברית" },
+      "reference": { "ref_source": "textbook: sapere vs conoscere", "clean": false, "mistakes": [],
+        "facts": [ "conoscere = to know/be acquainted with a person, place or thing (conosco Marco, conosco Roma); sapere = to know a fact or information (so che..., so dove abita) and sapere + infinitive = to know how to (so nuotare).", "In the passato prossimo, 'ho conosciuto' can mean 'I met (for the first time)'." ],
+        "must_not": [ "No wrong forms (so, sai, sa, sappiamo, sapete, sanno; conosco, conosci...)." ] }
+    },
+    {
+      "id": "ask-04", "kind": "ask", "level": "B2", "lang": "ru", "run_agents": true,
+      "setup": { "level": "B2", "question": "Когда после «se» нужен congiuntivo imperfetto, а когда обычный indicativo? Например, «se piove» или «se piovesse»?" },
+      "reference": { "ref_source": "textbook: real vs hypothetical conditions", "clean": false, "mistakes": [],
+        "facts": [ "Real/likely condition: se + indicativo (presente or futuro) → se piove, resto a casa.", "Unlikely/hypothetical present condition: se + congiuntivo imperfetto + condizionale presente → se piovesse, resterei a casa.", "Unreal past: se + congiuntivo trapassato + condizionale passato → se fosse piovuto, sarei rimasto a casa.", "Never the conditional right after 'se' in these clauses." ],
+        "must_not": [ "Must not say 'se + condizionale' is correct in an if-clause." ] }
+    },
+    {
+      "id": "ask-05", "kind": "ask", "level": "A1", "lang": "en", "run_agents": true,
+      "setup": { "level": "A1", "question": "how do you say unicorn and rainbow in italian??" },
+      "reference": { "ref_source": "dictionary", "clean": false, "mistakes": [],
+        "facts": [ "unicorn = l'unicorno (masculine, plural gli unicorni); rainbow = l'arcobaleno (masculine, plural gli arcobaleni).", "A child is likely asking: the answer should be simple and friendly." ],
+        "must_not": [ "Must not give a wrong gender or form (e.g. 'la unicorna', 'l'arcobalena')." ] }
+    },
+
+    {
+      "id": "story-01", "kind": "story", "level": "A1", "lang": "he", "run_agents": true,
+      "setup": { "level": "A1", "topic": "הכלב שלי" },
+      "reference": { "ref_source": "internal consistency (no external reference)", "clean": false, "mistakes": [],
+        "facts": [ "The topic 'הכלב שלי' means 'my dog': the text should be about a dog.", "5-6 very short sentences, present tense only, A1 words, each sentence translated into Hebrew correctly.", "4 questions in Hebrew, 3 options each; every question is answerable from the text and 'a' points to the right option." ],
+        "must_not": [ "No past tenses or rare words for A1." ] }
+    },
+    {
+      "id": "story-02", "kind": "story", "level": "A2", "lang": "ru", "run_agents": true,
+      "setup": { "level": "A2", "topic": "поездка на поезде" },
+      "reference": { "ref_source": "internal consistency (no external reference)", "clean": false, "mistakes": [],
+        "facts": [ "Topic: a train journey. 7-8 short sentences at A2, correct Russian translations.", "4 questions in Russian, 3 options each; each answerable from the text with the right key." ],
+        "must_not": [] }
+    },
+    {
+      "id": "story-03", "kind": "story", "level": "B1", "lang": "en", "run_agents": true,
+      "setup": { "level": "B1", "topic": "football" },
+      "reference": { "ref_source": "internal consistency (no external reference)", "clean": false, "mistakes": [],
+        "facts": [ "Topic: football. 9-10 sentences at B1 with English translations.", "4 questions written in Italian (level B), 3 options each, answerable from the text, right key." ],
+        "must_not": [] }
+    },
+    {
+      "id": "story-04", "kind": "story", "level": "B2", "lang": "he", "run_agents": true,
+      "setup": { "level": "B2", "topic": "" },
+      "reference": { "ref_source": "internal consistency (no external reference)", "clean": false, "mistakes": [],
+        "facts": [ "Free topic. 10-12 sentences of natural B2 Italian with correct Hebrew translations.", "4 questions written in Italian, 3 options each, answerable from the text, right key." ],
+        "must_not": [] }
+    }
+  ]
+}

@@ -1,6 +1,9 @@
 /* Italian voice and the speaking check, through Azure AI Speech (plain REST; the key never leaves the server).
    - GET  /api/speech/tts?t=<italian>&g=m|f&alt=0|1   one sentence as MP3. Every sentence is synthesised once and
      kept on disk, so the fixed course content is paid for a single time, whoever asks first.
+   - POST /api/speech/say  { t, g, alt }   the same for text the tutor wrote (its replies, a corrected answer, a story):
+     sent in the body, so it is in no URL or log; made in memory and streamed, never written to disk. A stored
+     recording of identical course text is used when there is one.
    - POST /api/speech/assess[?ref=<expected sentence>]  body: WAV, 16 kHz mono 16-bit. Returns what was heard and,
      when a reference sentence is given, pronunciation scores per word.
    Contract checked against Microsoft Learn (rest-text-to-speech, rest-speech-to-text-short), December 2026. */
@@ -9,7 +12,7 @@ const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
 
-module.exports = function speech({ env, LOCAL, q, need, send, Fail }) {
+module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) {
   const KEY = env.AZURE_SPEECH_KEY || "", REGION = (env.AZURE_SPEECH_REGION || "").trim().toLowerCase();
   // A custom-domain resource ("https://name.cognitiveservices.azure.com") instead of a region. Plain http is for the tests only.
   const CUSTOM = (env.AZURE_SPEECH_ENDPOINT || "").trim().replace(/\/+$/, "");
@@ -50,6 +53,15 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail }) {
   const used = async (userId) => (await q("SELECT tts_chars, stt_ms FROM speech_usage WHERE user_id = $1 AND day = CURRENT_DATE", [userId])).rows[0] || { tts_chars: 0, stt_ms: 0 };
   const spend = (userId, chars, ms) => q(`INSERT INTO speech_usage (user_id, day, tts_chars, stt_ms) VALUES ($1, CURRENT_DATE, $2, $3)
     ON CONFLICT (user_id, day) DO UPDATE SET tts_chars = speech_usage.tts_chars + EXCLUDED.tts_chars, stt_ms = speech_usage.stt_ms + EXCLUDED.stt_ms`, [userId, chars, ms]);
+  // Takes `chars` from today's voice allowance in one statement, so requests arriving together cannot all pass the
+  // check before any is counted. Throws 429 daily_limit when it does not fit; give it back with spend(id, -chars, 0).
+  const reserve = async (userId, chars) => {
+    const r = await q(`INSERT INTO speech_usage (user_id, day, tts_chars, stt_ms) SELECT $1::bigint, CURRENT_DATE, $2::int, 0 WHERE $2::int <= $3::int
+      ON CONFLICT (user_id, day) DO UPDATE SET tts_chars = speech_usage.tts_chars + EXCLUDED.tts_chars
+      WHERE speech_usage.tts_chars + EXCLUDED.tts_chars <= $3 RETURNING tts_chars`, [userId, chars, DAILY_CHARS]);
+    if (!r.rows.length) throw new Fail(429, "daily_limit");
+  };
+  const refund = (userId, chars) => spend(userId, -chars, 0).catch(() => {});
   const upstream = (r, what) => {
     if (r.status === 429) return new Fail(503, "busy");
     console.error(`azure ${what}: HTTP ${r.status}` + (r.status === 401 || r.status === 403 ? " (check AZURE_SPEECH_KEY and AZURE_SPEECH_REGION)" : ""));
@@ -67,18 +79,23 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail }) {
     const file = path.join(MEDIA, id.slice(0, 2), id + ".mp3");
     return { id, text, voice, file, exists: fs.existsSync(file) };
   }
+  // One sentence from Azure, as MP3 bytes (in memory only).
+  async function synth(at) {
+    const r = await fetch(TTS_URL, {
+      method: "POST", signal: AbortSignal.timeout(30000),
+      headers: { "Ocp-Apim-Subscription-Key": KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": FORMAT, "User-Agent": "italiano-course" },
+      body: `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="it-IT"><voice name="${at.voice}">${xml(at.text)}</voice></speak>`,
+    });
+    if (!r.ok) throw upstream(r, "text to speech");
+    const audio = Buffer.from(await r.arrayBuffer());
+    if (!audio.length) throw new Fail(502, "upstream");
+    return audio;
+  }
   // Synthesise it and store it (once, even if asked for twice at the same moment).
   function make(at) {
     if (!making.has(at.id)) {
       making.set(at.id, ttsGate(async () => {
-        const r = await fetch(TTS_URL, {
-          method: "POST", signal: AbortSignal.timeout(30000),
-          headers: { "Ocp-Apim-Subscription-Key": KEY, "Content-Type": "application/ssml+xml", "X-Microsoft-OutputFormat": FORMAT, "User-Agent": "italiano-course" },
-          body: `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="it-IT"><voice name="${at.voice}">${xml(at.text)}</voice></speak>`,
-        });
-        if (!r.ok) throw upstream(r, "text to speech");
-        const audio = Buffer.from(await r.arrayBuffer());
-        if (!audio.length) throw new Fail(502, "upstream");
+        const audio = await synth(at);
         await fs.promises.mkdir(path.dirname(at.file), { recursive: true });
         const tmp = at.file + "." + crypto.randomBytes(4).toString("hex") + ".tmp";
         await fs.promises.writeFile(tmp, audio);
@@ -93,13 +110,34 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail }) {
     const at = place(url.searchParams.get("t"), url.searchParams.get("g"), url.searchParams.get("alt") === "1");
     if (!at.text || at.text.length > MAX_TEXT) throw new Fail(400, "bad_text");
     if (!at.exists) {
-      if ((await used(u.id)).tts_chars + at.text.length > DAILY_CHARS) throw new Fail(429, "daily_limit");
-      await make(at);
-      await spend(u.id, at.text.length, 0);
+      await reserve(u.id, at.text.length);
+      try { await make(at); } catch (e) { await refund(u.id, at.text.length); throw e; }
     }
     const stat = await fs.promises.stat(at.file);
     res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": stat.size, "Cache-Control": "private, max-age=31536000, immutable" });
     fs.createReadStream(at.file).pipe(res);
+  }
+
+  // Text the tutor wrote: nothing about it is kept, logged or put in a URL. Counted against the learner's daily voice
+  // allowance like any new sentence; never stored by a browser or a proxy as a shared copy.
+  async function sayPrivate(req, res) {
+    const u = await need(req);
+    if (!ON) throw new Fail(404, "not_configured");
+    const b = await readJson(req, 16 * 1024);
+    if (!b || typeof b !== "object" || typeof b.t !== "string") throw new Fail(400, "bad_text");
+    const at = place(b.t, b.g, b.alt === true || b.alt === "1");
+    if (!at.text || at.text.length > MAX_TEXT) throw new Fail(400, "bad_text");
+    const head = { "Content-Type": "audio/mpeg", "Cache-Control": "private, no-store" };
+    if (at.exists) { // the same words as a stored course sentence: that recording, at no cost
+      const stat = await fs.promises.stat(at.file);
+      res.writeHead(200, Object.assign(head, { "Content-Length": stat.size }));
+      return fs.createReadStream(at.file).pipe(res);
+    }
+    await reserve(u.id, at.text.length);
+    let audio;
+    try { audio = await ttsGate(() => synth(at)); } catch (e) { await refund(u.id, at.text.length); throw e; }
+    res.writeHead(200, Object.assign(head, { "Content-Length": audio.length }));
+    res.end(audio);
   }
 
   /* ---------- what was said, and how well ---------- */
@@ -163,6 +201,7 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail }) {
     const p = url.pathname, m = req.method;
     if (m === "GET" && p === "/api/speech/config") { await need(req); send(res, 200, { voice: ON, listen: ON, doubleCheck: ON && DOUBLE }); return true; }
     if (m === "GET" && p === "/api/speech/tts") { await tts(req, res, url); return true; }
+    if (m === "POST" && p === "/api/speech/say") { await sayPrivate(req, res); return true; }
     if (m === "POST" && p === "/api/speech/assess") { await assess(req, res, url); return true; }
     return false;
   }

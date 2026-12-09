@@ -65,3 +65,16 @@ CREATE TABLE IF NOT EXISTS signin_events (
 );
 CREATE INDEX IF NOT EXISTS signin_events_state ON signin_events (state_hash) WHERE state_hash IS NOT NULL;
 CREATE INDEX IF NOT EXISTS signin_events_email ON signin_events (email);
+
+-- What each learner has used of the paid tutor per day: calls, tokens, and the estimated cost in millionths of a
+-- US dollar at the prices in server/src/tutor.js. Amounts only: no prompt and no answer is ever stored.
+CREATE TABLE IF NOT EXISTS tutor_usage (
+  user_id    BIGINT NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  day        DATE NOT NULL,
+  calls      INT NOT NULL DEFAULT 0,
+  in_tokens  BIGINT NOT NULL DEFAULT 0,
+  out_tokens BIGINT NOT NULL DEFAULT 0,
+  micro_usd  BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day)
+);
+CREATE INDEX IF NOT EXISTS tutor_usage_day ON tutor_usage (day);

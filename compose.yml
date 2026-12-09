@@ -18,6 +18,9 @@ services:
       # The same for the rest of the API (progress, voice, speaking check).
       API_RATE: ${API_RATE:-10r/s}
       API_BURST: ${API_BURST:-40}
+      # The same for the tutor (each request is a paid call to the Claude API).
+      TUTOR_RATE: ${TUTOR_RATE:-30r/m}
+      TUTOR_BURST: ${TUTOR_BURST:-20}
       TLS_CONFIG: ""
     volumes:
       - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
@@ -56,6 +59,12 @@ services:
       SPEECH_DAILY_CHARS: ${SPEECH_DAILY_CHARS:-}
       SPEECH_DAILY_SECONDS: ${SPEECH_DAILY_SECONDS:-}
       SPEECH_DOUBLE_CHECK: ${SPEECH_DOUBLE_CHECK:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TUTOR_MODEL: ${TUTOR_MODEL:-}
+      TUTOR_MODEL_QUICK: ${TUTOR_MODEL_QUICK:-}
+      TUTOR_DAILY_USD: ${TUTOR_DAILY_USD:-}
+      TUTOR_MONTHLY_USD: ${TUTOR_MONTHLY_USD:-}
+      TUTOR_FALLBACKS: ${TUTOR_FALLBACKS:-}
     volumes:
       - media:/data/media
 

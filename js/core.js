@@ -280,6 +280,7 @@
       try { localStorage.setItem(K_OWNER, me.email); localStorage.removeItem(K_BASED); } catch (e) { /* ignore */ }
     }
     Account.api("GET", "speech/config").then((c) => { Speech.remote = c; changed(); }, () => {});
+    Account.api("GET", "tutor/config").then((c) => { if (c && c.on) { AI.kinds = c.kinds || []; AI.fn = remoteTutor; changed(); } }, () => {});
     const ref = (which) => ({ set: (obj) => Account.api("PUT", "progress/" + which, obj) });
     cloud.refs = { state: ref("state"), srs: ref("srs") };
     let pulling = null;
@@ -358,6 +359,7 @@
     get cards() { return srs.c; },
     get cloud() { return cloud.status; },
     onChange(f) { listeners.add(f); return () => listeners.delete(f); },
+    get listening() { return listeners.size; }, // for the tests: what is following changes right now
     save() { persist("state"); changed(); },
     unit(id) { return state.units[id] || {}; },
     mark(id, patch) {
@@ -526,13 +528,19 @@
     canSpeak() { return Speech.useRemote() || (!!Speech.tts && !Speech.ttsOff) || (!!window.speechSynthesis && !Speech.ttsOff); },
     useRemote() { return !!(Speech.remote && Speech.remote.voice) && Speech.voiceMode() !== "device"; },
     // The course server's voices: one stored recording per sentence, played in order. Speed is set on playback,
-    // so the server keeps a single copy of each sentence.
+    // so the server keeps a single copy of each sentence. Text the tutor wrote (opts.tutor) goes in a request body
+    // instead of the address, and the server makes it without keeping it (POST speech/say).
     async sayRemote(lines, rate, opts) {
       const mine = ++Speech.turn, a = Speech.audio || (Speech.audio = new Audio());
       if (Speech.settle) Speech.settle(null);
       for (let i = 0; i < lines.length; i++) {
         const l = lines[i];
-        a.src = backend + "speech/tts?" + new URLSearchParams({ t: l.text, g: l.g, alt: l.alt ? "1" : "0" });
+        if (opts.tutor) {
+          const src = await Speech.privateAudio(l);
+          if (mine !== Speech.turn) { if (src) URL.revokeObjectURL(src); return false; }
+          if (Speech.blob) URL.revokeObjectURL(Speech.blob);
+          Speech.blob = src; a.src = src || "";
+        } else a.src = backend + "speech/tts?" + new URLSearchParams({ t: l.text, g: l.g, alt: l.alt ? "1" : "0" });
         a.defaultPlaybackRate = rate; a.playbackRate = rate;
         opts.onLine && opts.onLine(i);
         const how = await new Promise((res) => {
@@ -549,6 +557,14 @@
         }
       }
       return true;
+    },
+    // One line of tutor text as a playable address (a blob in this page only), or null.
+    async privateAudio(l) {
+      try {
+        const r = await fetch(backend + "speech/say", { method: "POST", credentials: "same-origin", cache: "no-store",
+          headers: { "Content-Type": "application/json", "X-Requested-With": "italiano" }, body: JSON.stringify({ t: l.text, g: l.g, alt: !!l.alt }) });
+        return r.ok ? URL.createObjectURL(await r.blob()) : null;
+      } catch (e) { return null; }
     },
     stop() {
       Speech.turn++;
@@ -641,17 +657,100 @@
   };
 
   /* ---------- the tutor (Claude) ---------- */
+  // Every task that asks the tutor, by the name the course's own server knows it by (server/src/tutor.js, KINDS).
+  const TUTOR_TASKS = ["chat", "hint", "explain", "more", "ask", "feedback", "story"];
+  // On the course's own server the tutor is server/src/tutor.js, with the same contract as the artifact's `sample`:
+  // fn(input, opts) gives { text }, fn.json(input, opts) the parsed value, opts.onText({ text }) gets the reply so far.
+  // The reply streams as server-sent events; where the browser cannot read a body as it arrives, it comes whole.
+  const remoteTutor = (input, opts) => askServer(input, opts).then((end) => ({ text: end.text }));
+  remoteTutor.json = (input, opts) => askServer(input, opts).then((end) => end.json);
+  async function askServer(input, opts) {
+    opts = opts || {};
+    const gone = (e) => ({ code: e && e.name === "AbortError" ? "cancelled" : "upstream_error" });
+    let r;
+    try {
+      r = await fetch(backend + "tutor/ask", { method: "POST", credentials: "same-origin", signal: opts.signal, body: JSON.stringify({ kind: opts.kind, input }),
+        headers: { "X-Requested-With": "italiano", "Content-Type": "application/json" } });
+    } catch (e) { throw gone(e); }
+    if (!r.ok) {
+      const data = await r.json().catch(() => null), err = (data && data.error) || "";
+      if (r.status === 401) { if (Account.me) { Account.me = null; changed(); } throw { code: "session_expired" }; }
+      if (r.status === 404) throw { code: "not_granted" };
+      if (r.status === 413) throw { code: "too_long" };
+      if (r.status === 429 && (err === "daily_limit" || err === "month_limit")) throw { code: err };
+      throw { code: r.status === 429 || r.status === 503 ? "rate_limited" : "upstream_error" };
+    }
+    let soFar = "", end = null;
+    const take = (chunk) => { // reads the complete events in chunk and returns the unfinished rest
+      const events = chunk.split(/\r?\n\r?\n/), rest = events.pop();
+      events.forEach((ev) => ev.split(/\r?\n/).forEach((line) => {
+        if (line.slice(0, 5) !== "data:") return; // ": ok" and ": hb" are only there to keep the line open
+        let o = null; try { o = JSON.parse(line.slice(5)); } catch (e) { return; }
+        if (o && o.t === "text") { soFar += o.d; if (opts.onText) opts.onText({ text: soFar }); }
+        else if (o && (o.t === "done" || o.t === "error")) end = o;
+      }));
+      return rest;
+    };
+    try {
+      if (r.body && r.body.getReader && window.TextDecoder) {
+        const reader = r.body.getReader(), dec = new TextDecoder();
+        let buf = "";
+        for (;;) { const step = await reader.read(); if (step.done) break; buf = take(buf + dec.decode(step.value, { stream: true })); }
+        take(buf + dec.decode() + "\n\n");
+      } else take((await r.text()) + "\n\n");
+    } catch (e) { throw gone(e); }
+    if (!end) throw { code: "upstream_error" }; // the line broke before the end
+    if (end.t === "error") throw { code: end.code || "upstream_error" };
+    return end;
+  }
+  // The artifact's `sample` gets the options it knows: the task name is for the course's own server only.
+  const forSample = (opts) => { if (Account.backend || !opts || !("kind" in opts)) return opts; const o = Object.assign({}, opts); delete o.kind; return o; };
   const AI = {
     fn: null, off: false,
-    async init() { AI.fn = await use("sample"); changed(); },
-    get ok() { return !!AI.fn && !AI.off; },
-    fail(e) {
+    kinds: null, // on the course's own server: the tasks it answers (GET api/tutor/config); null on the artifact, where sample does all
+    async init() { if (Account.backend) return; AI.fn = await use("sample"); changed(); }, // the server's answer arrives in initServer
+    // The one rule: AI.can(task) says whether that tutor task works here (the artifact's sample does every task; the
+    // course's own server lists the ones it answers). AI.ok: every task does. Screens ask AI.can, through AI.slot.
+    get ok() { return TUTOR_TASKS.every((k) => AI.can(k)); },
+    can(task) { return !!AI.fn && !AI.off && (!AI.kinds || AI.kinds.includes(task)); },
+    // A piece of a screen that depends on one task: on() while it works, off() (or nothing) while it does not. The
+    // tutor's availability arrives after the first paint (the server's answer, the artifact's sample) and can drop
+    // (switched off for the page): the slot swaps only its own contents then, so nothing else on the screen is redrawn
+    // (no typed text, choice or playing audio is lost). It stops following once it is off the page: checked one task
+    // after it was made (screens are built and attached in one go), and again whenever it is asked to redraw.
+    slot(task, on, off) {
+      const box = h("span.tutor-slot");
+      let now = null, settled = false;
+      const draw = () => {
+        if (settled && !box.isConnected) { listeners.delete(draw); return; }
+        const can = AI.can(task); if (can === now) return; now = can;
+        const el = can ? on && on() : off && off();
+        box.replaceChildren(...(el ? [el] : []));
+      };
+      draw(); listeners.add(draw);
+      setTimeout(() => { settled = true; if (!box.isConnected) listeners.delete(draw); }, 0);
+      return box;
+    },
+    // Every tutor call is given AI.signal(): it is cancelled when the learner leaves the screen (AI.leave, called on
+    // every navigation), and also by `own` when given (a Stop button). A cancelled call shows nothing.
+    screen: new AbortController(),
+    leave() { AI.screen.abort(); AI.screen = new AbortController(); },
+    signal(own) {
+      const c = new AbortController(), stop = () => c.abort();
+      [AI.screen.signal, own].forEach((s) => { if (!s) return; if (s.aborted) stop(); else s.addEventListener("abort", stop, { once: true }); });
+      return c.signal;
+    },
+    fail(e, opts) {
+      // a call stopped on purpose (screen left, Stop pressed) is "cancelled", however the copy reports it
+      if ((opts && opts.signal && opts.signal.aborted) || (e && e.name === "AbortError")) return "cancelled";
       const code = (e && e.code) || "upstream_error";
       if (["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(code)) { AI.off = true; changed(); }
       return code;
     },
-    text(input, opts) { return AI.fn(input, opts).catch((e) => { throw { code: AI.fail(e), text: e && e.text }; }); },
-    json(input, opts) { return AI.fn.json(input, opts).catch((e) => { throw { code: AI.fail(e), text: e && e.text }; }); },
+    // A reply that arrives after its call was stopped (a copy whose `sample` ignores the signal) is not used.
+    text(input, opts) { return AI.fn(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; }); },
+    json(input, opts) { return AI.fn.json(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; }); },
+    kept: (opts) => (v) => { if (opts && opts.signal && opts.signal.aborted) throw { code: "cancelled" }; return v; },
     say(code) {
       /* i18n:start */
       const SAY = {
@@ -659,9 +758,17 @@
         session_expired: "Your Claude session expired. Sign in again, then retry.", refused: "The tutor could not answer that. Try rephrasing.",
         invalid_json: "The tutor's answer came back garbled. Try again.", not_granted: "The tutor is switched off for this page. Allow it in the page's Permissions menu to use this.",
         other: "The tutor could not be reached. Check your connection and try again.",
+        daily_limit: "You have reached today's limit for the tutor. Try again tomorrow.",
+        month_limit: "The tutor has reached its limit for this month. It will be back next month.",
+        too_long: "That is too long for the tutor. Shorten it and try again.",
+        // on the course's own server, where these say something else
+        session_expired_here: "Your session has ended. Sign in again, then retry.",
+        not_granted_here: "The tutor is not available on this course server right now.",
       };
       /* i18n:end */
-      return code === "cancelled" ? "" : I.t(SAY[code] ?? SAY.other);
+      if (code === "cancelled") return "";
+      const key = Account.backend && SAY[code + "_here"] ? code + "_here" : code;
+      return I.t(SAY[key] ?? SAY.other);
     },
   };
 

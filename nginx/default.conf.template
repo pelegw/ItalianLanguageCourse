@@ -1,9 +1,13 @@
 # Front door of the self-hosted course. Only the sign-in page and the stylesheet are open;
 # the course itself is served after the app confirms a signed-in learner.
-# ${SIGNIN_RATE}, ${SIGNIN_BURST}, ${API_RATE} and ${API_BURST} are filled in from the environment when the container starts (see compose.yml).
+# ${SIGNIN_RATE}, ${SIGNIN_BURST}, ${API_RATE}, ${API_BURST}, ${TUTOR_RATE} and ${TUTOR_BURST} are filled in from the environment when the container starts (see compose.yml).
 include /etc/nginx/cloudflare.inc;
 limit_req_zone $binary_remote_addr zone=signin:10m rate=${SIGNIN_RATE};
 limit_req_zone $binary_remote_addr zone=api:10m rate=${API_RATE};
+limit_req_zone $binary_remote_addr zone=tutor:10m rate=${TUTOR_RATE};
+# The access log without query strings and referrers: a query can carry a course sentence for the voice or a sign-in
+# code from Google, and a referrer the same. Only the path, as $uri.
+log_format noquery '$remote_addr [$time_local] "$request_method $uri $server_protocol" $status $body_bytes_sent $request_time "$http_user_agent"';
 
 server {
   listen 80;
@@ -14,6 +18,14 @@ server {
   server_tokens off;
   absolute_redirect off;
   client_max_body_size 2m;
+  # Request bodies are kept in memory, never in a temporary file: the "buffered to a temporary file" warning would
+  # write the whole request line to the error log (the speaking check's ?ref= carries a course sentence).
+  client_body_buffer_size 2m;
+  # Replaces the image's own access log (the stock format logs the whole request line, query string included).
+  access_log /var/log/nginx/access.log noquery;
+  # A request turned away by limit_req is written to the error log with its whole request line, query included; at
+  # "info" that is below the image's error_log level (notice), so it is not written. The 429 is still in the access log.
+  limit_req_log_level info;
 
   # Docker's own DNS, so the app container can restart without nginx losing it.
   resolver 127.0.0.11 valid=10s ipv6=off;
@@ -41,6 +53,13 @@ server {
   location /api/ {
     limit_req zone=api burst=${API_BURST} nodelay;
     include /etc/nginx/proxy.inc;
+  }
+  # The tutor's replies stream as text/event-stream: passed on as they come, never held back. The app sends a
+  # heartbeat every 15 s, which keeps proxy.inc's read timeout (and Cloudflare's 100 s) satisfied.
+  location /api/tutor/ {
+    limit_req zone=tutor burst=${TUTOR_BURST} nodelay;
+    include /etc/nginx/proxy.inc;
+    proxy_buffering off;
   }
 
   # ---- open to everyone ----

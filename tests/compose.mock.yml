@@ -1,4 +1,4 @@
-# Added to compose.yml by tests/stack.sh only: stand-ins for Google and Azure Speech, and small daily limits.
+# Added to compose.yml by tests/stack.sh only: stand-ins for Google, Azure Speech and the Claude API, and small limits.
 services:
   mock:
     image: node:22-alpine
@@ -27,3 +27,9 @@ services:
       SPEECH_DOUBLE_CHECK: "1"
       EVENT_RETURN_SECONDS: "3"
       EVENT_ANON_PER_WINDOW: "400"
+      # MOCK_ANTHROPIC_KEY= (set, empty) runs the app with no key, as tests/stack.sh does for its last check.
+      ANTHROPIC_API_KEY: ${MOCK_ANTHROPIC_KEY-mock-anthropic-key}
+      ANTHROPIC_BASE_URL: http://mock:9000/anthropic
+      TUTOR_MODEL: claude-opus-5-5 # the main tier on Opus 5.5, the quick one on the default Sonnet 5.5: both shapes run
+      TUTOR_DAILY_USD: "0.02"
+      TUTOR_MONTHLY_USD: "0.15"

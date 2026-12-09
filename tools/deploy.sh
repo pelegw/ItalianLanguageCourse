@@ -46,7 +46,7 @@ REMOTE
 
 echo "== 2/4 Course files"
 rsync -az --delete -e "${SSH[*]}" \
-  --exclude .git --exclude .env --exclude node_modules --exclude tests/out --exclude tools/.packwork --exclude nginx/certs --exclude '*.log' \
+  --exclude .git --exclude .env --exclude node_modules --exclude tests/out --exclude tools/.packwork --exclude tools/tutor-eval --exclude nginx/certs --exclude '*.log' \
   ./ "$TARGET:italiano/"
 
 echo "== 3/4 Settings"

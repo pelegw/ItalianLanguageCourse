@@ -29,7 +29,7 @@
     opts = opts || {};
     const b = h("button.say" + (opts.slow ? ".slow" : "") + (opts.big ? ".big" : ""), {
       type: "button", title: opts.slow ? t("Play slowly") : t("Listen"), "aria-label": opts.slow ? t("Play slowly") : t("Listen"),
-      onclick: (e) => { e.stopPropagation(); b.classList.add("on"); Speech.say(typeof what === "function" ? what() : what, { slow: opts.slow, onLine: opts.onLine }).finally(() => b.classList.remove("on")); },
+      onclick: (e) => { e.stopPropagation(); b.classList.add("on"); Speech.say(typeof what === "function" ? what() : what, { slow: opts.slow, onLine: opts.onLine, tutor: opts.tutor }).finally(() => b.classList.remove("on")); },
     }, icon(opts.slow ? "slow" : "play"), opts.label ? h("span", opts.label) : null);
     return b;
   }
@@ -104,7 +104,9 @@
     translate(unit, v) { return { type: "type", unit: unit.id, ask: t("Write it in Italian"), prompt: v[1], answer: v[0], article: true, after: v[0] + " = " + v[1] }; },
     speak(unit, ph) { return { type: "speak", unit: unit.id, it: ph[0], en: ph[1] }; },
     match(unit, vs) { return { type: "match", unit: unit.id, pairs: vs.map((v) => [v[0], v[1]]) }; },
-    comp(q, context) { return { type: "choice", ask: t("Choose the right answer"), prompt: q.q, options: q.options.map((o) => ({ label: o })), answer: q.a, context }; },
+    // from: where the question comes from, for the tutor's "Why?": { unit } (a unit's id) or { level }, and { text } when
+    // the passage is not shown as the context.
+    comp(q, context, from) { from = from || {}; return { type: "choice", ask: t("Choose the right answer"), prompt: q.q, options: q.options.map((o) => ({ label: o })), answer: q.a, context, unit: from.unit, level: from.level, source: from.text }; },
   };
   const short = (unit, n) => pick(unit.phrases.filter((p) => p[0].split(/\s+/).length <= 9).length >= n ? unit.phrases.filter((p) => p[0].split(/\s+/).length <= 9) : unit.phrases, n);
   const earlier = (unit, n) => { const all = I.allUnits(); return pick(all.slice(Math.max(0, all.indexOf(I.unitById(unit.id)) - 4), all.indexOf(I.unitById(unit.id))), n).map(I.loc); };
@@ -130,8 +132,8 @@
       return shuffle([].concat(pick(u.drills, 8).map((d) => Q.drill(u, d)), pick(u.vocab, 3).map((v) => Q.vocab(u, v, "en-it")),
         pick(u.vocab, 2).map((v) => Q.vocab(u, v, "listen")), short(u, 2).map((p) => Q.build(u, p)), short(u, 1).map((p) => Q.dictation(u, p))));
     },
-    listening(u) { const c = audioContext(u); return u.dialogue.questions.map((q) => Q.comp(q, c)); },
-    reading(u) { const c = { kind: "text", title: u.reading.title, text: u.reading.text }; return u.reading.questions.map((q) => Q.comp(q, c)); },
+    listening(u) { const c = audioContext(u); const text = u.dialogue.lines.map((l) => (l[0] ? l[0] + ": " : "") + l[1]).join("\n"); return u.dialogue.questions.map((q) => Q.comp(q, c, { unit: u.id, text })); },
+    reading(u) { const c = { kind: "text", title: u.reading.title, text: u.reading.text }; return u.reading.questions.map((q) => Q.comp(q, c, { unit: u.id })); },
     mixed(units, n) {
       const out = [];
       for (let i = 0; i < n; i++) {
@@ -178,8 +180,9 @@
           info.detail ? h("div.rdetail", { dir: "auto" }, info.detail) : null, info.note ? h("div.rnote", { dir: "auto" }, info.note) : null);
         const why = h("div.why", { dir: "auto" });
         const actions = h("div.rfoot-actions");
-        if (!ok && AI.ok && current.it.type !== "speak" && current.it.type !== "match") {
-          actions.append(h("button.btn.ghost.small", { type: "button", onclick: (e) => { e.target.disabled = true; explain(current.it, info.given, why); } }, t("Why?")));
+        if (!ok && current.it.type !== "speak" && current.it.type !== "match") {
+          const it = current.it;
+          actions.append(AI.slot("explain", () => h("button.btn.ghost.small", { type: "button", onclick: (e) => { e.target.disabled = true; explain(it, info.given, why, !opts.exam); } }, t("Why?"))));
         }
         const go = h("button.btn.primary", { type: "button", onclick: next }, t("Continue"), icon("next"));
         actions.append(go);
@@ -229,20 +232,30 @@
   function contextPanel(c, fresh) {
     if (c.kind === "text") return h("details.ctx", { open: true }, h("summary", c.title), h("div.reading.it", c.text.split(/\n{2,}/).map((p) => h("p", p))));
     const p = h("div.ctx.audio", h("div", h("div.eyebrow", t("Listening")), h("strong.it", c.title), c.note ? h("div.muted", { dir: "auto" }, c.note) : null),
-      sayBtn(c.lines, { big: true, label: fresh ? t("Play") : t("Play again") }));
+      sayBtn(c.lines, { big: true, label: fresh ? t("Play") : t("Play again"), tutor: c.tutor }));
     return p;
   }
 
-  async function explain(item, given, out) {
+  // The text a comprehension question is about: the reading, or the listening text's lines (at most PASSAGE characters).
+  const PASSAGE = 2000;
+  const passageOf = (item) => {
+    const c = item.context, text = item.source || (c && c.kind === "text" ? c.text : c && c.lines ? c.lines.map((l) => l.text).join("\n") : "");
+    return text.length > PASSAGE ? text.slice(0, PASSAGE) + "…" : text;
+  };
+  // withText: false in a mock exam, where the passage could help with the section's other questions.
+  async function explain(item, given, out, withText) {
     out.textContent = t("Thinking…");
+    const level = item.level || I.levelOf({ id: item.unit || "a1" }), passage = withText ? passageOf(item) : "";
+    given = given && String(given).slice(0, 300); // a typed answer can be any length; the task's size is fixed
     const about = item.type === "build" ? "Translate into Italian: \"" + item.en + "\". Correct answer: \"" + item.it + "\"."
       : item.type === "type" ? (item.audio ? "Dictation of: \"" + item.answer + "\"." : "Translate \"" + item.prompt + "\" into Italian. Correct answer: \"" + item.answer + "\".")
       : "Question: \"" + (item.prompt || item.audio) + "\". Options: " + item.options.map((o) => o.label).join(" | ") + ". Correct answer: \"" + item.options[item.answer].label + "\".";
     try {
-      await AI.text("You are a patient Italian teacher. A learner at level " + I.levelOf({ id: item.unit || "a1" }) + " got an exercise wrong. " + about +
+      await AI.text("You are a patient Italian teacher. A learner at level " + level + " got an exercise wrong. " + about +
+        (passage ? "\nThe question is about this text:\n\"\"\"\n" + passage + "\n\"\"\"\n" : "") +
         (given ? " The learner answered: \"" + given + "\"." : "") + (item.grammar ? " Grammar topic of the unit: " + item.grammar + "." : "") +
-        " In at most 50 words, in " + I.explainIn() + ", explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
-        { modelTier: "quick", onText: ({ text }) => { out.textContent = text; } });
+        " In at most 50 words, in " + I.explainIn() + ", explain why the correct answer is right" + (passage ? " (point to the part of the text that shows it)" : "") + " and what was wrong with the learner's answer. If you state a rule, give its real scope, not \"always\" unless it is. Plain text, no markdown.",
+        { kind: "explain", modelTier: "quick", signal: AI.signal(), onText: ({ text }) => { out.textContent = text; } });
     } catch (e) { out.textContent = AI.say(e.code); }
   }
 

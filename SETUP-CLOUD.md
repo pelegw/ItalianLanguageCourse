@@ -106,10 +106,37 @@ The server publishes them at `https://italian.wasserman.me/privacy` and `/terms`
 and Hebrew; texts in `public/legal.js`). Enter those two addresses in Google Auth Platform > Branding if you fill
 in the optional links there.
 
-## 6. Later: the tutor
+## 6. Anthropic: the tutor
 
-The AI tutor on the self-hosted copy needs an Anthropic API key from https://console.anthropic.com
-(Settings > API keys) and a small proxy in the app, which is not built yet.
+The tutor's conversation practice runs through the app (`server/src/tutor.js`), which calls the Claude API with a key
+kept on the server: the chat, reply suggestions, "Why?", "Explain more", "Ask the teacher", feedback on writing and
+speaking, and new listening texts. Without a key those keep their "not available" state (model answers, self-rating)
+and nothing else changes for learners.
+
+1. Open the Claude Console (https://platform.claude.com) and sign in or create an organisation. Under Billing, add
+   some credit and leave auto-reload off.
+2. Under Limits, set a monthly spend limit a little above `TUTOR_MONTHLY_USD` (for example $30 for the default $25).
+   This is the hard ceiling; the app's own limits are estimates.
+3. Under Settings > API keys, create a key for this server (name it after the server) and copy it once.
+4. Put it into `.env` on the server, without it ever appearing on a command line:
+   ```
+   cd ~/italiano && read -rsp 'Key: ' K && printf 'ANTHROPIC_API_KEY=%s\n' "$K" >> .env && unset K && sudo docker compose up -d
+   ```
+   Add `TUTOR_*` lines the same way (or with an editor) only if you want other than the defaults: both model settings
+   are `claude-sonnet-5-5`, $0.50 per learner per day and $25 per month for everyone.
+5. `sudo docker compose logs app | grep italiano` should say `tutor on (claude-sonnet-5-5, claude-sonnet-5-5)`. Open
+   Tutor in the course and send one message: the reply should appear word by word.
+6. If it fails, `sudo docker compose logs app | grep -i tutor` names the cause (a rejected key, an unknown model, the
+   Console's spend limit, a declined request) without any of the conversation.
+
+To switch the tutor off: `TUTOR_MONTHLY_USD=0` (or `TUTOR_DAILY_USD=0`) or an empty `ANTHROPIC_API_KEY`, then `sudo docker compose up -d`.
+
+**Cost.** Estimated from the prompts in the code: a busy learner day (8 chat turns plus the other tutor tasks) is about $0.09 on Sonnet 5.5, so 10 learners using it 12 days a month come to about $10.50.
+Opus 5.5 costs about twice that, Haiku 5.5 about a twentieth. Russian and Hebrew answers run 30 to 50% longer.
+What was used is kept per learner per day (amounts only, never text):
+```
+sudo docker compose exec db psql -U italiano -d italiano -c "SELECT u.email, t.day, t.calls, t.in_tokens, t.out_tokens, round(t.micro_usd / 1e6, 4) AS usd FROM tutor_usage t JOIN users u ON u.id = t.user_id ORDER BY t.day DESC, usd DESC LIMIT 50"
+```
 
 ## Where each value goes
 
@@ -117,6 +144,7 @@ The AI tutor on the self-hosted copy needs an Anthropic API key from https://con
 | --- | --- |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Auth Platform > Clients |
 | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Azure portal > your Speech resource > Keys and Endpoint |
+| `ANTHROPIC_API_KEY` | Claude Console > Settings > API keys (section 6) |
 | `PUBLIC_URL` | The https address set up in Cloudflare |
 | `INVITE_CODE_SHA512` | `node tools/invite-hash.js` |
 | `ADMIN_EMAILS` | Your own Google address(es) |

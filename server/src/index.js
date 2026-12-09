@@ -52,11 +52,14 @@ const sha512 = (s) => crypto.createHash("sha512").update(String(s), "utf8").dige
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const events = require("./events")({ env, LOCAL, q, sha, TICKET_MINUTES });
 
-function readJson(req) {
+// max: a smaller limit than MAX_BODY. Past the limit the rest is read and dropped, so the 413 reaches the browser through
+// nginx (cutting the connection would make nginx answer 502 instead).
+function readJson(req, max) {
   return new Promise((resolve, reject) => {
-    let size = 0; const parts = [];
-    req.on("data", (c) => { size += c.length; if (size > MAX_BODY) { reject(new Fail(413, "too_large")); req.destroy(); } else parts.push(c); });
+    let size = 0, over = false; const parts = [];
+    req.on("data", (c) => { if (over) return; size += c.length; if (size > (max || MAX_BODY)) { over = true; parts.length = 0; reject(new Fail(413, "too_large")); } else parts.push(c); });
     req.on("end", () => {
+      if (over) return;
       try { const v = JSON.parse(Buffer.concat(parts).toString("utf8") || "null"); resolve(v); } catch (e) { reject(new Fail(400, "bad_json")); }
     });
     req.on("error", reject);
@@ -208,7 +211,8 @@ async function googleCallback(req, res, url) {
 }
 
 /* ---------- routes ---------- */
-const speech = require("./speech")({ env, LOCAL, q, need, send, Fail });
+const speech = require("./speech")({ env, LOCAL, q, need, send, Fail, readJson });
+const tutor = require("./tutor")({ env, LOCAL, q, need, send, Fail, readJson });
 const USER_COLS = "id, email, name, role, status, created_at, last_seen_at";
 const person = (u) => Object.assign({}, u, { id: String(u.id), fixed: ADMINS.has(u.email) });
 
@@ -240,6 +244,7 @@ async function route(req, res) {
   if (m === "GET" && p === "/api/me") { const u = await need(req); return send(res, 200, { email: u.email, name: u.name, role: u.role }); }
 
   if (p.startsWith("/api/speech/") && (await speech(req, res, url))) return;
+  if (p.startsWith("/api/tutor/") && (await tutor(req, res, url))) return;
 
   if (m === "GET" && p === "/api/progress") {
     const u = await need(req);
@@ -310,7 +315,8 @@ async function route(req, res) {
 
 const server = http.createServer((req, res) => {
   route(req, res).catch((e) => {
-    if (!(e instanceof Fail)) console.error(req.method, req.url, e);
+    // The path only: a query string can carry a sentence or a sign-in code.
+    if (!(e instanceof Fail)) console.error(req.method, String(req.url).split("?")[0], e);
     if (res.headersSent) return res.end();
     send(res, e instanceof Fail ? e.status : 500, { error: e instanceof Fail ? e.code : "server_error" });
   });
@@ -323,7 +329,7 @@ async function start() {
   }
   events.prune(); setInterval(() => events.prune(), 10 * 60000).unref();
   setInterval(() => q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM signups WHERE expires_at < now()").catch(() => {}), 6 * 3600 * 1000).unref();
-  server.listen(PORT, () => console.log(`italiano server on :${PORT} for ${PUBLIC_URL} (google ${GOOGLE ? "on" : "off"}, registration ${INVITE_HASH ? "by invite code" : "closed"}, dev login ${DEV_LOGIN ? "ON" : "off"}, ${ADMINS.size} admin address(es))`));
+  server.listen(PORT, () => console.log(`italiano server on :${PORT} for ${PUBLIC_URL} (google ${GOOGLE ? "on" : "off"}, registration ${INVITE_HASH ? "by invite code" : "closed"}, dev login ${DEV_LOGIN ? "ON" : "off"}, tutor ${tutor.on ? "on (" + tutor.models.join(", ") + ")" : "off"}, ${ADMINS.size} admin address(es))`));
 }
 for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => { server.close(() => pool.end().finally(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref(); });
 start().catch((e) => { console.error("could not start:", e); process.exit(1); });

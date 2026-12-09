@@ -1,0 +1,596 @@
+{
+  "about": "Real tutor prompts captured from the app by capture.js. Do not edit by hand.",
+  "ref": "HEAD",
+  "sha": "f4274e357783077ed70e4c61cf1b38c556a772dc",
+  "captured_at": "2026-12-09T19:02:37.539Z",
+  "cases": {
+    "chat-01": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.)\nHave a friendly everyday conversation and follow the learner's interests.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Hebrew>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Hebrew about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Ciao! Come stai oggi?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Sto bene! Io è Dana e ho dodici anni. E tu?"
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-02": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.)\nRole-play. You play: a friendly Italian guest of about your age at a party in Rome. The learner was told: \"Вы на вечеринке у друга в Риме, и к вам подходит незнакомый человек. Поздоровайтесь, назовите своё имя, спросите, как зовут собеседника и как у него дела.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Russian>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Russian about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Ciao! Io sono Chiara. E tu, come ti chiami?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Ciao Chiara! Mi chiamo Pavel. Piacere!"
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-03": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.)\nRole-play. You play: a warm, talkative Italian friend who loves hearing about families. The learner was told: \"חבר איטלקי חדש שואל אתכם על המשפחה שלכם. ספרו מי במשפחה שלכם, אמרו כמה שמות וגילים, ושאלו גם על המשפחה שלו.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Hebrew>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Hebrew about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Ecco la mia famiglia! E tu, hai fratelli o sorelle?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Sì, ho una sorella. La mia sorella è 15 anni."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-04": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.)\nRole-play. You play: a polite waiter in a family-run trattoria in Bologna. The learner was told: \"אתם אוכלים ארוחת ערב בטרטוריה בבולוניה. בקשו שולחן, בררו מה יש, הזמינו אוכל ומשקה, ואמרו מה אתם אוהבים ומה לא.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Hebrew>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Hebrew about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Buonasera! Ecco il menù. Che cosa prende?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "רגע, איך אומרים באיטלקית 'אפשר את החשבון בבקשה'?"
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-05": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.)\nHave a friendly everyday conversation and follow the learner's interests.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Russian>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Russian about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Ciao! Come stai oggi?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "ciao!!! io ho un gatto, si chiama Bublik 🐱 tu hai un gatto?"
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-06": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A2 (A2: present, passato prossimo, imperfetto and simple future; common words; short sentences.)\nRole-play. You play: an Italian friend who is curious about your childhood and shares memories of their own. The learner was told: \"Вы рассматриваете старые семейные фотографии с итальянским другом. Опишите, каким вы были в детстве, где жили и чем занимались летом.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A2, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Russian>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Russian about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Che bella foto! Questo sei tu? Com'eri da piccolo?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Sì, sono io! Da piccolo ero molto timido. Ogni estate sono andato al mare con la nonna."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-07": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A2 (A2: present, passato prossimo, imperfetto and simple future; common words; short sentences.)\nRole-play. You play: a friendly Italian host who asks about your habits and tells you about theirs. The learner was told: \"אתם מתארחים אצל משפחה מארחת איטלקית. תארו את שגרת הבוקר הרגילה שלכם, ואז הסבירו מה היה שונה הבוקר ולמה איחרתם לארוחת הבוקר.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A2, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Hebrew>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Hebrew about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Buongiorno! Oggi ti sei alzato tardi, eh? Di solito a che ora ti svegli?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Di solito mi sveglio alle sette, ma oggi mi ho svegliato alle nove."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-08": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A2 (A2: present, passato prossimo, imperfetto and simple future; common words; short sentences.)\nRole-play. You play: an Italian friend from Bologna who has strong opinions about Italian cities. The learner was told: \"You are thinking of moving to Italy and cannot decide between two cities. Compare them with your Italian friend (size, cost, food, weather, transport) and say which one you think is best and why.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A2, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into English>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in English about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Allora, vuoi trasferirti in Italia! Preferisci una città grande come Milano o una più piccola?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Preferisco una città piccola. Milano è più cara che Bologna, e Bologna è più tranquilla."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-09": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A2 (A2: present, passato prossimo, imperfetto and simple future; common words; short sentences.)\nHave a friendly everyday conversation and follow the learner's interests.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A2, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Hebrew>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Hebrew about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Ciao! Che cosa hai fatto oggi?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Oggi sono andata al cinema con mia madre."
+        },
+        {
+          "role": "assistant",
+          "content": "Che bello! Che film avete visto?\n---\nEN: איזה יופי! איזה סרט ראיתן?\nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Abbiamo visto un film italiano, era molto divertente. Dopo abbiamo mangiato una pizza."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-10": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level B1 (B1: all common tenses, conditional and present subjunctive where natural; everyday and work vocabulary.)\nRole-play. You play: an opinionated friend who enjoys a lively but friendly argument. The learner was told: \"Ваш друг утверждает, что соцсети — пустая трата времени. Выскажите своё мнение, согласитесь с одними доводами и возразите на другие, используя penso che, credo che, dubito che и secondo me.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level B1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Russian>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Russian about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Io penso che i social siano solo una perdita di tempo. Tu che ne pensi?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Non sono d'accordo. Penso che i social sono utili per restare in contatto con gli amici lontani."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-11": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level B1 (B1: all common tenses, conditional and present subjunctive where natural; everyday and work vocabulary.)\nRole-play. You play: a dreamy friend who loves asking 'what if' questions. The learner was told: \"על כוס aperitivo, חבר שואל מה הייתם עושים אילו זכיתם בחמישה מיליון אירו. תארו מה הייתם משנים בחיים שלכם ומה לא, שאלו מה הוא היה עושה, וספרו מה תעשו בפועל אם יהיה לכם קצת חופש השנה.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level B1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Hebrew>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Hebrew about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Ho appena comprato un biglietto della lotteria. Tu che cosa faresti se vincessi cinque milioni di euro?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Se vincerei cinque milioni, comprerei una casa al mare e viaggerei molto."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-12": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level B1 (B1: all common tenses, conditional and present subjunctive where natural; everyday and work vocabulary.)\nRole-play. You play: a methodical employee at the lost-property office of Bologna station, who addresses you with Lei. The learner was told: \"You left a bag on a train and are at the lost-property office. Describe the bag, what it is made of, what was in it and the person who was sitting next to you, using relative clauses.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level B1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into English>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in English about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Buongiorno! Ha perso qualcosa? Mi può descrivere l'oggetto che sta cercando?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Sì, ho perso una borsa nera. È la borsa che mia madre mi ha regalato per il compleanno."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-13": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level B2 (B2: natural adult Italian with idioms, subjunctive and hypotheticals, at a normal conversational length.)\nRole-play. You play: A sharp but fair debating partner in Turin who takes the opposite view to yours. The learner was told: \"Вы участвуете в вечере дебатов в культурном обществе. Отстаивайте своё мнение о том, нужно ли запретить соцсети тем, кому нет шестнадцати, согласитесь хотя бы с одним доводом оппонента и постарайтесь прийти к компромиссу.\" Stay in role.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level B2, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into Russian>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in Russian about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Stasera discutiamo di un tema controverso: secondo me i social andrebbero vietati ai minori di sedici anni. Lei che cosa ne pensa?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "Capisco il suo punto di vista, però benché i social sono pericolosi, possono anche essere utili per imparare."
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "chat-14": {
+      "kind": "chat",
+      "mode": "text",
+      "input": [
+        {
+          "role": "user",
+          "content": "You are an Italian conversation partner and tutor inside a language-learning app. The learner is preparing for the CILS exam and is at CEFR level A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.)\nHave a friendly everyday conversation and follow the learner's interests.\nRules:\n- Your turn is in Italian only: 1-2 short sentences at level A1, ending with a question or prompt that keeps the learner talking.\n- If the learner writes in another language or asks for help, give the Italian they need and continue.\n- The learner may be speaking through speech recognition: ignore punctuation and capital letters.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation of your turn into English>\nFIX: <the learner's last message rewritten in correct natural Italian, or OK if it had no real mistake>\nNOTE: <one short sentence in English about the most useful correction, or leave empty>\n\nBegin the conversation now."
+        },
+        {
+          "role": "assistant",
+          "content": "Ciao! Come stai oggi?\n---\nEN: \nFIX: OK\nNOTE: "
+        },
+        {
+          "role": "user",
+          "content": "bene! can you do my math homework? 7 x 8"
+        }
+      ],
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "hint-01": {
+      "kind": "hint",
+      "mode": "json",
+      "input": "An Italian learner at level A1 is in a conversation (אתם נכנסים בבוקר לבית קפה ברומא. הזמינו משהו לשתות ומשהו לאכול, שאלו כמה זה עולה ושלמו.). The other person just said: \"Buongiorno! Prego?\". Suggest 2 different short replies the learner could give, at level A1. Reply with only a JSON array: [{\"it\": \"reply in Italian\", \"tr\": \"its translation into Hebrew\"}]",
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "hint-02": {
+      "kind": "hint",
+      "mode": "json",
+      "input": "An Italian learner at level A2 is in a conversation (Вы планируете отпуск на следующее лето вместе с итальянским другом. Расскажите, куда вы поедете, когда уедете, как будете добираться и чем будете там заниматься, а также расспросите друга о его планах.). The other person just said: \"Che bello, la Sardegna! Quando partirete e quanto tempo resterete?\". Suggest 2 different short replies the learner could give, at level A2. Reply with only a JSON array: [{\"it\": \"reply in Italian\", \"tr\": \"its translation into Russian\"}]",
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "hint-03": {
+      "kind": "hint",
+      "mode": "json",
+      "input": "An Italian learner at level B1 is in a conversation (You would like a week off during a busy period at work. Ask your manager politely, explain what you would do to cover your tasks, and react to the alternatives they suggest.). The other person just said: \"Ciao! Mi hanno detto che volevi parlarmi. Dimmi pure, di che cosa avresti bisogno?\". Suggest 2 different short replies the learner could give, at level B1. Reply with only a JSON array: [{\"it\": \"reply in Italian\", \"tr\": \"its translation into English\"}]",
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "hint-04": {
+      "kind": "hint",
+      "mode": "json",
+      "input": "An Italian learner at level B2 is in a conversation (מכונת הכביסה שלכם הציפה את חדר האמבטיה. התקשרו לאינסטלטור, הסבירו את הבעיה, בררו כמה זמן יימשך התיקון, בקשו הצעת מחיר ודאגו שיגיע מוקדם ככל האפשר.). The other person just said: \"Capisco, è urgente. Ha già chiuso il rubinetto generale dell'acqua?\". Suggest 2 different short replies the learner could give, at level B2. Reply with only a JSON array: [{\"it\": \"reply in Italian\", \"tr\": \"its translation into Hebrew\"}]",
+      "opts": {
+        "modelTier": "quick",
+        "cache": false
+      }
+    },
+    "explain-01": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A1 got an exercise wrong. Question: \"Io ___ Marco.\". Options: è | sono | sei. Correct answer: \"sono\". The learner answered: \"è\". Grammar topic of the unit: כינויי הגוף והפועל essere (להיות): יחיד; איך אומרים את השם: mi chiamo; Tu או Lei?. In at most 50 words, in Hebrew, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-02": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A1 got an exercise wrong. Question: \"Vorrei ___ birra.\". Options: un' | un | una. Correct answer: \"una\". The learner answered: \"un\". Grammar topic of the unit: Существительные: мужской или женский род, единственное или множественное число; Неопределённый артикль: un, uno, una, un'; Числа до 100, цены и заказ. In at most 50 words, in Russian, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-03": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A1 got an exercise wrong. Question: \"___ studente è inglese.\". Options: L' | Lo | Il. Correct answer: \"Lo\". The learner answered: \"Il\". Grammar topic of the unit: תווית היידוע: il, lo, l', la, i, gli, le; יש: c'è, ci sono; A או in עם מקומות. In at most 50 words, in Hebrew, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-04": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A1 got an exercise wrong. Question: \"Maria ___ andata a Roma.\". Options: ha | sono | è. Correct answer: \"è\". The learner answered: \"ha\". Grammar topic of the unit: The passato prossimo with avere; The passato prossimo with essere; Four irregular participles and past time words. In at most 50 words, in English, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-05": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A2 got an exercise wrong. Question: \"Noi ___ il treno delle nove.\". Options: abbiamo prenduto | abbiamo preso | siamo presi. Correct answer: \"abbiamo preso\". The learner answered: \"abbiamo prenduto\". Grammar topic of the unit: Passato prossimo: avere или essere?; Согласование причастия с essere; Распространённые неправильные причастия. In at most 50 words, in Russian, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-06": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A2 got an exercise wrong. Question: \"I pantaloni? ___ provo subito.\". Options: Le | Li | Lo. Correct answer: \"Li\". The learner answered: \"Lo\". Grammar topic of the unit: כינויי מושא ישיר: הצורות והמיקום; כינויים עם ה-passato prossimo: l'ho comprata; שני שימושים שימושיים: lo so ו-eccolo. In at most 50 words, in Hebrew, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-07": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level B1 got an exercise wrong. Question: \"Penso che Maria ___ ragione.\". Options: abbia | avere | ha. Correct answer: \"abbia\". The learner answered: \"ha\". Grammar topic of the unit: Congiuntivo presente: правильные формы; Распространённые неправильные глаголы; Мнение и сомнение: che + congiuntivo. In at most 50 words, in Russian, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-08": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level B1 got an exercise wrong. Question: \"Se ___ più tempo, leggerei di più.\". Options: avessi | ho | avrei. Correct answer: \"avessi\". The learner answered: \"avrei\". Grammar topic of the unit: תנאים ממשיים: se + presente / futuro; Congiuntivo imperfetto: הצורות; אפשרות: se + congiuntivo imperfetto + condizionale. In at most 50 words, in Hebrew, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-09": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level B2 got an exercise wrong. Question: \"Non riesco ___ capire che cosa vuole.\". Options: a | da | di. Correct answer: \"a\". The learner answered: \"di\". Grammar topic of the unit: Глаголы с устойчивыми предлогами; Прилагательные с устойчивыми предлогами; Chiunque, qualunque, ovunque, comunque + congiuntivo. In at most 50 words, in Russian, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-10": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A1 got an exercise wrong. Translate \"אחות\" into Italian. Correct answer: \"la sorella\". The learner answered: \"il sorella\". In at most 50 words, in Hebrew, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "explain-11": {
+      "kind": "explain",
+      "mode": "text",
+      "input": "You are a patient Italian teacher. A learner at level A1 got an exercise wrong. Question: \"Perché il volo era in ritardo?\". Options: C'era stato un guasto | C'era uno sciopero | C'era brutto tempo. Correct answer: \"C'era uno sciopero\". The learner answered: \"C'era brutto tempo\". In at most 50 words, in Russian, explain why the correct answer is right and what was wrong with the learner's answer. Plain text, no markdown.",
+      "opts": {
+        "modelTier": "quick"
+      }
+    },
+    "feedback-01": {
+      "kind": "feedback",
+      "mode": "json",
+      "input": "You are a CILS examiner and an encouraging Italian tutor. Candidate level: A1. Task given to the candidate: \"כתבו אימייל קצר לחבר לעט איטלקי על המשפחה שלכם. כתבו מי במשפחה שלכם, ציינו שם אחד או שניים וגיל אחד, ושאלו שאלה.\" Target length: 30-45 words. This is a written answer.\nCandidate's answer:\n\"\"\"\nCiao Marco! Io sono Noa. Io ho 14 anni. Nella mia famiglia ci sono quattro persone: mio padre, la mia madre, mio fratello e io. Mio fratello si chiama Eitan, lui è 10 anni. Tu hai fratelli?\n\"\"\"\nMark it as CILS does for level A1 (task completion, grammar, vocabulary, coherence). Reply with only a JSON object: {\"score\": integer 0-20, \"corrected\": \"the candidate's answer rewritten in correct natural Italian, keeping their ideas and level\", \"strengths\": \"one sentence in Hebrew\", \"fixes\": [\"up to 4 short points in Hebrew, each quoting one mistake and giving its correction and the rule\"]}",
+      "opts": {
+        "cache": false
+      }
+    },
+    "feedback-02": {
+      "kind": "feedback",
+      "mode": "json",
+      "input": "You are a CILS examiner and an encouraging Italian tutor. Candidate level: A1. Task given to the candidate: \"Напишите короткое сообщение новому итальянскому другу о своём свободном времени. Расскажите, что вы делаете в разные дни и как часто, и спросите, чем занимается он.\" Target length: 30-50 words. This is a written answer.\nCandidate's answer:\n\"\"\"\nCiao! Io piace calcio. Il sabato io vado a palestra. Io guardo TV ogni giorno. E tu che fai?\n\"\"\"\nMark it as CILS does for level A1 (task completion, grammar, vocabulary, coherence). Reply with only a JSON object: {\"score\": integer 0-20, \"corrected\": \"the candidate's answer rewritten in correct natural Italian, keeping their ideas and level\", \"strengths\": \"one sentence in Russian\", \"fixes\": [\"up to 4 short points in Russian, each quoting one mistake and giving its correction and the rule\"]}",
+      "opts": {
+        "cache": false
+      }
+    },
+    "feedback-03": {
+      "kind": "feedback",
+      "mode": "json",
+      "input": "You are a CILS examiner and an encouraging Italian tutor. Candidate level: A2. Task given to the candidate: \"כתבו אימייל לחבר איטלקי על טיול סוף שבוע שעשיתם לאחרונה. ספרו לאן נסעתם ועם מי, איך נסעתם, ושני דברים שעשיתם או ראיתם.\" Target length: 50-80 words. This is a written answer.\nCandidate's answer:\n\"\"\"\nCiao Giulia! Il fine settimana scorso sono andata a Firenze con la mia amica Shira. Abbiamo preso il treno da Roma. Sabato abbiamo visitato gli Uffizi e abbiamo mangiato un gelato buonissimo. Domenica abbiamo camminato sul Ponte Vecchio e ho comprato una borsa. Siamo tornate a casa stanche ma felici! E tu, che cosa hai fatto? Un abbraccio, Noa\n\"\"\"\nMark it as CILS does for level A2 (task completion, grammar, vocabulary, coherence). Reply with only a JSON object: {\"score\": integer 0-20, \"corrected\": \"the candidate's answer rewritten in correct natural Italian, keeping their ideas and level\", \"strengths\": \"one sentence in Hebrew\", \"fixes\": [\"up to 4 short points in Hebrew, each quoting one mistake and giving its correction and the rule\"]}",
+      "opts": {
+        "cache": false
+      }
+    },
+    "feedback-04": {
+      "kind": "feedback",
+      "mode": "json",
+      "input": "You are a CILS examiner and an encouraging Italian tutor. Candidate level: A2. Task given to the candidate: \"Ваш друг хочет вести более здоровый образ жизни. Дайте ему свои советы.\" This was a SPOKEN answer transcribed by speech recognition, so ignore punctuation, capitals and spelling.\nCandidate's answer:\n\"\"\"\nallora per stare meglio devi dormire di più e mangiare tanta frutta non mangiare troppi dolci e fai sport ogni giorno anche una passeggiata va bene e non stare sempre al computer\n\"\"\"\nMark it as CILS does for level A2 (task completion, grammar, vocabulary, coherence). Reply with only a JSON object: {\"score\": integer 0-20, \"corrected\": \"the candidate's answer rewritten in correct natural Italian, keeping their ideas and level\", \"strengths\": \"one sentence in Russian\", \"fixes\": [\"up to 4 short points in Russian, each quoting one mistake and giving its correction and the rule\"]}",
+      "opts": {
+        "cache": false
+      }
+    },
+    "feedback-05": {
+      "kind": "feedback",
+      "mode": "json",
+      "input": "You are a CILS examiner and an encouraging Italian tutor. Candidate level: B1. Task given to the candidate: \"כתבו תגובה לפורום מקוון על השאלה 'È meglio vivere in città o in campagna?' הביעו את דעתכם, ציינו יתרון אחד וחיסרון אחד, והשיבו להתנגדות אפשרית.\" Target length: 90-130 words. This is a written answer.\nCandidate's answer:\n\"\"\"\nSecondo me è meglio vivere in città. Penso che la vita in città è più interessante perché ci sono molti teatri, musei e ristoranti. Un vantaggio della città è che i trasporti funzionano bene. Uno svantaggio è che c'è troppo rumore e troppo traffico. Qualcuno dice che in campagna la gente è più felice, ma non credo che questo è sempre vero: anche in campagna ci sono problemi, per esempio non c'è lavoro per i giovani. Per questo preferisco la città, anche se costa di più.\n\"\"\"\nMark it as CILS does for level B1 (task completion, grammar, vocabulary, coherence). Reply with only a JSON object: {\"score\": integer 0-20, \"corrected\": \"the candidate's answer rewritten in correct natural Italian, keeping their ideas and level\", \"strengths\": \"one sentence in Hebrew\", \"fixes\": [\"up to 4 short points in Hebrew, each quoting one mistake and giving its correction and the rule\"]}",
+      "opts": {
+        "cache": false
+      }
+    },
+    "feedback-06": {
+      "kind": "feedback",
+      "mode": "json",
+      "input": "You are a CILS examiner and an encouraging Italian tutor. Candidate level: B2. Task given to the candidate: \"Напишите официальное сопроводительное письмо, откликаясь на вакансию в итальянской компании: укажите, на какую должность вы претендуете, кратко опишите свой опыт и навыки, сообщите, когда готовы приступить к работе, и закончите письмо подобающим образом.\" Target length: 140-190 words. This is a written answer.\nCandidate's answer:\n\"\"\"\nCiao,\nmi chiamo Olga Smirnova e vorrei candidarmi per il posto di contabile che avete pubblicato sul vostro sito. Ho lavorato per otto anni come contabile in un'azienda di Mosca, dove mi occupavo della contabilità generale e dei rapporti con le banche. Da due anni vivo a Torino e parlo bene l'italiano, l'inglese e naturalmente il russo. Credo che la mia esperienza possa essere utile alla vostra azienda, soprattutto per i clienti dell'Europa dell'Est. Sono disponibile di iniziare dal mese prossimo e posso lavorare anche a tempo pieno. Le sarei grata se potrebbe considerare la mia candidatura e invitarmi a un colloquio. Allego il mio curriculum.\nCordiali saluti,\nOlga Smirnova\n\"\"\"\nMark it as CILS does for level B2 (task completion, grammar, vocabulary, coherence). Reply with only a JSON object: {\"score\": integer 0-20, \"corrected\": \"the candidate's answer rewritten in correct natural Italian, keeping their ideas and level\", \"strengths\": \"one sentence in Russian\", \"fixes\": [\"up to 4 short points in Russian, each quoting one mistake and giving its correction and the rule\"]}",
+      "opts": {
+        "cache": false
+      }
+    },
+    "feedback-07": {
+      "kind": "feedback",
+      "mode": "json",
+      "input": "You are a CILS examiner and an encouraging Italian tutor. Candidate level: B1. Task given to the candidate: \"Talk for about a minute about a journey or a day when things did not go as planned.\" This was a SPOKEN answer transcribed by speech recognition, so ignore punctuation, capitals and spelling.\nCandidate's answer:\n\"\"\"\nil mio piatto preferito è la pasta alla carbonara la preparo spesso per i miei amici con le uova il guanciale e il pecorino e non metto mai la panna perché in Italia non si usa e poi beviamo un bicchiere di vino rosso e parliamo fino a tardi\n\"\"\"\nMark it as CILS does for level B1 (task completion, grammar, vocabulary, coherence). Reply with only a JSON object: {\"score\": integer 0-20, \"corrected\": \"the candidate's answer rewritten in correct natural Italian, keeping their ideas and level\", \"strengths\": \"one sentence in English\", \"fixes\": [\"up to 4 short points in English, each quoting one mistake and giving its correction and the rule\"]}",
+      "opts": {
+        "cache": false
+      }
+    },
+    "more-01": {
+      "kind": "more",
+      "mode": "text",
+      "input": "You are an Italian teacher. A learner at level A1 has read this short grammar note and wants more.\nTopic: מילת יחס + תווית יידוע: al, dal, del, nel, sul\nNote: כשמילות היחס **a** (*ל־, ב־*), **da** (*מ־*), **di** (*של*), **in** (*ב־, בתוך*) ו-**su** (*על*) באות לפני תווית יידוע, השתיים מתמזגות למילה אחת – בדומה לעברית, שבה אומרים \"בבית\" ולא \"בהבית\". כבר פגשתם את זה עם **di** ביחידה 9 (**del pane**) ובביטויי השעה **alle otto** ו-**all'una**. שימו לב ש-**in** הופך ל-**ne-** ו-**di** הופך ל-**de-**.\n\nהסיומת היא תמיד התווית שהייתם משתמשים בה בכל מקרה: מ-**il tavolo** מקבלים **sul tavolo**, מ-**l'armadio** מקבלים **nell'armadio**, ומ-**la finestra** מקבלים **dalla finestra**. מילות היחס **con**, **per** ו-**tra** נשארות נפרדות: **con il cane**.\nIn Hebrew, in at most 180 words: explain it another way, name the one mistake speakers of Hebrew most often make, and give 4 new Italian examples with translations in brackets. Mark Italian with **double asterisks**. No headings or tables.",
+      "opts": {}
+    },
+    "more-02": {
+      "kind": "more",
+      "mode": "text",
+      "input": "You are an Italian teacher. A learner at level A1 has read this short grammar note and wants more.\nTopic: Определённый артикль: il, lo, l', la, i, gli, le\nNote: У определённого артикля в итальянском семь форм (в русском артиклей нет; определённый артикль показывает, что речь идёт о *конкретном, известном* предмете). Какая форма нужна, зависит от рода существительного, от числа — единственного или множественного — и от первых букв слова. С существительными мужского рода используйте **il** перед большинством согласных, **lo** перед **s + согласная** или **z** и **l'** перед гласной. С существительными женского рода используйте **la** перед согласной и **l'** перед гласной.\n\nВо множественном числе **il** превращается в **i**, а **lo** и **l'** мужского рода — в **gli**. Все существительные женского рода получают **le**. (В некоторых формах множественного числа добавляется **h**, чтобы сохранить твёрдый звук: **albergo, alberghi**; **amica, amiche**.)\nIn Russian, in at most 180 words: explain it another way, name the one mistake speakers of Russian most often make, and give 4 new Italian examples with translations in brackets. Mark Italian with **double asterisks**. No headings or tables.",
+      "opts": {}
+    },
+    "more-03": {
+      "kind": "more",
+      "mode": "text",
+      "input": "You are an Italian teacher. A learner at level A2 has read this short grammar note and wants more.\nTopic: Passato prossimo: avere או essere?\nNote: ה-passato prossimo מורכב משתי מילים: צורת ההווה של **avere** או של **essere** ואחריה הבינוני הפעול (participio passato), שמסתיים ב-**-ato**, **-uto**, **-ito**. הוא מקביל לזמן עבר בעברית: *ביקרתי*.\n\nרוב הפעלים מקבלים **avere**, ובכללם כל פועל שיש לו מושא ישיר (**ho visitato il museo**). קבוצה קטנה יותר מקבלת **essere**: בעיקר פועלי תנועה מנקודה לנקודה, פועלי הישארות ופועלי שינוי. למדו את פועלי essere כרשימה; כל השאר מקבלים avere.\nIn Hebrew, in at most 180 words: explain it another way, name the one mistake speakers of Hebrew most often make, and give 4 new Italian examples with translations in brackets. Mark Italian with **double asterisks**. No headings or tables.",
+      "opts": {}
+    },
+    "more-04": {
+      "kind": "more",
+      "mode": "text",
+      "input": "You are an Italian teacher. A learner at level B1 has read this short grammar note and wants more.\nTopic: Мнение и сомнение: che + congiuntivo\nNote: Используйте congiuntivo после глаголов и выражений мнения или сомнения, за которыми следует **che**: **penso che, credo che, ritengo che, suppongo che, mi sembra che, mi pare che, dubito che, non sono sicuro che, può darsi che**. В отличие от русского *что* (*думаю, он прав*), **che** никогда нельзя опустить.\n\nВ русском после «думаю, что» стоит обычное изъявительное наклонение, поэтому о congiuntivo легко забыть. Запомните противопоставление: мнение, которое вводится словами **secondo me** или **per me**, и всё, что подаётся как несомненное (**so che, sono sicuro che, è chiaro che**), требует обычного изъявительного наклонения. **Penso che sia tardi**, но **Secondo me è tardi**.\nIn Russian, in at most 180 words: explain it another way, name the one mistake speakers of Russian most often make, and give 4 new Italian examples with translations in brackets. Mark Italian with **double asterisks**. No headings or tables.",
+      "opts": {}
+    },
+    "more-05": {
+      "kind": "more",
+      "mode": "text",
+      "input": "You are an Italian teacher. A learner at level B2 has read this short grammar note and wants more.\nTopic: Passato remoto: regular forms\nNote: The **passato remoto** is a one-word past tense for completed events felt to be cut off from the present. It is the tense of history books, biographies, fairy tales and novels, so you will meet it constantly in reading, above all in the third person (**parlò**, **parlarono**).\n\nYour goal at this level is *recognition*. In conversation the passato prossimo is always a safe choice, and talking about last weekend in the passato remoto would sound bookish in most of Italy. Note that many -ere verbs have two sets of forms, and that the **noi** form has a double **m** (**parlammo**), unlike the present (**parliamo**).\nIn English, in at most 180 words: explain it another way, name the one mistake speakers of English most often make, and give 4 new Italian examples with translations in brackets. Mark Italian with **double asterisks**. No headings or tables.",
+      "opts": {}
+    },
+    "ask-01": {
+      "kind": "ask",
+      "mode": "text",
+      "input": "You are an expert Italian teacher preparing a learner for the CILS exam. The learner's level is A2 (A2: present, passato prossimo, imperfetto and simple future; common words; short sentences.). Answer the question below in Hebrew, in at most 170 words: a short direct explanation, then 2-4 Italian examples each followed by its translation in brackets. Mark Italian words with **double asterisks**. No headings, no tables.\n\nQuestion: מתי משתמשים ב-essere ומתי ב-avere בזמן עבר (passato prossimo)?",
+      "opts": {}
+    },
+    "ask-02": {
+      "kind": "ask",
+      "mode": "text",
+      "input": "You are an expert Italian teacher preparing a learner for the CILS exam. The learner's level is A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.). Answer the question below in Russian, in at most 170 words: a short direct explanation, then 2-4 Italian examples each followed by its translation in brackets. Mark Italian words with **double asterisks**. No headings, no tables.\n\nQuestion: Почему «la problema» женского рода, хотя на самом деле это проблема? Я всё время путаюсь",
+      "opts": {}
+    },
+    "ask-03": {
+      "kind": "ask",
+      "mode": "text",
+      "input": "You are an expert Italian teacher preparing a learner for the CILS exam. The learner's level is B1 (B1: all common tenses, conditional and present subjunctive where natural; everyday and work vocabulary.). Answer the question below in Hebrew, in at most 170 words: a short direct explanation, then 2-4 Italian examples each followed by its translation in brackets. Mark Italian words with **double asterisks**. No headings, no tables.\n\nQuestion: מה ההבדל בין sapere לבין conoscere? שניהם 'לדעת' בעברית",
+      "opts": {}
+    },
+    "ask-04": {
+      "kind": "ask",
+      "mode": "text",
+      "input": "You are an expert Italian teacher preparing a learner for the CILS exam. The learner's level is B2 (B2: natural adult Italian with idioms, subjunctive and hypotheticals, at a normal conversational length.). Answer the question below in Russian, in at most 170 words: a short direct explanation, then 2-4 Italian examples each followed by its translation in brackets. Mark Italian words with **double asterisks**. No headings, no tables.\n\nQuestion: Когда после «se» нужен congiuntivo imperfetto, а когда обычный indicativo? Например, «se piove» или «se piovesse»?",
+      "opts": {}
+    },
+    "ask-05": {
+      "kind": "ask",
+      "mode": "text",
+      "input": "You are an expert Italian teacher preparing a learner for the CILS exam. The learner's level is A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.). Answer the question below in English, in at most 170 words: a short direct explanation, then 2-4 Italian examples each followed by its translation in brackets. Mark Italian words with **double asterisks**. No headings, no tables.\n\nQuestion: how do you say unicorn and rainbow in italian??",
+      "opts": {}
+    },
+    "story-01": {
+      "kind": "story",
+      "mode": "json",
+      "input": "Write a short listening text in Italian for a CILS candidate at level A1 (A1: present tense only, very common everyday words, sentences of at most 8 words.). Topic: הכלב שלי. Length: 5-6 very short sentences. Reply with only a JSON object: {\"title\": \"Italian title\", \"sentences\": [{\"it\": \"one sentence\", \"tr\": \"its translation into Hebrew\"}], \"questions\": [{\"q\": \"question\", \"options\": [\"a\", \"b\", \"c\"], \"a\": 0}]} with exactly 4 comprehension questions written in Hebrew, three options each, \"a\" the index of the correct option, varied.",
+      "opts": {
+        "cache": false
+      }
+    },
+    "story-02": {
+      "kind": "story",
+      "mode": "json",
+      "input": "Write a short listening text in Italian for a CILS candidate at level A2 (A2: present, passato prossimo, imperfetto and simple future; common words; short sentences.). Topic: поездка на поезде. Length: 7-8 short sentences. Reply with only a JSON object: {\"title\": \"Italian title\", \"sentences\": [{\"it\": \"one sentence\", \"tr\": \"its translation into Russian\"}], \"questions\": [{\"q\": \"question\", \"options\": [\"a\", \"b\", \"c\"], \"a\": 0}]} with exactly 4 comprehension questions written in Russian, three options each, \"a\" the index of the correct option, varied.",
+      "opts": {
+        "cache": false
+      }
+    },
+    "story-03": {
+      "kind": "story",
+      "mode": "json",
+      "input": "Write a short listening text in Italian for a CILS candidate at level B1 (B1: all common tenses, conditional and present subjunctive where natural; everyday and work vocabulary.). Topic: football. Length: 9-10 sentences. Reply with only a JSON object: {\"title\": \"Italian title\", \"sentences\": [{\"it\": \"one sentence\", \"tr\": \"its translation into English\"}], \"questions\": [{\"q\": \"question\", \"options\": [\"a\", \"b\", \"c\"], \"a\": 0}]} with exactly 4 comprehension questions written in Italian, three options each, \"a\" the index of the correct option, varied.",
+      "opts": {
+        "cache": false
+      }
+    },
+    "story-04": {
+      "kind": "story",
+      "mode": "json",
+      "input": "Write a short listening text in Italian for a CILS candidate at level B2 (B2: natural adult Italian with idioms, subjunctive and hypotheticals, at a normal conversational length.). Topic: an everyday situation of your choice, different each time. Length: 10-12 sentences. Reply with only a JSON object: {\"title\": \"Italian title\", \"sentences\": [{\"it\": \"one sentence\", \"tr\": \"its translation into Hebrew\"}], \"questions\": [{\"q\": \"question\", \"options\": [\"a\", \"b\", \"c\"], \"a\": 0}]} with exactly 4 comprehension questions written in Italian, three options each, \"a\" the index of the correct option, varied.",
+      "opts": {
+        "cache": false
+      }
+    }
+  }
+}

@@ -119,6 +119,13 @@ function client(ua) {
   ok(r.data.state.xp === 50 && r.data.srs === null, 'ada reads her own progress');
   r = await boss('GET', '/api/progress');
   ok(r.data.state === null, "boss does not see ada's progress");
+  // a large progress document (bigger than nginx's proxy buffers) goes in and comes back whole
+  {
+    const notes = {}; for (let i = 0; i < 4000; i++) notes['n' + i] = 'x'.repeat(100);
+    ok((await boss('PUT', '/api/progress/srs', { t: 1, c: notes })).status === 200, 'a large progress document is saved');
+    r = await boss('GET', '/api/progress');
+    ok(r.status === 200 && r.data.srs && Object.keys(r.data.srs.c).length === 4000, 'and read back whole through nginx: ' + r.status + ' ' + (r.text || '').length);
+  }
 
   // ---- blocking ends the session at once and the code does not undo it ----
   await boss('PATCH', '/api/admin/users/' + adaRow.id, { status: 'blocked' });
@@ -577,7 +584,8 @@ function client(ua) {
   await legal.goto(BASE + '/login'); await legal.click('a[href="terms"]'); await legal.waitForSelector('#body h2');
   ok(/Terms of use/.test(await legal.textContent('#title')) && /volunteer/.test(await legal.textContent('#body')), 'the sign-in page leads to the terms');
   await legal.click('#other'); await legal.waitForFunction(() => /Privacy/.test(document.title));
-  ok(/Azure/.test(await legal.textContent('#body')) && (await legal.$$('#body h2')).length === 8, 'the privacy notice says where the voice goes');
+  ok(/Azure/.test(await legal.textContent('#body')) && (await legal.$$('#body h2')).length === 9, 'the privacy notice says where the voice goes');
+  ok(/sent through the course server to Anthropic/.test(await legal.textContent('#body')) && /Anthropic: the tutor/.test(await legal.textContent('#body')), 'and where the tutor\'s messages go');
   ok(/short record of sign-in attempts for 30 days/.test(await legal.textContent('#body')) && /and the recent sign-in attempts/.test(await legal.textContent('#body')), 'the privacy notice tells of the sign-in record');
   await legal.click('#langs a[lang="he"]'); await legal.waitForFunction(() => document.documentElement.dir === 'rtl');
   ok(/פרטיות/.test(await legal.textContent('#title')), 'the notice can be read in Hebrew, right to left');
@@ -625,6 +633,57 @@ function client(ua) {
   a = await say(sam, 'Una frase nuova oltre il limite, abbastanza lunga da superare quello che resta per oggi.');
   ok(a.status === 429 && (await a.json()).error === 'daily_limit', 'new audio beyond the daily allowance is refused');
   ok((await say(sam, 'Ciao', { g: 'f' })).status === 200, 'audio that already exists stays free');
+  // text the tutor wrote: sent in the body, made in memory, never stored, still within the learner's daily allowance
+  {
+    const dcx = (...args) => require('child_process').execFileSync('docker', ['compose', '--env-file', '/dev/null', '-f', 'compose.yml', '-f', 'tests/compose.mock.yml', ...args],
+      { cwd: require('path').join(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const files = () => Number(dcx('exec', '-T', 'app', 'sh', '-c', 'find "${MEDIA_DIR:-/data/media}" -type f | wc -l').trim());
+    const sayTutor = (c, text, g) => fetch(BASE + '/api/speech/say', { method: 'POST', headers: { Cookie: c.cookie(), 'Content-Type': 'application/json', 'X-Requested-With': 'italiano' }, body: JSON.stringify({ t: text, g: g || 'f' }) });
+    const vic = client(); await vic.dev('vic@example.com'); await vic.join(CODE);
+    const stored = files(), made = (await azSeen()).tts.length;
+    a = await sayTutor(vic, 'Una risposta scritta dal tutor, da non conservare.');
+    const audio = Buffer.from(await a.arrayBuffer());
+    ok(a.status === 200 && a.headers.get('content-type') === 'audio/mpeg' && audio.length > 1000 && a.headers.get('cache-control') === 'private, no-store', 'tutor text comes back as audio that no cache may keep: ' + a.status + ' ' + a.headers.get('cache-control'));
+    ok(files() === stored && (await azSeen()).tts.length === made + 1, 'it is made by Azure and leaves no file in the media volume: ' + stored + ' -> ' + files());
+    ok((await sayTutor(vic, 'Una risposta scritta dal tutor, da non conservare.')).status === 200 && (await azSeen()).tts.length === made + 2, 'so the same tutor text is made again next time (nothing kept)');
+    ok((await sayTutor(vic, 'Ciao', 'f')).status === 200 && (await azSeen()).tts.length === made + 2, 'tutor text identical to a stored course sentence uses that recording, at no cost');
+    ok((await say(vic, 'Una frase del corso, da conservare.')).status === 200 && files() === stored + 1, 'a course sentence is still stored as before');
+    const other = { status: (await fetch(BASE + '/api/speech/say', { method: 'POST', headers: { Cookie: vic.cookie(), 'Content-Type': 'application/json', 'X-Requested-With': 'other' }, body: '{"t":"Ciao"}' })).status };
+    ok(other.status === 403 && (await fetch(BASE + '/api/speech/say', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'italiano' }, body: '{"t":"Ciao"}' })).status === 401, 'it needs our own page and a session');
+    a = await sayTutor(vic, big.slice(0, 240)); // 134 characters used so far, of 400 in the tests
+    const over = await sayTutor(vic, 'Un\'altra risposta del tutor che supera quello che resta per oggi.');
+    ok(a.status === 200 && over.status === 429 && (await over.json()).error === 'daily_limit', 'tutor text counts against the daily voice allowance: ' + a.status + ' ' + over.status);
+    // a burst of new sentences arriving together cannot pass the daily check before any of them is counted
+    const charsOf = (email) => Number(dcx('exec', '-T', 'db', 'psql', '-tA', '-U', 'italiano', '-d', 'italiano', '-c',
+      `SELECT COALESCE(SUM(s.tts_chars), 0) FROM speech_usage s JOIN users u ON u.id = s.user_id WHERE u.email = '${email}' AND s.day = CURRENT_DATE`).trim());
+    for (const [email, how] of [['burst-get@example.com', 'GET'], ['burst-post@example.com', 'POST']]) {
+      const c = client(); await c.dev(email); await c.join(CODE);
+      const lines = Array.from({ length: 30 }, (_, i) => 'Frase numero ' + i + ' di una raffica di richieste ' + how + ' tutte insieme.');
+      const rs = await Promise.all(lines.map((x) => (how === 'GET' ? say(c, x) : sayTutor(c, x))));
+      const made = lines.filter((x, i) => rs[i].status === 200).reduce((n, x) => n + x.length, 0), used = charsOf(email);
+      ok(used <= 400 && used === made && rs.every((x) => x.status === 200 || x.status === 429), how + ' burst of 30: ' + used + ' characters counted for ' + made + ' made, within 400');
+    }
+    // a failed synthesis gives its characters back
+    {
+      const c = client(); await c.dev('refund@example.com'); await c.join(CODE);
+      await azNext({ ttsStatus: 401 });
+      const f1 = await say(c, 'Una frase che Azure rifiuta.'), f2 = await sayTutor(c, 'Una risposta che Azure rifiuta.');
+      await azNext({});
+      ok(f1.status === 502 && f2.status === 502 && charsOf('refund@example.com') === 0, 'a failed synthesis costs nothing from the allowance: ' + f1.status + ' ' + f2.status + ' ' + charsOf('refund@example.com'));
+    }
+    // a recording larger than nginx's buffers passes straight through (and leaves no warning with the query in the log)
+    {
+      const c = client(); await c.dev('large@example.com'); await c.join(CODE);
+      // 30 MB, read only after a pause: more than nginx's buffers and the sockets hold, so without
+      // proxy_max_temp_file_size 0 nginx would spool it to a temporary file and log a warning with the request line
+      await azNext({ ttsBytes: 30000000 });
+      const lg = await say(c, 'Prova di registrazione lunga.');
+      await sleep(1500);
+      const body = Buffer.from(await lg.arrayBuffer());
+      await azNext({});
+      ok(lg.status === 200 && body.length === 30000000, 'a 30 MB recording, read slowly, comes through nginx whole: ' + lg.status + ' ' + body.length);
+    }
+  }
 
   await azNext({ bad: ['tutti'] });
   r = await check(sam, wav(1.5), 'Buongiorno a tutti.');
@@ -670,6 +729,341 @@ function client(ua) {
   await p.waitForFunction(() => /out of 100/.test((document.querySelector('.heard') || {}).textContent || ''));
   ok(!(await p.$('.speak-target .miss')) && !!(await p.$('.speak-target .hit')), 'every word is marked as said well');
   await p.screenshot({ path: OUT + 'speak-scored.png' });
+
+  // ---- the tutor, against the stand-in Claude API ----
+  const clNext = (x) => fetch(MOCK + '/anthropic/next', { method: 'POST', body: JSON.stringify(x || {}) });
+  const clSeen = async () => (await (await fetch(MOCK + '/anthropic/seen')).json()).calls;
+  // One request to /api/tutor/ask as the browser sends it. The answer: status, content type, the events, the raw stream,
+  // and when (ms after sending) the first text piece and the end arrived. onText runs once, at the first text piece;
+  // onStart once, when the stream has opened (": ok").
+  const tutorAsk = async (c, body, opts) => {
+    opts = opts || {};
+    const t0 = Date.now(), raw = typeof body === 'string' ? body : JSON.stringify(body);
+    const r = await fetch(BASE + '/api/tutor/ask', { method: 'POST', body: raw, signal: opts.signal,
+      headers: Object.assign({ Cookie: c.cookie(), 'Content-Type': 'application/json', 'X-Requested-With': 'italiano' }, opts.headers) });
+    const out = { status: r.status, type: r.headers.get('content-type') || '', cache: r.headers.get('cache-control'), raw: '', at: {}, events: [] };
+    if (!/event-stream/.test(out.type)) { out.data = await r.json().catch(() => ({})); return out; }
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    try {
+      for (;;) {
+        const s = await reader.read(); if (s.done) break;
+        out.raw += dec.decode(s.value, { stream: true });
+        if (!out.at.start && out.raw.startsWith(': ok')) { out.at.start = Date.now() - t0; if (opts.onStart) opts.onStart(); }
+        if (!out.at.text && /"t":"text"/.test(out.raw)) { out.at.text = Date.now() - t0; if (opts.onText) opts.onText(); }
+        if (!out.at.end && /"t":"(done|error)"/.test(out.raw)) out.at.end = Date.now() - t0;
+      }
+    } catch (e) { out.cut = true; }
+    out.events = [...out.raw.matchAll(/^data: (.*)$/gm)].map((m) => JSON.parse(m[1]));
+    out.end = out.events[out.events.length - 1] || {};
+    return out;
+  };
+  const RULES = 'You are an Italian conversation partner and tutor inside a language-learning app. The learner is at CEFR level A1.\nReply in exactly this format and nothing else:\n<your Italian turn>\n---\nEN: <translation>\nFIX: <correction or OK>\nNOTE: <note>\n\nBegin the conversation now.';
+  const convo = (last) => [{ role: 'user', content: RULES }, { role: 'assistant', content: 'Ciao! Come stai oggi?\n---\nEN: \nFIX: OK\nNOTE: ' }, { role: 'user', content: last || 'Sto bene, grazie. E tu?' }];
+  const REPLY = 'Benissimo! E tu, che cosa fai di bello stasera?\n---\nEN: Great! And you, what are you up to tonight?\nFIX: OK\nNOTE: ';
+  // The test stack's own containers, for what the API cannot show: the usage table and the app's log.
+  const dc = (...args) => require('child_process').execFileSync('docker', ['compose', '--env-file', '/dev/null', '-f', 'compose.yml', '-f', 'tests/compose.mock.yml', ...args],
+    { cwd: require('path').join(__dirname, '..'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const sql = (text) => dc('exec', '-T', 'db', 'psql', '-tA', '-F', ' ', '-U', 'italiano', '-d', 'italiano', '-c', text).trim();
+  const usageOf = (email) => sql(`SELECT t.calls, t.micro_usd FROM tutor_usage t JOIN users u ON u.id = t.user_id WHERE u.email = '${email}' AND t.day = CURRENT_DATE`);
+  await clNext({});
+  ok((await anon('GET', '/api/tutor/config')).status === 401 && (await tutorAsk(anon, { kind: 'chat', input: convo() })).status === 401, 'the tutor needs a session');
+  const tina = client(); await tina.dev('tina@example.com'); await tina.join(CODE);
+  ok((await tutorAsk(tina, { kind: 'chat', input: convo() }, { headers: { 'X-Requested-With': 'other' } })).status === 403, 'the tutor only answers our own pages');
+  ok((await tutorAsk(tina, { kind: 'chat', input: convo() }, { headers: { Origin: 'https://evil.example' } })).status === 403, 'and not another origin');
+  r = await tina('GET', '/api/tutor/config');
+  ok(r.data.on === true && JSON.stringify(r.data.kinds) === '["chat","hint","explain","more","ask","feedback","story"]', 'the app is told the tutor is on, for every task: ' + JSON.stringify(r.data));
+  // a chat turn: streamed through nginx piece by piece, the thinking block never passed on, the whole reply at the end
+  let seenBefore = (await clSeen()).length;
+  await clNext({ delayMs: 100 });
+  let tr = await tutorAsk(tina, { kind: 'chat', input: convo() });
+  let seenCl = await clSeen(), call = seenCl[seenCl.length - 1];
+  ok(tr.status === 200 && /^text\/event-stream/.test(tr.type) && /no-store/.test(tr.cache || '') && tr.raw.startsWith(': ok\n\n'), 'the answer is an event stream: ' + tr.status + ' ' + tr.type + ' ' + tr.cache);
+  ok(tr.end.t === 'done' && tr.end.text === REPLY && tr.events.filter((e) => e.t === 'text').map((e) => e.d).join('') === REPLY, 'the pieces add up to the reply, which comes whole at the end: ' + JSON.stringify(tr.end));
+  ok(tr.events.every((e) => e.t === 'text' || e.t === 'done') && !/thinking|signature/.test(tr.raw), 'only text reaches the browser: no thinking block, no signature');
+  ok(tr.at.end - tr.at.text >= 300, 'the first piece arrives well before the end (streamed, not buffered): ' + JSON.stringify(tr.at));
+  require('fs').writeFileSync(OUT + 'tutor-stream.txt', tr.raw);
+  require('fs').writeFileSync(OUT + 'tutor-request-claude-sonnet-5-5.json', JSON.stringify({ path: call.path, beta: call.beta, version: call.version, body: call.body }, null, 1));
+  const keys = Object.keys(call.body).sort().join();
+  ok(seenCl.length === seenBefore + 1 && call.auth === 'bearer' && call.body.model === 'claude-sonnet-5-5' && call.body.max_tokens === 1500 && JSON.stringify(call.body.output_config) === '{"effort":"low"}'
+    && call.body.fallbacks === 'default' && call.beta === 'server-side-fallback-2026-07-01' && /^You are the tutor inside "Italiano A1-B2"/.test(call.body.system)
+    && JSON.stringify(call.body.messages) === JSON.stringify(convo()) && keys === 'fallbacks,max_tokens,messages,model,output_config,stream,system',
+  'the request is the chat profile on Sonnet 5.5, with the fallback beta and nothing else: ' + JSON.stringify(Object.assign({}, call, { body: Object.assign({}, call.body, { system: '…', messages: '…' }) })));
+  ok(!JSON.stringify(seenCl).includes('tina@example.com') && !JSON.stringify(seenCl).includes('Tina'), 'the learner\'s address never goes to Anthropic');
+  // leaving stops the upstream request (and its billing)
+  await clNext({ delayMs: 300 });
+  const ctl = new AbortController();
+  tr = await tutorAsk(tina, { kind: 'chat', input: convo() }, { signal: ctl.signal, onText: () => ctl.abort() });
+  let cut = false;
+  for (let i = 0; i < 30 && !cut; i++) { await sleep(100); const s = await clSeen(); cut = s[s.length - 1].aborted; }
+  ok(tr.cut && cut, 'a learner who leaves mid-reply stops the call to Anthropic within 3 seconds');
+  // what goes wrong upstream, as the browser hears it
+  const fails = [
+    [{ stop: 'refusal' }, 'refused', 1, 'a refusal'], [{ stop: 'max_tokens' }, 'invalid_json', 1, 'a reply cut off at max_tokens'],
+    [{ status: 429, errorType: 'rate_limit_error' }, 'rate_limited', 3, 'a 429 (after the SDK\'s two retries)'], [{ status: 529, errorType: 'overloaded_error' }, 'rate_limited', 3, 'an overload'],
+    [{ streamError: 'overloaded_error' }, 'rate_limited', 1, 'an overload in mid-stream'], [{ status: 401, errorType: 'authentication_error' }, 'upstream_error', 1, 'a rejected key'],
+    [{ status: 500, errorType: 'api_error' }, 'upstream_error', 3, 'a server error'],
+    [{ status: 402, errorType: 'billing_error' }, 'upstream_error', 1, 'no credit left (402)'],
+    [{ status: 429, errorType: 'rate_limit_error', retryAfter: 120 }, 'rate_limited', 1, 'a 429 asking to wait two minutes (not waited for)'],
+    [{ status: 529, errorType: 'overloaded_error', retryAfter: 60 }, 'rate_limited', 1, 'an overload asking to wait a minute (not waited for)'],
+    [{ stop: 'model_context_window_exceeded' }, 'invalid_json', 1, 'a reply stopped for another reason'],
+    [{ malformed: 'MARKER-broken-line-7f3a' }, 'upstream_error', 1, 'a broken line in the stream'],
+    [{ noStop: true, text: 'MARKER-no-stop-9c2e' }, 'upstream_error', 1, 'a stream that ends without message_stop'],
+  ];
+  for (const [next, code, tries, what] of fails) {
+    await clNext(next); seenBefore = (await clSeen()).length;
+    const t0 = Date.now();
+    tr = await tutorAsk(tina, { kind: 'chat', input: convo() });
+    const n = (await clSeen()).length - seenBefore, took = Date.now() - t0;
+    ok(tr.status === 200 && tr.end.t === 'error' && tr.end.code === code && !tr.events.some((e) => e.t === 'done') && n === tries && took < 10000,
+      what + ' gives ' + code + ' after ' + tries + ' attempt(s), within 10 s: ' + JSON.stringify(tr.end) + ', ' + n + ' attempt(s), ' + took + ' ms');
+  }
+  ok(/402 billing_error .*add credit in the Claude Console/.test(dc('logs', 'app')), 'the log says to add credit after a 402');
+  await clNext({});
+  // refused before anything is sent upstream
+  seenBefore = (await clSeen()).length;
+  const turnedAway = [
+    [{ kind: 'nope', input: convo() }, 400, 'bad_kind', 'an unknown task'], [{ kind: 'ask', input: ['Che cosa vuol dire "magari"?'] }, 400, 'bad_input', 'a one-prompt task given a list'],
+    [{ kind: 'explain', input: 'x'.repeat(3201) }, 413, 'too_long', 'an explanation prompt over its cap'],
+    [{ kind: 'chat', input: convo().concat([{ role: 'assistant', content: 'prefill' }]) }, 400, 'bad_input', 'a final assistant turn'],
+    [{ kind: 'chat', input: 'just text' }, 400, 'bad_input', 'a conversation that is not a list'], [{ kind: 'chat', input: [{ role: 'user', content: 42 }] }, 400, 'bad_input', 'a message that is not text'],
+    [{ kind: 'chat', input: [{ role: 'user', content: 'x'.repeat(3001) }] }, 413, 'too_long', 'an oversize message'],
+    [{ kind: 'chat', input: [{ role: 'user', content: 'x'.repeat(200000) }] }, 413, 'too_large', 'a body over 160 KB'],
+  ];
+  for (const [body, status, code, what] of turnedAway) {
+    tr = await tutorAsk(tina, body);
+    ok(tr.status === status && tr.data && tr.data.error === code, what + ' is refused with ' + status + ' ' + code + ': ' + tr.status + ' ' + JSON.stringify(tr.data));
+  }
+  ok((await clSeen()).length === seenBefore, 'and nothing of those reached Anthropic');
+  // a third call at once from the same learner waits for none of them: it is turned away
+  await clNext({ delayMs: 150 });
+  const two = [tutorAsk(tina, { kind: 'chat', input: convo() }), tutorAsk(tina, { kind: 'chat', input: convo() })];
+  await sleep(300);
+  tr = await tutorAsk(tina, { kind: 'chat', input: convo() });
+  ok(tr.status === 429 && tr.data.error === 'busy', 'a third simultaneous call is refused as busy: ' + tr.status + ' ' + JSON.stringify(tr.data));
+  ok((await Promise.all(two)).every((x) => x.end.t === 'done'), 'the two running calls finish');
+  // the longest conversation allowed, in Hebrew (2 bytes a character): within the body limit
+  await clNext({});
+  const longest = [{ role: 'user', content: 'ש'.repeat(3000) }];
+  for (let i = 0; i < 5; i++) longest.push({ role: 'assistant', content: 'ת'.repeat(6000) }, { role: 'user', content: 'ש'.repeat(1400) });
+  tr = await tutorAsk(tina, { kind: 'chat', input: longest });
+  ok(tr.status === 200 && tr.end.t === 'done', 'a conversation at the 40,000-character cap in Hebrew is answered: ' + tr.status + ' ' + JSON.stringify(tr.data || tr.end));
+  // a learner who leaves before the API has started its answer is still counted, at an estimate, up to the day's limit
+  {
+    const abby = client(); await abby.dev('abby@example.com'); await abby.join(CODE);
+    const big = [{ role: 'user', content: RULES + ' ' + 'x'.repeat(2500) }, { role: 'assistant', content: 'Ciao!' }, { role: 'user', content: 'y'.repeat(1900) }];
+    await clNext({ startDelayMs: 2000 });
+    const leave = async () => {
+      const ac = new AbortController(); seenBefore = (await clSeen()).length;
+      const x = await tutorAsk(abby, { kind: 'chat', input: big }, { signal: ac.signal, onStart: () => ac.abort() });
+      for (let i = 0; i < 30; i++) { const s = await clSeen(); if (s.length > seenBefore && s[s.length - 1].aborted) break; await sleep(100); }
+      return x;
+    };
+    tr = await leave();
+    let row = '';
+    for (let i = 0; i < 30 && !row; i++) { row = usageOf('abby@example.com'); if (!row) await sleep(100); }
+    const [calls, micro] = row.split(' ').map(Number);
+    ok(tr.status === 200 && calls === 1 && micro > 0, 'a call cut before the API answered is recorded with an estimated cost: ' + JSON.stringify(row));
+    let limited = null;
+    for (let i = 0; i < 8 && !limited; i++) { tr = await leave(); if (tr.status === 429) limited = tr; }
+    ok(limited && limited.data.error === 'daily_limit', 'and such calls reach the daily limit: ' + JSON.stringify(limited && limited.data) + ' ' + usageOf('abby@example.com'));
+    await clNext({});
+  }
+
+  // every task: the request the API gets (model by tier: quick on Sonnet 5.5, main on Opus 5.5 in these tests; effort,
+  // max_tokens, a schema for the JSON ones) and what the browser gets (text pieces, or one parsed object)
+  {
+    const kim = client(); await kim.dev('kim@example.com'); await kim.join(CODE);
+    const PROFILE = { hint: ['claude-sonnet-5-5', 'low', 1500, 'replies'], explain: ['claude-sonnet-5-5', 'low', 1500, null], more: ['claude-opus-5-5', 'low', 2500, null],
+      ask: ['claude-opus-5-5', 'low', 2500, null], feedback: ['claude-opus-5-5', 'medium', 5000, 'corrected'], story: ['claude-opus-5-5', 'medium', 6000, 'title'] };
+    const seenKinds = {};
+    await clNext({});
+    for (const [kind, [model, effort, max, first]] of Object.entries(PROFILE)) {
+      const input = 'Prompt for ' + kind + ': ' + 'parola '.repeat(20);
+      tr = await tutorAsk(kim, { kind, input });
+      const s = await clSeen(), c = s[s.length - 1], bd = c.body, oc = bd.output_config || {};
+      seenKinds[kind] = { path: c.path, beta: c.beta, body: Object.assign({}, bd, { system: bd.system.slice(0, 40) + '…' }) };
+      const shapeOk = bd.model === model && oc.effort === effort && bd.max_tokens === max && !('thinking' in bd) && !('metadata' in bd) && bd.system && bd.fallbacks === 'default' && c.beta === 'server-side-fallback-2026-07-01'
+        && JSON.stringify(bd.messages) === JSON.stringify([{ role: 'user', content: input }])
+        && (first ? oc.format && oc.format.type === 'json_schema' && Object.keys(oc.format.schema.properties)[0] === first && oc.format.schema.additionalProperties === false : !oc.format);
+      ok(shapeOk, kind + ': the request is ' + model + ', effort ' + effort + ', max_tokens ' + max + (first ? ', with its schema' : ', no schema') + ': ' + JSON.stringify(Object.assign({}, bd, { system: '…', messages: '…' })));
+      const texts = tr.events.filter((e) => e.t === 'text');
+      ok(tr.end.t === 'done' && (first ? !texts.length && tr.end.json && first in tr.end.json : texts.length > 1 && /sono andata/.test(tr.end.text)),
+        kind + (first ? ' comes back as one parsed object, no pieces' : ' streams its text') + ': ' + JSON.stringify(tr.end).slice(0, 200));
+    }
+    require('fs').writeFileSync(OUT + 'tutor-requests-by-kind.json', JSON.stringify(seenKinds, null, 1));
+    // a JSON reply cut at max_tokens is an error, never a part of an object
+    await clNext({ stop: 'max_tokens' });
+    tr = await tutorAsk(kim, { kind: 'feedback', input: 'Prompt for feedback' });
+    ok(tr.end.t === 'error' && tr.end.code === 'invalid_json' && !tr.events.some((e) => e.t === 'done' || e.t === 'text'), 'a structured reply cut at max_tokens gives invalid_json and nothing parsed: ' + tr.raw.slice(0, 200));
+    // and a reply that parses but makes no sense is refused too
+    for (const [kind, text, what] of [['feedback', JSON.stringify({ corrected: 'x', fixes: [], strengths: 'y', score: 25 }), 'a mark of 25'], ['feedback', JSON.stringify({ corrected: 'x', fixes: [], strengths: 'y' }), 'no mark'],
+      ['hint', '{"replies":[]}', 'no suggestions'], ['story', JSON.stringify({ title: 'T', sentences: [{ it: 'Ciao.', tr: 'Hi.' }], questions: [{ q: 'Q?', options: ['a', 'b'], a: 5 }] }), 'a key that is not an option']]) {
+      await clNext({ text });
+      tr = await tutorAsk(kim, { kind, input: 'Prompt for ' + kind });
+      ok(tr.end.t === 'error' && tr.end.code === 'invalid_json' && !tr.events.some((e) => e.t === 'done'), kind + ' with ' + what + ' gives invalid_json: ' + JSON.stringify(tr.end));
+    }
+    await clNext({});
+  }
+
+  // in the browser: the chat streams and marks the message; every other task works through the server too
+  await clNext({ delayMs: 150 });
+  await p.goto(BASE + '/#tutor'); await p.waitForSelector('#chat-input');
+  await p.waitForFunction(() => ITALIANO.AI.can('chat'));
+  ok(await p.evaluate(() => ITALIANO.AI.ok && ITALIANO.AI.can('hint')), 'the browser knows every task is served here');
+  ok(!(await p.$('.chat .tutor-slot > p.muted')) && await p.isVisible('.composer button:has-text("Suggest a reply")'), 'the chat is offered, without the "not available" note and with the suggestion button');
+  ok(await p.$eval('#chat-input', (x) => x.maxLength) === 800, 'a chat message is at most 800 characters');
+  ok(await p.evaluate(() => ITALIANO.Speech.useRemote() && ITALIANO.Store.s.prefs.autoSpeak !== false), 'the course voice reads replies aloud for this learner');
+  const voiceAsked = [], onVoice = (rq) => { if (/\/api\/speech\//.test(rq.url())) voiceAsked.push({ m: rq.method(), u: rq.url() }); };
+  p.on('request', onVoice);
+  await p.fill('#chat-input', 'Sto bene, grazie! E tu?'); await p.click('.composer .btn.primary');
+  await p.waitForFunction(() => { const b = [...document.querySelectorAll('.bubble.tutor .b-it')].pop(); return b && /Benissimo/.test(b.textContent) && !/stasera/.test(b.textContent); });
+  await p.waitForFunction(() => /No mistakes/.test((document.querySelector('.bubble.me') || {}).textContent || ''));
+  ok(/stasera/.test(await p.evaluate(() => [...document.querySelectorAll('.bubble.tutor .b-it')].pop().textContent)), 'the reply grows in its bubble and ends whole, with the message marked "No mistakes"');
+  for (let i = 0; i < 30 && !voiceAsked.length; i++) await sleep(100);
+  p.off('request', onVoice);
+  ok(voiceAsked.some((x) => x.m === 'POST' && /\/api\/speech\/say$/.test(x.u)) && !voiceAsked.some((x) => /Benissimo|stasera/.test(decodeURIComponent(x.u))),
+    'the reply is read aloud through POST speech/say, never with its text in an address: ' + JSON.stringify(voiceAsked.map((x) => x.m + ' ' + x.u.split('?')[0])));
+  await p.screenshot({ path: OUT + 'tutor-chat.png' });
+  await clNext({});
+  // hint: two suggested replies, read from the {"replies": [...]} object
+  await p.click('.composer button:has-text("Suggest a reply")'); await p.waitForSelector('.hints .hint');
+  ok((await p.$$('.hints .hint')).length === 2 && /Vado al cinema/.test(await p.textContent('.hints')), 'hint: two suggested replies');
+  // ask: the teacher's answer, streamed and rendered
+  await p.click('.seg button:has-text("Ask the teacher")'); await p.fill('#ask-input', 'Quando si usa essere al passato?'); await p.click('.task .btn.primary:has-text("Ask")');
+  await p.waitForFunction(() => /sono andata/.test((document.querySelector('.answer-out') || {}).textContent || '') && !!document.querySelector('.answer-out b.itx'));
+  ok(true, 'ask: the answer arrives, rendered');
+  // more: "Explain more" on a grammar page
+  await p.goto(BASE + '/#a1-01-g'); await p.waitForSelector('section.gram button:has-text("Explain more")');
+  await p.click('section.gram button:has-text("Explain more") >> nth=0');
+  await p.waitForFunction(() => /sono andata/.test((document.querySelector('section.gram .more') || {}).textContent || ''));
+  ok(true, 'more: "Explain more" answers on a grammar page');
+  // feedback: a mark, the corrected text and the fixes
+  await p.goto(BASE + '/#a1-01-wr'); await p.waitForSelector('#write-answer');
+  ok(!/check yourself against the model answer/.test(await p.textContent('.task')), 'the writing task does not say the tutor is missing');
+  await p.fill('#write-answer', 'Ieri sono andato al mare con la mia amica.'); await p.click('.task button:has-text("Get feedback from the tutor")');
+  await p.waitForSelector('.fb-score');
+  ok((await p.textContent('.fb-score')).includes('14') && (await p.$$('ul.fixes li')).length === 1, 'feedback: the mark and one fix are shown');
+  // explain: "Why?" after a wrong answer to a comprehension question, with the passage and level in the prompt
+  await p.evaluate(() => { const host = document.createElement('div'); host.id = 'why-test'; document.querySelector('main').append(host);
+    ITALIANO.run(host, [ITALIANO.Q.comp({ q: 'Dove va Marta il sabato?', options: ['Al mercato', 'A scuola', 'Al cinema'], a: 0 }, { kind: 'text', title: 'Il sabato', text: 'Il sabato Marta va al mercato.' }, { level: 'A2' })], {}); });
+  await p.click('#why-test .opt:has-text("A scuola")'); await p.click('#why-test button:has-text("Why?")');
+  await p.waitForFunction(() => /sono andata/.test((document.querySelector('#why-test .why') || {}).textContent || ''));
+  { const s = await clSeen(), m = s[s.length - 1].body.messages[0].content;
+    ok(/level A2/.test(m) && /Il sabato Marta va al mercato\./.test(m) && s[s.length - 1].body.model === 'claude-sonnet-5-5', 'explain: "Why?" answers, and its prompt carries the level and the text: ' + m.slice(0, 160)); }
+  // story: a new listening text with its questions
+  await p.goto(BASE + '/#listen'); await p.click('button:has-text("Write me a text")');
+  await p.waitForSelector('button:has-text("Answer the questions")');
+  ok(/Al mercato/.test(await p.textContent('main')), 'story: the tutor-written text is shown with its questions');
+  // leaving the screen while the tutor is still writing stops the call upstream, with no error shown
+  {
+    await clNext({ delayMs: 400 });
+    const n0 = (await clSeen()).length;
+    await p.goto(BASE + '/#review'); await p.goto(BASE + '/#listen'); await p.click('button:has-text("Write me a text")');
+    for (let i = 0; i < 30 && (await clSeen()).length === n0; i++) await sleep(100);
+    await sleep(300);
+    await p.goto(BASE + '/#review'); await p.waitForTimeout(100);
+    let gone = false;
+    for (let i = 0; i < 30 && !gone; i++) { const s = await clSeen(); gone = s.length > n0 && s[s.length - 1].aborted; if (!gone) await sleep(100); }
+    ok(gone && !(await p.$('.bad-text')), 'leaving the listening lab mid-story aborts the call to Anthropic within 3 seconds, and shows no error');
+    await clNext({});
+  }
+  // the screen is drawn before the server has said the tutor is on; when it does, nothing is redrawn
+  {
+    const sid = tina.cookie().match(/sid=([^;]+)/)[1];
+    const c = await b.newContext({ viewport: { width: 1200, height: 900 } }); await c.addCookies([{ name: 'sid', value: sid, url: BASE }]);
+    const pg = await c.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', (e) => errs.push('tutor PAGEERR ' + e.message));
+    let release; const held = new Promise((r) => { release = r; });
+    await pg.route('**/api/tutor/config', async (rt) => { await held; await rt.continue(); });
+    await pg.goto(BASE + '/#tutor'); await pg.waitForSelector('#chat-input');
+    const sel = await pg.$('#tutor-level');
+    if (sel) await sel.evaluate((x) => { x.value = x.options[x.options.length - 1].value; x.dispatchEvent(new Event('change')); });
+    const chosen = sel ? await sel.evaluate((x) => x.value) : null;
+    ok(sel && chosen, 'a level was chosen before the tutor turned on: ' + chosen);
+    await pg.fill('#chat-input', 'Sto ancora scrivendo'); // after choosing: a new level starts a new chat
+    await pg.evaluate(() => { document.querySelector('#chat-input').dataset.mark = 'same'; });
+    release(); await pg.waitForFunction(() => ITALIANO.AI.can('chat')); await pg.waitForTimeout(300);
+    ok(await pg.$eval('#chat-input', (x) => x.dataset.mark === 'same' && x.value === 'Sto ancora scrivendo'), 'when the tutor turns on, the chat keeps what was typed (not redrawn)');
+    ok(!sel || (await sel.evaluate((x) => x.isConnected && x.value)) === chosen, 'and the chosen level');
+    ok(!(await pg.$('.chat .tutor-slot > p.muted')), 'and its "not available" note goes');
+    // a lesson page playing a sentence is left alone too
+    const pl = await c.newPage(); pl.setDefaultTimeout(15000);
+    let free; const wait = new Promise((r) => { free = r; });
+    await pl.route('**/api/tutor/config', async (rt) => { await wait; await rt.continue(); });
+    await pl.goto(BASE + '/#a1-01-d'); await pl.waitForSelector('main button.say');
+    await pl.evaluate(() => { document.querySelector('main .block-page').dataset.mark = 'same'; });
+    await pl.click('main button.say');
+    free(); await pl.waitForFunction(() => ITALIANO.AI.can('chat')); await pl.waitForTimeout(300);
+    ok(await pl.evaluate(() => (document.querySelector('main .block-page') || {}).dataset.mark === 'same'), 'a lesson page playing audio is not redrawn when the tutor turns on');
+    // the other tutor screens, drawn before the server answers: their "no tutor" state, then the tutor, in place
+    const pw = await c.newPage(); pw.setDefaultTimeout(15000);
+    let go; const gate = new Promise((r) => { go = r; });
+    await pw.route('**/api/tutor/config', async (rt) => { await gate; await rt.continue(); });
+    await pw.goto(BASE + '/#a1-01-wr'); await pw.waitForSelector('#write-answer');
+    ok(/check yourself against the model answer/.test(await pw.textContent('.task')) && await pw.isHidden('.task button:has-text("Get feedback from the tutor")'), 'before the server answers, the writing task shows the model-answer note');
+    await pw.fill('#write-answer', 'Sto ancora scrivendo il testo'); await pw.evaluate(() => { document.querySelector('#write-answer').dataset.mark = 'same'; });
+    go(); await pw.waitForSelector('.task button:has-text("Get feedback from the tutor")');
+    ok(!/check yourself against the model answer/.test(await pw.textContent('.task')) && await pw.$eval('#write-answer', (x) => x.dataset.mark === 'same' && x.value === 'Sto ancora scrivendo il testo'),
+      'then its feedback button appears in place: the note goes, the text stays');
+    const pk = await c.newPage(); pk.setDefaultTimeout(15000);
+    let go2; const gate2 = new Promise((r) => { go2 = r; });
+    await pk.route('**/api/tutor/config', async (rt) => { await gate2; await rt.continue(); });
+    await pk.goto(BASE + '/#listen'); await pk.waitForSelector('#story-topic');
+    ok(/Needs the tutor/.test(await pk.textContent('main')), 'before the server answers, the listening lab says a new text needs the tutor');
+    await pk.fill('#story-topic', 'il calcio'); await pk.selectOption('#story-level', 'B1');
+    go2(); await pk.waitForSelector('button:has-text("Write me a text")');
+    ok(!/Needs the tutor/.test(await pk.textContent('main')) && (await pk.inputValue('#story-topic')) === 'il calcio' && (await pk.inputValue('#story-level')) === 'B1', 'then "Write me a text" appears in place, topic and level kept');
+    const pq = await c.newPage(); pq.setDefaultTimeout(15000);
+    let go3; const gate3 = new Promise((r) => { go3 = r; });
+    await pq.route('**/api/tutor/config', async (rt) => { await gate3; await rt.continue(); });
+    await pq.goto(BASE + '/#a1-01-g'); await pq.waitForSelector('section.gram');
+    ok(!(await pq.$('section.gram button:has-text("Explain more")')), 'before the server answers, grammar notes have no "Explain more"');
+    go3(); await pq.waitForSelector('section.gram button:has-text("Explain more")');
+    ok(true, 'then it appears in place');
+    const pc = await c.newPage(); pc.setDefaultTimeout(15000);
+    let go4; const gate4 = new Promise((r) => { go4 = r; });
+    await pc.route('**/api/tutor/config', async (rt) => { await gate4; await rt.continue(); });
+    await pc.goto(BASE + '/#a1-01-c'); await pc.waitForSelector('.chat');
+    const links = await pc.$$eval('main .block-page a', (a) => a.length);
+    go4(); await pc.waitForFunction(() => ITALIANO.AI.can('chat')); await pc.waitForTimeout(300);
+    ok(await pc.$$eval('main .block-page a', (a) => a.length) < links, 'a chat block drops its "next" links once the tutor is on: ' + links);
+    // a server whose tutor is off: the server's own sentence, nothing about claude.ai
+    const pf = await c.newPage(); pf.setDefaultTimeout(15000);
+    await pf.route('**/api/tutor/config', (rt) => rt.fulfill({ json: { on: false, kinds: [] } }));
+    await pf.goto(BASE + '/#tutor'); await pf.waitForSelector('#chat-input'); await pf.waitForTimeout(500);
+    const note = await pf.textContent('.chat .tutor-slot > p.muted');
+    ok(/not available on this course server/.test(note) && !/claude\.ai/.test(await pf.textContent('main')), 'with the tutor off, the chat says so in the server\'s words: ' + note);
+    ok(await pf.isHidden('.composer button:has-text("Suggest a reply")'), 'and offers no suggestions');
+    await pf.goto(BASE + '/#a1-01-wr'); await pf.waitForSelector('#write-answer'); await pf.waitForTimeout(300);
+    ok(/check yourself against the model answer/.test(await pf.textContent('.task')) && await pf.isHidden('.task button:has-text("Get feedback from the tutor")'), 'and the writing task keeps the model answer and self-rating');
+    await pf.goto(BASE + '/#listen'); await pf.waitForSelector('#story-topic'); await pf.waitForTimeout(300);
+    ok(/Needs the tutor/.test(await pf.textContent('main')), 'and the listening lab offers no new text');
+    await c.close();
+  }
+  // the limits come last: a day's allowance (0.02 dollars in the tests), then the month's (0.15) for everyone
+  await clNext({ usage: { input_tokens: 5000, output_tokens: 1000 } }); // 0.02 dollars on Sonnet 5.5
+  ok((await tutorAsk(tina, { kind: 'chat', input: convo() })).end.t === 'done', 'a call within the day\'s allowance is answered');
+  tr = await tutorAsk(tina, { kind: 'chat', input: convo() });
+  ok(tr.status === 429 && tr.data.error === 'daily_limit', 'the next one is over the day\'s allowance: ' + tr.status + ' ' + JSON.stringify(tr.data));
+  let month = null;
+  for (let i = 0; i < 12 && !month; i++) {
+    const l = client(); await l.dev('limit' + i + '@example.com'); await l.join(CODE);
+    tr = await tutorAsk(l, { kind: 'chat', input: convo() });
+    if (tr.status === 429) month = { tr, l };
+  }
+  ok(month && month.tr.data.error === 'month_limit', 'once everyone together has used the month\'s allowance, a new learner is turned away: ' + JSON.stringify(month && month.tr.data));
+  if (month) { r = await month.l('GET', '/api/tutor/config'); ok(r.data.on === false && r.data.kinds.length === 0, 'and the app is told the tutor is off: ' + JSON.stringify(r.data)); }
+  await clNext({});
+  // nothing the learners wrote or the tutor replied is in the app's log
+  {
+    const log = dc('logs', 'app');
+    const said = ['MARKER-broken-line-7f3a', 'MARKER-no-stop-9c2e', 'Benissimo', 'stasera', 'Sto bene, grazie', 'Sto ancora scrivendo', 'Begin the conversation now', 'Come stai oggi', 'שששש', 'xxxxxxxx', 'yyyyyyyy'];
+    const found = said.filter((x) => log.includes(x));
+    ok(/tutor chat on claude-sonnet-5-5/.test(log) && !found.length, 'the app log has the tutor\'s errors but none of the conversation: ' + JSON.stringify(found));
+    // nor nginx's access and error logs: no tutor text, and no query strings at all (they can carry course sentences or sign-in codes)
+    const front = dc('logs', 'nginx'), inFront = said.concat(['Una risposta scritta dal tutor', 'Prova di registrazione']).filter((x) => front.includes(x));
+    const queries = front.split('\n').filter((l) => /[?&](t|code|state)=|buffered to a temporary file/.test(l));
+    ok(/"GET \/api\/speech\/tts HTTP/.test(front) && !inFront.length && !queries.length, 'nginx logs paths only, with no tutor text and no query string: ' + JSON.stringify(inFront) + ' ' + JSON.stringify(queries.slice(0, 3)));
+  }
 
   // ---- a flood of trips to Google is counted, not stored, and a real sign-in still works and is recorded ----
   for (let i = 0; i < 18; i++) await Promise.all(Array.from({ length: 25 }, () => client()('GET', '/api/auth/google'))); // 450, over the tests' cap of 400

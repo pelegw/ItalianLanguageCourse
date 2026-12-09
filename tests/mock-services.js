@@ -1,6 +1,6 @@
 // Stand-ins for the outside services, used only by tests/stack.sh: a pretend Google (sign-in page, token
-// exchange, signing keys) and a pretend Azure Speech (voice and speaking check). The test says who the "next"
-// person is or how Azure should answer, then drives the app normally.
+// exchange, signing keys), a pretend Azure Speech (voice and speaking check) and a pretend Claude API (the tutor).
+// The test says who the "next" person is or how Azure or Claude should answer, then drives the app normally.
 const http = require("node:http"), crypto = require("node:crypto");
 const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
 const other = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 }); // a key Google never published
@@ -54,7 +54,9 @@ http.createServer(async (req, res) => {
     if (azure.ttsStatus) return json(res, azure.ttsStatus, {});
     if (req.headers["content-type"] !== "application/ssml+xml" || !req.headers["x-microsoft-outputformat"] || !req.headers["user-agent"]) return json(res, 400, {});
     heard.tts.push({ ssml, format: req.headers["x-microsoft-outputformat"] });
-    res.writeHead(200, { "Content-Type": "audio/mpeg" }); return res.end(SILENT_MP3);
+    // ttsBytes: a recording of that size (the silent one, padded), to pass something larger than nginx's buffers
+    const out = azure.ttsBytes > SILENT_MP3.length ? Buffer.concat([SILENT_MP3, Buffer.alloc(azure.ttsBytes - SILENT_MP3.length)]) : SILENT_MP3;
+    res.writeHead(200, { "Content-Type": "audio/mpeg" }); return res.end(out);
   }
   if (url.pathname === "/stt/speech/recognition/conversation/cognitiveservices/v1" && req.method === "POST") {
     const audio = await raw(req);
@@ -76,5 +78,86 @@ http.createServer(async (req, res) => {
     }
     return json(res, 200, { RecognitionStatus: "Success", Offset: 700000, Duration: 8400000, DisplayText: said, NBest: [best] });
   }
+  // ---- the Claude API (POST /v1/messages, streamed; a beta request differs only by its anthropic-beta header) ----
+  if (url.pathname === "/anthropic/next") { claude = JSON.parse((await raw(req)).toString() || "{}"); return json(res, 200, { ok: true }); }
+  if (url.pathname === "/anthropic/seen") return json(res, 200, { calls: asked });
+  if (url.pathname === "/anthropic/v1/messages" && req.method === "POST") return messages(req, res, url);
   json(res, 404, { error: "not_found" });
 }).listen(9000, () => console.log("mock services on :9000"));
+
+// What the test wants the next calls to get: { text, stop: "refusal"|"max_tokens", status, errorType, errorCode,
+// streamError (an error event after the first piece of text), usage: {input_tokens, output_tokens}, delayMs,
+// retryAfter (seconds, in place of the usual 20 ms retry-after-ms), startDelayMs (the stream opens, then waits before
+// message_start), malformed (a broken data line carrying this text after the first piece), noStop (the stream ends
+// after the text without message_delta and message_stop) }. stop may be any stop reason.
+// It holds until the test sends another. Every call is recorded with its path, beta header, body and whether the
+// caller hung up before the end.
+let claude = {}; const asked = [];
+const CHAT = "Benissimo! E tu, che cosa fai di bello stasera?\n---\nEN: Great! And you, what are you up to tonight?\nFIX: OK\nNOTE: ";
+const MODELS = ["claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"];
+// A one-prompt text task (explain, more, ask) gets ANSWER; a JSON task gets the object for its schema, told apart by
+// the schema's first key. A reply cut at max_tokens is cut in half, as a real one would be.
+const ANSWER = "Si dice **sono andata**: andare forma il passato prossimo con essere, e il participio si accorda con chi parla.";
+const JSONS = {
+  corrected: { score: 14, corrected: "Ieri sono andata al mare con la mia amica.", strengths: "A clear answer that does what the task asks.", fixes: ["\"sono andato\" → \"sono andata\": the participle agrees with a female subject."] },
+  replies: { replies: [{ it: "Vado al cinema.", tr: "I am going to the cinema." }, { it: "Resto a casa.", tr: "I am staying at home." }] },
+  title: { title: "Al mercato", sentences: [{ it: "Marta va al mercato il sabato.", tr: "Marta goes to the market on Saturdays." }, { it: "Compra mele e pane.", tr: "She buys apples and bread." }, { it: "Poi beve un caffè.", tr: "Then she has a coffee." }],
+    questions: [{ q: "Quando va al mercato Marta?", options: ["Il sabato", "La domenica", "Il lunedì"], a: 0 }, { q: "Che cosa compra?", options: ["Pesce", "Mele e pane", "Latte"], a: 1 }] },
+};
+const apiError = (res, status, type, message, code) => {
+  res.writeHead(status, Object.assign({ "Content-Type": "application/json", "request-id": "req_mock_err" }, claude.retryAfter ? { "retry-after": String(claude.retryAfter) } : { "retry-after-ms": "20" }));
+  res.end(JSON.stringify({ type: "error", error: Object.assign({ type, message }, code ? { details: { error_code: code } } : {}), request_id: "req_mock_err" }));
+};
+async function messages(req, res, url) {
+  const text = (await raw(req)).toString("utf8"); let b = {}; try { b = JSON.parse(text); } catch (e) { /* checked below */ }
+  const call = { path: url.pathname + url.search, auth: req.headers.authorization ? "bearer" : req.headers["x-api-key"] ? "x-api-key" : null, beta: req.headers["anthropic-beta"] || null, version: req.headers["anthropic-version"] || null, body: b, aborted: false, done: false };
+  asked.push(call);
+  // SDK 1.x (API version 2026-10-21) sends the key as a bearer token; older clients send x-api-key.
+  if (req.headers.authorization !== "Bearer mock-anthropic-key" && req.headers["x-api-key"] !== "mock-anthropic-key") return apiError(res, 401, "authentication_error", "invalid API key");
+  // What the real API refuses on these models (shared/model-migration.md), so a wrong request cannot pass here.
+  const msgs = Array.isArray(b.messages) ? b.messages : [], beta = (call.beta || "").split(",");
+  const bad = !b.model || !b.max_tokens || !msgs.length ? "model, max_tokens and messages are required"
+    : b.stream !== true ? "the tutor always streams"
+    : "thinking" in b ? "thinking: no thinking setting is sent (disabled is a 400 on Opus 5.5 and Sonnet 5.5)"
+    : ["temperature", "top_p", "top_k"].some((k) => k in b) ? "sampling parameters are rejected"
+    : "tool_choice" in b || "tools" in b ? "no tools here"
+    : msgs[msgs.length - 1].role !== "user" ? "assistant prefill is rejected: end with a user turn"
+    : "fallbacks" in b && !beta.includes("server-side-fallback-2026-07-01") ? "fallbacks needs the server-side-fallback-2026-07-01 beta header"
+    : Array.isArray(b.fallbacks) && b.model === "claude-haiku-5-5" ? "Claude Haiku 5.5 has no server-side fallback list" : "";
+  if (bad) return apiError(res, 400, "invalid_request_error", bad);
+  if (!MODELS.includes(b.model)) return apiError(res, 404, "not_found_error", "model: " + b.model);
+  const c = claude;
+  if (c.status) return apiError(res, c.status, c.errorType || "api_error", "the test asked for this", c.errorCode);
+  res.on("close", () => { if (!call.done) call.aborted = true; });
+  res.writeHead(200, { "Content-Type": "text/event-stream; charset=utf-8", "request-id": "req_mock_" + asked.length });
+  const ev = (type, data) => { if (!res.destroyed) res.write("event: " + type + "\ndata: " + JSON.stringify(Object.assign({ type }, data)) + "\n\n"); };
+  const wait = () => new Promise((go) => setTimeout(go, c.delayMs == null ? 60 : c.delayMs));
+  const usage = Object.assign({ input_tokens: 100, output_tokens: 20 }, c.usage);
+  if (c.startDelayMs) { res.write(": opening\n\n"); await new Promise((go) => setTimeout(go, c.startDelayMs)); if (res.destroyed) return; }
+  ev("message_start", { message: { id: "msg_mock_" + asked.length, type: "message", role: "assistant", model: b.model, content: [], stop_reason: null, stop_sequence: null, stop_details: null,
+    usage: { input_tokens: usage.input_tokens, output_tokens: 1, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 } } });
+  // thinking comes first and, by default on these models, empty
+  ev("content_block_start", { index: 0, content_block: { type: "thinking", thinking: "", signature: "" } });
+  ev("content_block_delta", { index: 0, delta: { type: "signature_delta", signature: "c2lnbmF0dXJl" } });
+  ev("content_block_stop", { index: 0 });
+  if (c.stop !== "refusal") {
+    ev("content_block_start", { index: 1, content_block: { type: "text", text: "" } });
+    const schema = b.output_config && b.output_config.format && b.output_config.format.schema;
+    let reply = c.text || (schema ? JSON.stringify(JSONS[Object.keys(schema.properties || {})[0]] || {}) : msgs.length > 1 ? CHAT : ANSWER);
+    if (c.stop === "max_tokens") reply = reply.slice(0, Math.ceil(reply.length / 2));
+    const parts = reply.match(/[\s\S]{1,12}/g);
+    for (let i = 0; i < parts.length; i++) {
+      await wait();
+      if (res.destroyed) return;
+      ev("content_block_delta", { index: 1, delta: { type: "text_delta", text: parts[i] } });
+      if (c.streamError && i === 0) { ev("error", { error: { type: c.streamError, message: "the test asked for this" } }); call.done = true; return res.end(); }
+      if (c.malformed && i === 0) { res.write("event: content_block_delta\ndata: {\"type\": \"content_block_delta\", " + c.malformed + "\n\n"); }
+    }
+    ev("content_block_stop", { index: 1 });
+  }
+  if (c.noStop) { call.done = true; return res.end(); }
+  ev("message_delta", { delta: { stop_reason: c.stop || "end_turn", stop_sequence: null, stop_details: c.stop === "refusal" ? { type: "refusal", category: "cyber", explanation: null } : null },
+    usage: { output_tokens: usage.output_tokens } });
+  ev("message_stop", {});
+  call.done = true; res.end();
+}

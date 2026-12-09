@@ -42,7 +42,7 @@ There the app uses the browser voice, self-rating and progress saved in the brow
 | AWS (EC2 t4g.micro, S3) | A small Linux server with Docker; backups and the master copy of generated audio | Yes, to go live |
 | Cloudflare, plus a domain name | DNS, TLS and protection in front of the server | Yes, to go live |
 | Azure AI Speech | Italian male and female neural voices, speech-to-text and pronunciation scoring | For the course voice and the speaking check |
-| Anthropic API (Claude Console) | The tutor: conversation, corrections, written stories | For the tutor (not wired in yet) |
+| Anthropic API (Claude Console) | The tutor: conversation, corrections, written stories | For the tutor |
 
 Step-by-step console instructions for each service are in `SETUP-CLOUD.md`.
 
@@ -50,8 +50,9 @@ With an Azure Speech key in `.env`, the self-hosted copy reads Italian in four n
 synthesised once and kept in the `media` volume) and the speaking drills score pronunciation. To make all of it
 ahead of time, run `node tools/voice-list.js | docker compose exec -T app node src/prerecord.js` (about 4,800
 sentences; several hours at the free tier's pace, and safe to stop and rerun). Without a key,
-learners get the browser's Italian voice and self-rating. Not built yet on the self-hosted copy: the tutor,
-which exists only when the page runs as a Claude artifact.
+learners get the browser's Italian voice and self-rating. With an Anthropic API key in `.env` the tutor works on the self-hosted copy too
+(conversation, reply suggestions, explanations, feedback on writing and speaking, new listening texts), through the app,
+with daily and monthly dollar limits; models default to Claude Sonnet 5.5.
 
 ## Licence
 

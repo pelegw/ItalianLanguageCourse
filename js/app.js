@@ -5,7 +5,8 @@
   const t = (...a) => I.t(...a);
   const main = () => document.getElementById("main");
   let live = null; // running activity with a stop()
-  const stopLive = () => { if (live && live.stop) live.stop(); live = null; Speech.stop(); };
+  // Also stops the tutor calls of the part being left: every switch inside a screen comes through here, as does render().
+  const stopLive = () => { if (live && live.stop) live.stop(); live = null; Speech.stop(); AI.leave(); };
 
   /* ---------- course structure: one unit = one week = three sessions of short blocks ---------- */
   /* i18n:start */
@@ -178,14 +179,14 @@
         host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), add(I.md(g.body), []),
           g.table ? h("div.table-wrap", h("table.gt", g.table.map((r, ri) => { const k = I.cellKinds(g, ri), say = I.tableSay(g, ri); return h("tr", r.map((c, i) => h("td" + (k[i] === "i" || k[i] === "s" ? ".it" : ""), { dir: "auto" }, c)), h("td.tsay", say ? sayBtn(say) : null)); }))) : null,
           h("ul.examples", g.examples.map((e) => h("li", h("span.it", e[0]), sayBtn(e[0]), h("small", { dir: "auto" }, e[1])))),
-          AI.ok ? h("button.btn.ghost.small", { type: "button", onclick: async (e) => {
+          AI.slot("more", () => h("button.btn.ghost.small", { type: "button", onclick: async (e) => {
             e.target.disabled = true; more.textContent = t("Thinking…");
             try {
-              const { text } = await AI.text("You are an Italian teacher. A learner at level " + I.levelOf(u) + " has read this short grammar note and wants more.\nTopic: " + g.h + "\nNote: " + g.body + "\nIn " + I.explainIn() + ", in at most 180 words: explain it another way, name the one mistake speakers of " + I.explainIn() + " most often make, and give 4 new Italian examples with translations in brackets. Mark Italian with **double asterisks**. No headings or tables.", { onText: ({ text: x }) => { more.textContent = x; } });
+              const { text } = await AI.text("You are an Italian teacher. A learner at level " + I.levelOf(u) + " has read this short grammar note and wants more.\nTopic: " + g.h + "\nNote: " + g.body + "\nIn " + I.explainIn() + ", in at most 180 words: explain it another way, point out a typical mistake learners make with this point (say nothing about speakers of a particular language unless you are certain), and give 4 new Italian examples with translations in brackets. State each rule with its real scope, not as \"always\" unless it is. Mark Italian with **double asterisks**. No headings or tables.", { kind: "more", signal: AI.signal(), onText: ({ text: x }) => { more.textContent = x; } });
               clear(more).append(...I.md(text).childNodes);
-            } catch (err) { more.textContent = AI.say(err.code); }
+            } catch (err) { more.textContent = AI.say(err.code); } // "" when cancelled
             e.target.disabled = false;
-          } }, t("Explain more")) : null, more));
+          } }, t("Explain more"))), more));
       });
       host.querySelectorAll(".md").forEach((m) => m.setAttribute("dir", I.dirOf(m.textContent)));
       host.append(after()); first(10);
@@ -209,7 +210,7 @@
         h("div.row.wrap", sayBtn(u.reading.text.split(/\n{2,}/).map((p) => ({ text: p })), { label: t("Listen") }), u.reading.en ? h("button.btn.ghost.small", { type: "button", onclick: () => { tr.hidden = !tr.hidden; } }, t("Show translation")) : null), tr),
         h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
           e.target.hidden = true;
-          live = I.run(qh, u.reading.questions.map((q) => I.Q.comp(q)), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
+          live = I.run(qh, u.reading.questions.map((q) => I.Q.comp(q, null, { unit: u.id, text: u.reading.text })), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
         } }, t("Answer the questions"))), qh);
     } else if (b === "wr" || b === "or") {
       const th = h("div"), done = h("div");
@@ -219,7 +220,7 @@
       const ch = h("div"), done = h("div");
       add(host, ch, done);
       live = I.chat(ch, { level: I.levelOf(u), roleplay: u.roleplay, onTurns: (n) => { if (n === 4) { mark(); clear(done).append(h("p.note.good", t("Four exchanges done: this block is complete. Keep talking as long as you like.")), after()); } } });
-      if (!AI.ok) done.append(after());
+      done.append(AI.slot("chat", null, () => after())); // without the tutor the block can be left at once
     }
     return h("div.block-page", link(u.id, ".back", icon("back"), u.title),
       h("header.block-head", h("div.eyebrow", I.levelOf(u) + " · " + t("Week {n}", { n: weekOf(u) }) + " · " + t(BLOCKS[b][1])), h("h1.it", BLOCKS[b][0])), host);
@@ -240,7 +241,8 @@
       live = exam;
       const [k, it, en] = SECT[i];
       const next = (score) => { if (score != null) scores[k] = score; stage(i + 1); };
-      const quiz = (items) => { inner = I.run(host, items, { quiet: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
+      // exam: "Why?" is not given the reading or transcript, which could help with the section's other questions
+      const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
       const start = () => {
         if (k === "a") quiz(pick(units, 2).flatMap((u) => I.Rounds.listening(u)));
         else if (k === "l") quiz(pick(units.filter((u) => u.reading), 2).flatMap((u) => I.Rounds.reading(u)));
@@ -321,7 +323,8 @@
         h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, pick(startedUnits().flatMap((u) => I.Rounds.dictation(u)), 8), { retry: true, title: "Dettato", onExit: menu, onFinish: menu }); } }, t("Start dictation"))),
       h("section.card", h("h2.it", "Un testo nuovo"), h("p", { dir: "auto" }, t("The tutor writes a new listening text at your level, with exam-style questions. Different every time.")),
         h("div.row.wrap", h("label.field", h("span", t("Level")), levelSelect("story-level", Lv, (v) => { Lv = v; })), h("label.field.grow", h("span", t("Topic")), topic)),
-        AI.ok ? h("button.btn.primary", { type: "button", onclick: () => { const sh = h("div"); clear(host).append(h("button.btn.ghost.small", { type: "button", onclick: () => { stopLive(); menu(); } }, icon("back"), t("Listening")), sh); I.story(sh, Lv, topic.value.trim().slice(0, 120)); } }, t("Write me a text")) : h("p.muted", t("Needs the tutor, which is not available in this view.")))),
+        AI.slot("story", () => h("button.btn.primary", { type: "button", onclick: () => { const sh = h("div"); clear(host).append(h("button.btn.ghost.small", { type: "button", onclick: () => { stopLive(); menu(); } }, icon("back"), t("Listening")), sh); I.story(sh, Lv, topic.value.trim().slice(0, 120)); } }, t("Write me a text")),
+          () => h("p.muted", t("Needs the tutor, which is not available in this view."))))),
       h("section.card", h("h2.it", "Tutti i dialoghi"), h("p", { dir: "auto" }, t("Every dialogue in the course. Replay the ones you know until you catch every word.")),
         I.order.filter((x) => I.levels[x]).map((x) => h("div.lib", h("b.it", x), h("div.lib-list", I.levels[x].units.map(I.loc).map((u) => link(u.id + "-d", ".chip" + (Store.unit(u.id).d ? ".done" : ""), u.dialogue.title)))))));
     menu();
@@ -563,6 +566,7 @@
   /* ---------- router ---------- */
   function render() {
     stopLive(); calm(); render.lang = I.lang(); // before building: building may save, which must not re-enter
+    AI.leave(); // tutor calls of the screen being replaced stop (and stop costing)
     const hash = (location.hash || "").replace(/^#/, "");
     let m, view, active = "path";
     if ((m = hash.match(/^(a1|a2|b1|b2)-(\d\d)(?:-([a-z0-9]+))?$/)) && I.unitById(m[1] + "-" + m[2])) {
