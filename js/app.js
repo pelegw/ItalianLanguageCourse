@@ -155,11 +155,12 @@
     const round = (items, opts) => {
       live = I.run(host, items, Object.assign({ quiet: true, retry: true, onExit: () => go(u.id),
         onFinish: (res) => {
-          mark(res.pct);
-          clear(host).append(h("div.result", h("div.eyebrow", BLOCKS[b][0]), h("div.score", h("span.it", String(res.pct)), h("small", "%")),
-            h("p.lead", opts && opts.note ? opts.note(res) : res.pct >= 90 ? "Bravissimo!" : res.pct >= 70 ? "Ben fatto!" : "Continua così, ci sei quasi."),
+          if (b === "q" && res.pct == null) res = Object.assign({}, res, { pct: 0 }); // nothing scored (every answer shown, not marked): the week is not complete
+          if (res.pct != null || !Store.unit(u.id)[b]) mark(res.pct); // null (nothing scored): visited, and an earlier mark is kept
+          clear(host).append(h("div.result", h("div.eyebrow", BLOCKS[b][0]), h("div.score", h("span.it", res.pct == null ? "–" : String(res.pct)), res.pct == null ? null : h("small", "%")),
+            h("p.lead", opts && opts.note ? opts.note(res) : res.pct == null ? "Fatto." : res.pct >= 90 ? "Bravissimo!" : res.pct >= 70 ? "Ben fatto!" : "Continua così, ci sei quasi."),
             h("p.muted", t("{r} of {n} right on the first try", { r: res.right, n: res.total }) + " · +" + res.xp + " XP"),
-            res.pct < 70 ? h("button.btn.ghost", { type: "button", onclick: () => render() }, t("Try this round again")) : null, after()));
+            res.pct != null && res.pct < 70 ? h("button.btn.ghost", { type: "button", onclick: () => render() }, t("Try this round again")) : null, after()));
         } }, opts));
     };
     const intro = (text, label, start) => clear(host).append(h("div.intro", h("p.lead", { dir: "auto" }, text), h("button.btn.primary.big", { type: "button", onclick: start }, label, icon("next"))));
@@ -232,7 +233,9 @@
     /* i18n:start */
     const SECT = [["a", "Ascolto", "Listening"], ["l", "Comprensione della lettura", "Reading"], ["s", "Analisi delle strutture", "Grammar and vocabulary"], ["w", "Produzione scritta", "Writing"], ["o", "Produzione orale", "Speaking"]];
     /* i18n:end */
-    const scores = {};
+    const scores = {}, used = {}, was = prev && prev.u && typeof prev.u === "object" ? prev.u : {};
+    // two units for listening or reading, not those of the last attempt
+    const fresh = (list, k) => { const avoid = Array.isArray(was[k]) ? was[k] : [], left = list.filter((u) => avoid.indexOf(u.id) < 0), got = pick(left.length >= 2 ? left : list, 2); used[k] = got.map((u) => u.id); return got; };
     let inner = null; // the running section's round; the exam itself is what counts as in progress, so a switch cannot discard earlier scores
     const exam = { get busy() { return true; }, stop() { inner && inner.stop(); } };
     const table = (sc) => h("table.gt.exam-table", SECT.filter(([k]) => sc[k] != null).map(([k, it, en]) => h("tr" + (sc[k] >= 11 ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", sc[k] + " / 20"))));
@@ -244,8 +247,8 @@
       // exam: "Why?" is not given the reading or transcript, which could help with the section's other questions
       const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
       const start = () => {
-        if (k === "a") quiz(pick(units, 2).flatMap((u) => I.Rounds.listening(u)));
-        else if (k === "l") quiz(pick(units.filter((u) => u.reading), 2).flatMap((u) => I.Rounds.reading(u)));
+        if (k === "a") quiz(fresh(units, "a").flatMap((u) => I.Rounds.listening(u)));
+        else if (k === "l") quiz(fresh(units.filter((u) => u.reading), "l").flatMap((u) => I.Rounds.reading(u)));
         else if (k === "s") quiz(I.shuffle(pick(units.flatMap((u) => u.drills.map((d) => I.Q.drill(u, d))), 16).concat(pick(units, 4).map((u) => I.Q.vocab(u, pick(u.vocab, 1)[0], "en-it")))));
         else {
           const pool = units.filter((u) => (k === "w" ? u.writing : u.speaking)), u = pick(pool, 1)[0], th = h("div"), done = h("div");
@@ -261,7 +264,7 @@
     function finish() {
       live = null;
       const pass = Object.values(scores).every((s) => s >= 11);
-      Store.s.tests[Lv] = { t: Date.now(), s: scores, pass }; Store.addXP(100);
+      Store.s.tests[Lv] = { t: Date.now(), s: scores, pass, u: used }; Store.addXP(100);
       clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? "Esame superato!" : "Non ancora."), table(scores),
         h("p.muted", { dir: "auto" }, pass ? t("You reached the pass mark in every section. You are ready for the next level.") : t("In CILS you need 11 out of 20 in every section. Rework the sections below 11, then retake the exam: the questions change each time.")),
         h("div.row.center", link("path", ".btn.primary", t("Back to the course")))));
@@ -320,7 +323,7 @@
     const topic = h("input", { type: "text", id: "story-topic", dir: "auto", placeholder: t("Topic (optional): a train journey, football, my city…") });
     const menu = () => clear(host).append(h("div.cards2",
       h("section.card", h("h2.it", "Dettato"), h("p", { dir: "auto" }, t("Eight sentences from the weeks you have started. Listen and type exactly what you hear.")),
-        h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, pick(startedUnits().flatMap((u) => I.Rounds.dictation(u)), 8), { retry: true, title: "Dettato", onExit: menu, onFinish: menu }); } }, t("Start dictation"))),
+        h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, I.Rounds.lab("dictation", startedUnits(), 8), { retry: true, title: "Dettato", onExit: menu, onFinish: menu }); } }, t("Start dictation"))),
       h("section.card", h("h2.it", "Un testo nuovo"), h("p", { dir: "auto" }, t("The tutor writes a new listening text at your level, with exam-style questions. Different every time.")),
         h("div.row.wrap", h("label.field", h("span", t("Level")), levelSelect("story-level", Lv, (v) => { Lv = v; })), h("label.field.grow", h("span", t("Topic")), topic)),
         AI.slot("story", () => h("button.btn.primary", { type: "button", onclick: () => { const sh = h("div"); clear(host).append(h("button.btn.ghost.small", { type: "button", onclick: () => { stopLive(); menu(); } }, icon("back"), t("Listening")), sh); I.story(sh, Lv, topic.value.trim().slice(0, 120)); } }, t("Write me a text")),
@@ -355,7 +358,7 @@
     const menu = () => clear(host).append(
       h("div.cards2",
         h("section.card", h("h2.it", "Ripeti"), h("p", { dir: "auto" }, Speech.canListen() ? t("Eight sentences from the weeks you have started. Say each aloud and see which words were understood.") : t("Eight sentences from the weeks you have started. Say each aloud and rate yourself. Automatic checking needs Chrome on a computer or the Claude desktop app.")),
-          h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, pick(startedUnits().flatMap((u) => I.Rounds.shadow(u)), 8), { title: "Ripeti", onExit: menu, onFinish: menu }); } }, t("Start speaking practice"))),
+          h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, I.Rounds.lab("shadow", startedUnits(), 8), { title: "Ripeti", onExit: menu, onFinish: menu }); } }, t("Start speaking practice"))),
         h("section.card", h("h2.it", "Conversazione"), h("p", { dir: "auto" }, t("Role-play real situations with the tutor by voice or keyboard, with a correction after every message.")), link("tutor", ".btn.primary", t("Open the tutor")))),
       h("section.card.sounds", h("h2.it", "I suoni dell'italiano"), h("p", { dir: "auto" }, t("Italian is spelled as it sounds. Learn these few rules and you can read any word aloud. Tap a word to hear it.")),
         h("div.table-wrap", h("table.gt", SOUNDS.map(([k, d, ex]) => h("tr", h("td.it.key", k), h("td", { dir: "auto" }, t(d)), h("td.ex", ex.map((w) => h("button.chip.it", { type: "button", onclick: () => Speech.say(w) }, w)))))))));

@@ -6,7 +6,10 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 - `index.html`, `css/app.css` — shell and styles. Italian text uses the `.it` class (serif); explanations use the sans.
 - `js/core.js` — content registry, saved progress (`Store`), speech (`Speech`), tutor access (`AI`), helpers. All platform-specific features go through this file.
 - `js/i18n.js` — language packs; every English UI string goes through `I.t("...")` (the English text is the key).
-- `js/exercises.js` — question builders (`Q`, `Rounds`) and the round runner (`I.run`).
+- `js/exercises.js` — question builders (`Q`, `Rounds`), the round runner (`I.run`), `Pool` (sentences, gap-fills and
+  verb forms made from a unit's own material; what it relies on is in `tools/SCHEMA.md`) and `Deal` (each unit's rounds
+  go through its items before any comes back; record in `Store.s.deal`, small and safe to lose; misses come back labelled).
+  `node tools/repeat-report.js [folder]` measures repeats in a week.
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
 - `js/app.js` — screens and hash router (`#a1-03`, `#a1-03-p1`, `#esame-a1`, `#review`, `#tutor`, `#listen`, `#speak`, `#options`;
   self-hosted admins also get `#people` and `#access`, "Sign-in problems").
@@ -60,6 +63,10 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
 
 ## Known gaps
 - Italian content was written by Claude and has not had a native-speaker review.
+- Generated practice items (`Pool` in `js/exercises.js`: gap-fills, verb forms, listen-and-choose, sentences from examples
+  and dialogue lines) were chosen by rule and read once by Claude; no native speaker has reviewed them. A gap-fill is
+  decided by the translation shown under it, and its wrong options were picked by rule, not by a person. Word order
+  accepts only the course's order and shows any other order of the same words, unscored.
 - On the artifact, real male and female Italian voices depend on the device. The self-hosted copy uses Azure
   Speech when a key is set. The automated tests use stand-ins (`tests/mock-services.js`); both Google sign-in and
   Azure (four voices, scored and free speaking check) were also tried by hand against the real services on 2026-12-08.

@@ -64,7 +64,7 @@ UNIT:
       { q: "What is the woman's name?", options: ["Anna", "Giulia", "Sara"], a: 1 }
     ]
   },
-  drills: [                       // 10-12 fill-the-gap items targeting this unit's GRAMMAR
+  drills: [                       // 20-22 fill-the-gap items targeting this unit's GRAMMAR (see the extension below)
     { q: "Io ___ italiano.", a: "sono", options: ["sono", "sei", "è"], en: "I am Italian." }
     // q has exactly one ___ ; a is the exact text that fills it; options has 3-4 entries and
     // includes a; en is the English meaning of the full sentence. Exactly one option may be correct.
@@ -89,6 +89,36 @@ Rules
 - In dialogue `questions`, vary `a` across 0, 1, 2.
 - English is written for an English-speaking adult learner. No emoji.
 - Validate before finishing: `node tools/validate.js content/<level>.js` must print OK.
+- Learners' saved progress points at items by position: flashcards as `unitId:index` into `vocab`, and the practice
+  rounds' record of what was dealt and missed as an index into `drills`, into `Pool.sentences` (vocab examples, then
+  grammar examples section by section, then dialogue `lines`, then `phrases`, all in one list) and into `Pool.forms`
+  (conjugation-table cells in order). So in a published unit only `drills` and `phrases` may grow, and only at the end.
+  Adding, removing or reordering a `vocab` entry, a grammar example, a dialogue line, a grammar section or a row or
+  column of a conjugation table shifts every later sentence or form index: learners then see repeats and a wrong
+  "You missed this one earlier". Never reorder or delete anything; to retire an item, correct it in place.
+
+### What the practice rounds build from this material (js/exercises.js)
+Besides drills, vocab and phrases, the rounds make questions from what a unit already has, so write it with that in mind:
+- Every vocab example, grammar example, dialogue line and phrase is a candidate sentence for dictation, shadowing,
+  word order and "listen, what does it mean?". A sentence is skipped if it has a digit, `→`, a spaced dash, a slash, `...`,
+  brackets or quotation marks, or repeats another; dictation takes 3-9 words (at most 60 characters), word order 3-8
+  words (at most 48 characters, one sentence). A dialogue line is used on its own only when the voice picked for the
+  sentence is its speaker's gender. Its English is the translation given next to it, so keep translations faithful.
+- A vocab entry whose example contains the word itself, exactly once and in the same form (`il caffè` in "Un caffè,
+  per favore."), becomes a gap-fill. The example's translation is shown under it and is what decides the answer, so a
+  word of the English gloss must appear in the example's translation ("coffee" in "A coffee, please."). Entries whose
+  example uses another form ("mangiare" / "Mangio...") are skipped; that is fine. The wrong options are words of the
+  same class (nouns with the same article; verbs; other expressions of several words; other single words; capitalised
+  only beside a capital) already taught in earlier units (of this level and the ones before; never the unit's own words),
+  topped up from later units of the level only to make a pool of five, and whose glosses share no word with the answer's
+  gloss or the translation shown. Near-synonyms the glosses cannot tell apart go in `APART` in js/exercises.js.
+  When a cloze turns out to have a second right answer, add `[answer, wrong option]` to `APART`, written the way
+  `apart()` compares them: the head without its article, lower case, accents as written ("perché", "è un peccato").
+- Word order accepts the sentence's own order; the same words in another order are shown with the sentence and not
+  scored, because another order is often also correct.
+- A conjugation table (`tcols` rows starting with `s`, subjects that are only pronouns: io, tu, lui/lei, Lei, noi, voi,
+  loro) gives "choose the right form" items, one per Italian cell; cells with `/`, brackets, `+`, `=`, digits, `!`, `?`
+  or stems are skipped.
 
 ## Extension (required): exam-skills fields and more drills
 

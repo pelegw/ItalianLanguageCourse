@@ -89,6 +89,14 @@ const { chromium } = require('playwright');
     await p.waitForFunction(() => /sono andata/.test((document.querySelector('#why-exam .why') || {}).textContent || ''));
     const pr = (await last()).prompt, text = await p.evaluate(() => ITALIANO.unitById('a2-03').reading.text);
     ok(/level A2/.test(pr) && !pr.includes(text.slice(0, 60)), 'in a mock exam "Why?" answers without the reading: ' + pr.slice(0, 200)); }
+  // "Why?" on a cloze carries the translation shown with it: that is what decides the answer
+  { const info = await p.evaluate(() => { const host = document.createElement('div'); host.id = 'why-cloze'; document.querySelector('main').append(host);
+      const raw = ITALIANO.unitById('a1-08'), s = ITALIANO.Pool.sentences(raw).find((x) => x.cloze), it = ITALIANO.Q.cloze(ITALIANO.loc(raw), s);
+      ITALIANO.run(host, [it], {}); return { wrong: (it.answer + 1) % it.options.length, sub: it.sub }; });
+    await p.click('#why-cloze .opt >> nth=' + info.wrong); await p.click('#why-cloze button:has-text("Why?")');
+    await p.waitForFunction(() => /sono andata/.test((document.querySelector('#why-cloze .why') || {}).textContent || ''));
+    const pr = (await last()).prompt;
+    ok(pr.includes('The learner was shown this meaning: "' + info.sub + '"') && pr.length < 3200, '"Why?" on a cloze gives the tutor the translation the learner saw: ' + pr.slice(0, 300)); }
   // a very long typed answer still gets a "Why?" within the task's size
   { const n = await p.evaluate(async () => { const host = document.createElement('div'); host.id = 'why-long'; document.querySelector('main').append(host);
       const u = ITALIANO.unitById('a1-01'); const it = ITALIANO.Q.translate(u, u.vocab[0]); ITALIANO.run(host, [it], {}); return 1; });

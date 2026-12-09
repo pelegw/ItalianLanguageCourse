@@ -46,6 +46,9 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         for (const d of u.drills) say(I.Q.drill(u, d).sayAfter);
         for (const ph of u.phrases) { say(I.Q.dictation(u, ph).audio); say(I.Q.speak(u, ph).it); say(I.Q.build(u, ph).it); }
         say(I.audioContext(u).lines);
+        // sentences used one at a time (dictation, word order, shadowing, listen-and-choose, cloze) and verb forms
+        for (const sn of I.Pool.sentences(u)) if (sn.dict || sn.build || sn.mean || sn.cloze) say(sn.it);
+        for (const f of I.Pool.forms(u)) say(I.Q.form(u, f).sayAfter);
         // every Listen button on the unit's pages
         for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
       }

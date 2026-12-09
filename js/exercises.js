@@ -108,39 +108,314 @@
     // the passage is not shown as the context.
     comp(q, context, from) { from = from || {}; return { type: "choice", ask: t("Choose the right answer"), prompt: q.q, options: q.options.map((o) => ({ label: o })), answer: q.a, context, unit: from.unit, level: from.level, source: from.text }; },
   };
-  const short = (unit, n) => pick(unit.phrases.filter((p) => p[0].split(/\s+/).length <= 9).length >= n ? unit.phrases.filter((p) => p[0].split(/\s+/).length <= 9) : unit.phrases, n);
-  const earlier = (unit, n) => { const all = I.allUnits(); return pick(all.slice(Math.max(0, all.indexOf(I.unitById(unit.id)) - 4), all.indexOf(I.unitById(unit.id))), n).map(I.loc); };
+  /* ---------- pools: what a unit's rounds are made of, from its own material ---------- */
+  // Pure functions of the course's own (English) unit, cached per unit. Indices are stable because content arrays only
+  // grow at the end (tools/SCHEMA.md); text shown in the interface language is looked up by index in I.loc(unit).
+  const raw = (u) => I.unitById(u.id);
+  const POOL = {};
+  // Not usable as a whole sentence: digits, arrows, a spaced dash (dialogue turns), slashes, gaps, brackets or quotes.
+  const ODD = /\d|→|\s[-–—]\s|\/|\.\.\.|…|[()[\]{}"«»“”„]/;
+  const ARTICLE = /^(il|lo|la|i|gli|le|un|uno|una) |^(l'|un')/i;
+  const headOf = (v) => v[0].replace(ARTICLE, "").replace(/[.!?,;:]+$/, "").trim();
+  const badHead = (w) => w.replace(/[^\p{L}]/gu, "").length < 2 || /[/(),]|\.\.\.|…/.test(w);
+  const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // whole-word matches of w in text, case-insensitive (an apostrophe may come before it: "dell'acqua")
+  const findWord = (text, w) => [...text.matchAll(new RegExp("(^|[^\\p{L}])(" + esc(w) + ")(?!\\p{L})", "giu"))];
+  const STOP = new Set(("a an the to of in on at for and or with is are am be was it its this that my your his her our their me you he she we they i " +
+    "il lo la gli le l un uno una di da con su per e che è non mi ti si ci vi del della").split(" "));
+  const words = (en) => new Set(String(en).toLowerCase().replace(/\([^)]*\)/g, " ").split(/[^\p{L}']+/u).map((w) => w.replace(/^'+|'+$/g, "")).filter((w) => w && !STOP.has(w)));
+  // the voice Speech.say gives a sentence said on its own (the same rule as there, in js/core.js)
+  const voiceOf = (text) => { let x = 0; for (let i = 0; i < text.length; i++) x = (x * 31 + text.charCodeAt(i)) >>> 0; return x % 2 ? "f" : "m"; };
+  const overlap = (a, b) => { let n = 0; a.forEach((x) => { if (b.has(x)) n++; }); const all = a.size + b.size - n; return all ? n / all : 1; };
+  // A vocab entry inside its own example: the gap replaces the word itself, never another form of it, and the translation
+  // shown underneath is what decides the answer. The wrong options are words of the same class already taught (every
+  // earlier unit, of this level and the ones before), never the unit's own, not even when an earlier unit teaches the
+  // same word (they are often near-synonyms: malinteso, equivoco); later units of the level only make up a pool of five. Nouns keep their article and capitals stay beside
+  // capitals, so neither gives anything away. A wrong option's gloss shares no word (or the start of one: "after",
+  // "afterwards") with the answer's gloss or the translation shown, and the head's own gloss must show in the translation.
+  const articleOf = (v) => (kind(v) === "n" ? v[0].match(/^(il |lo |la |i |gli |le |l')/i)[1].toLowerCase() : "");
+  const VERB = /^\p{L}+(are|ere|ire|rre|(ar|er|ir|rr)(si|ne|ci|vi|la|lo|le|li|gli|sene|cene|cela|sela))$/u; // an infinitive, also "alzarsi", "valerne"
+  // n + article, v (a verb, also "fare in tempo a", "non poterne più", "fregarsene"), x (any other expression of several words:
+  // "a dire il vero"), o; P: a capital. A verb is an infinitive head (after "non") with an infinitive gloss ("to", "not to",
+  // ", to"): "piacere" (nice to meet you) and "arrivederci" stay where they are.
+  const verbal = (v) => VERB.test(headOf(v).toLowerCase().replace(/^non /, "").split(/\s+/)[0]) && /(^|, |not )to \p{L}/u.test(v[1]);
+  const classOf = (v) => { const k = kind(v), w = headOf(v); return (k === "n" ? "n" + articleOf(v) : verbal(v) ? "v" : /\s/.test(w) || k === "v" ? "x" : "o") + (/^\p{Lu}/u.test(w) ? "P" : ""); };
+  const like = (a, b) => a === b || (Math.min(a.length, b.length) >= 4 && (a.startsWith(b) || b.startsWith(a)));
+  const shares = (A, B) => [...A].some((x) => [...B].some((y) => like(x, y)));
+  // Pairs a translation cannot tell apart, found by reading every generated cloze (2026-12): never offered together. When
+  // a cloze turns out to have a second right answer, add [answer, wrong option] here as `apart()` compares them: the head
+  // without its article (headOf), lower case, accents as written ("perché", "è un peccato"); tests/deal.test.js checks it.
+  const APART = [["poi", "dopo"], ["disponibile", "gentile"], ["nel complesso", "in fin dei conti"], ["disguido", "malinteso"], ["inoltrare", "riferire"],
+    ["chiarire", "affrontare"], ["chiarire", "approfondire"], ["sogno nel cassetto", "desiderio"],
+    ["confutare", "smentire"], ["d'accordo", "bene"], ["disguido", "contrattempo"], ["disguido", "imprevisto"], ["inoltrare", "mandare"], ["inoltrare", "spedire"],
+    ["affinché", "perché"], ["mentre", "quando"], ["gentile", "buono"], ["egregio", "gentile"], ["egregio", "caro"], ["spettabile", "gentile"],
+    ["spettabile", "caro"], ["è un peccato", "mi dispiace"], ["dare retta a", "ascoltare"], ["rimorso", "rimpianto"], ["conciliare", "combinare"],
+    ["pernottare", "dormire"], ["prevedere", "immaginare"], ["largo", "grande"], ["spazioso", "grande"], ["prossimo", "dopo"], ["ormai", "già"],
+    ["imprevisto", "incidente"], ["magari", "probabilmente"], ["a dire il vero", "in effetti"], ["luogo comune", "pregiudizio"],
+    ["diffondere", "condividere"], ["influenzare", "convincere"], ["inoltrare", "consegnare"], ["inoltrare", "portare"], ["sollecitare", "pretendere"],
+    ["mutuo", "prestito"], ["fattura", "bolletta"], ["fattura", "ricevuta"]];
+  const apart = (a, b) => APART.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+  function clozeOf(r, j) {
+    const v = r.vocab[j], w = headOf(v), gloss = words(v[1]), sense = words(v[3]); // sense: the translation shown
+    if (badHead(w) || !shares(gloss, sense)) return null;
+    const hits = findWord(v[2], w);
+    if (hits.length !== 1) return null;
+    const at = hits[0].index + hits[0][1].length, seen = new Set([w].concat(r.vocab.map(headOf)).map((x) => x.toLowerCase())), taught = [], late = [], all = I.allUnits(), mine = all.indexOf(r);
+    const before = v[2].slice(0, at).trim(), proper = /^\p{Lu}/u.test(hits[0][2]) && before && !/[.!?:\-–]$/.test(before); // "l'Impero romano": only capitals beside it
+    const want = classOf(v).replace(/P$/, "") + (proper ? "P" : classOf(v).slice(-1) === "P" ? "P" : "");
+    // taught: every earlier unit, of this level and the ones before; later units of this level (nearest first) only to make up five
+    all.forEach((o, n) => { if (o !== r && (n < mine || I.levelOf(o) === I.levelOf(r))) o.vocab.forEach((x) => {
+      const ow = headOf(x);
+      if (classOf(x) !== want || badHead(ow) || seen.has(ow.toLowerCase()) || apart(ow.toLowerCase(), w.toLowerCase()) || findWord(v[2], ow).length || shares(words(x[1]), gloss) || shares(words(x[1]), sense)) return;
+      seen.add(ow.toLowerCase()); (n < mine ? taught : late).push(ow);
+    }); });
+    const later = taught.length >= 5 ? [] : late.slice(0, 5 - taught.length);
+    return taught.length + later.length >= 2 ? { at, len: hits[0][2].length, taught, later } : null;
+  }
+  const Pool = {
+    apart, headOf, // for the tests
+    // Vocab examples, grammar examples, dialogue lines and phrases as one list (phrases last: the array that grows).
+    sentences(r) {
+      if (POOL["s" + r.id]) return POOL["s" + r.id];
+      const list = [];
+      r.vocab.forEach((v, j) => list.push({ it: v[2], en: v[3], src: "v", j }));
+      r.grammar.forEach((g, gi) => g.examples.forEach((e, j) => list.push({ it: e[0], en: e[1], src: "g", gi, j })));
+      r.dialogue.lines.forEach((l, j) => list.push({ it: l[1], en: l[2], src: "d", j, who: l[0] }));
+      r.phrases.forEach((p, j) => list.push({ it: p[0], en: p[1], src: "p", j }));
+      const PRI = { p: 0, v: 1, g: 2, d: 3 }, best = {};
+      list.forEach((s, i) => { s.i = i; const k = I.norm(s.it); if (best[k] == null || PRI[s.src] < PRI[list[best[k]].src]) best[k] = i; });
+      list.forEach((s) => {
+        // a dialogue line on its own is read in the voice picked for the sentence: only where that is the speaker's ("Sono italiana")
+        const voice = s.src !== "d" || !s.who || I.genderOf(s.who) === voiceOf(s.it);
+        const first = best[I.norm(s.it)] === s.i, ok = first && voice && !ODD.test(s.it), n = s.it.trim().split(/\s+/).length;
+        s.n = n; s.ens = words(s.en); s.itw = words(s.it); s.enn = String(s.en).split(/\s+/).length;
+        s.dict = ok && n >= 3 && n <= 9 && s.it.length <= 60;
+        s.build = ok && n >= 3 && n <= 8 && s.it.length <= 48 && !/[.!?:;]/.test(s.it.replace(/[.!?]+$/, ""));
+        s.mean = ok && n >= 2 && n <= 12; s.could = s.mean;
+        s.cloze = first && s.src === "v" ? clozeOf(r, s.j) : null;
+      });
+      // other sentences whose meaning cannot pass for this one's: few shared words, in English and in Italian, similar length
+      list.forEach((s) => {
+        s.near = s.mean ? list.filter((o) => o.could && o !== s && Math.abs(o.enn - s.enn) <= 3 && overlap(o.ens, s.ens) < 0.5 && overlap(o.itw, s.itw) < 0.5).map((o) => o.i) : [];
+        if (s.near.length < 2) s.mean = false;
+        s.modes = [s.dict, s.build, s.mean, !!s.cloze].filter(Boolean).length;
+      });
+      return (POOL["s" + r.id] = list);
+    },
+    // Conjugation tables: rows whose subject is pronouns only, one item per form; the options are other forms of the same column.
+    forms(r) {
+      if (POOL["f" + r.id]) return POOL["f" + r.id];
+      const PRON = /^(io|tu|lui|lei|Lei|noi|voi|loro)(\s*[,/]\s*(io|tu|lui|lei|Lei|noi|voi|loro))*$/, out = [];
+      const fine = (c) => typeof c === "string" && c.trim() && !/[/()+=\d!?-]/.test(c);
+      r.grammar.forEach((g, gi) => {
+        if (!g.table) return;
+        const rows = g.table.map((row, ri) => ri).filter((ri) => !(g.thead && ri === 0) && I.cellKinds(g, ri)[0] === "s" && PRON.test(String(g.table[ri][0]).trim()));
+        if (rows.length < 3) return;
+        for (let c = 1; c < g.table[rows[0]].length; c++) {
+          if (!rows.every((ri) => I.cellKinds(g, ri)[c] === "i")) continue;
+          const cells = rows.filter((ri) => fine(g.table[ri][c]));
+          cells.forEach((ri) => {
+            const form = g.table[ri][c].trim(), others = [...new Set(cells.map((x) => g.table[x][c].trim()))].filter((x) => x !== form);
+            if (others.length >= 2) out.push({ gi, ri, c, subj: g.table[ri][0].trim(), form, others, say: I.tableSay({ table: [[g.table[ri][0], form]], tcols: "si" }, 0) });
+          });
+        }
+      });
+      return (POOL["f" + r.id] = out);
+    },
+  };
+  // a sentence's English in the interface language
+  const enOf = (u, s) => (s.src === "v" ? u.vocab[s.j][3] : s.src === "g" ? u.grammar[s.gi].examples[s.j][1] : s.src === "d" ? u.dialogue.lines[s.j][2] : u.phrases[s.j][1]);
+
+  Object.assign(Q, {
+    // Hear a sentence (or read it where there is no voice), choose what it means.
+    meaning(unit, s) {
+      const all = Pool.sentences(raw(unit)), mine = enOf(unit, s), seen = [I.norm(mine)], wrong = [];
+      for (const k of shuffle(s.near)) {
+        const en = enOf(unit, all[k]);
+        if (wrong.length < 2 && seen.indexOf(I.norm(en)) < 0) { seen.push(I.norm(en)); wrong.push(en); }
+      }
+      if (wrong.length < 2) return null;
+      const opts = shuffle([mine].concat(wrong)), hear = Speech.canSpeak();
+      return { type: "choice", unit: unit.id, ask: hear ? t("Listen. What does the sentence mean?") : t("What does this mean?"), prompt: hear ? null : s.it, promptIt: true,
+        audio: hear ? s.it : null, hidden: hear, options: opts.map((o) => ({ label: o })), answer: opts.indexOf(mine), after: s.it + " = " + mine };
+    },
+    // A word back into its own example sentence; the translation underneath is what makes the answer the only one.
+    cloze(unit, s) {
+      const c = s.cloze, v = unit.vocab[s.j], said = v[2].slice(c.at, c.at + c.len);
+      const cap = (w) => (/^\p{Lu}/u.test(said) ? w.charAt(0).toUpperCase() + w.slice(1) : w); // as the words in the sentence are written
+      // two wrong options at random, at least one of them a word already taught when there is one
+      const one = pick(c.taught, 1), opts = shuffle([said].concat(one, pick(c.taught.concat(c.later).filter((x) => x !== one[0]), 2 - one.length)).map((x, n) => (n ? cap(x) : x)));
+      return { type: "choice", unit: unit.id, ask: t("Complete the sentence so that it means what is written under it"), prompt: v[2].slice(0, c.at) + "___" + v[2].slice(c.at + c.len), promptIt: true, sub: v[3],
+        options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(said), after: v[2], sayAfter: v[2] };
+    },
+    // A verb form from one of the unit's conjugation tables.
+    form(unit, f) {
+      const opts = shuffle([f.form].concat(pick(f.others, 2)));
+      return { type: "choice", unit: unit.id, ask: t("Choose the right form"), prompt: f.subj + " ___", promptIt: true, options: opts.map((o) => ({ label: o, it: true })),
+        answer: opts.indexOf(f.form), after: f.subj + " " + f.form, sayAfter: f.say, grammar: unit.grammar[f.gi].h };
+    },
+  });
+
+  /* ---------- dealing: a unit's own rounds go through its items before any comes back ---------- */
+  // Store.s.deal[unitId] = { k: seed, t: day last used, d|v|s|f: [cycle, ...32-bit words: bit i = item i dealt this cycle],
+  //   m: { d|v|s|f: [items missed on the first try and not answered right since] } }. Safe to lose: it is rebuilt when
+  // missing or malformed, and the worst that can happen is a few repeats. Pools: d drills, v vocab, s Pool.sentences, f Pool.forms.
+  const fnv = (str) => { let x = 2166136261; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
+  const seeded = (n, seed) => { // mulberry32 + Fisher-Yates
+    const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    const a = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+  const POOLS = ["d", "v", "s", "f"], KEEP = 12, ints = (a) => Array.isArray(a) && a.every((x) => Number.isInteger(x) && x >= 0);
+  const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
+  const has = (a, i) => ((a[1 + (i >> 5)] || 0) >>> (i & 31)) & 1;
+  const mark = (a, i, on) => { const w = 1 + (i >> 5); while (a.length <= w) a.push(0); a[w] = (on ? a[w] | (1 << (i & 31)) : a[w] & ~(1 << (i & 31))) >>> 0; };
+  let drawn = {}; // "unit|pool" -> indices dealt for the round being built, so a round never holds one item twice
+  const Deal = {
+    seed: () => Math.floor(Math.random() * 2147483647),
+    all() { if (!isObj(Store.s.deal)) Store.s.deal = {}; return Store.s.deal; },
+    rec(uid) {
+      const all = Deal.all();
+      let r = all[uid];
+      if (!isObj(r) || !Number.isInteger(r.k)) r = all[uid] = { k: Deal.seed() };
+      POOLS.forEach((p) => { if (r[p] !== undefined && !(ints(r[p]) && r[p].length)) delete r[p]; });
+      if (!isObj(r.m)) r.m = {};
+      POOLS.forEach((p) => { if (r.m[p] !== undefined) { if (ints(r.m[p])) r.m[p] = [...new Set(r.m[p])].slice(-6); else delete r.m[p]; } });
+      return r;
+    },
+    missed(uid, p) { const r = isObj(Store.s.deal) && Store.s.deal[uid]; return isObj(r) && isObj(r.m) && ints(r.m[p]) ? [...new Set(r.m[p])] : []; },
+    // want indices of n items, none dealt before in this cycle; o: { pred(i), rank(i) (lower first), missed: how many may be the learner's misses }
+    take(uid, p, n, want, o) {
+      o = o || {};
+      const r = Deal.rec(uid), a = r[p] || (r[p] = [0]), taken = drawn[uid + "|" + p] || (drawn[uid + "|" + p] = new Set());
+      r.t = I.dayNum(); // only dealing counts as use: a miss noted elsewhere never outranks a unit's deck when records are pruned
+      if (a.length > 1 + ((n + 31) >> 5)) a.length = 1 + ((n + 31) >> 5); // a mask longer than its pool (a damaged copy) is cut
+      const pred = (i) => !taken.has(i) && (!o.pred || o.pred(i)), out = [];
+      want = Math.min(want, [...Array(n).keys()].filter(pred).length);
+      const got = (i, again) => { out.push({ i, again }); taken.add(i); mark(a, i, true); };
+      const most = Math.min(o.missed || 0, want);
+      if (most > 0) Deal.missed(uid, p).filter((i) => i < n && pred(i)).slice(-most).forEach((i) => got(i, true));
+      const order = () => {
+        const c = seeded(n, fnv(uid + "|" + p + "|" + r.k + "|" + a[0])).filter((i) => pred(i) && !has(a, i));
+        return o.rank ? c.map((i, k) => [i, k]).sort((x, y) => o.rank(x[0]) - o.rank(y[0]) || x[1] - y[1]).map((x) => x[0]) : c;
+      };
+      let next = order();
+      while (out.length < want) {
+        if (!next.length) { // every eligible item has been dealt: a new cycle, in a new order
+          a[0]++;
+          for (let i = 0; i < n; i++) if (pred(i)) mark(a, i, false);
+          if (!(next = order()).length) break;
+        }
+        got(next.shift(), false);
+      }
+      return out;
+    },
+    // a first-try answer: a miss goes on the unit's list (at most 6 per pool), a right answer takes it off
+    note(key, ok) {
+      if (!key || POOLS.indexOf(key.p) < 0 || !Number.isInteger(key.i) || !I.unitById(key.u)) return;
+      if (ok && !Deal.missed(key.u, key.p).length) return;
+      const r = Deal.rec(key.u), m = r.m[key.p] || [], at = m.indexOf(key.i);
+      if (ok ? at < 0 : at >= 0) return;
+      if (ok) m.splice(at, 1); else { m.push(key.i); if (m.length > 6) m.shift(); }
+      if (m.length) r.m[key.p] = m; else delete r.m[key.p];
+      Deal.commit(key.u);
+    },
+    // keep the KEEP units most recently dealt from (the round just built first; then, among records never dealt from,
+    // the one just noted), then save
+    commit(noted) {
+      const all = Deal.all(), now = Object.keys(drawn).map((k) => k.split("|")[0]);
+      const today = I.dayNum(), t = (k) => (isObj(all[k]) && Number.isInteger(all[k].t) && all[k].t <= today ? all[k].t : 0), rank = (k) => (now.indexOf(k) >= 0 ? 2 : k === noted ? 1 : 0);
+      Object.keys(all).sort((x, y) => (now.indexOf(y) >= 0) - (now.indexOf(x) >= 0) || t(y) - t(x) || rank(y) - rank(x)).slice(KEEP).forEach((k) => delete all[k]);
+      drawn = {};
+      Store.save();
+    },
+  };
+
+  /* ---------- rounds ---------- */
+  const keyed = (item, u, p, i, again) => (item ? Object.assign(item, { key: { u: u.id, p, i }, again: !!again }) : null);
+  const sizeOf = (u, p) => { const r = raw(u); return p === "d" ? r.drills.length : p === "v" ? r.vocab.length : p === "s" ? Pool.sentences(r).length : Pool.forms(r).length; };
+  // which sentences a mode may use; dialogue lines only once the unit's dialogue has been met
+  const fits = (s, mode, dlg) => (s.src !== "d" || dlg) && (mode === "cloze" ? !!s.cloze : mode === "speak" ? s.dict : s[mode]);
+  const MAKE = {
+    build: (u, s) => Q.build(u, [s.it, enOf(u, s)]), dict: (u, s) => Q.dictation(u, [s.it, enOf(u, s)]),
+    speak: (u, s) => Q.speak(u, [s.it, enOf(u, s)]), mean: (u, s) => Q.meaning(u, s), cloze: (u, s) => Q.cloze(u, s),
+  };
+  // dealt from the unit's own decks
+  const deal = (u, p, want, o) => Deal.take(u.id, p, sizeOf(u, p), want, o);
+  const drills = (u, n, missed) => deal(u, "d", n, { missed }).map(({ i, again }) => keyed(Q.drill(u, u.drills[i]), u, "d", i, again));
+  const sent = (u, mode, n, dlg) => {
+    const all = Pool.sentences(raw(u));
+    // sentences fit for fewer modes go first, so the short ones stay for dictation and word order
+    return deal(u, "s", n, { pred: (i) => fits(all[i], mode, dlg !== false), rank: (i) => all[i].modes }).map(({ i }) => keyed(MAKE[mode](u, all[i]), u, "s", i)).filter(Boolean);
+  };
+  const forms = (u, n) => deal(u, "f", n).map(({ i }) => keyed(Q.form(u, Pool.forms(raw(u))[i]), u, "f", i));
+  // verb forms where the unit has a conjugation table, word-in-context otherwise (or to make up the number)
+  const formsOr = (u, n) => { const f = Pool.forms(raw(u)).length >= 3 ? forms(u, n) : []; return f.concat(sent(u, "cloze", n - f.length)); };
+  // a round short of items (a first week has no earlier weeks; a unit with few clozes) is made up with sentences, then drills
+  const fill = (u, list, n, dlg) => { if (list.length < n) list = list.concat(sent(u, "mean", n - list.length, dlg)); return list.length < n ? list.concat(drills(u, n - list.length)) : list; };
+  const dealt = (items) => { Deal.commit(); return items; };
+  // One item from a key, for the learner's misses and for stateless draws (another week, mixed practice).
+  function fromKey(u, p, i, again) {
+    if (p === "d") return u.drills[i] ? keyed(Q.drill(u, u.drills[i]), u, p, i, again) : null;
+    if (p === "f") { const f = Pool.forms(raw(u))[i]; return f ? keyed(Q.form(u, f), u, p, i, again) : null; }
+    if (p === "v") return u.vocab[i] ? keyed(Q.vocab(u, u.vocab[i], "en-it"), u, p, i, again) : null;
+    const s = Pool.sentences(raw(u))[i];
+    const mode = !s ? null : s.cloze ? "cloze" : s.build ? "build" : s.mean ? "mean" : s.dict ? "dict" : null;
+    return mode ? keyed(MAKE[mode](u, s), u, p, i, again) : null;
+  }
+  function stateless(u, what) {
+    const all = Pool.sentences(raw(u)), dlg = !!Store.unit(u.id).d, any = (list) => list[Math.floor(Math.random() * list.length)];
+    if (what === "d") return fromKey(u, "d", Math.floor(Math.random() * u.drills.length));
+    if (what === "vl" || what === "ve") { const i = Math.floor(Math.random() * u.vocab.length); return keyed(Q.vocab(u, u.vocab[i], what === "vl" ? "listen" : "en-it"), u, "v", i); }
+    if (what === "fc" && Pool.forms(raw(u)).length >= 3) return fromKey(u, "f", Math.floor(Math.random() * Pool.forms(raw(u)).length));
+    const mode = what === "fc" ? "cloze" : what === "b" ? "build" : "mean", s = any(all.filter((x) => fits(x, mode, dlg)));
+    return s ? keyed(MAKE[mode](u, s), u, "s", s.i) : null;
+  }
+  // Items from the four weeks before: the learner's misses there first, then random ones.
+  function earlier(u, n) {
+    const all = I.allUnits(), at = all.indexOf(raw(u)), prev = all.slice(Math.max(0, at - 4), Math.max(0, at)).map(I.loc), out = [];
+    shuffle(prev.flatMap((o) => POOLS.flatMap((p) => Deal.missed(o.id, p).map((i) => [o, p, i])))).forEach(([o, p, i]) => { if (out.length < n) { const it = fromKey(o, p, i, true); if (it) out.push(it); } });
+    for (let k = 0; prev.length && out.length < n && k < 4 * n; k++) {
+      const it = stateless(prev[Math.floor(Math.random() * prev.length)], ["d", "ve", "d", "fc"][k % 4]);
+      if (it && !out.some((x) => x.key.u === it.key.u && x.key.p === it.key.p && x.key.i === it.key.i)) out.push(it);
+    }
+    return out;
+  }
 
   const Rounds = {
     // Session 1: words and forms.
     p1(u) {
-      const vs = shuffle(u.vocab);
-      return [Q.match(u, vs.slice(0, 5))]
-        .concat(shuffle([].concat(
-          vs.slice(5, 9).map((v) => Q.vocab(u, v, "it-en")), vs.slice(9, 12).map((v) => Q.vocab(u, v, "listen")),
-          vs.slice(12, 15).map((v) => Q.vocab(u, v, "en-it")), pick(u.drills, 6).map((d) => Q.drill(u, d)))));
+      const vs = deal(u, "v", 14).map(({ i }) => i), vq = (k, dir) => keyed(Q.vocab(u, u.vocab[vs[k]], dir), u, "v", vs[k]);
+      const rest = [].concat([5, 6, 7].map((k) => vq(k, "it-en")), [8, 9, 10].map((k) => vq(k, "listen")), [11, 12, 13].map((k) => vq(k, "en-it")), drills(u, 5), formsOr(u, 2)).filter(Boolean);
+      return dealt([Q.match(u, vs.slice(0, 5).map((i) => u.vocab[i]))].concat(shuffle(fill(u, rest, 16, false))));
     },
     // Session 2: sentences, plus a few items from earlier weeks so they keep coming back.
     p2(u) {
-      const old = earlier(u, 3).flatMap((o) => [Q.drill(o, pick(o.drills, 1)[0]), Q.vocab(o, pick(o.vocab, 1)[0], "it-en")]).slice(0, 4);
-      return shuffle([].concat(short(u, 4).map((p) => Q.build(u, p)), pick(u.drills, 7).map((d) => Q.drill(u, d)),
-        pick(u.vocab.filter((v) => v[0].split(" ").length <= 2), 3).map((v) => Q.translate(u, v)), pick(u.vocab, 2).map((v) => Q.vocab(u, v, "listen")), old));
+      const vs = deal(u, "v", 3).map(({ i }) => keyed(u.vocab[i][0].split(" ").length <= 2 ? Q.translate(u, u.vocab[i]) : Q.vocab(u, u.vocab[i], "en-it"), u, "v", i));
+      return dealt(shuffle(fill(u, [].concat(sent(u, "build", 4), drills(u, 6, 2), sent(u, "cloze", 1), vs, sent(u, "mean", 2), earlier(u, 4)), 20)));
     },
-    dictation(u) { return short(u, 6).map((p) => Q.dictation(u, p)); },
-    shadow(u) { return short(u, 6).map((p) => Q.speak(u, p)); },
+    dictation(u) { return dealt(sent(u, "dict", 6)); },
+    shadow(u) { return dealt(sent(u, "speak", 6)); },
+    // The weekly check; a retake brings back up to three of the drills the learner missed.
     quiz(u) {
-      return shuffle([].concat(pick(u.drills, 8).map((d) => Q.drill(u, d)), pick(u.vocab, 3).map((v) => Q.vocab(u, v, "en-it")),
-        pick(u.vocab, 2).map((v) => Q.vocab(u, v, "listen")), short(u, 2).map((p) => Q.build(u, p)), short(u, 1).map((p) => Q.dictation(u, p))));
+      const vs = deal(u, "v", 4).map(({ i }, k) => keyed(Q.vocab(u, u.vocab[i], k < 3 ? "en-it" : "listen"), u, "v", i));
+      return dealt(shuffle(fill(u, [].concat(drills(u, 7, Store.unit(u.id).q != null ? 3 : 0), formsOr(u, 1), vs, sent(u, "mean", 1), sent(u, "build", 2), sent(u, "dict", 1)), 16)));
     },
     listening(u) { const c = audioContext(u); const text = u.dialogue.lines.map((l) => (l[0] ? l[0] + ": " : "") + l[1]).join("\n"); return u.dialogue.questions.map((q) => Q.comp(q, c, { unit: u.id, text })); },
     reading(u) { const c = { kind: "text", title: u.reading.title, text: u.reading.text }; return u.reading.questions.map((q) => Q.comp(q, c, { unit: u.id })); },
+    // Mixed practice: up to five of the learner's misses, then distinct random items. Never touches a unit's deck.
     mixed(units, n) {
-      const out = [];
-      for (let i = 0; i < n; i++) {
-        const u = units[Math.floor(Math.random() * units.length)], r = i % 5;
-        out.push(r === 0 ? Q.build(u, short(u, 1)[0]) : r === 1 ? Q.vocab(u, pick(u.vocab, 1)[0], "listen") : r === 2 ? Q.vocab(u, pick(u.vocab, 1)[0], "en-it") : Q.drill(u, pick(u.drills, 1)[0]));
-      }
-      return out;
+      const out = [], seen = new Set(), add1 = (it) => { if (!it) return; const k = it.key.u + it.key.p + it.key.i; if (!seen.has(k)) { seen.add(k); out.push(it); } };
+      shuffle(units.flatMap((u) => POOLS.flatMap((p) => Deal.missed(u.id, p).map((i) => [u, p, i])))).slice(0, 5).forEach(([u, p, i]) => add1(fromKey(u, p, i, true)));
+      const plan = shuffle(["d", "d", "d", "d", "d", "fc", "fc", "b", "b", "b", "m", "m", "vl", "ve", "vl"]);
+      for (let k = 0; out.length < n && k < 20 * n; k++) add1(stateless(units[Math.floor(Math.random() * units.length)], plan[k % plan.length]));
+      return shuffle(out.slice(0, n));
+    },
+    // The listening and speaking labs: n distinct sentences from the given units. Never touches a unit's deck.
+    lab(kind, units, n) {
+      const all = units.flatMap((u) => { const dlg = !!Store.unit(u.id).d; return Pool.sentences(raw(u)).filter((s) => fits(s, "dict", dlg)).map((s) => [u, s]); });
+      return pick(all, n).map(([u, s]) => keyed(MAKE[kind === "shadow" ? "speak" : "dict"](u, s), u, "s", s.i));
     },
   };
   function audioContext(u) {
@@ -174,6 +449,7 @@
       answer(ok, info) {
         if (answered) return; answered = true; info = info || {};
         if (current.first) { counted++; if (ok) right++; }
+        if (current.first && current.it.key && current.it.type !== "speak") Deal.note(current.it.key, ok);
         if (!ok && opts.retry && current.first) queue.push({ it: current.it, first: false });
         clear(foot); foot.className = "rfoot show " + (ok ? "good" : "bad");
         const body = h("div.rfoot-body", h("strong", ok ? (info.title || "Giusto!") : (info.title || "Non proprio")),
@@ -191,6 +467,17 @@
         go.focus({ preventScroll: true });
       },
       skip() { if (!answered) { answered = true; next(); } },
+      // shown but not scored: an answer that may be right but cannot be checked (another word order). No note; with retry
+      // it comes back once at the end, still unscored (only the exact order is then shown as right).
+      pass(info) {
+        if (answered) return; answered = true; info = info || {};
+        if (opts.retry && current.first) queue.push({ it: current.it, first: false });
+        clear(foot); foot.className = "rfoot show even";
+        foot.append(h("div.rfoot-body", h("strong", info.title || "Anche così?"), info.note ? h("div.rnote", { dir: "auto" }, info.note) : null,
+          info.detail ? h("div.rdetail", { dir: "auto" }, info.detail) : null), h("div.rfoot-actions", h("button.btn.primary", { type: "button", onclick: next }, t("Continue"), icon("next"))));
+        if (info.say) Speech.say(info.say);
+        foot.querySelector(".btn.primary").focus({ preventScroll: true });
+      },
     };
     function next() {
       Speech.stop(); pos++;
@@ -205,21 +492,23 @@
       clear(stage);
       const it = current.it;
       if (!current.first) stage.append(h("div.pill.warn", t("One more try")));
+      else if (it.again) stage.append(h("div.pill.warn", t("You missed this one earlier")));
       if (it.context) stage.append(contextPanel(it.context, pos === 0 || queue[pos - 1].it.context !== it.context));
       stage.append(RENDER[it.type](it, api));
       stage.scrollTop = 0;
     }
     function finish() {
       done();
-      const pct = counted ? Math.round((right / counted) * 100) : 100;
-      const xp = right * 10 + (pct >= 90 ? 20 : 0);
+      // nothing scored (every answer shown, skipped or passed): no mark (pct null) and no XP
+      const pct = counted ? Math.round((right / counted) * 100) : total ? null : 100;
+      const xp = pct == null ? 0 : right * 10 + (pct >= 90 ? 20 : 0);
       if (xp) Store.addXP(xp);
       const res = { pct, right, total: counted, xp };
       if (opts.quiet) return opts.onFinish && opts.onFinish(res);
       clear(host).append(h("div.result",
         h("div.eyebrow", opts.title || t("Round complete")),
-        h("div.score", h("span.it", String(pct)), h("small", "%")),
-        h("p.lead", pct >= 90 ? "Bravissimo!" : pct >= 70 ? "Ben fatto!" : "Continua così, ci sei quasi."),
+        h("div.score", h("span.it", pct == null ? "–" : String(pct)), pct == null ? null : h("small", "%")),
+        h("p.lead", pct == null ? "Fatto." : pct >= 90 ? "Bravissimo!" : pct >= 70 ? "Ben fatto!" : "Continua così, ci sei quasi."),
         h("p.muted", t("{r} of {n} right on the first try", { r: right, n: counted }) + " · +" + xp + " XP"),
         opts.resultNote ? h("p.muted", opts.resultNote(res)) : null,
         h("div.row.center", h("button.btn.primary", { type: "button", onclick: () => opts.onFinish && opts.onFinish(res) }, t("Continue"), icon("next")))));
@@ -249,7 +538,8 @@
     given = given && String(given).slice(0, 300); // a typed answer can be any length; the task's size is fixed
     const about = item.type === "build" ? "Translate into Italian: \"" + item.en + "\". Correct answer: \"" + item.it + "\"."
       : item.type === "type" ? (item.audio ? "Dictation of: \"" + item.answer + "\"." : "Translate \"" + item.prompt + "\" into Italian. Correct answer: \"" + item.answer + "\".")
-      : "Question: \"" + (item.prompt || item.audio) + "\". Options: " + item.options.map((o) => o.label).join(" | ") + ". Correct answer: \"" + item.options[item.answer].label + "\".";
+      : "Question: \"" + (item.prompt || item.audio) + "\". Options: " + item.options.map((o) => o.label).join(" | ") + ". Correct answer: \"" + item.options[item.answer].label + "\"." +
+        (item.sub ? " The learner was shown this meaning: \"" + String(item.sub).slice(0, 300) + "\"." : ""); // a cloze's translation is what decides it
     try {
       await AI.text("You are a patient Italian teacher. A learner at level " + level + " got an exercise wrong. " + about +
         (passage ? "\nThe question is about this text:\n\"\"\"\n" + passage + "\n\"\"\"\n" : "") +
@@ -300,6 +590,9 @@
       function submit() {
         const given = [...line.children].map((b) => b.textContent).join(" ");
         check.dataset.done = "1"; check.disabled = true;
+        const bag = (x) => I.norm(x).split(" ").sort().join(" ");
+        // the same words in another order: often right too, and nothing here can tell, so it is shown, not scored
+        if (I.grade(given, it.it) === "no" && bag(given) === bag(it.it)) return api.pass({ note: t("Another order can also be right. The course's sentence:"), detail: it.it + " = " + it.en, say: it.it });
         api.answer(I.grade(given, it.it) !== "no", { detail: it.it, given, say: it.it });
       }
       return h("div.q", h("div.ask", t("Build the sentence in Italian")), h("div.prompt", { dir: "auto" }, it.en), line, bank, h("div.row", check));
@@ -353,5 +646,5 @@
     },
   };
 
-  Object.assign(I, { icon, sayBtn, listenRow, micBtn, accentBar, Rounds, Q, run, audioContext });
+  Object.assign(I, { icon, sayBtn, listenRow, micBtn, accentBar, Rounds, Q, Pool, Deal, run, audioContext });
 })();
