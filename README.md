@@ -24,7 +24,9 @@ There the app uses the browser voice, self-rating and progress saved in the brow
 - **Who gets in.** People sign in with Google. The first time, they must also enter the invite code;
   only its SHA-512 is stored (`INVITE_CODE_SHA512`). Without a session nginx serves nothing but the
   sign-in page and the stylesheet. Addresses in `ADMIN_EMAILS` need no code and get Options > People,
-  where they can block or delete accounts. Changing the code does not affect people already in.
+  where they can block or delete accounts, and Options > Sign-in problems, which shows who cannot get in
+  right now and how recent sign-in attempts ended (kept 30 days; no internet address or raw browser string).
+  Changing the code does not affect people already in.
 - **Local development.** `DEV_LOGIN=1` adds a sign-in that takes any address without Google. The
   server refuses to start with it unless `PUBLIC_URL` is localhost.
 - **Going live.** Set `PUBLIC_URL` to the https address, `DEV_LOGIN=0`, and the Google client. Keep

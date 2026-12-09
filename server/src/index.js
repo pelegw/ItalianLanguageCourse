@@ -50,6 +50,7 @@ const rand = () => crypto.randomBytes(32).toString("base64url");
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const sha512 = (s) => crypto.createHash("sha512").update(String(s), "utf8").digest("hex");
 const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
+const events = require("./events")({ env, LOCAL, q, sha, TICKET_MINUTES });
 
 function readJson(req) {
   return new Promise((resolve, reject) => {
@@ -134,6 +135,8 @@ async function register(req, res) {
   send(res, 200, { status: "active" }, { "Set-Cookie": [await openSession(u.id), gone["Set-Cookie"]] });
 }
 
+const OUTCOME = { active: "in", code: "code", blocked: "blocked", closed: "closed" }; // signIn's answer as a recorded outcome
+
 /* ---------- Google sign-in (OpenID Connect, authorization-code flow) ---------- */
 const CALLBACK = PUBLIC_URL + "/api/auth/google/callback";
 // Google's own addresses. The tests point these at a stand-in; that is only honoured on localhost.
@@ -142,9 +145,10 @@ for (const [k, name] of [["auth", "GOOGLE_AUTH_URL"], ["token", "GOOGLE_TOKEN_UR
   if (!env[name]) continue;
   if (LOCAL) G[k] = env[name]; else console.warn(name + " is ignored unless PUBLIC_URL is localhost.");
 }
-function googleStart(req, res) {
+async function googleStart(req, res) {
   if (!GOOGLE) throw new Fail(404, "not_configured");
   const state = rand(), nonce = rand();
+  await events.start(req, state, (cookies(req).oauth || "").split(".")[0]); // an earlier round trip from this browser that never came back
   const url = G.auth + "?" + new URLSearchParams({
     client_id: GOOGLE.id, redirect_uri: CALLBACK, response_type: "code", scope: "openid email profile", state, nonce, prompt: "select_account",
   });
@@ -174,22 +178,32 @@ async function googleCallback(req, res, url) {
   if (!GOOGLE) throw new Fail(404, "not_configured");
   const done = (s, extra) => redirect(res, s === "active" ? PUBLIC_URL + "/" : PUBLIC_URL + "/login?s=" + s, { "Set-Cookie": [cookie("oauth", "", 0, "/api/auth")].concat(extra || []) });
   const [state, nonce] = (cookies(req).oauth || "").split(".");
-  const code = url.searchParams.get("code");
-  if (!code || !state || !nonce || !same(state, url.searchParams.get("state") || "")) return done("error");
-  let claims;
+  const code = url.searchParams.get("code"), back = url.searchParams.get("state") || "";
+  const record = (outcome, detail, email) => events.end(req, "google", state || back, { outcome, detail, email });
+  if (!state || !nonce || !same(state, back)) { await record("late", state ? "state" : "no_cookie"); return done("error"); }
+  if (url.searchParams.get("error") || !code) { await record("cancelled", url.searchParams.get("error") || "no_code"); return done("error"); }
+  let claims, stage = "token";
   try {
     const r = await fetch(G.token, {
       method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, signal: AbortSignal.timeout(10000),
       body: new URLSearchParams({ code, client_id: GOOGLE.id, client_secret: GOOGLE.secret, redirect_uri: CALLBACK, grant_type: "authorization_code" }),
     });
     const tok = await r.json();
+    if (tok.error === "invalid_grant") stage = "code"; // a stale or made-up code: the visitor's side, not the server's
     if (!r.ok || !tok.id_token) throw new Error("token exchange failed: " + (tok.error_description || tok.error || r.status));
+    stage = "signature";
     claims = await verifiedClaims(tok.id_token);
     const why = !["https://accounts.google.com", "accounts.google.com"].includes(claims.iss) ? "issuer" : claims.aud !== GOOGLE.id ? "audience"
       : !(Number(claims.exp) * 1000 > Date.now()) ? "expiry" : !same(claims.nonce || "", nonce) ? "nonce" : !claims.email || claims.email_verified !== true ? "unverified email" : "";
-    if (why) throw new Error("ID token refused: " + why);
-  } catch (e) { console.error("google sign-in:", e.message); return done("error"); }
-  const out = await signIn({ email: claims.email, name: claims.name, sub: claims.sub });
+    if (why) { stage = why; throw new Error("ID token refused: " + why); }
+  } catch (e) {
+    console.error("google sign-in:", e.message);
+    await (stage === "unverified email" ? record("unverified") : stage === "code" ? record("late", "code") : record("failed", stage));
+    return done("error");
+  }
+  let out;
+  try { out = await signIn({ email: claims.email, name: claims.name, sub: claims.sub }); } catch (e) { await record("failed", "server", normEmail(claims.email)); throw e; }
+  await record(OUTCOME[out.status], "", normEmail(claims.email));
   done(out.status, out.cookies);
 }
 
@@ -213,6 +227,7 @@ async function route(req, res) {
     if (!DEV_LOGIN) throw new Fail(404, "not_found");
     const body = (await readJson(req)) || {};
     const out = await signIn({ email: body.email, name: body.name || "" });
+    await events.end(req, "dev", null, { outcome: OUTCOME[out.status], email: normEmail(body.email) });
     return send(res, 200, { status: out.status }, { "Set-Cookie": out.cookies });
   }
   if (m === "POST" && p === "/api/auth/register") return register(req, res);
@@ -250,13 +265,39 @@ async function route(req, res) {
     const r = await q(`SELECT ${USER_COLS} FROM users ORDER BY created_at DESC`);
     return send(res, 200, { users: r.rows.map(person) });
   }
+  // Sign-in problems: who cannot get in right now, and how recent attempts ended. Durations come from the server's clock.
+  if (m === "GET" && p === "/api/admin/access") {
+    await needAdmin(req);
+    const sp = url.searchParams, before = /^\d{1,18}$/.test(sp.get("before") || "") ? sp.get("before") : null;
+    const limit = Math.min(50, Math.max(1, Math.floor(Number(sp.get("limit")) || 20)));
+    wrong = wrong.filter((t) => t > Date.now() - WRONG_WINDOW);
+    const [rows, summary, lastDay, tickets, blocked] = await Promise.all([
+      events.list({ before, limit: limit + 1, all: sp.get("all") === "1" }), events.summary(), events.lastDay(),
+      q(`SELECT email, name, tries, GREATEST(0, EXTRACT(EPOCH FROM expires_at - now()))::int AS left_s FROM signups WHERE expires_at > now() ORDER BY expires_at DESC LIMIT 20`),
+      q("SELECT id, email, name FROM users WHERE status = 'blocked' ORDER BY email LIMIT 50"),
+    ]);
+    return send(res, 200, {
+      limits: { tries: TICKET_TRIES, ticket_min: TICKET_MINUTES, return_min: 10, keep_days: events.KEEP_DAYS },
+      now: {
+        google: !!GOOGLE, open: !!INVITE_HASH,
+        slow: { count: wrong.length, limit: WRONG_PER_WINDOW, window_min: WRONG_WINDOW / 60000, wait_s: wrong.length >= WRONG_PER_WINDOW ? Math.max(0, Math.ceil((wrong[0] + WRONG_WINDOW - Date.now()) / 1000)) : 0 },
+        tickets: tickets.rows.map((t) => ({ email: t.email, name: t.name, tries: t.tries, left: Math.max(0, TICKET_TRIES - t.tries), left_s: t.left_s })),
+        blocked: blocked.rows.map((u) => ({ id: String(u.id), email: u.email, name: u.name })),
+        last_day: lastDay, unrecorded: events.unrecorded(),
+      },
+      summary,
+      events: rows.slice(0, limit).map((e) => ({ id: String(e.id), at: e.at, age_s: e.age_s, via: e.via, kind: e.kind, email: e.email, name: e.name, user_id: e.user_id == null ? null : String(e.user_id),
+        user_status: e.user_status, device: e.device, inapp: e.inapp, detail: e.detail, tries: e.tries })),
+      more: rows.length > limit,
+    });
+  }
   if ((m === "PATCH" || m === "DELETE") && (hit = p.match(/^\/api\/admin\/users\/(\d+)$/))) {
     const me = await needAdmin(req);
     const target = (await q(`SELECT ${USER_COLS} FROM users WHERE id = $1`, [hit[1]])).rows[0];
     if (!target) throw new Fail(404, "not_found");
     // Nobody locks themselves out, and the admins named in ADMIN_EMAILS are changed there, not here.
     if (String(target.id) === String(me.id) || ADMINS.has(target.email)) throw new Fail(409, "protected");
-    if (m === "DELETE") { await q("DELETE FROM users WHERE id = $1", [target.id]); return send(res, 200, { ok: true }); }
+    if (m === "DELETE") { await q("DELETE FROM users WHERE id = $1", [target.id]); await events.forget(target.email); return send(res, 200, { ok: true }); }
     const body = (await readJson(req)) || {};
     const status = body.status === undefined ? target.status : body.status, role = body.role === undefined ? target.role : body.role;
     if (!["active", "blocked"].includes(status) || !["learner", "admin"].includes(role)) throw new Fail(400, "bad_value");
@@ -280,6 +321,7 @@ async function start() {
   for (let i = 0; ; i++) {
     try { await q(schema); break; } catch (e) { if (i >= 30) throw e; await new Promise((r) => setTimeout(r, 1000)); }
   }
+  events.prune(); setInterval(() => events.prune(), 10 * 60000).unref();
   setInterval(() => q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM signups WHERE expires_at < now()").catch(() => {}), 6 * 3600 * 1000).unref();
   server.listen(PORT, () => console.log(`italiano server on :${PORT} for ${PUBLIC_URL} (google ${GOOGLE ? "on" : "off"}, registration ${INVITE_HASH ? "by invite code" : "closed"}, dev login ${DEV_LOGIN ? "ON" : "off"}, ${ADMINS.size} admin address(es))`));
 }

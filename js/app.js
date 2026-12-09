@@ -378,13 +378,14 @@
     return h("div.field", h("div.row.wrap", pickSel("f", "opt-device-f", names, (cast.f || {}).name, "deviceF"), pickSel("m", "opt-device-m", names, (cast.m || {}).name, "deviceM")),
       h("small.muted", t("Each speaker in a dialogue gets the voice that matches them. Single sentences alternate, so you hear both.")));
   }
-  // Only on the self-hosted course: who is signed in, and for admins the way to the people list.
+  // Only on the self-hosted course: who is signed in, and for admins the way to the people list and to sign-in problems.
   function accountField() {
     if (!Account.backend) return null;
     const me = Account.me;
     if (!me) return h("div.field", h("span", t("Account")), h("p.muted", t("You are signed out.")), h("div.row", h("button.btn.ghost", { type: "button", id: "opt-signin", onclick: () => Account.signIn() }, t("Sign in"))));
     return h("div.field", h("span", t("Account")), h("p.muted", { id: "opt-account" }, t("Signed in as {who}", { who: me.name ? me.name + " (" + me.email + ")" : me.email })),
       h("div.row.wrap", me.role === "admin" && link("people", ".btn.ghost", { id: "opt-people" }, t("People and access")),
+        me.role === "admin" && link("access", ".btn.ghost", { id: "opt-access" }, t("Sign-in problems")),
         h("button.btn.ghost", { type: "button", id: "opt-signout", onclick: leave }, t("Sign out"))),
       h("div.row.wrap", ["privacy", "terms"].map((page) => h("a.link", { href: page + "?lang=" + I.lang(), target: "_blank", rel: "noopener" }, page === "privacy" ? t("Privacy") : t("Terms of use")))));
   }
@@ -419,7 +420,124 @@
     return h("div.block-page", h("header.block-head", h("div.eyebrow", t("People and access")), h("h1.it", "Persone")),
       h("div.block-body.options",
         h("p.muted", t("Everyone who joined with the invite code. Block someone to shut them out and keep them out; a deleted account can join again with the code.")),
+        link("access", ".link", { id: "people-access" }, t("Someone cannot get in? See sign-in problems")),
         note, list, link("options", ".link", "← " + t("Options"))));
+  }
+
+  /* ---------- sign-in problems: who cannot get in right now, and how recent attempts ended (admins only) ---------- */
+  // What happened, and what to do about it, for each kind of attempt the server reports.
+  /* i18n:start */
+  const ACCESS = {
+    at_google: ["At Google right now", ""],
+    no_return: ["Went to Google and did not come back", "Google stopped them, or they gave up. See “When Google stops someone” below."],
+    retried: ["Went to Google, did not finish, and tried again from the same browser", ""],
+    cancelled: ["Came back from Google without signing in", "They pressed Cancel, or Google refused. They can try again."],
+    late: ["Came back from Google too late, or in a different browser", "A sign-in must be finished within {n} minutes, in the browser where it was started. They can try again."],
+    unverified: ["Google has not verified this person's email address", "They should confirm the address with Google, or use another Google account."],
+    failed: ["The server could not confirm the sign-in with Google", "This is on the server's side. If it repeats, check GOOGLE_CLIENT_SECRET and the server log."],
+    in: ["Signed in", ""],
+    code_wait: ["Waiting for the invite code", ""],
+    code_expired: ["Did not get in with the invite code", "Their {n} minutes ran out, or every try was wrong. They can sign in again; check that they have the right code (capital letters matter)."],
+    code_failed: ["Used up all {n} tries at the invite code", "They can sign in again for more tries. Check that they have the right code; capital letters matter."],
+    joined: ["Joined with the invite code", ""],
+    blocked: ["Turned away: this account is blocked", "Unblock them if this was not intended."],
+    closed: ["Turned away: no invite code is set, so nobody new can join", "Set INVITE_CODE_SHA512 in the server settings."],
+  };
+  /* i18n:end */
+  const ACCESS_TONE = { no_return: "warn", retried: "warn", cancelled: "warn", late: "warn", unverified: "warn", code_expired: "warn", failed: "bad", code_failed: "bad", blocked: "bad", closed: "bad" };
+  // Kept across redraws (a language switch, an Unblock): which list, how much of it was loaded, the help block's state.
+  const accessKeep = { all: false, shown: 20, help: null };
+  function accessView() {
+    const K = accessKeep, box = h("div.people.access", h("p.muted", t("Loading…"))), intro = h("p.muted");
+    if (render.last !== "access") K.shown = 20; // opened afresh; a language switch or another redraw of this screen keeps the list as long as it was
+    let data = null, rows = [], toggleSlot = null, moreSlot = null;
+    const trouble = (retry) => h("div.row.wrap.acc-fail", { role: "status" }, h("small.bad-text", t("That did not work. Check your connection and try again.")),
+      h("button.btn.small.ghost", { type: "button", onclick: retry }, t("Try again")));
+    // A failure note where the action was (replacing an earlier one there), or in place of the list.
+    const failed = (where, retry) => {
+      if (!where || !where.isConnected) return clear(box).append(trouble(retry));
+      where.querySelectorAll(".acc-fail").forEach((f) => f.remove());
+      where.append(trouble(retry));
+    };
+    const unblock = (id) => h("button.btn.small.primary", { type: "button", onclick: (e) => {
+      const row = e.currentTarget.closest(".access-row"), go = () => Account.api("PATCH", "admin/users/" + id, { status: "active" }).then(() => reload(row), () => failed(row, go));
+      go();
+    } }, t("Unblock"));
+    // One line of what happened in bold, then who and when, then advice.
+    const item = (tone, what, sub, advice, action, attrs) => h("div.person.access-row" + (tone ? "." + tone : ""), attrs || {},
+      h("div.person-who", h("b", what), sub ? h("small.muted", sub) : null, [].concat(advice || []).filter(Boolean).map((x) => h("small", x))), action || null);
+    const who = (email, name) => email ? h("span", name ? name + " " : "", h("span", { dir: "ltr" }, name ? "(" + email + ")" : email)) : h("span", t("Address not known"));
+    const when = (e) => e.age_s < 60 ? t("Just now") : e.age_s < 3600 ? t("{n} min ago", { n: Math.floor(e.age_s / 60) })
+      : new Date(e.at).toLocaleString(I.lang(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const attempt = (e) => {
+      const L = data.limits, label = ACCESS[e.kind] || [e.kind, ""], stillBlocked = e.user_status === "blocked";
+      const n = e.kind === "late" ? L.return_min : e.kind === "code_expired" ? L.ticket_min : L.tries;
+      const said = e.detail && e.kind === "cancelled" ? t("Google said: {what}", { what: e.detail }) : e.detail && e.kind === "failed" ? t("Check that failed: {what}", { what: e.detail }) : "";
+      const advice = [said, label[1] && !(e.kind === "blocked" && !stillBlocked) ? t(label[1], { n }) : ""]; // what Google or the check said on a line of its own
+      return item(ACCESS_TONE[e.kind], t(label[0], { n }),
+        h("span", who(e.email, e.name), " · ", when(e), e.device ? " · " + e.device : "", e.inapp ? " · " + t("opened inside another app") : ""),
+        advice, e.kind === "blocked" && stillBlocked && e.user_id ? unblock(e.user_id) : null, { "data-kind": e.kind, "data-id": e.id });
+    };
+    const nowRows = (d) => {
+      const N = d.now, out = [];
+      if (!N.google) out.push(item("bad", t("Google sign-in is not set up on this server, so nobody can sign in.")));
+      if (!N.open) out.push(item("bad", t("No invite code is set, so new people are turned away. People who already joined can still sign in.")));
+      if (N.slow.wait_s > 0) out.push(item("bad", t("Too many wrong invite codes were tried, so nobody can enter a code for about {n} more minutes.", { n: Math.max(1, Math.ceil(N.slow.wait_s / 60)) })));
+      if (N.last_day.no_return >= 3) out.push(item("warn", t("{n} sign-in attempts in the last 24 hours went to Google and did not come back. If nobody new can sign in, the Google app is probably still in “Testing”.", { n: N.last_day.no_return }), null, null, null, { id: "acc-lost" }));
+      if (N.last_day.failed >= 3) out.push(item("bad", t("{n} sign-in attempts with Google in the last 24 hours failed on the server's side. Check GOOGLE_CLIENT_SECRET and the server log.", { n: N.last_day.failed }), null, null, null, { id: "acc-failed" }));
+      N.blocked.forEach((u) => out.push(item("bad", t("Blocked by an admin."), who(u.email, u.name), "", unblock(u.id), { "data-email": u.email })));
+      N.tickets.forEach((x) => out.push(item("", t("Signed in with Google and has not entered the invite code yet. Wrong tries: {n} of {max}. About {m} minutes left.", { n: x.tries, max: d.limits.tries, m: Math.max(1, Math.ceil(x.left_s / 60)) }), who(x.email, x.name), "", null, { "data-email": x.email })));
+      if (N.unrecorded > 0) out.push(item("warn", t("{n} sign-in attempts in the last 10 minutes were not recorded because there were too many at once.", { n: N.unrecorded })));
+      if (!out.length) out.push(h("p.note.good", t("The course itself is not blocking anyone right now.")));
+      if (N.slow.count > 0 && !N.slow.wait_s) out.push(h("small.muted", t("Wrong invite codes in the last 10 minutes: {n} of {max}.", { n: N.slow.count, max: N.slow.limit })));
+      return out;
+    };
+    const help = () => {
+      const auto = rows.some((e) => e.kind === "no_return" || e.kind === "retried") || data.now.last_day.no_return >= 3;
+      const d = h("details.ctx.access-help", { open: K.help == null ? auto : K.help });
+      return add(d, h("summary", { onclick: () => { K.help = !d.open; } }, t("When Google stops someone")),
+        h("p", t("The course only hears about a sign-in when Google sends the person back. If they never come back, the cause is on Google's screen or on their device:")),
+        h("ul.fixes", [t("The Google app is still in “Testing”. Then only listed test users can sign in and everyone else sees “Access blocked”. Fix: Google Cloud console > Google Auth Platform > Audience: publish the app, or add the person as a test user."),
+          t("The link was opened inside another app (Telegram, Facebook, Instagram). Google refuses to sign in there. Fix: open the link in Chrome or Safari."),
+          t("A work, school or child's Google account that may not use outside apps. Fix: another Google account, or approval from whoever manages that account."),
+          t("They closed the page or gave up. Ask them what they saw on Google's screen.")].map((x) => h("li", x))));
+    };
+    function draw() {
+      const d = data, S = d.summary, pick = (on, label, id) => h("button.btn.small" + (on ? ".primary" : ".ghost"), { type: "button", id, "aria-pressed": on ? "true" : "false",
+        onclick: () => { if (K.all !== (id === "acc-all")) setAll(!K.all); } }, label);
+      // A failed switch leaves the list as it was, and "Try again" makes the same switch again.
+      const setAll = (v) => { const was = [K.all, K.shown], slot = toggleSlot; K.all = v; K.shown = 20; reload(slot, () => { [K.all, K.shown] = was; }, () => setAll(v)); };
+      intro.textContent = t("Who cannot get in right now, and what happened when people tried to sign in. Attempts are kept for {n} days.", { n: d.limits.keep_days });
+      toggleSlot = h("div"); moreSlot = h("div", d.more ? h("button.btn.ghost", { type: "button", id: "acc-more", onclick: more }, t("Show more")) : null);
+      clear(box).append(
+        h("h2", t("Right now")), ...nowRows(d),
+        h("h2", t("Recent sign-in attempts")),
+        h("p.muted", t("Last 7 days: {ok} sign-ins worked, {lost} did not come back from Google, {other} other problems.", { ok: S.ok, lost: S.no_return, other: S.other })),
+        h("div.row.wrap", pick(!K.all, t("Problems only"), "acc-problems"), pick(K.all, t("Everyone"), "acc-all")), toggleSlot,
+        ...(rows.length ? rows.map(attempt) : [h("p.muted", K.all ? t("No sign-in attempts recorded yet.") : t("No sign-in problems in the last {n} days.", { n: d.limits.keep_days }))]),
+        moreSlot, help());
+    }
+    const page = (before, limit) => Account.api("GET", "admin/access?limit=" + limit + (K.all ? "&all=1" : "") + (before ? "&before=" + before : ""));
+    // The whole list again, as far down as it had been loaded. where: the element to show a failure in (or the list itself).
+    async function reload(where, undo, again) {
+      try {
+        let got = [], r, before = null;
+        do { r = await page(before, Math.min(50, K.shown - got.length)); got = got.concat(r.events); before = got.length ? got[got.length - 1].id : null; } while (r.more && got.length < K.shown);
+        rows = got; data = r; draw();
+      } catch (e) {
+        if (undo) undo();
+        if (e && (e.code === 401 || e.code === 403)) return clear(box).append(h("p.muted", t("Only admins can see this page.")));
+        failed(where, again || (() => reload(where, undo)));
+      }
+    }
+    function more() {
+      clear(moreSlot).append(h("p.muted", t("Loading…")));
+      page(rows[rows.length - 1].id, 20).then((r) => { rows = rows.concat(r.events); K.shown = rows.length; data = r; draw(); },
+        () => clear(moreSlot).append(trouble(more)));
+    }
+    reload();
+    return h("div.block-page", h("header.block-head", h("div.eyebrow", t("People and access")), h("h1.it", "Accessi")),
+      h("div.block-body.options", intro, box, link("people", ".link", "← " + t("People and access"))));
   }
 
   function optionsView() {
@@ -457,6 +575,7 @@
     else if (hash === "speak") { view = speakView(); active = hash; }
     else if (hash === "options") { view = optionsView(); active = hash; }
     else if (hash === "people" && Account.admin) { view = peopleView(); active = "options"; }
+    else if (hash === "access" && Account.admin) { view = accessView(); active = "options"; }
     else view = home();
     header(active);
     clear(main()).append(view);
@@ -476,7 +595,7 @@
       // Progress arriving from another device: refresh the course overview if that is what is on screen.
       if (Store.cloud !== lastCloud) { lastCloud = Store.cloud; if (hash === "" || hash === "path") render(); }
       const who = Account.me ? Account.me.email + Account.me.role : "";
-      if (who !== lastWho) { lastWho = who; if (hash === "options" || hash === "people") render(); }
+      if (who !== lastWho) { lastWho = who; if (hash === "options" || hash === "people" || hash === "access") render(); }
     });
     render();
   }

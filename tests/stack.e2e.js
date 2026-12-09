@@ -7,14 +7,19 @@ const errs = [];
 const ok = (cond, what) => { if (!cond) errs.push(what); };
 const H = { 'Content-Type': 'application/json', 'X-Requested-With': 'italiano' };
 let browser = null;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const finish = (extra) => { console.log('ERRORS ' + JSON.stringify(errs.concat(extra || []))); (browser ? browser.close().catch(() => {}) : Promise.resolve()).then(() => process.exit(0)); };
 
-// A minimal cookie-keeping client, one per pretend person.
-function client() {
+// A minimal cookie-keeping client, one per pretend person. It says it is desktop Chrome (the server does not record
+// sign-ins from scripts, and Node's own user-agent is one), unless told otherwise.
+const UA = { chrome: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+  webview: 'Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36', curl: 'curl/8.5.0' };
+function client(ua) {
   const jar = {};
   const call = async (method, path, body, headers) => {
     const r = await fetch(BASE + path, { method, redirect: 'manual', signal: AbortSignal.timeout(15000), body: body ? JSON.stringify(body) : undefined,
-      headers: Object.assign({ Cookie: Object.entries(jar).map(([k, v]) => k + '=' + v).join('; ') }, method === 'GET' ? {} : H, headers) });
+      headers: Object.assign({ Cookie: Object.entries(jar).map(([k, v]) => k + '=' + v).join('; '), 'User-Agent': ua || UA.chrome }, method === 'GET' ? {} : H, headers) });
     r.headers.getSetCookie().forEach((c) => { const [k, v] = c.split(';')[0].split('='); if (v) jar[k] = v; else delete jar[k]; });
     const text = await r.text();
     let data = null; try { data = JSON.parse(text); } catch (e) { /* not json */ }
@@ -95,6 +100,9 @@ function client() {
   ok((await boss('PATCH', '/api/admin/users/' + bossRow.id, { status: 'blocked' })).status === 409, 'admin cannot block themselves');
   ok((await ada('GET', '/api/admin/users')).status === 403, 'a learner cannot list people');
   ok((await ada('PATCH', '/api/admin/users/' + adaRow.id, { role: 'admin' })).status === 403, 'a learner cannot promote themselves');
+  // sign-in problems (who cannot get in, and how recent attempts ended): admins only
+  const access = async (qs) => (await boss('GET', '/api/admin/access' + (qs || ''))).data;
+  ok((await anon('GET', '/api/admin/access')).status === 401 && (await ada('GET', '/api/admin/access')).status === 403, 'sign-in problems: 401 signed out, 403 for a learner');
   ok((await ada.dev('ada@example.com')).data.status === 'active', 'a returning learner is not asked for the code again');
   r = await ada('GET', '/');
   ok(r.status === 200 && /italiano-backend/.test(r.text), 'learner gets the course page with the backend tag');
@@ -116,11 +124,29 @@ function client() {
   await boss('PATCH', '/api/admin/users/' + adaRow.id, { status: 'blocked' });
   ok((await ada('GET', '/api/me')).status === 401 && (await ada('GET', '/js/core.js')).status === 401, 'blocked learner is out immediately');
   ok((await ada.dev('ada@example.com')).data.status === 'blocked', 'blocked learner cannot sign back in');
+  let acc = await access();
+  ok(acc.now.blocked.some((u) => u.email === 'ada@example.com' && u.id === adaRow.id) && acc.events[0].kind === 'blocked' && acc.events[0].email === 'ada@example.com' && acc.events[0].via === 'dev' && acc.events[0].user_status === 'blocked',
+    'a blocked person and their refused sign-in show on the sign-in problems screen: ' + JSON.stringify({ blocked: acc.now.blocked, top: acc.events[0] }));
   ok((await ada.join(CODE)).status === 400, 'nor register again');
   await boss('PATCH', '/api/admin/users/' + adaRow.id, { status: 'active' });
+  ok(!(await access()).now.blocked.some((u) => u.email === 'ada@example.com'), 'unblocked: no longer listed as blocked');
   const leo = client(); await leo.dev('leo@example.com'); await leo.join(CODE);
   await leo('POST', '/api/auth/logout');
   ok((await leo('GET', '/api/me')).status === 401, 'signed out after logout');
+  // a newcomer half way through the invite code
+  const fay = client(); await fay.dev('fay@example.com'); await fay.join('wrong-1'); await fay.join('wrong-2');
+  r = await boss('GET', '/api/admin/access'); acc = r.data;
+  const fayT = acc.now.tickets.find((x) => x.email === 'fay@example.com');
+  ok(fayT && fayT.tries === 2 && fayT.left === 3 && fayT.left_s > 0 && fayT.left_s <= 900, 'a pending ticket shows with its tries and time left: ' + JSON.stringify(fayT));
+  ok(!/token_hash/.test(r.text) && acc.events[0].kind === 'code_wait' && acc.events[0].email === 'fay@example.com', 'the attempt reads "waiting for the code", and no token goes out: ' + JSON.stringify(acc.events[0]));
+  ok(acc.limits.tries === 5 && acc.limits.ticket_min === 15 && acc.limits.keep_days === 30 && acc.now.google === true && acc.now.open === true && acc.now.slow.limit === 30 && acc.now.slow.count >= 8 && acc.now.slow.wait_s === 0,
+    'limits and the live state: ' + JSON.stringify({ limits: acc.limits, slow: acc.now.slow }));
+  ok((await fay.join(CODE)).data.status === 'active', 'fay joins');
+  acc = await access('?all=1');
+  ok((acc.events.find((e) => e.email === 'fay@example.com') || {}).kind === 'joined' && !(await access()).events.some((e) => e.email === 'fay@example.com') && !(await access()).now.tickets.some((x) => x.email === 'fay@example.com'),
+    'once she joins, her attempt reads "joined" and leaves the problems list and the tickets');
+  await boss('DELETE', '/api/admin/users/' + (await boss('GET', '/api/admin/users')).data.users.find((u) => u.email === 'fay@example.com').id);
+  ok(!(await access('?all=1&limit=50')).events.some((e) => e.email === 'fay@example.com'), 'deleting a person also deletes their sign-in attempts');
 
   // ---- in the browser ----
   // a pretend microphone, so the speaking check can be played through
@@ -218,9 +244,11 @@ function client() {
   ok((await ada('GET', '/api/progress')).data.state.xp === 57, 'progress earned in the page reaches the server');
   await p.goto(BASE + '/#options'); await p.waitForSelector('#opt-account');
   ok(/ada@example\.com/.test(await p.textContent('#opt-account')), 'options shows who is signed in');
-  ok(!(await p.$('#opt-people')), 'a learner sees no people link');
+  ok(!(await p.$('#opt-people')) && !(await p.$('#opt-access')), 'a learner sees no people or sign-in problems link');
   await p.goto(BASE + '/#people'); await p.waitForTimeout(300);
   ok(!(await p.$('.people')), 'a learner cannot open the people screen');
+  await p.goto(BASE + '/#access'); await p.waitForTimeout(300);
+  ok(!(await p.$('.access')), 'nor the sign-in problems screen');
   // signing out with the server out of reach keeps the learner signed in with their progress
   await p.goto(BASE + '/#review'); await p.waitForSelector('.dot.synced');
   const xpBefore = await p.evaluate(() => ITALIANO.Store.s.xp);
@@ -273,6 +301,9 @@ function client() {
   const gina2 = client();
   ok((await google(gina2, { email: 'gina@example.com', name: 'Gina Verdi' })) === '/', 'next time Google alone is enough');
   ok((await gina2('GET', '/api/me')).data.email === 'gina@example.com', 'and it is the same account');
+  acc = await access('?all=1&limit=2');
+  ok(acc.events[0].kind === 'in' && acc.events[0].email === 'gina@example.com' && acc.events[0].via === 'google' && acc.events[0].device === 'Windows, Chrome' && acc.events[1].kind === 'joined' && acc.events[1].email === 'gina@example.com',
+    'Google sign-ins are recorded with the address Google confirmed: ' + JSON.stringify(acc.events));
   // a learner whose saved language is Hebrew gets the right-to-left page on a fresh browser, without a reload
   ok((await gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 1, units: {}, prefs: { lang: 'he' } })).status === 200, 'save a Hebrew preference');
   const ctx2 = await b.newContext({ viewport: { width: 1200, height: 900 } }), p2 = await ctx2.newPage(); p2.setDefaultTimeout(15000);
@@ -403,18 +434,129 @@ function client() {
   const zoeBlocked = client();
   ok((await google(zoeBlocked, { email: 'zoe@example.com' })) === '/login?s=blocked', 'a blocked account is refused through Google too');
   // everything that should make us refuse what comes back
-  const refused = { 'an unverified address': { email_verified: false }, 'a forged signature': { forged: true }, 'an unsigned token': { alg: 'none' },
-    'a token for another app': { aud: 'someone-else' }, 'a token from another issuer': { iss: 'https://evil.example' }, 'an expired token': { expired: true },
-    'a replayed token (wrong nonce)': { nonce: 'stale' }, 'a token signed with an unknown key': { kid: 'nope' }, 'a mismatched state': { state: 'forged-state' }, 'a cancelled sign-in': { cancel: true } };
+  // what comes back, and how the sign-in problems screen then names the attempt
+  const refused = { 'an unverified address': [{ email_verified: false }, 'unverified', ''], 'a forged signature': [{ forged: true }, 'failed', 'signature'], 'an unsigned token': [{ alg: 'none' }, 'failed', 'signature'],
+    'a token for another app': [{ aud: 'someone-else' }, 'failed', 'audience'], 'a token from another issuer': [{ iss: 'https://evil.example' }, 'failed', 'issuer'], 'an expired token': [{ expired: true }, 'failed', 'expiry'],
+    'a replayed token (wrong nonce)': [{ nonce: 'stale' }, 'failed', 'nonce'], 'a token signed with an unknown key': [{ kid: 'nope' }, 'failed', 'signature'], 'a mismatched state': [{ state: 'forged-state' }, 'late', 'state'],
+    'a cancelled sign-in': [{ cancel: true }, 'cancelled', 'access_denied'] };
   for (const what in refused) {
-    const c = client();
-    const where = await google(c, Object.assign({ email: 'mallory@example.com' }, refused[what]));
+    const c = client(), [who, kind, detail] = refused[what];
+    const where = await google(c, Object.assign({ email: 'mallory@example.com' }, who));
     ok(where === '/login?s=error', what + ' should be refused, got ' + where);
+    const e = (await access('?limit=1')).events[0];
+    ok(e && e.kind === kind && e.detail === detail && e.email === null && e.device === 'Windows, Chrome', what + ' should be recorded as ' + kind + '/' + detail + ', got ' + JSON.stringify(e));
     ok((await c('GET', '/api/me')).status === 401 && (await c.join(CODE)).status === 400, what + ' leaves no session and no sign-up ticket');
   }
   // someone else's finished Google round trip cannot be pasted into another browser
   const victim = client();
   ok((await google(client(), { email: 'gina@example.com' }, victim)) === '/login?s=error' && (await victim('GET', '/api/me')).status === 401, 'a callback without the browser that started it is refused');
+  let top = (await access('?limit=1')).events[0];
+  ok(top.kind === 'late' && top.detail === 'no_cookie' && top.email === null, 'and is recorded as late, without a cookie: ' + JSON.stringify(top));
+  // a made-up or stale code is the visitor's side, not the server's; an error alongside a code is still a refusal
+  const handMade = async (params) => {
+    const c = client(), st = new URL((await c('GET', '/api/auth/google')).loc).searchParams.get('state');
+    const where = ((await c('GET', '/api/auth/google/callback?' + new URLSearchParams(Object.assign({ state: st }, params)))).loc || '').replace(BASE, '');
+    return { where, e: (await access('?limit=1')).events[0] };
+  };
+  let hm = await handMade({ code: 'junk' });
+  ok(hm.where === '/login?s=error' && hm.e.kind === 'late' && hm.e.detail === 'code', 'a junk code is refused and recorded as late/code, not as a server failure: ' + JSON.stringify(hm));
+  hm = await handMade({ code: 'junk', error: 'access_denied' });
+  ok(hm.where === '/login?s=error' && hm.e.kind === 'cancelled' && hm.e.detail === 'access_denied', 'an error with a code is refused as cancelled: ' + JSON.stringify(hm));
+  // went to Google and never came back (the tests count that after 3 seconds, not 10 minutes)
+  const newest = async () => (await access('?all=1&limit=1')).events[0];
+  const iphone = client(UA.iphone);
+  r = await iphone('GET', '/api/auth/google');
+  let first = await newest();
+  ok(r.status === 302 && first.kind === 'at_google' && first.device === 'iPhone, Safari' && first.inapp === false && first.email === null && first.via === 'google', 'leaving for Google is recorded: ' + JSON.stringify(first));
+  await iphone('GET', '/api/auth/google'); // a double tap
+  top = await newest();
+  ok(top.id !== first.id && top.kind === 'at_google' && !(await access('?all=1&limit=5')).events.some((e) => e.id === first.id), 'a double tap leaves one attempt, not two');
+  first = top;
+  await sleep(3500);
+  ok((await access('?all=1&limit=5')).events.find((e) => e.id === first.id).kind === 'no_return', 'not back in time: "did not come back"');
+  await sleep(3000); // well past the 5-second double-tap rule
+  await iphone('GET', '/api/auth/google');
+  let evs = (await access('?all=1&limit=5')).events;
+  ok((evs.find((e) => e.id === first.id) || {}).kind === 'retried' && evs[0].kind === 'at_google' && evs[0].id !== first.id, 'trying again from the same browser marks the first attempt as retried: ' + JSON.stringify(evs.slice(0, 2)));
+  await client(UA.webview)('GET', '/api/auth/google');
+  top = await newest();
+  ok(top.inapp === true && top.device === 'Android, Chrome', 'a browser inside another app is marked: ' + JSON.stringify(top));
+  await client(UA.curl)('GET', '/api/auth/google');
+  ok((await newest()).id === top.id, 'a script going to Google is not recorded');
+  for (let i = 0; i < 3; i++) await client()('GET', '/api/auth/google');
+  await sleep(3500);
+  acc = await access();
+  ok(acc.now.last_day.no_return >= 3 && acc.now.last_day.failed >= 3, 'attempts in the last 24 hours that never came back, and server-side failures, are counted: ' + JSON.stringify(acc.now.last_day));
+  require('fs').writeFileSync(OUT + 'access.json', JSON.stringify(await access('?limit=4'), null, 1));
+  // paging
+  const pA = await access('?all=1&limit=5'), pB = await access('?all=1&limit=5&before=' + pA.events[4].id);
+  ok(pA.events.length === 5 && pA.more === true && pB.events.length === 5 && pB.events.every((e) => Number(e.id) < Number(pA.events[4].id)), 'attempts come in pages, newest first');
+  ok((await access('?all=1&limit=500')).events.length <= 50 && (await access('?all=1&limit=0&before=x')).events.length === 20, 'page size is kept between 1 and 50; a bad "before" is ignored');
+  // in a real browser, Google refusing on its own page (as it does for an app still in "Testing")
+  {
+    const c = await b.newContext({ viewport: { width: 360, height: 740 } }), pg = await c.newPage(); pg.setDefaultTimeout(15000);
+    await setNext({ stuck: true });
+    await pg.goto(BASE + '/login'); await pg.click('#google'); await pg.waitForFunction(() => /Access blocked/.test(document.body.textContent));
+    top = await newest();
+    ok(top.kind === 'at_google' && top.device === 'Linux, Chrome', 'a browser stuck at Google shows as being there: ' + JSON.stringify(top));
+    await c.close(); await setNext({});
+  }
+  // ---- the sign-in problems screen, on a phone, in three languages ----
+  const ugo = client(); await ugo.dev('ugo@example.com'); await ugo.join(CODE);
+  await boss('PATCH', '/api/admin/users/' + (await boss('GET', '/api/admin/users')).data.users.find((u) => u.email === 'ugo@example.com').id, { status: 'blocked' });
+  {
+    const c = await b.newContext({ viewport: { width: 360, height: 740 } }), pa = await c.newPage(); pa.setDefaultTimeout(15000);
+    pa.on('pageerror', (e) => errs.push('access PAGEERR ' + e.message));
+    await pa.goto(BASE + '/login'); await pa.fill('#dev-email', 'boss@example.com'); await pa.click('#dev button'); await pa.waitForSelector('.home');
+    await pa.goto(BASE + '/#options'); await pa.click('#opt-access');
+    await pa.waitForSelector('.access .access-row[data-kind]');
+    const wide = () => pa.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    ok((await wide()) <= 0, '360px: the sign-in problems screen does not scroll sideways (' + await wide() + 'px)');
+    const text = await pa.textContent('.access');
+    ok(await pa.isVisible('#acc-lost') && await pa.isVisible('#acc-failed') && /Testing/.test(text) && await pa.$eval('.access-help', (d) => d.open) && /iPhone, Safari/.test(text) && /opened inside another app/.test(text), 'the screen shows both banners, opens the help, and shows devices');
+    ok(await pa.$eval('.access-help ul', (u) => getComputedStyle(u).listStyleType === 'disc'), 'the help list has bullets');
+    ok(await pa.isVisible('.access-row[data-email="ugo@example.com"]') && await pa.isVisible('.access-row[data-email="zoe@example.com"]'), 'blocked people are listed under "Right now"');
+    await pa.screenshot({ path: OUT + 'access-360.png', fullPage: true });
+    await pa.click('.access-row[data-email="ugo@example.com"] button');
+    await pa.waitForSelector('.access-row[data-email="ugo@example.com"]', { state: 'detached' });
+    ok((await ugo.dev('ugo@example.com')).data.status === 'active', 'unblocked from the sign-in problems screen');
+    await pa.click('#acc-all'); await pa.waitForSelector('#acc-all.primary');
+    ok(!!(await pa.$('.access-row[data-kind="in"]')) && !!(await pa.$('#acc-more')), '"Everyone" adds those who got in, a page at a time');
+    const shown = await pa.$$eval('.access-row[data-kind]', (x) => x.length);
+    await pa.route(/\/api\/admin\/access\?/, (rt) => rt.abort()); // the next page fails: a message and a button where the list ends
+    await pa.click('#acc-more'); await pa.waitForSelector('.acc-fail button');
+    await pa.unroute(/\/api\/admin\/access\?/); await pa.click('.acc-fail button');
+    await pa.waitForFunction((n) => document.querySelectorAll('.access-row[data-kind]').length > n, shown);
+    const loaded = await pa.$$eval('.access-row[data-kind]', (x) => x.length);
+    await pa.click('.access-help summary'); // closed by hand: stays closed through the language switch
+    // every new English string has a Russian and a Hebrew translation
+    const src = require('fs').readFileSync(require('path').join(__dirname, '../js/app.js'), 'utf8');
+    const part = src.slice(src.indexOf('/* ---------- sign-in problems'), src.indexOf('function optionsView'));
+    const str = (m) => JSON.parse('"' + m[1] + '"');
+    const keys = [...new Set([...part.matchAll(/\bt\("((?:[^"\\]|\\.)*)"/g)].map(str)
+      .concat(...[...part.matchAll(/\/\* i18n:start \*\/([\s\S]*?)\/\* i18n:end \*\//g)].map((x) => [...x[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(str).filter((s) => /[a-z]{3}/.test(s) && /^[A-Z]/.test(s))))
+      .concat(['Sign-in problems', 'Someone cannot get in? See sign-in problems']))];
+    ok(keys.length > 50, 'found the new strings: ' + keys.length);
+    for (const [code, script] of [['ru', /[А-Яа-я]{4}/], ['he', /[א-ת]{3}/]]) {
+      await pa.selectOption('#top-lang', code); await pa.waitForSelector('.access .access-row[data-kind]'); await pa.waitForTimeout(300);
+      ok(script.test(await pa.textContent('.access')) && (code !== 'he' || await pa.evaluate(() => document.documentElement.dir === 'rtl')), code + ': the sign-in problems screen is translated');
+      ok((await wide()) <= 0, '360px ' + code + ': the sign-in problems screen does not scroll sideways (' + await wide() + 'px)');
+      ok(await pa.isVisible('#acc-all.primary') && (await pa.$$eval('.access-row[data-kind]', (x) => x.length)) === loaded && !(await pa.$eval('.access-help', (d) => d.open)), code + ': the list, its length and the help block stay as they were');
+      const missing = await pa.evaluate((ks) => ks.filter((k) => ITALIANO.t(k) === k), keys);
+      ok(!missing.length, code + ': strings without a translation: ' + JSON.stringify(missing));
+      await pa.screenshot({ path: OUT + 'access-360-' + code + '.png', fullPage: true });
+    }
+    await pa.selectOption('#top-lang', 'en'); await pa.waitForSelector('.access .access-row[data-kind]');
+    // a failed switch of list: one note under the buttons, however often it fails, and "Try again" makes the same switch
+    await pa.route(/\/api\/admin\/access\?/, (rt) => rt.abort());
+    await pa.click('#acc-problems'); await pa.waitForSelector('.acc-fail button');
+    await pa.click('.acc-fail button'); await pa.waitForTimeout(500);
+    ok((await pa.$$('.acc-fail')).length === 1 && await pa.isVisible('#acc-all.primary'), 'a failed switch shows one note and leaves the list as it was');
+    await pa.unroute(/\/api\/admin\/access\?/); await pa.click('.acc-fail button');
+    await pa.waitForSelector('#acc-problems.primary');
+    ok(!(await pa.$('.acc-fail')), '"Try again" makes the switch that failed');
+    await c.close();
+  }
   r = await boss('GET', '/api/admin/users');
   ok(!r.data.users.some((u) => u.email === 'mallory@example.com'), 'refused sign-ins create no account');
   // and in the browser, from the button
@@ -436,6 +578,7 @@ function client() {
   ok(/Terms of use/.test(await legal.textContent('#title')) && /volunteer/.test(await legal.textContent('#body')), 'the sign-in page leads to the terms');
   await legal.click('#other'); await legal.waitForFunction(() => /Privacy/.test(document.title));
   ok(/Azure/.test(await legal.textContent('#body')) && (await legal.$$('#body h2')).length === 8, 'the privacy notice says where the voice goes');
+  ok(/short record of sign-in attempts for 30 days/.test(await legal.textContent('#body')) && /and the recent sign-in attempts/.test(await legal.textContent('#body')), 'the privacy notice tells of the sign-in record');
   await legal.click('#langs a[lang="he"]'); await legal.waitForFunction(() => document.documentElement.dir === 'rtl');
   ok(/פרטיות/.test(await legal.textContent('#title')), 'the notice can be read in Hebrew, right to left');
   await legal.goto(BASE + '/terms?lang=ru'); await legal.waitForSelector('#body h2');
@@ -527,5 +670,12 @@ function client() {
   await p.waitForFunction(() => /out of 100/.test((document.querySelector('.heard') || {}).textContent || ''));
   ok(!(await p.$('.speak-target .miss')) && !!(await p.$('.speak-target .hit')), 'every word is marked as said well');
   await p.screenshot({ path: OUT + 'speak-scored.png' });
+
+  // ---- a flood of trips to Google is counted, not stored, and a real sign-in still works and is recorded ----
+  for (let i = 0; i < 18; i++) await Promise.all(Array.from({ length: 25 }, () => client()('GET', '/api/auth/google'))); // 450, over the tests' cap of 400
+  ok((await access()).now.unrecorded > 0, 'past the cap, trips to Google are only counted: ' + JSON.stringify((await access()).now.unrecorded));
+  ok((await google(client(), { email: 'gina@example.com' })) === '/', 'after a flood a real sign-in still works');
+  top = (await access('?all=1&limit=1')).events[0];
+  ok(top.kind === 'in' && top.email === 'gina@example.com', 'and is recorded: ' + JSON.stringify(top));
   finish();
 })().catch((e) => finish(['CRASH ' + (e.stack || e)]));

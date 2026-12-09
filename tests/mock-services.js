@@ -23,6 +23,7 @@ http.createServer(async (req, res) => {
   if (url.pathname === "/seen") return json(res, 200, { seen });
   if (url.pathname === "/google/auth") {
     const q = url.searchParams;
+    if (next.stuck) { res.writeHead(200, { "Content-Type": "text/html" }); return res.end("<h1>Access blocked</h1>"); } // Google refuses on its own page and never sends them back
     if (next.cancel) { res.writeHead(302, { Location: q.get("redirect_uri") + "?error=access_denied&state=" + q.get("state") }); return res.end(); }
     const code = crypto.randomBytes(12).toString("hex");
     codes.set(code, { who: next, nonce: q.get("nonce"), client: q.get("client_id"), redirect: q.get("redirect_uri") });

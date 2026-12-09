@@ -46,3 +46,22 @@ CREATE TABLE IF NOT EXISTS speech_usage (
   stt_ms    BIGINT NOT NULL DEFAULT 0,
   PRIMARY KEY (user_id, day)
 );
+
+-- One row per sign-in attempt, so an admin can see why someone could not get in (server/src/events.js). Kept 30 days,
+-- at most 5,000 rows. No internet address and no raw user-agent. No CHECK on outcome: CREATE TABLE IF NOT EXISTS never
+-- changes an existing table, so a later column must be added with ALTER TABLE ... ADD COLUMN IF NOT EXISTS.
+CREATE TABLE IF NOT EXISTS signin_events (
+  id         BIGSERIAL PRIMARY KEY,
+  at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+  changed_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  via        TEXT NOT NULL,
+  outcome    TEXT NOT NULL DEFAULT 'started',
+  email      TEXT,
+  device     TEXT NOT NULL DEFAULT '',
+  inapp      BOOLEAN NOT NULL DEFAULT false,
+  detail     TEXT NOT NULL DEFAULT '',
+  tries      INT NOT NULL DEFAULT 0,
+  state_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS signin_events_state ON signin_events (state_hash) WHERE state_hash IS NOT NULL;
+CREATE INDEX IF NOT EXISTS signin_events_email ON signin_events (email);

@@ -40,6 +40,10 @@ You need an OAuth client. No Google API has to be enabled and nothing is billed.
 If Google shows "redirect_uri_mismatch", the URI in step 4 and `PUBLIC_URL` differ. If the course shows
 "Sign-in did not complete", `docker compose logs app` says which check failed.
 
+When someone cannot get in, an admin can look on the phone first: Options > **Sign-in problems** lists who is
+blocked, who is still to enter the invite code, and how each recent attempt ended (including "went to Google and did
+not come back", which is what the "Testing" status in step 3 looks like from the course's side).
+
 ## 2. Azure AI Speech: Italian voices and the speaking check
 
 One resource covers the voices, speech recognition and pronunciation scoring.

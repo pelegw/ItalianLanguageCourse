@@ -8,7 +8,8 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 - `js/i18n.js` — language packs; every English UI string goes through `I.t("...")` (the English text is the key).
 - `js/exercises.js` — question builders (`Q`, `Rounds`) and the round runner (`I.run`).
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
-- `js/app.js` — screens and hash router (`#a1-03`, `#a1-03-p1`, `#esame-a1`, `#review`, `#tutor`, `#listen`, `#speak`, `#options`).
+- `js/app.js` — screens and hash router (`#a1-03`, `#a1-03-p1`, `#esame-a1`, `#review`, `#tutor`, `#listen`, `#speak`, `#options`;
+  self-hosted admins also get `#people` and `#access`, "Sign-in problems").
 - `content/<level>.js` — one module per level; format and rules in `tools/SCHEMA.md`.
 - `content/lang/ru.js`, `content/lang/he.js` — Russian and Hebrew packs (interface and every lesson explanation).
   After changing English UI strings or course content, run `node tools/make-pack.js ru` and `… he` and translate
@@ -17,7 +18,9 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   stack: Google sign-in, invite code (only its SHA-512 is kept), per-learner progress. `Account` in `js/core.js` is
   its client side and is inert on the artifact (nginx marks its page with `<meta name="italiano-backend">`).
   `server/src/speech.js` is the Azure Speech side (voice with an on-disk cache, speaking check, daily limits per
-  learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `SETUP-CLOUD.md` lists the outside
+  learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `server/src/events.js` records sign-in
+  attempts (table `signin_events`, 30 days, a coarse device label, never an address, raw user-agent or token) for
+  `GET /api/admin/access`, which feeds `#access`; recording never blocks a sign-in. `SETUP-CLOUD.md` lists the outside
   services. To make all course audio ahead of time: `node tools/voice-list.js | docker compose exec -T app node
   src/prerecord.js` (the list comes from driving the real app; rerun after content changes). `nginx/default.conf.template` takes its rate limits from the environment.
 - `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling.
@@ -61,6 +64,13 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.
 - The Russian and Hebrew packs were translated by Claude without native-speaker review. Known unevenness in
   Hebrew: personal names are in Latin script in some units and Hebrew script in others.
+- Sign-in problems (`#access`): rows without an email are capped (120 per 10 minutes, 1,000 kept), so a steady
+  trickle of anonymous trips to Google can push out real "did not come back" rows (rows with an email are protected);
+  the "did not come back" banner can be set off by anyone who opens the sign-in link and never finishes (the
+  server-side one cannot), and both banners stay up to 24 hours after the cause is fixed; `joined` is inferred
+  from the account's creation time; until the invite-code hooks land, attempts carry no wrong-code count or detail.
+- `tools/.packwork/build.js` (local only) also rewrites unit translations from its stale `out/` files: after running it,
+  keep the committed units and take only `ui` from its result (done that way for the sign-in problems strings).
 - Self-hosted copy: accounts and sync exist; the tutor does not yet (planned: a proxy to
   the Anthropic API). Free speaking tasks get the transcript only after the learner stops, not live. The sign-in page is English only.
 

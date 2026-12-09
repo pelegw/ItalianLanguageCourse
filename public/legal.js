@@ -3,7 +3,7 @@
    changes (see server/src), change these texts and UPDATED with it. */
 (function () {
   "use strict";
-  const UPDATED = "2026-12-08";
+  const UPDATED = "2026-12-09";
   const DOCS = {
     en: {
       name: "English", updated: "Last updated: {date}", back: "Back to the course", privacy_link: "Privacy", terms_link: "Terms",
@@ -13,9 +13,10 @@
           "When you sign in with Google, the course receives and keeps your name, your email address and the identifier Google uses for your account. It never sees your Google password and asks Google for nothing else.",
           "It keeps your course progress (lessons done, exercise results, review schedule, settings), when your account was created and when you last used it.",
           "If the course voice is switched on, it keeps a daily count of how much voice and speaking check you used, so that no one can run up the bill.",
-          "Like any web server, it writes technical logs: internet address, time and the page requested."]],
+          "Like any web server, it writes technical logs: internet address, time and the page requested.",
+          "It keeps a short record of sign-in attempts for 30 days: the time, whether it worked or why not, the kind of device and browser (for example “iPhone, Safari”), and your email address once Google has confirmed it. This also applies if you try to sign in and are not let in. It is there so the people who run the course can help when someone cannot get in."]],
         ["Your voice", ["If the speaking check is switched on and you press the microphone button, your recording is sent through the course server to Microsoft Azure Speech, which returns the words it heard and a pronunciation score. The course server does not store the recording. If you prefer not to send your voice, use the “I can't speak right now” button or type instead."]],
-        ["What is not done", ["No advertising, no analytics, no tracking, and your data is not sold or handed to anyone for their own use. The people who run the course can see the list of learners (name, email, last visit) in order to manage access."]],
+        ["What is not done", ["No advertising, no analytics, no tracking, and your data is not sold or handed to anyone for their own use. The people who run the course can see the list of learners (name, email, last visit) and the recent sign-in attempts in order to manage access."]],
         ["Other services involved", [
           "Google: sign-in, and the fonts on these pages, which your browser loads from Google.",
           "Microsoft Azure Speech: the Italian voices and the speaking check, when switched on.",
@@ -45,9 +46,10 @@
           "Когда вы входите через Google, курс получает и хранит ваше имя, адрес электронной почты и идентификатор вашей учётной записи Google. Пароль от Google курс не видит и ничего больше у Google не запрашивает.",
           "Хранятся ваши успехи в курсе (пройденные уроки, результаты упражнений, расписание повторений, настройки), дата создания учётной записи и дата последнего посещения.",
           "Если включён голос курса, ведётся ежедневный счёт того, сколько озвучивания и проверки речи вы использовали, чтобы никто не мог чрезмерно увеличить расходы.",
-          "Как и любой веб-сервер, он ведёт технические журналы: интернет-адрес, время и запрошенная страница."]],
+          "Как и любой веб-сервер, он ведёт технические журналы: интернет-адрес, время и запрошенная страница.",
+          "В течение 30 дней хранится краткая запись о попытках входа: время, удалась ли попытка или почему нет, тип устройства и браузера (например, «iPhone, Safari») и ваш адрес электронной почты, когда Google его подтвердил. Это касается и случаев, когда вы пытаетесь войти, но вас не пускают. Запись нужна, чтобы те, кто ведёт курс, могли помочь, если кто-то не может войти."]],
         ["Ваш голос", ["Если включена проверка речи и вы нажимаете кнопку микрофона, запись передаётся через сервер курса в Microsoft Azure Speech, который возвращает распознанные слова и оценку произношения. Сервер курса запись не хранит. Если вы не хотите отправлять свой голос, нажмите кнопку «Сейчас не могу говорить» или печатайте."]],
-        ["Чего здесь нет", ["Нет рекламы, аналитики и отслеживания; ваши данные не продаются и не передаются никому для их собственных целей. Те, кто ведёт курс, видят список учащихся (имя, адрес почты, последнее посещение), чтобы управлять доступом."]],
+        ["Чего здесь нет", ["Нет рекламы, аналитики и отслеживания; ваши данные не продаются и не передаются никому для их собственных целей. Те, кто ведёт курс, видят список учащихся (имя, адрес почты, последнее посещение) и недавние попытки входа, чтобы управлять доступом."]],
         ["Какие ещё сервисы участвуют", [
           "Google: вход, а также шрифты на этих страницах, которые ваш браузер загружает с серверов Google.",
           "Microsoft Azure Speech: итальянские голоса и проверка речи, если они включены.",
@@ -77,9 +79,10 @@
           "כשאתם נכנסים עם Google, הקורס מקבל ושומר את שמכם, את כתובת הדוא״ל שלכם ואת המזהה ש־Google משתמשת בו לחשבון שלכם. הקורס אינו רואה את סיסמת Google שלכם ואינו מבקש מ־Google דבר נוסף.",
           "נשמרת ההתקדמות שלכם בקורס (שיעורים שהושלמו, תוצאות תרגילים, לוח החזרות, הגדרות), מועד יצירת החשבון ומועד השימוש האחרון.",
           "אם קול הקורס מופעל, נשמרת ספירה יומית של כמות ההקראה ובדיקת הדיבור שבהן השתמשתם, כדי שאף אחד לא יוכל לנפח את העלויות.",
-          "כמו כל שרת אינטרנט, הוא כותב יומנים טכניים: כתובת אינטרנט, שעה והדף שהתבקש."]],
+          "כמו כל שרת אינטרנט, הוא כותב יומנים טכניים: כתובת אינטרנט, שעה והדף שהתבקש.",
+          "נשמר רישום קצר של ניסיונות כניסה למשך 30 יום: השעה, אם הניסיון הצליח או למה לא, סוג המכשיר והדפדפן (למשל ״iPhone, Safari״), וכתובת הדוא״ל שלכם אחרי ש־Google אישרה אותה. זה חל גם אם אתם מנסים להיכנס ולא מקבלים גישה. הרישום קיים כדי שמפעילי הקורס יוכלו לעזור כשמישהו לא מצליח להיכנס."]],
         ["הקול שלכם", ["אם בדיקת הדיבור מופעלת ואתם לוחצים על כפתור המיקרופון, ההקלטה נשלחת דרך שרת הקורס אל Microsoft Azure Speech, שמחזיר את המילים שזוהו וציון הגייה. שרת הקורס אינו שומר את ההקלטה. אם אתם מעדיפים לא לשלוח את קולכם, השתמשו בכפתור ״אני לא יכול/ה לדבר עכשיו״ או הקלידו."]],
-        ["מה לא נעשה", ["אין פרסום, אין ניתוח שימוש ואין מעקב, והמידע שלכם אינו נמכר ואינו נמסר לאיש לשימושו. מפעילי הקורס רואים את רשימת הלומדים (שם, דוא״ל, ביקור אחרון) כדי לנהל את הגישה."]],
+        ["מה לא נעשה", ["אין פרסום, אין ניתוח שימוש ואין מעקב, והמידע שלכם אינו נמכר ואינו נמסר לאיש לשימושו. מפעילי הקורס רואים את רשימת הלומדים (שם, דוא״ל, ביקור אחרון) ואת ניסיונות הכניסה האחרונים כדי לנהל את הגישה."]],
         ["שירותים נוספים שמעורבים", [
           "Google: הכניסה, וכן הגופנים בדפים האלה, שהדפדפן שלכם טוען מ־Google.",
           "Microsoft Azure Speech: הקולות האיטלקיים ובדיקת הדיבור, כשהם מופעלים.",
