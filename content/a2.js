@@ -48,6 +48,7 @@ ITALIANO.register({
             ["essere: staying", "essere, stare, restare, rimanere", "sono rimasto/a"],
             ["essere: change", "nascere, morire, diventare", "sono nato/a"]
           ],
+          tcols: ["eie", "eii", "eii", "eii"],
           examples: [
             ["Ho visitato il duomo.", "I visited the cathedral."],
             ["Sono arrivato a Firenze alle dieci.", "I arrived in Florence at ten."],
@@ -64,6 +65,7 @@ ITALIANO.register({
             ["Marco e Luca / Marco e Giulia", "sono andati", "-i"],
             ["Giulia e Sara", "sono andate", "-e"]
           ],
+          tcols: "si-",
           examples: [
             ["Giulia è partita ieri.", "Giulia left yesterday."],
             ["I miei amici sono rimasti in albergo.", "My friends stayed at the hotel."],
@@ -93,6 +95,7 @@ ITALIANO.register({
             ["nascere", "nato", "born"],
             ["essere / stare", "stato", "been"]
           ],
+          tcols: "iie",
           examples: [
             ["Che cosa hai fatto sabato?", "What did you do on Saturday?"],
             ["Abbiamo preso il treno delle nove.", "We took the nine o'clock train."],
@@ -236,6 +239,7 @@ ITALIANO.register({
             ["voi", "vi alzate", "you (all) get up"],
             ["loro", "si alzano", "they get up"]
           ],
+          tcols: "sie",
           examples: [
             ["A che ora ti svegli?", "What time do you wake up?"],
             ["Mi lavo i denti dopo colazione.", "I brush my teeth after breakfast."],
@@ -250,6 +254,7 @@ ITALIANO.register({
             ["Vuoi riposarti?", "Ti vuoi riposare?", "Do you want to rest?"],
             ["Possiamo prepararci qui.", "Ci possiamo preparare qui.", "We can get ready here."]
           ],
+          tcols: "iie",
           examples: [
             ["Devo prepararmi in dieci minuti.", "I have to get ready in ten minutes."],
             ["Non vogliamo annoiarci.", "We don't want to get bored."],
@@ -267,6 +272,7 @@ ITALIANO.register({
             ["voi", "vi siete alzati / alzate", "you (all) got up"],
             ["loro", "si sono alzati / alzate", "they got up"]
           ],
+          tcols: "sie",
           examples: [
             ["Stamattina mi sono svegliata tardi.", "This morning I woke up late."],
             ["Marco si è fatto la barba.", "Marco shaved."],
@@ -409,6 +415,7 @@ ITALIANO.register({
             ["voi", "parlavate", "prendevate", "dormivate"],
             ["loro", "parlavano", "prendevano", "dormivano"]
           ],
+          tcols: "siii",
           examples: [
             ["Da piccolo abitavo in campagna.", "As a child I lived in the countryside."],
             ["Mia nonna cucinava sempre la domenica.", "My grandmother always cooked on Sundays."],
@@ -426,6 +433,7 @@ ITALIANO.register({
             ["voi", "eravate", "facevate", "bevevate / dicevate"],
             ["loro", "erano", "facevano", "bevevano / dicevano"]
           ],
+          tcols: "siii",
           examples: [
             ["Ero un bambino timido.", "I was a shy child."],
             ["Che cosa facevate dopo la scuola?", "What did you use to do after school?"],
@@ -441,6 +449,7 @@ ITALIANO.register({
             ["Age, time and weather", "Avevo sette anni. Faceva caldo.", "I was seven. It was hot."],
             ["Feelings and states", "Ero felice e non avevo paura.", "I was happy and I wasn't afraid."]
           ],
+          tcols: "eie",
           examples: [
             ["A scuola facevo sempre molte domande.", "At school I always used to ask lots of questions."],
             ["Mio padre lavorava anche il sabato.", "My father used to work on Saturdays too."],
@@ -580,6 +589,7 @@ ITALIANO.register({
             ["Imperfetto signals", "di solito, sempre, ogni giorno, mentre, da piccolo", "Di solito andavo a piedi."],
             ["Passato prossimo signals", "ieri, stamattina, una volta, all'improvviso, alla fine", "Ieri ho preso l'autobus."]
           ],
+          tcols: ["iei", "iei", "eii", "eii"],
           examples: [
             ["Era tardi e avevamo fame.", "It was late and we were hungry."],
             ["Sono scivolato e sono caduto.", "I slipped and fell."],
@@ -596,6 +606,7 @@ ITALIANO.register({
             ["all'improvviso + passato prossimo", "All'improvviso ha cominciato a piovere.", "Suddenly it started to rain."],
             ["mentre + imperfetto, imperfetto", "Mentre io studiavo, lui dormiva.", "While I was studying, he was sleeping."]
           ],
+          tcols: "iie",
           examples: [
             ["Mentre aspettavo l'autobus, ho incontrato Anna.", "While I was waiting for the bus, I met Anna."],
             ["Camminavamo in centro quando è arrivato il temporale.", "We were walking in the centre when the storm arrived."],
@@ -611,6 +622,7 @@ ITALIANO.register({
             ["a un certo punto", "at a certain point"],
             ["alla fine", "in the end"]
           ],
+          tcols: "ie",
           examples: [
             ["Prima ho chiamato Luca, poi sono uscita.", "First I called Luca, then I went out."],
             ["A un certo punto è andata via la luce.", "At a certain point the lights went out."],
@@ -755,6 +767,7 @@ ITALIANO.register({
             ["li", "them (masculine)", "I pantaloni? Li provo."],
             ["le", "them (feminine)", "Le scarpe? Le compro."]
           ],
+          tcols: "iei",
           examples: [
             ["Bella questa gonna! La provo subito.", "This skirt is nice! I'll try it on right away."],
             ["Dov'è la sciarpa? Non la trovo.", "Where is the scarf? I can't find it."],
@@ -771,6 +784,7 @@ ITALIANO.register({
             ["i pantaloni", "Li ho comprati.", "-i"],
             ["le scarpe", "Le ho comprate.", "-e"]
           ],
+          tcols: "ii-",
           examples: [
             ["Hai visto Anna? Sì, l'ho vista ieri.", "Have you seen Anna? Yes, I saw her yesterday."],
             ["I pantaloni li ho provati, ma sono stretti.", "I tried the trousers on, but they are tight."],
@@ -924,6 +938,7 @@ ITALIANO.register({
             ["vi", "to you (plural)", "Vi telefono stasera."],
             ["gli", "to them", "Gli spiego tutto."]
           ],
+          tcols: "iei",
           examples: [
             ["È il compleanno di Marco: gli regalo un libro.", "It's Marco's birthday: I'm giving him a book."],
             ["Ho visto Anna e le ho dato il regalo.", "I saw Anna and gave her the present."],
@@ -940,6 +955,7 @@ ITALIANO.register({
             ["Gli manca la sua città.", "Gli mancano gli amici.", "He misses..."],
             ["Mi sembra caro.", "Mi sembrano cari.", "It seems / they seem ... to me"]
           ],
+          tcols: "iie",
           examples: [
             ["Ti piacciono i fiori?", "Do you like flowers?"],
             ["Ci servono almeno cento euro.", "We need at least a hundred euros."],
@@ -956,6 +972,7 @@ ITALIANO.register({
             ["i regali", "Mi sono piaciuti.", "-i"],
             ["le canzoni", "Mi sono piaciute.", "-e"]
           ],
+          tcols: "si-",
           examples: [
             ["La festa mi è piaciuta molto.", "I really liked the party."],
             ["Vi è piaciuta la torta?", "Did you like the cake?"],
@@ -1098,6 +1115,7 @@ ITALIANO.register({
             ["voi", "parlerete", "prenderete", "partirete"],
             ["loro", "parleranno", "prenderanno", "partiranno"]
           ],
+          tcols: "siii",
           examples: [
             ["Prenoterò il volo stasera.", "I'll book the flight tonight."],
             ["Partiremo tra due settimane.", "We'll leave in two weeks."],
@@ -1123,6 +1141,7 @@ ITALIANO.register({
             ["rimanere", "rimarr-", "rimarrò"],
             ["bere", "berr-", "berrò"]
           ],
+          tcols: "i-i",
           examples: [
             ["Che cosa farai l'anno prossimo?", "What will you do next year?"],
             ["Verrai alla festa sabato?", "Will you come to the party on Saturday?"],
@@ -1139,6 +1158,7 @@ ITALIANO.register({
             ["quando + future", "Quando arriverò, ti chiamerò.", "When I arrive, I'll call you."],
             ["se + future", "Se avremo tempo, visiteremo Napoli.", "If we have time, we'll visit Naples."]
           ],
+          tcols: "eie",
           examples: [
             ["Se pioverà, non andremo al mare.", "If it rains, we won't go to the seaside."],
             ["Appena saprò qualcosa, ti scriverò.", "As soon as I know something, I'll write to you."],
@@ -1280,6 +1300,7 @@ ITALIANO.register({
             ["che + preposition", "before in, a, con...", "Costa meno in periferia che in centro."],
             ["(così) ... come", "as ... as", "Il mio quartiere è tranquillo come il tuo."]
           ],
+          tcols: ["eei", "eei", "iei", "eei", "iei"],
           examples: [
             ["Roma è più grande di Milano.", "Rome is bigger than Milan."],
             ["Questo appartamento è meno caro dell'altro.", "This flat is less expensive than the other one."],
@@ -1298,6 +1319,7 @@ ITALIANO.register({
             ["lungo", "lunghissimo", "very long"],
             ["bene (adverb)", "benissimo", "very well"]
           ],
+          tcols: ["iie", "iie", "iie", "iie", "iie", "mie"],
           examples: [
             ["È la piazza più bella d'Italia.", "It's the most beautiful square in Italy."],
             ["Questo è il quartiere meno caro della città.", "This is the least expensive neighbourhood in the city."],
@@ -1313,6 +1335,7 @@ ITALIANO.register({
             ["bene (adverb)", "meglio", "better"],
             ["male (adverb)", "peggio", "worse"]
           ],
+          tcols: ["mii", "mii", "mie", "mie"],
           examples: [
             ["Questa è la soluzione migliore.", "This is the best solution."],
             ["In questo ristorante mangiamo meglio che a casa.", "In this restaurant we eat better than at home."],
@@ -1461,6 +1484,7 @@ ITALIANO.register({
             ["stare", "sta' / stai!", "stiamo! / state!"],
             ["dire", "di'!", "diciamo! / dite!"]
           ],
+          tcols: "iii",
           examples: [
             ["Prendi questa medicina due volte al giorno.", "Take this medicine twice a day."],
             ["Bevete molta acqua!", "Drink plenty of water!"],
@@ -1476,6 +1500,7 @@ ITALIANO.register({
             ["noi", "Parliamo!", "Non parliamo!"],
             ["voi", "Parlate!", "Non parlate!"]
           ],
+          tcols: "sii",
           examples: [
             ["Non uscire con la febbre!", "Don't go out with a temperature!"],
             ["Paolo, non bere troppo caffè!", "Paolo, don't drink too much coffee!"],
@@ -1493,6 +1518,7 @@ ITALIANO.register({
             ["dire + mi", "Dimmi!", "Non dirmi!"],
             ["fare + mi", "Fammi vedere!", "Non farmi ridere!"]
           ],
+          tcols: "iii",
           examples: [
             ["Ecco lo sciroppo: prendilo dopo cena.", "Here is the syrup: take it after dinner."],
             ["Dimmi dove ti fa male.", "Tell me where it hurts."],
@@ -1635,6 +1661,7 @@ ITALIANO.register({
             ["Vuoi ancora pasta?", "No, grazie, non ne voglio più.", "No thanks, I don't want any more."],
             ["Hai comprato le uova?", "Sì, ne ho comprate sei.", "Yes, I bought six."]
           ],
+          tcols: "iie",
           examples: [
             ["Ne vorrei un chilo, per favore.", "I'd like a kilo (of them), please."],
             ["Di pane ne abbiamo ancora.", "We still have some bread."],
@@ -1650,6 +1677,7 @@ ITALIANO.register({
             ["Abiti a Roma?", "Sì, ci abito da dieci anni.", "Yes, I've lived there for ten years."],
             ["Vieni da Marta stasera?", "Sì, voglio andarci.", "Yes, I want to go (there)."]
           ],
+          tcols: "iie",
           examples: [
             ["A Napoli ci sono stata due volte.", "I've been to Naples twice."],
             ["Al mercato ci torno sabato.", "I'll come back to the market on Saturday."],
@@ -1667,6 +1695,7 @@ ITALIANO.register({
             ["voi", "state dicendo", "you (all) are saying"],
             ["loro", "stanno bevendo", "they are drinking"]
           ],
+          tcols: "sie",
           examples: [
             ["Che cosa stai facendo?", "What are you doing?"],
             ["Sto preparando la cena.", "I'm making dinner."],

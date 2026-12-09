@@ -31,6 +31,25 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
       if (!isS(g.h) || !isS(g.body)) p("grammar h/body");
       if (/<[a-z]/i.test(g.body)) p("html in grammar body");
       if (g.table && !g.table.every((r) => Array.isArray(r) && r.length >= 2 && r.length <= 4 && r.every((c) => typeof c === "string"))) p("grammar table");
+      if (g.table) {
+        // Every table says which cells are Italian (i; s = Italian, read together with the next cell), English explanation (e),
+        // mixed Italian + English annotation (m) or neither (-): one string for all rows or one per row. See tools/SCHEMA.md.
+        const spec = (ri) => (Array.isArray(g.tcols) ? g.tcols[ri] : g.tcols);
+        const ENG = /(?<![\p{L}-])(?:the|of|to|you|is|are|noun|verb|plural|singular|masculine|feminine|formal|informal|adjective|adverb|and|with|for|he|she|we|they|my|your|his|her|what|this|that|from|not|was|will|would|used|before|after)(?![\p{L}])/iu;
+        if (g.thead !== undefined && g.thead !== true) p("grammar thead must be true");
+        if (typeof g.tcols !== "string" && !(Array.isArray(g.tcols) && g.tcols.length === g.table.length)) p("grammar table needs tcols (a string, or one string per row)");
+        else g.table.forEach((r, ri) => {
+          const k = spec(ri), head = g.thead && ri === 0;
+          if (head && !Array.isArray(g.tcols)) return;   // a heading row is all English unless tcols says otherwise
+          if (typeof k !== "string" || k.length !== r.length || /[^iesm-]/.test(k)) return p("tcols " + JSON.stringify(k) + " does not fit row " + JSON.stringify(r));
+          r.forEach((c, j) => {
+            if ((k[j] === "i" || k[j] === "s") && ENG.test(c)) p("Italian cell has English words (wrong tcols?): " + c);
+            // cells with "+" are pattern labels that may mix both languages; "café" is English
+            if (k[j] === "e" && /[àèéìòùÀÈÉÌÒÙ]/.test(c.replace(/\([^)]*\)|"[^"]*"|“[^”]*”|'[^']*'/g, "")) && !c.includes("+") && !/\bcafé/.test(c)) p("English cell with Italian accents (wrong tcols?): " + c);
+            if (k[j] === "m") { if (!/ \(.+\)$/.test(c)) p("mixed cell must end in a bracketed annotation: " + c); else if (/[àèéìòùÀÈÉÌÒÙ]/.test(c.slice(c.indexOf(" (")))) p("annotation of mixed cell has Italian accents: " + c); }
+          });
+        });
+      }
       if (!Array.isArray(g.examples) || g.examples.length < 2 || !g.examples.every((e) => e.length === 2 && e.every(isS))) p("grammar examples");
     });
     if (!Array.isArray(u.phrases) || u.phrases.length < 8) p("phrases count");

@@ -43,6 +43,7 @@ ITALIANO.register({
             ["lui / lei", "è", "he is / she is"],
             ["Lei", "è", "you are (formal)"]
           ],
+          tcols: "sie",
           examples: [
             ["Io sono Emma.", "I am Emma."],
             ["Sei Luca?", "Are you Luca?"],
@@ -59,6 +60,7 @@ ITALIANO.register({
             ["(lui / lei) si chiama", "his / her name is"],
             ["(Lei) si chiama", "your name is (formal)"]
           ],
+          tcols: "ie",
           examples: [
             ["Mi chiamo Anna.", "My name is Anna."],
             ["Come ti chiami?", "What's your name? (informal)"],
@@ -203,6 +205,7 @@ ITALIANO.register({
             ["voi", "siete", "you (plural) are"],
             ["loro", "sono", "they are"]
           ],
+          tcols: "sie",
           examples: [
             ["Di dove sei? - Sono di Boston.", "Where are you from? - I'm from Boston."],
             ["Siamo inglesi.", "We are English."],
@@ -219,6 +222,7 @@ ITALIANO.register({
             ["inglese", "inglese", "inglesi", "inglesi"],
             ["francese", "francese", "francesi", "francesi"]
           ],
+          tcols: "iiii",
           examples: [
             ["Marco è italiano e Giulia è italiana.", "Marco is Italian and Giulia is Italian."],
             ["Tom e Kate sono americani.", "Tom and Kate are American."],
@@ -238,6 +242,7 @@ ITALIANO.register({
             ["15 quindici", "16 sedici", "17 diciassette"],
             ["18 diciotto", "19 diciannove", "20 venti"]
           ],
+          tcols: "iii",
           examples: [
             ["Tre paesi e tre lingue.", "Three countries and three languages."],
             ["Siamo quindici studenti.", "We are fifteen students."]
@@ -370,6 +375,7 @@ ITALIANO.register({
             ["caffè (m.)", "caffè", "coffee / coffees"],
             ["bar (m.)", "bar", "café / cafés"]
           ],
+          tcols: "iie",
           examples: [
             ["Due cappuccini, per favore.", "Two cappuccinos, please."],
             ["Tre birre e due panini.", "Three beers and two sandwiches."],
@@ -385,6 +391,7 @@ ITALIANO.register({
             ["una", "feminine before a consonant", "una birra, una signora"],
             ["un'", "feminine before a vowel", "un'acqua, un'amica"]
           ],
+          tcols: "iei",
           examples: [
             ["Vorrei un panino e una birra.", "I'd like a sandwich and a beer."],
             ["Un'acqua naturale, per favore.", "A still water, please."],
@@ -400,6 +407,7 @@ ITALIANO.register({
             ["80 ottanta", "90 novanta", "100 cento"],
             ["21 ventuno", "23 ventitré", "28 ventotto"]
           ],
+          tcols: "iii",
           examples: [
             ["Quanto costa un cappuccino?", "How much does a cappuccino cost?"],
             ["Costa un euro e cinquanta.", "It costs one euro fifty."],
@@ -535,6 +543,7 @@ ITALIANO.register({
             ["voi", "avete", "you (plural) have"],
             ["loro", "hanno", "they have"]
           ],
+          tcols: "sie",
           examples: [
             ["Ho una sorella.", "I have a sister."],
             ["Hai un cane?", "Do you have a dog?"],
@@ -562,6 +571,7 @@ ITALIANO.register({
             ["il vostro / la vostra", "i vostri / le vostre", "your (plural)"],
             ["il loro / la loro", "i loro / le loro", "their"]
           ],
+          tcols: "iie",
           examples: [
             ["Mio padre si chiama Paolo.", "My father's name is Paolo."],
             ["La mia famiglia è di Napoli.", "My family is from Naples."],
@@ -699,6 +709,7 @@ ITALIANO.register({
             ["voi", "lavorate", "you (plural) work"],
             ["loro", "lavorano", "they work"]
           ],
+          tcols: "sie",
           examples: [
             ["Dove abiti? - Abito a Milano.", "Where do you live? - I live in Milan."],
             ["Giulia lavora in un ufficio.", "Giulia works in an office."],
@@ -718,6 +729,7 @@ ITALIANO.register({
             ["Sono le sette meno un quarto.", "It's a quarter to seven."],
             ["È mezzogiorno.", "It's noon."]
           ],
+          tcols: "ie",
           examples: [
             ["Che ore sono? - Sono le dieci.", "What time is it? - It's ten o'clock."],
             ["A che ora cominci? - Alle nove.", "What time do you start? - At nine."],
@@ -860,6 +872,7 @@ ITALIANO.register({
             ["la", "le", "la piazza, le piazze"],
             ["l' (feminine)", "le", "l'amica, le amiche"]
           ],
+          tcols: ["iii", "iii", "mii", "iii", "mii"],
           examples: [
             ["Il museo è in piazza.", "The museum is in the square."],
             ["Gli alberghi in centro sono belli.", "The hotels in the centre are beautiful."],
@@ -876,6 +889,7 @@ ITALIANO.register({
             ["non c'è", "there isn't", "Non c'è un museo."],
             ["non ci sono", "there aren't", "Non ci sono ristoranti."]
           ],
+          tcols: "iei",
           examples: [
             ["C'è una farmacia qui vicino?", "Is there a pharmacy near here?"],
             ["In centro ci sono due musei.", "In the centre there are two museums."],
@@ -891,6 +905,7 @@ ITALIANO.register({
             ["a + some places", "a casa, a scuola", "at home, at school"],
             ["in + many places", "in centro, in banca, in ufficio", "in the centre, at the bank, at the office"]
           ],
+          tcols: "eie",
           examples: [
             ["Abito a Bologna, in Italia.", "I live in Bologna, in Italy."],
             ["Oggi lavoro a casa.", "Today I'm working at home."],
@@ -1028,6 +1043,7 @@ ITALIANO.register({
             ["voi", "prendete", "dormite"],
             ["loro", "prendono", "dormono"]
           ],
+          tcols: "sii",
           examples: [
             ["Che cosa prendi? - Prendo il pesce.", "What are you having? - I'll have the fish."],
             ["Leggiamo il menù.", "We are reading the menu."],
@@ -1046,6 +1062,7 @@ ITALIANO.register({
             ["voi", "finite", "you (plural) finish"],
             ["loro", "finiscono", "they finish"]
           ],
+          tcols: "sie",
           examples: [
             ["Scusi, non capisco.", "Sorry, I don't understand."],
             ["Preferisci la carne o il pesce?", "Do you prefer meat or fish?"],
@@ -1061,6 +1078,7 @@ ITALIANO.register({
             ["ti piace / ti piacciono", "you like (informal)", "Ti piace la pasta?"],
             ["Le piace / Le piacciono", "you like (formal)", "Le piace il vino?"]
           ],
+          tcols: "iei",
           examples: [
             ["Mi piace molto la pasta.", "I like pasta a lot."],
             ["Non mi piacciono i dolci.", "I don't like desserts."],
@@ -1195,6 +1213,7 @@ ITALIANO.register({
             ["voi", "andate", "fate"],
             ["loro", "vanno", "fanno"]
           ],
+          tcols: "sii",
           examples: [
             ["Dove vai? - Vado in palestra.", "Where are you going? - I'm going to the gym."],
             ["Che cosa fate stasera?", "What are you (plural) doing this evening?"],
@@ -1213,6 +1232,7 @@ ITALIANO.register({
             ["voi", "uscite", "venite", "state"],
             ["loro", "escono", "vengono", "stanno"]
           ],
+          tcols: "siii",
           examples: [
             ["Esci stasera?", "Are you going out tonight?"],
             ["Vengo con voi!", "I'm coming with you!"],
@@ -1230,6 +1250,7 @@ ITALIANO.register({
             ["raramente", "rarely"],
             ["non ... mai", "never"]
           ],
+          tcols: "ie",
           examples: [
             ["Il lunedì vado sempre in palestra.", "On Mondays I always go to the gym."],
             ["Usciamo spesso il venerdì sera.", "We often go out on Friday evenings."],
@@ -1367,6 +1388,7 @@ ITALIANO.register({
             ["la giacca", "quella giacca", "quelle giacche"],
             ["l'amica", "quell'amica", "quelle amiche"]
           ],
+          tcols: "iii",
           examples: [
             ["Questa maglietta è molto bella.", "This T-shirt is very nice."],
             ["Preferisco quei pantaloni neri.", "I prefer those black trousers."],
@@ -1381,6 +1403,7 @@ ITALIANO.register({
             ["Quanto costa ...?", "one thing", "Quanto costa questa giacca?"],
             ["Quanto costano ...?", "more than one thing", "Quanto costano queste scarpe?"]
           ],
+          tcols: "iei",
           examples: [
             ["Quanto costa quella maglietta?", "How much does that T-shirt cost?"],
             ["Quanto costano i pomodori?", "How much do the tomatoes cost?"],
@@ -1399,6 +1422,7 @@ ITALIANO.register({
             ["di + gli", "degli", "degli amici"],
             ["di + le", "delle", "delle mele"]
           ],
+          tcols: "iii",
           examples: [
             ["Vorrei del formaggio e delle mele.", "I'd like some cheese and some apples."],
             ["Compriamo dell'acqua?", "Shall we buy some water?"],
@@ -1536,6 +1560,7 @@ ITALIANO.register({
             ["in", "nel, nello, nell', nella", "nei, negli, nelle"],
             ["su", "sul, sullo, sull', sulla", "sui, sugli, sulle"]
           ],
+          tcols: "iii",
           examples: [
             ["Il gatto dorme sul divano.", "The cat sleeps on the sofa."],
             ["I vestiti sono nell'armadio.", "The clothes are in the wardrobe."],
@@ -1556,6 +1581,7 @@ ITALIANO.register({
             ["vicino a", "near", "vicino alla stazione"],
             ["tra", "between", "tra la porta e la finestra"]
           ],
+          tcols: "iei",
           examples: [
             ["Il bagno è accanto alla camera.", "The bathroom is next to the bedroom."],
             ["Le scarpe sono sotto il letto.", "The shoes are under the bed."],
@@ -1702,6 +1728,7 @@ ITALIANO.register({
             ["voi", "dovete", "potete", "volete"],
             ["loro", "devono", "possono", "vogliono"]
           ],
+          tcols: "siii",
           examples: [
             ["Vuoi venire al cinema stasera?", "Do you want to come to the cinema tonight?"],
             ["Mi dispiace, non posso: devo studiare.", "I'm sorry, I can't: I have to study."],
@@ -1718,6 +1745,7 @@ ITALIANO.register({
             ["luglio", "agosto", "settembre"],
             ["ottobre", "novembre", "dicembre"]
           ],
+          tcols: "iii",
           examples: [
             ["Che giorno è oggi? - È il tre ottobre.", "What's the date today? - It's the third of October."],
             ["Il mio compleanno è il dodici marzo.", "My birthday is on the twelfth of March."],
@@ -1738,6 +1766,7 @@ ITALIANO.register({
             ["Piove.", "It's raining."],
             ["Nevica.", "It's snowing."]
           ],
+          tcols: "ie",
           examples: [
             ["Che tempo fa a Roma?", "What's the weather like in Rome?"],
             ["Oggi fa freddo e piove.", "Today it's cold and it's raining."],
@@ -1873,6 +1902,7 @@ ITALIANO.register({
             ["voi", "avete mangiato", "you (plural) ate"],
             ["loro", "hanno mangiato", "they ate"]
           ],
+          tcols: "sie",
           examples: [
             ["Ieri ho studiato molto.", "Yesterday I studied a lot."],
             ["Hai dormito bene?", "Did you sleep well?"],
@@ -1891,6 +1921,7 @@ ITALIANO.register({
             ["voi", "siete andati / andate", "you (plural) went"],
             ["loro", "sono andati / andate", "they went"]
           ],
+          tcols: "sie",
           examples: [
             ["Ieri sono andato al cinema.", "Yesterday I went to the cinema. (a man speaking)"],
             ["Giulia è tornata a casa tardi.", "Giulia got home late."],
@@ -1907,6 +1938,7 @@ ITALIANO.register({
             ["prendere", "preso", "Ho preso il treno."],
             ["essere", "stato / stata", "Sono stata a Milano."]
           ],
+          tcols: "iii",
           examples: [
             ["Che cosa hai fatto ieri?", "What did you do yesterday?"],
             ["Ieri sera abbiamo visto un bel film.", "Last night we saw a good film."],

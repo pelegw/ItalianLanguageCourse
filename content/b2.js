@@ -47,6 +47,7 @@ ITALIANO.register({
             ["che voi", "abbiate capito", "siate partiti/e"],
             ["che loro", "abbiano capito", "siano partiti/e"]
           ],
+          tcols: "sii",
           examples: [
             ["Spero che non ti sia offesa.", "I hope you (f.) didn't take offence."],
             ["È possibile che abbiano cambiato idea.", "It's possible they have changed their minds."],
@@ -64,6 +65,7 @@ ITALIANO.register({
             ["che voi", "aveste capito", "foste partiti/e"],
             ["che loro", "avessero capito", "fossero partiti/e"]
           ],
+          tcols: "sii",
           examples: [
             ["Non sapevo che vi foste già conosciuti.", "I didn't know you had already met."],
             ["Pensavamo che avessero prenotato loro.", "We thought they had booked."],
@@ -81,6 +83,8 @@ ITALIANO.register({
             ["past: Pensavo che", "earlier", "congiuntivo trapassato", "Pensavo che fosse uscito."],
             ["conditional: Vorrei che", "same time / later", "congiuntivo imperfetto", "Vorrei che venisse anche lui."]
           ],
+          thead: true,
+          tcols: "eeii",
           examples: [
             ["Credo che abbia ragione lei.", "I think she is right."],
             ["Credevo che avesse ragione lei.", "I thought she was right."],
@@ -217,6 +221,7 @@ ITALIANO.register({
             ["voi", "avreste fatto", "sareste andati/e"],
             ["loro", "avrebbero fatto", "sarebbero andati/e"]
           ],
+          tcols: "sii",
           examples: [
             ["Al posto tuo avrei fatto lo stesso.", "In your place I would have done the same."],
             ["Avresti potuto avvisarmi!", "You could have warned me!"],
@@ -233,6 +238,8 @@ ITALIANO.register({
             ["permanent condition, past result", "congiuntivo imperfetto", "condizionale passato", "Se fossi più coraggioso, le avrei parlato."],
             ["colloquial", "imperfetto", "imperfetto", "Se lo sapevo, venivo."]
           ],
+          thead: true,
+          tcols: "eiii",
           examples: [
             ["Se me l'avessi chiesto, ti avrei aiutato.", "If you had asked me, I would have helped you."],
             ["Se non fossimo partiti in ritardo, non avremmo perso il traghetto.", "If we hadn't left late, we wouldn't have missed the ferry."],
@@ -248,6 +255,7 @@ ITALIANO.register({
             ["Penso che ce la farà.", "I think she will make it."],
             ["Pensavo che ce l'avrebbe fatta.", "I thought she would make it."]
           ],
+          tcols: "ie",
           examples: [
             ["Mi aveva promesso che sarebbe tornata presto.", "She had promised me she would be back soon."],
             ["Sapevo che prima o poi avresti capito.", "I knew that sooner or later you would understand."],
@@ -386,6 +394,7 @@ ITALIANO.register({
             ["voi", "parlaste", "credeste", "dormiste"],
             ["loro", "parlarono", "crederono / credettero", "dormirono"]
           ],
+          tcols: ["iiii", "siii", "siii", "siii", "siii", "siii", "siii"],
           examples: [
             ["Garibaldi partì da Quarto con mille volontari.", "Garibaldi set out from Quarto with a thousand volunteers."],
             ["I Medici governarono Firenze per quasi tre secoli.", "The Medici ruled Florence for almost three centuries."],
@@ -416,6 +425,8 @@ ITALIANO.register({
             ["rispondere", "risposi", "rispose", "risposero"],
             ["rimanere", "rimasi", "rimase", "rimasero"]
           ],
+          thead: true,
+          tcols: ["eiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii", "iiii"],
           examples: [
             ["Leonardo nacque a Vinci nel 1452 e visse a lungo a Milano.", "Leonardo was born in Vinci in 1452 and lived in Milan for a long time."],
             ["Il re chiese chi fosse lo straniero, ma nessuno rispose.", "The king asked who the stranger was, but nobody answered."],
@@ -432,6 +443,8 @@ ITALIANO.register({
             ["trapassato prossimo", "what had happened before", "Qualcuno aveva spento tutte le luci."],
             ["trapassato remoto", "literary: as soon as he had...", "Appena ebbe letto la lettera, partì."]
           ],
+          thead: true,
+          tcols: "iei",
           examples: [
             ["C'era una volta un re che aveva tre figlie.", "Once upon a time there was a king who had three daughters."],
             ["Mentre il lupo dormiva, la bambina aprì la porta e scappò.", "While the wolf was sleeping, the little girl opened the door and ran away."],
@@ -569,6 +582,8 @@ ITALIANO.register({
             ["congiuntivo presente", "congiuntivo imperfetto", "«Credo che sia tardi.» → Ha detto che credeva che fosse tardi."],
             ["imperativo", "di + infinito", "«Aspettami!» → Mi ha detto di aspettarlo."]
           ],
+          thead: true,
+          tcols: ["eee", "iii", "iii", "iei", "iii", "iii", "iii"],
           examples: [
             ["Ha detto che non aveva tempo e che mi avrebbe richiamato.", "He said he didn't have time and that he would call me back."],
             ["Hanno spiegato che avevano perso l'aereo.", "They explained that they had missed their plane."],
@@ -592,6 +607,8 @@ ITALIANO.register({
             ["qui, qua", "lì, là"],
             ["questo", "quello"]
           ],
+          thead: true,
+          tcols: "ii",
           examples: [
             ["«Parto domani con mio fratello.» → Disse che partiva il giorno dopo con suo fratello.", "'I'm leaving tomorrow with my brother.' → He said he was leaving the next day with his brother."],
             ["«Abito qui da due anni.» → Mi spiegò che abitava lì da due anni.", "'I've lived here for two years.' → She explained to me that she had lived there for two years."],
@@ -608,6 +625,7 @@ ITALIANO.register({
             ["«Siediti!»", "Mi ha detto di sedermi."],
             ["«Non dirlo a nessuno!»", "Mi ha pregato di non dirlo a nessuno."]
           ],
+          tcols: "ii",
           examples: [
             ["La giornalista gli domandò perché avesse lasciato la politica.", "The journalist asked him why he had left politics."],
             ["Il medico mi ha consigliato di riposare qualche giorno.", "The doctor advised me to rest for a few days."],
@@ -745,6 +763,8 @@ ITALIANO.register({
             ["gerundio passato", "Essendo arrivata tardi, ha perso l'inizio.", "with essere the participle agrees"],
             ["pur + gerundio", "Pur studiando molto, non supera l'esame.", "although he studies a lot"]
           ],
+          thead: true,
+          tcols: "iie",
           examples: [
             ["Volendo, potremmo partire anche stasera.", "If we wanted to, we could even leave tonight."],
             ["Non avendo ricevuto risposta, ho scritto di nuovo.", "Not having received a reply, I wrote again."],
@@ -763,6 +783,8 @@ ITALIANO.register({
             ["senza + infinito passato", "Ha firmato senza aver letto nulla.", "He signed without having read anything."],
             ["per + infinito passato", "Grazie per essere venuti.", "Thank you for coming."]
           ],
+          thead: true,
+          tcols: "iie",
           examples: [
             ["Dopo essersi laureata, ha lavorato due anni all'estero.", "After graduating, she worked abroad for two years."],
             ["Mi scuso per non aver risposto prima.", "I apologise for not having replied sooner."],
@@ -778,6 +800,7 @@ ITALIANO.register({
             ["Arrivata in ufficio, ha acceso il computer.", "= Dopo essere arrivata in ufficio"],
             ["Una volta presa la decisione, non cambia idea.", "= Once the decision has been made"]
           ],
+          tcols: ["ii", "ii", "ii", "ie"],
           examples: [
             ["Chiusa la porta, si sedette e cominciò a leggere.", "Having closed the door, he sat down and began to read."],
             ["Passati i primi mesi, tutto è diventato più facile.", "Once the first few months had passed, everything became easier."],
@@ -917,6 +940,8 @@ ITALIANO.register({
             ["anziché + infinito", "rather than, instead of", "Anziché protestare, proponi qualcosa."],
             ["d'altra parte / d'altro canto", "on the other hand", "È rischioso; d'altra parte non abbiamo scelta."]
           ],
+          thead: true,
+          tcols: "iei",
           examples: [
             ["Penso, dunque sono.", "I think, therefore I am."],
             ["Tutti lo criticano, eppure continuano a votarlo.", "Everyone criticises him, and yet they keep voting for him."],
@@ -935,6 +960,8 @@ ITALIANO.register({
             ["affinché", "so that", "Lo ripeto affinché sia chiaro a tutti."],
             ["senza che", "without (someone doing)", "È uscito senza che nessuno se ne accorgesse."]
           ],
+          thead: true,
+          tcols: "iei",
           examples: [
             ["Benché avesse ragione, nessuno gli ha dato retta.", "Although he was right, nobody paid any attention to him."],
             ["Accetto l'incarico, a patto che mi diate carta bianca.", "I accept the job, provided you give me a free hand."],
@@ -951,6 +978,7 @@ ITALIANO.register({
             ["Objecting", "tuttavia, eppure, d'altra parte, resta il fatto che"],
             ["Concluding", "in conclusione, in fin dei conti, pertanto"]
           ],
+          tcols: "ei",
           examples: [
             ["Innanzitutto, bisogna distinguere i fatti dalle opinioni.", "First of all, we need to distinguish facts from opinions."],
             ["È vero che costa di più; resta il fatto che dura il doppio.", "It is true that it costs more; the fact remains that it lasts twice as long."],
@@ -1087,6 +1115,7 @@ ITALIANO.register({
             ["Mi sono fatto fare un preventivo.", "I got a quote done (for myself)."],
             ["Fammi sapere! / Fammelo vedere!", "Let me know! / Show it to me!"]
           ],
+          tcols: "ie",
           examples: [
             ["Questo film mi ha fatto piangere.", "This film made me cry."],
             ["Devo farmi rinnovare il passaporto.", "I need to get my passport renewed."],
@@ -1103,6 +1132,7 @@ ITALIANO.register({
             ["Mi sono lasciato convincere.", "I let myself be talked into it."],
             ["Lascia che ti aiuti.", "Let me help you."]
           ],
+          tcols: "ie",
           examples: [
             ["Non lo lasciano mai parlare.", "They never let him speak."],
             ["Lasciatemi pensare un attimo.", "Let me think for a moment."],
@@ -1125,6 +1155,8 @@ ITALIANO.register({
             ["smetterla", "to cut it out", "la smetto", "l'ho smessa"],
             ["avercela con", "to be angry with", "ce l'ho con te", "ce l'ho avuta con te"]
           ],
+          thead: true,
+          tcols: ["eeei", "ieii", "ieii", "ieii", "ieii", "ieii", "ieii", "ieii", "ieii", "ieii", "ieii"],
           examples: [
             ["Alla fine ce l'abbiamo fatta!", "We made it in the end!"],
             ["Se n'è andata senza dire niente.", "She left without saying anything."],
@@ -1266,6 +1298,8 @@ ITALIANO.register({
             ["quando arriva il pacco", "alla consegna del pacco", "nominal style"],
             ["dopo che avremo controllato", "previa verifica", "nominal style"]
           ],
+          thead: true,
+          tcols: "iie",
           examples: [
             ["Gentile Dottoressa Conti, Le scrivo in merito al Suo annuncio.", "Dear Dr Conti, I am writing regarding your advertisement."],
             ["Il rimborso verrà effettuato al ricevimento della merce.", "The refund will be made on receipt of the goods."],
@@ -1284,6 +1318,8 @@ ITALIANO.register({
             ["Se ha domande, mi chiami.", "Qualora avesse domande, non esiti a contattarmi."],
             ["Mi risponda presto.", "La prego di rispondermi al più presto."]
           ],
+          thead: true,
+          tcols: "ii",
           examples: [
             ["Le sarei grata se potesse fissarmi un appuntamento.", "I would be grateful if you could arrange an appointment for me."],
             ["Le dispiacerebbe ripetere il Suo nome?", "Would you mind repeating your name?"],
@@ -1305,6 +1341,8 @@ ITALIANO.register({
             ["Tra il dire e il fare c'è di mezzo il mare.", "Between saying and doing lies the sea.", "Easier said than done."],
             ["Non tutto il male viene per nuocere.", "Not every ill comes to do harm.", "Every cloud has a silver lining."]
           ],
+          thead: true,
+          tcols: "iee",
           examples: [
             ["Domani ho il colloquio. - In bocca al lupo! - Crepi!", "I have my interview tomorrow. - Good luck! - Thanks!"],
             ["Quella borsa costa un occhio della testa.", "That bag costs a fortune."],
@@ -1441,6 +1479,8 @@ ITALIANO.register({
             ["Non parlo mai di politica.", "Di politica non ne parlo mai.", "Non ne parlo mai, di politica."],
             ["Vado spesso a Roma.", "A Roma ci vado spesso.", "Ci vado spesso, a Roma."]
           ],
+          thead: true,
+          tcols: "iii",
           examples: [
             ["Quell'articolo l'ho letto due volte.", "That article I've read twice."],
             ["Le notizie le ascolto alla radio.", "I listen to the news on the radio."],
@@ -1459,6 +1499,8 @@ ITALIANO.register({
             ["Non lo guardo per questo.", "È per questo che non lo guardo."],
             ["Chi ha telefonato?", "Chi è che ha telefonato?"]
           ],
+          thead: true,
+          tcols: "ii",
           examples: [
             ["È lui che l'ha detto, non io.", "He is the one who said it, not me."],
             ["Sono stati i lettori a segnalare l'errore.", "It was the readers who pointed out the mistake."],
@@ -1481,6 +1523,8 @@ ITALIANO.register({
             ["pensarne", "to have an opinion of it", "Che ne pensi?"],
             ["approfittarne", "to take advantage of it", "Ne approfitto per salutarti."]
           ],
+          thead: true,
+          tcols: "iei",
           examples: [
             ["Io con questa storia non c'entro niente.", "I have nothing to do with this business."],
             ["Del telefono non riesco a fare a meno.", "I can't do without my phone."],
@@ -1619,6 +1663,8 @@ ITALIANO.register({
             ["da", "dipendere, difendersi, guarire", "Dipende dal tempo."],
             ["con", "sposarsi, congratularsi, arrabbiarsi, prendersela", "Si è sposata con un collega."]
           ],
+          thead: true,
+          tcols: "iii",
           examples: [
             ["Ho provato a chiamarlo, ma non sono riuscito a parlargli.", "I tried to call him, but I didn't manage to speak to him."],
             ["Ha deciso di smettere di lavorare il sabato.", "She has decided to stop working on Saturdays."],
@@ -1641,6 +1687,8 @@ ITALIANO.register({
             ["stufo / stanco di", "fed up with / tired of", "Sono stufo di aspettare."],
             ["diverso da", "different from", "È diverso dagli altri."]
           ],
+          thead: true,
+          tcols: "iei",
           examples: [
             ["Non sono abituato a parlare in pubblico.", "I'm not used to speaking in public."],
             ["È una persona capace di ascoltare.", "She is someone who is capable of listening."],
@@ -1658,6 +1706,8 @@ ITALIANO.register({
             ["ovunque / dovunque", "wherever", "Ovunque tu vada, ti seguirò."],
             ["comunque", "however, no matter how", "Comunque vada, sarà un successo."]
           ],
+          thead: true,
+          tcols: "iei",
           examples: [
             ["Chiunque abbia bisogno di aiuto può rivolgersi a noi.", "Whoever needs help can come to us."],
             ["Qualunque cosa dicesse, nessuno gli credeva.", "Whatever he said, nobody believed him."],

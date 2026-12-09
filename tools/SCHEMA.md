@@ -32,9 +32,25 @@ UNIT:
       h: "Essere: io, tu, lui/lei",          // English heading
       body: "Plain-English explanation, 2-5 sentences. Use **bold** for Italian forms and *italics* for emphasis. No HTML. Separate paragraphs with \n\n.",
       table: [ ["io", "sono", "I am"], ["tu", "sei", "you are"] ],   // optional; rows of 2-4 cells
+      tcols: "sie",                   // required with `table`: which cells are Italian, English, ... (see below)
       examples: [ ["Io sono Marco.", "I am Marco."] ]                 // 2-4 pairs [it, en]
     }
   ],
+  // Grammar tables: `tcols` is one string for every row, or an array with one string per row. One letter per cell:
+  //   i  Italian, shown in serif and read aloud by the row's speaker button
+  //   s  Italian like i, but read together with the next cell (a subject: "io" + "sono" is spoken "io sono"); other cells
+  //      are joined with a pause. Put it on the subject column of conjugation tables.
+  //   e  English explanation, never spoken; language packs translate these cells and only these
+  //   m  mixed: Italian words then an English annotation in brackets ("bene (adverb)"): shown like e and translated by
+  //      packs, the voice reads only the part before " ("
+  //   -  neither (an ending like "-o", a stem like "sar-", "+ congiuntivo"): shown as is, not spoken, not translated
+  // A cell that mixes both languages in some other way ("a + city") is "e". An `i` cell is still not read if it holds a
+  // "+" formula or only a stem ("andr-"); in cells, "(m.)", brackets, "x/y", a leading "=" and a leading number ("0 zero")
+  // are cleaned for the voice. A row with nothing to read gets no button. `thead: true` makes row 0 a heading: never
+  // spoken, all "e" unless `tcols` is an array whose entry 0 says otherwise (Italian heading cells stay serif).
+  // Never guess a cell's language from its words: write it down here. validate.js rejects English words in i/s cells.
+  // Everything the voice is given (any text) goes through `ITALIANO.spoken` (js/core.js): " / ", " ... ", " - " and "→"
+  // become pauses; nothing else is touched.
   phrases: [                      // 8-10 complete, natural sentences [italian, english],
     ["Come ti chiami?", "What's your name?"],   // 3-9 words each, built from this unit's vocab+grammar.
   ],                              // Used for listening dictation, word-order and speaking drills.

@@ -56,6 +56,9 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   (marker `italiano.based.v1`), but a device that was in step long ago and saves before its first load finishes
   can still replace newer server progress. A change made during sign-out's own requests is kept in the browser
   (with the learner's email) until that learner signs in again or someone else does.
+- The recorded course audio was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
+  transcribed back by Azure and compared (that is how the spoken "barra", "punto" and English table cells were found;
+  `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.
 - The Russian and Hebrew packs were translated by Claude without native-speaker review. Known unevenness in
   Hebrew: personal names are in Latin script in some units and Hebrew script in others.
 - Self-hosted copy: accounts and sync exist; the tutor does not yet (planned: a proxy to

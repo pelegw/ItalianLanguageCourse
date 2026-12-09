@@ -20,6 +20,8 @@ for (const f of fs.readdirSync(path.join(root, "js"))) {
 }
 const blank = (x) => (Array.isArray(x) ? x.map(blank) : "");
 const en = (s) => "EN: " + s; // shown to the translator as a comment-like hint; replaced by the translation
+// Which cells of a table row are English (e) or mixed (m): the same rule as ITALIANO.cellKinds in js/core.js.
+const kinds = (g, ri) => { const n = g.table[ri].length, k = Array.isArray(g.tcols) ? g.tcols[ri] : g.tcols; return g.thead && ri === 0 && !(Array.isArray(g.tcols) && k && k.length === n) ? "e".repeat(n) : (typeof k === "string" && k.length === n ? k : "-".repeat(n)); };
 const qs = (list) => (list || []).map((q) => ({ q: en(q.q), options: q.options.map(en) }));
 const units = {}, lv = {};
 for (const L in levels) {
@@ -28,7 +30,7 @@ for (const L in levels) {
     units[u.id] = {
       subtitle: en(u.subtitle), goals: u.goals.map(en),
       vocab: u.vocab.map((v) => [en(v[1]), en(v[3])]),
-      grammar: u.grammar.map((g) => ({ h: en(g.h), body: en(g.body), table: g.table || undefined, examples: g.examples.map((e) => en(e[1])) })),
+      grammar: u.grammar.map((g) => ({ h: en(g.h), body: en(g.body), table: g.table ? g.table.map((r, ri) => { const k = kinds(g, ri); return r.map((c, j) => (k[j] === "e" || k[j] === "m" ? en(c) : c)); }) : undefined, examples: g.examples.map((e) => en(e[1])) })),
       phrases: u.phrases.map((p) => en(p[1])),
       dialogue: { setting: en(u.dialogue.setting), lines: u.dialogue.lines.map((l) => en(l[2])), questions: qs(u.dialogue.questions) },
       drills: u.drills.map((d) => en(d.en)),

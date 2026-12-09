@@ -8009,17 +8009,17 @@ ITALIANO.addLanguage({
       [
        "volere",
        "vorr-",
-       "vorrei (я хотел бы)"
+       "vorrei"
       ],
       [
        "potere",
        "potr-",
-       "potrei (я мог бы)"
+       "potrei"
       ],
       [
        "dovere",
        "dovr-",
-       "dovrei (мне следовало бы)"
+       "dovrei"
       ],
       [
        "andare",

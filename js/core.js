@@ -30,6 +30,54 @@
     if (attrs && attrs.dir === "auto" && el.textContent) el.setAttribute("dir", dirOf(el.textContent));
     return el;
   }
+  /* Grammar tables: which cells of row `ri` are Italian ("i", or "s": Italian and read together with the next cell; serif,
+     spoken), English explanation ("e"), mixed ("m": English annotation after Italian words, translated like "e", the
+     voice reads the part before " ("), or neither ("-", shown as is). Set by `tcols` / `thead` (tools/SCHEMA.md).
+     A heading row (`thead`) is never spoken; its cells are "e" unless `tcols` is an array that says otherwise. */
+  const cellKinds = (g, ri) => {
+    const n = g.table[ri].length;
+    const k = Array.isArray(g.tcols) ? g.tcols[ri] : g.tcols;
+    if (g.thead && ri === 0 && !(Array.isArray(g.tcols) && typeof k === "string" && k.length === n)) return "e".repeat(n);
+    return typeof k === "string" && k.length === n ? k : "-".repeat(n);
+  };
+  /* Display text -> what the voice is given (Speech.say does this for everything). Only rules that are safe in running
+     prose, symbols only, no guessing about words; the screen is not changed: a spaced " / " between alternatives and a
+     spaced " ... " gap become a pause (a comma, or just a space after . ! ?), "→" a sentence break, a spaced dash " - "
+     (a dialogue turn) a pause. */
+  const spoken = (text) => {
+    let s = String(text == null ? "" : text);
+    // (spaces and tabs only: a line break is kept, so a title or signature stays a line of its own)
+    s = s.replace(/[^\S\n]*→[^\S\n]*/g, (m, at, all) => (!all.slice(0, at).trim() ? "" : /[.!?…»"”]$/.test(all.slice(0, at)) ? " " : ". "));
+    s = s.replace(/([.!?…»:])[^\S\n]+[-–—\/][^\S\n]+/g, "$1 ");
+    s = s.replace(/[^\S\n]+[-–—\/][^\S\n]+/g, (m, at, all) => (/\d/.test(all[at - 1] || "") && /\d/.test(all[at + m.length] || "") ? m : ", "));   // not "3 - 1" or "1 / 2"
+    s = s.replace(/[^\S\n]+\.\.\.[^\S\n]+(?=\p{L})/gu, ", ");
+    s = s.replace(/(^|[^.…])\.»([,;:.?!])?/g, (m, a, p) => a + "»" + (p || "."));   // the voice reads a full stop before » as "punto": «Sono stanca.» → «Sono stanca».
+    s = s.replace(/[^\S\n]+/g, " ").replace(/ ?\n ?/g, "\n").replace(/,(\s*,)+/g, ",").trim();
+    return /[\p{L}\d]/u.test(s) ? s : "";
+  };
+  // Table cells only: the extra clean-up that is not safe in prose ("x/y", "partito/a", stems, "(m.)", brackets, "=", a leading number).
+  const tableCell = (c) => {
+    let s = String(c);
+    s = s.replace(/\s*\([a-zà-ù]{1,2}\.\)/gi, "").replace(/^=\s+/, "").replace(/^\d+\s+(?=\p{L}+$)/u, "");
+    s = s.replace(/(^|[\s(/])\p{L}+-(?=[\s)/,]|$)/gu, "$1").replace(/(^|\s)-\p{L}+(?=\s|$)/gu, "$1");
+    s = s.replace(/^\.\.\.\s*/, "").replace(/\s+\.\.\.(?=[\s?!.,;:)]*$|[?!.,;:)])/g, "").replace(/\s+\.\.\.\s+/g, ", ");
+    s = spoken(s).replace(/^[\s,/]+|[\s,/]+$/g, "");
+    s = s.replace(/(\p{L}{2,})\/\p{L}(?!\p{L})/gu, "$1").replace(/\s*\/\s*/g, ", ").replace(/[()]/g, " ");
+    return spoken(s).replace(/\s+([,.;?!])/g, "$1").replace(/[\s,]+$/, "");
+  };
+  const tableSay = (g, ri) => {
+    if (g.thead && ri === 0) return "";
+    const k = cellKinds(g, ri);
+    let out = "", joinWith = "";
+    g.table[ri].forEach((c, j) => {
+      if ("ism".indexOf(k[j]) < 0 || (k[j] !== "m" && /\+/.test(c))) return;   // English, neither, or a formula
+      const t = tableCell(k[j] === "m" ? c.split(" (")[0] : c);
+      if (!t) return;
+      if (out) out += joinWith === " " || /[.!?,»:;]$/.test(out) ? " " : ", ";
+      out += t; joinWith = k[j] === "s" ? " " : ",";
+    });
+    return out;
+  };
   // Right-to-left as soon as the text has any Hebrew or Arabic letter; Italian inside it is isolated by its own class.
   const dirOf = (text) => (/[\u0590-\u08FF]/.test(text) ? "rtl" : "ltr");
   function add(el, ...kids) {
@@ -519,8 +567,15 @@
       // so the same sentence always sounds the same and both kinds of voice are heard.
       const lines = (Array.isArray(what) ? what : [{ text: what }]).map((l, i) => {
         const g = l.g || (hash(l.text) % 2 ? "f" : "m");
-        return { text: l.text, language: "it", id: "l" + i, g, alt: !!l.alt, voice: Speech.claudeVoice(g) };
+        return { text: spoken(l.text), language: "it", id: "l" + i, g, alt: !!l.alt, voice: Speech.claudeVoice(g), idx: i };
       });
+      // A line with nothing to say is not sent anywhere (the server would refuse it); onLine keeps the original numbering.
+      if (lines.some((l) => !l.text)) {
+        const kept = lines.filter((l) => l.text), onLine = opts.onLine;
+        if (!kept.length) return false;
+        lines.length = 0; lines.push(...kept);
+        if (onLine) opts = Object.assign({}, opts, { onLine: (n) => onLine(kept[n] ? kept[n].idx : n) });
+      }
       if (Speech.useRemote()) return Speech.sayRemote(lines, rate, opts);
       if (Speech.useClaude()) {
         let off = null;
@@ -617,6 +672,6 @@
     B2: "B2: natural adult Italian with idioms, subjunctive and hypotheticals, at a normal conversational length.",
   };
 
-  Object.assign(I, { genderOf, cast, h, add, dirOf, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, levelGuide });
+  Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, levelGuide });
   I.boot = function () { initCloud(); Speech.init(); AI.init(); };
 })();

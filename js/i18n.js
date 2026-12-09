@@ -42,7 +42,7 @@
     u.vocab.forEach((v, i) => { const t = (p.vocab || [])[i] || []; v[1] = or(t[0], v[1]); v[3] = or(t[1], v[3]); });
     u.grammar.forEach((g, i) => {
       const t = (p.grammar || [])[i] || {};
-      g.h = or(t.h, g.h); g.body = or(t.body, g.body); if (t.table) g.table = t.table;
+      g.h = or(t.h, g.h); g.body = or(t.body, g.body); if (t.table) g.table = g.table.map((r, ri) => { const k = I.cellKinds(g, ri); return r.map((c, j) => (k[j] === "e" || k[j] === "m" ? or((t.table[ri] || [])[j], c) : c)); });
       g.examples.forEach((e, j) => { e[1] = or((t.examples || [])[j], e[1]); });
     });
     u.phrases.forEach((ph, i) => { ph[1] = or((p.phrases || [])[i], ph[1]); });

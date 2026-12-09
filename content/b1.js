@@ -49,6 +49,7 @@ ITALIANO.register({
             ["voi", "parlereste", "prendereste", "finireste"],
             ["loro", "parlerebbero", "prenderebbero", "finirebbero"]
           ],
+          tcols: ["iiii", "siii", "siii", "siii", "siii", "siii", "siii"],
           examples: [
             ["Con più tempo libero, leggerei un libro alla settimana.", "With more free time, I would read a book a week."],
             ["Noi pagheremmo volentieri, ma abbiamo solo contanti.", "We would gladly pay, but we only have cash."],
@@ -61,15 +62,16 @@ ITALIANO.register({
           table: [
             ["essere", "sar-", "sarei, saresti, sarebbe ..."],
             ["avere", "avr-", "avrei, avresti, avrebbe ..."],
-            ["volere", "vorr-", "vorrei (I would like)"],
-            ["potere", "potr-", "potrei (I could)"],
-            ["dovere", "dovr-", "dovrei (I should)"],
+            ["volere", "vorr-", "vorrei"],
+            ["potere", "potr-", "potrei"],
+            ["dovere", "dovr-", "dovrei"],
             ["andare", "andr-", "andrei"],
             ["venire", "verr-", "verrei"],
             ["fare / dare / stare", "far- / dar- / star-", "farei, darei, starei"],
             ["sapere / vedere / vivere", "sapr- / vedr- / vivr-", "saprei, vedrei, vivrei"],
             ["rimanere / bere / tenere", "rimarr- / berr- / terr-", "rimarrei, berrei, terrei"]
           ],
+          tcols: "i-i",
           examples: [
             ["Vorrei un'informazione, per favore.", "I would like some information, please."],
             ["Potresti venire un po' prima domani?", "Could you come a bit earlier tomorrow?"],
@@ -219,6 +221,7 @@ ITALIANO.register({
             ["vi", "ve lo, ve la, ve li, ve le, ve ne", "Ve ne parlo stasera."],
             ["si (reflexive)", "se lo, se la, se li, se le, se ne", "Se lo dimentica sempre."]
           ],
+          tcols: ["iii", "iii", "iii", "iii", "iii", "mii"],
           examples: [
             ["Mi serve la tua penna: me la presti un attimo?", "I need your pen: will you lend it to me for a moment?"],
             ["Maria vuole la ricevuta. Gliela mando per email.", "Maria wants the receipt. I'll send it to her by email."],
@@ -234,6 +237,7 @@ ITALIANO.register({
             ["i documenti", "Glieli ho consegnati.", "I handed them to him/her/them."],
             ["le chiavi", "Ce le ha lasciate.", "He/she left them for us."]
           ],
+          tcols: "iie",
           examples: [
             ["Te l'ho detto mille volte: chiudi la porta a chiave!", "I've told you a thousand times: lock the door!"],
             ["Le foto sono bellissime. Chi ve le ha fatte?", "The photos are beautiful. Who took them for you?"],
@@ -391,6 +395,7 @@ ITALIANO.register({
             ["per cui", "for which, why", "il motivo per cui parto"],
             ["il cui, la cui ...", "whose", "un autore i cui libri amo"]
           ],
+          tcols: "iei",
           examples: [
             ["Questa è la collega di cui ti ho parlato.", "This is the colleague I told you about."],
             ["Il giorno in cui ci siamo conosciuti pioveva.", "The day we met it was raining."],
@@ -408,6 +413,7 @@ ITALIANO.register({
             ["quello che / ciò che", "what, the thing that", "Fai quello che vuoi."],
             ["tutto quello che", "everything that", "Ti racconto tutto quello che so."]
           ],
+          tcols: "iei",
           examples: [
             ["Chi vuole venire deve prenotare entro giovedì.", "Anyone who wants to come must book by Thursday."],
             ["Quello che mi piace di lui è la sua pazienza.", "What I like about him is his patience."],
@@ -544,6 +550,7 @@ ITALIANO.register({
             ["voi", "parliate", "prendiate", "dormiate / finiate"],
             ["loro", "parlino", "prendano", "dormano / finiscano"]
           ],
+          tcols: ["iiii", "siii", "siii", "siii", "siii"],
           examples: [
             ["Penso che Marta lavori troppo.", "I think Marta works too much."],
             ["Credo che i ragazzi prendano l'autobus delle otto.", "I believe the kids take the eight o'clock bus."],
@@ -563,6 +570,7 @@ ITALIANO.register({
             ["volere", "voglia", "vogliamo, vogliate", "vogliano"],
             ["sapere", "sappia", "sappiamo, sappiate", "sappiano"]
           ],
+          tcols: "iiii",
           examples: [
             ["Non credo che sia una buona idea.", "I don't think it's a good idea."],
             ["Penso che abbiano già una risposta.", "I think they already have an answer."],
@@ -580,6 +588,7 @@ ITALIANO.register({
             ["Secondo me / Per me", "+ indicativo", "Secondo me ha ragione."],
             ["So che / Sono sicuro che", "+ indicativo", "So che ha ragione."]
           ],
+          tcols: "i-i",
           examples: [
             ["Credo che questo giornale sia abbastanza serio.", "I think this newspaper is fairly serious."],
             ["Secondo me, questo giornale è abbastanza serio.", "In my opinion, this newspaper is fairly serious."],
@@ -718,6 +727,7 @@ ITALIANO.register({
             ["uscire", "esca", "usciamo, usciate", "escano"],
             ["rimanere", "rimanga", "rimaniamo, rimaniate", "rimangano"]
           ],
+          tcols: "iiii",
           examples: [
             ["Spero che tu venga alla mia laurea.", "I hope you'll come to my graduation."],
             ["I miei vogliono che io rimanga a cena.", "My parents want me to stay for dinner."],
@@ -736,6 +746,7 @@ ITALIANO.register({
             ["Bisogna partire presto.", "It's necessary to leave early."],
             ["Bisogna che partiate presto.", "You need to leave early."]
           ],
+          tcols: "ie",
           examples: [
             ["Ho paura di sbagliare tutto al colloquio.", "I'm afraid of getting everything wrong at the interview."],
             ["Ho paura che tu sbagli strada.", "I'm afraid you'll take the wrong road."],
@@ -753,6 +764,7 @@ ITALIANO.register({
             ["senza che", "without", "Esce senza che nessuno lo veda."],
             ["a meno che (non)", "unless", "Andiamo a piedi, a meno che non piova."]
           ],
+          tcols: "iei",
           examples: [
             ["Benché abbia molto lavoro, trova sempre tempo per gli amici.", "Although she has a lot of work, she always finds time for her friends."],
             ["Ti lascio le chiavi affinché tu possa entrare.", "I'm leaving you the keys so that you can get in."],
@@ -891,6 +903,8 @@ ITALIANO.register({
             ["voi", "avevate visto", "eravate partiti/e"],
             ["loro", "avevano visto", "erano partiti/e"]
           ],
+          thead: true,
+          tcols: ["-ii", "sii", "sii", "sii", "sii", "sii", "sii"],
           examples: [
             ["Quando sono arrivata, la riunione era già cominciata.", "When I arrived, the meeting had already started."],
             ["Non avevo fame perché avevo mangiato un panino in treno.", "I wasn't hungry because I had eaten a sandwich on the train."],
@@ -909,6 +923,7 @@ ITALIANO.register({
             ["dopo che", "after", "Dopo che Luca era partito, ha cominciato a piovere."],
             ["ormai", "by then", "Ormai il treno era partito."]
           ],
+          tcols: "iei",
           examples: [
             ["Alle nove non avevamo ancora ricevuto nessuna notizia.", "At nine o'clock we hadn't received any news yet."],
             ["Dopo che il controllore era passato, mi sono addormentato.", "After the ticket inspector had come by, I fell asleep."],
@@ -1047,6 +1062,7 @@ ITALIANO.register({
             ["fare / dire", "faccia / dica", "Faccia con calma."],
             ["dare / stare", "dia / stia", "Stia tranquilla."]
           ],
+          tcols: "iii",
           examples: [
             ["Signora, firmi qui e poi vada alla cassa.", "Madam, sign here and then go to the till."],
             ["Non chiuda la porta, per favore: sta arrivando un collega.", "Don't close the door, please: a colleague is on his way."],
@@ -1064,6 +1080,8 @@ ITALIANO.register({
             ["Mandamelo!", "Me lo mandi!", "Send it to me!"],
             ["Non preoccuparti!", "Non si preoccupi!", "Don't worry!"]
           ],
+          thead: true,
+          tcols: ["ii-", "iie", "iie", "iie", "iie", "iie"],
           examples: [
             ["Ecco il modulo: lo compili e me lo riporti domani.", "Here is the form: fill it in and bring it back to me tomorrow."],
             ["Si sieda pure, la dottoressa la riceve tra un attimo.", "Do sit down, the doctor will see you in a moment."],
@@ -1082,6 +1100,7 @@ ITALIANO.register({
             ["In attesa di una Sua risposta,", "I look forward to hearing from you,"],
             ["Cordiali saluti / Distinti saluti", "Kind regards / Yours faithfully"]
           ],
+          tcols: "ie",
           examples: [
             ["Gentile Signor Conti, Le scrivo per chiedere un preventivo.", "Dear Mr Conti, I am writing to ask for a quote."],
             ["La ringrazio per la disponibilità e Le auguro una buona giornata.", "Thank you for your help and I wish you a good day."],
@@ -1220,6 +1239,8 @@ ITALIANO.register({
             ["voi", "avrete finito", "sarete arrivati/e"],
             ["loro", "avranno finito", "saranno arrivati/e"]
           ],
+          thead: true,
+          tcols: ["-ii", "sii", "sii", "sii", "sii", "sii", "sii"],
           examples: [
             ["Tra un anno avrò cambiato lavoro.", "In a year I will have changed jobs."],
             ["Entro le otto saremo già tornati a casa.", "By eight o'clock we will already have got back home."],
@@ -1235,6 +1256,7 @@ ITALIANO.register({
             ["dopo che + futuro anteriore", "Dopo che avrai firmato, ti daranno le chiavi.", "After you've signed, they'll give you the keys."],
             ["finché non + futuro (anteriore)", "Aspetterò finché non sarai tornato.", "I'll wait until you've come back."]
           ],
+          tcols: "iie",
           examples: [
             ["Quando sarò grande, farò il medico.", "When I grow up, I'll be a doctor."],
             ["Appena si sarà laureata, Elisa partirà per il Canada.", "As soon as she has graduated, Elisa will leave for Canada."],
@@ -1251,6 +1273,7 @@ ITALIANO.register({
             ["Saranno già partiti.", "They have probably already left."],
             ["Che cosa sarà successo?", "I wonder what has happened."]
           ],
+          tcols: "ie",
           examples: [
             ["Non risponde al telefono: starà guidando.", "He isn't answering the phone: he must be driving."],
             ["Quanto costerà una casa in quel quartiere?", "I wonder how much a house in that neighbourhood costs."],
@@ -1386,6 +1409,7 @@ ITALIANO.register({
             ["se + futuro, futuro", "Se verrai, ti divertirai.", "If you come, you'll have fun."],
             ["se + presente, imperativo", "Se hai tempo, chiamami.", "If you have time, call me."]
           ],
+          tcols: "iie",
           examples: [
             ["Se arrivo prima delle sette, preparo io la cena.", "If I get home before seven, I'll make dinner."],
             ["Se avrò tempo, passerò a salutarti.", "If I have time, I'll drop by to say hello."],
@@ -1404,6 +1428,7 @@ ITALIANO.register({
             ["voi", "parlaste", "aveste", "foste"],
             ["loro", "parlassero", "avessero", "fossero"]
           ],
+          tcols: ["iiii", "siii", "siii", "siii", "siii", "siii", "siii"],
           examples: [
             ["Se dormissi di più, saresti meno nervoso.", "If you slept more, you would be less irritable."],
             ["Se facessero meno rumore, potrei lavorare.", "If they made less noise, I could work."],
@@ -1419,6 +1444,7 @@ ITALIANO.register({
             ["Se potessimo,", "partiremmo oggi.", "If we could, we would leave today."],
             ["Verrei volentieri", "se non dovessi lavorare.", "I would gladly come if I didn't have to work."]
           ],
+          tcols: "iie",
           examples: [
             ["Se vincessi un milione, comprerei una casa ai miei genitori.", "If I won a million, I would buy my parents a house."],
             ["Che lavoro faresti se potessi scegliere liberamente?", "What job would you do if you could choose freely?"],
@@ -1558,6 +1584,7 @@ ITALIANO.register({
             ["congiuntivo", "... che il ponte sia costruito", "(that) it be built"],
             ["con dovere / potere", "Il ponte deve essere costruito ...", "must be built"]
           ],
+          tcols: "iie",
           examples: [
             ["Questo romanzo è stato scritto da una giovane autrice sarda.", "This novel was written by a young Sardinian author."],
             ["Le strade sono state chiuse a causa della neve.", "The roads have been closed because of the snow."],
@@ -1573,6 +1600,7 @@ ITALIANO.register({
             ["futuro", "verrà / verranno", "Il museo verrà aperto a maggio."],
             ["congiuntivo", "venga / vengano", "Spero che la legge venga approvata."]
           ],
+          tcols: "iii",
           examples: [
             ["In questa fabbrica vengono prodotte mille biciclette al mese.", "A thousand bicycles a month are produced in this factory."],
             ["Il vincitore verrà annunciato stasera in diretta.", "The winner will be announced live this evening."],
@@ -1590,6 +1618,7 @@ ITALIANO.register({
             ["ci si + reflexive verb", "Ci si diverte molto.", "People have a lot of fun."],
             ["si dice che + congiuntivo", "Si dice che sia ricco.", "He is said to be rich."]
           ],
+          tcols: ["eie", "eie", "eie", "eie", "eie", "iie"],
           examples: [
             ["In questo ufficio si lavora fino alle sei.", "In this office people work until six."],
             ["D'estate si consumano molti gelati.", "In summer a lot of ice cream is eaten."],

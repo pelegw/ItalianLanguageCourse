@@ -176,7 +176,7 @@
       u.grammar.forEach((g) => {
         const more = h("div.md.more", { dir: "auto" });
         host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), add(I.md(g.body), []),
-          g.table ? h("div.table-wrap", h("table.gt", g.table.map((r) => h("tr", r.map((c, i) => h("td" + (i === 1 || (i === 0 && r.length === 2) ? ".it" : ""), { dir: "auto" }, c)), h("td.tsay", sayBtn(r.length === 2 ? r[0] : (r[0] + " " + r[1]))))))) : null,
+          g.table ? h("div.table-wrap", h("table.gt", g.table.map((r, ri) => { const k = I.cellKinds(g, ri), say = I.tableSay(g, ri); return h("tr", r.map((c, i) => h("td" + (k[i] === "i" || k[i] === "s" ? ".it" : ""), { dir: "auto" }, c)), h("td.tsay", say ? sayBtn(say) : null)); }))) : null,
           h("ul.examples", g.examples.map((e) => h("li", h("span.it", e[0]), sayBtn(e[0]), h("small", { dir: "auto" }, e[1])))),
           AI.ok ? h("button.btn.ghost.small", { type: "button", onclick: async (e) => {
             e.target.disabled = true; more.textContent = t("Thinking…");
