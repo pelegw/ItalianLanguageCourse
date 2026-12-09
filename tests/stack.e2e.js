@@ -35,6 +35,34 @@ function client() {
   for (const p of ['/js/core.js', '/content/a1.js', '/api/me', '/api/progress']) ok((await anon('GET', p)).status === 401, p + ' should be 401 signed out');
   for (const p of ['/server/src/index.js', '/.env', '/.git/config', '/compose.yml', '/tests/run.sh', '/api/auth/check']) ok((await anon('GET', p)).status === 404, p + ' should be 404');
   for (const p of ['/login', '/privacy', '/terms', '/public/legal.js', '/css/app.css', '/public/login.js']) ok((await anon('GET', p)).status === 200, p + ' should be open');
+  // open static files: revalidated every time (Cloudflare would otherwise cache them for days), security headers kept
+  for (const p of ['/css/app.css', '/public/login.js', '/privacy', '/terms']) {
+    const f = await fetch(BASE + p);
+    ok(f.headers.get('cache-control') === 'private, no-cache', p + ' should send Cache-Control: private, no-cache, got ' + f.headers.get('cache-control'));
+    ok(f.headers.get('x-content-type-options') === 'nosniff', p + ' should keep X-Content-Type-Options: nosniff');
+    await f.arrayBuffer();
+  }
+  {
+    const f1 = await fetch(BASE + '/css/app.css'); await f1.arrayBuffer();
+    const etag = f1.headers.get('etag');
+    ok(!!etag, '/css/app.css should have an ETag');
+    const f2 = await fetch(BASE + '/css/app.css', { headers: { 'If-None-Match': etag || '' } });
+    ok(f2.status === 304, '/css/app.css with If-None-Match should be 304, got ' + f2.status);
+  }
+  // pages link the versioned stylesheet (so phones holding a long-cached copy refetch); the plain link stays in index.html for the artifact
+  for (const p of ['/login', '/privacy', '/terms']) {
+    const t = (await anon('GET', p)).text;
+    ok(t.includes('css/app.css?v=2') && !t.includes('css/app.css"'), p + ' should link css/app.css?v=2 only');
+  }
+  {
+    const f = await fetch(BASE + '/css/app.css?v=2'); await f.arrayBuffer();
+    ok(f.status === 200 && f.headers.get('cache-control') === 'private, no-cache', '/css/app.css?v=2 should be 200 with private, no-cache, got ' + f.status + ' ' + f.headers.get('cache-control'));
+  }
+  ok((await anon('GET', '/login')).text.includes('public/login.js?v=2') && (await anon('GET', '/privacy')).text.includes('public/legal.js?v=2'), 'login and legal pages should link their versioned scripts');
+  for (const p of ['/public/login.js?v=2', '/public/legal.js?v=2']) {
+    const f = await fetch(BASE + p); await f.arrayBuffer();
+    ok(f.status === 200 && f.headers.get('cache-control') === 'private, no-cache', p + ' should be 200 with private, no-cache, got ' + f.status + ' ' + f.headers.get('cache-control'));
+  }
   ok((await anon('GET', '/api/admin/users')).status === 401, 'admin list should be 401 signed out');
 
   // ---- requests that change things must come from our own pages ----
@@ -70,6 +98,7 @@ function client() {
   ok((await ada.dev('ada@example.com')).data.status === 'active', 'a returning learner is not asked for the code again');
   r = await ada('GET', '/');
   ok(r.status === 200 && /italiano-backend/.test(r.text), 'learner gets the course page with the backend tag');
+  ok(r.text.includes('css/app.css?v=2') && !r.text.includes('css/app.css"'), 'the course page links css/app.css?v=2 only');
   ok((await ada('GET', '/js/core.js')).status === 200, 'learner gets the scripts');
 
   // ---- progress: private per person, and a stale device cannot overwrite newer progress ----

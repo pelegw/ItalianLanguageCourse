@@ -44,11 +44,13 @@ server {
   }
 
   # ---- open to everyone ----
-  location = /login { try_files /public/login.html =404; include /etc/nginx/headers.inc; add_header Cache-Control no-store; }
-  location = /privacy { try_files /public/legal.html =404; }
-  location = /terms { try_files /public/legal.html =404; }
-  location /public/ { }
-  location /css/ { }
+  location = /login { try_files /public/login.html =404; include /etc/nginx/headers.inc; include /etc/nginx/asset-version.inc; add_header Cache-Control no-store; }
+  # no-cache: the browser keeps a copy (Cloudflare stores none) and asks nginx each time, so a deploy shows at once (a 304 for /css/ and /public/;
+  # the rewritten pages lose their ETag to sub_filter, so they are always a small 200).
+  location = /privacy { try_files /public/legal.html =404; include /etc/nginx/headers.inc; include /etc/nginx/asset-version.inc; add_header Cache-Control "private, no-cache" always; }
+  location = /terms { try_files /public/legal.html =404; include /etc/nginx/headers.inc; include /etc/nginx/asset-version.inc; add_header Cache-Control "private, no-cache" always; }
+  location /public/ { include /etc/nginx/headers.inc; add_header Cache-Control "private, no-cache" always; }
+  location /css/ { include /etc/nginx/headers.inc; add_header Cache-Control "private, no-cache" always; }
 
   # ---- the course: signed-in learners only ----
   location = / {
@@ -58,6 +60,7 @@ server {
     add_header Cache-Control no-store;
     # Tells the page that it runs on its own server (the published artifact has no such tag).
     sub_filter '<head>' '<head><meta name="italiano-backend" content="api/">';
+    include /etc/nginx/asset-version.inc;
     sub_filter_once on;
     try_files /index.html =404;
   }

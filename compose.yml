@@ -23,6 +23,7 @@ services:
       - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ./nginx/proxy.inc:/etc/nginx/proxy.inc:ro
       - ./nginx/headers.inc:/etc/nginx/headers.inc:ro
+      - ./nginx/asset-version.inc:/etc/nginx/asset-version.inc:ro
       - ./nginx/cloudflare.inc:/etc/nginx/cloudflare.inc:ro
       - ./index.html:/srv/www/index.html:ro
       - ./css:/srv/www/css:ro

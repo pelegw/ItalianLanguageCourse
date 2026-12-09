@@ -8,6 +8,7 @@
 # if there is none, copies this folder to ~/italiano, writes ~/italiano/.env the first time only (a new database
 # password; the Google, Azure, admin and invite-code settings from the local .env; DEV_LOGIN off), then builds
 # and starts the containers on ports 80 and 443 (443 with a self-signed certificate, for Cloudflare's "Full" mode).
+# nginx is restarted after every update (single-file mounts keep the old inode after rsync, and the template is read only at start).
 # An existing .env on the server is kept; only a missing COMPOSE_FILE line is added to it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -66,4 +67,4 @@ remote "cd ~/italiano && mkdir -p nginx/certs && { [ -f nginx/certs/origin.crt ]
   && { grep -q '^COMPOSE_FILE=' .env || echo 'COMPOSE_FILE=compose.yml:compose.tls.yml' >> .env; } && echo 'certificate in place, 443 enabled'"
 
 echo "== 4/4 Build and start"
-remote 'cd ~/italiano && sudo docker compose up -d --build --wait 2>&1 | tail -4 && sudo docker compose ps --format "{{.Service}}: {{.Status}}" && curl -s -o /dev/null -w "sign-in page on the server -> HTTP %{http_code}\n" http://localhost/login && sudo docker compose logs app 2>&1 | grep "italiano server" | tail -1'
+remote 'set -o pipefail; cd ~/italiano && sudo docker compose up -d --build --wait 2>&1 | tail -4 && sudo docker compose restart nginx 2>&1 | tail -2 && for i in $(seq 30); do [ "$(curl -s -o /dev/null -w %{http_code} http://localhost/login)" = 200 ] && break; sleep 1; done && sudo docker compose ps --format "{{.Service}}: {{.Status}}" && curl -sf -o /dev/null -w "sign-in page on the server -> HTTP %{http_code}\n" http://localhost/login && sudo docker compose logs app 2>&1 | grep "italiano server" | tail -1'
