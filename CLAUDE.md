@@ -9,7 +9,12 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 - `js/exercises.js` — question builders (`Q`, `Rounds`), the round runner (`I.run`), `Pool` (sentences, gap-fills and
   verb forms made from a unit's own material; what it relies on is in `tools/SCHEMA.md`) and `Deal` (each unit's rounds
   go through its items before any comes back; record in `Store.s.deal`, small and safe to lose; misses come back labelled).
-  `node tools/repeat-report.js [folder]` measures repeats in a week.
+  `node tools/repeat-report.js [folder]` measures repeats in a week. Typed answers: a deck has two modes (a drill or
+  form is chosen in `p1`, typed in `p2` and the check `q`, one cycle for both); typed gaps (drill `base`/`also`/`typed`,
+  or the closed sets in `CLOSED`), typed verb forms and "who?" (grammar `verb`), pairs (`pairs`), missing letters
+  (`Pool.letters`); `q` has at most five typed of sixteen. Checked by `ITALIANO.gradeForm` in js/core.js (strict;
+  `ACCENTED`: words an accent turns into another word); `ITALIANO.grade` no longer forgives a slip that makes a word
+  the course uses. The grammar page has "Hide the forms" on marked tables (unscored).
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
 - `js/basics.js` — "Le basi": numbers, prices, days, months and dates, clock and timetable times, made by rule
   (generators, strict typed-answer check `check`/`checkDigits`, the clock face `face()`), twelve frozen decks (n1–n5,
@@ -104,7 +109,11 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   focus only after a key; Enter held or within 400 ms of a question is ignored) was tried in Chromium only. The recorded Basics audio has not been made or checked yet
   (rerun the pre-recording: `node tools/voice-list.js` lists its texts). Clock faces are small on phones (the "pick the
   clock" options, about 100 px), and on 320 px screens the reference card's rows wrap.
-- Italian content was written by Claude and has not had a native-speaker review. That includes the items added through
+- Italian content was written by Claude and has not had a native-speaker review.
+- Typed answers (gaps, verb forms, pairs, missing letters) accept only the course's form plus a drill's `also`; no
+  native speaker has checked them. Drills are typed by the closed-set rule only (126 of 1,566; the open blind solve that
+  sets `typed` has not run); their English decides between articles and prepositions, and one known second answer
+  ("Di domenica") is in `also`. Tables marked with `verb`/`pairs` were marked by Claude. That includes the items added through
   the content pipeline (651 drills, 251 phrases, 126 dialogue questions, 124 reading questions over the four levels): each
   was written by one model, passed the mechanical gate, was solved blind by two other models and read once more in a
   whole-level pass, but no person has read them. The review sheets (`tests/out/content/<level>/sheet/`, not in the repo)

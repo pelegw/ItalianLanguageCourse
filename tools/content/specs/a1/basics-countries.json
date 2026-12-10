@@ -1,0 +1,259 @@
+{
+ "note": "Le basi topic 'Paesi e nazionalità' (linked from a1-02). Each pair: the country with its article, the nationality (masculine and feminine singular; -o/-a or -e, belga invariable in the singular), the capital, and the English. The countries and nationalities that are a1-02 headwords are here too, for practice with their capitals; 'also' gives a second accepted nationality (americano beside statunitense). No year, no flag.",
+ "pairs": [
+  {
+   "country": "l'Argentina",
+   "nationality_m": "argentino",
+   "nationality_f": "argentina",
+   "capital": "Buenos Aires",
+   "en_country": "Argentina",
+   "en_nationality": "Argentinian"
+  },
+  {
+   "country": "l'Australia",
+   "nationality_m": "australiano",
+   "nationality_f": "australiana",
+   "capital": "Canberra",
+   "en_country": "Australia",
+   "en_nationality": "Australian"
+  },
+  {
+   "country": "l'Austria",
+   "nationality_m": "austriaco",
+   "nationality_f": "austriaca",
+   "capital": "Vienna",
+   "en_country": "Austria",
+   "en_nationality": "Austrian"
+  },
+  {
+   "country": "il Belgio",
+   "nationality_m": "belga",
+   "nationality_f": "belga",
+   "capital": "Bruxelles",
+   "en_country": "Belgium",
+   "en_nationality": "Belgian"
+  },
+  {
+   "country": "il Brasile",
+   "nationality_m": "brasiliano",
+   "nationality_f": "brasiliana",
+   "capital": "Brasilia",
+   "en_country": "Brazil",
+   "en_nationality": "Brazilian"
+  },
+  {
+   "country": "il Canada",
+   "nationality_m": "canadese",
+   "nationality_f": "canadese",
+   "capital": "Ottawa",
+   "en_country": "Canada",
+   "en_nationality": "Canadian"
+  },
+  {
+   "country": "la Cina",
+   "nationality_m": "cinese",
+   "nationality_f": "cinese",
+   "capital": "Pechino",
+   "en_country": "China",
+   "en_nationality": "Chinese"
+  },
+  {
+   "country": "l'Egitto",
+   "nationality_m": "egiziano",
+   "nationality_f": "egiziana",
+   "capital": "il Cairo",
+   "en_country": "Egypt",
+   "en_nationality": "Egyptian"
+  },
+  {
+   "country": "la Francia",
+   "nationality_m": "francese",
+   "nationality_f": "francese",
+   "capital": "Parigi",
+   "en_country": "France",
+   "en_nationality": "French"
+  },
+  {
+   "country": "la Germania",
+   "nationality_m": "tedesco",
+   "nationality_f": "tedesca",
+   "capital": "Berlino",
+   "en_country": "Germany",
+   "en_nationality": "German"
+  },
+  {
+   "country": "il Giappone",
+   "nationality_m": "giapponese",
+   "nationality_f": "giapponese",
+   "capital": "Tokyo",
+   "en_country": "Japan",
+   "en_nationality": "Japanese"
+  },
+  {
+   "country": "la Grecia",
+   "nationality_m": "greco",
+   "nationality_f": "greca",
+   "capital": "Atene",
+   "en_country": "Greece",
+   "en_nationality": "Greek"
+  },
+  {
+   "country": "l'India",
+   "nationality_m": "indiano",
+   "nationality_f": "indiana",
+   "capital": "Nuova Delhi",
+   "en_country": "India",
+   "en_nationality": "Indian"
+  },
+  {
+   "country": "l'Inghilterra",
+   "nationality_m": "inglese",
+   "nationality_f": "inglese",
+   "capital": "Londra",
+   "en_country": "England",
+   "en_nationality": "English"
+  },
+  {
+   "country": "l'Irlanda",
+   "nationality_m": "irlandese",
+   "nationality_f": "irlandese",
+   "capital": "Dublino",
+   "en_country": "Ireland",
+   "en_nationality": "Irish"
+  },
+  {
+   "country": "l'Italia",
+   "nationality_m": "italiano",
+   "nationality_f": "italiana",
+   "capital": "Roma",
+   "en_country": "Italy",
+   "en_nationality": "Italian"
+  },
+  {
+   "country": "il Marocco",
+   "nationality_m": "marocchino",
+   "nationality_f": "marocchina",
+   "capital": "Rabat",
+   "en_country": "Morocco",
+   "en_nationality": "Moroccan"
+  },
+  {
+   "country": "il Messico",
+   "nationality_m": "messicano",
+   "nationality_f": "messicana",
+   "capital": "Città del Messico",
+   "en_country": "Mexico",
+   "en_nationality": "Mexican"
+  },
+  {
+   "country": "il Perù",
+   "nationality_m": "peruviano",
+   "nationality_f": "peruviana",
+   "capital": "Lima",
+   "en_country": "Peru",
+   "en_nationality": "Peruvian"
+  },
+  {
+   "country": "la Polonia",
+   "nationality_m": "polacco",
+   "nationality_f": "polacca",
+   "capital": "Varsavia",
+   "en_country": "Poland",
+   "en_nationality": "Polish"
+  },
+  {
+   "country": "il Portogallo",
+   "nationality_m": "portoghese",
+   "nationality_f": "portoghese",
+   "capital": "Lisbona",
+   "en_country": "Portugal",
+   "en_nationality": "Portuguese"
+  },
+  {
+   "country": "la Russia",
+   "nationality_m": "russo",
+   "nationality_f": "russa",
+   "capital": "Mosca",
+   "en_country": "Russia",
+   "en_nationality": "Russian"
+  },
+  {
+   "country": "la Spagna",
+   "nationality_m": "spagnolo",
+   "nationality_f": "spagnola",
+   "capital": "Madrid",
+   "en_country": "Spain",
+   "en_nationality": "Spanish"
+  },
+  {
+   "country": "gli Stati Uniti",
+   "nationality_m": "statunitense",
+   "nationality_f": "statunitense",
+   "capital": "Washington",
+   "en_country": "the United States",
+   "en_nationality": "American (of the US)",
+   "also": [
+    "americano",
+    "americana"
+   ]
+  },
+  {
+   "country": "la Svezia",
+   "nationality_m": "svedese",
+   "nationality_f": "svedese",
+   "capital": "Stoccolma",
+   "en_country": "Sweden",
+   "en_nationality": "Swedish"
+  },
+  {
+   "country": "la Svizzera",
+   "nationality_m": "svizzero",
+   "nationality_f": "svizzera",
+   "capital": "Berna",
+   "en_country": "Switzerland",
+   "en_nationality": "Swiss"
+  },
+  {
+   "country": "la Tunisia",
+   "nationality_m": "tunisino",
+   "nationality_f": "tunisina",
+   "capital": "Tunisi",
+   "en_country": "Tunisia",
+   "en_nationality": "Tunisian"
+  },
+  {
+   "country": "la Turchia",
+   "nationality_m": "turco",
+   "nationality_f": "turca",
+   "capital": "Ankara",
+   "en_country": "Turkey",
+   "en_nationality": "Turkish"
+  }
+ ],
+ "continents": [
+  [
+   "l'Europa",
+   "Europe"
+  ],
+  [
+   "l'Africa",
+   "Africa"
+  ],
+  [
+   "l'Asia",
+   "Asia"
+  ],
+  [
+   "il Nord America",
+   "North America"
+  ],
+  [
+   "il Sud America",
+   "South America"
+  ],
+  [
+   "l'Oceania",
+   "Oceania"
+  ]
+ ]
+}

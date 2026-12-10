@@ -43,13 +43,50 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
           if (new Set(q.options.map((o) => I.norm(o.label))).size !== 3) bad.push(id + ': meaning options not distinct: ' + s.it);
         }
       }
+      // the pairs items come after every form, so the forms' indices (saved progress) never move
+      const firstPair = F.findIndex((f) => f.pair);
+      if (firstPair >= 0 && F.slice(firstPair).some((f) => !f.pair)) bad.push(id + ': a form after the pairs items');
       for (const f of F) {
-        const q = I.Q.form(u, f), labels = q.options.map((o) => o.label);
+        const q = I.Q.form(u, f), labels = q.options.map((o) => o.label), g = raw.grammar[f.gi];
         if (new Set(labels).size !== labels.length || labels.length !== 3) bad.push(id + ': form options not distinct: ' + labels);
-        if (!PRON.test(f.subj)) bad.push(id + ': form subject is not pronouns: ' + f.subj);
-        if (labels[q.answer] !== raw.grammar[f.gi].table[f.ri][f.c].trim()) bad.push(id + ': form answer is not the table cell');
         if (!I.spoken(q.sayAfter) || /[/()]/.test(q.sayAfter)) bad.push(id + ': form read aloud badly: ' + q.sayAfter);
+        const typed = I.Q.form(u, f, 'type');
+        if (f.pair) {
+          const clean = (c) => c.replace(/\s*\([^)]*\)/g, '').trim(), col = (k) => g.table.map((r) => clean(r[k]));
+          if (labels[q.answer] !== f.form || clean(g.table[f.ri][1 - f.dir]) !== f.form || clean(g.table[f.ri][f.dir]) !== f.from) bad.push(id + ': pair answer is not the table cell: ' + f.from + ' / ' + f.form);
+          if (col(f.dir).filter((x) => x === f.from).length !== 1) bad.push(id + ': pair prompt is in two rows, so two answers: ' + f.from);
+          if (typed.type !== 'type' || typed.grade(f.form) !== 'ok' || f.others.some((o) => typed.grade(o) !== 'wrong')) bad.push(id + ': typed pair grades its own answer or another row wrongly: ' + f.from);
+          continue;
+        }
+        if (!PRON.test(f.subj)) bad.push(id + ': form subject is not pronouns: ' + f.subj);
+        if (labels[q.answer] !== g.table[f.ri][f.c].trim()) bad.push(id + ': form answer is not the table cell');
+        if (f.verb !== (Array.isArray(g.verb) ? g.verb[f.c - 1] || null : null)) bad.push(id + ': form infinitive is not its column\'s verb: ' + f.form);
+        if (f.verb && (typed.type !== 'type' || typed.grade(f.form) !== 'ok' || !typed.prompt.includes('(' + f.verb + ')') || !typed.sub || f.others.some((o) => typed.grade(o) !== 'wrong'))) bad.push(id + ': typed form wrong: ' + typed.prompt + ' ' + f.form);
+        if (!f.verb && typed.type !== 'choice') bad.push(id + ': a form without its infinitive was typed: ' + f.form);
+        if (f.who) {
+          const w = I.Q.form(u, f, 'who'), same = g.table.filter((r, ri) => ri !== f.ri && String(r[f.c]).trim() === f.form);
+          if (w.options[w.answer].label !== f.subj || same.length || w.options.filter((o) => o.label === f.subj).length !== 1 || new Set(w.options.map((o) => o.label)).size !== 3) bad.push(id + ': "who?" for ' + f.form + ' has not exactly one right person');
+        }
       }
+      // typed drills: the answer is right, every wrong option is wrong (not "an accent slip"), `also` is right
+      raw.drills.forEach((d, i) => {
+        const q = I.Q.drill(u, u.drills[i], true);
+        if (I.Pool.typedDrill(d) !== (q.type === 'type')) bad.push(id + ': drill ' + i + ' typed when it may not be, or not when it may');
+        if (q.type !== 'type') return;
+        if (q.grade(d.a) !== 'ok' || q.grade(' ' + d.a.toUpperCase() + ' ') !== 'ok') bad.push(id + ': typed drill does not accept its answer: ' + d.q);
+        d.options.filter((o) => o !== d.a).forEach((o) => { if (q.grade(o) !== 'wrong') bad.push(id + ': typed drill accepts a wrong option: ' + d.q + ' / ' + o); });
+        (d.also || []).forEach((o) => { if (q.grade(o) !== 'alt') bad.push(id + ': typed drill does not accept its also: ' + o); });
+        if (d.base && !q.prompt.includes('(' + d.base + ')')) bad.push(id + ': typed drill without its base form: ' + d.q);
+      });
+      // missing letters: the pattern is the word with some letters hidden, at least two shown; the word (with or without the article) is right
+      raw.vocab.forEach((v, i) => {
+        const L = I.Pool.letters(v); if (!L) return;
+        const ok = L.pattern.length === L.word.length && [...L.pattern].every((c, k) => c === '_' || c === L.word[k]) && L.hidden === (L.pattern.match(/_/g) || []).length && L.hidden >= 1 && L.word.length - L.hidden >= 2;
+        if (!ok) bad.push(id + ': letters pattern does not fit its word: ' + L.pattern + ' / ' + L.word);
+        if (!/^\p{Ll}+$/u.test(L.word) || /\s/.test(L.word)) bad.push(id + ': letters from a word that is not a single lower-case word: ' + v[0]);
+        const q = I.Q.letters(u, i);
+        if (q.grade(L.word) !== 'ok' || q.grade(v[0]) !== 'ok' || q.grade(L.pattern.replace(/_/g, 'x')) !== 'wrong') bad.push(id + ': letters grade wrong for ' + v[0]);
+      });
       // a dialogue line said on its own is in its speaker's voice (Speech.say picks a voice per sentence by this hash)
       const voice = (x) => { let h = 0; for (let i = 0; i < x.length; i++) h = (h * 31 + x.charCodeAt(i)) >>> 0; return h % 2 ? 'f' : 'm'; };
       S.filter((s) => s.src === 'd' && (s.dict || s.build || s.mean)).forEach((s) => { if (s.who && I.genderOf(s.who) !== voice(s.it)) bad.push(id + ': dialogue line in the wrong voice: ' + s.who + ': ' + s.it); });
@@ -79,7 +116,20 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       if (twice.filter((k) => k[0] !== "v").length || twice.length > allowed) bad.push(id + ': dealt twice in one week: ' + twice);
       if ([p1, p2, q].some((r) => new Set(r.filter((it) => it.key).map((it) => it.key.u + keyOf(it))).size !== r.filter((it) => it.key).length)) bad.push(id + ': an item twice in one round');
       if (own.some((it) => it.again)) bad.push(id + ': a first week should have no "missed earlier" items');
+      // one deck, two modes: drills are chosen in p1; in p2 every drill that may be typed is, in the check at most two;
+      // the check holds at most five typed questions (a third), and a typed round types a form that can be typed
+      const isD = (it) => it.key && it.key.p === 'd' && it.key.u === id, canT = (it) => I.Pool.typedDrill(raw.drills[it.key.i]);
+      if (p1.filter(isD).some((it) => it.type !== 'choice')) bad.push(id + ': a drill typed in p1');
+      if (p2.filter(isD).some((it) => (it.type === 'type') !== canT(it))) bad.push(id + ': p2 did not type a drill that may be typed (or typed one that may not)');
+      if (q.filter(isD).filter((it) => it.type === 'type').length > 2 || q.filter(isD).some((it) => it.type === 'type' && !canT(it))) bad.push(id + ': the check typed too many drills, or one that may not be');
+      if (q.filter((it) => it.type === 'type').length > 5) bad.push(id + ': more than five typed questions in the check');
+      const F = I.Pool.forms(raw), isF = (it) => it.key && it.key.p === 'f' && it.key.u === id;
+      [p2, q].forEach((r) => r.filter(isF).forEach((it) => { if ((it.type === 'type') !== I.Pool.typable(F[it.key.i])) bad.push(id + ': a typed round did not type a form that can be typed: ' + it.prompt); }));
+      if (p1.filter(isF).some((it) => it.type !== 'choice')) bad.push(id + ': a form typed in p1');
+      window.__typed = (window.__typed || 0) + p2.filter(isD).filter((it) => it.type === 'type').length + q.filter((it) => it.type === 'type' && (isD(it) || isF(it) || it.letters)).length;
+      window.__lettersSeen = (window.__lettersSeen || 0) + [p1, p2, q].flat().filter((it) => it.letters).length;
     }
+    if (window.__typed < 100 || window.__lettersSeen < 80) bad.push('too few typed items across the course: ' + window.__typed + ' typed, ' + window.__lettersSeen + ' missing letters');
     // 42 units dealt from: 12 records are kept, and they stay small
     if (Object.keys(S.s.deal).length !== 12) bad.push('deal record should keep exactly 12 units, has ' + Object.keys(S.s.deal).length);
     if (JSON.stringify(S.s.deal).length > 3072) bad.push('deal record too big: ' + JSON.stringify(S.s.deal).length);
@@ -113,6 +163,27 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     if (re.length !== 2 || !re.every((it) => it.key.p === 'd' && [3, 9].includes(it.key.i))) bad.push('a retake should bring back the two missed drills: ' + JSON.stringify(re.map((it) => it.key)));
     I.Deal.note({ u: 'a1-05', p: 'd', i: 3 }, true);
     if (JSON.stringify(I.Deal.missed('a1-05', 'd')) !== '[9]') bad.push('a right answer should clear a miss: ' + JSON.stringify(I.Deal.missed('a1-05', 'd')));
+    // a typed drill missed in p2 comes back in the next typed round, typed and labelled; a miss in a chosen round comes back typed too
+    delete S.s.deal; S.s.units = {};
+    const u6 = I.loc(I.unitById('a1-06')), typedIdx = I.unitById('a1-06').drills.map((d, i) => (I.Pool.typedDrill(d) ? i : -1)).filter((i) => i >= 0);
+    const firstP2 = R.p2(u6).filter((it) => it.key && it.key.p === 'd' && it.type === 'type');
+    if (!firstP2.length) bad.push('a1-06: p2 typed no drill');
+    else {
+      I.Deal.note(firstP2[0].key, false);
+      const back = R.p2(u6).filter((it) => it.again && it.key.p === 'd' && it.key.i === firstP2[0].key.i);
+      if (back.length !== 1 || back[0].type !== 'type') bad.push('a1-06: a typed miss did not come back typed: ' + JSON.stringify(back.map((x) => [x.type, x.key])));
+    }
+    // the two modes share one cycle: rounds of both kinds, one after another, bring every drill once before any comes back
+    // (in the order dealt: a round shuffles its items); over two cycles a drill that may be typed meets both modes
+    delete S.s.deal; S.s.units = {};
+    const n6 = I.unitById('a1-06').drills.length, order = [], modes = {}, take = I.Deal.take;
+    I.Deal.take = function (uid, p) { const got = take.apply(this, arguments); if (uid === 'a1-06' && p === 'd') order.push(...got.map((x) => x.i)); return got; };
+    for (let k = 0; order.length < 2 * n6 && k < 40; k++) (k % 2 ? R.p2(u6) : R.p1(u6)).forEach((it) => { if (it.key && it.key.u === 'a1-06' && it.key.p === 'd') (modes[it.key.i] = modes[it.key.i] || new Set()).add(it.type); });
+    I.Deal.take = take;
+    // (items dealt in the round that ends a cycle also count for the next one, so later cycles are a little shorter)
+    if (new Set(order.slice(0, n6)).size !== n6) bad.push('a1-06: a drill came back before every drill was dealt: ' + order);
+    if (!typedIdx.some((i) => modes[i] && modes[i].has('type') && modes[i].has('choice'))) bad.push('a1-06: no drill was chosen in one round and typed in another');
+    if (Object.keys(modes).some((i) => !typedIdx.includes(+i) && modes[i].has('type'))) bad.push('a1-06: a drill that may not be typed was typed');
     // damaged or missing records
     for (const junk of [undefined, null, 5, 'x', [], { 'a1-05': 'x' }, { 'a1-05': { k: 'no', d: 'x', m: 4 } }, { 'a1-05': { k: 3, d: [1, -2, 'x'], v: [], s: [0, 1.5], m: { d: 'x', s: [1, 'y'] } } }]) {
       S.s.deal = junk;

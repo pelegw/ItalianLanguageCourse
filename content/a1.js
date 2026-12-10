@@ -44,6 +44,7 @@ ITALIANO.register({
             ["Lei", "è", "you are (formal)"]
           ],
           tcols: "sie",
+          verb: ["essere"],
           examples: [
             ["Io sono Emma.", "I am Emma."],
             ["Sei Luca?", "Are you Luca?"],
@@ -226,6 +227,7 @@ ITALIANO.register({
             ["loro", "sono", "they are"]
           ],
           tcols: "sie",
+          verb: ["essere"],
           examples: [
             ["Di dove sei? - Sono di Boston.", "Where are you from? - I'm from Boston."],
             ["Siamo inglesi.", "We are English."],
@@ -422,6 +424,7 @@ ITALIANO.register({
             ["bar (m.)", "bar", "café / cafés"]
           ],
           tcols: "iie",
+          pairs: "plural",
           examples: [
             ["Due cappuccini, per favore.", "Two cappuccinos, please."],
             ["Tre birre e due panini.", "Three beers and two sandwiches."],
@@ -616,6 +619,7 @@ ITALIANO.register({
             ["loro", "hanno", "they have"]
           ],
           tcols: "sie",
+          verb: ["avere"],
           examples: [
             ["Ho una sorella.", "I have a sister."],
             ["Hai un cane?", "Do you have a dog?"],
@@ -807,6 +811,7 @@ ITALIANO.register({
             ["loro", "lavorano", "they work"]
           ],
           tcols: "sie",
+          verb: ["lavorare"],
           examples: [
             ["Dove abiti? - Abito a Milano.", "Where do you live? - I live in Milan."],
             ["Giulia lavora in un ufficio.", "Giulia works in an office."],
@@ -994,6 +999,7 @@ ITALIANO.register({
             ["l' (feminine)", "le", "l'amica, le amiche"]
           ],
           tcols: ["iii", "iii", "mii", "iii", "mii"],
+          pairs: "plural",
           examples: [
             ["Il museo è in piazza.", "The museum is in the square."],
             ["Gli alberghi in centro sono belli.", "The hotels in the centre are beautiful."],
@@ -1183,6 +1189,7 @@ ITALIANO.register({
             ["loro", "prendono", "dormono"]
           ],
           tcols: "sii",
+          verb: ["prendere", "dormire"],
           examples: [
             ["Che cosa prendi? - Prendo il pesce.", "What are you having? - I'll have the fish."],
             ["Leggiamo il menù.", "We are reading the menu."],
@@ -1202,6 +1209,7 @@ ITALIANO.register({
             ["loro", "finiscono", "they finish"]
           ],
           tcols: "sie",
+          verb: ["finire"],
           examples: [
             ["Scusi, non capisco.", "Sorry, I don't understand."],
             ["Preferisci la carne o il pesce?", "Do you prefer meat or fish?"],
@@ -1377,6 +1385,7 @@ ITALIANO.register({
             ["loro", "vanno", "fanno"]
           ],
           tcols: "sii",
+          verb: ["andare", "fare"],
           examples: [
             ["Dove vai? - Vado in palestra.", "Where are you going? - I'm going to the gym."],
             ["Che cosa fate stasera?", "What are you (plural) doing this evening?"],
@@ -1396,6 +1405,7 @@ ITALIANO.register({
             ["loro", "escono", "vengono", "stanno"]
           ],
           tcols: "siii",
+          verb: ["uscire", "venire", "stare"],
           examples: [
             ["Esci stasera?", "Are you going out tonight?"],
             ["Vengo con voi!", "I'm coming with you!"],
@@ -1502,7 +1512,7 @@ ITALIANO.register({
         { q: "___ mio padre guarda il calcio in TV.", a: "Il sabato", options: ["Il sabato", "Sabato", "La sabato"], en: "On Saturdays my father watches football on TV.", g: 2 },
         { q: "Il lunedì mio padre va ___ in ufficio.", a: "sempre", options: ["mai", "sempre", "volta"], en: "On Mondays my father always goes to the office.", g: 2 },
         { q: "Oggi è giovedì e domani è ___.", a: "venerdì", options: ["sabato", "venerdì", "mercoledì"], en: "Today is Thursday and tomorrow is Friday.", g: 2 },
-        { q: "___ domenica dormo molto.", a: "La", options: ["La", "Il", "Lo"], en: "On Sundays I sleep a lot.", g: 2 }
+        { q: "___ domenica dormo molto.", a: "La", options: ["La", "Il", "Lo"], en: "On Sundays I sleep a lot.", g: 2, also: ["Di"] }
       ],
       reading: {
         title: "Vieni con noi?",
@@ -1969,6 +1979,7 @@ ITALIANO.register({
             ["loro", "devono", "possono", "vogliono"]
           ],
           tcols: "siii",
+          verb: ["dovere", "potere", "volere"],
           examples: [
             ["Vuoi venire al cinema stasera?", "Do you want to come to the cinema tonight?"],
             ["Mi dispiace, non posso: devo studiare.", "I'm sorry, I can't: I have to study."],
@@ -2172,6 +2183,7 @@ ITALIANO.register({
             ["loro", "hanno mangiato", "they ate"]
           ],
           tcols: "sie",
+          verb: ["mangiare"],
           examples: [
             ["Ieri ho studiato molto.", "Yesterday I studied a lot."],
             ["Hai dormito bene?", "Did you sleep well?"],
@@ -2191,6 +2203,7 @@ ITALIANO.register({
             ["loro", "sono andati / andate", "they went"]
           ],
           tcols: "sie",
+          verb: ["andare"],
           examples: [
             ["Ieri sono andato al cinema.", "Yesterday I went to the cinema. (a man speaking)"],
             ["Giulia è tornata a casa tardi.", "Giulia got home late."],
@@ -2208,6 +2221,7 @@ ITALIANO.register({
             ["essere", "stato / stata", "Sono stata a Milano."]
           ],
           tcols: "iii",
+          pairs: "participle",
           examples: [
             ["Che cosa hai fatto ieri?", "What did you do yesterday?"],
             ["Ieri sera abbiamo visto un bel film.", "Last night we saw a good film."],

@@ -91,10 +91,18 @@
         after: v[0] + " = " + v[1], sayAfter: it ? v[0] : null,
       };
     },
-    drill(unit, d) {
+    // typed: asked with an input instead of options (only for a drill that typedDrill() allows), the base form in brackets
+    drill(unit, d, typed) {
+      const grammar = Number.isInteger(d.g) && unit.grammar[d.g] ? unit.grammar[d.g].h : unit.grammar.map((g) => g.h).join("; "); // g: the grammar section it practises
+      const whole = d.q.replace("___", d.a);
+      if (typed && typedDrill(d)) {
+        const prompt = d.base ? d.q.replace("___", "___ (" + d.base + ")") : d.q;
+        return { type: "type", form: true, unit: unit.id, ask: t("Type the missing word"), prompt, promptIt: true, sub: d.en, answer: d.a, after: whole, sayAfter: whole, grammar,
+          grade: (g) => I.gradeForm(g, d.a, d.also),
+          about: "Fill the gap, typed (no options): \"" + prompt + "\" (meaning: \"" + String(d.en).slice(0, 300) + "\"). Correct answer: \"" + d.a + "\"" + (d.also && d.also.length ? ", also accepted: \"" + d.also.join("\", \"") + "\"" : "") + "." };
+      }
       const opts = shuffle(d.options);
-      return { type: "choice", unit: unit.id, ask: t("Fill the gap"), prompt: d.q, promptIt: true, sub: d.en, options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(d.a), after: d.q.replace("___", d.a), sayAfter: d.q.replace("___", d.a),
-        grammar: Number.isInteger(d.g) && unit.grammar[d.g] ? unit.grammar[d.g].h : unit.grammar.map((g) => g.h).join("; ") }; // g: the grammar section it practises
+      return { type: "choice", unit: unit.id, ask: t("Fill the gap"), prompt: d.q, promptIt: true, sub: d.en, options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(d.a), after: whole, sayAfter: whole, grammar };
     },
     build(unit, ph) {
       const clean = ph[0].replace(/[.!?]+$/, "");
@@ -109,6 +117,24 @@
     // the passage is not shown as the context.
     comp(q, context, from) { from = from || {}; return { type: "choice", ask: t("Choose the right answer"), prompt: q.q, options: q.options.map((o) => ({ label: o })), answer: q.a, context, unit: from.unit, level: from.level, source: from.text }; },
   };
+  /* ---------- typed answers: which drills may be typed ---------- */
+  // A drill is typed (in p2 and the weekly check) when it says so (`typed`, set after two blind solvers typed its answer),
+  // when it gives the base form (`base`), or when its answer and every option belong to one closed set: typing then tests
+  // the same choice without offering it. The sets, lower case.
+  const ARTS = ["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'"];
+  const PREPS = (() => {
+    const out = ["a", "di", "da", "in", "su", "con", "per", "tra", "fra", "col", "coi"], stem = { a: "a", da: "da", di: "de", in: "ne", su: "su" };
+    for (const p in stem) ["il", "lo", "l'", "la", "i", "gli", "le"].forEach((a) => out.push(a === "l'" ? stem[p] + "ll'" : a === "il" ? stem[p] + "l" : a === "i" ? stem[p] + "i" : stem[p] + "l" + a));
+    return out;
+  })();
+  const POSS = (() => {
+    const bare = ["mio", "mia", "miei", "mie", "tuo", "tua", "tuoi", "tue", "suo", "sua", "suoi", "sue", "nostro", "nostra", "nostri", "nostre", "vostro", "vostra", "vostri", "vostre", "loro"];
+    return bare.concat(...["il", "la", "i", "le"].map((a) => bare.map((p) => a + " " + p)));
+  })();
+  const CLOSED = [ARTS, PREPS, POSS, ["c'è", "ci sono"], ["questo", "questa", "questi", "queste", "quest'", "quello", "quella", "quelli", "quelle", "quel", "quei", "quegli", "quell'"]];
+  const closedSet = (d) => { const all = [d.a].concat(d.options || []).map((x) => String(x).toLowerCase()); return CLOSED.some((set) => all.every((x) => set.includes(x))); };
+  const typedDrill = (d) => d.typed === true || typeof d.base === "string" || closedSet(d);
+
   /* ---------- pools: what a unit's rounds are made of, from its own material ---------- */
   // Pure functions of the course's own (English) unit, cached per unit. Indices are stable because content arrays only
   // grow at the end (tools/SCHEMA.md); text shown in the interface language is looked up by index in I.loc(unit).
@@ -173,6 +199,26 @@
     const later = taught.length >= 5 ? [] : late.slice(0, 5 - taught.length);
     return taught.length + later.length >= 2 ? { at, len: hits[0][2].length, taught, later } : null;
   }
+  // the rows of a conjugation table: subject (s) cells that are pronouns only, never a heading
+  const conjRows = (g, PRON) => g.table.map((row, ri) => ri).filter((ri) => !(g.thead && ri === 0) && I.cellKinds(g, ri)[0] === "s" && PRON.test(String(g.table[ri][0]).trim()));
+  // A two-column table marked `pairs` (its first two cells Italian): one item each way per row, when the word asked
+  // for is the only one its prompt can mean (the prompt is in no other row of its column). "(m.)" and the like are dropped.
+  const PAIRS = ["participle", "plural", "feminine", "opposite"];
+  const pairCell = (c) => String(c).replace(/\s*\([^)]*\)/g, "").trim();
+  function pairsOf(g) {
+    if (!g.table || PAIRS.indexOf(g.pairs) < 0) return [];
+    const ok = (c) => /^[\p{L}' ]+$/u.test(c) && c.length > 0;
+    const rows = g.table.map((r, ri) => ri).filter((ri) => !(g.thead && ri === 0) && I.cellKinds(g, ri).slice(0, 2) === "ii" && ok(pairCell(g.table[ri][0])) && ok(pairCell(g.table[ri][1])));
+    const col = (k) => g.table.map((r, ri) => (g.thead && ri === 0 ? null : pairCell(r[k])));
+    const out = [];
+    [0, 1].forEach((dir) => rows.forEach((ri) => {
+      const from = pairCell(g.table[ri][dir]), form = pairCell(g.table[ri][1 - dir]);
+      if (col(dir).filter((x) => x === from).length !== 1) return;
+      const others = [...new Set(rows.map((x) => pairCell(g.table[x][1 - dir])))].filter((x) => x !== form);
+      out.push({ ri, dir, from, form, others, say: from + ", " + form });
+    }));
+    return out.sort((a, b) => a.dir - b.dir || a.ri - b.ri);
+  }
   const Pool = {
     apart, headOf, // for the tests
     // Vocab examples, grammar examples, dialogue lines and phrases as one list (phrases last: the array that grows).
@@ -204,25 +250,54 @@
       return (POOL["s" + r.id] = list);
     },
     // Conjugation tables: rows whose subject is pronouns only, one item per form; the options are other forms of the same column.
+    // With the section's `verb` (one infinitive per Italian column) a form can also be typed from its person and infinitive
+    // (`verb`), and asked the other way, "who?", when it is in one row only (`who`: the other rows' subjects).
+    // After every section's forms come the `pairs` items, section by section (both ways: `dir` 0 from the first column to
+    // the second, 1 back), so the indices of the forms, which saved progress points at, never move.
     forms(r) {
       if (POOL["f" + r.id]) return POOL["f" + r.id];
       const PRON = /^(io|tu|lui|lei|Lei|noi|voi|loro)(\s*[,/]\s*(io|tu|lui|lei|Lei|noi|voi|loro))*$/, out = [];
       const fine = (c) => typeof c === "string" && c.trim() && !/[/()+=\d!?-]/.test(c);
       r.grammar.forEach((g, gi) => {
         if (!g.table) return;
-        const rows = g.table.map((row, ri) => ri).filter((ri) => !(g.thead && ri === 0) && I.cellKinds(g, ri)[0] === "s" && PRON.test(String(g.table[ri][0]).trim()));
+        const rows = conjRows(g, PRON);
         if (rows.length < 3) return;
         for (let c = 1; c < g.table[rows[0]].length; c++) {
           if (!rows.every((ri) => I.cellKinds(g, ri)[c] === "i")) continue;
-          const cells = rows.filter((ri) => fine(g.table[ri][c]));
+          const cells = rows.filter((ri) => fine(g.table[ri][c])), verb = Array.isArray(g.verb) && typeof g.verb[c - 1] === "string" ? g.verb[c - 1] : null;
           cells.forEach((ri) => {
             const form = g.table[ri][c].trim(), others = [...new Set(cells.map((x) => g.table[x][c].trim()))].filter((x) => x !== form);
-            if (others.length >= 2) out.push({ gi, ri, c, subj: g.table[ri][0].trim(), form, others, say: I.tableSay({ table: [[g.table[ri][0], form]], tcols: "si" }, 0) });
+            // who: only when no other row of the table has this form in this column (sono: io and loro), and the subjects differ
+            const once = rows.filter((x) => String(g.table[x][c]).trim() === form).length === 1;
+            const who = once ? [...new Set(rows.filter((x) => x !== ri).map((x) => g.table[x][0].trim()))].filter((s) => s !== g.table[ri][0].trim()) : [];
+            if (others.length >= 2) out.push({ gi, ri, c, subj: g.table[ri][0].trim(), form, others, verb, who: who.length >= 2 ? who : null, say: I.tableSay({ table: [[g.table[ri][0], form]], tcols: "si" }, 0) });
           });
         }
       });
+      r.grammar.forEach((g, gi) => { pairsOf(g).forEach((p) => out.push(Object.assign({ gi, pair: g.pairs }, p))); });
       return (POOL["f" + r.id] = out);
     },
+    // Missing letters: a single-word headword (no article, lower-case letters only, 4 or more), the hard letters hidden:
+    // a double consonant, gn, gl, sc, ch, gh, qu, an h, a final accent (the first two such places), else two consonants
+    // (the first two after the first letter). { word, article, pattern, hidden } or null.
+    letters(v) {
+      const w = headOf(v), art = kind(v) === "n" ? articleOf(v) : "";
+      if (!/^\p{Ll}{4,}$/u.test(w) || (kind(v) !== "n" && w !== v[0].replace(/[.!?]+$/, "").trim())) return null;
+      const hard = [], CONS = /[bcdfghlmnpqrstvz]/;
+      for (let i = 0; i < w.length;) {
+        const two = w.slice(i, i + 2);
+        if (i + 1 < w.length && w[i] === w[i + 1] && CONS.test(w[i])) { hard.push([i, i + 1]); i += 2; }
+        else if (["gn", "gl", "sc", "ch", "gh", "qu"].includes(two)) { hard.push([i, i + 1]); i += 2; }
+        else if (w[i] === "h" || (i === w.length - 1 && /[àèéìòù]/.test(w[i]))) { hard.push([i]); i++; }
+        else i++;
+      }
+      let hide = hard.slice(0, 2).flat();
+      if (!hide.length) hide = [...w].map((ch, i) => (i > 0 && CONS.test(ch) ? i : -1)).filter((i) => i >= 0).slice(0, 2);
+      if (hide.length < 1 || w.length - hide.length < 2) return null;
+      return { word: w, article: art, hidden: hide.length, pattern: [...w].map((ch, i) => (hide.includes(i) ? "_" : ch)).join("") };
+    },
+    typedDrill, closedSet,
+    typable: (f) => !!(f.pair || f.verb),
   };
   // a sentence's English in the interface language
   const enOf = (u, s) => (s.src === "v" ? u.vocab[s.j][3] : s.src === "g" ? u.grammar[s.gi].examples[s.j][1] : s.src === "d" ? u.dialogue.lines[s.j][2] : u.phrases[s.j][1]);
@@ -249,11 +324,46 @@
       return { type: "choice", unit: unit.id, ask: t("Complete the sentence so that it means what is written under it"), prompt: v[2].slice(0, c.at) + "___" + v[2].slice(c.at + c.len), promptIt: true, sub: v[3],
         options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(said), after: v[2], sayAfter: v[2] };
     },
-    // A verb form from one of the unit's conjugation tables.
-    form(unit, f) {
+    // A verb form from one of the unit's conjugation tables, or a word of a `pairs` table. mode: "choose" (the default),
+    // "type" (strict; only where Pool.typable(f)) or "who" (the form shown, the person chosen; only where f.who). The
+    // section's heading is shown under a typed or "who" item: it names the tense.
+    form(unit, f, mode) {
+      const g = unit.grammar[f.gi], heading = g.h;
+      const ASK = { participle: [t("Type the past participle"), t("Type the infinitive")], plural: [t("Type the plural"), t("Type the singular")],
+        feminine: [t("Type the feminine"), t("Type the masculine")], opposite: [t("Type the opposite"), t("Type the opposite")] };
+      if (f.pair) {
+        const ask = ASK[f.pair][f.dir], after = f.from + " → " + f.form;
+        if (mode === "type") return { type: "type", form: true, unit: unit.id, ask, prompt: f.from, promptIt: true, sub: heading, answer: f.form, after, sayAfter: f.say, grammar: heading,
+          grade: (x) => I.gradeForm(x, f.form), about: "Type the " + [["past participle", "infinitive"], ["plural", "singular"], ["feminine", "masculine"], ["opposite", "opposite"]][PAIRS.indexOf(f.pair)][f.dir] + " of \"" + f.from + "\" (table: " + raw(unit).grammar[f.gi].h + "). Correct answer: \"" + f.form + "\"." };
+        const opts = shuffle([f.form].concat(pick(f.others, 2)));
+        return { type: "choice", unit: unit.id, ask: t("Choose the right form"), prompt: f.from + " → ___", promptIt: true, sub: heading, options: opts.map((o) => ({ label: o, it: true })),
+          answer: opts.indexOf(f.form), after, sayAfter: f.say, grammar: heading };
+      }
+      if (mode === "type" && f.verb) {
+        const prompt = f.subj + " ___ (" + f.verb + ")";
+        return { type: "type", form: true, unit: unit.id, ask: t("Type the verb form"), prompt, promptIt: true, sub: heading, answer: f.form, after: f.subj + " " + f.form, sayAfter: f.say, grammar: heading,
+          grade: (x) => I.gradeForm(x, f.form), about: "Type the form: \"" + prompt + "\" (table: " + heading + "). Correct answer: \"" + f.form + "\"." };
+      }
+      if (mode === "who" && f.who) {
+        const opts = shuffle([f.subj].concat(pick(f.who, 2)));
+        return { type: "choice", unit: unit.id, ask: t("Who? Choose the person"), prompt: f.form, promptIt: true, sub: heading, options: opts.map((o) => ({ label: o, it: true })),
+          answer: opts.indexOf(f.subj), after: f.subj + " " + f.form, sayAfter: f.say, grammar: heading };
+      }
       const opts = shuffle([f.form].concat(pick(f.others, 2)));
       return { type: "choice", unit: unit.id, ask: t("Choose the right form"), prompt: f.subj + " ___", promptIt: true, options: opts.map((o) => ({ label: o, it: true })),
-        answer: opts.indexOf(f.form), after: f.subj + " " + f.form, sayAfter: f.say, grammar: unit.grammar[f.gi].h };
+        answer: opts.indexOf(f.form), after: f.subj + " " + f.form, sayAfter: f.say, grammar: heading };
+    },
+    // A word from its letters: the meaning, the word with its hard letters hidden; the whole word is typed, strictly. A noun's
+    // article is shown and may be typed or not.
+    letters(unit, i) {
+      const v = unit.vocab[i], L = Pool.letters(raw(unit).vocab[i]);
+      if (!L) return null;
+      const shown = (L.article ? L.article + (/'$/.test(L.article) ? "" : " ") : "") + L.pattern;
+      const said = [...shown].map((ch) => (ch === "_" ? t("blank") : ch === " " ? "," : ch)).join(" ");
+      const bare = (x) => (L.article ? String(x).replace(new RegExp("^\\s*" + L.article.replace("'", "['’]") + "\\s*", "i"), "") : x);
+      return { type: "type", form: true, letters: true, unit: unit.id, ask: t("Complete the word: type all of it"), prompt: shown, promptIt: true, promptLabel: said, sub: v[1], answer: L.word,
+        after: raw(unit).vocab[i][0] + " = " + v[1], sayAfter: raw(unit).vocab[i][0], grade: (x) => I.gradeForm(bare(x), L.word),
+        about: "Missing letters: the learner saw \"" + shown + "\" (meaning: \"" + v[1] + "\") and had to type the whole word. Correct answer: \"" + L.word + "\"." };
     },
   });
 
@@ -302,7 +412,9 @@
       if (most > 0) (o.misses || Deal.missed(uid, p)).filter((i) => i < n && pred(i)).slice(-most).forEach((i) => got(i, true));
       const order = () => {
         const c = seeded(n, fnv(uid + "|" + p + "|" + r.k + "|" + a[0])).filter((i) => pred(i) && !has(a, i));
-        if (o.group) { const turn = {}; return c.map((i, k) => [i, k, (turn[o.group(i)] = (turn[o.group(i)] || 0) + 1)]).sort((x, y) => x[2] - y[2] || x[1] - y[1]).map((x) => x[0]); }
+        // with rank as well: lower ranks first, the groups taking turns within each rank (typed drills first in p2)
+        const rk = o.rank || (() => 0);
+        if (o.group) { const turn = {}; return c.map((i, k) => [i, k, (turn[rk(i) + "|" + o.group(i)] = (turn[rk(i) + "|" + o.group(i)] || 0) + 1), rk(i)]).sort((x, y) => x[3] - y[3] || x[2] - y[2] || x[1] - y[1]).map((x) => x[0]); }
         return o.rank ? c.map((i, k) => [i, k]).sort((x, y) => o.rank(x[0]) - o.rank(y[0]) || x[1] - y[1]).map((x) => x[0]) : c;
       };
       let next = order();
@@ -350,15 +462,30 @@
   const deal = (u, p, want, o) => Deal.take(u.id, p, sizeOf(u, p), want, o);
   // once a unit's drills say which grammar section they practise (g), the sections take turns, so a round is never all one section
   const sectioned = (u) => { const r = raw(u); return r.drills.some((d) => Number.isInteger(d.g)) ? (i) => (Number.isInteger(r.drills[i].g) ? r.drills[i].g : -1) : null; };
-  const drills = (u, n, missed) => deal(u, "d", n, { missed, group: sectioned(u) }).map(({ i, again }) => keyed(Q.drill(u, u.drills[i]), u, "d", i, again));
+  // One deck, two modes: a drill is chosen in p1 and typed in p2 and the weekly check (where typedDrill allows it). The cycle
+  // is the deck's own, so every drill still comes once before any comes back, in whichever mode; p1 deals the drills that
+  // cannot be typed first and the typed rounds those that can. typed: how many may be typed (0: none, as in p1).
+  const drills = (u, n, missed, typed) => {
+    const r = raw(u), can = (i) => typedDrill(r.drills[i]);
+    let left = typed || 0;
+    return deal(u, "d", n, { missed, group: sectioned(u), rank: (i) => (can(i) === !!typed ? 0 : 1) })
+      .map(({ i, again }) => { const ty = left > 0 && can(i); if (ty) left--; return keyed(Q.drill(u, u.drills[i], ty), u, "d", i, again); });
+  };
+  // missing letters for vocab item i where the word allows it, else the given question
+  const lettersOr = (u, i, other) => keyed(Q.letters(u, i) || other(), u, "v", i);
   const sent = (u, mode, n, dlg) => {
     const all = Pool.sentences(raw(u));
     // sentences fit for fewer modes go first, so the short ones stay for dictation and word order
     return deal(u, "s", n, { pred: (i) => fits(all[i], mode, dlg !== false), rank: (i) => all[i].modes }).map(({ i }) => keyed(MAKE[mode](u, all[i]), u, "s", i)).filter(Boolean);
   };
-  const forms = (u, n) => deal(u, "f", n).map(({ i }) => keyed(Q.form(u, Pool.forms(raw(u))[i]), u, "f", i));
-  // verb forms where the unit has a conjugation table, word-in-context otherwise (or to make up the number)
-  const formsOr = (u, n) => { const f = Pool.forms(raw(u)).length >= 3 ? forms(u, n) : []; return f.concat(sent(u, "cloze", n - f.length)); };
+  // modes: one per item ("choose", "type", "who"); an item that cannot be asked in its mode is chosen. Typed rounds deal the
+  // forms that can be typed first, the others those that cannot.
+  const forms = (u, n, modes) => {
+    const F = Pool.forms(raw(u)), m = (k) => (modes && modes[k]) || "choose", typed = (modes || []).includes("type");
+    return deal(u, "f", n, { rank: (i) => (Pool.typable(F[i]) === typed ? 0 : 1) }).map(({ i }, k) => keyed(Q.form(u, F[i], m(k)), u, "f", i));
+  };
+  // verb forms where the unit has a conjugation table or a pairs table, word-in-context otherwise (or to make up the number)
+  const formsOr = (u, n, modes) => { const f = Pool.forms(raw(u)).length >= 3 ? forms(u, n, modes) : []; return f.concat(sent(u, "cloze", n - f.length)); };
   // a round short of items (a first week has no earlier weeks; a unit with few clozes) is made up with sentences, then drills
   const fill = (u, list, n, dlg) => { if (list.length < n) list = list.concat(sent(u, "mean", n - list.length, dlg)); return list.length < n ? list.concat(drills(u, n - list.length)) : list; };
   const dealt = (items) => { Deal.commit(); return items; };
@@ -394,21 +521,25 @@
     // Session 1: words and forms.
     p1(u) {
       const vs = deal(u, "v", 14).map(({ i }) => i), vq = (k, dir) => keyed(Q.vocab(u, u.vocab[vs[k]], dir), u, "v", vs[k]);
-      const rest = [].concat([5, 6, 7].map((k) => vq(k, "it-en")), [8, 9, 10].map((k) => vq(k, "listen")), [11, 12, 13].map((k) => vq(k, "en-it")), drills(u, 5), formsOr(u, 2)).filter(Boolean);
+      // the last word from its missing letters where it can be; the forms: one chosen, one "who?"
+      const rest = [].concat([5, 6, 7].map((k) => vq(k, "it-en")), [8, 9, 10].map((k) => vq(k, "listen")), [11, 12].map((k) => vq(k, "en-it")),
+        vs.length > 13 ? lettersOr(u, vs[13], () => Q.vocab(u, u.vocab[vs[13]], "en-it")) : null, drills(u, 5), formsOr(u, 2, ["choose", "who"])).filter(Boolean);
       return dealt([Q.match(u, vs.slice(0, 5).map((i) => u.vocab[i]))].concat(shuffle(fill(u, rest, 16, false))));
     },
-    // Session 2: sentences, plus a few items from earlier weeks so they keep coming back.
+    // Session 2: sentences, typed gaps and forms, plus a few items from earlier weeks so they keep coming back.
     p2(u) {
-      const vs = deal(u, "v", 3).map(({ i }) => keyed(u.vocab[i][0].split(" ").length <= 2 ? Q.translate(u, u.vocab[i]) : Q.vocab(u, u.vocab[i], "en-it"), u, "v", i));
+      const vs = deal(u, "v", 3).map(({ i }, k) => (k === 0 ? lettersOr(u, i, () => Q.translate(u, u.vocab[i]))
+        : keyed(u.vocab[i][0].split(" ").length <= 2 ? Q.translate(u, u.vocab[i]) : Q.vocab(u, u.vocab[i], "en-it"), u, "v", i)));
       // then at most two labelled, unscored items from the Basics steps of this unit the learner has passed (none, and no draws, otherwise)
-      return dealt(shuffle(fill(u, [].concat(sent(u, "build", 4), drills(u, 6, 2), sent(u, "cloze", 1), vs, sent(u, "mean", 2), earlier(u, 4)), 20))).concat(I.Basics ? I.Basics.forRound(u.id, 2) : []);
+      return dealt(shuffle(fill(u, [].concat(sent(u, "build", 4), drills(u, 5, 2, 5), formsOr(u, 1, ["type"]), sent(u, "cloze", 1), vs, sent(u, "mean", 2), earlier(u, 4)), 20))).concat(I.Basics ? I.Basics.forRound(u.id, 2) : []);
     },
     dictation(u) { return dealt(sent(u, "dict", 6)); },
     shadow(u) { return dealt(sent(u, "speak", 6)); },
-    // The weekly check; a retake brings back up to three of the drills the learner missed.
+    // The weekly check; a retake brings back up to three of the drills the learner missed. At most five of the sixteen are
+    // typed: the dictation, two gaps, a form, a word from its letters.
     quiz(u) {
-      const vs = deal(u, "v", 4).map(({ i }, k) => keyed(Q.vocab(u, u.vocab[i], k < 3 ? "en-it" : "listen"), u, "v", i));
-      return dealt(shuffle(fill(u, [].concat(drills(u, 7, Store.unit(u.id).q != null ? 3 : 0), formsOr(u, 1), vs, sent(u, "mean", 1), sent(u, "build", 2), sent(u, "dict", 1)), 16)));
+      const vs = deal(u, "v", 4).map(({ i }, k) => (k === 2 ? lettersOr(u, i, () => Q.vocab(u, u.vocab[i], "en-it")) : keyed(Q.vocab(u, u.vocab[i], k < 3 ? "en-it" : "listen"), u, "v", i)));
+      return dealt(shuffle(fill(u, [].concat(drills(u, 7, Store.unit(u.id).q != null ? 3 : 0, 2), formsOr(u, 1, ["type"]), vs, sent(u, "mean", 1), sent(u, "build", 2), sent(u, "dict", 1)), 16)));
     },
     // A visit's comprehension questions, in the order written: 3 of the dialogue's, 4 of the text's. The unit's own block deals
     // them, so another visit brings the others while the unit has more; o.free draws at random and leaves the deck alone (the
@@ -447,7 +578,7 @@
     const total = items.length;
     let pos = 0, right = 0, counted = 0, current = null, answered = false, keyHandler = null;
     const bar = h("div.rbar-fill"), count = h("span.rcount", { dir: "ltr" }); // "1 / 10", also in Hebrew
-    const stage = h("div.stage"), foot = h("div.rfoot");
+    const stage = h("div.stage"), foot = h("div.rfoot", { "aria-live": "polite" }); // the result is read out when it appears
     const root = h("div.runner",
       h("div.rtop", h("button.icon-btn", { type: "button", "aria-label": t("Leave this round"), title: t("Leave this round"), onclick: () => { done(); (opts.onExit || (() => {}))(); } }, icon("x")),
         h("div.rbar", bar), count), stage, foot);
@@ -471,7 +602,9 @@
         clear(foot); foot.className = "rfoot show " + (ok ? "good" : "bad");
         const said = [info.detail ? h("div.rdetail", { dir: "auto" }, info.detail) : null, info.note ? h("div.rnote", { dir: "auto" }, info.note) : null];
         if (info.noteFirst) said.reverse(); // "Also right. The course's form:" comes before the form
-        const body = h("div.rfoot-body", h("strong", h("span", { dir: "ltr" }, ok ? (info.title || "Giusto!") : (info.title || "Non proprio"))), said); // Italian titles: "Giusto!", not "!Giusto" in Hebrew
+        // right or wrong in words in the interface language and an icon, not only by colour; then the Italian title
+        const verdict = h("span.verdict", { dir: "auto" }, icon(ok ? "check" : "x"), h("span", ok ? t("Right") : t("Wrong")));
+        const body = h("div.rfoot-body", verdict, h("strong", h("span", { dir: "ltr" }, ok ? (info.title || "Giusto!") : (info.title || "Non proprio"))), said); // Italian titles: "Giusto!", not "!Giusto" in Hebrew
         const why = h("div.why", { dir: "auto" });
         const actions = h("div.rfoot-actions");
         if (!ok && current.it.type !== "speak" && current.it.type !== "match") {
@@ -599,14 +732,17 @@
     },
     type(it, api) {
       // no phone autocorrect or capitals: the strict checks would mark the rewritten Italian wrong
-      const input = h("input.answer.it", { type: "text", id: "answer-input", autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: "false", lang: it.digits ? null : "it",
-        inputmode: it.inputmode || (it.digits ? "numeric" : null), placeholder: it.digits ? t("Type the digits") : t("Type in Italian"), "aria-label": t("Your answer") });
+      // Italian (and digits) always left to right, also in Hebrew
+      const shownAt = Date.now(), askId = "ask-" + shownAt + "-" + Math.floor(Math.random() * 1e6);
+      const input = h("input.answer.it", { type: "text", id: "answer-input", dir: "ltr", autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: "false", lang: it.digits ? null : "it",
+        inputmode: it.inputmode || (it.digits ? "numeric" : null), placeholder: it.digits ? t("Type the digits") : t("Type in Italian"), "aria-label": t("Your answer"), "aria-describedby": askId });
       const check = h("button.btn.primary", { type: "button", onclick: submit }, t("Check"));
       function submit() {
         if (input.disabled || !input.value.trim()) return;
-        let g = it.grade ? it.grade(input.value) : I.grade(input.value, it.answer); // it.grade: the item's own check ("alt", "joined": js/basics.js)
+        let g = it.grade ? it.grade(input.value) : I.grade(input.value, it.answer); // it.grade: the item's own check ("alt", "joined": js/basics.js; I.gradeForm)
         let own = null; // an item's grade may also be { g, note }: its own note for this answer
         if (g && typeof g === "object") { own = g.note; g = g.g; }
+        if (g === "wrong") g = "no"; // I.gradeForm's word for it
         if (g === "no" && it.article) g = I.grade(input.value, it.answer.replace(/^(il|lo|la|i|gli|le|un|uno|una) |^(l'|un')/i, "")) === "ok" ? "article" : "no";
         input.disabled = true; check.disabled = true;
         const note = { accent: t("Right letters, but check the accents."), typo: t("Almost: one small spelling slip."), article: t("Right word. Learn it with its article."),
@@ -614,11 +750,15 @@
         // said after: never digits ("17"); an item may name its words (sayAfter)
         api.answer(g !== "no", { detail: it.after || it.answer, note, noteFirst: g === "alt" || g === "bare", given: input.value, say: it.audio ? null : it.sayAfter || (it.digits ? null : it.answer) });
       }
-      input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !input.disabled) { e.preventDefault(); e.stopPropagation(); submit(); } });
+      // Enter held down does not check an answer. (The Enter that pressed Continue cannot reach this input: it is focused
+      // 30 ms after the question is drawn, and an empty answer is never checked.)
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !input.disabled) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) submit(); } });
       if (it.audio) Speech.say(it.audio);
       setTimeout(() => input.focus({ preventScroll: true }), 30);
-      return h("div.q", h("div.ask", it.ask), it.pic ? it.pic() : null, it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : ""), { dir: it.promptIt ? "ltr" : "auto" }, it.prompt) : null, it.audio ? listenRow(it.audio, true) : null,
-        input, it.digits ? null : accentBar(input), h("div.row", check));
+      // promptLabel: what a screen reader says for a prompt that is not words (a pattern of letters and blanks)
+      const prompt = it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : "") + (it.letters ? ".pattern" : ""), { dir: it.promptIt ? "ltr" : "auto" }, it.promptLabel ? h("span", { role: "img", "aria-label": it.promptLabel }, it.prompt) : it.prompt) : null;
+      return h("div.q", h("div.ask", { id: askId }, it.ask), it.pic ? it.pic() : null, prompt, it.audio ? listenRow(it.audio, true) : null,
+        it.sub ? h("div.sub", { dir: "auto" }, it.sub) : null, input, it.digits ? null : accentBar(input), h("div.row", check));
     },
     build(it, api) {
       const line = h("div.build-line.it", { "aria-label": t("Your sentence") }), bank = h("div.bank");

@@ -65,6 +65,28 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
           });
         });
       }
+      // verb (F2): one infinitive per Italian column of a conjugation table (rows whose first cell is a subject, "s"); null for
+      // a column that holds two verbs. pairs: a table whose first two cells are Italian words in a relation.
+      if (g.verb !== undefined) {
+        const kinds = (ri) => { const k = Array.isArray(g.tcols) ? g.tcols[ri] : g.tcols; return typeof k === "string" ? k : ""; };
+        const rows = (g.table || []).map((r, ri) => ri).filter((ri) => !(g.thead && ri === 0) && kinds(ri)[0] === "s");
+        if (!g.table || rows.length < 3) p("verb needs a conjugation table (3+ rows whose first cell is a subject, tcols \"s\"): " + g.h);
+        else if (!Array.isArray(g.verb) || !g.verb.length || !g.verb.some(isS)) p("verb must be a list of infinitives: " + g.h);
+        else {
+          if (rows.some((ri) => g.table[ri].length - 1 < g.verb.length)) p("verb has more entries than the table has columns: " + g.h);
+          g.verb.forEach((v, c) => {
+            if (v !== null && !(typeof v === "string" && /^\p{Ll}+(are|ere|ire|rre|(ar|er|ir|rr)si)$/u.test(v))) p("verb entry must be an infinitive or null: " + JSON.stringify(v) + " in " + g.h);
+            if (!rows.every((ri) => kinds(ri)[c + 1] === "i")) p("verb column " + (c + 1) + " is not an Italian column (tcols i) in every row: " + g.h);
+          });
+          // the conjugated columns are exactly the verb's: an Italian column left over is a column without its infinitive
+          if (rows.some((ri) => kinds(ri).slice(g.verb.length + 1).includes("i"))) p("verb names fewer columns than the table conjugates: " + g.h);
+        }
+      }
+      if (g.pairs !== undefined) {
+        const kinds = (ri) => { const k = Array.isArray(g.tcols) ? g.tcols[ri] : g.tcols; return typeof k === "string" ? k : ""; };
+        if (!["participle", "plural", "feminine", "opposite"].includes(g.pairs)) p("pairs must be participle, plural, feminine or opposite: " + g.h);
+        if (!g.table || g.table.filter((r, ri) => !(g.thead && ri === 0) && kinds(ri).slice(0, 2) === "ii").length < 3) p("pairs needs a table with 3+ rows whose first two cells are Italian: " + g.h);
+      }
       if (!Array.isArray(g.examples) || g.examples.length < 2 || !g.examples.every((e) => e.length === 2 && e.every(isS))) p("grammar examples");
     });
     if (!Array.isArray(u.phrases) || u.phrases.length < 8) p("phrases count");
@@ -87,6 +109,14 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
       if (!isS(x.a) || !isS(x.en)) p("drill a/en " + x.q);
       if (!Array.isArray(x.options) || x.options.length < 3 || x.options.length > 4 || !x.options.includes(x.a)) p("drill options " + x.q);
       if (new Set(x.options).size !== (x.options || []).length) p("drill dup options " + x.q);
+      // typed answers (F1): base is shown in brackets after the gap; also are other right answers when typed, so none may be
+      // an option (the choice would have two right answers); typed is set by the pipeline, only ever true
+      if (x.base !== undefined && (!isS(x.base) || /___|[()]/.test(x.base))) p("drill base must be a word (no gap, no brackets): " + x.q);
+      if (x.also !== undefined) {
+        if (!Array.isArray(x.also) || !x.also.length || !x.also.every(isS)) p("drill also must be a list of answers: " + x.q);
+        else x.also.forEach((y) => { if (norm(y) === norm(x.a)) p("drill also repeats the answer: " + x.q); if ((x.options || []).some((o) => norm(o) === norm(y))) p("drill also is one of the options (two right options): " + x.q); });
+      }
+      if (x.typed !== undefined && x.typed !== true) p("drill typed must be true or absent: " + x.q);
       if (x.options && x.options[0] === x.a) first++;
     });
     if (u.drills && first > u.drills.length * 0.5) p("correct option is first too often");

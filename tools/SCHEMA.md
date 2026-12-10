@@ -33,7 +33,13 @@ UNIT:
       body: "Plain-English explanation, 2-5 sentences. Use **bold** for Italian forms and *italics* for emphasis. No HTML. Separate paragraphs with \n\n.",
       table: [ ["io", "sono", "I am"], ["tu", "sei", "you are"] ],   // optional; rows of 2-4 cells
       tcols: "sie",                   // required with `table`: which cells are Italian, English, ... (see below)
-      examples: [ ["Io sono Marco.", "I am Marco."] ]                 // 2-4 pairs [it, en]
+      examples: [ ["Io sono Marco.", "I am Marco."] ],                // 2-4 pairs [it, en]
+      verb: ["essere"],               // optional, conjugation tables only: one infinitive per Italian column after the
+                                      // subject column (null for a column that holds two verbs, "dormire / finire"). The
+                                      // forms can then be typed from "noi ___ (andare)" and the table's forms hidden on the
+                                      // grammar page. validate.js checks it names exactly the table's Italian columns.
+      pairs: "plural"                 // optional, instead: the table's first two cells are Italian words in this relation,
+                                      // "participle" | "plural" | "feminine" | "opposite"; each row is asked both ways, typed
     }
   ],
   // Grammar tables: `tcols` is one string for every row, or an array with one string per row. One letter per cell:
@@ -75,6 +81,13 @@ UNIT:
     // expression. Once a unit has more than 22 drills and any of them has g, each section needs at least 6. The target
     // is 12 per section (a narrow one-rule section may stop short of it); the cap of 48 leaves room for that even in a unit whose existing drills lean to one section.
     // No two drills of a level may complete to the same sentence.
+    // Typed answers (optional): base: "essere" (the base form, shown in brackets after the gap: "Io ___ (essere)
+    // italiano."), also: ["Di"] (other answers right when typed; never one of the options), typed: true (set by the
+    // pipeline once two blind solvers typed the answer without options). A drill is typed (p2, the weekly check) when it
+    // has typed or base, or when its answer and every option are in one closed set (articles; prepositions with and
+    // without the article; possessives; c'è / ci sono; forms of questo / quello: `CLOSED` in js/exercises.js). A typed
+    // answer is checked by ITALIANO.gradeForm: strict, accents off are right with a note unless that makes another word,
+    // no one-letter tolerance; only the answer and `also` are accepted.
   ],
   roleplay: {
     scenario: "English, 1-2 sentences, addressed to the learner: the situation and what they must achieve.",
@@ -131,7 +144,13 @@ Besides drills, vocab and phrases, the rounds make questions from what a unit al
   scored, because another order is often also correct.
 - A conjugation table (`tcols` rows starting with `s`, subjects that are only pronouns: io, tu, lui/lei, Lei, noi, voi,
   loro) gives "choose the right form" items, one per Italian cell; cells with `/`, brackets, `+`, `=`, digits, `!`, `?`
-  or stems are skipped.
+  or stems are skipped. With `verb` the same item is typed in p2 and the weekly check, and a form found in one row only
+  is also asked the other way ("vado: who?", a choice). A `pairs` table gives one item each way per row (the prompt must
+  be in no other row of its column; "(m.)" is dropped); these come after all the forms in `Pool.forms`, section by
+  section, so marking a new section with `pairs` moves only later pairs items (a few repeats at worst).
+- Every single-word headword (lower-case letters, 4 or more) can be asked from its missing letters: the meaning and the
+  word with its hard letters hidden (double consonants, gn, gl, sc, ch, gh, qu, h, a final accent; else two consonants),
+  typed whole, strictly (deck `v`, letters mode: once in p1, p2 and the weekly check).
 
 ### Basics ("Le basi", js/basics.js): frozen decks, and what it relies on
 Basics content is not written in `content/`: every item comes from the generators in js/basics.js (`num`, `euro`,

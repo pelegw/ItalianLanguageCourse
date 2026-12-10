@@ -96,6 +96,7 @@ ITALIANO.register({
             ["essere / stare", "stato", "been"]
           ],
           tcols: "iie",
+          pairs: "participle",
           examples: [
             ["Che cosa hai fatto sabato?", "What did you do on Saturday?"],
             ["Abbiamo preso il treno delle nove.", "We took the nine o'clock train."],
@@ -276,6 +277,7 @@ ITALIANO.register({
             ["loro", "si alzano", "they get up"]
           ],
           tcols: "sie",
+          verb: ["alzarsi"],
           examples: [
             ["A che ora ti svegli?", "What time do you wake up?"],
             ["Mi lavo i denti dopo colazione.", "I brush my teeth after breakfast."],
@@ -309,6 +311,7 @@ ITALIANO.register({
             ["loro", "si sono alzati / alzate", "they got up"]
           ],
           tcols: "sie",
+          verb: ["alzarsi"],
           examples: [
             ["Stamattina mi sono svegliata tardi.", "This morning I woke up late."],
             ["Marco si è fatto la barba.", "Marco shaved."],
@@ -477,6 +480,7 @@ ITALIANO.register({
             ["loro", "parlavano", "prendevano", "dormivano"]
           ],
           tcols: "siii",
+          verb: ["parlare", "prendere", "dormire"],
           examples: [
             ["Da piccolo abitavo in campagna.", "As a child I lived in the countryside."],
             ["Mia nonna cucinava sempre la domenica.", "My grandmother always cooked on Sundays."],
@@ -495,6 +499,7 @@ ITALIANO.register({
             ["loro", "erano", "facevano", "bevevano / dicevano"]
           ],
           tcols: "siii",
+          verb: ["essere", "fare", null],
           examples: [
             ["Ero un bambino timido.", "I was a shy child."],
             ["Che cosa facevate dopo la scuola?", "What did you use to do after school?"],
@@ -1289,6 +1294,7 @@ ITALIANO.register({
             ["loro", "parleranno", "prenderanno", "partiranno"]
           ],
           tcols: "siii",
+          verb: ["parlare", "prendere", "partire"],
           examples: [
             ["Prenoterò il volo stasera.", "I'll book the flight tonight."],
             ["Partiremo tra due settimane.", "We'll leave in two weeks."],

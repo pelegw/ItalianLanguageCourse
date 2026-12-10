@@ -50,6 +50,7 @@ ITALIANO.register({
             ["loro", "parlerebbero", "prenderebbero", "finirebbero"]
           ],
           tcols: ["iiii", "siii", "siii", "siii", "siii", "siii", "siii"],
+          verb: ["parlare", "prendere", "finire"],
           examples: [
             ["Con più tempo libero, leggerei un libro alla settimana.", "With more free time, I would read a book a week."],
             ["Noi pagheremmo volentieri, ma abbiamo solo contanti.", "We would gladly pay, but we only have cash."],
@@ -635,6 +636,7 @@ ITALIANO.register({
             ["loro", "parlino", "prendano", "dormano / finiscano"]
           ],
           tcols: ["iiii", "siii", "siii", "siii", "siii"],
+          verb: ["parlare", "prendere", null],
           examples: [
             ["Penso che Marta lavori troppo.", "I think Marta works too much."],
             ["Credo che i ragazzi prendano l'autobus delle otto.", "I believe the kids take the eight o'clock bus."],
@@ -1042,6 +1044,7 @@ ITALIANO.register({
           ],
           thead: true,
           tcols: ["-ii", "sii", "sii", "sii", "sii", "sii", "sii"],
+          verb: ["vedere", "partire"],
           examples: [
             ["Quando sono arrivata, la riunione era già cominciata.", "When I arrived, the meeting had already started."],
             ["Non avevo fame perché avevo mangiato un panino in treno.", "I wasn't hungry because I had eaten a sandwich on the train."],
@@ -1434,6 +1437,7 @@ ITALIANO.register({
           ],
           thead: true,
           tcols: ["-ii", "sii", "sii", "sii", "sii", "sii", "sii"],
+          verb: ["finire", "arrivare"],
           examples: [
             ["Tra un anno avrò cambiato lavoro.", "In a year I will have changed jobs."],
             ["Entro le otto saremo già tornati a casa.", "By eight o'clock we will already have got back home."],
@@ -1659,6 +1663,7 @@ ITALIANO.register({
             ["loro", "parlassero", "avessero", "fossero"]
           ],
           tcols: ["iiii", "siii", "siii", "siii", "siii", "siii", "siii"],
+          verb: ["parlare", "avere", "essere"],
           examples: [
             ["Se dormissi di più, saresti meno nervoso.", "If you slept more, you would be less irritable."],
             ["Se facessero meno rumore, potrei lavorare.", "If they made less noise, I could work."],

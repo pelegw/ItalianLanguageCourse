@@ -130,14 +130,63 @@
       d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     return d[a.length][b.length];
   }
-  // "ok" exact, "accent" right letters but an accent is off, "typo" one slip in a longer answer, "no".
+  // Every Italian word the course shows (accents off): vocab entries and examples, grammar tables' Italian cells and
+  // examples, drills (filled in), phrases and dialogue lines. Built once, on the first slip that needs it (a few ms).
+  let KNOWN = null;
+  const knownWords = () => {
+    if (KNOWN) return KNOWN;
+    const set = new Set(), put = (s) => strip(norm(s)).replace(/'/g, "' ").split(" ").forEach((w) => { if (w) set.add(w); });
+    allUnits().forEach((u) => {
+      u.vocab.forEach((v) => { put(v[0]); put(v[2]); });
+      u.grammar.forEach((g) => { (g.examples || []).forEach((e) => put(e[0])); (g.table || []).forEach((r, ri) => { const k = cellKinds(g, ri); r.forEach((c, j) => { if (k[j] === "i" || k[j] === "s") put(c); }); }); });
+      u.drills.forEach((d) => put(d.q.replace("___", d.a)));
+      u.phrases.forEach((p) => put(p[0])); u.dialogue.lines.forEach((l) => put(l[1]));
+    });
+    return (KNOWN = set);
+  };
+  // "ok" exact, "accent" right letters but an accent is off, "typo" one slip in a longer answer, "no". A slip is not
+  // forgiven when it makes another word the course uses ("parlato" typed for "parlano"): that is a wrong form, not a slip.
   function grade(given, expected) {
     const g = norm(given), e = norm(expected);
     if (!g) return "no";
     if (g === e) return "ok";
     if (strip(g) === strip(e)) return "accent";
-    if (e.length >= 7 && lev(strip(g), strip(e)) <= 1) return "typo";
+    if (e.length >= 7 && lev(strip(g), strip(e)) <= 1) {
+      const mine = words(e), other = words(g).filter((w) => { const at = mine.indexOf(w); if (at < 0) return true; mine.splice(at, 1); return false; });
+      return other.some((w) => knownWords().has(w)) ? "no" : "typo";
+    }
     return "no";
+  }
+  /* A typed form (a gap, a verb form, a word from its letters): strict. Before comparing: case, punctuation and spaces;
+     "e'" at the start is "è"; "l' amico" is "l'amico"; an apostrophe typed for a final accent ("perche'") counts as that
+     accent missing. "ok" the answer; "alt" one of `also` (right, shown with the course's form); "accent" the same letters
+     with accents off (right, with a note) unless that makes another word (ACCENTED: "e" for "è"): then "wrong". No
+     one-letter tolerance: one letter is all that tells "italiano" from "italiana". */
+  // words that an accent turns into another word, written without it (the plain form is a word too); beside APART in js/exercises.js
+  const ACCENTED = ["e", "da", "la", "li", "si", "ne", "te", "se", "di", "papa"];
+  // (an elision ends in a consonant: "l' amico", "dell' acqua"; after a vowel the apostrophe is an accent or "po'", never joined)
+  const formPrep = (s) => norm(s).replace(/^e' /, "è ").replace(/^e'$/, "è").replace(/([^\saeiouàèéìòù])' +(?=\p{L})/gu, "$1'");
+  function gradeForm(typed, answer, also) {
+    const g = formPrep(typed), a = formPrep(answer), alts = (also || []).map(formPrep);
+    if (!g) return "wrong";
+    if (g === a) return "ok";
+    if (alts.includes(g)) return "alt";
+    // word by word: the same letters, accents apart; an apostrophe typed after a final vowel stands for its accent
+    const near = (want) => {
+      const G = g.split(" "), W = want.split(" ");
+      if (G.length !== W.length) return false;
+      return G.every((x, i) => {
+        const w = W[i], meant = /[aeiou]'$/.test(x) && !/'$/.test(w), y = meant ? x.slice(0, -1) : x;
+        if (x === w) return true;
+        if (strip(y) !== strip(w)) return false;
+        // another word: the plain form typed for the accented one, or the reverse ("e" for "è", "dà" for "da", "e'" for "e")
+        if (meant) return !(w === strip(w) && ACCENTED.includes(w));
+        return !(ACCENTED.includes(strip(w)) && (y === strip(y)) !== (w === strip(w)));
+      });
+    };
+    if (near(a)) return "accent";
+    if (alts.some(near)) return "alt";
+    return "wrong";
   }
   const words = (s) => strip(norm(s)).replace(/'/g, "' ").split(" ").filter(Boolean);
   // Which expected words were heard, in order (longest common subsequence). Returns {score, hits[]}.
@@ -950,7 +999,7 @@
     return R;
   })();
 
-  Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, Refresh, levelGuide });
+  Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, gradeForm, ACCENTED, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, Refresh, levelGuide });
   I.boot = function () { initCloud(); Speech.init(); AI.init(); };
   // Started here, not from I.boot: a tab whose later scripts failed to load in the middle of a deploy still heals.
   Refresh.start();

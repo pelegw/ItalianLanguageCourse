@@ -48,6 +48,7 @@ ITALIANO.register({
             ["che loro", "abbiano capito", "siano partiti/e"]
           ],
           tcols: "sii",
+          verb: ["capire", "partire"],
           examples: [
             ["Spero che non ti sia offesa.", "I hope you (f.) didn't take offence."],
             ["È possibile che abbiano cambiato idea.", "It's possible they have changed their minds."],
@@ -66,6 +67,7 @@ ITALIANO.register({
             ["che loro", "avessero capito", "fossero partiti/e"]
           ],
           tcols: "sii",
+          verb: ["capire", "partire"],
           examples: [
             ["Non sapevo che vi foste già conosciuti.", "I didn't know you had already met."],
             ["Pensavamo che avessero prenotato loro.", "We thought they had booked."],
@@ -250,6 +252,7 @@ ITALIANO.register({
             ["loro", "avrebbero fatto", "sarebbero andati/e"]
           ],
           tcols: "sii",
+          verb: ["fare", "andare"],
           examples: [
             ["Al posto tuo avrei fatto lo stesso.", "In your place I would have done the same."],
             ["Avresti potuto avvisarmi!", "You could have warned me!"],
@@ -451,6 +454,7 @@ ITALIANO.register({
             ["loro", "parlarono", "crederono / credettero", "dormirono"]
           ],
           tcols: ["iiii", "siii", "siii", "siii", "siii", "siii", "siii"],
+          verb: ["parlare", "credere", "dormire"],
           examples: [
             ["Garibaldi partì da Quarto con mille volontari.", "Garibaldi set out from Quarto with a thousand volunteers."],
             ["I Medici governarono Firenze per quasi tre secoli.", "The Medici ruled Florence for almost three centuries."],

@@ -217,10 +217,20 @@
           h("button.btn.ghost", { type: "button", onclick: () => Speech.stop() }, icon("stop"), t("Stop"))), grid, after());
       first(10);
     } else if (b === "g") {
-      u.grammar.forEach((g) => {
+      u.grammar.forEach((g, gi) => {
         const more = h("div.md.more", { dir: "auto" });
+        // a table with its forms marked (`verb`: the conjugated columns; `pairs`: the second column) can hide them to test
+        // oneself: each hidden cell is a button that shows it. Unscored, and nothing is kept.
+        const hides = (ri, i) => !(g.thead && ri === 0) && ((Array.isArray(g.verb) && I.cellKinds(g, ri)[0] === "s" && i >= 1 && i <= g.verb.length) || (g.pairs && I.cellKinds(g, ri).slice(0, 2) === "ii" && i === 1));
+        const cells = [], tbl = g.table ? h("table.gt", g.table.map((r, ri) => { const k = I.cellKinds(g, ri), say = I.tableSay(g, ri); return h("tr", r.map((c, i) => { const td = h("td" + (k[i] === "i" || k[i] === "s" ? ".it" : ""), { dir: "auto" }, c); if (hides(ri, i) && c.trim()) cells.push([td, c]); return td; }), h("td.tsay", say ? sayBtn(say) : null)); })) : null;
+        const hideForms = (on) => {
+          tbl.classList.toggle("hiding", on);
+          tbl.querySelectorAll(".tsay").forEach((x) => { x.style.visibility = on ? "hidden" : ""; }); // the voice would give them away
+          cells.forEach(([td, c]) => { clear(td); if (!on) { td.classList.remove("hid"); td.append(c); return; } td.classList.add("hid"); const b = h("button.peek", { type: "button", "aria-label": t("Show this form") }, "?"); b.onclick = () => { clear(td); td.classList.remove("hid"); td.append(c); }; td.append(b); });
+        };
         host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), add(I.md(g.body), []),
-          g.table ? h("div.table-wrap", h("table.gt", g.table.map((r, ri) => { const k = I.cellKinds(g, ri), say = I.tableSay(g, ri); return h("tr", r.map((c, i) => h("td" + (k[i] === "i" || k[i] === "s" ? ".it" : ""), { dir: "auto" }, c)), h("td.tsay", say ? sayBtn(say) : null)); }))) : null,
+          tbl ? h("div.table-wrap", tbl) : null,
+          tbl && cells.length ? h("div.row.wrap", I.toggle(t("Hide the forms"), false, hideForms, "hide-forms-" + gi)) : null,
           h("ul.examples", g.examples.map((e) => h("li", h("span.it", e[0]), sayBtn(e[0]), h("small", { dir: "auto" }, e[1])))),
           AI.slot("more", () => h("button.btn.ghost.small", { type: "button", onclick: async (e) => {
             e.target.disabled = true; more.textContent = t("Thinking…");
@@ -293,9 +303,9 @@
       const marked = SECT.filter(([k]) => s[k] != null), sum = marked.reduce((a, [k]) => a + s[k], 0);
       return h("table.gt.exam-table",
         SECT.filter(([k]) => s[k] != null || u[k]).map(([k, it, en]) => s[k] != null
-          ? h("tr" + (s[k] >= pass ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", s[k] + " / " + max))
+          ? h("tr" + (s[k] >= pass ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", { dir: "ltr" }, s[k] + " / " + max))
           : h("tr.nm", h("td.it", it), h("td", t(en)), h("td.num", { dir: "auto" }, unNote(u[k])))),
-        examNew(r) && marked.length ? h("tr.total", h("td.it", "Totale"), h("td", marked.length < SECT.length ? t("{n} of {m} sections marked", { n: marked.length, m: SECT.length }) : ""), h("td.num", sum + " / " + max * marked.length)) : null);
+        examNew(r) && marked.length ? h("tr.total", h("td.it", "Totale"), h("td", marked.length < SECT.length ? t("{n} of {m} sections marked", { n: marked.length, m: SECT.length }) : ""), h("td.num", { dir: "ltr" }, sum + " / " + max * marked.length)) : null);
     };
     function stage(i) {
       if (i >= SECT.length) return finish();
@@ -303,9 +313,10 @@
       const [k, it, en] = SECT[i];
       // next(mark): a mark out of sc.max; next(null, why): the section is not marked
       const next = (mark, why) => { if (mark != null) { scores[k] = mark; delete un[k]; } else { un[k] = why || { by: "skip" }; delete scores[k]; } stage(i + 1); };
-      // A quiz section: right answers out of those scored, on the level's scale (Math.round: to the nearest mark).
+      // A quiz section: right answers out of those scored, on the level's scale, rounded down, so a fail is never rounded
+      // up to a pass (7 of 12 needs 58.3%, 11 of 20 needs 55%). Only the tutor's mark out of 20 is rounded (I.fromTwenty).
       // exam: "Why?" is not given the reading or transcript, which could help with the section's other questions
-      const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => (r.total ? next(Math.round((r.right / r.total) * sc.max)) : next(null, { by: "none" })) }); };
+      const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => (r.total ? next(Math.floor((r.right * sc.max) / r.total)) : next(null, { by: "none" })) }); };
       const start = () => {
         if (k === "a") quiz(fresh(units, "a").flatMap((u) => I.Rounds.listening(u, { free: true })));
         else if (k === "l") quiz(fresh(units.filter((u) => u.reading), "l").flatMap((u) => I.Rounds.reading(u, { free: true })));
@@ -332,7 +343,7 @@
       const pass = marked.length > 0 && marked.every((k) => scores[k] >= sc.pass);
       const r = Store.s.tests[Lv] = { v: 2, t: Date.now(), max: sc.max, s: scores, un, pass, u: used }; Store.addXP(100);
       clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? (some ? "Superate le parti valutate." : "Esame superato!") : "Non ancora."), table(r),
-        some ? h("p.note", { dir: "auto" }, (pass ? t("Passed on the marked sections only. Not marked: {list}.", { list: unList(un) }) : t("Not passed, on the marked sections only. Not marked: {list}.", { list: unList(un) }))) : null,
+        some ? h("p.note", { dir: "auto" }, (!marked.length ? t("No section was marked, so the exam is not passed. Not marked: {list}.", { list: unList(un) }) : pass ? t("Passed on the marked sections only. Not marked: {list}.", { list: unList(un) }) : t("Not passed, on the marked sections only. Not marked: {list}.", { list: unList(un) }))) : null,
         h("p.muted", { dir: "auto" }, pass ? (some ? t("You reached the pass mark in every section that was marked. In the real exam every section is marked, so sit the others with the tutor when you can.") : t("You reached the pass mark in every section. You are ready for the next level."))
           : t("In CILS at this level you need {p} out of {m} in every section. Rework the sections below {p}, then retake the exam: the questions change each time.", { p: sc.pass, m: sc.max })),
         h("div.row.center", link("path", ".btn.primary", t("Back to the course")))));

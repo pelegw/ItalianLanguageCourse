@@ -91,8 +91,18 @@
     const self = h("div.selfrate", { hidden: true }, h("span.muted", t("Compare your answer with the model. How close were you?")),
       opts && opts.exam ? h("small.muted", { dir: "auto" }, t("This is your own rating: it is shown with your result, but it is not a mark and does not count towards passing.")) : null,
       h("div.row.wrap", SELF.map((label) => h("button.btn.ghost", { type: "button", onclick: () => { self.hidden = true; finish(null, { by: "self", label }); } }, t(label)))));
-    const showModel = h("button.btn.ghost", { type: "button", onclick: () => { model.hidden = false; showModel.hidden = true; if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
+    // In the mock exam the model answer is shown only once the outcome is settled: the tutor's mark has arrived, there is
+    // no tutor (the section can only be rated by the learner, which is not a mark), or the learner chose to rate
+    // themselves instead (the tutor is then not asked). Otherwise it could be copied into the answer and marked as a pass.
+    // And one tutor mark per section: after a mark, "Get feedback" stays off, so a failing mark cannot be retried.
+    const exam = !!(opts && opts.exam);
+    let selfOnly = false;
+    const settled = () => !exam || !!out.dataset.scored || selfOnly || !AI.can("feedback");
+    const showModel = h("button.btn.ghost", { type: "button", onclick: () => { if (!settled()) return; model.hidden = false; showModel.hidden = true; if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
+    const lockModel = () => { showModel.disabled = !settled(); showModel.title = showModel.disabled ? t("In the exam the model answer is shown after the tutor's mark.") : ""; };
+    const selfBtn = h("button.btn.ghost", { type: "button", id: kind + "-self-instead", onclick: () => { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; lockModel(); showModel.click(); } }, t("Rate myself instead (not marked)"));
     const ask = h("button.btn.primary", { type: "button", onclick: async () => {
+      if (exam && (out.dataset.scored || selfOnly)) return;
       if (wc(box.value) < 3) { I.toast(t("Write or say a few words first.")); return; }
       ask.disabled = true; clear(out).append(h("p.muted", t("The tutor is reading your answer…")));
       try {
@@ -110,18 +120,19 @@
         if (!(raw >= 0 && raw <= 20) || typeof r.corrected !== "string" || (r.fixes != null && !Array.isArray(r.fixes))) throw { code: "invalid_json" };
         const mark = fromTwenty(L, Math.round(raw)), ok = mark >= sc.pass;
         out.dataset.scored = "1"; self.hidden = true;
-        clear(out).append(h("div.fb-score" + (ok ? ".good" : ".bad"), h("span.it", String(mark)), h("small", " / " + sc.max), h("span.muted", " · " + (ok ? t("exam pass mark is {n}", { n: sc.pass }) : t("below the exam pass mark of {n}", { n: sc.pass })))),
+        clear(out).append(h("div.fb-score" + (ok ? ".good" : ".bad"), h("span", { dir: "ltr" }, h("span.it", String(mark)), h("small", " / " + sc.max)), h("span.muted", " · " + (ok ? t("exam pass mark is {n}", { n: sc.pass }) : t("below the exam pass mark of {n}", { n: sc.pass })))),
           h("p", { dir: "auto" }, String((r && r.strengths) || "")),
           h("div.eyebrow", t("Your answer, corrected")), h("p.it", String((r && r.corrected) || "")), r && r.corrected ? sayBtn(String(r.corrected), { label: t("Listen"), tutor: true }) : null,
           Array.isArray(r && r.fixes) && r.fixes.length ? h("ul.fixes", r.fixes.slice(0, 4).map((f) => h("li", { dir: "auto" }, String(f)))) : null);
         finish(mark, { by: "tutor" });
+        if (exam) { selfBtn.hidden = true; lockModel(); return; } // one mark per section: the button stays off
       } catch (e) { if (e.code === "cancelled") return; clear(out).append(h("p.bad-text", AI.say(e.code))); }
       ask.disabled = false;
     } }, t("Get feedback from the tutor"));
     clear(host).append(h("div.task",
       h("div.task-prompt", h("div.eyebrow", speak ? "Produzione orale" : "Produzione scritta"), h("p.lead", { dir: "auto" }, task.prompt),
         task.points ? h("ul", task.points.map((p) => h("li", { dir: "auto" }, p))) : null),
-      box, speak ? null : accentBar(box), h("div.row.wrap.between", h("div.row.wrap", mic, AI.slot("feedback", () => ask), showModel), counter),
+      box, speak ? null : accentBar(box), h("div.row.wrap.between", h("div.row.wrap", mic, AI.slot("feedback", () => ask), exam ? AI.slot("feedback", () => { lockModel(); return h("span.row.wrap", showModel, out.dataset.scored ? null : selfBtn); }, () => { lockModel(); return showModel; }) : showModel), counter),
       AI.slot("feedback", null, () => h("p.muted", t("The tutor is not available in this view, so check yourself against the model answer."))), out, self, model));
   }
 

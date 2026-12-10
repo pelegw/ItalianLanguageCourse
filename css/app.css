@@ -216,6 +216,10 @@ html.has-note body { padding-bottom: var(--note-h, 64px); } html.has-note #toast
 .rfoot strong { font-family: var(--display); font-size: 1.45rem; } .rfoot.good strong { color: var(--good); } .rfoot.bad strong { color: var(--bad); }
 .rdetail { font-family: var(--display); font-size: 1.15rem; } .rnote { font-size: .9rem; color: var(--muted); } .rfoot-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .why { grid-column: 1 / -1; font-size: .95rem; } .why:empty { display: none; }
+.verdict { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: .95rem; } .verdict .ic { width: 20px; height: 20px; }
+.rfoot.good .verdict { color: var(--good); } .rfoot.bad .verdict { color: var(--bad); }
+.prompt.pattern { letter-spacing: .12em; font-variant-ligatures: none; }
+.gt td.hid { min-width: 5em; } .gt .peek { min-height: 44px; min-width: 44px; padding: 4px 12px; border: 1.5px dashed var(--line); border-radius: 10px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
 .result { display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; padding: 40px 24px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); max-width: 720px; margin: 0 auto; width: 100%; }
 .score .it { font-size: 5.5rem; font-weight: 600; line-height: 1; } .score small { font-size: 1.6rem; color: var(--muted); } .result .lead.it, .result .lead { font-size: 1.5rem; font-family: var(--display); }
 .result .after { justify-content: center; }
