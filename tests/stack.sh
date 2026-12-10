@@ -28,14 +28,15 @@ dc up -d --wait nginx >/dev/null 2>&1; v4=$(version); p4=$(inpage)
 # the version, a symlink does not count, and a missing directory, an empty one (what Docker makes of a missing mount)
 # or an unreadable file stops it (exit 1, so no nginx).
 vt=tests/out/version-cases; rm -rf "$vt"; mkdir -p "$vt/a/js" "$vt/a/content" "$vt/a/css"; echo page > "$vt/a/index.html"; echo one > "$vt/a/js/a.js"; echo c > "$vt/a/content/a1.js"; echo s > "$vt/a/css/app.css"
-for c in edit rename link nocss nojs unread; do cp -a "$vt/a" "$vt/$c"; done
+for c in edit rename link nocss nojs unread next; do cp -a "$vt/a" "$vt/$c"; done
+mkdir -p "$vt/next/content/next"; echo n > "$vt/next/content/next/a1.js" # the staged level (content/next/) counts too
 echo two > "$vt/edit/js/a.js"; mv "$vt/rename/js/a.js" "$vt/rename/js/b.js"; ln -s ../index.html "$vt/link/js/l.js"; rm -r "$vt/nocss/css"; rm "$vt/nojs/js/a.js"; ln -s ../index.html "$vt/nojs/js/l.js"; echo s > "$vt/unread/css/s.css"; chmod 000 "$vt/unread/css/s.css"
 vcase() { { docker run --rm --network none --user 65534 -v "$PWD/$vt/$1:/srv/www:ro" -v "$PWD/nginx/version.sh:/v.sh:ro" --entrypoint sh nginx:1.29-alpine /v.sh true 2>&1 || true; } | sed -n 's/^version.sh: course version \([0-9a-f]\{16\}\)$/\1/p'; }
-va=$(vcase a); ve=$(vcase edit); vr=$(vcase rename); vl=$(vcase link); vn=$(vcase nocss); vj=$(vcase nojs); vu=$(vcase unread)
+va=$(vcase a); vx=$(vcase next); ve=$(vcase edit); vr=$(vcase rename); vl=$(vcase link); vn=$(vcase nocss); vj=$(vcase nojs); vu=$(vcase unread)
 docker run --rm --network none --user 65534 -v "$PWD/$vt/nocss:/srv/www:ro" -v "$PWD/nginx/version.sh:/v.sh:ro" --entrypoint sh nginx:1.29-alpine /v.sh true >/dev/null 2>&1 && nrc=0 || nrc=$?
 chmod -R u+rwX "$vt"; rm -rf "$vt"
-[ -n "$va" ] && [ -n "$ve" ] && [ "$ve" != "$va" ] && [ -n "$vr" ] && [ "$vr" != "$va" ] && [ "$vl" = "$va" ] && [ -z "$vn" ] && [ -z "$vj" ] && [ -z "$vu" ] && [ "$nrc" = 1 ] \
-  || { echo "FAILED: version.sh (tree $va, a file changed $ve, renamed $vr, with a symlink $vl, no css/ '$vn' exit $nrc, js/ without files '$vj', unreadable '$vu')"; exit 1; }
+[ -n "$va" ] && [ -n "$vx" ] && [ "$vx" != "$va" ] && [ -n "$ve" ] && [ "$ve" != "$va" ] && [ -n "$vr" ] && [ "$vr" != "$va" ] && [ "$vl" = "$va" ] && [ -z "$vn" ] && [ -z "$vj" ] && [ -z "$vu" ] && [ "$nrc" = 1 ] \
+  || { echo "FAILED: version.sh (tree $va, a file in content/next/ added $vx, a file changed $ve, renamed $vr, with a symlink $vl, no css/ '$vn' exit $nrc, js/ without files '$vj', unreadable '$vu')"; exit 1; }
 # An existing database from before the sign-in record and the tutor's usage (the live server's case): the app adds the tables at its next start.
 dc exec -T db psql -q -U italiano -d italiano -c 'DROP TABLE signin_events; DROP TABLE tutor_usage' >/dev/null
 dc restart app >/dev/null 2>&1 && dc up -d --wait >/dev/null 2>&1

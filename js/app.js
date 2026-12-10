@@ -588,7 +588,26 @@
       h("div.row.wrap", me.role === "admin" && link("people", ".btn.ghost", { id: "opt-people" }, t("People and access")),
         me.role === "admin" && link("access", ".btn.ghost", { id: "opt-access" }, t("Sign-in problems")),
         h("button.btn.ghost", { type: "button", id: "opt-signout", onclick: leave }, t("Sign out"))),
+      me.role === "admin" ? previewField() : null,
       h("div.row.wrap", ["privacy", "terms"].map((page) => h("a.link", { href: page + "?lang=" + I.lang(), target: "_blank", rel: "noopener" }, page === "privacy" ? t("Privacy") : t("Terms of use")))));
+  }
+
+  // Admins only: the next A1 (content/next/a1.js) in place of today's, in this browser only, with its own progress (Store.preview).
+  function previewField() {
+    const box = h("input", { type: "checkbox", id: "opt-preview", checked: !!I.preview, onchange: async () => {
+      box.disabled = true;
+      if (await Store.preview(box.checked)) return; // the page reloads
+      box.checked = !!I.preview; box.disabled = false; I.toast(t("That did not work. Check your connection and try again."));
+    } });
+    return h("div.field.opt-preview", h("label", { dir: "auto" }, box, " ", t("Preview the next A1")),
+      h("small.muted", { dir: "auto" }, t("For checking the rebuilt A1 before it is published: only in this browser. Progress made in the preview is kept apart and never saved to your account.")));
+  }
+  // The preview is on: said at the top of every screen, with the way out.
+  function previewBar() {
+    if (!I.preview || document.getElementById("preview-bar")) return;
+    const out = h("button.btn.small.ghost", { type: "button", id: "preview-leave", onclick: async () => { out.disabled = true; if (!(await Store.preview(false))) out.disabled = false; } }, t("Leave the preview"));
+    document.body.insertBefore(h("div#preview-bar.preview-bar", { role: "note" }, h("span", { dir: "auto" }, I.previewing ? t("Preview of the next A1: only in this browser. Progress made here is kept apart and never saved to your account.")
+      : t("The preview is on, but the next A1 could not be loaded: this is today's A1.")), out), document.getElementById("main"));
   }
 
   /* ---------- people: admins see who has joined and can shut an account out ---------- */
@@ -899,6 +918,7 @@
   function start() {
     I.applyLanguage();
     I.boot();
+    previewBar();
     Refresh.safe = idle;
     window.addEventListener("hashchange", onHash);
     Store.onChange(() => {

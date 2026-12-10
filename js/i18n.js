@@ -40,6 +40,7 @@
     u.subtitle = or(p.subtitle, u.subtitle);
     u.goals = u.goals.map((g, i) => or((p.goals || [])[i], g));
     u.vocab.forEach((v, i) => { const t = (p.vocab || [])[i] || []; v[1] = or(t[0], v[1]); v[3] = or(t[1], v[3]); });
+    (u.fields || []).forEach((f, i) => { f.en = or((p.fields || [])[i], f.en); }); // the vocabulary's fields: their English names
     u.grammar.forEach((g, i) => {
       const t = (p.grammar || [])[i] || {};
       g.h = or(t.h, g.h); g.body = or(t.body, g.body); if (t.table) g.table = g.table.map((r, ri) => { const k = I.cellKinds(g, ri); return r.map((c, j) => (k[j] === "e" || k[j] === "m" ? or((t.table[ri] || [])[j], c) : c)); });

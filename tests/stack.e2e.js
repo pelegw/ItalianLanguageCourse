@@ -37,7 +37,7 @@ function client(ua) {
   // ---- the gate: nothing of the course without a session ----
   let r = await anon('GET', '/');
   ok(r.status === 302 && /\/login$/.test(r.loc || ''), 'signed-out / should redirect to /login, got ' + r.status + ' ' + r.loc);
-  for (const p of ['/js/core.js', '/content/a1.js', '/api/me', '/api/progress']) ok((await anon('GET', p)).status === 401, p + ' should be 401 signed out');
+  for (const p of ['/js/core.js', '/content/a1.js', '/content/next/a1.js', '/api/me', '/api/progress']) ok((await anon('GET', p)).status === 401, p + ' should be 401 signed out');
   for (const p of ['/server/src/index.js', '/.env', '/.git/config', '/compose.yml', '/tests/run.sh', '/api/auth/check']) ok((await anon('GET', p)).status === 404, p + ' should be 404');
   for (const p of ['/login', '/privacy', '/terms', '/public/legal.js', '/css/app.css', '/public/login.js']) ok((await anon('GET', p)).status === 200, p + ' should be open');
   // open static files: revalidated every time (Cloudflare would otherwise cache them for days), security headers kept
@@ -1517,6 +1517,101 @@ function client(ua) {
   ok((await google(client(), { email: 'gina@example.com' })) === '/', 'after a flood a real sign-in still works');
   top = (await access('?all=1&limit=1')).events[0];
   ok(top.kind === 'in' && top.email === 'gina@example.com', 'and is recorded: ' + JSON.stringify(top));
+  // ---- content numbers (epoch, tools/SCHEMA.md) through sync: today's A1 served with `epoch: 2` ----
+  {
+    const eve = client(); await eve.dev('eve@example.com'); await eve.join(CODE);
+    const oldA1 = (t, extra) => Object.assign({ v: 1, t, xp: 40, streak: { last: '', n: 0, best: 2 }, days: {}, prefs: { rate: 0.9, voice: 'claude', autoSpeak: true },
+      units: { 'a1-01': { w: 1, q: 90, done: 1 }, 'a2-01': { w: 1 } }, deal: { 'a1-01': { k: 1 }, 'a2-01': { k: 2 } }, tests: { A1: { v: 2, t: 1, pass: true }, A2: { v: 2, t: 2 } }, basics: { n1: { b: 90 } } }, extra);
+    ok((await eve('PUT', '/api/progress/state', oldA1(Date.now() - 60000))).status === 200 && (await eve('PUT', '/api/progress/srs', { t: Date.now() - 60000, c: { 'a1-01:0': [1, 1, 2.5, 1], 'a2-01:0': [1, 1, 2.5, 1] } })).status === 200, 'epoch: save an old-level account');
+    const bumped = async (who) => {
+      const c = await b.newContext({ viewport: { width: 1200, height: 900 } });
+      await c.addCookies([{ name: 'sid', value: who.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
+      const pg = await c.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', (e) => errs.push('epoch PAGEERR ' + e.message));
+      await pg.route('**/content/a1.js', async (rt) => { const r = await rt.fetch(), text = await r.text(); rt.fulfill({ response: r, body: text.replace('level: "A1",', 'level: "A1", epoch: 2,') }); });
+      await pg.goto(BASE + '/'); await pg.waitForSelector('.dot.synced');
+      return { c, pg };
+    };
+    const server = async () => (await eve('GET', '/api/progress')).data;
+    const e1 = await bumped(eve); await e1.pg.waitForTimeout(3500);
+    let d = await server();
+    ok(d.state.ep && d.state.ep.A1 === 2 && JSON.stringify(Object.keys(d.state.units)) === '["a2-01"]' && JSON.stringify(Object.keys(d.state.deal)) === '["a2-01"]' && !d.state.tests.A1 && d.state.tests.A2 && d.state.xp === 40 && d.state.basics.n1.b === 90,
+      'epoch: the account\'s progress loses its old A1 (XP, Le basi, A2 kept): ' + JSON.stringify({ ep: d.state.ep, units: d.state.units, tests: d.state.tests, xp: d.state.xp }));
+    ok(d.srs.ep && d.srs.ep.A1 === 2 && JSON.stringify(Object.keys(d.srs.c)) === '["a2-01:0"]', 'epoch: and its old A1 flashcards: ' + JSON.stringify(d.srs));
+    await e1.pg.evaluate(() => ITALIANO.Store.mark('a1-02', { w: 1 })); await e1.pg.waitForTimeout(3500);
+    // an old device (old code, no number) saves a newer copy with its old A1 progress: the server takes it (newest wins)...
+    ok((await eve('PUT', '/api/progress/state', oldA1(Date.now() + 5000, { xp: 999, units: { 'a1-05': { w: 1, done: 1 }, 'a2-03': { w: 1 } } }))).status === 200, 'epoch: an old device saves a newer copy');
+    // ...and the page, at its next look, keeps its new A1 and takes the rest, then sends the merged copy up
+    await e1.pg.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await e1.pg.waitForTimeout(3800);
+    const local = await e1.pg.evaluate(() => ({ u: Object.keys(ITALIANO.Store.s.units).sort(), xp: ITALIANO.Store.s.xp, ep: ITALIANO.Store.s.ep }));
+    d = await server();
+    ok(JSON.stringify(local.u) === '["a1-02","a2-03"]' && local.xp === 999 && local.ep.A1 === 2, 'epoch: the page keeps its new A1 and takes the rest of the newer copy: ' + JSON.stringify(local));
+    ok(d.state.ep && d.state.ep.A1 === 2 && JSON.stringify(Object.keys(d.state.units).sort()) === '["a1-02","a2-03"]' && d.state.xp === 999, 'epoch: and the account holds the merged copy: ' + JSON.stringify({ ep: d.state.ep, units: d.state.units, xp: d.state.xp }));
+    // an older save is still refused (newest wins is kept), and a second browser gets the new level's progress intact
+    const r409 = await eve('PUT', '/api/progress/state', oldA1(1000));
+    ok(r409.status === 409 && r409.data.current.ep.A1 === 2, 'epoch: an older save is still refused: ' + r409.status);
+    await e1.c.close();
+    const e2 = await bumped(eve); await e2.pg.waitForTimeout(500);
+    ok(JSON.stringify(await e2.pg.evaluate(() => Object.keys(ITALIANO.Store.s.units).sort())) === '["a1-02","a2-03"]', 'epoch: a second browser gets the same progress');
+    await e2.c.close();
+  }
+
+  // ---- the admins' preview of the next A1: this browser only, its own progress, never synced ----
+  {
+    ok((await boss('GET', '/content/next/a1.js')).status === 200, 'preview: content/next/a1.js is served to a signed-in person');
+    const admin = client(); await admin.dev('boss@example.com');
+    const eve = client(); await eve.dev('eve@example.com');
+    const open = async (who) => {
+      const c = await b.newContext({ viewport: { width: 1200, height: 900 } });
+      await c.addCookies([{ name: 'sid', value: who.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
+      const pg = await c.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', (e) => errs.push('preview PAGEERR ' + e.message));
+      pg.puts = 0; pg.on('request', (r) => { if (r.method() === 'PUT' && /\/api\/progress\//.test(r.url())) pg.puts++; });
+      pg.nexts = 0; pg.on('response', (r) => { if (/\/content\/next\/a1\.js/.test(r.url())) pg.nexts++; });
+      await pg.goto(BASE + '/#options'); await pg.waitForSelector('.dot.synced');
+      return { c, pg };
+    };
+    const shape = (pg) => pg.evaluate(() => ({ n: ITALIANO.levels.A1.units.length, next: !!ITALIANO.levels.A1.next, on: ITALIANO.preview, bar: !!document.getElementById('preview-bar'), sw: !!document.getElementById('opt-preview') }));
+    // a learner who is not an admin has no switch, and a flag set by hand is dropped
+    const ev = await open(eve);
+    ok(!(await shape(ev.pg)).sw, 'preview: no switch for a learner who is not an admin');
+    await ev.pg.evaluate(() => localStorage.setItem('italiano.preview.v1', 'a1'));
+    await ev.pg.reload(); await ev.pg.waitForFunction(() => !localStorage.getItem('italiano.preview.v1'), null, { timeout: 10000 }).catch(() => {});
+    await ev.pg.waitForSelector('.dot.synced');
+    let s = await shape(ev.pg);
+    ok(!s.on && !s.bar && s.n === 12 && !(await ev.pg.evaluate(() => localStorage.getItem('italiano.preview.v1'))), 'preview: a flag set by a learner who is not an admin is dropped: ' + JSON.stringify(s));
+    await ev.c.close();
+    // the admin: real progress first, then the preview
+    const ad = await open(admin);
+    await ad.pg.evaluate(() => ITALIANO.Store.mark('a2-02', { w: 1 })); await ad.pg.waitForTimeout(3500);
+    const before = JSON.stringify((await admin('GET', '/api/progress')).data.state);
+    s = await shape(ad.pg);
+    ok(s.sw && !s.on && !s.bar && s.n === 12, 'preview: the admin has the switch, off: ' + JSON.stringify(s));
+    await Promise.all([ad.pg.waitForEvent('load'), ad.pg.click('#opt-preview')]);
+    await ad.pg.waitForSelector('#preview-bar');
+    s = await shape(ad.pg);
+    ok(s.on && s.bar && s.next && s.n === 20 && ad.pg.nexts >= 1, 'preview: the next A1 (20 units) is loaded, with the banner: ' + JSON.stringify(s));
+    await ad.pg.screenshot({ path: OUT + 'preview-on.png' });
+    const puts = ad.pg.puts;
+    await ad.pg.evaluate(() => { ITALIANO.Store.mark('a1-15', { w: 1 }); ITALIANO.Store.addXP(5); }); await ad.pg.waitForTimeout(3500);
+    const kept = await ad.pg.evaluate(() => ({ prev: JSON.parse(localStorage.getItem('italiano.preview.state.v1')), real: JSON.parse(localStorage.getItem('italiano.state.v1')), dot: !!document.querySelector('.dot.local') }));
+    ok(ad.pg.puts === puts && JSON.stringify((await admin('GET', '/api/progress')).data.state) === before, 'preview: progress made in the preview never reaches the account');
+    ok(kept.prev && kept.prev.units['a1-15'] && kept.real && !kept.real.units['a1-15'] && kept.dot, 'preview: it is kept apart in this browser, and the header says "this device only": ' + JSON.stringify({ prev: kept.prev && Object.keys(kept.prev.units), real: kept.real && Object.keys(kept.real.units) }));
+    // the way out: today's A1 and the real progress, untouched
+    await Promise.all([ad.pg.waitForEvent('load'), ad.pg.click('#preview-leave')]);
+    await ad.pg.waitForSelector('.dot.synced');
+    s = await shape(ad.pg);
+    const real = await ad.pg.evaluate(() => Object.keys(ITALIANO.Store.s.units));
+    ok(!s.on && !s.bar && s.n === 12 && real.includes('a2-02') && !real.includes('a1-15'), 'preview: leaving it brings back today\'s A1 and the real progress: ' + JSON.stringify({ s, real }));
+    // back in, then signing out leaves nothing of either behind
+    await ad.pg.goto(BASE + '/#options'); await ad.pg.waitForSelector('#opt-preview');
+    await Promise.all([ad.pg.waitForEvent('load'), ad.pg.click('#opt-preview')]); await ad.pg.waitForSelector('#preview-bar');
+    ok((await ad.pg.evaluate(() => Object.keys(ITALIANO.Store.s.units))).includes('a1-15'), 'preview: its own progress is there again when it is switched back on');
+    await ad.pg.click('#top-signout'); await ad.pg.waitForSelector('#top-signout.sure'); await ad.pg.waitForTimeout(500); await ad.pg.click('#top-signout');
+    await ad.pg.waitForURL(/\/login$/, { timeout: 15000 }).catch(() => {});
+    const left = await ad.pg.evaluate(() => Object.keys(localStorage).filter((k) => /^italiano\.(state|srs|preview)/.test(k)));
+    ok(/\/login$/.test(ad.pg.url()) && !left.length, 'preview: signing out from the preview leaves nothing behind: ' + ad.pg.url() + ' ' + JSON.stringify(left));
+    await ad.c.close();
+  }
+
   // ---- the real thing, last of all (it replaces the nginx container, and with it the log read above): nginx restarted
   // with another VERSION_SALT; an open page notices and takes it on its next move ----
   {

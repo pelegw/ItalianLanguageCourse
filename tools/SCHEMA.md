@@ -10,9 +10,19 @@ ITALIANO.register({
   level: "A1",                    // "A1" | "A2" | "B1" | "B2"
   title: "Primi passi",           // short Italian name of the level
   blurb: "One English sentence on what you can do after this level.",
+  epoch: 2,                       // optional, 1 without it: the content number (below)
   units: [ UNIT, UNIT, ... ]
 });
 ```
+`epoch`, the content number: raised (by one) only when a level is rebuilt so that saved progress no longer points at the
+same items (units renumbered, lists reordered). Each saved document keeps the number it last saw per level (`ep: { A1: 2 }`
+in the progress and the cards documents; numbers above 1 only). When the loaded level's number is higher, that level's
+unit marks, deal records (with their misses), mock-exam result and flashcards are dropped, in the browser at start and in
+the synced copy (the artifact's database, the self-hosted server); XP, the streak, the days, settings, Le basi and the other
+levels stay. Between two copies of a document the level's part always comes from the copy with the higher number, whichever
+is newer (newest wins for everything else), so a device that still holds the old level cannot bring it back. Never lower it.
+A staging file for a rebuilt level (`content/next/<level>.js`) carries `next: true`: it is loaded only by the admins'
+preview on the self-hosted copy (Options), never by the published course.
 
 UNIT:
 ```js

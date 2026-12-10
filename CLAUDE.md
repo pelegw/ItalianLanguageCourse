@@ -38,7 +38,11 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 - `content/<level>.js` — one module per level; format and rules in `tools/SCHEMA.md`.
 - `content/lang/ru.js`, `content/lang/he.js` — Russian and Hebrew packs (interface and every lesson explanation).
   After changing English UI strings or course content, run `node tools/make-pack.js ru` and `… he` and translate
-  what comes back as `"EN: ..."` or `""`; `tests/lang.test.js` fails until nothing is left.
+  what comes back as `"EN: ..."` or `""`; `tests/lang.test.js` fails until nothing is left, and when a pack does not
+  line up with the course (`tools/pack-sums.js`: lengths, keys, and the stamps in `content/lang/<code>.sums.json` of
+  what each entry was translated from; make-pack offers an entry whose Italian or English changed again as `EN:`).
+  `tools/pack-lib.js` is what a pack holds per unit; `tools/pack-carry.js` makes a rebuilt level's section, carrying a
+  translation only where the Italian and English are unchanged (LANGUAGE-PACKS.md).
 - `server/` (Node + Postgres), `nginx/`, `public/` (sign-in page), `compose.yml`, `.env.example` — the self-hosted
   stack: Google sign-in, invite code (only its SHA-512 is kept), per-learner progress. `Account` in `js/core.js` is
   its client side and is inert on the artifact (nginx marks its page with `<meta name="italiano-backend">`).
@@ -73,7 +77,15 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   appear in place when the speaking check or dictation arrives after the first paint; the exception is a round's own
   speaking question (`js/exercises.js`), which reads `Speech.canListen()` when each question is drawn.
 - `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling
-  (make-pack keeps the translations of a list that grew at the end; drills may number 20-48).
+  (make-pack keeps the translations of a list that grew at the end; drills may number 20-48; `--level a1` limits it to one level).
+- `content/next/a1.js` — the rebuilt A1 (20 units, `next: true`), staged until it replaces `content/a1.js` with `epoch: 2`.
+  A level's content number (`epoch`, tools/SCHEMA.md): saved progress keeps the number per level (`ep`), and a higher one
+  drops that level's unit marks, deal records, misses, mock-exam result and flashcards (`epochs` in `js/core.js`, also in
+  the sync merge: the level's part comes from the copy with the higher number; tests/epoch.test.js, tests/stack.e2e.js).
+  On the self-hosted copy an admin can switch on "Preview the next A1" in Options (`Store.preview`): that browser then loads
+  `content/next/a1.js` instead (core.js writes its script tag), keeps progress under `italiano.preview.*`, never syncs, and
+  shows a banner with the way out; a flag left for anyone else is dropped. nginx serves `content/next/` like the rest
+  of `content/` (signed in only), and its version hash covers it.
 - `tools/content/` (`run.js`, README.md) — the pipeline for new drills, phrases and comprehension questions written by
   model agents: tag drills with their grammar section (`g`), write, mechanical gate, two blind solvers (accept or drop,
   never rewrite), append by text with reload-and-compare, a review sheet, and pack-todo / pack-apply for translators.
@@ -158,6 +170,9 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   (marker `italiano.based.v1`), but a device that was in step long ago and saves before its first load finishes
   can still replace newer server progress. A change made during sign-out's own requests is kept in the browser
   (with the learner's email) until that learner signs in again or someone else does.
+  Content numbers (`epoch`): a tab still running the code from before a level's switch keeps whatever `ep` it received and
+  can save old-level progress under the new number until Refresh reloads it (at its next move); not tried by hand. The
+  pack-carry and epoch tools have not yet been used on a real switch (S13).
 - The recorded course audio was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
   transcribed back by Azure and compared (that is how the spoken "barra", "punto" and English table cells were found;
   `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.

@@ -289,6 +289,8 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   const isS = (x) => typeof x === "string" && x.trim().length > 0;
   if (!/^(A1|A2|B1|B2)$/.test(mod.level)) err("level");
   if (!isS(mod.title) || !isS(mod.blurb)) err("title/blurb");
+  // the content number (tools/SCHEMA.md): raised when a level is rebuilt, so saved progress on its old units is dropped
+  if (mod.epoch !== undefined && !(Number.isInteger(mod.epoch) && mod.epoch >= 1)) err("epoch must be a whole number, 1 or more");
   checkExam(mod.exam, (m) => err(mod.level + ": " + m));
   if (mod.exam && !mod.units.some((u) => u.pratica || u.realia || u.listen)) err(mod.level + ": exam (the level's own tasks) needs units with In pratica material");
   const filled = new Map(); // a completed drill sentence -> where it first appears in the level

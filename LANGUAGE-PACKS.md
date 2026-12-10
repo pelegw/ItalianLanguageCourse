@@ -21,8 +21,23 @@ After adding interface strings or course content, run the same command again wit
 `"EN: ..."` or `""`. A content list that grew at the end (new drills, phrases, questions) keeps the translations of its
 first entries; every change of length is printed, and a list that shrank loses all its translations with a warning
 (lists must only grow: tools/SCHEMA.md). `node tools/content/run.js pack-todo ru` lists the new `EN:` slots for
-translators and `pack-apply ru` writes their work into slots that are still open (tools/content/README.md). If you reword existing English, delete its old translation in the pack so it is offered again.
-`tests/lang.test.js` fails while any `"EN: ..."` value is left in a pack.
+translators and `pack-apply ru` writes their work into slots that are still open (tools/content/README.md). If you reword existing English or Italian, make-pack offers that entry again by itself (below).
+`tests/lang.test.js` fails while any `"EN: ..."` value is left in a pack, and when a pack does not line up with the course
+(`node tools/pack-sums.js`): a list whose length differs from the content's, a key missing or extra, or an entry translated
+from an Italian or English that has changed since. Beside each pack, `content/lang/<code>.sums.json` holds a stamp per
+entry (a short hash of what it was translated from); make-pack writes it, and an entry whose stamp no longer matches comes
+back as `"EN: ..."` (printed as "changed"), so rewording English in place no longer needs the old translation deleted by
+hand. `pack-sums.js --write <code>` stamps everything as it is, only after checking by hand that it fits.
+`make-pack.js <code> --level a1` makes only that level's units and entry again and leaves the other levels' as they are.
+
+A rebuilt level (new unit ids and order, `content/next/<level>.js` until it is switched in) cannot keep its section, which is
+matched by position. `node tools/pack-carry.js <code> --from <old content files> --to <new level file> [--pack <old pack>]
+[--out <file>]` makes the level's section from scratch: a slot gets the old translation only where its Italian and English
+are both exactly those of a translated slot of the old content (any unit, any list; a dialogue line also needs the same
+speaker's sex) whose stamp is current; everything else is `"EN: ..."`, the other levels and `ui` are untouched, and the
+counts carried and to translate are printed per unit and field. Old files can be given as `REF:path` (e.g.
+`main:content/a1.js`, `main:content/lang/ru.js`). After translating, the same command with `--check` fails if a carried
+translation was altered.
 The written formats (tools/SCHEMA.md) carry English too, matched by position like everything else: `dialogue.tf` and
 `reading.tf` (one translation per statement), and `tasks` (one entry per task: `{ ask, bins }` for a sort, `{ ask }` when
 its bins are Italian (`binsIt`), `{ en }` for a text with gaps or a transformation, `{ right }` for a "signs" match, `{}`
