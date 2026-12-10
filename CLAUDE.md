@@ -14,7 +14,11 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   or the closed sets in `CLOSED`), typed verb forms and "who?" (grammar `verb`), pairs (`pairs`), missing letters
   (`Pool.letters`); `q` has at most five typed of sixteen. Checked by `ITALIANO.gradeForm` in js/core.js (strict;
   `ACCENTED`: words an accent turns into another word); `ITALIANO.grade` no longer forgives a slip that makes a word
-  the course uses. The grammar page has "Hide the forms" on marked tables (unscored).
+  the course uses (nor one whose plain spelling is a word the course uses: "parlo" for "parlò"). The grammar page has
+  "Hide the forms" on marked tables (unscored). Written formats (only in units that have the data, `tasks`, `tf`, `order`:
+  so far a2-04): match, sort, text with gaps, transformation (deck `tk`), true/false, ordering and the generated sorts
+  (gender, "who says it"; deck `x`, fixed slots: `Pool.marks`); renderers `sort`, `order`, `passage` in `RENDER`, by keys
+  only as well; a text with gaps scores one per gap (`score` in `api.answer`). Pairs items have their own deck `fp`.
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
 - `js/basics.js` — "Le basi": numbers, prices, days, months and dates, clock and timetable times, made by rule
   (generators, strict typed-answer check `check`/`checkDigits`, the clock face `face()`), twelve frozen decks (n1–n5,
@@ -110,6 +114,12 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   (rerun the pre-recording: `node tools/voice-list.js` lists its texts). Clock faces are small on phones (the "pick the
   clock" options, about 100 px), and on 320 px screens the reference card's rows wrap.
 - Italian content was written by Claude and has not had a native-speaker review.
+- Written formats: only a2-04 has data (12 tasks, 12 true/false, 4 ordering runs), written by Claude in one pass and not
+  solved blind; no one has checked that each ordering run has one order or each match pair fits one side only. Deck `pq`
+  (transactions, realia, monologues) waits for those fields. The new screens were tried in headless Chromium only.
+- Exam writing and speaking tasks are the level's own unit tasks (their model answers can have been seen) until the exam
+  gets its own (a later slice): the model answer, once shown, ends tutor marking for that section, and the tutor is told the
+  model answer and to give no pass to a copy of it.
 - Typed answers (gaps, verb forms, pairs, missing letters) accept only the course's form plus a drill's `also`; no
   native speaker has checked them. Drills are typed by the closed-set rule only (126 of 1,566; the open blind solve that
   sets `typed` has not run); their English decides between articles and prepositions, and one known second answer

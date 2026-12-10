@@ -98,7 +98,9 @@
     const exam = !!(opts && opts.exam);
     let selfOnly = false;
     const settled = () => !exam || !!out.dataset.scored || selfOnly || !AI.can("feedback");
-    const showModel = h("button.btn.ghost", { type: "button", onclick: () => { if (!settled()) return; model.hidden = false; showModel.hidden = true; if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
+    // Once the model answer has been shown in the exam, the section can no longer be marked by the tutor, even if the tutor
+    // arrives later (it could be copied into the answer).
+    const showModel = h("button.btn.ghost", { type: "button", onclick: () => { if (!settled()) return; model.hidden = false; showModel.hidden = true; if (exam && !out.dataset.scored) { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; } if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
     const lockModel = () => { showModel.disabled = !settled(); showModel.title = showModel.disabled ? t("In the exam the model answer is shown after the tutor's mark.") : ""; };
     const selfBtn = h("button.btn.ghost", { type: "button", id: kind + "-self-instead", onclick: () => { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; lockModel(); showModel.click(); } }, t("Rate myself instead (not marked)"));
     const ask = h("button.btn.primary", { type: "button", onclick: async () => {
@@ -109,6 +111,8 @@
         const r = await AI.json(
           "You are a CILS examiner and an encouraging Italian tutor. Candidate level: " + L + ". Task given to the candidate: \"" + task.prompt + "\"" + (task.words ? " Target length: " + task.words.join("-") + " words." : "") +
           (speak ? " This was a SPOKEN answer transcribed by speech recognition: its punctuation, capitals and spelling come from the transcription and are never mistakes." : " This is a written answer.") +
+          // in the exam the task is the unit's own, whose model answer the candidate may have seen: a copy is not a pass
+          (exam && task.model ? "\nThe course's model answer to this task, which the candidate may have seen:\n\"\"\"\n" + String(task.model).slice(0, 3000) + "\n\"\"\"\nAn answer that copies the model answer or nearly copies it (the same sentences with a few words changed) has not done the task: never give it a pass mark; give it at most 10." : "") +
           "\nCandidate's answer:\n\"\"\"\n" + box.value.slice(0, 3000) + "\n\"\"\"\n" +
           "Mark it as CILS does for level " + L + ": task fulfilment, then range and accuracy for that level. Marks: 0-5 the task is not done or the text is mostly not understandable; 6-10 the task is partly done, or mistakes often get in the way; 11-15 the task is done and mistakes do not stop understanding (11 is the pass mark); 16-20 the task is fully done with good range for the level and only small mistakes. Count the words before saying anything about length.\n" +
           "Correct only real mistakes: grammar (including a wrong tense, mood, agreement, article or preposition), " + (speak ? "a wrong word" : "spelling, a wrong word") + ", or a register wrong for the task. Another way of saying something that is already correct is not a mistake. In \"corrected\", keep every correct word as it is" +

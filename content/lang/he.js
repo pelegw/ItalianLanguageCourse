@@ -456,6 +456,28 @@ ITALIANO.addLanguage({
   "Who? Choose the person": "מי? בחרו את הגוף",
   "blank": "חסר",
   "Complete the word: type all of it": "השלימו את המילה: הקלידו את כולה",
+  "Match each question with its answer": "התאימו כל שאלה לתשובה שלה",
+  "Join the two halves of each sentence": "חברו את שני החצאים של כל משפט",
+  "Match each verb with the words that go with it": "התאימו כל פועל למילים שהולכות איתו",
+  "Match each word with its opposite": "התאימו כל מילה להפך שלה",
+  "Match each sign with its meaning": "התאימו כל שלט למשמעות שלו",
+  "Complete the text": "השלימו את הטקסט",
+  "Say it formally, with Lei": "אמרו את זה בלשון רשמית, עם Lei",
+  "Say it informally, with tu": "אמרו את זה בלשון לא רשמית, עם tu",
+  "Put it in the plural": "העבירו לרבים",
+  "Put it in the singular": "העבירו ליחיד",
+  "Make it negative": "הפכו את המשפט לשלילי",
+  "Put it in the passato prossimo": "העבירו ל-passato prossimo",
+  "Put it in the imperfetto": "העבירו ל-imperfetto",
+  "Rewrite it with a pronoun": "כתבו מחדש עם כינוי גוף",
+  "Make it a question": "הפכו את זה לשאלה",
+  "True or false?": "נכון או לא נכון?",
+  "Put the lines of the conversation in order": "סדרו את שורות השיחה לפי הסדר",
+  "Put the sentences in order": "סדרו את המשפטים לפי הסדר",
+  "Masculine or feminine? Sort each noun.": "זכר או נקבה? מיינו כל שם עצם.",
+  "Masculine": "זכר",
+  "Feminine": "נקבה",
+  "Who says it? Sort each line of the conversation.": "מי אומר את זה? מיינו כל שורה בשיחה.",
   "Leave this round": "לצאת מהסבב",
   "Right": "נכון",
   "Wrong": "לא נכון",
@@ -486,8 +508,16 @@ ITALIANO.addLanguage({
   "Not yet": "עוד לא",
   "I said it well": "יצא טוב",
   "Listen, then say it aloud": "הקשיבו ואז אמרו בקול",
+  "Not a pair. Try again.": "זה לא זוג. נסו שוב.",
   "{n} slips": "{n} טעויות",
   "Match each Italian word with its meaning": "התאימו כל מילה באיטלקית לפירוש שלה",
+  "No slips": "בלי טעויות",
+  "Your order": "הסדר שלכם",
+  "Take back the last line": "החזירו את השורה האחרונה",
+  "Line {n} of {m}": "שורה {n} מתוך {m}",
+  "Taken back": "הוחזרה",
+  "Gap {n} of {m}": "חסר {n} מתוך {m}",
+  "{r} of {n} gaps right": "{r} מתוך {n} חסרים נכונים",
   "Week {n} of {m}": "שבוע {n} מתוך {m}",
   "Play the dialogue": "להשמיע את הדיאלוג",
   "Listen first without the text. Then show the Italian, and only then the translation.": "הקשיבו קודם בלי הטקסט. אחר כך הציגו את הטקסט באיטלקית, ורק אז את התרגום.",
@@ -6822,6 +6852,14 @@ ITALIANO.addLanguage({
        "את הטלפון שלה"
       ]
      }
+    ],
+    "tf": [
+     "מרתה הייתה בבית עם חברה.",
+     "בחוץ היה מזג אוויר גרוע.",
+     "מרתה שמעה רעש בזמן שחיפשה נר.",
+     "מרתה לא פחדה.",
+     "מרתה נפגעה כשנפלה.",
+     "החתול נכנס דרך החלון."
     ]
    },
    "drills": [
@@ -6920,8 +6958,54 @@ ITALIANO.addLanguage({
        "רק כרטיס האוטובוס שלו"
       ]
      }
+    ],
+    "tf": [
+     "באותו בוקר זרחה השמש.",
+     "האיש איחר.",
+     "כשנפל, הוא נפגע קשה.",
+     "באוטובוס היו מעט אנשים.",
+     "הארנק היה בבית, במטבח.",
+     "בערב שילמה האישה."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "רקע או אירוע? מיינו כל משפט לפי מה שהוא מספר.",
+     "bins": [
+      "רקע, תיאור או הרגל (imperfetto)",
+      "אירוע שהסתיים (passato prossimo)"
+     ]
+    },
+    {
+     "ask": "Essere או avere? מיינו כל פועל לפי פועל העזר שלו ב-passato prossimo."
+    },
+    {
+     "en": "ביום ראשון שעבר היה חם, ואני וקרלה החלטנו לנסוע לאגם. בזמן שהשתזפנו על החוף, השמיים השחירו. פתאום הגיעה סופת רעמים חזקה מאוד. רצנו אל המכונית, אבל קרלה החליקה על הדשא הרטוב. למזלנו היא לא נפגעה, אבל שתינו היינו רטובות. בסוף שתינו קפה חם בבית הקפה של הכפר וצחקנו הרבה."
+    },
+    {
+     "en": "מרתה נפלה מהאופניים."
+    },
+    {
+     "en": "שברתי את הכוס."
+    },
+    {
+     "en": "הגנבים גנבו את המכונית."
+    },
+    {
+     "en": "נבהלנו מהרעש."
+    },
+    {
+     "en": "לוקה הבין שאין לו את המפתחות."
+    },
+    {
+     "en": "בכל קיץ היינו נוסעים לים."
+    },
+    {
+     "en": "סבתא שלי תמיד הייתה מספרת סיפורים מוזרים."
+    }
+   ],
    "writing": {
     "prompt": "כתבו הודעה לחבר איטלקי על משהו לא צפוי שקרה לכם בשבוע שעבר. ספרו איפה הייתם, מה עשיתם באותו רגע, מה קרה ואיך זה נגמר."
    },

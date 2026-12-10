@@ -765,7 +765,17 @@ ITALIANO.register({
           { q: "What was the weather like outside?", options: ["It was sunny", "It was snowing", "There was a storm"], a: 2 },
           { q: "Who was at home with Marta?", options: ["Her friend Fabio", "Her sister", "Nobody, she was alone"], a: 2 },
           { q: "What was Marta looking for when she heard the noise?", options: ["A candle", "The cat", "Her phone"], a: 0 }
-        ]
+        ],
+        // true or false (F4): [statement, true/false, English, the line that proves it]; ordering (F6): runs [from, to] of lines
+        tf: [
+          ["Marta era a casa con un'amica.", false, "Marta was at home with a friend.", 1],
+          ["Fuori faceva brutto tempo.", true, "The weather outside was bad.", 3],
+          ["Marta ha sentito un rumore mentre cercava una candela.", true, "Marta heard a noise while she was looking for a candle.", 5],
+          ["Marta non ha avuto paura.", false, "Marta wasn't frightened.", 7],
+          ["Marta si è fatta male quando è caduta.", false, "Marta hurt herself when she fell.", 9],
+          ["Il gatto è entrato dalla finestra.", true, "The cat came in through the window.", 11]
+        ],
+        order: [[0, 4], [7, 11]]
       },
       drills: [
         { q: "Mentre ___, è arrivato Paolo.", a: "mangiavamo", options: ["abbiamo mangiato", "mangiavamo", "mangiamo"], en: "While we were eating, Paolo arrived.", g: 1 },
@@ -819,7 +829,16 @@ ITALIANO.register({
           { q: "Where was the wallet in the end?", options: ["On the bus", "In his office", "At home on the kitchen table"], a: 2 },
           { q: "What time was it when he was running for the bus?", options: ["Nine in the morning", "Seven in the morning", "Eight in the morning"], a: 2 },
           { q: "What was in the wallet?", options: ["His documents and a hundred euros", "His keys and fifty euros", "Only his bus ticket"], a: 0 }
-        ]
+        ],
+        tf: [
+          ["Quella mattina c'era il sole.", false, "That morning it was sunny.", "pioveva forte"],
+          ["L'uomo era in ritardo.", true, "The man was late.", "io ero in ritardo"],
+          ["Quando è caduto, si è fatto molto male.", false, "When he fell, he hurt himself badly.", "Per fortuna non mi sono fatto male"],
+          ["Sull'autobus c'erano poche persone.", false, "There were few people on the bus.", "Sull'autobus c'era molta gente."],
+          ["Il portafoglio era a casa, in cucina.", true, "The wallet was at home, in the kitchen.", "il portafoglio era a casa, sul tavolo della cucina"],
+          ["La sera ha pagato la moglie.", true, "In the evening his wife paid.", "La sera siamo andati al ristorante, ma ha pagato lei!"]
+        ],
+        order: [[0, 3], [7, 10]]
       },
       writing: {
         prompt: "Write a message to an Italian friend about something unexpected that happened to you last week. Say where you were, what you were doing, what happened and how it ended.",
@@ -836,6 +855,49 @@ ITALIANO.register({
         role: "an Italian friend who reacts with surprise and keeps asking 'E poi?'",
         starter: "Ciao! Hai una faccia strana oggi. Che cosa ti è successo?"
       },
+      // written tasks (F3 match, F5 sort, F7 passage, F10 transform): tools/SCHEMA.md
+      tasks: [
+        { t: "match", kind: "halves", pairs: [
+          ["Mentre aspettavo il treno,", "ho letto il giornale."],
+          ["Dormivo da due ore", "quando è suonato il telefono."],
+          ["Pioveva forte e non avevo l'ombrello,", "così sono tornata a casa tutta bagnata."],
+          ["Da piccola andavo al mare", "ogni estate con i nonni."],
+          ["Sono scivolata sulle scale,", "ma per fortuna non mi sono fatta male."]
+        ] },
+        { t: "match", kind: "qa", pairs: [
+          ["Che cosa è successo?", "Ho perso il portafoglio sull'autobus."],
+          ["Ti sei fatto male?", "No, per fortuna sto bene."],
+          ["Dov'eri quando è andata via la luce?", "Ero in cucina."],
+          ["Che tempo faceva?", "Pioveva e faceva freddo."],
+          ["Perché hai gridato?", "Perché mi sono spaventata."]
+        ] },
+        { t: "sort", ask: "Background or event? Sort each sentence by what it tells.", bins: ["Background, description or habit (imperfetto)", "A completed event (passato prossimo)"], items: [
+          ["Era una bella giornata di sole.", 0], ["Ieri ho rotto un bicchiere.", 1], ["Da bambino giocavo sempre a calcio.", 0], ["All'improvviso è arrivato un temporale.", 1],
+          ["Ogni mattina prendevo l'autobus delle otto.", 0], ["Sabato Luca ha comprato una bicicletta.", 1], ["La casa era piccola ma luminosa.", 0], ["Alla fine siamo tornati a casa a piedi.", 1]
+        ] },
+        { t: "sort", ask: "Essere or avere? Sort each verb by the auxiliary it takes in the passato prossimo.", bins: ["essere", "avere"], binsIt: true, items: [
+          ["cadere", 0], ["rompere", 1], ["scivolare", 0], ["gridare", 1], ["succedere", 0], ["rubare", 1], ["arrivare", 0], ["ridere", 1]
+        ] },
+        { t: "passage", title: "Una domenica al lago",
+          text: "Domenica scorsa faceva caldo e io e Carla ___ di andare al lago. Mentre ___ il sole sulla spiaggia, il cielo è diventato nero. All'improvviso ___ un temporale fortissimo. Siamo corse verso la macchina, ma Carla ___ sull'erba bagnata. Per fortuna non si è fatta male, ma ___ tutte e due bagnate. Alla fine ___ un caffè caldo al bar del paese e ___ tanto.",
+          gaps: [
+            { a: "abbiamo deciso", options: ["decidevamo", "abbiamo deciso"] },
+            { a: "prendevamo", base: "prendere" },
+            { a: "è arrivato", options: ["arrivava", "è arrivato", "ha arrivato"] },
+            { a: "è scivolata", options: ["scivolava", "ha scivolato", "è scivolata"] },
+            { a: "eravamo", options: ["eravamo", "avevamo", "siamo"] },
+            { a: "abbiamo bevuto", base: "bere" },
+            { a: "abbiamo riso", options: ["ridevamo", "abbiamo riso", "ridiamo"] }
+          ],
+          en: "Last Sunday it was hot and Carla and I decided to go to the lake. While we were sunbathing on the beach, the sky turned black. Suddenly a very strong thunderstorm arrived. We ran to the car, but Carla slipped on the wet grass. Luckily she didn't hurt herself, but we were both wet. In the end we drank a hot coffee at the village café and laughed a lot." },
+        { t: "transform", how: "past", from: "Marta cade dalla bicicletta.", a: "Marta è caduta dalla bicicletta.", en: "Marta fell off her bike." },
+        { t: "transform", how: "past", from: "Rompo il bicchiere.", a: "Ho rotto il bicchiere.", en: "I broke the glass." },
+        { t: "transform", how: "past", from: "I ladri rubano la macchina.", a: "I ladri hanno rubato la macchina.", en: "The thieves stole the car." },
+        { t: "transform", how: "past", from: "Ci spaventiamo per il rumore.", a: "Ci siamo spaventati per il rumore.", also: ["Ci siamo spaventate per il rumore."], en: "We got scared because of the noise." },
+        { t: "transform", how: "past", from: "Luca si accorge che non ha le chiavi.", a: "Luca si è accorto che non aveva le chiavi.", en: "Luca realised that he didn't have his keys." },
+        { t: "transform", how: "imperfect", from: "Ogni estate andiamo al mare.", a: "Ogni estate andavamo al mare.", en: "Every summer we used to go to the seaside." },
+        { t: "transform", how: "imperfect", from: "Mia nonna racconta sempre storie strane.", a: "Mia nonna raccontava sempre storie strane.", en: "My grandmother always used to tell strange stories." }
+      ],
       culture: "When listening to a story Italians react out loud: Davvero? (Really?), Oddio! (Oh no!), Meno male! (Thank goodness!). In everyday speech the passato prossimo is the normal narrative past; the passato remoto you will see in novels is rare in conversation in most of northern and central Italy."
     },
 

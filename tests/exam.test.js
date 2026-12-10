@@ -88,7 +88,8 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   await q.addInitScript(() => {
     window.__marks = []; // the tutor's marks out of 20, in order
     const sample = async () => ({ text: 'Bene.' });
-    sample.json = async (input) => (/"score"/.test(input) ? { score: window.__marks.shift(), corrected: 'Va bene.', strengths: 'Clear.', fixes: [] } : {});
+    window.__prompts = [];
+    sample.json = async (input) => (window.__prompts.push(input), /"score"/.test(input) ? { score: window.__marks.shift(), corrected: 'Va bene.', strengths: 'Clear.', fixes: [] } : {});
     window.claude = { use: (n) => (n === 'sample' ? Promise.resolve(sample) : Promise.reject(new Error('not here'))) };
   });
   // the quiz sections: [right, scored] in order, through a stand-in for the round runner
@@ -226,12 +227,30 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   await q.click('.selfrate button:has-text("Partly")'); await q.click('.btn.primary:has-text("Next section")');
   await q.waitForSelector('.result'); r = await q.evaluate(() => ITALIANO.Store.s.tests.A1);
   ok(r.s.w === 5 && r.s.o == null && r.un.o.by === 'self', 'exam: the tutor mark (8/20 -> 5) is kept, the self-rated section is not marked: ' + JSON.stringify(r));
+  // in the exam the tutor is told the unit's model answer and that a copy of it is no pass (outside the exam it is not)
+  const examPrompt = await q.evaluate(() => window.__prompts.filter((x) => /"score"/.test(x)).pop() || '');
+  ok(/The course's model answer to this task/.test(examPrompt) && /never give it a pass mark/.test(examPrompt), 'exam: the tutor\'s prompt carries the model answer and the no-copy rule');
+  // the model answer shown while there was no tutor: when the tutor arrives later the section can no longer be tutor-marked
+  await q.goto(base + '#'); await q.waitForSelector('#level-a1'); await q.goto(base + '#esame-a1'); await q.waitForSelector('.intro .btn.primary.big');
+  await stubRuns([[12, 12], [12, 12], [12, 12]]);
+  await q.click('.intro .btn.primary.big');
+  for (let i = 0; i < 3; i++) await startSection();
+  await q.evaluate(() => { window.__fn = ITALIANO.AI.fn; ITALIANO.AI.fn = null; });
+  await startSection(); await q.waitForSelector('#write-answer');
+  await q.fill('#write-answer', 'Io sono Marta e abito a Roma con la mia famiglia.');
+  await q.click(modelBtn); await q.waitForTimeout(50);
+  await q.evaluate(() => { ITALIANO.AI.fn = window.__fn; window.__marks = [20]; ITALIANO.Store.save(); }); await q.waitForTimeout(100);
+  const late = await q.evaluate(() => { const b = [...document.querySelectorAll('.task button')].find((x) => /Get feedback from the tutor/.test(x.textContent)); const was = b && b.disabled; if (b) { b.disabled = false; b.click(); } return { there: !!b, was }; });
+  await q.waitForTimeout(200);
+  ok(late.there && late.was && (await q.evaluate(() => window.__marks.length)) === 1 && !(await q.$('.fb-score')), 'exam: after the model answer was shown, a tutor that arrives later cannot mark the section: ' + JSON.stringify(late));
+  await q.evaluate(() => { window.__marks = []; });
   // outside the exam nothing changes: the model can be opened at once, and the tutor can be asked again
   await q.goto(base + '#a1-02-wr'); await q.waitForSelector('#write-answer');
   ok(!(await q.isDisabled(modelBtn)), 'outside the exam the model answer is available at once');
   await q.evaluate(() => { window.__marks.push(9); });
   await q.fill('#write-answer', 'Io sono Marta e abito a Roma con la mia famiglia.'); await q.click(askBtn); await q.waitForSelector('.fb-score');
   ok(!(await q.isDisabled(askBtn)), 'outside the exam the tutor can be asked again');
+  ok(!/The course's model answer/.test(await q.evaluate(() => window.__prompts.filter((x) => /"score"/.test(x)).pop() || '')), 'outside the exam the prompt does not carry the model answer');
   // right to left: "7 / 12", "38 / 60" and the feedback's "5 / 12" stay left to right in Hebrew
   await q.evaluate(() => { ITALIANO.Store.setPref('lang', 'he'); ITALIANO.applyLanguage(); window.__marks.push(9); });
   await q.goto(base + '#a1-02-wr'); await q.waitForSelector('#write-answer');

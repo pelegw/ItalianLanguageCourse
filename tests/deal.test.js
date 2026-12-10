@@ -16,7 +16,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     const I = ITALIANO, bad = [], wordIn = (text, w) => new RegExp("(^|[^\\p{L}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?!\\p{L})", "iu").test(text);
     const PRON = /^(io|tu|lui|lei|Lei|noi|voi|loro)(\s*[,/]\s*(io|tu|lui|lei|Lei|noi|voi|loro))*$/;
     for (const raw of I.allUnits()) {
-      const u = I.loc(raw), S = I.Pool.sentences(raw), F = I.Pool.forms(raw), id = raw.id;
+      const u = I.loc(raw), S = I.Pool.sentences(raw), F = I.Pool.forms(raw).concat(I.Pool.pairs(raw)), id = raw.id;
       for (const s of S) {
         if ((s.dict || s.build || s.mean) && /\d|→|\s[-–—]\s|\/|\.\.\.|…|[()[\]{}"«»“”„]/.test(s.it)) bad.push(id + ': sentence guard let through ' + s.it);
         if (s.dict && (s.n < 3 || s.n > 9 || s.it.length > 60)) bad.push(id + ': dictation sentence out of bounds: ' + s.it);
@@ -43,9 +43,8 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
           if (new Set(q.options.map((o) => I.norm(o.label))).size !== 3) bad.push(id + ': meaning options not distinct: ' + s.it);
         }
       }
-      // the pairs items come after every form, so the forms' indices (saved progress) never move
-      const firstPair = F.findIndex((f) => f.pair);
-      if (firstPair >= 0 && F.slice(firstPair).some((f) => !f.pair)) bad.push(id + ': a form after the pairs items');
+      // the pairs items have their own deck (fp), so a table added later never moves the forms' indices (saved progress)
+      if (I.Pool.forms(raw).some((f) => f.pair) || I.Pool.pairs(raw).some((f) => !f.pair)) bad.push(id + ': a pairs item among the forms, or a form among the pairs');
       for (const f of F) {
         const q = I.Q.form(u, f), labels = q.options.map((o) => o.label), g = raw.grammar[f.gi];
         if (new Set(labels).size !== labels.length || labels.length !== 3) bad.push(id + ': form options not distinct: ' + labels);
@@ -123,8 +122,11 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       if (p2.filter(isD).some((it) => (it.type === 'type') !== canT(it))) bad.push(id + ': p2 did not type a drill that may be typed (or typed one that may not)');
       if (q.filter(isD).filter((it) => it.type === 'type').length > 2 || q.filter(isD).some((it) => it.type === 'type' && !canT(it))) bad.push(id + ': the check typed too many drills, or one that may not be');
       if (q.filter((it) => it.type === 'type').length > 5) bad.push(id + ': more than five typed questions in the check');
-      const F = I.Pool.forms(raw), isF = (it) => it.key && it.key.p === 'f' && it.key.u === id;
-      [p2, q].forEach((r) => r.filter(isF).forEach((it) => { if ((it.type === 'type') !== I.Pool.typable(F[it.key.i])) bad.push(id + ': a typed round did not type a form that can be typed: ' + it.prompt); }));
+      // the check types its two and does not use up in choice mode drills p2 could type while ones that cannot be typed are left
+      const dm = (S.s.deal[id] || {}).d || [0], dealtBit = (i) => ((dm[1 + (i >> 5)] || 0) >>> (i & 31)) & 1;
+      if (q.filter(isD).some((it) => it.type === 'choice' && canT(it)) && raw.drills.some((d, i) => !I.Pool.typedDrill(d) && !dealtBit(i))) bad.push(id + ': the check chose a drill that can be typed while untypeable ones were left');
+      const FF = { f: I.Pool.forms(raw), fp: I.Pool.pairs(raw) }, isF = (it) => it.key && (it.key.p === 'f' || it.key.p === 'fp') && it.key.u === id;
+      [p2, q].forEach((r) => r.filter(isF).forEach((it) => { if ((it.type === 'type') !== I.Pool.typable(FF[it.key.p][it.key.i])) bad.push(id + ': a typed round did not type a form that can be typed: ' + it.prompt); }));
       if (p1.filter(isF).some((it) => it.type !== 'choice')) bad.push(id + ': a form typed in p1');
       window.__typed = (window.__typed || 0) + p2.filter(isD).filter((it) => it.type === 'type').length + q.filter((it) => it.type === 'type' && (isD(it) || isF(it) || it.letters)).length;
       window.__lettersSeen = (window.__lettersSeen || 0) + [p1, p2, q].flat().filter((it) => it.letters).length;
@@ -202,6 +204,53 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     return bad;
   }));
 
+  // the written formats (decks tk and x): only a unit with formats gets them; p2 after p2 brings every eligible task and
+  // mark once before any comes back; a miss comes back labelled in the next round; the generated sorts are sound
+  errs.push(...await p.evaluate(() => {
+    const I = ITALIANO, S = I.Store, R = I.Rounds, bad = [], raw = I.unitById('a2-04'), u = I.loc(raw);
+    delete S.s.deal; S.s.units = {};
+    for (const r of I.allUnits()) {
+      if (r === raw) continue;
+      const w = [].concat(R.p1(I.loc(r)), R.p2(I.loc(r)), R.quiz(I.loc(r)));
+      if (w.some((it) => it.key && it.key.u === r.id && (it.key.p === 'tk' || it.key.p === 'x'))) bad.push(r.id + ': a unit without formats got one');
+      if (I.Pool.formats(r)) bad.push(r.id + ': formats() is true for a unit without them');
+    }
+    delete S.s.deal;
+    const week = [].concat(R.p1(u), R.p2(u), R.quiz(u)), mine = (p) => week.filter((it) => it.key && it.key.u === 'a2-04' && it.key.p === p);
+    if (mine('tk').length < 3 || mine('x').length < 2) bad.push('a2-04: a week should hold three tasks and at least two marks: ' + mine('tk').length + ', ' + mine('x').length);
+    if (week.filter((it) => it.type === 'passage').some((it) => !it.key)) bad.push('a2-04: a passage without its key');
+    if (R.quiz(u).some((it) => it.type === 'passage')) bad.push('a2-04: a text with gaps in the weekly check');
+    const T = raw.tasks, M = I.Pool.marks(raw);
+    const deckRun = (p, can) => {
+      delete S.s.deal; const order = [], n = (p === 'tk' ? T : M).map((x, i) => i).filter((i) => can(i)).length;
+      for (let k = 0; k < 2 * n; k++) R.p2(u).forEach((it) => { if (it.key && it.key.u === 'a2-04' && it.key.p === p) order.push(it.key.i); });
+      if (order.length !== 2 * n || new Set(order.slice(0, n)).size !== n || new Set(order.slice(n)).size !== n) bad.push('a2-04 ' + p + ': not every eligible item once before any came back: ' + order);
+    };
+    deckRun('tk', (i) => ['passage', 'transform', 'match'].includes(T[i].t));
+    deckRun('x', (i) => !!M[i] && (M[i].src === 'd' || M[i].rule === 'speaker'));
+    // misses come back first, labelled
+    for (const p of ['tk', 'x']) {
+      delete S.s.deal;
+      const it = R.p2(u).find((x) => x.key && x.key.p === p);
+      I.Deal.note(it.key, false);
+      const back = R.p2(u).filter((x) => x.again && x.key.p === p);
+      if (back.length !== 1 || back[0].key.i !== it.key.i) bad.push('a2-04 ' + p + ': a miss did not come back labelled: ' + JSON.stringify(back.map((x) => x.key)));
+      I.Deal.note(it.key, true);
+      if (I.Deal.missed('a2-04', p).length) bad.push('a2-04 ' + p + ': a right answer did not clear the miss');
+    }
+    // the generated sorts, over the course: gender from the article (never l'), at least two a side; speaker lines are the speaker's
+    for (const r of I.allUnits()) {
+      const g = I.Pool.gender(r), sp = I.Pool.speaker(r);
+      if (g) g.items.forEach(([w, b]) => { const v = r.vocab.find((x) => x[0].split(' ').pop() === w); if (!v || /^(la|le) /.test(v[0]) !== (b === 1)) bad.push(r.id + ': gender sort wrong for ' + w); });
+      if (sp) sp.items.forEach(([line, b]) => { if (!r.dialogue.lines.some((l) => l[1] === line && l[0] === sp.bins[b])) bad.push(r.id + ': speaker sort wrong for ' + line); });
+      [g, sp].filter(Boolean).forEach((x) => { if (x.items.length < 6 || [0, 1].some((b) => x.items.filter((y) => y[1] === b).length < 2)) bad.push(r.id + ': a generated sort out of bounds'); });
+      window.__gen = (window.__gen || 0) + (g ? 1 : 0);
+    }
+    if (window.__gen < 10) bad.push('only ' + window.__gen + ' units give a gender sort');
+    delete S.s.deal; S.s.units = {}; S.save();
+    return bad;
+  }));
+
   // practice in other weeks never throws away the deck of the week in progress: misses answered in mixed practice and the
   // dictation lab, in eight other units, on a later day
   errs.push(...await p.evaluate(async () => {
@@ -215,7 +264,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     const others = ['a1-01', 'a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-06', 'a1-07', 'a1-08'];
     others.forEach((id, n) => miss(n % 2 ? R.lab('dictation', [loc(id)], 1)[0] : R.mixed([loc(id)], 15).find((x) => x.type === 'choice')));
     if (!S.s.deal['a2-03'] || !S.s.deal['a2-03'].v) bad.push('misses in other units threw away the week in progress: ' + Object.keys(S.s.deal));
-    others.forEach((id) => { if (!['d', 'v', 's', 'f'].some((p) => I.Deal.missed(id, p).length)) bad.push('a miss in ' + id + ' was dropped at once'); });
+    others.forEach((id) => { if (!['d', 'v', 's', 'f', 'fp', 'tk', 'x'].some((p) => I.Deal.missed(id, p).length)) bad.push('a miss in ' + id + ' was dropped at once'); });
     // twelve decks dealt today: a miss in a thirteenth unit does not push any of them out
     delete S.s.deal;
     const twelve = I.allUnits().slice(10, 22).map((u) => u.id);

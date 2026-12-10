@@ -33,6 +33,11 @@ const { chromium } = require('playwright');
       // also: other right answers, shown with the course's form; an accent slip on one is still "alt"
       ['Di', 'La', ['Di'], 'alt'], ['di', 'La', ['Di'], 'alt'], ['La', 'La', ['Di'], 'ok'], ['Il', 'La', ['Di'], 'wrong'],
       ['citta', 'paese', ['città'], 'alt'], ['paese', 'paese', ['città'], 'ok'], ["E' tardi", 'è presto', ['è tardi'], 'alt'],
+      // an accent off that makes another word the course uses is wrong, not a slip (fixed cases, not only I.ACCENTED)
+      ['parlo', 'parlò', null, 'wrong'], ['parti', 'partì', null, 'wrong'], ['crede', 'credé', null, 'wrong'], ['torno', 'tornò', null, 'wrong'],
+      ['lui parlo', 'lui parlò', null, 'wrong'], ["parlo'", 'parlò', null, 'accent'], ['perche', 'perché', null, 'accent'],
+      // NFD input (a letter and a combining accent, as some keyboards send it) is the same text
+      ['e\u0300', 'è', null, 'ok'], ['citta\u0300', 'città', null, 'ok'], ['perche\u0301', 'perché', null, 'ok'],
     ];
     // every pair of words an accent tells apart, both ways, alone and in a sentence
     I.ACCENTED.forEach((plain) => {
@@ -48,6 +53,7 @@ const { chromium } = require('playwright');
       ['Loro parlanno italiano', 'Loro parlano italiano.', 'typo'], ['Loro parlato italiano', 'Loro parlano italiano.', 'no'], ['Loro parlano italiana', 'Loro parlano italiano.', 'no'],
       ['parlato', 'parlano', 'no'], ['lavorano', 'lavorato', 'no'], ['parlavo', 'parlava', 'no'], ['lavorrano', 'lavorano', 'typo'],
       ['perche', 'perché', 'accent'], ['ciao', 'ciao', 'ok'], ['cia', 'ciao', 'no'],
+      ['citta\u0300', 'città', 'ok'],
     ];
     G.forEach(([g, a, want]) => { const got = I.grade(g, a); if (got !== want) bad.push('grade(' + JSON.stringify(g) + ', ' + JSON.stringify(a) + ') = ' + got + ', want ' + want); });
     return bad;

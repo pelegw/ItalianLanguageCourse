@@ -48,7 +48,9 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         say(I.audioContext(u).lines);
         // sentences used one at a time (dictation, word order, shadowing, listen-and-choose, cloze) and verb forms
         for (const sn of I.Pool.sentences(u)) if (sn.dict || sn.build || sn.mean || sn.cloze) say(sn.it);
-        for (const f of I.Pool.forms(u)) say(I.Q.form(u, f).sayAfter);
+        for (const f of I.Pool.forms(u).concat(I.Pool.pairs(u))) say(I.Q.form(u, f).sayAfter);
+        // the written formats: only a transformation says something (its answer, after it)
+        (u.tasks || []).forEach((k, i) => { const q = I.Q.task(u, i); if (q && q.sayAfter) say(q.sayAfter); });
         // every Listen button on the unit's pages
         for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
       }

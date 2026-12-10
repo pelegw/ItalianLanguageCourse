@@ -23,6 +23,10 @@ first entries; every change of length is printed, and a list that shrank loses a
 (lists must only grow: tools/SCHEMA.md). `node tools/content/run.js pack-todo ru` lists the new `EN:` slots for
 translators and `pack-apply ru` writes their work into slots that are still open (tools/content/README.md). If you reword existing English, delete its old translation in the pack so it is offered again.
 `tests/lang.test.js` fails while any `"EN: ..."` value is left in a pack.
+The written formats (tools/SCHEMA.md) carry English too, matched by position like everything else: `dialogue.tf` and
+`reading.tf` (one translation per statement), and `tasks` (one entry per task: `{ ask, bins }` for a sort, `{ ask }` when
+its bins are Italian (`binsIt`), `{ en }` for a text with gaps or a transformation, `{ right }` for a "signs" match, `{}`
+for any other match).
 
 Adding course content: each level is one file in `content/` (format in `tools/SCHEMA.md`,
 checked by `node tools/validate.js --full content/<level>.js`).

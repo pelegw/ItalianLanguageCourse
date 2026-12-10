@@ -27,17 +27,18 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     await page.goto(`http://127.0.0.1:${server.address().port}/index.html`);
     await page.waitForFunction(() => window.ITALIANO && ITALIANO.allUnits && ITALIANO.allUnits().length && ITALIANO.Rounds);
     const res = await page.evaluate((RUNS) => {
-      const I = ITALIANO, S = I.Store, R = I.Rounds, POOLS = ["d", "s", "v", "f"];
+      const I = ITALIANO, S = I.Store, R = I.Rounds, POOLS = ["d", "s", "v", "f", "fp", "tk", "x"];
       // what an item shows: [pool, signature] pairs, by content, so copies of the app without keys compare the same way
       const sigs = (it, raw) => {
         if (it.key && it.key.u === raw.id) {
           const i = it.key.i, p = it.key.p;
-          return [[p, p === "d" ? raw.drills[i].q : p === "v" ? raw.vocab[i][0] : p === "s" ? I.norm(I.Pool.sentences(raw)[i].it) : "f" + i]];
+          return [[p, p === "d" ? raw.drills[i].q : p === "v" ? raw.vocab[i][0] : p === "s" ? I.norm(I.Pool.sentences(raw)[i].it) : p + i]];
         }
         if (it.type === "match") return it.pairs.map((pr) => ["v", pr[0]]);
         if (it.type === "build" || it.type === "speak") return [["s", I.norm(it.it)]];
         if (it.type === "type") return it.audio ? [["s", I.norm(it.answer)]] : [["v", it.answer]];
         if (it.grammar && /___/.test(it.prompt || "")) return [["d", it.prompt]];
+        if (!it.options) return [[it.key ? it.key.p : it.type, JSON.stringify(it.key || it.ask)]]; // a sort, ordering or text with gaps
         const right = it.options[it.answer];
         return [["v", right.it ? right.label : it.audio || it.prompt]];
       };
@@ -71,7 +72,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       return { tot, runs, again, POOLS, ROUNDS };
     }, RUNS);
     const { tot, runs, again, POOLS } = res, f = (n) => (n / runs).toFixed(1).padStart(6);
-    const NAMES = { d: "Drills", s: "Sentences", v: "Vocab", f: "Forms" };
+    const NAMES = { d: "Drills", s: "Sentences", v: "Vocab", f: "Forms", fp: "Pairs", tk: "Tasks", x: "Tf, order, sort" };
     console.log(`${ROOT}: ${runs / 42} runs per unit, 42 units; average per unit and week\n`);
     const sum = (k) => POOLS.reduce((a, p) => { const x = (tot[k] || {})[p] || { shown: 0, rep: 0, miss: 0 }; return [a[0] + x.shown, a[1] + x.rep, a[2] + x.miss]; }, [0, 0, 0]);
     for (const k of ["first pass", "week + retake"]) {

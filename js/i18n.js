@@ -52,9 +52,19 @@
     u.dialogue.lines.forEach((l, i) => { l[2] = or((pd.lines || [])[i], l[2]); });
     qs(u.dialogue.questions, pd.questions);
     u.drills.forEach((d, i) => { d.en = or((p.drills || [])[i], d.en); });
+    // true or false: the statement's translation (the reading's below); tasks: a sort's ask and bins, a passage's or a transformation's en, the
+    // meanings of a "signs" match (all by position, like everything else)
+    if (u.dialogue.tf) u.dialogue.tf.forEach((x, i) => { x[2] = or((pd.tf || [])[i], x[2]); });
+    (u.tasks || []).forEach((k, i) => {
+      const t = (p.tasks || [])[i] || {};
+      if (k.t === "sort") { k.ask = or(t.ask, k.ask); if (!k.binsIt) k.bins = k.bins.map((b, j) => or((t.bins || [])[j], b)); }
+      if (k.t === "passage" || k.t === "transform") k.en = or(t.en, k.en);
+      if (k.t === "match" && k.kind === "signs") k.pairs.forEach((pr, j) => { pr[1] = or((t.right || [])[j], pr[1]); });
+    });
     u.roleplay.scenario = or((p.roleplay || {}).scenario, u.roleplay.scenario);
     u.culture = or(p.culture, u.culture);
     if (u.reading) { const t = p.reading || {}; if (u.reading.en) u.reading.en = or(t.en, u.reading.en); qs(u.reading.questions, t.questions); }
+    if (u.reading && u.reading.tf) u.reading.tf.forEach((x, i) => { x[2] = or(((p.reading || {}).tf || [])[i], x[2]); });
     if (u.writing) u.writing.prompt = or((p.writing || {}).prompt, u.writing.prompt);
     if (u.speaking) { const t = p.speaking || {}; u.speaking.prompt = or(t.prompt, u.speaking.prompt); u.speaking.points = u.speaking.points.map((x, i) => or((t.points || [])[i], x)); }
     return (cache[key] = u);

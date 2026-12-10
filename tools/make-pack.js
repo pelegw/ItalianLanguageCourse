@@ -32,10 +32,14 @@ for (const L in levels) {
       vocab: u.vocab.map((v) => [en(v[1]), en(v[3])]),
       grammar: u.grammar.map((g) => ({ h: en(g.h), body: en(g.body), table: g.table ? g.table.map((r, ri) => { const k = kinds(g, ri); return r.map((c, j) => (k[j] === "e" || k[j] === "m" ? en(c) : c)); }) : undefined, examples: g.examples.map((e) => en(e[1])) })),
       phrases: u.phrases.map((p) => en(p[1])),
-      dialogue: { setting: en(u.dialogue.setting), lines: u.dialogue.lines.map((l) => en(l[2])), questions: qs(u.dialogue.questions) },
+      dialogue: Object.assign({ setting: en(u.dialogue.setting), lines: u.dialogue.lines.map((l) => en(l[2])), questions: qs(u.dialogue.questions) }, u.dialogue.tf ? { tf: u.dialogue.tf.map((x) => en(x[2])) } : {}),
       drills: u.drills.map((d) => en(d.en)),
       roleplay: { scenario: en(u.roleplay.scenario) }, culture: en(u.culture),
-      reading: u.reading ? Object.assign(u.reading.en ? { en: en(u.reading.en) } : {}, L[0] === "A" ? { questions: qs(u.reading.questions) } : {}) : undefined,
+      reading: u.reading ? Object.assign(u.reading.en ? { en: en(u.reading.en) } : {}, L[0] === "A" ? { questions: qs(u.reading.questions) } : {}, u.reading.tf ? { tf: u.reading.tf.map((x) => en(x[2])) } : {}) : undefined,
+      // the written tasks, one entry each by position (an empty object where nothing is English): a sort's ask and bins (not
+      // bins marked binsIt, which are Italian), a passage's or a transformation's en, a "signs" match's meanings (right)
+      tasks: u.tasks ? u.tasks.map((k) => (k.t === "sort" ? Object.assign({ ask: en(k.ask) }, k.binsIt ? {} : { bins: k.bins.map(en) }) : k.t === "passage" || k.t === "transform" ? { en: en(k.en) }
+        : k.t === "match" && k.kind === "signs" ? { right: k.pairs.map((x) => en(x[1])) } : {})) : undefined,
       writing: u.writing ? { prompt: en(u.writing.prompt) } : undefined,
       speaking: u.speaking ? { prompt: en(u.speaking.prompt), points: u.speaking.points.map(en) } : undefined,
     };

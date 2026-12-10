@@ -40,6 +40,9 @@ UNIT:
                                       // grammar page. validate.js checks it names exactly the table's Italian columns.
       pairs: "plural"                 // optional, instead: the table's first two cells are Italian words in this relation,
                                       // "participle" | "plural" | "feminine" | "opposite"; each row is asked both ways, typed
+                                      // A `verb` mark that gives no typed form (subjects that are not only pronouns, every cell
+                                      // with "/" or brackets) still serves "Hide the forms" on the grammar page; validate.js
+                                      // prints a warning ("!") for it and it is kept only where hiding the forms is wanted.
     }
   ],
   // Grammar tables: `tcols` is one string for every row, or an array with one string per row. One letter per cell:
@@ -83,7 +86,8 @@ UNIT:
     // No two drills of a level may complete to the same sentence.
     // Typed answers (optional): base: "essere" (the base form, shown in brackets after the gap: "Io ___ (essere)
     // italiano."), also: ["Di"] (other answers right when typed; never one of the options), typed: true (set by the
-    // pipeline once two blind solvers typed the answer without options). A drill is typed (p2, the weekly check) when it
+    // pipeline once two blind solvers typed the answer without options; typed: false keeps a drill a choice even when the
+    // closed-set rule below would type it: a second right answer `also` cannot list safely). A drill is typed (p2, the weekly check) when it
     // has typed or base, or when its answer and every option are in one closed set (articles; prepositions with and
     // without the article; possessives; c'è / ci sono; forms of questo / quello: `CLOSED` in js/exercises.js). A typed
     // answer is checked by ITALIANO.gradeForm: strict, accents off are right with a note unless that makes another word,
@@ -116,12 +120,62 @@ Rules
 - Learners' saved progress points at items by position: flashcards as `unitId:index` into `vocab`, and the practice
   rounds' record of what was dealt and missed as an index into `drills`, into `Pool.sentences` (vocab examples, then
   grammar examples section by section, then dialogue `lines`, then `phrases`, all in one list) and into `Pool.forms`
-  (conjugation-table cells in order), and the dialogue's and the reading's questions are dealt by their index too. So in
+  (conjugation-table cells in order), into `Pool.pairs` (the `pairs` tables' rows, deck `fp`, so adding a conjugation table
+  never moves them), and the dialogue's and the reading's questions are dealt by their index too (the written formats: above). So in
   a published unit only `drills`, `phrases`, `dialogue.questions` and `reading.questions` may grow, and only at the end
   (phrases are last in the sentence list and the questions are not in it, so no other index moves).
   Adding, removing or reordering a `vocab` entry, a grammar example, a dialogue line, a grammar section or a row or
   column of a conjugation table shifts every later sentence or form index: learners then see repeats and a wrong
   "You missed this one earlier". Never reorder or delete anything; to retire an item, correct it in place.
+
+### Written formats (optional): `tasks`, `tf`, `order`
+A unit may carry any of these; only such a unit gets them (and the generated sorts) in p1, p2 and the weekly check, each
+replacing an item so the rounds keep their length. Units without them play exactly as before. validate.js checks every
+field (`checkFormats`, also used by tests/formats.test.js); language packs translate the English in them by position.
+
+```js
+  tasks: [                                 // 1-16 (10-14 is the target), any order; they only grow at the end
+    // F3 matching, one scored answer (right with at most one slip). kind: "qa" (question and answer), "halves" (two halves
+    // of a sentence), "colloc" (verb and what goes with it), "opposites", "signs" (left a sign in Italian, right its
+    // meaning in English, translated by packs); every other kind is Italian on both sides. 4-6 pairs (5 is the target);
+    // no text twice on a side or on both sides, and no right side may also fit another left side (write them so).
+    { t: "match", kind: "halves", pairs: [["Mentre aspettavo il treno,", "ho letto il giornale."], ...] },
+    // F5 sorting: one card at a time, a button (key 1-3) per bin; one scored answer, right with at most one slip.
+    // ask: English instruction; bins: 2-3 English labels (translated), or Italian words with binsIt: true (not translated);
+    // items: 6-10 [Italian text, bin index], each text once (it belongs to exactly one bin), at least 2 per bin.
+    { t: "sort", ask: "Essere or avere? ...", bins: ["essere", "avere"], binsIt: true, items: [["cadere", 0], ["rompere", 1], ...] },
+    // F7 a text with gaps: each ___ in text is one gap, answered in turn and filled in the text; each gap scores one.
+    // gaps (4-10, as many as the ___): { a, options } (2-4 different options, a among them; shown shuffled) or a typed gap
+    // { a, base, also } (base: the form shown in brackets, required; also: other right answers; strict, ITALIANO.gradeForm).
+    // en: the English of the whole text, shown after the last gap. title (Italian) optional. Not in the weekly check.
+    { t: "passage", title: "Una domenica al lago", text: "... io e Carla ___ di andare al lago. Mentre ___ il sole ...",
+      gaps: [{ a: "abbiamo deciso", options: ["decidevamo", "abbiamo deciso"] }, { a: "prendevamo", base: "prendere" }, ...], en: "..." },
+    // F10 transformation, typed, strict (gradeForm): from (Italian) rewritten as a; also: other right answers; en: the
+    // English of the answer, shown under the sentence (it decides the answer). how: "formal" | "informal" | "plural" |
+    // "singular" | "negative" | "past" (passato prossimo) | "imperfect" | "pronoun" | "question" (names the instruction).
+    { t: "transform", how: "past", from: "Ci spaventiamo per il rumore.", a: "Ci siamo spaventati per il rumore.", also: ["Ci siamo spaventate per il rumore."], en: "We got scared because of the noise." }
+  ],
+  dialogue: { ...,
+    // F4 true or false, in Italian (Vero / Falso), shown with the text: 4-8 (6-8 the target), 30-70% true, both answers
+    // present. [statement, true/false, English (shown after the answer, translated by packs), proof]: on a dialogue the
+    // index of the line that proves it, on a reading words quoted exactly from the text; the proof is shown after the answer.
+    // A false statement must be plausible and plainly false by the text.
+    tf: [["Marta non ha avuto paura.", false, "Marta wasn't frightened.", 7], ...],
+    // F6 ordering: runs [from, to] (inclusive) of 4-6 lines that have one possible order (two blind solvers must rebuild
+    // it), not overlapping, at most 8; tapped (or Enter) in order, Backspace takes the last back; one answer, exact.
+    order: [[0, 4], [7, 11]] },
+  reading: { ..., tf: [["Quella mattina c'era il sole.", false, "That morning it was sunny.", "pioveva forte"], ...],
+    order: [[0, 3]] },                     // on a reading the runs count sentences: Pool.textSentences (paragraphs, then a
+                                           // break after . ! ? before a capital)
+```
+Saved progress: `tasks` are dealt by index (deck `tk`), and `tf`, `order` and the generated sorts by fixed slots of deck `x`
+(`Pool.marks`: dialogue tf 0-15, reading tf 16-31, dialogue order 32-39, reading order 40-47, gender sort 48, "who says it"
+49), so each of these lists may grow only at its end and no list moves another. Where they go: p1 one match or sort and the
+gender sort; p2 one passage, transformation or match, and one true/false, ordering or "who says it" on the dialogue; the
+weekly check one match, sort or transformation and one true/false or ordering (on the dialogue or the reading).
+Generated by rule (`Pool.gender`, `Pool.speaker`): masculine or feminine from the unit's nouns with il, lo, la, i, gli, le
+(not l', not words that name a person of either sex, not a word with both articles in the course; 6-8, two a side), and
+"who says it" from the dialogue's lines of 4 words or more said by one speaker only.
 
 ### What the practice rounds build from this material (js/exercises.js)
 Besides drills, vocab and phrases, the rounds make questions from what a unit already has, so write it with that in mind:
@@ -146,8 +200,8 @@ Besides drills, vocab and phrases, the rounds make questions from what a unit al
   loro) gives "choose the right form" items, one per Italian cell; cells with `/`, brackets, `+`, `=`, digits, `!`, `?`
   or stems are skipped. With `verb` the same item is typed in p2 and the weekly check, and a form found in one row only
   is also asked the other way ("vado: who?", a choice). A `pairs` table gives one item each way per row (the prompt must
-  be in no other row of its column; "(m.)" is dropped); these come after all the forms in `Pool.forms`, section by
-  section, so marking a new section with `pairs` moves only later pairs items (a few repeats at worst).
+  be in no other row of its column; "(m.)" is dropped); these are `Pool.pairs`, their own deck (`fp`), section by
+  section, so marking a new section with `pairs` moves only later pairs items (a few repeats at worst) and never a form.
 - Every single-word headword (lower-case letters, 4 or more) can be asked from its missing letters: the meaning and the
   word with its hard letters hidden (double consonants, gn, gl, sc, ch, gh, qu, h, a final accent; else two consonants),
   typed whole, strictly (deck `v`, letters mode: once in p1, p2 and the weekly check).

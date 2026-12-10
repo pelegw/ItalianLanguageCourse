@@ -1954,7 +1954,7 @@ ITALIANO.register({
         { q: "In Italia ___ molta pasta.", a: "si mangia", options: ["si mangia", "si mangiano", "si mangi"], en: "A lot of pasta is eaten in Italy.", g: 2 },
         { q: "A Natale ___ molti regali.", a: "si fanno", options: ["si fa", "si faccia", "si fanno"], en: "At Christmas a lot of presents are given.", g: 2 },
         { q: "Il sindaco ___ eletto ogni cinque anni.", a: "viene", options: ["vengono", "viene", "venga"], en: "The mayor is elected every five years.", g: 1 },
-        { q: "Questa notizia è stata diffusa ___ tutti i giornali.", a: "da", options: ["da", "di", "per"], en: "This news was circulated by all the newspapers.", g: 0 },
+        { q: "Questa notizia è stata diffusa ___ tutti i giornali.", a: "da", options: ["da", "di", "per"], en: "This news was circulated by all the newspapers.", g: 0, also: ["su"] },
         { q: "La raccolta differenziata ___ fatta in tutti i quartieri.", a: "viene", options: ["vengono", "si", "viene"], en: "Separate waste collection is carried out in all neighbourhoods.", g: 1 },
         { q: "Ieri ___ approvata una nuova legge sull'ambiente.", a: "è stata", options: ["è venuta", "è stata", "ha stata"], en: "Yesterday a new law on the environment was passed." },
         { q: "In questo ufficio ___ lavora molto e si guadagna poco.", a: "si", options: ["si", "ci", "ne"], en: "In this office people work a lot and earn little.", g: 2 },

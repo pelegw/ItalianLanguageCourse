@@ -2,6 +2,7 @@
 const fs = require("fs");
 let bad = 0;
 const err = (m) => { bad++; console.log("  ✗ " + m); };
+const warn = (m) => console.log("  ! " + m); // reported, not a failure
 const FULL = process.argv.includes("--full");
 const wc = (t) => t.trim().split(/\s+/).length;
 // the same comparison as ITALIANO.norm in js/core.js: case, punctuation and spacing do not make two sentences different
@@ -18,6 +19,88 @@ const KNOWN = new Set(["a1-01|Come ti chiami?", "a1-01|Sto molto bene, grazie.",
   "a1-10|Il latte è nel frigorifero.", "a1-10|Il giardino è dietro la casa.", "a1-10|I vestiti sono nell'armadio.", "a1-11|Mi dispiace, non posso.", "a1-11|Che tempo fa oggi?",
   "a2-01|Siamo partiti venerdì sera.", "a2-01|Ho perso il treno delle otto.", "a2-01|Abbiamo fatto la coda per un'ora.", "a2-01|Abbiamo visto una mostra molto interessante.",
   "a2-07|Partiremo tra due settimane.", "b2-08|Resto in attesa di un Suo cortese riscontro."]);
+// The written formats (tools/SCHEMA.md): a unit's `tasks` (F3 match, F5 sort, F7 passage, F10 transform), `tf` (F4) and
+// `order` (F6) on its dialogue and reading. p(message) reports a problem. Exported for tests/formats.test.js.
+const MATCH = ["qa", "halves", "colloc", "opposites", "signs"], HOW = ["formal", "informal", "plural", "singular", "negative", "past", "imperfect", "pronoun", "question"];
+// a text's sentences as `order` on a reading counts them: the same rule as Pool.textSentences in js/exercises.js
+const textSentences = (text) => String(text).split(/\n{2,}/).flatMap((x) => x.trim().split(/(?<=[.!?])\s+(?=\p{Lu})/u)).filter(Boolean);
+function checkFormats(u, p) {
+  const isS = (x) => typeof x === "string" && x.trim().length > 0, d = u.dialogue || {}, rd = u.reading || {};
+  const distinct = (list) => new Set(list.map(norm)).size === list.length;
+  if (u.tasks !== undefined) {
+    if (!Array.isArray(u.tasks) || !u.tasks.length || u.tasks.length > 16) p("tasks must be a list of 1-16 tasks");
+    else u.tasks.forEach((k, i) => {
+      const q = (m) => p("task " + i + " (" + (k && k.t) + "): " + m);
+      if (!k || typeof k !== "object") return p("task " + i + " is not an object");
+      if (k.t === "match") {
+        if (!MATCH.includes(k.kind)) q("kind must be one of " + MATCH.join(", "));
+        if (!Array.isArray(k.pairs) || k.pairs.length < 4 || k.pairs.length > 6 || !k.pairs.every((x) => Array.isArray(x) && x.length === 2 && x.every(isS))) return q("pairs must be 4-6 pairs of two texts");
+        // no right side may do for two left sides: every side distinct, and no text on both sides
+        if (!distinct(k.pairs.map((x) => x[0])) || !distinct(k.pairs.map((x) => x[1]))) q("two pairs share a side, so one side fits two others");
+        if (k.pairs.some((x) => k.pairs.some((y) => norm(x[0]) === norm(y[1])))) q("a text is on both sides");
+      } else if (k.t === "sort") {
+        if (!isS(k.ask)) q("ask (English instruction) missing");
+        if (!Array.isArray(k.bins) || k.bins.length < 2 || k.bins.length > 3 || !k.bins.every(isS) || !distinct(k.bins)) return q("bins must be 2-3 different labels");
+        if (k.binsIt !== undefined && k.binsIt !== true) q("binsIt must be true or absent");
+        if (!Array.isArray(k.items) || k.items.length < 6 || k.items.length > 10 || !k.items.every((x) => Array.isArray(x) && x.length === 2 && isS(x[0]) && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < k.bins.length)) return q("items must be 6-10 of [text, bin index]");
+        // an item belongs to exactly one bin: no text twice (in the same bin or another)
+        if (!distinct(k.items.map((x) => x[0]))) q("an item is listed twice (it must belong to exactly one bin)");
+        k.bins.forEach((b, j) => { if (k.items.filter((x) => x[1] === j).length < 2) q("bin \"" + b + "\" has fewer than 2 items"); });
+      } else if (k.t === "passage") {
+        if (!isS(k.text) || !isS(k.en)) return q("text and en (its English translation) are required");
+        if (k.title !== undefined && !isS(k.title)) q("title must be a text");
+        const n = (k.text.match(/___/g) || []).length;
+        if (!Array.isArray(k.gaps) || k.gaps.length < 4 || k.gaps.length > 10) return q("gaps must be 4-10");
+        if (n !== k.gaps.length) q("the text has " + n + " gaps (___) and gaps lists " + k.gaps.length);
+        k.gaps.forEach((g, j) => {
+          if (!g || !isS(g.a)) return q("gap " + j + " has no answer");
+          if (g.options !== undefined) {
+            if (g.base !== undefined || g.also !== undefined) q("gap " + j + ": options, or base and also (typed), not both");
+            if (!Array.isArray(g.options) || g.options.length < 2 || g.options.length > 4 || !g.options.every(isS) || !distinct(g.options)) q("gap " + j + ": options must be 2-4 different texts");
+            else if (!g.options.includes(g.a)) q("gap " + j + ": the answer \"" + g.a + "\" is not among its options");
+          } else {
+            if (!isS(g.base) || /[()]/.test(g.base)) q("gap " + j + ": a typed gap needs its base form (base), without brackets");
+            if (g.also !== undefined && (!Array.isArray(g.also) || !g.also.length || !g.also.every(isS) || g.also.some((y) => norm(y) === norm(g.a)))) q("gap " + j + ": also must be other answers, not the answer");
+          }
+        });
+      } else if (k.t === "transform") {
+        if (!HOW.includes(k.how)) q("how must be one of " + HOW.join(", "));
+        if (!isS(k.from) || !isS(k.a) || !isS(k.en)) return q("from, a (the answer) and en are required");
+        if (norm(k.from) === norm(k.a)) q("the answer is the sentence given");
+        if (k.also !== undefined && (!Array.isArray(k.also) || !k.also.length || !k.also.every(isS) || k.also.some((y) => norm(y) === norm(k.a)))) q("also must be other answers, not the answer");
+      } else q("t must be match, sort, passage or transform");
+    });
+  }
+  // tf: [statement, true/false, English, proof]: the proof is a line index (dialogue) or words quoted from the text (reading)
+  const tf = (list, where, proof) => {
+    if (list === undefined) return;
+    if (!Array.isArray(list) || list.length < 4 || list.length > 8) return p(where + " tf must have 4-8 statements");
+    list.forEach((x, i) => {
+      if (!Array.isArray(x) || x.length !== 4 || !isS(x[0]) || typeof x[1] !== "boolean" || !isS(x[2])) return p(where + " tf " + i + " must be [Italian statement, true/false, English, proof]");
+      if (!proof(x[3])) p(where + " tf " + i + ": the proof " + JSON.stringify(x[3]) + " is not " + (where === "dialogue" ? "a line index" : "words of the text"));
+    });
+    const yes = list.filter((x) => x && x[1] === true).length;
+    if (!yes || yes === list.length) p(where + " tf needs both true and false statements");
+    else if (yes / list.length < 0.3 || yes / list.length > 0.7) p(where + " tf: " + yes + " of " + list.length + " true, want 30-70%");
+    if (!distinct(list.filter(Array.isArray).map((x) => String(x[0])))) p(where + " tf: a statement twice");
+  };
+  tf(d.tf, "dialogue", (x) => Number.isInteger(x) && x >= 0 && x < (d.lines || []).length);
+  tf(rd.tf, "reading", (x) => isS(x) && isS(rd.text) && rd.text.includes(x));
+  // order: runs [from, to] (inclusive) of 4-6 lines or sentences, not overlapping, at most 8
+  const order = (list, where, n, items) => {
+    if (list === undefined) return;
+    if (!Array.isArray(list) || !list.length || list.length > 8) return p(where + " order must be a list of 1-8 runs");
+    const used = new Set();
+    list.forEach((x) => {
+      if (!Array.isArray(x) || x.length !== 2 || !x.every(Number.isInteger) || x[0] < 0 || x[1] >= n || x[1] - x[0] < 3 || x[1] - x[0] > 5) return p(where + " order run " + JSON.stringify(x) + " must be [from, to] of 4-6 " + (where === "dialogue" ? "lines" : "sentences") + " within " + n);
+      for (let i = x[0]; i <= x[1]; i++) { if (used.has(i)) p(where + " order runs overlap at " + i); used.add(i); }
+      if (!distinct(items.slice(x[0], x[1] + 1))) p(where + " order run " + JSON.stringify(x) + " has the same line twice");
+    });
+  };
+  order(d.order, "dialogue", (d.lines || []).length, (d.lines || []).map((l) => String(l[1])));
+  if (rd.order !== undefined) { const S = textSentences(rd.text || ""); order(rd.order, "reading", S.length, S); }
+}
+if (require.main !== module) { module.exports = { checkFormats, textSentences }; return; }
 for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   let mod = null;
   global.ITALIANO = { register: (m) => { if (mod) err("register called twice"); mod = m; } };
@@ -80,6 +163,12 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
           });
           // the conjugated columns are exactly the verb's: an Italian column left over is a column without its infinitive
           if (rows.some((ri) => kinds(ri).slice(g.verb.length + 1).includes("i"))) p("verb names fewer columns than the table conjugates: " + g.h);
+          // a mark that gives no typed form (subjects that are not only pronouns, every cell with "/" or brackets...) only
+          // serves "Hide the forms": the same rule as Pool.forms in js/exercises.js
+          const PRON = /^(io|tu|lui|lei|Lei|noi|voi|loro)(\s*[,/]\s*(io|tu|lui|lei|Lei|noi|voi|loro))*$/, fine = (c) => typeof c === "string" && c.trim() && !/[/()+=\d!?-]/.test(c);
+          const prow = rows.filter((ri) => PRON.test(String(g.table[ri][0]).trim()));
+          const items = prow.length < 3 ? 0 : g.verb.reduce((n, v, c) => n + (typeof v === "string" && prow.every((ri) => kinds(ri)[c + 1] === "i") ? prow.filter((ri) => fine(g.table[ri][c + 1])).filter((ri, k, all) => new Set(all.map((x) => g.table[x][c + 1].trim())).size >= 3).length : 0), 0);
+          if (!items) warn(u.id + ": verb on \"" + g.h + "\" gives no typed form (only \"Hide the forms\"): " + (prow.length < 3 ? "fewer than 3 rows whose subject is only pronouns" : "no column of usable cells"));
         }
       }
       if (g.pairs !== undefined) {
@@ -116,10 +205,12 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
         if (!Array.isArray(x.also) || !x.also.length || !x.also.every(isS)) p("drill also must be a list of answers: " + x.q);
         else x.also.forEach((y) => { if (norm(y) === norm(x.a)) p("drill also repeats the answer: " + x.q); if ((x.options || []).some((o) => norm(o) === norm(y))) p("drill also is one of the options (two right options): " + x.q); });
       }
-      if (x.typed !== undefined && x.typed !== true) p("drill typed must be true or absent: " + x.q);
+      if (x.typed !== undefined && x.typed !== true && x.typed !== false) p("drill typed must be true, false or absent: " + x.q);
+      if (x.typed === false && (x.base !== undefined || x.also !== undefined)) p("drill typed: false (never typed) cannot have base or also: " + x.q);
       if (x.options && x.options[0] === x.a) first++;
     });
     if (u.drills && first > u.drills.length * 0.5) p("correct option is first too often");
+    checkFormats(u, p);
     const r = u.roleplay || {}; if (!isS(r.scenario) || !isS(r.role) || !isS(r.starter)) p("roleplay");
     if (!isS(u.culture)) p("culture");
     if (FULL) {

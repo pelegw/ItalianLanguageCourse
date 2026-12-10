@@ -120,7 +120,7 @@
 
   const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
   function norm(s) {
-    return String(s || "").toLowerCase().replace(/[‘’`´]/g, "'")
+    return String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'") // NFC: "e" + a combining accent is "è"
       .replace(/[.,!?;:"«»()\[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
   }
   function lev(a, b) {
@@ -132,17 +132,18 @@
   }
   // Every Italian word the course shows (accents off): vocab entries and examples, grammar tables' Italian cells and
   // examples, drills (filled in), phrases and dialogue lines. Built once, on the first slip that needs it (a few ms).
-  let KNOWN = null;
-  const knownWords = () => {
-    if (KNOWN) return KNOWN;
-    const set = new Set(), put = (s) => strip(norm(s)).replace(/'/g, "' ").split(" ").forEach((w) => { if (w) set.add(w); });
+  // knownWords(true): the same, with accents kept and whole words ("c'è", "parlò"), for gradeForm.
+  let KNOWN = null, KNOWN_ACC = null;
+  const knownWords = (accents) => {
+    if (accents ? KNOWN_ACC : KNOWN) return accents ? KNOWN_ACC : KNOWN;
+    const set = new Set(), put = accents ? (s) => norm(s).split(" ").forEach((w) => { if (w) set.add(w); }) : (s) => strip(norm(s)).replace(/'/g, "' ").split(" ").forEach((w) => { if (w) set.add(w); });
     allUnits().forEach((u) => {
       u.vocab.forEach((v) => { put(v[0]); put(v[2]); });
       u.grammar.forEach((g) => { (g.examples || []).forEach((e) => put(e[0])); (g.table || []).forEach((r, ri) => { const k = cellKinds(g, ri); r.forEach((c, j) => { if (k[j] === "i" || k[j] === "s") put(c); }); }); });
       u.drills.forEach((d) => put(d.q.replace("___", d.a)));
       u.phrases.forEach((p) => put(p[0])); u.dialogue.lines.forEach((l) => put(l[1]));
     });
-    return (KNOWN = set);
+    return accents ? (KNOWN_ACC = set) : (KNOWN = set);
   };
   // "ok" exact, "accent" right letters but an accent is off, "typo" one slip in a longer answer, "no". A slip is not
   // forgiven when it makes another word the course uses ("parlato" typed for "parlano"): that is a wrong form, not a slip.
@@ -160,7 +161,8 @@
   /* A typed form (a gap, a verb form, a word from its letters): strict. Before comparing: case, punctuation and spaces;
      "e'" at the start is "è"; "l' amico" is "l'amico"; an apostrophe typed for a final accent ("perche'") counts as that
      accent missing. "ok" the answer; "alt" one of `also` (right, shown with the course's form); "accent" the same letters
-     with accents off (right, with a note) unless that makes another word (ACCENTED: "e" for "è"): then "wrong". No
+     with accents off (right, with a note) unless that makes another word (ACCENTED: "e" for "è"; or any word the course
+     uses, accents kept: "parlo" for "parlò"): then "wrong". No
      one-letter tolerance: one letter is all that tells "italiano" from "italiana". */
   // words that an accent turns into another word, written without it (the plain form is a word too); beside APART in js/exercises.js
   const ACCENTED = ["e", "da", "la", "li", "si", "ne", "te", "se", "di", "papa"];
@@ -181,6 +183,8 @@
         if (strip(y) !== strip(w)) return false;
         // another word: the plain form typed for the accented one, or the reverse ("e" for "è", "dà" for "da", "e'" for "e")
         if (meant) return !(w === strip(w) && ACCENTED.includes(w));
+        // the spelling typed is itself a word the course uses ("parlo" for "parlò", "parti" for "partì"): another word, wrong
+        if (knownWords(true).has(y)) return false;
         return !(ACCENTED.includes(strip(w)) && (y === strip(y)) !== (w === strip(w)));
       });
     };
