@@ -289,7 +289,7 @@ function below1000(s) {
 }
 function isNumeral(s) {
   if (s === "zero" || below1000(s)) return true;
-  if (/[^aeiou]$/.test(s) && (below1000(s + "a") || below1000(s + "i"))) return true; // vent', trent', sessant' before a vowel
+  if (/[^aeiou]$/.test(s) && (below1000(s + "a") || below1000(s + "i") || below1000(s + "o"))) return true; // vent', trent', sessant' before a vowel; trentun, ventun before a noun
   if (s === "mille" || (s.startsWith("mille") && below1000(s.slice(5)))) return true;
   const at = s.indexOf("mila");
   return at > 0 && below1000(s.slice(0, at)) && (at + 4 === s.length || below1000(s.slice(at + 4)));
@@ -322,6 +322,9 @@ function lexicon(course, unitId, opts) {
   const nominal = new Set(), addNominal = (b) => { nominal.add(b); stemsOf(b, NOMINAL).forEach((s) => { if (s.length >= 2) nominal.add(s); }); };
   // (a word in -ere or -ire may be a noun as well: quartiere, quartieri; an -are word is taken as a verb)
   known.forEach((w) => { const v = verbOf(w); if (v ? v.cls !== "are" : !anyForm(w)) addNominal(w); });
+  // a headword written with its article is a noun even when a verb shares its stem (la domanda beside domandare): its
+  // plural is known (le domande)
+  for (const l of LEVELS) { if (!course[l]) continue; let done = false; for (const u of course[l].units) { u.vocab.forEach((v) => { const t = tokens(v[0].toLowerCase()); if (t.length > 1 && ARTICLE.test(t[0])) t.slice(1).forEach((w) => { if (w.length >= 3) addNominal(w); }); }); if (u.id === unitId) { done = true; break; } } if (done) break; }
   // stems that a known word shows with an ending of a taught tense
   // (not from infinitives: parlare is no present form "parlar-e", whose stem would let parlarono through before b2-03)
   const sib = Object.fromEntries(Object.keys(SIBLINGS).filter(on).map((k) => [k, new Set([...known].filter((w) => !verbOf(w)).flatMap((w) => SIBLINGS[k].filter((e) => w.length > e.length + 1 && w.endsWith(e)).map((e) => w.slice(0, -e.length))))]));
@@ -737,4 +740,4 @@ function checkTraps(list, file) {
 
 module.exports = { LEVELS, Stop, stop, loadSource, loadFile, loadCourse, norm, fill, sentencesOf, ODD, closeOf, elements, listSpan, unitSpan, appendText, replaceText, tagText, sameAs, clone,
   unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
-  langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS };
+  langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS, tokens };

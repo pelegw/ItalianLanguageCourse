@@ -24,7 +24,7 @@
   };
   /* i18n:end */
   // a block a unit has: the session In pratica only where the unit has its material (tools/SCHEMA.md)
-  const has = (u, b) => (b === "r" ? !!u.reading : b === "wr" ? !!u.writing : b === "or" ? !!u.speaking : b === "tx" ? !!u.pratica
+  const has = (u, b) => (b === "r" ? !!u.reading : b === "wr" ? !!(u.writing || u.writing2) : b === "or" ? !!u.speaking : b === "tx" ? !!u.pratica
     : b === "pt" ? !!((u.realia && u.realia.length) || (u.listen && u.listen.length)) : b === "p3" ? I.Pool.practical(u) : true);
   const blocksOf = (u) => SESSIONS.flatMap((s) => s.blocks).filter((b) => has(u, b));
   const nextBlock = (u) => blocksOf(u).find((b) => !Store.unit(u.id)[b]);
@@ -272,8 +272,9 @@
     } else if (b === "pt") {
       // the everyday texts and the monologues; "I can't listen right now" leaves the monologues' questions out
       const state = { quiet: false }, qh = h("div.inline-runner");
-      const realia = (u.realia || []).map((x) => { const tr = x.en ? h("p.reading-en", { hidden: true, dir: "auto" }, x.en) : null;
-        return h("article.reading-card.realia-card", I.realia(x), tr ? h("div.row", h("button.btn.ghost.small", { type: "button", onclick: () => { tr.hidden = !tr.hidden; } }, t("Show translation"))) : null, tr); });
+      // (a map's routes: "Show the route" here, where the map is read; its translation lists the routes' English)
+      const realia = (u.realia || []).map((x) => { const tr = x.en ? (x.routes ? h("div.reading-en", { hidden: true }, h("p", { dir: "auto" }, x.en), h("ol", x.routes.map((r) => h("li", { dir: "auto" }, r[1])))) : h("p.reading-en", { hidden: true, dir: "auto" }, x.en)) : null;
+        return h("article.reading-card.realia-card", I.realia(x, { paths: true }), tr ? h("div.row", h("button.btn.ghost.small", { type: "button", onclick: () => { tr.hidden = !tr.hidden; } }, t("Show translation"))) : null, tr); });
       const mono = (u.listen || []).map((x) => {
         const text = h("div.mono-text", { hidden: true }, h("p.reading.it", { dir: "ltr" }, x.text), h("p.reading-en", { dir: "auto" }, x.en));
         return h("article.reading-card.mono-card", h("div.eyebrow", { dir: "auto" }, t(I.LISTEN_KIND[x.kind] || "Message")), h("h3.it", { dir: "ltr" }, x.title),
@@ -308,6 +309,24 @@
           e.target.hidden = true;
           live = I.run(qh, I.Rounds.reading(u, { shown: true }), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
         } }, t("Answer the questions"))), qh);
+    } else if (b === "wr" && u.writing2) {
+      // the writing block with a second task (tools/SCHEMA.md, writing2): a request, marked by the tutor like task 1, or
+      // the unit's form filled in from its text and marked by rule. The block is done with task 1 (with task 2 when
+      // there is no task 1).
+      const w2 = u.writing2, th = h("div"), t2 = h("div"), done = h("div"), n = u.writing ? 2 : 1;
+      const finish = (pct) => { mark(pct); clear(done).append(after()); };
+      if (u.writing) add(host, h("div.eyebrow", t("Part {n} of {m}", { n: 1, m: 2 })), th);
+      add(host, n === 2 ? h("div.eyebrow.task2-head", t("Part {n} of {m}", { n: 2, m: 2 })) : null, t2, done);
+      if (u.writing) I.productionTask(th, "write", u, u.writing, () => finish());
+      if (w2.kind === "form") {
+        const raw = I.unitById(u.id), x = raw.realia[w2.realia], fh = h("div.inline-runner");
+        add(t2, h("div.task", h("div.task-prompt", h("div.eyebrow", "Produzione scritta"), h("p.lead", { dir: "auto" }, w2.prompt || t("Fill in the form from the text."))),
+          h("div.row", h("button.btn.primary", { type: "button", id: "write2-form", onclick: (e) => {
+            e.target.hidden = true;
+            live = I.run(fh, [I.Q.fill(x, (u.realia[w2.realia] || {}).en, { unit: u.id, itAsk: raw.qlang === "it" })], { quiet: true, onExit: () => { clear(fh); e.target.hidden = false; },
+              onFinish: (res) => { clear(fh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total }))); if (!u.writing) finish(res.pct); } });
+          } }, t("Fill in the form"))), fh));
+      } else I.productionTask(t2, "write", u, w2, () => { if (!u.writing) finish(); }, { second: true });
     } else if (b === "wr" || b === "or") {
       const th = h("div"), done = h("div");
       add(host, th, done);

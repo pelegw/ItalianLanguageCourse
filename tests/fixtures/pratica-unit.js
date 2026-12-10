@@ -203,6 +203,7 @@
           { q: "Quando deve chiamare Laura?", options: ["Stasera", "Domani mattina", "Alle otto e dieci"], a: 0, en: "When should Laura call?" }
         ] }
     ],
+    writing2: { kind: "form", realia: 3, prompt: "Fill in the library's form for Emma." },
     writing: { prompt: "Write a short message to a friend: where you are going by train, when you leave and when you arrive.", words: [20, 40],
       model: "Ciao Paola! Sabato vado a Verona in treno con la mia classe. Parto alle otto e venti e arrivo alle nove e mezza. Torno la sera. A presto!" },
     speaking: { prompt: "Talk about a train journey you often make.", points: ["where you go", "when you leave", "how long it takes"],

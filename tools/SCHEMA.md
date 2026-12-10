@@ -215,7 +215,8 @@ the tests; it is not course content). `node tools/validate.js` checks all of it 
     order: [[0, 4]] },                                            // as a dialogue's: 1-4 runs of 4-6 lines
   // everyday texts (block pt, p3, the exam's reading): 1-4; required when there is a pratica. type decides the shape:
   //   rows (card, ticket): rows: 3-12 [label, value]          grid (table): head: 2-6 names, rows: 2-12 of as many cells
-  //   text (notice, sign, ad, steps, poster): lines: 1-12      form: fields (below)
+  //   text (notice, sign, signs, ad, steps, poster): lines: 1-12 (signs: each line one sign, drawn as a plate; steps:
+  //   numbered; notice: the first line is its heading)          form: fields (below)          map: below
   // title (Italian), en (English, translated, shown on request), tf (4-8, proof: words quoted exactly from the realia's
   // text: title, head, rows joined by spaces, lines, fields), questions (1-8). A realia other than a form needs tf or questions.
   realia: [
@@ -231,8 +232,24 @@ the tests; it is not course content). `node tools/validate.js` checks all of it 
     // null is filled with the learner's own data and is only shown.
     { type: "form", title: "Biblioteca comunale: modulo di iscrizione",
       fields: [["Cognome", "Walker"], ["Data di nascita", "12/03/1995", ["12/3/1995", "12-03-1995"]], ...],
-      source: "Mi chiamo Emma Walker. ... la mia data di nascita è il 12/03/1995. ...", en: "My name is Emma Walker. ..." }
+      source: "Mi chiamo Emma Walker. ... la mia data di nascita è il 12/03/1995. ...", en: "My name is Emma Walker. ..." },
+    // a map, drawn from its data with no image (an SVG that scales to the width; Italian left to right also in Hebrew;
+    // screen readers get the streets and each place with its nearest street). A grid of whole numbers, x 0-12 across and
+    // y 0-8 down (0, 0 top left). streets: 1-8 straight [name, [x, y], [x, y]]; places: 2-12 [name, x, y], one per
+    // point; routes (optional): 1-6 [Italian directions, English, the place they lead to (a place's name), path?], path
+    // 2-12 points drawn on request ("Show the route", only where the map is read, never beside a question). Its text
+    // (proofs, the tutor's "Why?") is the title, the street and place names and the routes' Italian; packs translate
+    // en and each route's English.
+    { type: "map", title: "Il quartiere di Giulia",
+      streets: [["via Saragozza", [1, 4], [11, 4]], ["via Cavour", [3, 4], [3, 8]]], places: [["la fermata", 1, 3], ["la banca", 4, 3], ["il parco", 11, 3]],
+      routes: [["Dalla fermata prendi via Saragozza e va' sempre dritto.", "From the stop take via Saragozza and go straight on.", "il parco", [[1, 4], [11, 4]]]],
+      en: "A map of Giulia's area: ...", tf: [...] }
   ],
+  // the second writing task (block wr, after task 1): a request, marked by the tutor like `writing`, or the unit's form
+  // (realia: the index of a type "form" realia with answers), filled in from its source and marked by rule (Q.fill, F11).
+  // prompt is English (translated); a form task without one says "Fill in the form from the text.".
+  writing2: { kind: "request", prompt: "Write to the gym: ...", words: [15, 30], model: "Buongiorno, ..." },
+  // or: writing2: { kind: "form", realia: 0, prompt: "Fill in the library's form for Emma." },
   // recorded monologues (block pt, p3, the exam's listening): 1-4. kind: announcement | machine | voicemail | forecast |
   // message | guide | radio (named for the learner); voice "m" | "f"; title (Italian); text 20-120 words (A1 25-50);
   // en (translated); tf (4-8, proof: words of the text) and/or questions (1-8). Heard through Speech in that voice;

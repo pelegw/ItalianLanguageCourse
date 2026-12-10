@@ -276,6 +276,17 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     const run = (u, ex) => { const got = []; V.checkFormats(u, (m) => got.push(m)); V.checkPractice(u, (m) => got.push(m)); V.checkExam(ex, (m) => got.push(m)); return got; };
     const clean = run(F.unit, F.exam);
     if (clean.length) errs.push('validate: the fixture has problems: ' + clean);
+    { // a map (with a route and its path) and signs pass, and their words are the realia's text
+      const u = JSON.parse(JSON.stringify(F.unit));
+      u.realia[1] = { type: 'map', title: 'Il centro', streets: [['via Roma', [0, 4], [12, 4]], ['via Dante', [6, 0], [6, 8]]], places: [['la stazione', 1, 3], ['il bar', 7, 5]],
+        routes: [['Prendi via Roma e gira a destra in via Dante.', 'Take via Roma and turn right into via Dante.', 'il bar', [[1, 4], [6, 4], [6, 5], [7, 5]]]], en: 'The centre.',
+        questions: [{ q: 'Dove è il bar?', options: ['In via Dante', 'In via Roma', 'In stazione'], a: 0, en: 'Where is the café?' }] };
+      u.realia[2] = { type: 'signs', title: 'Cartelli', lines: ['USCITA', 'VIETATO FUMARE'], en: 'Signs: exit; no smoking.',
+        questions: [{ q: 'Dove si esce?', options: ['Uscita', 'Vietato fumare', 'Cartelli'], a: 0, en: 'Where do you go out?' }] };
+      const got = run(u, F.exam);
+      if (got.length) errs.push('validate: a good map and signs are refused: ' + got);
+      if (!/via Dante[\s\S]*il bar[\s\S]*Prendi via Roma/.test(V.realiaText(u.realia[1]))) errs.push('validate: a map\'s text lacks its streets, places or routes');
+    }
     const BAD = [
       ['qlang other than it', (u) => { u.qlang = 'en'; }, /qlang must be "it"/],
       ['an Italian question without its English', (u) => { delete u.reading.questions[0].en; }, /gives each question its English/],
@@ -288,7 +299,16 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       ['pratica: a tf proof not a line', (u) => { u.pratica.tf[0][3] = 40; }, /not a line index/],
       ['pratica: phrases without English', (u) => { u.pratica.phrases[0].length = 2; }, /phrases must be 4-10/],
       ['pratica without realia', (u) => { delete u.realia; }, /needs at least one realia/],
-      ['realia: an unknown type', (u) => { u.realia[0].type = 'map'; }, /type must be one of/],
+      ['realia: an unknown type', (u) => { u.realia[0].type = 'billboard'; }, /type must be one of/],
+      ['map: a street off the grid', (u) => { u.realia[2] = { type: 'map', title: 'Il centro', streets: [['via Roma', [0, 4], [13, 4]]], places: [['il bar', 1, 3], ['la banca', 5, 3]], en: 'x' }; }, /streets must be 1-8/],
+      ['map: places without positions', (u) => { u.realia[2] = { type: 'map', title: 'Il centro', streets: [['via Roma', [0, 4], [12, 4]]], places: [['il bar', 'in centro'], ['la banca', 5, 3]], en: 'x' }; }, /places must be 2-12 of \[name, x, y\]/],
+      ['map: two places on one point', (u) => { u.realia[2] = { type: 'map', title: 'Il centro', streets: [['via Roma', [0, 4], [12, 4]]], places: [['il bar', 5, 3], ['la banca', 5, 3]], en: 'x' }; }, /two places on one point/],
+      ['map: a route to no place', (u) => { u.realia[2] = { type: 'map', title: 'Il centro', streets: [['via Roma', [0, 4], [12, 4]]], places: [['il bar', 1, 3], ['la banca', 5, 3]], routes: [['Va\' dritto.', 'Go straight on.', 'la posta']], en: 'x' }; }, /not a place of the map/],
+      ['map: a key of another shape', (u) => { u.realia[2] = { type: 'map', title: 'Il centro', streets: [['via Roma', [0, 4], [12, 4]]], places: [['il bar', 1, 3], ['la banca', 5, 3]], lines: ['x'], en: 'x' }; }, /unknown key "lines"/],
+      ['signs: without lines', (u) => { u.realia[2] = { type: 'signs', title: 'Cartelli', en: 'x' }; }, /lines/],
+      ['writing2 (form): not a form', (u) => { u.writing2 = { kind: 'form', realia: 0 }; }, /index of a form/],
+      ['writing2 (form): an unknown key', (u) => { u.writing2 = { kind: 'form', realia: 3, words: [5, 10] }; }, /unknown key "words"/],
+      ['writing2 (request): no model', (u) => { u.writing2 = { kind: 'request', prompt: 'Write.', words: [5, 10] }; }, /prompt, words \[min, max\] and model/],
       ['realia: a grid row too short', (u) => { u.realia[0].rows[0].length = 2; }, /rows must be 2-12 rows of 5 cells/],
       ['realia: rows of three', (u) => { u.realia[1].rows[0].push('x'); }, /rows must be 3-12 of \[label, value\]/],
       ['realia: a tf proof not in it', (u) => { u.realia[2].tf[0][3] = 'aperta tutti i giorni'; }, /not words of the realia/],

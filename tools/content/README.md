@@ -228,6 +228,9 @@ Once for the level, the ledger (headwords):
       # reviewer (Sonnet) reads packets/ledger/review.r1.md writes raw/ledger/review.r1.json
     node tools/content/run.js ledger review  --level a1 --file content/next/a1.js     # -> ledger.json
     # if ledger.json says fields are short: the same three with --round 2, 3, ...
+    node tools/content/run.js ledger add a1-05 "personal data and documents" "il modulo" "form" noun --why "..." ...
+      # one headword a unit plainly needs, through the import's rules (ledger/added.json, ledger.json rewritten); also
+      # add it to the specification (<unit>.md, targets.json, required-words.json, README section 5) so both agree
 
 For each unit, in order (a unit's known words are the earlier units' staged text and ledger words):
 
@@ -236,7 +239,8 @@ For each unit, in order (a unit's known words are the earlier units' staged text
     node tools/content/run.js core read-prepare a1-05 ...     # packets/read/{r1,r2}/core-a1-05.r1.md
       # r1 (Sonnet) and r2 (Opus) -> raw/read/{r1,r2}/core-a1-05.r1.json
     node tools/content/run.js core read-import a1-05 ...      # -> core/a1-05.state.json (accepted, still needed)
-    # still needed? core prepare/import/read-prepare/read-import a1-05 --round 2 (asks only for what is missing)
+    # still needed? core prepare/import/read-prepare/read-import a1-05 --round 2 (asks only for what is missing: what
+    # is through the gate of a round not read yet counts as there, and the packet quotes it so it is not repeated)
     # words reported as unknown and accepted by the orchestrator: allow/a1-05.json {"words": [...], "why": "..."}
     node tools/content/run.js core merge a1-05 ...            # into content/next/a1.js, reloaded and compared
     node tools/content/run.js practice prepare a1-05 ...      # Opus: packets/practice/a1-05.r1.md -> raw/practice/a1-05.r1.json
@@ -261,14 +265,22 @@ What each gate does:
 - **core import**: refused whole if the vocabulary is not exactly the unit's ledger headwords, two glosses are the same,
   or a grammar section's `h`, `table` (every cell), `tcols`, `verb`, `pairs`, `beyond` differ from targets.json.
   Dropped with a reason (log/): a list item (example, phrase) with a word the unit does not know (reported with the
-  word), a sentence of 3+ words already in the course or an earlier staged unit (kept material excepted), a sentence
+  word, and "headword of a1-11" when it is a later unit's), a sentence of 5+ words already in the course or an earlier
+  staged unit (kept material and headwords excepted: a short everyday formula may come back), a sentence
   twice, a title equal to one on the originality list, three or more of its names together (the cast excepted), one
   of its places, a piece of the wrong shape (validate.js `checkPractice`/`checkFormats`, the lengths in targets.json).
+  `tf`, `order`, `questions` and a form's `fields` sent at this stage are taken off and logged (`stripped`), never a
+  reason to drop. `writing2` is the specification's kind: a request (prompt, words, model) or, for a form, only an
+  English `prompt` (the form is the realia; merged as `{ kind: "form", realia, prompt }`). A headword the round's packet
+  did not list (added to the ledger later) is asked in the next round, not a refusal.
   A text (dialogue, transaction, reading, everyday text, monologue, model) with unknown words is kept and listed; it
   cannot be merged until those words are in `allow/<unit>.json` or another round replaces it. Known words: the earlier
   units and this unit's headwords with their inflections (lib.js word check, with the rebuilt level's map of where each
-  ending is taught), the forms in this unit's tables and backticks, function words, the cast's names, Le basi words from
-  the unit that links them, c'è / ci sono from a1-04.
+  ending is taught; a headword with its article is a noun, so its plural is known even beside a verb of that stem), the
+  forms in this unit's tables and the Italian its specification names in backticks (not in the lexical fields, the
+  progression, a "must not" line, or after "not", "no", "without"; not the old wording of an edit), function words with
+  their elided forms (dell', nell', un', and quest', com', dov' as their full words), the cast's names, Le basi words from
+  the unit that links them, c'è / ci sono from a1-04, numerals also cut short (trentun).
 - **core read-import**: both readers must judge every line (`natural` / `unnatural` / `wrong`) and translation
   (`faithful` / `not`); each packet has three plants (a sentence with another's English, a wrong sentence and a wrong
   rule from `traps/read-a1.json`), and a reader who passes one is refused. Anything not natural and faithful for either

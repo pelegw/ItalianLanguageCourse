@@ -67,13 +67,14 @@
   /* i18n:end */
 
   /* ---------- writing and speaking tasks (exam skills) ---------- */
-  // kind "write" | "speak". task = unit.writing | unit.speaking.
+  // kind "write" | "speak". task = unit.writing | unit.writing2 (a request) | unit.speaking. opts: { exam, second (the
+  // second task on a page: its own element ids) }.
   // onDone(mark, how): mark is the tutor's mark on the level's scale (examScale), how = { by: "tutor" }; after a
   // self-rating mark is null and how = { by: "self", label } (label: the English key of the button, e.g. "Partly").
   // A self-rating is the learner's own and is never a mark.
   function productionTask(host, kind, unit, task, onDone, opts) {
     const L = I.levelOf(unit), speak = kind === "speak", sc = examScale(L);
-    const box = h("textarea.answer.it", { id: kind + "-answer", rows: speak ? 5 : 8, lang: "it", spellcheck: false, placeholder: speak ? (Speech.canListen() ? t("Press Speak and talk. Your words appear here.") : t("Say it aloud. You can also type what you said to get feedback.")) : t("Write your answer in Italian") });
+    const box = h("textarea.answer.it", { id: kind + "-answer" + (opts && opts.second ? "-2" : ""), rows: speak ? 5 : 8, lang: "it", spellcheck: false, placeholder: speak ? (Speech.canListen() ? t("Press Speak and talk. Your words appear here.") : t("Say it aloud. You can also type what you said to get feedback.")) : t("Write your answer in Italian") });
     const counter = h("span.muted"), out = h("div.feedback"), model = h("div.model", { hidden: true });
     const upd = () => { counter.textContent = t("{n} words", { n: wc(box.value) }) + (task.words ? " · " + t("target {a}-{b}", { a: task.words[0], b: task.words[1] }) : ""); };
     box.addEventListener("input", upd); upd();
@@ -102,7 +103,7 @@
     // arrives later (it could be copied into the answer).
     const showModel = h("button.btn.ghost", { type: "button", onclick: () => { if (!settled()) return; model.hidden = false; showModel.hidden = true; if (exam && !out.dataset.scored) { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; } if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
     const lockModel = () => { showModel.disabled = !settled(); showModel.title = showModel.disabled ? t("In the exam the model answer is shown after the tutor's mark.") : ""; };
-    const selfBtn = h("button.btn.ghost", { type: "button", id: kind + "-self-instead", onclick: () => { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; lockModel(); showModel.click(); } }, t("Rate myself instead (not marked)"));
+    const selfBtn = h("button.btn.ghost", { type: "button", id: kind + "-self-instead" + (opts && opts.second ? "-2" : ""), onclick: () => { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; lockModel(); showModel.click(); } }, t("Rate myself instead (not marked)"));
     const ask = h("button.btn.primary", { type: "button", onclick: async () => {
       if (exam && (out.dataset.scored || selfOnly)) return;
       if (wc(box.value) < 3) { I.toast(t("Write or say a few words first.")); return; }

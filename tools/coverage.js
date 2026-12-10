@@ -78,6 +78,8 @@ for (const t of T.unitList || []) {
   (u.listen || []).forEach((m, i) => { if (!between(wc(m.text), (tot.monologues || {}).words)) miss(at, "monologue " + (i + 1) + ": " + wc(m.text) + " words"); });
   if (t.writing1 && !u.writing) miss(at, "no writing task 1");
   if (t.writing2 && !(u.writing2 && u.writing2.kind === t.writing2)) miss(at, "no writing task 2 (" + t.writing2 + ")");
+  else if (t.writing2 === "request" && !(u.writing2.model && u.writing2.prompt)) miss(at, "writing task 2 (request) without its prompt and model");
+  else if (t.writing2 === "form") { const r = (u.realia || [])[u.writing2.realia]; if (!r || r.type !== "form" || !(r.fields || []).some((f) => f[1] != null)) miss(at, "writing task 2 (form): its form has no fields to fill in yet"); }
   // counts
   const c = t.counts || {}, d = pu.drills || {};
   if (c.phrases && (u.phrases || []).length < c.phrases) miss(at, (u.phrases || []).length + " phrases, want " + c.phrases);

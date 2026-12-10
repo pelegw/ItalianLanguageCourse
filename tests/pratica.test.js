@@ -118,6 +118,29 @@ const FIX = fs.readFileSync(require('path').join(__dirname, 'fixtures', 'pratica
   await p.focus('.block-body > .row .btn.primary'); await p.keyboard.press('Enter');
   k = await play(p, 'pt');
   ok(k.choice >= 8, 'pt: questions on the texts: ' + JSON.stringify(k));
+  // a map and signs (no real unit has them yet; the unit's limit is four realia): drawn by ITALIANO.realia where the pt
+  // block shows the texts, in Hebrew at 360 px
+  const M = { type: 'map', title: 'Il centro', streets: [['via Roma', [0, 4], [12, 4]], ['via Dante', [6, 0], [6, 8]]], places: [['la stazione', 1, 3], ['il bar', 7, 6], ['la farmacia', 11, 3]],
+    routes: [['Prendi via Roma e gira a destra in via Dante.', 'Take via Roma and turn right into via Dante.', 'il bar', [[1, 4], [6, 4], [6, 6], [7, 6]]], ['Va\' sempre dritto.', 'Go straight on.', 'la farmacia']], en: 'The centre.' };
+  const SG = { type: 'signs', title: 'Cartelli', lines: ['USCITA', 'VIETATO FUMARE', 'BIGLIETTERIA'], en: 'Signs.' };
+  await p.evaluate(([m, sg]) => { const host = document.querySelector('.block-body'); host.prepend(ITALIANO.realia(sg)); host.prepend(ITALIANO.realia(m, { paths: true })); }, [M, SG]);
+  const mp = await p.evaluate(() => { const f = document.querySelector('.realia-map'), svg = f.querySelector('svg'), r = svg.getBoundingClientRect(), fig = f.closest('.realia');
+    return { dir: getComputedStyle(fig).direction, w: r.width, hidden: svg.getAttribute('aria-hidden'), labels: [...svg.querySelectorAll('text')].map((t) => t.textContent), font: Math.min(...[...svg.querySelectorAll('.map-place-name')].map((t) => t.getBoundingClientRect().height)),
+      sr: f.querySelector('.sr').textContent, kind: fig.querySelector('.realia-kind').textContent, routes: [...f.querySelectorAll('.realia-routes li')].length, buttons: f.querySelectorAll('.map-show').length,
+      shown: [...svg.querySelectorAll('.map-route')].filter((x) => x.style.display !== 'none').length }; });
+  ok(mp.dir === 'ltr' && mp.hidden === 'true' && mp.w > 250 && mp.w <= 340 && mp.font >= 9 && ['via Roma', 'via Dante', 'la stazione', 'il bar', 'la farmacia'].every((x) => mp.labels.includes(x)), 'map: drawn left to right in Hebrew, fits 360 px with readable labels: ' + JSON.stringify(mp));
+  ok(/la stazione – via Roma/.test(mp.sr) && /il bar – via Dante/.test(mp.sr) && /via Roma, via Dante/.test(mp.sr) && mp.kind && !/Map/.test(mp.kind), 'map: screen readers get the streets and each place with its nearest street; its kind in Hebrew: ' + JSON.stringify(mp));
+  ok(mp.routes === 2 && mp.buttons === 1 && mp.shown === 0, 'map: two routes listed, the one with a path has "Show the route", nothing drawn yet: ' + JSON.stringify(mp));
+  await p.focus('.map-show'); await p.keyboard.press('Enter');
+  ok(await p.evaluate(() => [...document.querySelectorAll('.map-route')].filter((x) => x.style.display !== 'none').length === 1 && document.querySelector('.map-show').getAttribute('aria-pressed') === 'true'), 'map: the route is drawn on request');
+  ok(await p.evaluate(() => [...document.querySelectorAll('.realia-sign')].map((x) => x.textContent).join('|')) === 'USCITA|VIETATO FUMARE|BIGLIETTERIA' && await wide(p) <= 0, 'signs: each line its own sign, nothing scrolls sideways');
+  await p.screenshot({ path: OUT + 'pratica-map-he.png', fullPage: false });
+  // wr: the second writing task, the form filled in from its text and marked by rule
+  await p.goto(base + '#' + ID + '-wr'); await p.waitForTimeout(300);
+  ok(await p.$('#write-answer') && await p.$('#write2-form') && /Emma/.test(await p.textContent('.block-body')), 'wr: task 1 and the form as task 2');
+  await p.focus('#write2-form'); await p.keyboard.press('Enter');
+  k = await play(p, 'wr form');
+  ok(k.form === 1 && /6/.test(await p.textContent('.block-body .inline-runner')), 'wr: the form is played and marked by rule: ' + JSON.stringify(k));
   // p3
   await p.goto(base + '#' + ID + '-p3'); await p.waitForTimeout(300);
   await p.focus('.intro .btn.primary'); await p.keyboard.press('Enter');

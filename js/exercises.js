@@ -370,10 +370,11 @@
   // Does the unit have any of it? Only such a unit gets the session "In pratica" (tx, pt, p3) and the 20-question weekly
   // check; every other unit plays exactly as before.
   const practical = (r) => !!(r && (r.pratica || (r.realia && r.realia.length) || (r.listen && r.listen.length)));
-  // A realia's render shape, by its type: labelled rows, a grid, lines of text, a form with fields.
-  const SHAPE = { form: "form", table: "grid", card: "rows", ticket: "rows", notice: "text", sign: "text", ad: "text", steps: "text", poster: "text" };
-  // Every word a realia shows (its proofs are quoted from it; the tutor's "Why?" gets it).
-  const realiaText = (x) => [x.title].concat(x.head || [], (x.rows || []).map((r) => r.join(" ")), x.lines || [], (x.fields || []).map((f) => f[0] + (f[1] != null ? ": " + f[1] : "")), x.source ? [x.source] : []).filter(Boolean).join("\n");
+  // A realia's render shape, by its type: labelled rows, a grid, lines of text, a form with fields, a map drawn from data.
+  const SHAPE = { form: "form", table: "grid", card: "rows", ticket: "rows", notice: "text", sign: "text", signs: "text", ad: "text", steps: "text", poster: "text", map: "map" };
+  // Every word a realia shows (its proofs are quoted from it; the tutor's "Why?" gets it); tools/validate.js has the same.
+  const realiaText = (x) => [x.title].concat(x.head || [], (x.rows || []).map((r) => r.join(" ")), x.lines || [], (x.fields || []).map((f) => f[0] + (f[1] != null ? ": " + f[1] : "")), x.source ? [x.source] : [],
+    (x.streets || []).map((y) => y[0]), (x.places || []).map((y) => y[0]), (x.routes || []).map((y) => y[0])).filter(Boolean).join("\n");
   // Deck "pq" in fixed slots, so each list may grow at its end without moving another (saved progress points at a slot):
   // the transaction's true/false 0-15, its ordering runs 16-19, "what do you answer?" 20-31 (its learner's lines that
   // answer the other speaker, in order); each of up to 4 realia 24 slots from 32 (true/false 0-15, questions 16-23); each
@@ -431,7 +432,7 @@
   // The kinds of monologue, named for the learner.
   /* i18n:start */
   const LISTEN_KIND = { announcement: "Announcement", machine: "Answering machine", voicemail: "Voicemail", forecast: "Weather forecast", message: "Message", guide: "Guide", radio: "Radio" };
-  const REALIA_KIND = { form: "Form", table: "Table", card: "Card", ticket: "Ticket", notice: "Notice", sign: "Sign", ad: "Advert", steps: "Instructions", poster: "Poster" };
+  const REALIA_KIND = { form: "Form", table: "Table", card: "Card", ticket: "Ticket", notice: "Notice", sign: "Sign", signs: "Signs", ad: "Advert", steps: "Instructions", poster: "Poster", map: "Street map" };
   /* i18n:end */
   // A realia as a figure: Italian, left to right also in Hebrew; tables are real tables (th scope); a grid scrolls inside
   // its own box on a phone. o.filled: a form shows its answers.
@@ -441,10 +442,45 @@
     if (shape === "rows") body = h("table.realia-rows", h("tbody", x.rows.map((r) => h("tr", h("th", { scope: "row" }, r[0]), h("td", r[1])))));
     else if (shape === "grid") body = h("div.realia-scroll", { tabindex: "0", role: "region", "aria-label": x.title }, h("table.realia-grid", h("thead", h("tr", x.head.map((c) => h("th", { scope: "col" }, c)))),
       h("tbody", x.rows.map((r) => h("tr", r.map((c, j) => (j === 0 ? h("th", { scope: "row" }, c) : h("td", c))))))));
-    else if (shape === "text") body = x.type === "steps" ? h("ol.realia-lines", x.lines.map((l) => h("li", l))) : h("div.realia-lines", x.lines.map((l, j) => h(j === 0 ? "p.realia-head" : "p", l)));
+    else if (shape === "text") body = x.type === "steps" ? h("ol.realia-lines", x.lines.map((l) => h("li", l))) : x.type === "signs" ? h("div.realia-signs", x.lines.map((l) => h("p.realia-sign", l)))
+      : h("div.realia-lines", x.lines.map((l, j) => h(j === 0 ? "p.realia-head" : "p", l)));
+    else if (shape === "map") body = mapNode(x, o);
     else body = h("div.realia-fields", x.fields.map((f) => h("div.realia-field", h("span.realia-label", f[0]), h("span.realia-value", o && o.filled && f[1] != null ? f[1] : ""))));
     return h("figure.realia.realia-" + shape + ".it", { dir: "ltr", lang: "it" },
       h("figcaption", h("span.realia-kind", { dir: "auto", lang: I.lang() }, t(REALIA_KIND[x.type] || "Notice")), h("span.realia-title", x.title)), body);
+  }
+  // A map (type "map", tools/SCHEMA.md) drawn from its data, no images: streets as bands on a grid of 12 x 8, places as
+  // dots with their names, and under it the routes in Italian, each with "Show the route" (o.paths: only where the map
+  // is read, never beside a question it would answer). The drawing is hidden from screen readers, which get the streets
+  // and each place with its nearest street instead. Italian, left to right also in Hebrew (the figure's dir).
+  let mapN = 0;
+  function mapNode(x, o) {
+    const NS = "http://www.w3.org/2000/svg", C = 40, M = 26, W = 12 * C + 2 * M, H = 8 * C + 2 * M, at = (v) => M + v * C, id = "map" + (++mapN);
+    const el = (tag, attrs, ...kids) => { const e = document.createElementNS(NS, tag); Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v)); kids.forEach((k) => e.append(k)); return e; };
+    const svg = el("svg", { viewBox: "0 0 " + W + " " + H, class: "map-svg", "aria-hidden": "true", focusable: "false" }, el("rect", { x: 0, y: 0, width: W, height: H, class: "map-ground", rx: 10 }));
+    x.streets.forEach(([, a, b]) => svg.append(el("line", { x1: at(a[0]), y1: at(a[1]), x2: at(b[0]), y2: at(b[1]), class: "map-street" })));
+    x.streets.forEach(([name, a, b]) => {
+      let ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI; if (ang > 90) ang -= 180; if (ang <= -90) ang += 180; // never upside down
+      const mx = (at(a[0]) + at(b[0])) / 2, my = (at(a[1]) + at(b[1])) / 2;
+      svg.append(el("text", { x: mx, y: my, dy: "0.35em", class: "map-street-name", "text-anchor": "middle", transform: "rotate(" + ang.toFixed(1) + " " + mx + " " + my + ")" }, name));
+    });
+    const routes = (x.routes || []).map((r) => (Array.isArray(r[3]) ? el("polyline", { points: r[3].map((p) => at(p[0]) + "," + at(p[1])).join(" "), class: "map-route", style: "display:none" }) : null));
+    routes.forEach((r) => { if (r) svg.append(r); });
+    x.places.forEach(([name, px, py]) => {
+      const right = px > 8;
+      svg.append(el("circle", { cx: at(px), cy: at(py), r: 7, class: "map-place" }), el("text", { x: at(px) + (right ? -11 : 11), y: at(py), dy: "0.35em", "text-anchor": right ? "end" : "start", class: "map-place-name" }, name));
+    });
+    // for screen readers: each place with the street nearest to it
+    const near = (px, py) => { let best = null, d = Infinity; x.streets.forEach(([name, a, b]) => { const vx = b[0] - a[0], vy = b[1] - a[1], k = Math.max(0, Math.min(1, ((px - a[0]) * vx + (py - a[1]) * vy) / (vx * vx + vy * vy))), dd = Math.hypot(a[0] + k * vx - px, a[1] + k * vy - py); if (dd < d) { d = dd; best = name; } }); return best; };
+    const sr = h("div.sr", h("p", h("span", { lang: I.lang(), dir: "auto" }, t("Streets") + ": "), x.streets.map((s) => s[0]).join(", ")),
+      h("p", { lang: I.lang(), dir: "auto" }, t("Places on the map, with the nearest street") + ":"), h("ul", x.places.map(([name, px, py]) => h("li", name + " – " + near(px, py)))));
+    const list = (x.routes || []).length ? h("ol.realia-routes", x.routes.map((r, i) => h("li", h("span", r[0]), o && o.paths && routes[i] ? h("button.btn.ghost.small.map-show", { type: "button", "aria-pressed": "false", lang: I.lang(), dir: "auto", onclick: (e) => {
+      const on = routes[i].style.display === "none";
+      routes.forEach((y, j) => { if (y) y.style.display = on && j === i ? "" : "none"; });
+      e.currentTarget.closest("ol").querySelectorAll(".map-show").forEach((b) => { b.setAttribute("aria-pressed", "false"); b.textContent = t("Show the route"); });
+      if (on) { e.currentTarget.setAttribute("aria-pressed", "true"); e.currentTarget.textContent = t("Hide the route"); }
+    } }, t("Show the route")) : null))) : null;
+    return h("div.realia-map", { id }, h("div.map-box", svg), sr, list);
   }
   const tfItem = (unit, x, context, proof, itAsk, about) => ({ type: "choice", unit: unit.id, ik: "tf", itAsk, ask: t("True or false?"), prompt: x[0], promptIt: true, long: true,
     options: [{ label: "Vero", it: true }, { label: "Falso", it: true }], answer: x[1] ? 0 : 1, context, after: proof, note: x[2],

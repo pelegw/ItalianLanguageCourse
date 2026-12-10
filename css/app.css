@@ -331,6 +331,15 @@ html.has-note body { padding-bottom: var(--note-h, 64px); } html.has-note #toast
 .realia-fields { display: grid; gap: 6px; } .realia-field { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; border-bottom: 1px dashed var(--line); padding: 4px 0; min-height: 2em; }
 .realia-label { color: var(--muted); font-weight: 600; } .realia-value { overflow-wrap: anywhere; }
 .ctx-realia { padding: 0; background: none; }
+.realia-signs { display: flex; flex-wrap: wrap; gap: 10px; } .realia-sign { margin: 0; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 6px; font-weight: 700; letter-spacing: .03em; font-size: 1.05rem; overflow-wrap: anywhere; max-width: 100%; }
+/* a map drawn from data (realiaNode's mapNode): the drawing scales to the width; its labels stay about 11px at 360px */
+.map-box { width: 100%; } .map-svg { display: block; width: 100%; height: auto; font-family: var(--body); }
+.map-ground { fill: var(--paper); } .map-street { stroke: var(--line); stroke-width: 22; stroke-linecap: round; }
+.map-street-name { font-size: 15px; fill: var(--muted); font-style: italic; }
+.map-place { fill: var(--azzurro); stroke: var(--card); stroke-width: 2; }
+.map-place-name { font-size: 16px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; }
+.map-route { fill: none; stroke: var(--limone); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 12; }
+.realia-routes { margin: 12px 0 0; padding-left: 1.4em; display: grid; gap: 8px; font-size: 1.05rem; } .realia-routes li > span { margin-right: 8px; } .realia-routes .btn { margin-top: 4px; }
 .form-src { padding: 12px 14px; border-radius: var(--r); background: var(--soft); font-size: 1.1rem; width: 100%; }
 .form-fill { display: grid; gap: 8px; }
 .form-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 4px 10px; padding: 4px 6px; border-radius: 10px; border: 1px solid transparent; }

@@ -415,7 +415,7 @@
    ]
   },
   "a1-03": {
-   "headwords": 47,
+   "headwords": 48,
    "fields": [
     {
      "name": "drinks",
@@ -483,7 +483,7 @@
     },
     {
      "name": "money and paying",
-     "headwords": 16,
+     "headwords": 17,
      "required": [
       [
        "in contanti",
@@ -508,13 +508,17 @@
       [
        "il resto",
        "change (money)"
+      ],
+      [
+       "il totale",
+       "total"
       ]
      ]
     }
    ]
   },
   "a1-04": {
-   "headwords": 56,
+   "headwords": 58,
    "fields": [
     {
      "name": "jobs",
@@ -650,7 +654,7 @@
     },
     {
      "name": "work and study",
-     "headwords": 19,
+     "headwords": 21,
      "required": [
       [
        "aspettare",
@@ -691,17 +695,25 @@
       [
        "guadagnare",
        "to earn"
+      ],
+      [
+       "pronto",
+       "hello (on the phone)"
+      ],
+      [
+       "l'esperienza",
+       "experience"
       ]
      ]
     }
    ]
   },
   "a1-05": {
-   "headwords": 51,
+   "headwords": 54,
    "fields": [
     {
      "name": "personal data and documents",
-     "headwords": 15,
+     "headwords": 18,
      "required": [
       [
        "la carta d'identità",
@@ -734,6 +746,18 @@
       [
        "i dati",
        "(personal) details"
+      ],
+      [
+       "il modulo",
+       "form"
+      ],
+      [
+       "la tessera",
+       "membership card"
+      ],
+      [
+       "la cittadinanza",
+       "citizenship"
       ]
      ]
     },
@@ -954,7 +978,7 @@
    ]
   },
   "a1-07": {
-   "headwords": 59,
+   "headwords": 60,
    "fields": [
     {
      "name": "meals and courses",
@@ -1030,7 +1054,7 @@
     },
     {
      "name": "at the table",
-     "headwords": 18,
+     "headwords": 19,
      "required": [
       [
        "cattivo",
@@ -1075,6 +1099,10 @@
       [
        "la prenotazione",
        "booking"
+      ],
+      [
+       "la trattoria",
+       "trattoria, small restaurant"
       ]
      ]
     },
@@ -1447,15 +1475,19 @@
    ]
   },
   "a1-12": {
-   "headwords": 43,
+   "headwords": 44,
    "fields": [
     {
      "name": "directions",
-     "headwords": 12,
+     "headwords": 13,
      "required": [
       [
        "girare",
        "to turn"
+      ],
+      [
+       "adesso",
+       "now"
       ]
      ]
     },
@@ -1569,7 +1601,7 @@
    ]
   },
   "a1-13": {
-   "headwords": 33,
+   "headwords": 34,
    "fields": [
     {
      "name": "transport",
@@ -1615,7 +1647,7 @@
     },
     {
      "name": "at the station",
-     "headwords": 12,
+     "headwords": 13,
      "required": [
       [
        "l'ufficio informazioni",
@@ -1640,6 +1672,10 @@
       [
        "l'adulto",
        "adult"
+      ],
+      [
+       "la carrozza",
+       "coach (of a train)"
       ]
      ]
     },
@@ -1656,7 +1692,7 @@
    ]
   },
   "a1-14": {
-   "headwords": 61,
+   "headwords": 62,
    "fields": [
     {
      "name": "shops",
@@ -1752,7 +1788,7 @@
     },
     {
      "name": "groceries and quantities",
-     "headwords": 16,
+     "headwords": 17,
      "required": [
       [
        "il salame",
@@ -1793,6 +1829,10 @@
       [
        "pesare",
        "to weigh"
+      ],
+      [
+       "i salumi",
+       "cold meats"
       ]
      ]
     },
@@ -1849,11 +1889,11 @@
    ]
   },
   "a1-15": {
-   "headwords": 44,
+   "headwords": 45,
    "fields": [
     {
      "name": "clothes",
-     "headwords": 17,
+     "headwords": 18,
      "required": [
       [
        "il cappello",
@@ -1874,6 +1914,10 @@
       [
        "i jeans",
        "jeans"
+      ],
+      [
+       "l'abbigliamento",
+       "clothing"
       ]
      ]
     },
@@ -2105,7 +2149,7 @@
    ]
   },
   "a1-18": {
-   "headwords": 26,
+   "headwords": 30,
    "fields": [
     {
      "name": "the past and travel",
@@ -2127,17 +2171,34 @@
     },
     {
      "name": "weekend and post office",
-     "headwords": 6,
-     "required": []
+     "headwords": 10,
+     "required": [
+      [
+       "il mittente",
+       "sender"
+      ],
+      [
+       "il destinatario",
+       "recipient"
+      ],
+      [
+       "il contenuto",
+       "contents"
+      ],
+      [
+       "il peso",
+       "weight"
+      ]
+     ]
     }
    ]
   },
   "a1-19": {
-   "headwords": 41,
+   "headwords": 43,
    "fields": [
     {
      "name": "weather",
-     "headwords": 10,
+     "headwords": 11,
      "required": [
       [
        "il sole",
@@ -2154,6 +2215,10 @@
       [
        "nuvoloso",
        "cloudy"
+      ],
+      [
+       "la temperatura",
+       "temperature"
       ]
      ]
     },
@@ -2213,7 +2278,7 @@
     },
     {
      "name": "luggage and describing a thing",
-     "headwords": 13,
+     "headwords": 14,
      "required": [
       [
        "l'ombrello",
@@ -2246,13 +2311,17 @@
       [
        "il bagaglio",
        "luggage"
+      ],
+      [
+       "l'ufficio oggetti smarriti",
+       "lost property office"
       ]
      ]
     }
    ]
   },
   "a1-20": {
-   "headwords": 47,
+   "headwords": 48,
    "fields": [
     {
      "name": "body",
@@ -2296,7 +2365,7 @@
     },
     {
      "name": "remedies and pharmacy",
-     "headwords": 12,
+     "headwords": 13,
      "required": [
       [
        "consigliare",
@@ -2317,6 +2386,10 @@
       [
        "forte",
        "strong"
+      ],
+      [
+       "l'emergenza",
+       "emergency"
       ]
      ]
     },

@@ -69,6 +69,7 @@
     if (u.reading) { const t = p.reading || {}; if (u.reading.en) u.reading.en = or(t.en, u.reading.en); qs(u.reading.questions, t.questions); }
     if (u.reading && u.reading.tf) u.reading.tf.forEach((x, i) => { x[2] = or(((p.reading || {}).tf || [])[i], x[2]); });
     if (u.writing) u.writing.prompt = or((p.writing || {}).prompt, u.writing.prompt);
+    if (u.writing2 && u.writing2.prompt) u.writing2.prompt = or((p.writing2 || {}).prompt, u.writing2.prompt);
     if (u.speaking) { const t = p.speaking || {}; u.speaking.prompt = or(t.prompt, u.speaking.prompt); u.speaking.points = u.speaking.points.map((x, i) => or((t.points || [])[i], x)); }
     // In pratica (tools/SCHEMA.md): the transaction's setting, line translations, useful phrases' functions and
     // translations, true/false; each realia's and monologue's translation, true/false and questions
@@ -79,7 +80,8 @@
       (u.pratica.phrases || []).forEach((x, i) => { const y = (t.phrases || [])[i] || []; x[0] = or(y[0], x[0]); x[2] = or(y[1], x[2]); });
       tfs(u.pratica.tf, t.tf);
     }
-    ["realia", "listen"].forEach((k) => (u[k] || []).forEach((x, i) => { const t = (p[k] || [])[i] || {}; if (x.en != null) x.en = or(t.en, x.en); tfs(x.tf, t.tf); qs(x.questions, t.questions); }));
+    ["realia", "listen"].forEach((k) => (u[k] || []).forEach((x, i) => { const t = (p[k] || [])[i] || {}; if (x.en != null) x.en = or(t.en, x.en); tfs(x.tf, t.tf); qs(x.questions, t.questions);
+      (x.routes || []).forEach((r, j) => { r[1] = or((t.routes || [])[j], r[1]); }); })); // a map's routes: their English
     return (cache[key] = u);
   };
   // A level's own mock-exam tasks (`exam` on the level, tools/SCHEMA.md) in the interface language, or null.

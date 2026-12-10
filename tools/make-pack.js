@@ -47,11 +47,12 @@ for (const L in levels) {
       tasks: u.tasks ? u.tasks.map((k) => (k.t === "sort" ? Object.assign({ ask: en(k.ask) }, k.binsIt ? {} : { bins: k.bins.map(en) }) : k.t === "passage" || k.t === "transform" ? { en: en(k.en) }
         : k.t === "match" && k.kind === "signs" ? { right: k.pairs.map((x) => en(x[1])) } : {})) : undefined,
       // In pratica: the transaction (setting, line translations, useful phrases' function and translation, true/false), and
-      // each realia and monologue (its translation, true/false, questions), one entry each by position
+      // each realia and monologue (its translation, true/false, questions, a map's routes), one entry each by position
       pratica: u.pratica ? { setting: en(u.pratica.setting), lines: u.pratica.lines.map((l) => en(l[2])), phrases: (u.pratica.phrases || []).map((x) => [en(x[0]), en(x[2])]), tf: tfs(u.pratica.tf) } : undefined,
-      realia: u.realia ? u.realia.map((x) => Object.assign(x.en ? { en: en(x.en) } : {}, x.tf ? { tf: tfs(x.tf) } : {}, x.questions ? { questions: qs(x.questions) } : {})) : undefined,
+      realia: u.realia ? u.realia.map((x) => Object.assign(x.en ? { en: en(x.en) } : {}, x.tf ? { tf: tfs(x.tf) } : {}, x.questions ? { questions: qs(x.questions) } : {}, x.routes ? { routes: x.routes.map((r) => en(r[1])) } : {})) : undefined,
       listen: u.listen ? u.listen.map((x) => Object.assign({ en: en(x.en) }, x.tf ? { tf: tfs(x.tf) } : {}, x.questions ? { questions: qs(x.questions) } : {})) : undefined,
       writing: u.writing ? { prompt: en(u.writing.prompt) } : undefined,
+      writing2: u.writing2 && u.writing2.prompt ? { prompt: en(u.writing2.prompt) } : undefined,
       speaking: u.speaking ? { prompt: en(u.speaking.prompt), points: u.speaking.points.map(en) } : undefined,
     };
   }

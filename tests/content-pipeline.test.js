@@ -20,7 +20,7 @@ put(path.join(root, "content/a1.js"), "ITALIANO.register(" + JSON.stringify({ le
   id: "a1-01", title: "Vecchia", subtitle: "Old", goals: ["One", "Two"],
   vocab: [["ciao", "hi / bye", "Ciao, Marco!", "Hi, Marco!"], ["la casa", "house", "La casa è qui.", "The house is here."]],
   grammar: [{ h: "Essere", body: "**sono**", table: [["io", "sono", "I am"], ["tu", "sei", "you are"], ["lui / lei", "è", "he / she is"]], tcols: "sie", examples: [["Io sono Marco.", "I am Marco."], ["Tu sei Emma.", "You are Emma."]] }],
-  phrases: [["Ciao, io sono Marco.", "Hi, I am Marco."]],
+  phrases: [["Ciao, io sono Marco.", "Hi, I am Marco."], ["Tom è qui con il cane.", "Tom is here with the dog."]],
   dialogue: { title: "Vecchio", setting: "Old.", lines: [["Marco", "Ciao!", "Hi!"], ["Emma", "Ciao, Marco!", "Hi, Marco!"]], questions: [] },
   drills: [{ q: "Io ___ Marco.", a: "sono", options: ["sono", "sei", "è"], en: "I am Marco.", g: 0 }],
   reading: { title: "Vecchia", text: "Ciao.", en: "Hi.", questions: [] }, roleplay: { scenario: "Greet a friend.", role: "a friend", starter: "Ciao!" }, culture: "Old note." }] }) + ");\n");
@@ -54,6 +54,8 @@ const specMd = (id, title, gram, fields, roles) => "# " + id + " · " + title + 
 put(path.join(SPECS, "a1-01.md"), specMd("a1-01", "Primo", "### 1. Essere\n\n- Status: from old a1-01 g0, unchanged.\n\n### 2. Ciao or buongiorno?\n\n- Status: new. `ciao`, `buongiorno`.",
   "1. **greetings**: 4 headwords. Hello and goodbye. Kept (1): `ciao` (a1-01). Required headwords (1): `buongiorno` (good morning). New words: 3 (the 1 required and 2 to choose).\n2. **home**: 4 headwords. Home. Kept (1): `la casa` (a1-01). Required headwords (1): `il cane` (dog). New words: 2 (the 1 required and 1 to choose (not `il tavolo`)).",
   "Roles: `Barista` (m) and `Emma` (f); the learner speaks Emma's lines."));
+// the Italian a specification names in backticks may be used; not what it names after "not" or as an edit's old wording
+fs.writeFileSync(path.join(SPECS, "a1-01.md"), fs.readFileSync(path.join(SPECS, "a1-01.md"), "utf8").replace("## Dialogue\n\n- new.", "## Dialogue\n\n- new. Tom says `Che fortuna!` (not `Accidenti!`); `Mannaggia` becomes `Peccato`."));
 put(path.join(SPECS, "a1-02.md"), specMd("a1-02", "Secondo", "### 1. Abitare\n\n- Status: new.", "1. **town**: 4 headwords. The town. Required headwords (2): `la città` (city), `abitare` (to live). New words: 4 (the 2 required and 2 to choose).",
   "Roles: `Impiegato` (m) and `Tom` (m); the learner speaks Tom's lines."));
 put(path.join(root, "tests/out/content/originality/a1.json"), { titles: ["Il libro proibito"], names: ["Zorro", "Zelda", "Ziggy", "Emma"], places: ["Hotel Fantasia"] });
@@ -172,6 +174,24 @@ ok(/do not reproduce or closely paraphrase any published course/.test(cp) && /Em
 ok(/keep today's entry word for word: \["la casa"/.test(cp) && /Kept grammar for section 1: a1-01 section 0/.test(cp) && /Kept role-play: a1-01/.test(cp), "the core packet quotes kept material in full");
 ok(/"table": \[/.test(cp) && /"dialogue": \[/.test(cp) && /"listen": \[/.test(cp), "the core packet shows the shape with an example of every field");
 ok(!/dieci/i.test(cp) && !/Il libro proibito|Zorro/.test(cp), "no packet carries the originality list or the surveys");
+ok(/Not yet: `tf`, `order`, `questions`/.test(cp) && /Digits: .*telephone numbers/.test(cp) && /no phrase carries a full telephone number/.test(cp), "the core packet says tf and order are not wanted yet, digits in texts, no phone numbers in phrases");
+ok(["table", "card", "ticket", "notice", "sign", "signs", "ad", "poster", "steps", "form", "map"].every((t) => cp.includes("`" + t + "`")) && /"type":"map","title":"Il centro","streets":\[\["via Roma",\[0,4\]/.test(cp) && /`card` \(this unit\)/.test(cp), "the core packet shows the shape of every type of everyday text with an example");
+// the word check (next.js internals on the test's own flow)
+{
+  const env = { argv: BASE, pos: [], opt: (k, d) => { const i = BASE.indexOf(k); return i >= 0 ? BASE[i + 1] : d; }, ROOT: root, REPO, readJson: J, write: put, fence: (t) => t, rel: (p) => p, listFiles: (d, re) => (fs.existsSync(d) ? fs.readdirSync(d).filter((f) => re.test(f)).sort() : []) };
+  const I = N._internals, S = I.setup(env), lex = I.lexFor(S, I.ledgerOf(S), "a1-01", {}), un = (t) => I.unknownIn(lex, t).join(",");
+  ok(un("Il cane è nell'acqua.") === "acqua" && un("Il gatto è dell'amico.") === "amico" && un("Ciao, un'amica.") === "amica", "an elided article or preposition is a token of its full word: " + un("Il cane è nell'acqua."));
+  ok(un("Ciao, quest'anno.") === "quest,anno", "an elided word whose full form is not known stays unknown: " + un("Ciao, quest'anno."));
+  ok(un("Che fortuna!") === "" && un("Accidenti!") === "accidenti" && un("Mannaggia!") === "mannaggia" && un("Peccato!") === "", "what the specification names in backticks is known, not what it names after not or as an edit's old wording");
+  ok(un("W, A, L, K, E, R.") === "" && un("Emma punto walker chiocciola example punto com.") === "punto,chiocciola", "single letters (spelling) and the e-mail domain are known");
+  ok(!I.saidBefore(S, "a1-01", null, new Set(["tom è qui con il cane"])).has("tom è qui con il cane") && I.saidBefore(S, "a1-01", null).has("tom è qui con il cane") && !I.saidBefore(S, "a1-01", null).has("ciao io sono marco"), "already in the course: five words or more, a headword never");
+}
+// lib.js: a noun's plural beside a verb of the same stem, numerals cut short
+{
+  const unit = (id, vocab) => ({ id, vocab, grammar: [{ h: "Adjectives agree", body: "", table: [], examples: [] }], phrases: [], drills: [], dialogue: { lines: [], questions: [] }, roleplay: { starter: "" } });
+  const lx = L.lexicon({ a1: { units: [unit("a1-01", [["domandare", "to ask", "", ""], ["la domanda", "question", "", ""]])] } }, "a1-01", { taught: { nominal: "a1-01", numerals: "a1-01", presentAre: "a1-01" } });
+  ok(lx.isKnown("domande") && lx.isKnown("domando") && L.isNumeral("trentun") && L.isNumeral("ventun") && !L.isNumeral("trentaz"), "le domande beside domandare; trentun, ventun are numerals");
+}
 const C1 = {
   unit: "a1-01", subtitle: "Greetings",
   vocab: [["ciao", "hi / bye", "Ciao, Marco!", "Hi, Marco!"], ["buongiorno", "good morning", "Buongiorno, Emma!", "Good morning, Emma!"], ["arrivederci", "goodbye", "Arrivederci, Tom!", "Goodbye, Tom!"], ["qui", "here", "Io sono qui.", "I am here."],
@@ -195,6 +215,8 @@ const C1 = {
   speaking: { prompt: "Say who you are.", points: ["name", "where", "pets"], model: "Io sono Emma. Io sono a Bologna. Il gatto è in casa." },
   roleplay: { scenario: "Greet the barista.", role: "a barista", starter: "Buongiorno!" },
   culture: "In Italy people say buongiorno until the early afternoon." };
+C1.phrases.push(["Il gatto è in città.", "The cat is in the city."], ["Ciao, io sono Marco.", "Hi, I am Marco."], ["Tom è qui con il cane.", "Tom is here with the dog."]);
+C1.pratica[0].order = [[0, 3]]; C1.pratica[0].tf = [["Emma è al bar.", true, "Emma is at the café.", 1]]; C1.realia[0].tf = [["Emma è a Bologna.", true, "Emma is in Bologna.", "Bologna"]];
 put(F("raw/core/a1-01.r1.json"), C1);
 refused(run("core", "import", "a1-01"), /section 1: `table` is not as specified/, "a wrong table form");
 C1.grammar[0].table = SEC1.table;
@@ -204,6 +226,10 @@ const log1 = J(F("log/core-a1-01.r1.json"));
 ok(log1.dropped.some((d) => /^gex:0/.test(d.piece) && /stanca/.test(d.why)) && log1.unknown.some((u) => u.words.includes("stanca")) && /stanca/.test(ci.out), "an example with an unknown word is dropped and reported with the word");
 ok(log1.unknown.some((u) => u.piece === "reading:A1" && u.words.includes("bella")) && J(F("core/a1-01.r1.json")).pieces["reading:A1"], "a text with an unknown word is kept and listed with its words");
 ok(log1.dropped.some((d) => d.piece === "reading:B1" && /originality/.test(d.why)), "a title on the originality list drops the text");
+ok(log1.dropped.some((d) => /^phrase:/.test(d.piece) && /città \(headword of a1-02\)/.test(d.why)) && /città \(headword of a1-02\)/.test(ci.out), "a word of a later unit is reported as that unit's headword: " + JSON.stringify(log1.dropped));
+ok(!log1.dropped.some((d) => /Ciao, io sono Marco/.test(d.why)) && log1.dropped.some((d) => /already in the course \(today's a1-01\): Tom è qui con il cane/.test(d.why)), "a short everyday formula may come back; a sentence of five words or more already in the course is dropped");
+ok(J(F("core/a1-01.r1.json")).pieces["pratica:A1"] && !J(F("core/a1-01.r1.json")).pieces["pratica:A1"].order && log1.stripped.some((x) => x.piece === "pratica:A1" && x.keys.join() === "tf,order") && log1.stripped.some((x) => x.piece === "realia:0" && x.keys.join() === "tf") && /taken off/.test(ci.out),
+  "tf and order at the core stage are taken off and logged, the texts kept: " + JSON.stringify(log1.stripped));
 ok(log1.dropped.some((d) => /^phrase:/.test(d.piece) && /names of the originality list/.test(d.why)), "three names of the originality list together drop a phrase");
 must(run("core", "read-prepare", "a1-01"), "core read-prepare a1-01");
 const r1p = fs.readFileSync(F("packets/read/r1/core-a1-01.r1.md"), "utf8"), r2p = fs.readFileSync(F("packets/read/r2/core-a1-01.r1.md"), "utf8");
@@ -215,7 +241,7 @@ readers("core-a1-01.r1", { fault: (it, rd) => rd === "r1" && faultA(it) });
 const ri = must(run("core", "read-import", "a1-01"), "core read-import a1-01");
 let st = J(F("core/a1-01.state.json"));
 ok(st.accepted.dialogue && st.accepted.dialogue.title === "Buongiorno!" && /dialogue candidate B accepted/.test(ri.out), "candidate A faulted by one reader: candidate B is used");
-ok(st.accepted.phrases.length === 4 && !st.accepted.phrases.some((p) => p[0] === "Tu sei qui, Tom?"), "a phrase one reader faults is dropped");
+ok(st.accepted.phrases.length === 5 && !st.accepted.phrases.some((p) => p[0] === "Tu sei qui, Tom?") && st.accepted.phrases.some((p) => p[0] === "Ciao, io sono Marco."), "a phrase one reader faults is dropped (a short formula already in the course is not): " + JSON.stringify(st.accepted.phrases.map((p) => p[0])));
 ok(st.second.length === 0, "a1-01 complete after the read: " + JSON.stringify(st.second));
 refused(run("core", "merge", "a1-01"), /use words this unit does not know[\s\S]*reading:A1: bella/, "a chosen text with unknown words, not allowed yet");
 put(F("allow/a1-01.json"), { words: ["bella", "tessera", "nome", "città", "animali", "centro"], why: "names on a card; bella is taught by the next unit" });
@@ -230,6 +256,16 @@ ok(cov.status === 1 && /a1-02: not in the staged file/.test(cov.stdout) && /a1-0
 
 /* ---------------------------------------------------------------- core a1-02 */
 must(run("core", "prepare", "a1-02"), "core prepare a1-02");
+// a headword the specification left out, added through the ledger's own rules after the round's packet was written
+refused(run("ledger", "add", "a1-02", "town", "parco", "park", "noun"), /a noun carries its definite article/, "ledger add: a noun without its article");
+refused(run("ledger", "add", "a1-02", "town", "la casa", "home", "noun"), /already in the level \(a1-01 home: la casa\)/, "ledger add: a headword the level has");
+refused(run("ledger", "add", "a1-02", "nowhere", "il parco", "park", "noun"), /no field "nowhere"/, "ledger add: a field the unit does not have");
+must(run("ledger", "add", "a1-02", "town", "il parco", "park", "noun", "--why", "the texts need it"), "ledger add il parco");
+must(run("ledger", "add", "a1-02", "town", "il parco", "park", "noun"), "ledger add again (nothing twice)");
+Lg = J(F("ledger.json"));
+ok(Lg.complete && Lg.units["a1-02"].fields[0].words.filter((w) => w.it === "il parco").length === 1 && Lg.units["a1-02"].fields[0].words.find((w) => w.it === "il parco").src === "added" && J(F("ledger/added.json")).words.length === 1, "ledger add: the word is in its field once, recorded with its reason");
+// the specification follows (README of tools/content: ledger add): one more headword in the unit's field
+{ const tg = J(path.join(SPECS, "targets.json")), u2 = tg.unitList.find((u) => u.id === "a1-02"), f2 = u2.fields.find((f) => f.name === "town"); u2.headwords++; f2.headwords++; f2.required = (f2.required || []).concat("il parco"); put(path.join(SPECS, "targets.json"), tg); }
 const cp2 = fs.readFileSync(F("packets/core/a1-02.r1.md"), "utf8");
 ok(/a1-01: ciao, buongiorno, arrivederci, qui, la casa, il gatto, il cane, il giardino/.test(cp2), "the packet lists the words known from earlier units");
 const C2 = {
@@ -248,15 +284,29 @@ const C2 = {
   speaking: { prompt: "Say where you live.", points: ["city", "house", "garden"], model: "Io abito a Bologna. La casa è in centro. Il giardino è grande." },
   roleplay: { scenario: "Say where you live.", role: "a clerk", starter: "Buongiorno! Lei abita in centro?" },
   culture: "Many Italians live in flats in the centre of town." };
+C2.writing2 = { kind: "request", prompt: "Write to Emma.", words: [5, 30], model: "Ciao Emma, io abito in centro. Tom" };
 put(F("raw/core/a1-02.r1.json"), C2);
-must(run("core", "import", "a1-02"), "core import a1-02");
+const ci2 = must(run("core", "import", "a1-02"), "core import a1-02");
+ok(/not in this round's packet, asked in the next round: il parco/.test(ci2.out) && J(F("log/core-a1-02.r1.json")).dropped.some((d) => d.piece === "writing2" && /kind must be "form"/.test(d.why)), "a headword added after the packet is asked next round, not refused; a second writing task of the wrong kind is dropped");
+// a second round asks only for what is missing after the import (round 1 not read yet) and quotes what is through
+must(run("core", "prepare", "a1-02", "--round", "2"), "core prepare a1-02, round 2 before reading");
+let w2p = fs.readFileSync(F("packets/core/a1-02.r2.md"), "utf8"), ask2 = w2p.split("## What to write in this round")[1].split("###")[0];
+ok(/the entry for `il parco`/.test(ask2) && (ask2.match(/^- /gm) || []).length === 1, "round 2 asks only for the headword added: " + ask2);
+ok(/Already through \(never repeat[\s\S]*La città è grande\./.test(w2p) && /Dropped before[\s\S]*writing2: kind must be "form"/.test(w2p) && /"title": "In città"/.test(w2p), "the round-2 packet quotes what is through and what was dropped");
 must(run("core", "read-prepare", "a1-02"), "core read-prepare a1-02");
 readers("core-a1-02.r1");
 must(run("core", "read-import", "a1-02"), "core read-import a1-02");
+refused(run("core", "merge", "a1-02"), /not complete: vocab il parco/, "a unit missing a headword is not merged");
+must(run("core", "prepare", "a1-02", "--round", "2"), "core prepare a1-02, round 2 after reading");
+put(F("raw/core/a1-02.r2.json"), { unit: "a1-02", vocab: [["il parco", "park", "Il cane è al parco.", "The dog is at the park."]], writing2: { kind: "form", prompt: "Fill in the form for Tom." } });
+must(run("core", "import", "a1-02", "--round", "2"), "core import a1-02, round 2");
+must(run("core", "read-prepare", "a1-02", "--round", "2"), "core read-prepare a1-02, round 2");
+readers("core-a1-02.r2");
+must(run("core", "read-import", "a1-02", "--round", "2"), "core read-import a1-02, round 2");
 put(F("allow/a1-02.json"), { words: ["modulo", "messaggio", "dove"], why: "titles; dove for the questions" });
 must(run("core", "merge", "a1-02"), "core merge a1-02");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
-ok(staged.units.map((u) => u.id).join() === "a1-01,a1-02" && staged.units[1].qlang === "it" && JSON.stringify(staged.units[1].writing2) === JSON.stringify({ kind: "form", realia: 0 }) && staged.units[1].listen.length === 1, "a1-02 staged after a1-01, with qlang, the form task and its monologue");
+ok(staged.units.map((u) => u.id).join() === "a1-01,a1-02" && staged.units[1].qlang === "it" && JSON.stringify(staged.units[1].writing2) === JSON.stringify({ kind: "form", realia: 0, prompt: "Fill in the form for Tom." }) && staged.units[1].vocab.some((v) => v[0] === "il parco") && staged.units[1].listen.length === 1, "a1-02 staged after a1-01, with qlang, the form task and its monologue");
 
 /* ---------------------------------------------------------------- practice and solve a1-01 */
 must(run("practice", "prepare", "a1-01"), "practice prepare a1-01");

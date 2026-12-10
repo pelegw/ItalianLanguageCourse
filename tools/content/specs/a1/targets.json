@@ -5,7 +5,7 @@
  "totals": {
   "headwords": {
    "min": 860,
-   "plan": 882,
+   "plan": 900,
    "countryOrNationalityMax": 24,
    "note": "numbers, days and months are counted in Le basi; so are the countries, nationalities, capitals and continents of the Le basi topic 'Paesi e nazionalità' (basics-countries.json) beyond a1-02's 24 names"
   },
@@ -1653,7 +1653,7 @@
    "title": "Un caffè, per favore",
    "part": 1,
    "qlang": null,
-   "headwords": 50,
+   "headwords": 51,
    "fields": [
     {
      "name": "drinks",
@@ -1706,7 +1706,7 @@
     },
     {
      "name": "money and paying",
-     "headwords": 17,
+     "headwords": 18,
      "kept": [
       "vorrei",
       "quanto costa?",
@@ -1725,9 +1725,10 @@
       "subito",
       "il prezzo",
       "il resto",
-      "la carta di credito"
+      "la carta di credito",
+      "il totale"
      ],
-     "toChoose": 9
+     "toChoose": 10
     }
    ],
    "sections": [
@@ -1878,7 +1879,7 @@
    "title": "Studio e lavoro",
    "part": 1,
    "qlang": null,
-   "headwords": 56,
+   "headwords": 58,
    "fields": [
     {
      "name": "jobs",
@@ -1934,7 +1935,7 @@
     },
     {
      "name": "work and study",
-     "headwords": 19,
+     "headwords": 21,
      "kept": [
       "lavorare",
       "studiare",
@@ -1955,9 +1956,11 @@
       "facile",
       "difficile",
       "il collega",
-      "guadagnare"
+      "guadagnare",
+      "pronto",
+      "l'esperienza"
      ],
-     "toChoose": 13
+     "toChoose": 15
     }
    ],
    "sections": [
@@ -2140,11 +2143,11 @@
    "title": "I miei dati",
    "part": 1,
    "qlang": null,
-   "headwords": 53,
+   "headwords": 56,
    "fields": [
     {
      "name": "personal data and documents",
-     "headwords": 17,
+     "headwords": 20,
      "kept": [
       "avere",
       "l'anno",
@@ -2163,9 +2166,12 @@
       "la residenza",
       "i dati",
       "la data di nascita",
-      "la firma"
+      "la firma",
+      "il modulo",
+      "la tessera",
+      "la cittadinanza"
      ],
-     "toChoose": 14
+     "toChoose": 17
     },
     {
      "name": "contact details",
@@ -2654,7 +2660,7 @@
    "title": "A pranzo e a cena",
    "part": 2,
    "qlang": null,
-   "headwords": 59,
+   "headwords": 60,
    "fields": [
     {
      "name": "meals and courses",
@@ -2705,7 +2711,7 @@
     },
     {
      "name": "at the table",
-     "headwords": 18,
+     "headwords": 19,
      "kept": [
       "il tavolo",
       "avere fame",
@@ -2725,9 +2731,10 @@
       "fresco",
       "vegetariano",
       "prenotare",
-      "la prenotazione"
+      "la prenotazione",
+      "la trattoria"
      ],
-     "toChoose": 13
+     "toChoose": 14
     },
     {
      "name": "the verbs of the unit",
@@ -3958,20 +3965,21 @@
    "title": "Sempre dritto!",
    "part": 3,
    "qlang": "it",
-   "headwords": 43,
+   "headwords": 44,
    "fields": [
     {
      "name": "directions",
-     "headwords": 12,
+     "headwords": 13,
      "kept": [
       "sempre dritto"
      ],
      "fromA2": [],
      "required": [
       "continuare",
-      "girare"
+      "girare",
+      "adesso"
      ],
-     "toChoose": 11
+     "toChoose": 12
     },
     {
      "name": "street words",
@@ -4226,7 +4234,7 @@
    "title": "Un biglietto per Firenze",
    "part": 3,
    "qlang": "it",
-   "headwords": 33,
+   "headwords": 34,
    "fields": [
     {
      "name": "transport",
@@ -4251,7 +4259,7 @@
     },
     {
      "name": "at the station",
-     "headwords": 12,
+     "headwords": 13,
      "kept": [
       "il biglietto"
      ],
@@ -4262,9 +4270,10 @@
       "l'orario",
       "intero",
       "ridotto",
-      "l'adulto"
+      "l'adulto",
+      "la carrozza"
      ],
-     "toChoose": 11
+     "toChoose": 12
     },
     {
      "name": "travel verbs and the verbs of the unit",
@@ -4468,7 +4477,7 @@
    "title": "La spesa della settimana",
    "part": 3,
    "qlang": "it",
-   "headwords": 61,
+   "headwords": 62,
    "fields": [
     {
      "name": "shops",
@@ -4518,7 +4527,7 @@
     },
     {
      "name": "groceries and quantities",
-     "headwords": 16,
+     "headwords": 17,
      "kept": [
       "il chilo"
      ],
@@ -4537,9 +4546,10 @@
       "il pepe",
       "la mozzarella",
       "la confezione",
-      "pesare"
+      "pesare",
+      "i salumi"
      ],
-     "toChoose": 13
+     "toChoose": 14
     },
     {
      "name": "supermarket and cooking",
@@ -4755,11 +4765,11 @@
    "title": "Posso provarlo?",
    "part": 3,
    "qlang": "it",
-   "headwords": 42,
+   "headwords": 43,
    "fields": [
     {
      "name": "clothes",
-     "headwords": 17,
+     "headwords": 18,
      "kept": [
       "i vestiti",
       "la maglietta",
@@ -4779,9 +4789,10 @@
       "il vestito",
       "la borsa",
       "un paio di",
-      "i jeans"
+      "i jeans",
+      "l'abbigliamento"
      ],
-     "toChoose": 7
+     "toChoose": 8
     },
     {
      "name": "colours",
@@ -5466,7 +5477,7 @@
    "title": "Che cosa hai fatto?",
    "part": 4,
    "qlang": "it",
-   "headwords": 26,
+   "headwords": 30,
    "fields": [
     {
      "name": "the past and travel",
@@ -5497,11 +5508,16 @@
     },
     {
      "name": "weekend and post office",
-     "headwords": 6,
+     "headwords": 10,
      "kept": [],
      "fromA2": [],
-     "required": [],
-     "toChoose": 6
+     "required": [
+      "il mittente",
+      "il destinatario",
+      "il contenuto",
+      "il peso"
+     ],
+     "toChoose": 10
     }
    ],
    "sections": [
@@ -5656,11 +5672,11 @@
    "title": "Di ritorno dalle vacanze",
    "part": 4,
    "qlang": "it",
-   "headwords": 41,
+   "headwords": 43,
    "fields": [
     {
      "name": "weather",
-     "headwords": 10,
+     "headwords": 11,
      "kept": [
       "il tempo",
       "piovere"
@@ -5670,9 +5686,10 @@
       "il sole",
       "nevicare",
       "il vento",
-      "nuvoloso"
+      "nuvoloso",
+      "la temperatura"
      ],
-     "toChoose": 8
+     "toChoose": 9
     },
     {
      "name": "seasons and holidays",
@@ -5703,7 +5720,7 @@
     },
     {
      "name": "luggage and describing a thing",
-     "headwords": 13,
+     "headwords": 14,
      "kept": [],
      "fromA2": [
       "la valigia",
@@ -5718,9 +5735,10 @@
       "la guida",
       "gli occhiali da sole",
       "il costume",
-      "il bagaglio"
+      "il bagaglio",
+      "l'ufficio oggetti smarriti"
      ],
-     "toChoose": 11
+     "toChoose": 12
     }
    ],
    "sections": [
@@ -5911,7 +5929,7 @@
    "title": "Come ti senti?",
    "part": 4,
    "qlang": "it",
-   "headwords": 47,
+   "headwords": 48,
    "fields": [
     {
      "name": "body",
@@ -5959,7 +5977,7 @@
     },
     {
      "name": "remedies and pharmacy",
-     "headwords": 12,
+     "headwords": 13,
      "kept": [],
      "fromA2": [
       "la medicina",
@@ -5973,9 +5991,10 @@
       "il medico",
       "il farmacista",
       "riposare",
-      "forte"
+      "forte",
+      "l'emergenza"
      ],
-     "toChoose": 7
+     "toChoose": 8
     },
     {
      "name": "expressions with avere",

@@ -111,9 +111,13 @@ function checkFormats(u, p) {
 // In pratica (tools/SCHEMA.md): `qlang`, `cast` on the dialogue and the transaction, `beyond` on a grammar section,
 // `pratica` (the transaction), `realia` (everyday texts), `listen` (monologues). p(message) reports a problem.
 // Exported for tests/formats.test.js. Also the level's `exam` (checkExam).
-const REALIA = { form: "form", table: "grid", card: "rows", ticket: "rows", notice: "text", sign: "text", ad: "text", steps: "text", poster: "text" };
+const REALIA = { form: "form", table: "grid", card: "rows", ticket: "rows", notice: "text", sign: "text", signs: "text", ad: "text", steps: "text", poster: "text", map: "map" };
+// a map's grid: integer points, x 0-12 across, y 0-8 down (0, 0 top left)
+const MAP = { w: 12, h: 8 };
 const LISTEN = ["announcement", "machine", "voicemail", "forecast", "message", "guide", "radio"];
-const realiaText = (x) => [x.title].concat(x.head || [], (x.rows || []).map((r) => (Array.isArray(r) ? r.join(" ") : "")), x.lines || [], (x.fields || []).map((f) => (Array.isArray(f) ? f[0] + (f[1] != null ? ": " + f[1] : "") : "")), x.source ? [x.source] : []).filter(Boolean).join("\n");
+// every word a realia shows, one line each (a map: its streets, places and the Italian of its routes)
+const realiaText = (x) => [x.title].concat(x.head || [], (x.rows || []).map((r) => (Array.isArray(r) ? r.join(" ") : "")), x.lines || [], (x.fields || []).map((f) => (Array.isArray(f) ? f[0] + (f[1] != null ? ": " + f[1] : "") : "")), x.source ? [x.source] : [],
+  (x.streets || []).map((y) => (Array.isArray(y) ? y[0] : "")), (x.places || []).map((y) => (Array.isArray(y) ? y[0] : "")), (x.routes || []).map((y) => (Array.isArray(y) ? y[0] : ""))).filter((y) => typeof y === "string" && y).join("\n");
 function checkPractice(u, p) {
   const isS = (x) => typeof x === "string" && x.trim().length > 0, d = u.dialogue || {}, it = u.qlang === "it";
   const distinct = (list) => new Set(list.map(norm)).size === list.length;
@@ -184,7 +188,7 @@ function checkPractice(u, p) {
     else u.realia.forEach((x, k) => {
       const w = "realia " + k + " (" + (x && x.type) + ")", shape = x && REALIA[x.type];
       if (!shape) return p(w + ": type must be one of " + Object.keys(REALIA).join(", "));
-      only(x, ["type", "title", "en", "tf", "questions"].concat({ rows: ["rows"], grid: ["head", "rows"], text: ["lines"], form: ["fields", "source", "voice"] }[shape]), w);
+      only(x, ["type", "title", "en", "tf", "questions"].concat({ rows: ["rows"], grid: ["head", "rows"], text: ["lines"], form: ["fields", "source", "voice"], map: ["streets", "places", "routes"] }[shape]), w);
       if (!isS(x.title)) p(w + ": title (Italian) is required");
       if (x.en !== undefined && !isS(x.en)) p(w + ": en must be a text");
       if (shape === "rows" && (!Array.isArray(x.rows) || x.rows.length < 3 || x.rows.length > 12 || !x.rows.every((r) => Array.isArray(r) && r.length === 2 && r.every(isS)))) p(w + ": rows must be 3-12 of [label, value]");
@@ -193,6 +197,24 @@ function checkPractice(u, p) {
         else if (!Array.isArray(x.rows) || x.rows.length < 2 || x.rows.length > 12 || !x.rows.every((r) => Array.isArray(r) && r.length === x.head.length && r.every((c) => typeof c === "string") && isS(r[0]))) p(w + ": rows must be 2-12 rows of " + x.head.length + " cells (the first not empty)");
       }
       if (shape === "text" && (!Array.isArray(x.lines) || !x.lines.length || x.lines.length > 12 || !x.lines.every(isS))) p(w + ": lines must be 1-12 texts");
+      if (shape === "map") {
+        const pt = (y) => Array.isArray(y) && y.length === 2 && y.every(Number.isInteger) && y[0] >= 0 && y[0] <= MAP.w && y[1] >= 0 && y[1] <= MAP.h;
+        if (!Array.isArray(x.streets) || !x.streets.length || x.streets.length > 8 || !x.streets.every((y) => Array.isArray(y) && y.length === 3 && isS(y[0]) && pt(y[1]) && pt(y[2]) && (y[1][0] !== y[2][0] || y[1][1] !== y[2][1]))) p(w + ": streets must be 1-8 of [name, [x, y], [x, y]] on the grid (x 0-" + MAP.w + ", y 0-" + MAP.h + ")");
+        if (!Array.isArray(x.places) || x.places.length < 2 || x.places.length > 12 || !x.places.every((y) => Array.isArray(y) && y.length === 3 && isS(y[0]) && pt([y[1], y[2]]))) p(w + ": places must be 2-12 of [name, x, y] on the grid");
+        else {
+          if (!distinct(x.places.map((y) => y[0]))) p(w + ": a place twice");
+          if (new Set(x.places.map((y) => y[1] + "," + y[2])).size !== x.places.length) p(w + ": two places on one point");
+        }
+        if (x.routes !== undefined) {
+          const names = new Set((Array.isArray(x.places) ? x.places : []).map((y) => Array.isArray(y) && norm(String(y[0]))));
+          if (!Array.isArray(x.routes) || !x.routes.length || x.routes.length > 6) p(w + ": routes must be 1-6");
+          else x.routes.forEach((y, i) => {
+            if (!Array.isArray(y) || y.length < 3 || y.length > 4 || !isS(y[0]) || !isS(y[1]) || !isS(y[2])) return p(w + ": route " + i + " must be [Italian, English, place it leads to, path?]");
+            if (!names.has(norm(y[2]))) p(w + ": route " + i + " leads to " + JSON.stringify(y[2]) + ", not a place of the map");
+            if (y[3] !== undefined && (!Array.isArray(y[3]) || y[3].length < 2 || y[3].length > 12 || !y[3].every(pt))) p(w + ": route " + i + ": path must be 2-12 points on the grid");
+          });
+        }
+      }
       if (shape === "form") {
         if (!Array.isArray(x.fields) || x.fields.length < 3 || x.fields.length > 12 || !x.fields.every((f) => Array.isArray(f) && f.length >= 2 && f.length <= 3 && isS(f[0]) && (f[1] === null || isS(f[1])))) p(w + ": fields must be 3-12 of [label, answer or null, also?]");
         else {
@@ -209,6 +231,22 @@ function checkPractice(u, p) {
       questions(x.questions, w, 1, 8);
       if (shape !== "form" && !x.tf && !x.questions) p(w + ": needs tf or questions");
     });
+  }
+  // the second writing task: a request ({ kind, prompt, words, model }, marked by the tutor) or the unit's form ({ kind,
+  // realia: the index of a form among the realia, prompt? }, filled from its source and marked by rule)
+  if (u.writing2 !== undefined) {
+    const w2 = u.writing2;
+    if (!w2 || typeof w2 !== "object") p("writing2 must be an object");
+    else if (w2.kind === "request") {
+      only(w2, ["kind", "prompt", "words", "model"], "writing2");
+      if (!isS(w2.prompt) || !isS(w2.model) || !Array.isArray(w2.words) || w2.words.length !== 2 || !w2.words.every(Number.isInteger) || w2.words[0] > w2.words[1]) p("writing2 (request): prompt, words [min, max] and model are required");
+    } else if (w2.kind === "form") {
+      only(w2, ["kind", "realia", "prompt"], "writing2");
+      const r = Number.isInteger(w2.realia) ? (u.realia || [])[w2.realia] : null;
+      if (!r || r.type !== "form") p("writing2 (form): realia must be the index of a form among the unit's realia");
+      else if (r.fields && !r.fields.some((f) => Array.isArray(f) && f[1] != null)) p("writing2 (form): its form must be filled from a text (fields with answers)");
+      if (w2.prompt !== undefined && !isS(w2.prompt)) p("writing2 (form): prompt must be a text");
+    } else p("writing2: kind must be request or form");
   }
   if (u.listen !== undefined) {
     if (!Array.isArray(u.listen) || !u.listen.length || u.listen.length > 4) p("listen must be a list of 1-4");
@@ -241,7 +279,7 @@ function checkExam(ex, p) {
   if (!Array.isArray(ex.speaking) || !ex.speaking.length || !ex.speaking.every((s) => s && isS(s.prompt) && isS(s.model) && Array.isArray(s.points) && s.points.length >= 2 && s.points.every(isS))) p("exam speaking must be 1+ of { prompt, points (2+), model }");
   if (ex.questions !== undefined && (!Array.isArray(ex.questions) || ex.questions.length < 3 || !ex.questions.every((q) => Array.isArray(q) && q.length === 3 && q.every(isS)))) p("exam questions must be 3+ of [Italian question, English, model answer]");
 }
-if (require.main !== module) { module.exports = { checkFormats, checkPractice, checkExam, textSentences }; return; }
+if (require.main !== module) { module.exports = { checkFormats, checkPractice, checkExam, textSentences, realiaText, REALIA, MAP }; return; }
 for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   let mod = null;
   global.ITALIANO = { register: (m) => { if (mod) err("register called twice"); mod = m; } };
