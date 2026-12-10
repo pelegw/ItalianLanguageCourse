@@ -8,7 +8,9 @@ const errs = [], ok = (c, m) => { if (!c) errs.push(m); };
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pipeline-test-")), root = path.join(tmp, "root"), flow = path.join(tmp, "flow");
 const put = (p, x) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, typeof x === "string" ? x : JSON.stringify(x, null, 1)); };
 const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
-const F = (...a) => path.join(flow, ...a);
+const F = (...a) => path.join(flow, ...a), F0 = F;
+// the same commands on a copy of the flow (a side scenario that must not change the main one)
+const runIn = (fl, ...args) => { const r = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...args, "--root", root, "--flow", fl, "--level", "a1", "--file", "content/next/a1.js"], { encoding: "utf8" }); return { code: r.status, out: (r.stdout || "") + (r.stderr || "") }; };
 const BASE = ["--root", root, "--flow", flow, "--level", "a1", "--file", "content/next/a1.js"];
 const run = (...args) => { const r = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...args, ...BASE], { encoding: "utf8" }); return { code: r.status, out: (r.stdout || "") + (r.stderr || "") }; };
 const must = (r, what) => { ok(r.code === 0, what + " should pass: " + r.out.slice(0, 1500)); return r; };
@@ -75,6 +77,7 @@ put(path.join(root, "tools/content/traps/next-a1.json"), [
 // readers: every line natural and faithful, every plant faulted; `fault(item)` may fault a real item
 function readers(name, opts) {
   opts = opts || {};
+  const F = opts.flow ? (...a) => path.join(opts.flow, ...a) : F0;
   const pf = J(F("plants", "read-" + name + ".json"));
   for (const rd of ["r1", "r2"]) {
     const list = Object.entries(pf.aliases[rd]).map(([id, to]) => {
@@ -281,6 +284,22 @@ ok(st.accepted.phrases.length === 5 && !st.accepted.phrases.some((p) => p[0] ===
 ok(st.second.some((n) => n.what === "reading" && n.unknown && n.unknown.join() === "bella") && st.second.some((n) => n.what === "realia" && n.i === 0 && n.unknown) && /still needed[^\n]*reading \(uses words the unit does not know: bella\)/.test(ri.out), "a1-01's chosen texts with unknown words are still needed: " + JSON.stringify(st.second));
 ok(/a1-01: reading \(uses words the unit does not know: bella\)/.test(run("status").out), "status shows a text still needed for its unknown words");
 refused(run("core", "merge", "a1-01"), /not complete: reading \(uses words the unit does not know: bella\)/, "a chosen text with unknown words, not allowed yet");
+// (4) a replacement held for its English only: the accepted reading uses "bella"; round 2's candidate A uses only known
+// words and one reader faults its English, B is faulted in its Italian. A2 stands for the reading: asked as English only
+{ const fl = path.join(tmp, "flow-held"); fs.cpSync(flow, fl, { recursive: true }); const G = (...a) => path.join(fl, ...a);
+  must(runIn(fl, "core", "prepare", "a1-01", "--round", "2"), "side: core prepare a1-01, round 2");
+  put(G("raw/core/a1-01.r2.json"), { unit: "a1-01", reading: [
+    { title: "Tom e il gatto", text: "Buongiorno! Io sono Tom Harris. Il gatto è qui, in casa. Il cane è in giardino con Emma. Arrivederci!", en: "Good morning! I am Tom Harris. The cat is here, in the house. The dog is in the garden with Emma. Goodbye!" },
+    { title: "Marco e il cane", text: "Ciao! Io sono Marco. Il cane è qui e il gatto è in giardino. Tom è in casa con Emma. Ciao!", en: "Hi! I am Marco. The dog is here and the cat is in the garden. Tom is at home with Emma. Bye!" }] });
+  must(runIn(fl, "core", "import", "a1-01", "--round", "2"), "side: core import a1-01, round 2");
+  must(runIn(fl, "core", "read-prepare", "a1-01", "--round", "2"), "side: core read-prepare a1-01, round 2");
+  readers("core-a1-01.r2", { flow: fl, fault: (it, rd) => rd === "r1" && it.key === "reading:B2", faultEn: (it, rd) => rd === "r1" && it.key === "reading:A2" });
+  must(runIn(fl, "core", "read-import", "a1-01", "--round", "2"), "side: core read-import a1-01, round 2");
+  const sh = J(G("core/a1-01.state.json")), w = sh.second.map((n) => n.what + (n.key ? " " + n.key : ""));
+  ok(sh.english["reading:A2"] && w.includes("English only reading:A2") && !w.includes("reading"), "a held replacement for a text with unknown words is asked as English only, not as two new candidates: " + JSON.stringify(w));
+  must(runIn(fl, "core", "prepare", "a1-01", "--round", "3"), "side: core prepare a1-01, round 3");
+  const p3 = fs.readFileSync(G("packets/core/a1-01.r3.md"), "utf8");
+  ok(/id `reading:A2`/.test(p3) && !/`reading`: two new candidates/.test(p3), "round 3 asks for the English of reading:A2 only"); }
 // (6) an accepted everyday text of another type than the specification now asks for is needed again
 { const tf = path.join(SPECS, "targets.json"), keep = fs.readFileSync(tf, "utf8"), tg = JSON.parse(keep); tg.unitList.find((u) => u.id === "a1-01").pratica.realia[0].type = "form"; put(tf, tg);
   refused(run("core", "merge", "a1-01"), /realia:0 \(form; index 1 in the packet\) \(the specification now asks for a `form`; the version kept is a `card`\)/, "a kept card where the specification now asks for a form");
@@ -335,6 +354,7 @@ ok(/the entry for `il parco`/.test(ask2) && (ask2.match(/^- /gm) || []).length =
 ok(/A short packet/.test(w2p) && !/## The unit's specification/.test(w2p) && !/## Rules, cast sheet/.test(w2p) && /## Words known before this unit/.test(w2p) && /## The unit's headwords/.test(w2p), "a round asking one or two pieces gets a short packet");
 ok(/Already through \(never repeat[\s\S]*La città è grande\./.test(w2p) && /Dropped before[\s\S]*writing2: kind must be "form"/.test(w2p) && /"title": "In città"/.test(w2p), "the round-2 packet quotes what is through and what was dropped");
 must(run("core", "read-prepare", "a1-02"), "core read-prepare a1-02");
+ok(/\*\*Abitare\*\* means to live\.\n\nThe section's table:\n\n\| io \| abito \| I live \|[\s\S]*The section's examples:\n- Tu abiti in centro\./.test(fs.readFileSync(F("packets/read/r1/core-a1-02.r1.md"), "utf8")), "(11) a grammar body is read beside its section's table and examples");
 ok(/La casa non è grande, ma il giardino è grande\. Il cane e il gatto sono in giardino\. Tom è qui con Emma\.\n   English: The house isn't big, but the garden is big\. The dog and the cat are in the garden\. Tom is here\./.test(fs.readFileSync(F("packets/read/r1/core-a1-02.r1.md"), "utf8")), "a reading's paragraphs each beside their English");
 // r1 faults the Italian of the transaction and the English of the reading (one sentence left out); r2 the grammar body and the English of an example
 readers("core-a1-02.r1", { fault: (it, rd) => (rd === "r1" && it.key === "pratica:A1") || (rd === "r2" && it.key === "gbody:0"), faultEn: (it, rd) => (rd === "r1" && it.key === "reading:A1" ? "the English leaves out 'con Emma'" : rd === "r2" && it.key === "vocab:il centro") });
@@ -342,6 +362,10 @@ must(run("core", "read-import", "a1-02"), "core read-import a1-02");
 st = J(F("core/a1-02.state.json"));
 ok(st.english["reading:A1"] && st.english["reading:A1"].status === "en" && st.english["vocab:il centro"] && !st.accepted.reading && !st.english["pratica:A1"] && !st.accepted.pratica,
   "a text and a list item whose Italian both readers accept and whose English one faults are held, not dropped; an Italian fault drops: " + JSON.stringify(Object.keys(st.english)));
+{ const fl = path.join(tmp, "flow-held2"); fs.cpSync(flow, fl, { recursive: true }); const cf = path.join(fl, "core/a1-02.r1.json"), C = J(cf);
+  C.pieces["reading:A1"].text = C.pieces["reading:A1"].text.replace("ma il giardino è grande", "ma il giardino è bellissimo"); put(cf, C);
+  must(runIn(fl, "core", "read-import", "a1-02"), "side: core read-import a1-02 with the held reading using an unknown word");
+  ok(/a1-02: English only reading:A1 \(uses words the unit does not know: bellissimo\): held for its English/.test(runIn(fl, "status").out), "status shows a held text's unknown words at once"); }
 const sec = st.second.map((n) => n.what + (n.key ? " " + n.key : ""));
 ok(sec.includes("English only reading:A1") && sec.includes("English only vocab:il centro") && !sec.includes("reading") && !st.second.some((n) => n.what === "vocab" && n.hw === "il centro") && sec.includes("pratica") && sec.includes("grammar body"), "the next round's list: English only for the held pieces, nothing new for them: " + JSON.stringify(sec));
 refused(run("core", "merge", "a1-02"), /not complete: vocab il parco/, "a unit missing a headword is not merged");
@@ -413,6 +437,7 @@ must(run("practice", "prepare", "a1-01"), "practice prepare a1-01");
 const pp = fs.readFileSync(F("packets/practice/a1-01.r1.md"), "utf8");
 ok(/Kept drills/.test(pp) && /Io ___ Marco/.test(pp) && /### pratica: Al bar/.test(pp) && /0\. Barista: Buongiorno!/.test(pp), "the practice packet holds the merged unit, its texts with line numbers and the kept drills");
 ok(!/molto stanca/.test(pp) && /1 more of today's drills/.test(pp), "a kept drill the gate would drop is not offered");
+ok(/"Which platform does the train leave from\?"/.test(pp) && !/Da quale binario parte il treno/.test(pp) && /heading row \(its column names\) is not a row/.test(pp) && /never `3:00`/.test(pp), "an English-question unit's example questions are English; the heading-row and clock rules are stated");
 const why3 = (o, a) => Object.fromEntries(o.filter((x) => x !== a).map((x) => [x, "another person"]));
 const P1 = { unit: "a1-01",
   drills: [{ g: 0, q: "Lui ___ in giardino con il cane.", a: "è", options: ["sono", "sei", "è"], en: "He is in the garden with the dog.", base: "essere", why: why3(["sono", "sei", "è"], "è") },
@@ -429,10 +454,11 @@ const P1 = { unit: "a1-01",
       { q: "Where is the house?", options: ["In Bologna", "In Rome", "In the garden"], a: 0, evidence: "La casa è qui, a Bologna.", why: { "In Rome": "not said", "In the garden": "not said" } }] },
   order: { dialogue: [[0, 3]], pratica: [[0, 3]] },
   tasks: [{ t: "match", kind: "qa", pairs: [["Tu sei Tom?", "Io sono Marco."], ["Il gatto è in casa?", "Il gatto è in giardino."], ["Lei è Emma?", "Lei è Paola."], ["Il cane è qui?", "Il cane è in casa."]] },
-    { t: "transform", how: "negative", from: "Il cane è in casa.", a: "Il cane non è in casa.", en: "The dog isn't in the house." }] };
+    { t: "transform", how: "negative", from: "Il cane è in casa.", a: "Il cane non è in casa.", also: [], en: "The dog isn't in the house." }] };
 put(F("raw/practice/a1-01.r1.json"), P1);
 must(run("practice", "import", "a1-01"), "practice import a1-01");
 const pl = J(F("log/practice-a1-01.r1.json"));
+ok(J(F("practice/a1-01.r1.json")).some((x) => x.kind === "task" && x.item.t === "transform" && x.item.also === undefined) && pl.some((d) => d.kind === "note" && /empty also/.test(d.why.join())), "(8) an empty also is left out, the transformation kept");
 ok(pl.some((d) => d.kind === "drill" && /why must give one reason/.test(d.why.join())) && pl.some((d) => d.kind === "tf" && /proof/.test(d.why.join())), "the practice gate drops a drill without reasons and a statement without its proof: " + JSON.stringify(pl).slice(0, 400));
 ok(J(F("practice/a1-01.r1.json")).some((x) => x.kind === "tf" && x.item[3] === "Tessera"), "a true-or-false proof on an everyday text may be one of its lines quoted whole");
 ok(J(F("practice/a1-01.r1.json")).some((x) => x.kind === "tf" && x.item[0] === "Emma è a Roma." && x.item[3] === "Città Bologna, in centro"), "a row quoted as \"label: value\" is that row (stored as the text writes it)");
@@ -462,11 +488,12 @@ must(run("solve", "import", "a1-01"), "solve import a1-01 with an English fault 
   ok(ac.filter((x) => x.kind === "tf" && x.item[3] === "Città Bologna, in centro").length === 2, "solvers citing the key's row as \"label: value\" or with | agree: " + JSON.stringify(lg.filter((d) => d.kind === "tf"))); }
 const sm1 = fs.readFileSync(F("packets/solve/s1/a1-01.r1.md"), "utf8");
 ok(/`absent` \(the text does not say it at all/.test(sm1) && /- order: Put these in their order/.test(sm1) && /"because":"text"/.test(sm1), "the solve packet explains each value and shows a worked answer of each kind");
-solvers("a1-01", { openWrong: (s, it) => s === "s2" && it.a === "è" });
+solvers("a1-01", { openWrong: (s, it) => s === "s2" && it.a === "è", tweak: (s, v, a) => (v.view === "transform" && s === "s1" ? { typed: "In casa il cane non è.", others: [] } : a) });
 must(run("solve", "import", "a1-01"), "solve import a1-01");
 const acc1 = J(F("practice/a1-01.acc.r1.json"));
 const dA = acc1.find((x) => x.kind === "drill" && x.item.a === "è"), dB = acc1.find((x) => x.kind === "drill" && x.item.a === "sono");
 ok(dA && !dA.item.typed && !dA.item.base && dB && dB.item.typed === true && dB.item.base === "essere", "typed only when both open solves agree (the other stays a choice, without base)");
+ok(acc1.some((x) => x.kind === "task" && x.item.t === "transform" && (x.item.also || []).includes("In casa il cane non è.")), "a transformation answered with the key's words in another order is kept, that order in also");
 ok(acc1.some((x) => x.kind === "task" && x.item.t === "transform") && acc1.some((x) => x.kind === "order") && acc1.filter((x) => x.kind === "tf").length === 9, "transformations, order runs and true-or-false accepted");
 must(run("practice", "merge", "a1-01"), "practice merge a1-01");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
@@ -480,6 +507,7 @@ ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].drills.length === 
 
 /* ---------------------------------------------------------------- practice a1-02, questions in Italian */
 must(run("practice", "prepare", "a1-02"), "practice prepare a1-02");
+ok(/"Dove va Laura domani\?"/.test(fs.readFileSync(F("packets/practice/a1-02.r1.md"), "utf8")), "an Italian-question unit's example questions are Italian");
 const P2 = { unit: "a1-02",
   drills: [{ g: 0, q: "Marco ___ a Roma con Paola.", a: "abita", options: ["abito", "abiti", "abita"], en: "Marco lives in Rome with Paola.", why: why3(["abito", "abiti", "abita"], "abita") },
     { g: 0, q: "Io ___ in città con il gatto.", a: "abito", options: ["abito", "abiti", "abita"], en: "I live in the city with the cat.", why: why3(["abito", "abiti", "abita"], "abito") },
@@ -512,6 +540,25 @@ must(run("solve", "import", "a1-02"), "solve import a1-02");
 const IV = N._internals.isVariant;
 ok(IV("Lei quanti anni ha?", "Quanti anni ha?", true) && IV("Come ti chiami?", "Come tu ti chiami?", true) && IV("Qual è la tua email", "Qual è la tua e-mail?", false) &&
   !IV("Quanti anni ha Lei?", "Quanti anni ha?", true) && !IV("Lei abita a Bologna?", "Abita a Bologna?", false) && !IV("Noi lei abitiamo?", "Abitiamo?", true), "the variant rule: one subject pronoun at the start or after a question word (transformations only), e-mail/email, case and punctuation");
+// (3) the same words in another order count as the key on a transformation (and only there); other words do not
+ok(IV("Ci sono due musei in centro.", "In centro ci sono due musei.", true) && !IV("Ci sono due musei in centro.", "In centro ci sono due musei.", false) && !IV("Ci sono tre musei in centro.", "In centro ci sono due musei.", true) && !IV("Ci sono due musei in centro.", "In centro ci sono due musei grandi.", true), "word order: the same multiset of words is a variant of a transformation");
+// (2) a plant keyed wrong is caught by a solver who picks the right option and calls the keyed one wrong
+{ const pl = { id: "p1", kind: "drills", q: "Lei ___ Paola.", a: "sei", options: ["sono", "sei", "è"], en: "She is Paola.", must: "any" }, opts = L.solverOptions(pl, "s1");
+  const v = (pick) => ({ pick: opts.find((o) => o.text === pick).letter, others: Object.fromEntries(opts.filter((o) => o.text !== pick).map((o) => [o.letter, { v: "wrong", because: "grammar" }])), natural: "yes", faithful: "yes", note: "" });
+  ok(L.plantCaught(pl, v("è"), "s1") && !L.plantCaught(pl, v("sei"), "s1") && L.plantCaught(Object.assign({}, pl, { must: "others" }), v("è"), "s1"), "a wrong-keyed plant: picking the right option catches it, picking the key does not");
+  const tr = J(path.join(REPO, "tools/content/traps/a1.json")); ok(!tr.some((t) => /mezz[ao]/.test((t.options || []).join(" "))) && tr.filter((t) => t.kind === "drills").every((t) => t.must !== "others" || /sto|resto/.test(t.options.join(" "))), "traps/a1.json: no arguable two-right plant left but the plainly two-right one"); }
+// (1)(7) practiceNeeds, the one rule of coverage and practice prepare
+{ const C = require(path.join(REPO, "tools/coverage.js")), tf = (nT, nF) => Array.from({ length: nT }, (x, j) => ["a" + j, true, "x", 0]).concat(Array.from({ length: nF }, (x, j) => ["b" + j, false, "x", 0]));
+  const TT = { perUnit: { drills: { min: 36, perSection: 12 }, tf: { perText: [6, 8] }, tasks: { match: 0, sort: 0, passage: 0, transform: [0, 0] } } };
+  const t = { counts: { tfTexts: 4, tfMin: 24, dialogueQuestions: 6, readingQuestions: 6, listenQuestions: 3, orderRuns: 1, tasks: 0 } };
+  const unit = () => ({ grammar: [{}, {}, {}], drills: [].concat(Array(12).fill({ g: 0 }), Array(10).fill({ g: 1 }), Array(14).fill({ g: 2 })), dialogue: { lines: [], questions: Array(6).fill({}), order: [[0, 3]] }, pratica: { lines: [], tf: tf(4, 4) }, reading: { text: "", questions: Array(6).fill({}), tf: tf(4, 4) },
+    realia: [{ type: "table", tf: tf(4, 4) }], listen: [{ text: "", questions: Array(3).fill({}) }] });
+  const need = C.practiceNeeds(unit(), t, TT), kinds = need.map((n) => n.kind + ":" + (n.text || n.section || ""));
+  ok(kinds.includes("drill:1") && need.find((n) => n.kind === "drill").have === 10 && kinds.includes("tf:listen 0") && !kinds.includes("tf:dialogue") && kinds.includes("tfTexts:"), "a section short of drills; true or false asked on the monologue (not the dialogue) to reach the unit's texts: " + kinds);
+  const u7 = unit(); u7.pratica.tf = tf(7, 1); u7.listen[0].tf = tf(4, 4); u7.drills = u7.drills.concat([{ g: 1 }, { g: 1 }]);
+  const n7 = C.practiceNeeds(u7, t, TT);
+  ok(n7.length === 1 && n7[0].text === "pratica" && n7[0].needFalse === 2 && n7[0].have === 3 && /wait for false ones/.test(C.needLine(n7[0])), "7 true and 1 false keep only 3 balanced: false ones are asked for: " + JSON.stringify(n7));
+  ok(JSON.stringify(C.tfBalanced(6, 2, 8)) === JSON.stringify({ t: 4, f: 2 }) && JSON.stringify(C.tfBalanced(0, 5, 8)) === JSON.stringify({ t: 0, f: 0 }), "the largest balanced set: 4 of 6 true with 2 false; none of only false ones"); }
 // (2) a form without fields does not block merging the rest; status and coverage say it is still needed
 must(run("practice", "merge", "a1-02"), "practice merge a1-02 (the form has no fields yet)");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
@@ -556,6 +603,13 @@ const stt = must(run("status"), "status");
 ok(/a1-01 .*core\+practice/.test(stt.out) && /yield \d+%/.test(stt.out) && /exam: merged/.test(stt.out), "status shows each unit's steps and yield: " + stt.out);
 cov = coverage();
 ok(cov.status === 0 && /coverage: OK/.test(cov.stdout), "coverage passes once both units are complete: " + cov.stdout);
+// (1) coverage and practice prepare by one rule: with four texts wanted, both name the reading, the form and the monologue
+{ const tf = path.join(SPECS, "targets.json"), keep = fs.readFileSync(tf, "utf8"), tg = JSON.parse(keep); tg.unitList.find((u) => u.id === "a1-02").counts.tfTexts = 4; put(tf, tg);
+  const cv = coverage().stdout;
+  must(run("practice", "prepare", "a1-02", "--round", "3"), "practice prepare a1-02, round 3 (four texts with true or false wanted)");
+  const c3 = fs.readFileSync(F("packets/practice/a1-02.r3.md"), "utf8").split("## Counts to write")[1].split("\n## ")[0];
+  ok(/true or false on 1 texts, want 4/.test(cv) && /a1-02: monologue 1: no true or false yet/.test(cv) && /- tf: \d+ on `reading`[^\n]*\d+ on `realia 0`[^\n]*\d+ on `listen 0`/.test(c3) && !/on `dialogue`/.test(c3), "coverage and prepare agree on the texts that need true or false: " + cv + c3);
+  fs.writeFileSync(tf, keep); }
 // reload and compare: the staged file is exactly what the serializer wrote and reads back the same
 const src = fs.readFileSync(path.join(root, "content/next/a1.js"), "utf8");
 ok(src.startsWith("/* The rebuilt level, staged") && JSON.stringify(L.loadSource(src, "x")) === JSON.stringify(staged), "the staged file reloads as written");

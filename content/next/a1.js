@@ -7,6 +7,462 @@ ITALIANO.register({
   blurb: "After this level you can introduce yourself, order food and drink, get around town, talk about your family, home and routine, make simple plans and say what you did yesterday.",
   units: [
     {
+      id: "a1-01",
+      title: "Ciao, piacere!",
+      subtitle: "Greetings, names, tu or Lei",
+      goals: ["Greet people and say goodbye at different times of day", "Say your name and ask someone else's", "Ask how someone is and answer", "Choose between tu and Lei", "Ask someone to repeat, and spell your name"],
+      fields: [
+        { en: "greetings and meeting", from: 0, to: 9 },
+        { en: "courtesy and classroom phrases", from: 10, to: 22 },
+        { en: "people and how you are", from: 23, to: 34 }
+      ],
+      vocab: [
+        ["ciao", "hi / bye", "Ciao, Marco!", "Hi, Marco!"],
+        ["buongiorno", "good morning", "Buongiorno, professore!", "Good morning, professor!"],
+        ["buonasera", "good evening", "Buonasera, signor Rossi!", "Good evening, Mr Rossi!"],
+        ["buonanotte", "good night", "Buonanotte, Anna!", "Good night, Anna!"],
+        ["arrivederci", "goodbye", "Arrivederci, signora!", "Goodbye, madam!"],
+        ["a presto", "see you soon", "Ciao, a presto!", "Bye, see you soon!"],
+        ["piacere", "nice to meet you", "Piacere, sono Giulia.", "Nice to meet you, I'm Giulia."],
+        ["salve", "hello", "Salve! Io sono Chiara.", "Hello! I'm Chiara."],
+        ["benvenuto", "welcome", "Benvenuto, Tom!", "Welcome, Tom!"],
+        ["ci vediamo", "see you", "Grazie, Tom, ci vediamo!", "Thanks, Tom, see you!"],
+        ["sì", "yes", "Sì, sono Paolo.", "Yes, I am Paolo."],
+        ["no", "no", "No, non sono Marco.", "No, I am not Marco."],
+        ["e", "and", "Io sono Anna e lui è Marco.", "I am Anna and he is Marco."],
+        ["per favore", "please", "Come si chiama, per favore?", "What is your name, please?"],
+        ["grazie", "thank you", "Grazie, Anna!", "Thank you, Anna!"],
+        ["prego", "you're welcome", "Grazie! - Prego!", "Thank you! - You're welcome!"],
+        ["scusa", "excuse me, sorry (informal)", "Scusa, sei Luca?", "Excuse me, are you Luca?"],
+        ["scusi", "excuse me, sorry (formal)", "Scusi, Lei è il signor Bianchi?", "Excuse me, are you Mr Bianchi?"],
+        ["la lezione", "lesson", "Scusi, la lezione è con Paolo Bianchi?", "Excuse me, is the lesson with Paolo Bianchi?"],
+        ["la classe", "class", "Ana è nella classe di Paolo Bianchi.", "Ana is in Paolo Bianchi's class."],
+        ["certo", "of course", "Lei è Emma Walker? - Sì, certo!", "Are you Emma Walker? - Yes, of course!"],
+        ["come si scrive?", "how do you spell it?", "Walker? Come si scrive?", "Walker? How do you spell it?"],
+        ["può ripetere?", "can you repeat? (formal)", "Scusi, signora, può ripetere?", "Excuse me, madam, can you repeat?"],
+        ["come stai?", "how are you? (informal)", "Ciao, Sara! Come stai?", "Hi, Sara! How are you?"],
+        ["bene", "well, fine", "Sto bene, grazie.", "I'm fine, thanks."],
+        ["molto", "very", "Sto molto bene, grazie.", "I'm very well, thanks."],
+        ["il signore", "gentleman, Mr", "Lei è il signor Rossi?", "Are you Mr Rossi?"],
+        ["la signora", "lady, Mrs", "Buonasera, signora Bianchi!", "Good evening, Mrs Bianchi!"],
+        ["l'amico", "friend (male)", "Paolo è l'amico di Anna.", "Paolo is Anna's friend."],
+        ["l'amica", "friend (female)", "Sara è l'amica di Marco.", "Sara is Marco's friend."],
+        ["benissimo", "very well", "Sto benissimo, grazie!", "I'm very well, thanks!"],
+        ["così così", "so-so", "Luca sta così così.", "Luca is so-so."],
+        ["male", "badly", "Chiara sta male.", "Chiara is not well."],
+        ["la persona", "person", "La persona con Sara è Luca.", "The person with Sara is Luca."],
+        ["la signorina", "young lady, Miss", "Scusi, signorina, come si chiama?", "Excuse me, miss, what is your name?"]
+      ],
+      grammar: [
+        {
+          h: "Subject pronouns and essere: singular",
+          table: [["io", "sono", "I am"], ["tu", "sei", "you are (informal)"], ["lui / lei", "è", "he is / she is"], ["Lei", "è", "you are (formal)"]],
+          tcols: "sie",
+          verb: ["essere"],
+          body: "**Essere** (to be) changes with the person: **io sono**, **tu sei**, **lui / lei è**, and **Lei è** when you speak formally to one person.\n\nThe verb form already shows who is meant, so the pronoun is usually left out: **Sono Emma** is enough. Say the pronoun only to stress or contrast: **Io sono Marco, e tu?**\n\nTo make a sentence negative, put **non** just before the verb: **Non sono Luca.**\n\nA yes/no question keeps the word order of the statement; only your voice rises at the end: **Sei Tom?**",
+          examples: [["Ciao, io sono Sara.", "Hi, I'm Sara."], ["Scusa, sei Tom?", "Excuse me, are you Tom?"], ["No, non sono Giulia.", "No, I'm not Giulia."], ["Lui è Pablo, l'amico di Tom.", "He is Pablo, Tom's friend."]]
+        },
+        {
+          h: "Saying your name: mi chiamo",
+          table: [["(io) mi chiamo", "my name is"], ["(tu) ti chiami", "your name is (informal)"], ["(lui / lei) si chiama", "his / her name is"], ["(Lei) si chiama", "your name is (formal)"]],
+          tcols: "ie",
+          body: "To give your name, Italian says **mi chiamo** (literally 'I call myself'). For now, learn the three forms as ready-made phrases: **mi chiamo**, **ti chiami**, **si chiama**.\n\nAsk a friend or a classmate **Come ti chiami?** Ask the teacher or an adult you don't know **Come si chiama?** The same **si chiama** also means 'his name is' or 'her name is'.\n\nYou can also simply say **sono** and your name: **Sono Emma.**",
+          examples: [["Mi chiamo Tom, piacere.", "My name is Tom, nice to meet you."], ["Ciao! Come ti chiami?", "Hi! What's your name?"], ["Buonasera, signora, come si chiama?", "Good evening, madam, what is your name?"]]
+        },
+        {
+          h: "Tu or Lei?",
+          table: [
+            ["scusa", "scusi", "excuse me, sorry"],
+            ["come stai?", "come sta?", "how are you?"],
+            ["come ti chiami?", "come si chiama?", "what is your name?"],
+            ["e tu?", "e Lei?", "and you?"],
+            ["puoi ripetere?", "può ripetere?", "can you repeat?"]
+          ],
+          tcols: "iie",
+          body: "Use **tu** with friends, family, classmates and children. Use **Lei** with adults you don't know, with staff in offices and shops, and with your teacher.\n\n**Lei** (written here with a capital letter) takes the same verb form as **lui / lei**: **Lei è**, **come sta?**, **come si chiama?**\n\nMany everyday phrases come in pairs, one for tu and one for Lei: **scusa / scusi**, **come stai? / come sta?**, **e tu? / e Lei?**\n\nTo ask someone to say something again, say **puoi ripetere?** with tu and **può ripetere?** with Lei. Learn them as fixed phrases, and add **per favore** to sound more polite.",
+          examples: [
+            ["Ciao, Ana! Come stai?", "Hi, Ana! How are you?"],
+            ["Buongiorno, signore, come sta?", "Good morning, sir, how are you?"],
+            ["Scusi, Lei è il professore?", "Excuse me, are you the teacher?"],
+            ["Professore, può ripetere, per favore?", "Professor, can you repeat, please?"]
+          ]
+        }
+      ],
+      phrases: [
+        ["Buongiorno, come si chiama?", "Good morning, what is your name?"],
+        ["Io sono Marco, e tu?", "I'm Marco, and you?"],
+        ["Sto molto bene, grazie.", "I'm very well, thank you."],
+        ["Lei è la signora Rossi?", "Are you Mrs Rossi?"],
+        ["Lui è l'amico di Sara.", "He is Sara's friend."],
+        ["Scusa, sei Giulia?", "Excuse me, are you Giulia?"],
+        ["Grazie e arrivederci, signora!", "Thank you and goodbye, madam!"],
+        ["Piacere, io sono l'amica di Marco.", "Nice to meet you, I'm Marco's friend."],
+        ["Sì, sono Giulia, piacere!", "Yes, I'm Giulia, nice to meet you!"],
+        ["Salve, mi chiamo Emma Walker.", "Hello, my name is Emma Walker."],
+        ["Scusa, Ana, come si scrive?", "Sorry, Ana, how do you spell it?"],
+        ["Scusa, puoi ripetere?", "Sorry, can you repeat?"],
+        ["Ciao, Pablo, benvenuto!", "Hi, Pablo, welcome!"],
+        ["Ci vediamo a lezione, Tom!", "See you in class, Tom!"],
+        ["Buonasera, signorina, come sta?", "Good evening, miss, how are you?"],
+        ["Benissimo, grazie, e Lei?", "Very well, thank you, and you?"],
+        ["Così così, e tu?", "So-so, and you?"],
+        ["Sì, certo, sono Emma Walker.", "Yes, of course, I'm Emma Walker."],
+        ["Buonasera, signore, e benvenuto!", "Good evening, sir, and welcome!"],
+        ["Scusi, professore, come si scrive?", "Excuse me, professor, how do you spell it?"]
+      ],
+      dialogue: {
+        title: "Piacere!",
+        setting: "The school corridor on the first day.",
+        cast: { Marco: "m", Emma: "f" },
+        lines: [
+          ["Marco", "Ciao! Io sono Marco. E tu, come ti chiami?", "Hi! I'm Marco. And you, what's your name?"],
+          ["Emma", "Ciao, Marco! Mi chiamo Emma.", "Hi, Marco! My name is Emma."],
+          ["Marco", "Piacere, Emma!", "Nice to meet you, Emma!"],
+          ["Emma", "Piacere! Come stai?", "Nice to meet you! How are you?"],
+          ["Marco", "Bene, grazie. E tu?", "Fine, thanks. And you?"],
+          ["Emma", "Molto bene, grazie. Scusa, lui è Giorgio?", "Very well, thanks. Excuse me, is he Giorgio?"],
+          ["Marco", "No, lui non è Giorgio. Lui è Luca, l'amico di Giorgio.", "No, he isn't Giorgio. He's Luca, Giorgio's friend."],
+          ["Emma", "E lei? È Sara?", "And her? Is she Sara?"],
+          ["Marco", "Sì, lei è Sara, l'amica di Luca.", "Yes, she is Sara, Luca's friend."],
+          ["Emma", "Grazie, Marco. A presto!", "Thanks, Marco. See you soon!"],
+          ["Marco", "Prego! Ciao, Emma!", "You're welcome! Bye, Emma!"]
+        ],
+        questions: [
+          { q: "How is Marco?", options: ["So-so", "Fine", "Not well"], a: 1 },
+          { q: "How is Emma?", options: ["So-so", "Very well", "Not well"], a: 1 },
+          { q: "Who does Emma think the young man is?", options: ["Marco", "Luca", "Giorgio"], a: 2 },
+          { q: "What is the young man's real name?", options: ["Marco", "Giorgio", "Luca"], a: 2 },
+          { q: "According to Marco, the young man is a friend of...", options: ["Giorgio", "Emma", "Pablo"], a: 0 },
+          { q: "Whose friend is Sara?", options: ["Emma's", "Giorgio's", "Luca's"], a: 2 }
+        ],
+        order: [[5, 9]]
+      },
+      drills: [
+        { q: "Buongiorno, io ___ Chiara Rossi.", a: "sono", options: ["è", "sono", "sei"], en: "Good morning, I am Chiara Rossi.", g: 0, base: "essere", typed: true },
+        { q: "No, io non ___ Sara, sono Giulia.", a: "sono", options: ["sono", "sei", "è"], en: "No, I am not Sara, I'm Giulia.", g: 0, base: "essere", typed: true },
+        { q: "Ciao, Luca! Io ___ l'amica di Anna.", a: "sono", options: ["sono", "è", "sei"], en: "Hi, Luca! I am Anna's friend.", g: 0, base: "essere", typed: true },
+        {
+          q: "Buonasera, signora, io ___ l'amico di Marco.",
+          a: "sono",
+          options: ["sono", "sei", "è"],
+          en: "Good evening, madam, I am Marco's friend.",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        { q: "Ciao, tu ___ Ana?", a: "sei", options: ["sono", "sei", "è"], en: "Hi, are you Ana?", g: 0, base: "essere", typed: true },
+        {
+          q: "Scusa, tu ___ l'amica di Giorgio?",
+          a: "sei",
+          options: ["è", "sei", "sono"],
+          en: "Excuse me, are you Giorgio's friend?",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Tu ___ nella classe di Paolo Bianchi?",
+          a: "sei",
+          options: ["sei", "sono", "è"],
+          en: "Are you (informal) in Paolo Bianchi's class?",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        { q: "E tu, ___ l'amico di Luca?", a: "sei", options: ["sono", "è", "sei"], en: "And you, are you Luca's friend?", g: 0, base: "essere", typed: true },
+        { q: "Lui ___ Tom, l'amico di Emma.", a: "è", options: ["sono", "è", "sei"], en: "He is Tom, Emma's friend.", g: 0, base: "essere", typed: true },
+        { q: "Sara ___ l'amica di Chiara.", a: "è", options: ["è", "sono", "sei"], en: "Sara is Chiara's friend.", g: 0, base: "essere", typed: true },
+        { q: "Anna ___ nella classe A1.", a: "è", options: ["sei", "sono", "è"], en: "Anna is in class A1.", g: 0, base: "essere", typed: true },
+        {
+          q: "Scusi, signora, Lei ___ la signora Bianchi?",
+          a: "è",
+          options: ["sono", "è", "sei"],
+          en: "Excuse me, madam, are you Mrs Bianchi?",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Buonasera, signorina, Lei ___ Alice Brown?",
+          a: "è",
+          options: ["sono", "è", "sei"],
+          en: "Good evening, miss, are you Alice Brown?",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Benvenuto, signore! Lei ___ l'amico di Paolo?",
+          a: "è",
+          options: ["è", "sono", "sei"],
+          en: "Welcome, sir! Are you Paolo's friend? (formal)",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        { q: "Buongiorno, ___ Marie Dubois.", a: "mi chiamo", options: ["mi chiamo", "si chiama", "ti chiami"], en: "Good morning, my name is Marie Dubois.", g: 1 },
+        { q: "Piacere, ___ Giorgio.", a: "mi chiamo", options: ["si chiama", "ti chiami", "mi chiamo"], en: "Nice to meet you, my name is Giorgio.", g: 1 },
+        {
+          q: "Salve, signora, ___ Pablo García.",
+          a: "mi chiamo",
+          options: ["ti chiami", "si chiama", "mi chiamo"],
+          en: "Hello, madam, my name is Pablo García.",
+          g: 1
+        },
+        { q: "Io ___ Luca, e tu?", a: "mi chiamo", options: ["si chiama", "mi chiamo", "ti chiami"], en: "My name is Luca, and you?", g: 1 },
+        { q: "Ciao, sono Tom. E tu, come ___?", a: "ti chiami", options: ["si chiama", "ti chiami", "mi chiamo"], en: "Hi, I'm Tom. And you, what's your name?", g: 1 },
+        { q: "Scusa, come ___? Sei Giulia?", a: "ti chiami", options: ["mi chiamo", "si chiama", "ti chiami"], en: "Sorry, what's your name? Are you Giulia?", g: 1 },
+        { q: "Tu ___ Chiara?", a: "ti chiami", options: ["ti chiami", "mi chiamo", "si chiama"], en: "Is your name Chiara? (informal)", g: 1 },
+        { q: "Scusa, tu ___ Pablo?", a: "ti chiami", options: ["mi chiamo", "ti chiami", "si chiama"], en: "Excuse me, is your name Pablo? (informal)", g: 1 },
+        { q: "Lui ___ Giorgio.", a: "si chiama", options: ["si chiama", "ti chiami", "mi chiamo"], en: "His name is Giorgio.", g: 1 },
+        { q: "L'amica di Marco ___ Sara.", a: "si chiama", options: ["mi chiamo", "ti chiami", "si chiama"], en: "Marco's friend's name is Sara.", g: 1 },
+        {
+          q: "Lei ___ Alice, l'amica di Emma.",
+          a: "si chiama",
+          options: ["mi chiamo", "si chiama", "ti chiami"],
+          en: "Her name is Alice; she is Emma's friend.",
+          g: 1
+        },
+        { q: "Scusi, signore, come ___?", a: "si chiama", options: ["ti chiami", "mi chiamo", "si chiama"], en: "Excuse me, sir, what is your name?", g: 1 },
+        { q: "Buonasera! Lei ___ Rossi?", a: "si chiama", options: ["mi chiamo", "ti chiami", "si chiama"], en: "Good evening! Is your name Rossi? (formal)", g: 1 },
+        {
+          q: "Grazie, signora. E Lei, come ___?",
+          a: "si chiama",
+          options: ["mi chiamo", "ti chiami", "si chiama"],
+          en: "Thank you, madam. And you, what is your name?",
+          g: 1
+        },
+        { q: "Signorina, ___ Marie Dubois?", a: "si chiama", options: ["ti chiami", "mi chiamo", "si chiama"], en: "Miss, is your name Marie Dubois? (formal)", g: 1 },
+        { q: "___, Emma, tu sei nella classe A1?", a: "Scusa", options: ["Arrivederci", "Scusa", "Scusi"], en: "Excuse me, Emma, are you in class A1?", g: 2 },
+        { q: "___, signora, Lei è Marie Dubois?", a: "Scusi", options: ["Scusa", "Arrivederci", "Scusi"], en: "Excuse me, madam, are you Marie Dubois?", g: 2 },
+        {
+          q: "___, professore, Lei è Paolo Bianchi?",
+          a: "Scusi",
+          options: ["Scusi", "Arrivederci", "Scusa"],
+          en: "Excuse me, professor, are you Paolo Bianchi?",
+          g: 2
+        },
+        { q: "Buonasera, signor Rossi, come ___?", a: "sta", options: ["sto", "stai", "sta"], en: "Good evening, Mr Rossi, how are you?", g: 2 },
+        { q: "Salve, signorina Bianchi, come ___?", a: "sta", options: ["stai", "sta", "sto"], en: "Hello, Miss Bianchi, how are you? (formal)", g: 2 },
+        {
+          q: "Ciao, Ana! Io sono Pablo. Tu come ___?",
+          a: "ti chiami",
+          options: ["ti chiami", "si chiama", "mi chiamo"],
+          en: "Hi, Ana! I'm Pablo. What's your name?",
+          g: 2
+        },
+        { q: "Così così. E ___, Marco?", a: "tu", options: ["io", "Lei", "tu"], en: "So-so. And you, Marco? (informal)", g: 2 },
+        {
+          q: "Scusi, signora Bianchi, ___?",
+          a: "può ripetere",
+          options: ["come stai", "puoi ripetere", "può ripetere"],
+          en: "Excuse me, Mrs Bianchi, can you repeat?",
+          g: 2
+        },
+        { q: "Scusa, Tom, ___?", a: "puoi ripetere", options: ["come sta", "puoi ripetere", "può ripetere"], en: "Sorry, Tom, can you repeat?", g: 2 },
+        {
+          q: "Giorgio, ___, per favore?",
+          a: "puoi ripetere",
+          options: ["puoi ripetere", "può ripetere", "come sta"],
+          en: "Giorgio, can you repeat, please? (informal)",
+          g: 2
+        },
+        { q: "Ciao, Luca! Io sto bene. E tu, come ___?", a: "stai", options: ["sta", "sto", "stai"], en: "Hi, Luca! I'm fine. And you, how are you?", g: 2 },
+        {
+          q: "Buongiorno, signorina! Io sono Paolo Bianchi. E Lei, come ___?",
+          a: "si chiama",
+          options: ["si chiama", "mi chiamo", "ti chiami"],
+          en: "Good morning, miss! I'm Paolo Bianchi. And you, what is your name?",
+          g: 2
+        },
+        {
+          q: "___, signore, Lei è l'amico di Paolo Bianchi?",
+          a: "Scusi",
+          options: ["Scusa", "Scusi", "Arrivederci"],
+          en: "Excuse me, sir, are you Paolo Bianchi's friend?",
+          g: 2
+        }
+      ],
+      pratica: {
+        title: "Alla segreteria della scuola",
+        setting: "The school office on the first morning. A new student gives her name and is sent to her class.",
+        cast: { Segretaria: "f", Emma: "f" },
+        learner: "Emma",
+        lines: [
+          ["Segretaria", "Buongiorno, mi dica.", "Good morning, how can I help you?"],
+          ["Emma", "Buongiorno! La classe A1, per favore?", "Good morning! Class A1, please?"],
+          ["Segretaria", "Certo. Come si chiama?", "Of course. What is your name?"],
+          ["Emma", "Mi chiamo Emma Walker.", "My name is Emma Walker."],
+          ["Segretaria", "Scusi, come si scrive Walker?", "Excuse me, how do you spell Walker?"],
+          ["Emma", "Doppia vu, a, elle, cappa, e, erre.", "W, A, L, K, E, R."],
+          ["Segretaria", "Grazie. Sì, Lei è nella classe di Paolo Bianchi, la classe A1.", "Thank you. Yes, you are in Paolo Bianchi's class, class A1."],
+          ["Emma", "Bene, grazie! Arrivederci.", "Good, thank you! Goodbye."],
+          ["Segretaria", "Prego. Arrivederci, signora!", "You're welcome. Goodbye, madam!"]
+        ],
+        phrases: [
+          ["Greeting an official", "Buongiorno, signora!", "Good morning, madam!"],
+          ["Giving name and surname", "Io sono Emma Walker.", "I'm Emma Walker."],
+          ["Asking how a name is written", "Scusi, come si scrive?", "Excuse me, how do you spell it?"],
+          ["Asking to repeat (formal)", "Può ripetere, per favore?", "Can you repeat, please?"],
+          ["Spelling a name", "Emma: e, emme, emme, a.", "Emma: E, M, M, A."],
+          ["Saying you did not understand", "Come, scusi?", "Sorry, what?"],
+          ["Confirming it is you", "Sì, certo, sono io.", "Yes, of course, that's me."],
+          ["Thanking and leaving", "Grazie, arrivederci!", "Thank you, goodbye!"]
+        ],
+        tf: [
+          ["Emma Walker è nella classe A1.", true, "Emma Walker is in class A1.", 6],
+          ["Emma è nella classe B1.", false, "Emma is in class B1.", 6],
+          ["Walker si scrive con la doppia vu.", true, "Walker is spelt with a W.", 5],
+          ["Il cognome di Emma è Bianchi.", false, "Emma's surname is Bianchi.", 3],
+          ["Il professore di Emma è Paolo Bianchi.", true, "Emma's teacher is Paolo Bianchi.", 6],
+          ["Walker si scrive con la doppia elle.", false, "Walker is spelt with a double L.", 5],
+          ["Walker si scrive con la cappa.", true, "Walker is spelt with a K.", 5],
+          ["Emma non è nella classe A1.", false, "Emma is not in class A1.", 6]
+        ],
+        order: [[2, 6]]
+      },
+      realia: [
+        {
+          type: "table",
+          title: "Classe A1 - Professore: Paolo Bianchi",
+          head: ["Nome", "Cognome", "Classe"],
+          rows: [["Emma", "Walker", "A1"], ["Tom", "Harris", "A1"], ["Pablo", "García", "A1"], ["Ana", "García", "A1"], ["Alice", "Brown", "A1"], ["Marie", "Dubois", "A1"]],
+          en: "Class A1 - Teacher: Paolo Bianchi\nName | Surname | Class\nEmma | Walker | A1\nTom | Harris | A1\nPablo | García | A1\nAna | García | A1\nAlice | Brown | A1\nMarie | Dubois | A1",
+          tf: [
+            ["Il cognome di Tom è Harris.", true, "Tom's surname is Harris.", "Tom Harris A1"],
+            ["Il cognome di Alice è Dubois.", false, "Alice's surname is Dubois.", "Alice Brown A1"],
+            ["Il professore si chiama Paolo Bianchi.", true, "The teacher's name is Paolo Bianchi.", "Classe A1 - Professore: Paolo Bianchi"],
+            ["Il cognome di Pablo è Harris.", false, "Pablo's surname is Harris.", "Pablo García A1"],
+            ["Il cognome di Ana è García.", true, "Ana's surname is García.", "Ana García A1"],
+            ["Marie è nella classe B1.", false, "Marie is in class B1.", "Marie Dubois A1"],
+            ["Emma è nella classe A1.", true, "Emma is in class A1.", "Emma Walker A1"],
+            ["Il cognome di Emma è Brown.", false, "Emma's surname is Brown.", "Emma Walker A1"]
+          ]
+        },
+        {
+          type: "form",
+          title: "Scuola Due Torri",
+          source: "Ciao, mi chiamo Ana García. Sono nella classe A1. Il professore è Paolo Bianchi.",
+          en: "Hi, my name is Ana García. I am in class A1. The teacher is Paolo Bianchi.",
+          tf: [
+            ["Ana è nella classe A1.", true, "Ana is in class A1.", "Sono nella classe A1"],
+            ["Ana è nella classe B1.", false, "Ana is in class B1.", "Sono nella classe A1"],
+            ["Il cognome di Ana è García.", true, "Ana's surname is García.", "mi chiamo Ana García"],
+            ["Il cognome di Ana è Walker.", false, "Ana's surname is Walker.", "mi chiamo Ana García"],
+            ["Il professore di Ana è Paolo Bianchi.", true, "Ana's teacher is Paolo Bianchi.", "Il professore è Paolo Bianchi"],
+            ["Il professore di Ana è il signor Rossi.", false, "Ana's teacher is Mr Rossi.", "Il professore è Paolo Bianchi"],
+            ["La scuola si chiama Due Torri.", true, "The school is called Due Torri.", "Scuola Due Torri"],
+            ["Ana si chiama Ana Bianchi.", false, "Ana's name is Ana Bianchi.", "mi chiamo Ana García"]
+          ],
+          fields: [
+            ["Nome", "Ana"],
+            ["Cognome", "García", ["Garcia"]],
+            ["Classe", "A1"],
+            ["Professore", "Paolo Bianchi"]
+          ]
+        }
+      ],
+      reading: {
+        title: "Un messaggio per Emma",
+        text: "Ciao, Emma!\n\nMi chiamo Sara e sono l'amica di Marco. Piacere! Come stai? Io sto molto bene, grazie.\n\nIl professore si chiama Paolo Bianchi. Non è il signor Rossi! La signora Rossi è la professoressa di Luca. Luca è l'amico di Marco e sta bene. E tu, sei l'amica di Giulia? Giulia è molto simpatica.\n\nScusa, come si chiama l'amico di Giulia? È Luigi?\n\nGrazie e a presto!\nSara",
+        en: "Hi, Emma!\n\nMy name is Sara and I am Marco's friend. Nice to meet you! How are you? I'm very well, thanks.\n\nThe teacher's name is Paolo Bianchi. He is not Mr Rossi! Mrs Rossi is Luca's teacher. Luca is Marco's friend and he is well. And you, are you Giulia's friend? Giulia is very nice.\n\nSorry, what is the name of Giulia's friend? Is it Luigi?\n\nThanks and see you soon!\nSara",
+        questions: [
+          { q: "Whose friend is Sara?", options: ["Luigi's", "Luca's", "Marco's"], a: 2 },
+          { q: "How is Sara?", options: ["Not well", "So-so", "Very well"], a: 2 },
+          { q: "What is the teacher's name?", options: ["Mr Rossi", "Paolo Bianchi", "Luigi"], a: 1 },
+          { q: "Who is Mrs Rossi?", options: ["Sara's friend", "Luca's teacher", "Giulia's friend"], a: 1 },
+          { q: "How is Luca?", options: ["Not well", "Well", "So-so"], a: 1 },
+          { q: "What does Sara ask Emma about Giulia?", options: ["How to spell Giulia", "Whether Emma is Giulia's friend", "How Giulia is"], a: 1 }
+        ],
+        tf: [
+          ["Sara è l'amica di Marco.", true, "Sara is Marco's friend.", "sono l'amica di Marco"],
+          ["Giulia non è simpatica.", false, "Giulia is not nice.", "Giulia è molto simpatica"],
+          ["Luca è l'amico di Marco.", true, "Luca is Marco's friend.", "Luca è l'amico di Marco"],
+          ["Il professore è il signor Rossi.", false, "The teacher is Mr Rossi.", "Non è il signor Rossi!"],
+          ["La professoressa di Luca è la signora Rossi.", true, "Luca's teacher is Mrs Rossi.", "La signora Rossi è la professoressa di Luca"],
+          ["Luca sta male.", false, "Luca is not well.", "Luca è l'amico di Marco e sta bene"],
+          ["Giulia è molto simpatica.", true, "Giulia is very nice.", "Giulia è molto simpatica"],
+          ["Il professore si chiama Luigi.", false, "The teacher's name is Luigi.", "Il professore si chiama Paolo Bianchi"]
+        ]
+      },
+      writing: {
+        prompt: "Write a short message to a new classmate. Greet them, say your name, ask their name and how they are, and say goodbye.",
+        words: [20, 40],
+        model: "Ciao! Mi chiamo Tom, piacere! E tu, come ti chiami? Sei l'amico di Marco? Come stai? Io sto molto bene, grazie. Scusa, come si chiama il professore? Grazie e a presto!"
+      },
+      writing2: { kind: "form", realia: 1, prompt: "Complete your own school name badge: name, surname, class and teacher." },
+      speaking: {
+        prompt: "You meet an older person for the first time at a formal event. Introduce yourself politely.",
+        points: ["Greet the person formally", "Say your name", "Say you are pleased to meet them", "Ask their name"],
+        model: "Buonasera, signore! Mi chiamo Emma Walker, piacere. E Lei, come si chiama?"
+      },
+      roleplay: {
+        scenario: "You are at a friend's party in Rome and someone you don't know comes over. Greet them, say your name, ask theirs and ask how they are.",
+        role: "a friendly Italian guest of about your age at a party in Rome",
+        starter: "Ciao! Io sono Chiara. E tu, come ti chiami?"
+      },
+      culture: "Ciao is only for people you would call tu; with strangers and in shops say buongiorno (until mid-afternoon) or buonasera (from about 5 pm). If you are unsure how formal to be, salve is a safe, neutral hello.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [["Come ti chiami?", "Mi chiamo Tom."], ["Come stai?", "Molto bene, grazie."], ["Grazie!", "Prego!"], ["Sei Luca?", "No, non sono Luca."], ["Come si scrive Marco?", "Emme, a, erre, ci, o."]]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [["Scusi, può", "ripetere?"], ["Ciao, a", "presto!"], ["Sto molto", "bene, grazie."], ["Lei è il", "signor Rossi?"], ["Come si", "scrive?"]]
+        },
+        {
+          t: "sort",
+          ask: "Which do you say to a friend (tu) and which to an adult you don't know (Lei)?",
+          bins: ["tu", "Lei"],
+          items: [["Come stai?", 0], ["Come sta?", 1], ["Scusa!", 0], ["Scusi!", 1], ["Come ti chiami?", 0], ["Puoi ripetere?", 0], ["Può ripetere?", 1], ["E Lei?", 1], ["Lei è il signor Bianchi?", 1], ["Sei Luca?", 0]]
+        },
+        {
+          t: "sort",
+          ask: "How is the person?",
+          bins: ["well", "so-so", "not well"],
+          items: [["Sto benissimo.", 0], ["Sto molto bene.", 0], ["Sto bene, grazie.", 0], ["Così così.", 1], ["Sto così così, grazie.", 1], ["Sto male.", 2], ["Sto molto male.", 2]]
+        },
+        {
+          t: "passage",
+          title: "Ciao!",
+          text: "Ciao! ___ Tom e sono nella classe A1. Lui ___ Pablo, l'amico di Ana. E tu, come ___? ___ l'amica di Marco? Come ___? Io sto molto bene. A presto!",
+          gaps: [
+            { a: "Mi chiamo", options: ["Mi chiamo", "Ti chiami", "Si chiama"] },
+            { a: "è", base: "essere" },
+            { a: "ti chiami", options: ["si chiama", "ti chiami", "mi chiamo"] },
+            { a: "Sei", options: ["Sono", "È", "Sei"] },
+            { a: "stai", options: ["stai", "sta", "sto"] }
+          ],
+          en: "Hi! My name is Tom and I'm in class A1. He is Pablo, Ana's friend. And you, what's your name? Are you Marco's friend? How are you? I'm very well. See you soon!"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Scusa, come ti chiami?",
+          a: "Scusi, come si chiama?",
+          also: ["Scusi, Lei come si chiama?"],
+          en: "Excuse me, what is your name? (formal)"
+        },
+        { t: "transform", how: "formal", from: "Come stai?", a: "Come sta?", also: ["Lei come sta?"], en: "How are you? (formal)" },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Sei l'amico di Marco?",
+          a: "È l'amico di Marco?",
+          also: ["Lei è l'amico di Marco?"],
+          en: "Are you Marco's friend? (formal)"
+        },
+        { t: "transform", how: "informal", from: "Scusi, Lei è Tom?", a: "Scusa, sei Tom?", also: ["Scusa, tu sei Tom?"], en: "Excuse me, are you Tom? (informal)" },
+        { t: "transform", how: "informal", from: "Bene, grazie, e Lei?", a: "Bene, grazie, e tu?", en: "Fine, thanks, and you? (informal)" },
+        { t: "transform", how: "informal", from: "Lei come si chiama?", a: "Tu come ti chiami?", also: ["Come ti chiami?"], en: "What is your name? (informal)" },
+        { t: "transform", how: "negative", from: "Sono Giulia.", a: "Non sono Giulia.", also: ["Io non sono Giulia."], en: "I am not Giulia." },
+        { t: "transform", how: "negative", from: "Lui è il professore.", a: "Lui non è il professore.", also: ["Non è il professore."], en: "He is not the teacher." }
+      ]
+    },
+    {
       id: "a1-02",
       title: "Paesi e lingue",
       subtitle: "Countries, nationalities and languages",
@@ -463,7 +919,8 @@ ITALIANO.register({
         { t: "transform", how: "negative", from: "Marco è di Milano.", a: "Marco non è di Milano.", en: "Marco isn't from Milan." },
         { t: "transform", how: "singular", from: "Siete inglesi?", a: "Sei inglese?", also: ["Tu sei inglese?"], en: "Are you English? (informal)" },
         { t: "transform", how: "negative", from: "Abito a Roma.", a: "Non abito a Roma.", also: ["Io non abito a Roma."], en: "I don't live in Rome." },
-        { t: "transform", how: "negative", from: "Sei di Napoli.", a: "Non sei di Napoli.", also: ["Tu non sei di Napoli."], en: "You aren't from Naples. (informal)" }
+        { t: "transform", how: "negative", from: "Sei di Napoli.", a: "Non sei di Napoli.", also: ["Tu non sei di Napoli."], en: "You aren't from Naples. (informal)" },
+        { t: "transform", how: "negative", from: "Siamo di Firenze.", a: "Non siamo di Firenze.", also: ["Noi non siamo di Firenze."], en: "We aren't from Florence." }
       ]
     },
     {
@@ -760,7 +1217,12 @@ ITALIANO.register({
         { q: "Un tramezzino ___ burro, per favore.", a: "senza", options: ["senza", "per", "con"], en: "A sandwich without butter, please.", g: 2 },
         { q: "Scusi, ___ costa il cappuccino?", a: "quanto", options: ["quanto", "quant'è", "prendo"], en: "Excuse me, how much is the cappuccino?", g: 2 },
         { q: "Buongiorno! ___ me un tè caldo, per favore.", a: "Per", options: ["Con", "Senza", "Per"], en: "Good morning! A hot tea for me, please.", g: 2 },
-        { q: "Due cappuccini? ___!", a: "Subito", options: ["Quanto", "Senza", "Subito"], en: "Two cappuccinos? Straight away!", g: 2 }
+        { q: "Due cappuccini? ___!", a: "Subito", options: ["Quanto", "Senza", "Subito"], en: "Two cappuccinos? Straight away!", g: 2 },
+        { q: "Luigi è ___ studente di Bologna.", a: "uno", options: ["una", "un", "uno"], en: "Luigi is a student from Bologna.", g: 1 },
+        { q: "Emma è ___ amica di Paola.", a: "un'", options: ["uno", "un", "un'"], en: "Emma is a friend of Paola's.", g: 1 },
+        { q: "Vorrei ___ acqua naturale e un toast.", a: "un'", options: ["un'", "un", "uno"], en: "I'd like a still water and a toasted sandwich.", g: 1 },
+        { q: "Per Paola ___ cappuccino grande, per favore.", a: "un", options: ["una", "un", "uno"], en: "A large cappuccino for Paola, please.", g: 1 },
+        { q: "Prendo un panino e ___ birra.", a: "una", options: ["una", "un'", "uno"], en: "I'll have a sandwich and a beer.", g: 1 }
       ],
       pratica: {
         title: "Alla cassa",
@@ -818,7 +1280,17 @@ ITALIANO.register({
             ["Toast", "3,50"],
             ["Cioccolata", "2,50"]
           ],
-          en: "Price list\nBar Roma | Euros\nCoffee | 1.10\nCappuccino | 1.50\nTea | 2.00\nCroissant | 1.20\nSandwich | 4.00\nSandwich with beer | 7.00\nGlass of water | 1.00\nFresh orange juice | 3.00\nToasted sandwich | 3.50\nHot chocolate | 2.50"
+          en: "Price list\nBar Roma | Euros\nCoffee | 1.10\nCappuccino | 1.50\nTea | 2.00\nCroissant | 1.20\nSandwich | 4.00\nSandwich with beer | 7.00\nGlass of water | 1.00\nFresh orange juice | 3.00\nToasted sandwich | 3.50\nHot chocolate | 2.50",
+          tf: [
+            ["Il cappuccino costa 1,50 euro.", true, "The cappuccino costs 1.50 euros.", "Cappuccino 1,50"],
+            ["Il tè costa 1,50 euro.", false, "The tea costs 1.50 euros.", "Tè 2,00"],
+            ["Il panino costa 4,00 euro.", true, "The sandwich costs 4.00 euros.", "Panino 4,00"],
+            ["Il panino con birra costa 4,00 euro.", false, "The sandwich with beer costs 4.00 euros.", "Panino con birra 7,00"],
+            ["Un bicchiere d'acqua costa 1,00 euro.", true, "A glass of water costs 1.00 euro.", "Bicchiere d'acqua 1,00"],
+            ["La spremuta d'arancia costa 2,50 euro.", false, "The fresh orange juice costs 2.50 euros.", "Spremuta d'arancia 3,00"],
+            ["Il toast costa 3,50 euro.", true, "The toasted sandwich costs 3.50 euros.", "Toast 3,50"],
+            ["La cioccolata costa 3,50 euro.", false, "The hot chocolate costs 3.50 euros.", "Cioccolata 2,50"]
+          ]
         },
         {
           type: "ticket",
@@ -1984,6 +2456,19 @@ ITALIANO.register({
             ["Emma abita a Londra.", false, "Emma lives in London.", "Abito in via Marconi 24, 40122 Bologna"],
             ["Il numero civico di Emma è 24.", true, "Emma's house number is 24.", "in via Marconi 24"],
             ["Il CAP di Emma è 40121.", false, "Emma's postcode is 40121.", "via Marconi 24, 40122 Bologna"]
+          ],
+          fields: [
+            ["Cognome", "Walker"],
+            ["Nome", "Emma"],
+            ["Data di nascita", "12/03/1995", ["12/3/1995", "12.03.1995", "12-03-1995"]],
+            ["Luogo di nascita", "Londra"],
+            ["Nazionalità", "inglese"],
+            ["Via", "via Marconi", ["Marconi"]],
+            ["Numero civico", "24"],
+            ["CAP", "40122"],
+            ["Città", "Bologna"],
+            ["Cellulare", "333 555 0147", ["3335550147", "333 5550147"]],
+            ["E-mail", "emma.walker@example.com"]
           ]
         },
         {
@@ -2445,7 +2930,14 @@ ITALIANO.register({
           typed: true
         },
         { q: "Mio zio ha i capelli ___.", a: "bianchi", options: ["bianchi", "bianche", "bianci"], en: "My uncle has white hair.", g: 2, base: "bianco", typed: true },
-        { q: "Mia figlia ha i capelli ___.", a: "lunghi", options: ["lunghe", "lunghi", "lungo"], en: "My daughter has long hair.", g: 2, base: "lungo", typed: true }
+        { q: "Mia figlia ha i capelli ___.", a: "lunghi", options: ["lunghe", "lunghi", "lungo"], en: "My daughter has long hair.", g: 2, base: "lungo", typed: true },
+        {
+          q: "Paola e Luigi sono fratelli. ___ padre è ingegnere.",
+          a: "Il loro",
+          options: ["Suo", "Loro", "Il loro"],
+          en: "Paola and Luigi are brother and sister. Their father is an engineer.",
+          g: 1
+        }
       ],
       pratica: {
         title: "Come ti riconosco?",
@@ -2594,7 +3086,10 @@ ITALIANO.register({
         { t: "transform", how: "plural", from: "Mia sorella è simpatica.", a: "Le mie sorelle sono simpatiche.", en: "My sisters are nice." },
         { t: "transform", how: "plural", from: "Mio zio è tedesco.", a: "I miei zii sono tedeschi.", en: "My uncles are German." },
         { t: "transform", how: "singular", from: "Le mie amiche sono tedesche.", a: "La mia amica è tedesca.", en: "My friend is German." },
-        { t: "transform", how: "formal", from: "I tuoi figli sono simpatici.", a: "I Suoi figli sono simpatici.", en: "Your children are nice. (formal)" }
+        { t: "transform", how: "formal", from: "I tuoi figli sono simpatici.", a: "I Suoi figli sono simpatici.", en: "Your children are nice. (formal)" },
+        { t: "transform", how: "singular", from: "I miei nonni sono anziani.", a: "Mio nonno è anziano.", en: "My grandfather is elderly." },
+        { t: "transform", how: "plural", from: "Tua figlia è alta.", a: "Le tue figlie sono alte.", en: "Your daughters are tall." },
+        { t: "transform", how: "formal", from: "Tua madre è italiana?", a: "Sua madre è italiana?", en: "Is your mother Italian? (formal)" }
       ]
     },
     {
@@ -3477,9 +3972,225 @@ ITALIANO.register({
           ["Giulia", "Domenica c'è un film italiano. Vieni con noi?", "On Sunday there's an Italian film. Are you coming with us?"],
           ["Tom", "Sì, certo! Grazie, Giulia.", "Yes, of course! Thanks, Giulia."]
         ],
-        questions: []
+        questions: [
+          { q: "What is Tom doing on Saturday?", options: ["He's going to the gym", "He's playing football with friends", "He's reading a book"], a: 1 },
+          { q: "Does Giulia like football?", options: ["Yes, a lot", "No, not at all", "Only on TV"], a: 1 },
+          { q: "Where is Giulia going on Saturday?", options: ["To the gym", "To the cinema", "To the seaside"], a: 0 },
+          { q: "What does Tom like doing?", options: ["Dancing", "Going to the gym", "Reading and watching television"], a: 2 },
+          { q: "What does Giulia prefer to watching television?", options: ["Reading", "Going out", "Playing football"], a: 1 },
+          { q: "What does Tom say he is doing on Sunday?", options: ["Reading a book at home", "Playing football", "Going to the gym"], a: 0 }
+        ],
+        order: [[0, 4]]
       },
-      drills: [],
+      drills: [
+        { q: "Mi ___ i dolci.", a: "piacciono", options: ["piacciono", "piace", "piaci"], en: "I like desserts.", g: 0, base: "piacere", typed: true },
+        { q: "Non mi ___ le verdure.", a: "piacciono", options: ["piacciono", "piace", "piaccio"], en: "I don't like vegetables.", g: 0, base: "piacere", typed: true },
+        { q: "Signore, ___ piace il tè?", a: "Le", options: ["mi", "ti", "Le"], en: "Sir, do you like tea? (formal)", g: 0 },
+        { q: "Marco, ___ piace il latte?", a: "ti", options: ["tu", "ti", "mi"], en: "Marco, do you like milk? (informal)", g: 0 },
+        {
+          q: "Mi ___ il pane con il formaggio.",
+          a: "piace",
+          options: ["piace", "piaci", "piacciono"],
+          en: "I like bread with cheese.",
+          g: 0,
+          base: "piacere",
+          typed: true
+        },
+        {
+          q: "Ti ___ i cani e i gatti?",
+          a: "piacciono",
+          options: ["piacciono", "piace", "piaci"],
+          en: "Do you like dogs and cats? (informal)",
+          g: 0,
+          base: "piacere",
+          typed: true
+        },
+        {
+          q: "Non mi ___ studiare la sera.",
+          a: "piace",
+          options: ["piace", "piacciono", "piaccio"],
+          en: "I don't like studying in the evening.",
+          g: 0,
+          base: "piacere",
+          typed: true
+        },
+        { q: "Paolo ama lo sport: ___ piace molto il tennis.", a: "gli", options: ["ci", "gli", "le"], en: "Paolo loves sport: he likes tennis a lot.", g: 0 },
+        {
+          q: "Sara fa molto sport: ___ piace tanto la corsa.",
+          a: "le",
+          options: ["vi", "le", "gli"],
+          en: "Sara does a lot of sport: she likes running so much.",
+          g: 0
+        },
+        { q: "Io e Marco amiamo la musica: ___ piacciono i concerti.", a: "ci", options: ["vi", "gli", "ci"], en: "Marco and I love music: we like concerts.", g: 0 },
+        { q: "Ragazzi, ___ piace lo spettacolo?", a: "vi", options: ["vi", "ti", "ci"], en: "Guys, do you (plural) like the show?", g: 0 },
+        {
+          q: "Signora, Le ___ le mostre?",
+          a: "piacciono",
+          options: ["piace", "piacciono", "piaccio"],
+          en: "Madam, do you like exhibitions? (formal)",
+          g: 0,
+          base: "piacere",
+          typed: true
+        },
+        { q: "A Giulia ___ ballare.", a: "piace", options: ["piaci", "piacciono", "piace"], en: "Giulia likes dancing.", g: 0, base: "piacere", typed: true },
+        {
+          q: "A Tom non ___ i film lunghi.",
+          a: "piacciono",
+          options: ["piace", "piacciono", "piacete"],
+          en: "Tom doesn't like long films.",
+          g: 0,
+          base: "piacere",
+          typed: true
+        },
+        {
+          q: "I miei genitori amano il mare: ___ piace nuotare.",
+          a: "gli",
+          options: ["gli", "ci", "mi"],
+          en: "My parents love the seaside: they like swimming.",
+          g: 0
+        },
+        { q: "A ___ piace il nuoto, a lui no.", a: "me", options: ["me", "mi", "io"], en: "I like swimming, he doesn't.", g: 1 },
+        { q: "Mi piace il cinema. E a ___, Paola?", a: "te", options: ["te", "ti", "tu"], en: "I like the cinema. And you, Paola? (informal)", g: 1 },
+        { q: "Marco odia la televisione: a ___ piacciono i libri.", a: "lui", options: ["lui", "gli", "lei"], en: "Marco hates television: he likes books.", g: 1 },
+        {
+          q: "Elena non balla: a ___ non piacciono le discoteche.",
+          a: "lei",
+          options: ["lei", "le", "lui"],
+          en: "Elena doesn't dance: she doesn't like nightclubs.",
+          g: 1
+        },
+        { q: "Vado al cinema stasera. Vieni con ___?", a: "me", options: ["io", "mi", "me"], en: "I'm going to the cinema tonight. Are you coming with me?", g: 1 },
+        { q: "Sara va in palestra e io vado con ___.", a: "lei", options: ["le", "lui", "lei"], en: "Sara is going to the gym and I'm going with her.", g: 1 },
+        { q: "Tom gioca a tennis: io gioco con ___.", a: "lui", options: ["lei", "lui", "gli"], en: "Tom plays tennis: I play with him.", g: 1 },
+        { q: "Paola, domani gioco a tennis con ___.", a: "te", options: ["tu", "te", "ti"], en: "Paola, tomorrow I'm playing tennis with you. (informal)", g: 1 },
+        {
+          q: "Ti piace il calcio? - A me ___, preferisco il tennis.",
+          a: "no",
+          options: ["no", "anche", "sì"],
+          en: "Do you like football? - I don't, I prefer tennis.",
+          g: 1
+        },
+        {
+          q: "Non mi piace la corsa. - A me ___, è il mio sport preferito.",
+          a: "sì",
+          options: ["no", "sì", "neanche"],
+          en: "I don't like running. - I do, it's my favourite sport.",
+          g: 1
+        },
+        { q: "Io ___ in palestra il martedì.", a: "vado", options: ["vai", "vado", "va"], en: "I go to the gym on Tuesdays.", g: 2, base: "andare", typed: true },
+        {
+          q: "Dove ___ domani, Carla?",
+          a: "vai",
+          options: ["va", "vai", "vado"],
+          en: "Where are you going tomorrow, Carla? (informal)",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Mia sorella ___ al mare con il marito.",
+          a: "va",
+          options: ["vanno", "va", "vai"],
+          en: "My sister is going to the seaside with her husband.",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Stasera io e Paola ___ a teatro.",
+          a: "andiamo",
+          options: ["andate", "andiamo", "vanno"],
+          en: "Tonight Paola and I are going to the theatre.",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Voi dove ___ sabato?",
+          a: "andate",
+          options: ["vanno", "andiamo", "andate"],
+          en: "Where are you (plural) going on Saturday?",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Laura e Silvia ___ al ristorante domani.",
+          a: "vanno",
+          options: ["va", "andate", "vanno"],
+          en: "Laura and Silvia are going to the restaurant tomorrow.",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Il sabato ___ con gli amici.",
+          a: "esco",
+          options: ["esce", "esci", "esco"],
+          en: "On Saturdays I go out with my friends.",
+          g: 2,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Tu ___ domani con Marco?",
+          a: "esci",
+          options: ["esci", "esco", "esce"],
+          en: "Are you going out with Marco tomorrow?",
+          g: 2,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Mio padre non ___ la sera: guarda la televisione.",
+          a: "esce",
+          options: ["esce", "escono", "esci"],
+          en: "My father doesn't go out in the evening: he watches television.",
+          g: 2,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Domenica noi ___ con Carla e Tom.",
+          a: "usciamo",
+          options: ["uscite", "escono", "usciamo"],
+          en: "On Sunday we're going out with Carla and Tom.",
+          g: 2,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ stasera?",
+          a: "uscite",
+          options: ["escono", "usciamo", "uscite"],
+          en: "Guys, are you (plural) going out tonight?",
+          g: 2,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Il fine settimana Pablo e Ana ___ con gli amici.",
+          a: "escono",
+          options: ["uscite", "esce", "escono"],
+          en: "At the weekend Pablo and Ana go out with their friends.",
+          g: 2,
+          base: "uscire",
+          typed: true
+        },
+        { q: "Sabato Tom va ___ Bologna.", a: "a", options: ["a", "in", "al"], en: "On Saturday Tom is going to Bologna.", g: 2 },
+        { q: "I miei nonni vanno ___ Francia.", a: "in", options: ["in", "al", "a"], en: "My grandparents are going to France.", g: 2 },
+        { q: "Domenica Giulia va ___ cinema con Ana.", a: "al", options: ["in", "a", "al"], en: "On Sunday Giulia is going to the cinema with Ana.", g: 2 },
+        { q: "Oggi mia madre va ___ palestra.", a: "in", options: ["al", "a", "in"], en: "Today my mother is going to the gym.", g: 2 },
+        { q: "Paola, il libro è per ___.", a: "te", options: ["te", "tu", "ti"], en: "Paola, the book is for you. (informal)", g: 1 },
+        {
+          q: "Domani andiamo al mare. Vieni con ___?",
+          a: "noi",
+          options: ["noi", "nostro", "ci"],
+          en: "Tomorrow we're going to the seaside. Are you coming with us?",
+          g: 1
+        }
+      ],
       pratica: {
         title: "L'iscrizione in palestra",
         setting: "The desk of the Palestra Energia: Tom wants to sign up for a course.",
@@ -3506,7 +4217,18 @@ ITALIANO.register({
           ["Asking someone formally what they like", "Le piace lo yoga?", "Do you like yoga?"],
           ["Saying you prefer another day", "Lunedì no, preferisco giovedì.", "Not Monday, I prefer Thursday."],
           ["Asking for the form", "Mi dà il modulo, per favore?", "Can you give me the form, please?"]
-        ]
+        ],
+        tf: [
+          ["A Tom piace molto il nuoto.", true, "Tom likes swimming a lot.", 3],
+          ["Tom fa l'iscrizione a un corso di yoga.", false, "Tom is signing up for a yoga course.", 3],
+          ["Il corso di nuoto è martedì e giovedì.", true, "The swimming course is on Tuesday and Thursday.", 4],
+          ["Il corso di nuoto è il lunedì.", false, "The swimming course is on Mondays.", 4],
+          ["Tom preferisce giovedì.", true, "Tom prefers Thursday.", 5],
+          ["Il cognome di Tom è Harrison.", false, "Tom's surname is Harrison.", 7],
+          ["Otto lezioni costano 40 euro.", true, "Eight lessons cost 40 euros.", 6],
+          ["Per giovedì Tom prende il passaporto.", false, "For Thursday Tom takes his passport.", 8]
+        ],
+        order: [[3, 7]]
       },
       realia: [
         {
@@ -3520,26 +4242,85 @@ ITALIANO.register({
             ["Nuoto", "martedì e giovedì", "20:00", "Piscina"],
             ["Ginnastica per bambini", "sabato", "11:00", "Sala 1"]
           ],
-          en: "Palestra Energia: the courses\nCourse | Days | Time | Room\nYoga | Monday and Thursday | 18:30 | Room 1\nExercises | Tuesday and Friday | 19:00 | Room 2\nGentle exercises | Wednesday | 10:00 | Room 2\nSwimming | Tuesday and Thursday | 20:00 | Pool\nExercises for children | Saturday | 11:00 | Room 1"
+          en: "Palestra Energia: the courses\nCourse | Days | Time | Room\nYoga | Monday and Thursday | 18:30 | Room 1\nExercises | Tuesday and Friday | 19:00 | Room 2\nGentle exercises | Wednesday | 10:00 | Room 2\nSwimming | Tuesday and Thursday | 20:00 | Pool\nExercises for children | Saturday | 11:00 | Room 1",
+          tf: [
+            ["Il corso di yoga è il lunedì e il giovedì.", true, "The yoga course is on Mondays and Thursdays.", "Yoga lunedì e giovedì 18:30 Sala 1"],
+            ["Il corso di yoga è alle 19:00.", false, "The yoga course is at 19:00.", "Yoga lunedì e giovedì 18:30 Sala 1"],
+            ["La ginnastica è il martedì e il venerdì.", true, "Exercises are on Tuesdays and Fridays.", "Ginnastica martedì e venerdì 19:00 Sala 2"],
+            ["Il corso di yoga è in Sala 2.", false, "The yoga course is in Room 2.", "Yoga lunedì e giovedì 18:30 Sala 1"],
+            ["La ginnastica dolce è alle 10:00.", true, "Gentle exercises are at 10:00.", "Ginnastica dolce mercoledì 10:00 Sala 2"],
+            ["La ginnastica dolce è il sabato.", false, "Gentle exercises are on Saturdays.", "Ginnastica dolce mercoledì 10:00 Sala 2"],
+            ["Il mercoledì c'è un corso di ginnastica.", true, "On Wednesdays there is an exercise course.", "Ginnastica dolce mercoledì 10:00 Sala 2"],
+            ["Il corso di nuoto è il lunedì.", false, "The swimming course is on Mondays.", "Nuoto martedì e giovedì 20:00 Piscina"]
+          ]
         },
         {
           type: "form",
           title: "Palestra Energia: modulo di iscrizione",
           source: "Mi chiamo Tom Harris. La mia data di nascita è 23/09/2000 e il mio luogo di nascita è Boston. Abito in via Irnerio 15, 40126 Bologna. Il mio cellulare è 347 555 0119 e la mia e-mail è tom.harris@example.com. Mi piace nuotare: vorrei fare il corso di nuoto.",
-          en: "My name is Tom Harris. My date of birth is 23/09/2000 and my place of birth is Boston. I live at via Irnerio 15, 40126 Bologna. My mobile is 347 555 0119 and my e-mail is tom.harris@example.com. I like swimming: I'd like to do the swimming course."
+          en: "My name is Tom Harris. My date of birth is 23/09/2000 and my place of birth is Boston. I live at via Irnerio 15, 40126 Bologna. My mobile is 347 555 0119 and my e-mail is tom.harris@example.com. I like swimming: I'd like to do the swimming course.",
+          tf: [
+            ["Il luogo di nascita di Tom è Boston.", true, "Tom's place of birth is Boston.", "il mio luogo di nascita è Boston"],
+            ["Il nome di Tom è Harris.", false, "Tom's first name is Harris.", "Mi chiamo Tom Harris"],
+            ["La data di nascita di Tom è 23/09/2000.", true, "Tom's date of birth is 23/09/2000.", "La mia data di nascita è 23/09/2000"],
+            ["Tom abita a Boston.", false, "Tom lives in Boston.", "Abito in via Irnerio 15, 40126 Bologna"],
+            ["Tom abita in via Irnerio.", true, "Tom lives in via Irnerio.", "Abito in via Irnerio 15"],
+            ["Il numero civico di Tom è 50.", false, "Tom's house number is 50.", "via Irnerio 15"],
+            ["Il CAP di Tom è 40126.", true, "Tom's postcode is 40126.", "via Irnerio 15, 40126 Bologna"],
+            ["Tom non ha un'e-mail.", false, "Tom doesn't have an e-mail.", "la mia e-mail è tom.harris@example.com"]
+          ],
+          fields: [
+            ["Nome", "Tom"],
+            ["Cognome", "Harris"],
+            ["Data di nascita", "23/09/2000", ["23/9/2000"]],
+            ["Luogo di nascita", "Boston"],
+            ["Indirizzo", "via Irnerio 15"],
+            ["CAP", "40126"],
+            ["Città", "Bologna"],
+            ["Cellulare", "347 555 0119", ["3475550119"]],
+            ["E-mail", "tom.harris@example.com"],
+            ["Corso", "nuoto", ["corso di nuoto"]]
+          ]
         },
         {
           type: "notice",
           title: "Concerto",
           lines: ["CONCERTO DI MUSICA ITALIANA", "Suonano i musicisti dell'Università di Bologna.", "Sabato, 21:00", "Piazza Maggiore", "Ingresso libero", "Vi piace la musica? Vi aspettiamo!"],
-          en: "Concert\nCONCERT OF ITALIAN MUSIC\nMusicians from the University of Bologna are playing.\nSaturday, 21:00\nPiazza Maggiore\nFree entry\nDo you like music? We look forward to seeing you!"
+          en: "Concert\nCONCERT OF ITALIAN MUSIC\nMusicians from the University of Bologna are playing.\nSaturday, 21:00\nPiazza Maggiore\nFree entry\nDo you like music? We look forward to seeing you!",
+          tf: [
+            ["Il concerto è di musica italiana.", true, "The concert is of Italian music.", "CONCERTO DI MUSICA ITALIANA"],
+            ["Il concerto è di musica americana.", false, "The concert is of American music.", "CONCERTO DI MUSICA ITALIANA"],
+            ["I musicisti sono dell'Università di Bologna.", true, "The musicians are from the University of Bologna.", "Suonano i musicisti dell'Università di Bologna."],
+            ["I musicisti sono dell'Università di Roma.", false, "The musicians are from the University of Rome.", "Suonano i musicisti dell'Università di Bologna."],
+            ["Il concerto è alle 21:00.", true, "The concert is at 21:00.", "Sabato, 21:00"],
+            ["Il concerto è domenica.", false, "The concert is on Sunday.", "Sabato, 21:00"],
+            ["Il concerto è in Piazza Maggiore.", true, "The concert is in Piazza Maggiore.", "Piazza Maggiore"],
+            ["Il concerto è alle 12:00.", false, "The concert is at 12:00.", "Sabato, 21:00"]
+          ]
         }
       ],
       reading: {
         title: "Vieni con noi?",
         text: "Ciao Pablo!\n\nOggi è sabato e non lavoro. Gioco a calcio con gli amici: mi piace tanto il calcio! Stasera, invece, vado al cinema con Giulia. A lei piacciono i film italiani, e anche a me.\n\nDomani, domenica, non esco. Leggo un libro, ascolto musica e faccio una passeggiata in centro. La televisione non mi piace per niente: preferisco i libri.\n\nE tu, che cosa fai stasera? Ti piace il cinema? Vieni con noi?\n\nA presto,\nTom",
         en: "Hi Pablo!\n\nToday is Saturday and I'm not working. I'm playing football with my friends: I like football so much! This evening, on the other hand, I'm going to the cinema with Giulia. She likes Italian films, and so do I.\n\nTomorrow, Sunday, I'm not going out. I'm reading a book, listening to music and going for a walk in the centre. I don't like television at all: I prefer books.\n\nAnd you, what are you doing this evening? Do you like the cinema? Are you coming with us?\n\nSee you soon,\nTom",
-        questions: []
+        questions: [
+          { q: "What day is it when Tom writes?", options: ["Sunday", "Saturday", "Monday"], a: 1 },
+          { q: "What does Tom play with his friends?", options: ["Tennis", "Football", "Nothing, he doesn't play"], a: 1 },
+          { q: "Who is Tom going to the cinema with this evening?", options: ["Giulia", "His friends from football", "Pablo"], a: 0 },
+          { q: "What does Giulia like?", options: ["Television", "Football", "Italian films"], a: 2 },
+          { q: "Where does Tom go for a walk on Sunday?", options: ["At the seaside", "To the gym", "In the centre"], a: 2 },
+          { q: "What else does Tom do on Sunday besides reading?", options: ["He cooks", "He listens to music", "He plays tennis"], a: 1 }
+        ],
+        tf: [
+          ["Oggi Tom non lavora.", true, "Today Tom isn't working.", "Oggi è sabato e non lavoro"],
+          ["Oggi è domenica.", false, "Today is Sunday.", "Oggi è sabato e non lavoro"],
+          ["A Tom piace tanto il calcio.", true, "Tom likes football so much.", "mi piace tanto il calcio"],
+          ["Tom gioca a calcio con Giulia.", false, "Tom plays football with Giulia.", "Gioco a calcio con gli amici"],
+          ["Stasera Tom va al cinema con Giulia.", true, "This evening Tom is going to the cinema with Giulia.", "vado al cinema con Giulia"],
+          ["Stasera Tom va a teatro.", false, "This evening Tom is going to the theatre.", "Stasera, invece, vado al cinema"],
+          ["A Giulia piacciono i film italiani.", true, "Giulia likes Italian films.", "A lei piacciono i film italiani"],
+          ["Domenica Tom esce con gli amici.", false, "On Sunday Tom is going out with his friends.", "Domani, domenica, non esco"]
+        ]
       },
       writing: {
         prompt: "Write a short message to a new Italian friend about your free time. Say what you like doing, where you go and who with, and ask what they do.",
@@ -3557,7 +4338,626 @@ ITALIANO.register({
         role: "a sporty, sociable Italian friend who likes making plans",
         starter: "Ciao! Che cosa ti piace fare nel fine settimana?"
       },
-      culture: "In many Italian towns people of all ages go out for la passeggiata, a slow early-evening stroll through the centre to see friends and be seen. And when Italians say calcio they mean football (soccer), the national passion."
+      culture: "In many Italian towns people of all ages go out for la passeggiata, a slow early-evening stroll through the centre to see friends and be seen. And when Italians say calcio they mean football (soccer), the national passion.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Dove vai stasera?", "Al cinema."],
+            ["Con chi esci sabato?", "Con Pablo e Ana."],
+            ["Qual è il tuo sport preferito?", "Il nuoto."],
+            ["Quanto costa il corso?", "Quaranta euro."],
+            ["Ti piace il calcio?", "No, per niente."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "opposites",
+          pairs: [["amare", "odiare"], ["interessante", "noioso"], ["anche a me", "neanche a me"], ["facile", "difficile"], ["grande", "piccolo"]]
+        },
+        {
+          t: "sort",
+          ask: "Mi piace or mi piacciono?",
+          bins: ["mi piace", "mi piacciono"],
+          items: [["il calcio", 0], ["i film", 1], ["ballare", 0], ["le mostre", 1], ["la musica", 0], ["i concerti", 1], ["nuotare", 0], ["gli spettacoli", 1]]
+        },
+        {
+          t: "sort",
+          ask: "You agree. Which answer?",
+          bins: ["Anche a me.", "Neanche a me."],
+          items: [["Mi piace nuotare.", 0], ["Non mi piacciono le discoteche.", 1], ["Mi piacciono i concerti.", 0], ["Non mi piace la corsa.", 1], ["Mi piace tanto il cinema.", 0], ["Lo yoga non mi piace per niente.", 1]]
+        },
+        {
+          t: "passage",
+          title: "Il tempo libero di Sara",
+          text: "A Sara ___ molto lo sport. Il lunedì ___ in palestra e il sabato gioca a tennis con suo fratello. Il fine settimana ___ con le amiche: vanno ___ cinema. A Sara non ___ i film noiosi.",
+          gaps: [
+            { a: "piace", options: ["piace", "piacciono", "piaci"] },
+            { a: "va", base: "andare" },
+            { a: "esce", base: "uscire" },
+            { a: "al", options: ["al", "a", "in"] },
+            { a: "piacciono", options: ["piacciono", "piace", "piaccio"] }
+          ],
+          en: "Sara likes sport a lot. On Mondays she goes to the gym and on Saturdays she plays tennis with her brother. At the weekend she goes out with her friends: they go to the cinema. Sara doesn't like boring films."
+        },
+        { t: "transform", how: "plural", from: "Vado al mare.", a: "Andiamo al mare.", en: "We're going to the seaside.", also: ["Noi andiamo al mare."] },
+        { t: "transform", how: "plural", from: "Esci stasera?", a: "Uscite stasera?", en: "Are you (plural) going out tonight?", also: ["Voi uscite stasera?"] },
+        { t: "transform", how: "singular", from: "I ragazzi vanno in palestra.", a: "Il ragazzo va in palestra.", en: "The boy goes to the gym." },
+        {
+          t: "transform",
+          how: "singular",
+          from: "Uscite con Marco?",
+          a: "Esci con Marco?",
+          en: "Are you going out with Marco? (informal)",
+          also: ["Tu esci con Marco?"]
+        },
+        { t: "transform", how: "negative", from: "Mi piacciono i film lunghi.", a: "Non mi piacciono i film lunghi.", en: "I don't like long films." },
+        { t: "transform", how: "formal", from: "Ti piace ballare?", a: "Le piace ballare?", en: "Do you like dancing? (formal)", also: ["A Lei piace ballare?"] },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Lei dove va stasera?",
+          a: "Tu dove vai stasera?",
+          en: "Where are you going tonight? (informal)",
+          also: ["Dove vai stasera?", "Dove vai tu stasera?"]
+        },
+        { t: "transform", how: "negative", from: "A Paola piace nuotare.", a: "A Paola non piace nuotare.", en: "Paola doesn't like swimming." }
+      ]
+    },
+    {
+      id: "a1-09",
+      title: "Dalla mattina alla sera",
+      subtitle: "Daily routine, times and how often",
+      goals: ["Describe your day from morning to evening", "Say at what time and from when to when", "Say how often you do things", "Put actions in order", "Make an appointment by phone"],
+      fields: [
+        { en: "daily actions", from: 0, to: 17 },
+        { en: "times of day", from: 18, to: 30 },
+        { en: "order and frequency", from: 31, to: 44 }
+      ],
+      vocab: [
+        ["tornare", "to return, to go back", "Torno a casa alle sei.", "I go back home at six."],
+        ["cominciare", "to begin, to start", "Comincio alle nove.", "I start at nine."],
+        ["pranzare", "to have lunch", "Pranzo all'una.", "I have lunch at one."],
+        ["cenare", "to have dinner", "Ceniamo alle otto.", "We have dinner at eight."],
+        ["aprire", "to open", "Il ristorante apre alle sette.", "The restaurant opens at seven."],
+        ["svegliarsi", "to wake up", "Mi sveglio alle sette ogni giorno.", "I wake up at seven every day."],
+        ["alzarsi", "to get up", "Ti alzi subito o resti a letto?", "Do you get up straight away or stay in bed?"],
+        ["lavarsi", "to wash (oneself)", "Mi lavo le mani prima di mangiare.", "I wash my hands before eating."],
+        ["vestirsi", "to get dressed", "I bambini si vestono da soli.", "The children get dressed by themselves."],
+        ["farsi la doccia", "to take a shower", "Mi faccio la doccia la sera.", "I take a shower in the evening."],
+        ["addormentarsi", "to fall asleep", "I bambini si addormentano alle nove.", "The children fall asleep at nine."],
+        ["chiudere", "to close", "La palestra chiude alle dieci.", "The gym closes at ten."],
+        ["andare a letto", "to go to bed", "Stasera vado a letto presto.", "Tonight I'm going to bed early."],
+        ["i compiti", "homework", "Il pomeriggio faccio i compiti di italiano.", "In the afternoon I do my Italian homework."],
+        ["prepararsi", "to get ready", "Mi preparo in dieci minuti.", "I get ready in ten minutes."],
+        ["arrabbiarsi", "to get angry", "Perché ti arrabbi?", "Why are you getting angry?"],
+        ["rilassarsi", "to relax", "La sera mi rilasso con un libro.", "In the evening I relax with a book."],
+        ["pettinarsi", "to comb one's hair", "Mi pettino dopo la doccia.", "I comb my hair after the shower."],
+        ["la mattina", "morning", "La mattina lavoro.", "In the morning I work."],
+        ["il pomeriggio", "afternoon", "Il pomeriggio studio.", "In the afternoon I study."],
+        ["la sera", "evening", "La sera ceniamo a casa.", "In the evening we have dinner at home."],
+        ["l'ora", "hour; time", "Che ora è?", "What time is it?"],
+        ["presto", "early", "La mattina comincio presto.", "In the morning I start early."],
+        ["tardi", "late", "Torno a casa tardi.", "I get home late."],
+        ["il giorno", "day", "La settimana ha sette giorni.", "The week has seven days."],
+        ["la settimana", "week", "La settimana comincia il lunedì.", "The week starts on Monday."],
+        ["la notte", "night", "Sara lavora di notte in ospedale.", "Sara works at night at the hospital."],
+        ["il minuto", "minute", "La lezione comincia tra cinque minuti.", "The lesson starts in five minutes."],
+        ["l'appuntamento", "appointment, date", "Domani ho un appuntamento dal dentista.", "Tomorrow I have an appointment at the dentist's."],
+        ["la giornata", "day (the whole day)", "La mia giornata comincia presto.", "My day starts early."],
+        ["il momento", "moment", "Scusi, ha un momento?", "Excuse me, do you have a moment?"],
+        ["poi", "then, afterwards", "Ceno e poi guardo la TV.", "I have dinner and then I watch TV."],
+        ["dopo", "after, past", "Dopo il lavoro vado in palestra.", "After work I go to the gym."],
+        ["qualche volta", "sometimes", "Qualche volta lavoro anche il sabato.", "Sometimes I work on Saturdays too."],
+        ["di solito", "usually", "Di solito faccio colazione al bar.", "I usually have breakfast at the café."],
+        ["prima", "first, before", "Prima studio, poi esco con gli amici.", "First I study, then I go out with friends."],
+        ["durante", "during", "Durante la lezione non parlo inglese.", "During the lesson I don't speak English."],
+        ["sempre", "always", "Marco ascolta sempre la musica.", "Marco always listens to music."],
+        ["spesso", "often", "Sara nuota spesso la sera.", "Sara often swims in the evening."],
+        ["mai", "never", "Tom non cena mai presto.", "Tom never has dinner early."],
+        ["una volta al giorno", "once a day", "Bevo un caffè una volta al giorno.", "I drink a coffee once a day."],
+        ["raramente", "rarely", "Mangio raramente la carne.", "I rarely eat meat."],
+        ["ogni tanto", "now and then", "Ogni tanto pranzo al bar con un collega.", "Now and then I have lunch at the café with a colleague."],
+        ["infine", "finally", "Prima mi lavo, poi mi vesto e infine faccio colazione.", "First I wash, then I get dressed and finally I have breakfast."],
+        ["ogni giorno", "every day", "Studio italiano ogni giorno.", "I study Italian every day."]
+      ],
+      grammar: [
+        {
+          h: "Reflexive verbs: svegliarsi, alzarsi",
+          table: [
+            ["io", "mi sveglio", "mi alzo"],
+            ["tu", "ti svegli", "ti alzi"],
+            ["lui / lei / Lei", "si sveglia", "si alza"],
+            ["noi", "ci svegliamo", "ci alziamo"],
+            ["voi", "vi svegliate", "vi alzate"],
+            ["loro", "si svegliano", "si alzano"]
+          ],
+          tcols: "sii",
+          verb: ["svegliarsi", "alzarsi"],
+          body: "Some verbs describe something you do to yourself. Their infinitive ends in **-si**: **svegliarsi** (to wake up), **alzarsi** (to get up), **lavarsi** (to wash). You already know one of them: **mi chiamo** (literally *I call myself*).\n\nConjugate the verb as usual and put the matching pronoun **mi, ti, si, ci, vi, si** before it: **mi alzo**, **ti alzi**, **si alza**. Verbs in -ere and -ire work the same way: **vestirsi** gives **mi vesto, ti vesti, si veste**.\n\nIn a negative sentence **non** goes before the pronoun: **Non mi sveglio presto.** **Lei** (formal you) takes the same form as **lui** and **lei**: **A che ora si alza?**",
+          examples: [
+            ["Emma si sveglia alle sette.", "Emma wakes up at seven."],
+            ["A che ora ti alzi domani?", "What time are you getting up tomorrow?"],
+            ["Oggi non mi alzo presto.", "Today I'm not getting up early."],
+            ["Ci vestiamo e usciamo.", "We get dressed and go out."]
+          ]
+        },
+        {
+          h: "At what time? Parts of the day",
+          table: [
+            ["A che ora?", "at what time?", "A che ora cominci?"],
+            ["alle + hour", "at", "Comincio alle nove."],
+            ["all'una, a mezzogiorno, a mezzanotte", "at one, at noon, at midnight", "Pranzo all'una."],
+            ["dalle ... alle ...", "from ... to ...", "Lavoro dalle nove alle sei."],
+            ["dal lunedì al venerdì", "from Monday to Friday", "Lo studio è aperto dal lunedì al venerdì."],
+            ["verso le ...", "at about", "Torno verso le sette."],
+            ["la mattina, il pomeriggio, la sera", "in the morning, afternoon, evening", "La sera guardo la TV."]
+          ],
+          tcols: "iei",
+          body: "Ask **A che ora?** to find out when something happens. Answer with **alle** + the hour, because hours are plural: **alle otto**, **alle nove e mezza**. One o'clock, noon and midnight are singular: **all'una**, **a mezzogiorno**, **a mezzanotte**.\n\nFor a stretch of time say **dalle ... alle ...**: **dalle nove alle sei**. Learn **dal lunedì al venerdì** as a ready-made phrase in the same way. For an approximate time put **verso** in front: **verso le sette**, **verso l'una**.\n\nFor something you do regularly at a part of the day, use **la mattina**, **il pomeriggio** or **la sera** with no preposition: **La mattina lavoro.** Telling the time itself is practised in Le basi.",
+          examples: [
+            ["A che ora comincia la lezione? Alle due e mezza.", "What time does the lesson start? At half past two."],
+            ["Giulia lavora dalle nove alle sei.", "Giulia works from nine to six."],
+            ["La sera esco verso le otto.", "In the evening I go out at about eight."]
+          ]
+        },
+        {
+          h: "How often, and in what order",
+          table: [
+            ["sempre", "always", "Faccio sempre colazione a casa."],
+            ["di solito", "usually", "Di solito pranzo all'una."],
+            ["spesso", "often", "Vado spesso in palestra."],
+            ["qualche volta, ogni tanto", "sometimes, now and then", "Qualche volta ceno tardi."],
+            ["raramente", "rarely", "Vado raramente al cinema."],
+            ["non ... mai", "never", "Non mi alzo mai presto."],
+            ["ogni giorno, tutti i giorni", "every day", "Lavoro tutti i giorni."],
+            ["una volta alla settimana", "once a week", "Gioco a calcio una volta alla settimana."],
+            ["prima, poi, dopo", "first, then, afterwards", "Prima ceno, poi leggo. Dopo cena esco."]
+          ],
+          tcols: "iei",
+          body: "**Sempre**, **spesso** and **mai** usually come right after the verb: **Vado spesso in palestra.** For *never* Italian puts **non ... mai** around the verb: **Non ceno mai tardi.** Longer expressions such as **di solito**, **qualche volta**, **ogni tanto**, **raramente**, **ogni giorno**, **tutti i giorni** and **una volta alla settimana** usually open or close the sentence.\n\n**Ogni** is followed by a singular noun and never changes: **ogni giorno**, **ogni settimana**. **Tutti i** and **tutte le** take a plural: **tutti i giorni**, **tutte le sere**. To say how many times, use **volta / volte**: **una volta alla settimana**, **due volte al mese**.\n\n**Prima**, **poi** and **dopo** put actions in order: **Prima studio, poi esco.** To say before or after something, use **prima di** + noun (**prima di cena**) and **dopo** + noun or article + noun (**dopo cena**, **dopo il lavoro**).",
+          examples: [
+            ["Di solito Giulia va in palestra dopo il lavoro.", "Giulia usually goes to the gym after work."],
+            ["Emma non guarda mai la televisione la mattina.", "Emma never watches television in the morning."],
+            ["Prima mi faccio la doccia, poi faccio colazione. Dopo colazione vado al lavoro.", "First I take a shower, then I have breakfast. After breakfast I go to work."]
+          ]
+        }
+      ],
+      phrases: [
+        ["A che ora ti svegli la mattina?", "What time do you wake up in the morning?"],
+        ["Mi alzo presto tutti i giorni.", "I get up early every day."],
+        ["Faccio colazione alle sette e mezza.", "I have breakfast at half past seven."],
+        ["Comincio a lavorare alle nove.", "I start work at nine."],
+        ["Lavoro dalle nove alle cinque.", "I work from nine to five."],
+        ["Pranzo verso l'una.", "I have lunch at about one."],
+        ["Torno a casa la sera tardi.", "I get home late in the evening."],
+        ["Prima ceno, poi guardo un film.", "First I have dinner, then I watch a film."],
+        ["Dopo cena mi rilasso un po'.", "After dinner I relax a little."],
+        ["Di solito vado a letto a mezzanotte.", "I usually go to bed at midnight."],
+        ["Vai spesso in palestra?", "Do you often go to the gym?"],
+        ["Esco con gli amici una volta alla settimana.", "I go out with friends once a week."],
+        ["Non mi arrabbio mai.", "I never get angry."],
+        ["Che cosa fai il pomeriggio?", "What do you do in the afternoon?"],
+        ["Oggi esco presto dall'ufficio.", "Today I'm leaving the office early."],
+        ["Domani mi alzo tardi.", "Tomorrow I'm getting up late."],
+        ["Durante la settimana studio molto.", "During the week I study a lot."],
+        ["Mangio sempre a casa.", "I always eat at home."],
+        ["Ogni tanto faccio i compiti al bar.", "Now and then I do my homework at the café."],
+        ["Ho un appuntamento alle dieci.", "I have an appointment at ten."]
+      ],
+      dialogue: {
+        title: "Una giornata lunga",
+        setting: "Giulia and Tom meet at the school café in the evening and compare their days.",
+        cast: { Giulia: "f", Tom: "m" },
+        lines: [
+          ["Tom", "Ciao Giulia! Anche tu a scuola stasera?", "Hi Giulia! Are you at school this evening too?"],
+          ["Giulia", "Sì, ho la lezione di inglese. E tu?", "Yes, I have my English lesson. And you?"],
+          ["Tom", "Io faccio i compiti di italiano.", "I'm doing my Italian homework."],
+          ["Giulia", "Tom, a che ora ti alzi la mattina?", "Tom, what time do you get up in the morning?"],
+          ["Tom", "Mi alzo alle sei e faccio colazione alle sei e mezza.", "I get up at six and have breakfast at half past six."],
+          ["Giulia", "Molto presto! Io mi alzo alle sette e mezza.", "Very early! I get up at half past seven."],
+          ["Tom", "E in ufficio lavori dalle nove alle sei?", "And do you work at the office from nine to six?"],
+          ["Giulia", "Sì, e torno a casa alle sei e mezza.", "Yes, and I get home at half past six."],
+          ["Tom", "E dopo il lavoro vai in palestra?", "And after work do you go to the gym?"],
+          ["Giulia", "Sì, spesso. Ma oggi no, oggi studio inglese.", "Yes, often. But not today, today I'm studying English."],
+          ["Tom", "Io stasera esco con gli amici. Ceniamo alle nove.", "This evening I'm going out with friends. We're having dinner at nine."],
+          ["Giulia", "Alle nove? Di solito io ceno alle sette e mezza!", "At nine? I usually have dinner at half past seven!"]
+        ],
+        questions: [
+          { q: "Where are Tom and Giulia this evening?", options: ["At the gym", "At the office", "At school"], a: 2 },
+          { q: "What does Giulia have this evening?", options: ["An appointment", "An English lesson", "An Italian lesson"], a: 1 },
+          { q: "What is Tom doing at school?", options: ["His Italian homework", "Working", "Studying English"], a: 0 },
+          { q: "What time does Tom get up?", options: ["At six", "At half past seven", "At half past six"], a: 0 },
+          { q: "What time does Giulia get up?", options: ["At seven", "At six", "At half past seven"], a: 2 },
+          { q: "When does Tom have breakfast?", options: ["At six", "At seven", "At half past six"], a: 2 }
+        ],
+        order: [[0, 4]]
+      },
+      drills: [
+        {
+          q: "Io ___ alle sei e mezza il lunedì.",
+          a: "mi sveglio",
+          options: ["ti svegli", "mi sveglio", "si sveglia"],
+          en: "I wake up at half past six on Mondays.",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Tu ___ presto il sabato?",
+          a: "ti svegli",
+          options: ["mi sveglio", "ti svegli", "vi svegliate"],
+          en: "Do you wake up early on Saturdays? (informal)",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Signora Neri, a che ora ___ la mattina?",
+          a: "si sveglia",
+          options: ["ti svegli", "si sveglia", "si svegliano"],
+          en: "Mrs Neri, what time do you wake up in the morning? (formal)",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Mia madre ___ alle cinque e mezza.",
+          a: "si sveglia",
+          options: ["si sveglia", "mi sveglio", "si svegliano"],
+          en: "My mother wakes up at half past five.",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Noi ___ tardi la domenica.",
+          a: "ci svegliamo",
+          options: ["ci svegliamo", "vi svegliate", "si svegliano"],
+          en: "We wake up late on Sundays.",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Ragazzi, a che ora ___ la domenica?",
+          a: "vi svegliate",
+          options: ["ci svegliamo", "si svegliano", "vi svegliate"],
+          en: "Guys, what time do you wake up on Sundays?",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Tom e Giulia ___ alle sei.",
+          a: "si svegliano",
+          options: ["si svegliano", "si sveglia", "ci svegliamo"],
+          en: "Tom and Giulia wake up at six.",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Oggi ___ alle otto, non ho lezione.",
+          a: "mi alzo",
+          options: ["si alza", "ti alzi", "mi alzo"],
+          en: "Today I'm getting up at eight, I don't have class.",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        {
+          q: "Marco, perché ___ alle cinque? Oggi è domenica!",
+          a: "ti alzi",
+          options: ["si alzano", "ti alzi", "ci alziamo"],
+          en: "Marco, why are you getting up at five? It's Sunday today! (informal)",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        {
+          q: "Professore, a che ora ___ di solito?",
+          a: "si alza",
+          options: ["vi alzate", "si alza", "ti alzi"],
+          en: "Professor, what time do you usually get up? (formal)",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        {
+          q: "Il sabato mio padre ___ tardi.",
+          a: "si alza",
+          options: ["si alza", "mi alzo", "si alzano"],
+          en: "On Saturdays my father gets up late.",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        {
+          q: "Io e mia sorella ___ alle sette.",
+          a: "ci alziamo",
+          options: ["vi alzate", "si alzano", "ci alziamo"],
+          en: "My sister and I get up at seven.",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        {
+          q: "Voi ___ presto anche il sabato?",
+          a: "vi alzate",
+          options: ["vi alzate", "si alza", "ci alziamo"],
+          en: "Do you (plural) get up early on Saturdays too?",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        {
+          q: "I bambini ___ alle sette e fanno colazione.",
+          a: "si alzano",
+          options: ["si alzano", "si alza", "ci alziamo"],
+          en: "The children get up at seven and have breakfast.",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        {
+          q: "Dottore, Lei ___ presto la mattina?",
+          a: "si sveglia",
+          options: ["mi sveglio", "ti svegli", "si sveglia"],
+          en: "Doctor, do you wake up early in the morning? (formal)",
+          g: 0,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Signora Walker, ___ tardi la domenica?",
+          a: "si alza",
+          options: ["ti alzi", "si alza", "si alzano"],
+          en: "Mrs Walker, do you get up late on Sundays? (formal)",
+          g: 0,
+          base: "alzarsi",
+          typed: true
+        },
+        { q: "___ cominci a lavorare?", a: "A che ora", options: ["A che ora", "Alle", "Dalle"], en: "What time do you start work? (informal)", g: 1 },
+        { q: "Il lunedì Marco pranza ___.", a: "all'una", options: ["all'una", "a una", "alle una"], en: "On Mondays Marco has lunch at one.", g: 1 },
+        { q: "Il bar apre ___ sette.", a: "alle", options: ["a", "alle", "al"], en: "The café opens at seven.", g: 1 },
+        { q: "Di solito ceniamo ___ otto.", a: "alle", options: ["al", "a", "alle"], en: "We usually have dinner at eight.", g: 1 },
+        { q: "Sara torna a casa ___ mezzanotte.", a: "a", options: ["a", "all'", "alle"], en: "Sara gets home at midnight.", g: 1 },
+        { q: "Giulia e Tom pranzano ___ mezzogiorno.", a: "a", options: ["a", "alle", "al"], en: "Giulia and Tom have lunch at noon.", g: 1 },
+        { q: "La lezione comincia ___ e mezza.", a: "all'una", options: ["all'una", "a una", "alle una"], en: "The lesson starts at half past one.", g: 1 },
+        { q: "Lavoro ___ otto alle due.", a: "dalle", options: ["dalle", "alle", "dal"], en: "I work from eight to two.", g: 1 },
+        { q: "Il negozio è aperto dalle nove ___ sette.", a: "alle", options: ["alle", "dalle", "al"], en: "The shop is open from nine to seven.", g: 1 },
+        { q: "La scuola è aperta ___ lunedì al venerdì.", a: "dal", options: ["il", "dalle", "dal"], en: "The school is open from Monday to Friday.", g: 1 },
+        { q: "Tom lavora dal lunedì ___ sabato.", a: "al", options: ["al", "il", "alle"], en: "Tom works from Monday to Saturday.", g: 1 },
+        { q: "Emma pranza ___ le due.", a: "verso", options: ["alle", "dalle", "verso"], en: "Emma has lunch at about two.", g: 1 },
+        { q: "Torniamo ___ l'una.", a: "verso", options: ["dalle", "alle", "verso"], en: "We come back at about one.", g: 1 },
+        { q: "___ mattina faccio colazione al bar.", a: "La", options: ["Le", "La", "Il"], en: "In the morning I have breakfast at the café.", g: 1 },
+        { q: "___ pomeriggio Giulia va in palestra.", a: "Il", options: ["Lo", "Il", "La"], en: "In the afternoon Giulia goes to the gym.", g: 1 },
+        { q: "___ sera Tom esce con gli amici.", a: "La", options: ["Lo", "La", "Il"], en: "In the evening Tom goes out with friends.", g: 1 },
+        { q: "Giulia non pranza ___ al bar.", a: "mai", options: ["ogni", "mai", "volta"], en: "Giulia never has lunch at the café.", g: 2 },
+        { q: "Tom ___ beve mai il latte.", a: "non", options: ["sempre", "no", "non"], en: "Tom never drinks milk.", g: 2 },
+        { q: "Io e Sara non ci arrabbiamo ___.", a: "mai", options: ["tutti", "ogni", "mai"], en: "Sara and I never get angry.", g: 2 },
+        { q: "La domenica non mi sveglio ___ presto.", a: "mai", options: ["tutti", "qualche", "mai"], en: "On Sundays I never wake up early.", g: 2 },
+        {
+          q: "Marco va ___ in palestra: quattro volte alla settimana.",
+          a: "spesso",
+          options: ["mai", "spesso", "raramente"],
+          en: "Marco often goes to the gym: four times a week.",
+          g: 2
+        },
+        { q: "Emma beve ___ un caffè dopo pranzo.", a: "sempre", options: ["sempre", "volta", "ogni"], en: "Emma always drinks a coffee after lunch.", g: 2 },
+        {
+          q: "___ pranzo all'una, ma oggi pranzo alle due.",
+          a: "Di solito",
+          options: ["Di solito", "Mai", "Ogni"],
+          en: "I usually have lunch at one, but today I'm having lunch at two.",
+          g: 2
+        },
+        { q: "___ tanto Tom cena al ristorante.", a: "Ogni", options: ["Ogni", "Qualche", "Tutti"], en: "Now and then Tom has dinner at the restaurant.", g: 2 },
+        { q: "Qualche ___ lavoro anche la domenica.", a: "volta", options: ["volte", "volta", "giorno"], en: "Sometimes I work on Sundays too.", g: 2 },
+        {
+          q: "Sara va ___ a teatro: una volta all'anno.",
+          a: "raramente",
+          options: ["raramente", "spesso", "sempre"],
+          en: "Sara rarely goes to the theatre: once a year.",
+          g: 2
+        },
+        { q: "Studio italiano ___ i giorni.", a: "tutti", options: ["ogni", "tutti", "tutte"], en: "I study Italian every day.", g: 2 },
+        { q: "Tom lavora al bar ___ giorno.", a: "ogni", options: ["tutti", "tutto", "ogni"], en: "Tom works at the café every day.", g: 2 },
+        { q: "___ mi faccio la doccia, poi mi vesto.", a: "Prima", options: ["Mai", "Prima", "Poi"], en: "First I take a shower, then I get dressed.", g: 2 },
+        { q: "___ cena guardo un film.", a: "Dopo", options: ["Mai", "Dopo", "Poi"], en: "After dinner I watch a film.", g: 2 }
+      ],
+      pratica: {
+        title: "Vorrei un appuntamento",
+        setting: "Emma phones the dentist's surgery to make an appointment.",
+        cast: { Segretaria: "f", Emma: "f" },
+        learner: "Emma",
+        lines: [
+          ["Segretaria", "Studio Neri, buongiorno.", "Neri surgery, good morning."],
+          ["Emma", "Buongiorno. Vorrei un appuntamento, per favore.", "Good morning. I'd like an appointment, please."],
+          ["Segretaria", "Certo. Martedì alle 15:00?", "Of course. Tuesday at 15:00?"],
+          ["Emma", "Martedì alle 15:00 non va bene, ho lezione. Avete qualcosa più tardi?", "Tuesday at 15:00 doesn't suit me, I have class. Do you have anything later?"],
+          ["Segretaria", "Martedì alle 17:30 va bene?", "Is Tuesday at 17:30 all right?"],
+          ["Emma", "Sì, alle 17:30 va bene.", "Yes, 17:30 is fine."],
+          ["Segretaria", "Mi dà il Suo nome e un numero di telefono?", "Can you give me your name and a telephone number?"],
+          ["Emma", "Emma Walker. Il mio cellulare è 333 555 0147.", "Emma Walker. My mobile is 333 555 0147."],
+          ["Segretaria", "Grazie, signora Walker. Ci vediamo martedì alle 17:30.", "Thank you, Mrs Walker. See you on Tuesday at 17:30."],
+          ["Emma", "Sì, martedì alle 17:30. Arrivederci!", "Yes, Tuesday at 17:30. Goodbye!"]
+        ],
+        phrases: [
+          ["Asking for an appointment", "Vorrei un appuntamento con la dentista.", "I'd like an appointment with the dentist."],
+          ["Asking when there is a free time", "Quando è libera la dentista?", "When is the dentist free?"],
+          ["Saying a day and a time", "Le va bene giovedì alle dieci?", "Does Thursday at ten suit you?"],
+          ["Saying a time does not suit", "Mi dispiace, martedì non va bene.", "I'm sorry, Tuesday doesn't suit me."],
+          ["Asking for later", "C'è qualcosa più tardi?", "Is there anything later?"],
+          ["Confirming day and time", "Va bene, mercoledì alle cinque.", "Fine, Wednesday at five."],
+          ["Giving your name and number", "Sono Emma Walker. Le do il mio cellulare.", "This is Emma Walker. I'll give you my mobile number."],
+          ["Thanking on the phone", "Benissimo, grazie. Arrivederci!", "Great, thank you. Goodbye!"]
+        ],
+        order: [[0, 5]]
+      },
+      realia: [
+        {
+          type: "notice",
+          title: "Studio dentistico",
+          lines: ["DOTT.SSA NERI - DENTISTA", "Dal lunedì al venerdì", "Mattina: 9:00 - 13:00", "Pomeriggio: 15:00 - 19:00", "Sabato e domenica: chiuso", "Tel. 051 555 0158"],
+          en: "Dental surgery\nDR NERI - DENTIST\nMonday to Friday\nMorning: 9:00 - 13:00\nAfternoon: 15:00 - 19:00\nSaturday and Sunday: closed\nTel. 051 555 0158",
+          tf: [
+            ["La dentista si chiama Neri.", true, "The dentist's name is Neri.", "DOTT.SSA NERI - DENTISTA"],
+            ["Lo studio è aperto il sabato.", false, "The surgery is open on Saturdays.", "Sabato e domenica: chiuso"],
+            ["La domenica lo studio è chiuso.", true, "On Sundays the surgery is closed.", "Sabato e domenica: chiuso"],
+            ["La mattina lo studio chiude alle 12:00.", false, "In the morning the surgery closes at 12:00.", "Mattina: 9:00 - 13:00"],
+            ["Lo studio è aperto dal lunedì al venerdì.", true, "The surgery is open from Monday to Friday.", "Dal lunedì al venerdì"],
+            ["Il pomeriggio lo studio apre alle 14:00.", false, "In the afternoon the surgery opens at 14:00.", "Pomeriggio: 15:00 - 19:00"],
+            ["La mattina lo studio apre alle 9:00.", true, "In the morning the surgery opens at 9:00.", "Mattina: 9:00 - 13:00"],
+            ["Il numero di telefono dello studio è 051 555 0147.", false, "The surgery's telephone number is 051 555 0147.", "Tel. 051 555 0158"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "machine",
+          voice: "m",
+          title: "Lo studio è chiuso",
+          text: "Studio dentistico dott.ssa Neri, via Dante 10. Lo studio è aperto dal lunedì al venerdì, dalle nove all'una e dalle tre alle sette. Sabato e domenica è chiuso. Per un appuntamento: telefono 051 555 0158, la mattina, dalle nove all'una. Grazie.",
+          en: "Dr Neri's dental surgery, via Dante 10. The surgery is open from Monday to Friday, from nine to one and from three to seven. On Saturday and Sunday it is closed. For an appointment: telephone 051 555 0158, in the morning, from nine to one. Thank you.",
+          questions: [
+            { q: "On which days is the surgery open?", options: ["Every day", "Monday to Friday", "Monday to Saturday"], a: 1 },
+            { q: "When is the surgery open in the afternoon?", options: ["From four to eight", "From three to seven", "From two to six"], a: 1 },
+            { q: "When is the surgery closed?", options: ["On Saturday and Sunday", "Only on Sunday", "On Monday"], a: 0 }
+          ]
+        }
+      ],
+      reading: {
+        title: "La giornata di Tom",
+        text: "Ciao! Mi chiamo Tom e abito a Bologna.\n\nLa mattina faccio colazione presto, alle sei e mezza. Poi lavoro in un bar. Comincio alle sette.\n\nAll'una pranzo con Giulia. Giulia lavora in un ufficio e comincia alle nove. Torno a casa alle due e il pomeriggio studio italiano.\n\nLa sera ceno tardi, alle nove, con i miei amici. Poi guardiamo la TV o parliamo. Domani non lavoro!",
+        en: "Hi! My name is Tom and I live in Bologna.\n\nIn the morning I have breakfast early, at half past six. Then I work in a café. I start at seven.\n\nAt one I have lunch with Giulia. Giulia works in an office and starts at nine. I go back home at two and in the afternoon I study Italian.\n\nIn the evening I have dinner late, at nine, with my friends. Then we watch TV or talk. Tomorrow I'm not working!",
+        questions: [
+          { q: "Where does Tom live?", options: ["In Rome", "In London", "In Bologna"], a: 2 },
+          { q: "What time does Tom have breakfast?", options: ["At seven", "At six", "At half past six"], a: 2 },
+          { q: "Where does Tom work?", options: ["At a school", "In a café", "In an office"], a: 1 },
+          { q: "What time does Tom start work?", options: ["At nine", "At seven", "At half past six"], a: 1 },
+          { q: "Who does Tom have lunch with?", options: ["His friends", "His family", "Giulia"], a: 2 },
+          { q: "Where does Giulia work?", options: ["In a café", "In an office", "In a shop"], a: 1 }
+        ],
+        tf: [
+          ["Tom abita a Bologna.", true, "Tom lives in Bologna.", "abito a Bologna"],
+          ["Tom fa colazione alle sette.", false, "Tom has breakfast at seven.", "faccio colazione presto, alle sei e mezza"],
+          ["Tom lavora in un bar.", true, "Tom works in a café.", "lavoro in un bar"],
+          ["Tom comincia a lavorare alle nove.", false, "Tom starts work at nine.", "Comincio alle sette"],
+          ["Tom pranza con Giulia.", true, "Tom has lunch with Giulia.", "pranzo con Giulia"],
+          ["Giulia lavora in un bar.", false, "Giulia works in a café.", "Giulia lavora in un ufficio"],
+          ["Giulia comincia a lavorare alle nove.", true, "Giulia starts work at nine.", "e comincia alle nove"],
+          ["Tom torna a casa alle tre.", false, "Tom goes back home at three.", "Torno a casa alle due"]
+        ]
+      },
+      writing: {
+        prompt: "Write a short email to an Italian friend describing your typical day. Say where you live, what you do and at what times.",
+        words: [20, 40],
+        model: "Ciao Sara! Abito a Londra e lavoro in un ufficio. La mattina comincio alle nove. Pranzo all'una con i miei amici. Torno a casa alle sei, poi ceno e guardo la TV. La sera studio italiano."
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write a message to the dentist's surgery to move your appointment: say which appointment you have, why you cannot come, and ask for a new day and time (15-30 words).",
+        words: [15, 30],
+        model: "Buongiorno, sono Emma Walker. Ho un appuntamento con la dottoressa Neri giovedì alle quattro e mezza, ma giovedì ho un esame. Va bene venerdì alle dieci? Grazie."
+      },
+      speaking: {
+        prompt: "Describe your typical day.",
+        points: ["When you have breakfast and start work or study", "When you have lunch", "When you get home", "What you do in the evening"],
+        model: "La mattina faccio colazione alle sette e comincio il lavoro alle nove. Pranzo all'una. Torno a casa alle sei e ceno alle otto. La sera guardo la TV."
+      },
+      roleplay: {
+        scenario: "A new colleague wants to know about your typical day. Say where you live and work or study, and at what times you start, have lunch and get home; then ask about their day.",
+        role: "a friendly Italian colleague chatting during a coffee break",
+        starter: "Ciao! Tu lavori o studi? E a che ora cominci la mattina?"
+      },
+      culture: "Train times, shop hours and TV schedules use the 24-hour clock (le diciotto e trenta = 18:30), but in conversation people say le sei e mezza. Lunch is typically around 1 pm and dinner rarely before 8 pm.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["A che ora ti alzi la mattina?", "Alle sei e mezza."],
+            ["Vai spesso in palestra?", "No, raramente."],
+            ["Che cosa fai il pomeriggio?", "Studio italiano."],
+            ["Dove pranzi?", "Di solito a casa."],
+            ["Con chi esci stasera?", "Con gli amici."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [["Giulia lavora dalle nove", "alle sei."], ["Il negozio è aperto dal lunedì", "al sabato."], ["Emma non si arrabbia", "mai."], ["Gioco a tennis una volta", "alla settimana."], ["Prima mi lavo,", "poi mi vesto."]]
+        },
+        {
+          t: "sort",
+          ask: "When do you usually do it: in the morning or in the evening?",
+          bins: ["la mattina", "la sera"],
+          items: [["Mi sveglio.", 0], ["Mi alzo.", 0], ["Faccio colazione.", 0], ["Ceno.", 1], ["Vado a letto.", 1], ["Mi addormento.", 1]]
+        },
+        {
+          t: "sort",
+          ask: "Is the verb reflexive?",
+          bins: ["reflexive verb", "not reflexive"],
+          items: [["mi alzo", 0], ["ceno", 1], ["ti vesti", 0], ["torno", 1], ["si sveglia", 0], ["pranzi", 1], ["ci rilassiamo", 0], ["comincia", 1]]
+        },
+        {
+          t: "passage",
+          title: "La giornata di Sara",
+          text: "Sara si sveglia ___ sette. Prima ___ fa la doccia, poi fa colazione. Lavora in un ufficio dalle nove ___ cinque e pranza ___ mezzogiorno. La sera ___ a casa verso le sei.",
+          gaps: [
+            { a: "alle", options: ["alle", "all'", "a"] },
+            { a: "si", options: ["si", "mi", "ti"] },
+            { a: "alle", options: ["alle", "dalle", "al"] },
+            { a: "a", options: ["a", "alle", "al"] },
+            { a: "torna", base: "tornare" }
+          ],
+          en: "Sara wakes up at seven. First she takes a shower, then she has breakfast. She works in an office from nine to five and has lunch at noon. In the evening she goes back home at about six."
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "A che ora ti alzi?",
+          a: "A che ora si alza?",
+          also: ["Lei a che ora si alza?", "A che ora si alza Lei?"],
+          en: "What time do you get up? (formal)"
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "A che ora si sveglia la mattina?",
+          a: "A che ora ti svegli la mattina?",
+          also: ["Tu a che ora ti svegli la mattina?"],
+          en: "What time do you wake up in the morning? (informal)"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Ti rilassi la sera?",
+          a: "Si rilassa la sera?",
+          also: ["Lei si rilassa la sera?"],
+          en: "Do you relax in the evening? (formal)"
+        },
+        { t: "transform", how: "plural", from: "Mi alzo alle sette.", a: "Ci alziamo alle sette.", also: ["Noi ci alziamo alle sette."], en: "We get up at seven." },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Ti vesti in cinque minuti?",
+          a: "Vi vestite in cinque minuti?",
+          also: ["Voi vi vestite in cinque minuti?"],
+          en: "Do you (plural) get dressed in five minutes?"
+        },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Mi sveglio presto la domenica.",
+          a: "Non mi sveglio presto la domenica.",
+          also: ["Io non mi sveglio presto la domenica.", "La domenica non mi sveglio presto."],
+          en: "I don't wake up early on Sundays."
+        }
+      ]
     },
     {
       id: "a1-10",
@@ -3705,9 +5105,315 @@ ITALIANO.register({
           ["Tom", "Volentieri! A sabato, Giulia!", "Gladly! See you on Saturday, Giulia!"],
           ["Giulia", "A sabato, ciao!", "See you on Saturday, bye!"]
         ],
-        questions: []
+        questions: [
+          { q: "When is Giulia's party?", options: ["On Sunday the fifteenth of June", "On Saturday the fifth of June", "On Saturday the fifteenth of June"], a: 2 },
+          { q: "Why is Giulia having a party?", options: ["For Christmas", "For her birthday", "For Tom's birthday"], a: 1 },
+          { q: "Where is the party?", options: ["At the school", "At a restaurant", "At Giulia's place"], a: 2 },
+          { q: "What time does the party start?", options: ["At 8 in the evening", "At 8 in the morning", "At 6 in the evening"], a: 0 },
+          { q: "Who can Tom bring to the party?", options: ["His sister", "A friend", "Nobody"], a: 1 },
+          { q: "What does Tom offer to make?", options: ["A cake", "A pizza", "Dinner"], a: 0 }
+        ],
+        order: [[1, 5]]
       },
-      drills: [],
+      drills: [
+        {
+          q: "Domani io ___ andare in ufficio alle otto.",
+          a: "devo",
+          options: ["devo", "devi", "deve"],
+          en: "Tomorrow I have to go to the office at eight.",
+          g: 0,
+          base: "dovere",
+          typed: true
+        },
+        {
+          q: "Tom, ___ finire i compiti prima di cena.",
+          a: "devi",
+          options: ["devi", "deve", "devo"],
+          en: "Tom, you have to finish your homework before dinner. (informal)",
+          g: 0,
+          base: "dovere",
+          typed: true
+        },
+        {
+          q: "Il dottore ___ lavorare anche la domenica.",
+          a: "deve",
+          options: ["devi", "devono", "deve"],
+          en: "The doctor has to work on Sundays too.",
+          g: 0,
+          base: "dovere",
+          typed: true
+        },
+        {
+          q: "Noi non ___ lavorare domani: è Natale.",
+          a: "dobbiamo",
+          options: ["dovete", "devono", "dobbiamo"],
+          en: "We don't have to work tomorrow: it's Christmas.",
+          g: 0,
+          base: "dovere",
+          typed: true
+        },
+        {
+          q: "Mamma, ___ uscire con Marco stasera?",
+          a: "posso",
+          options: ["posso", "puoi", "può"],
+          en: "Mum, can I go out with Marco this evening?",
+          g: 0,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "Sara, ___ portare il dolce alla festa?",
+          a: "puoi",
+          options: ["può", "posso", "puoi"],
+          en: "Sara, can you bring the dessert to the party? (informal)",
+          g: 0,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "Pablo non ___ venire al mare domenica.",
+          a: "può",
+          options: ["puoi", "possono", "può"],
+          en: "Pablo can't come to the seaside on Sunday.",
+          g: 0,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "Signora Rossi, Lei ___ venire alle dieci?",
+          a: "può",
+          options: ["puoi", "può", "posso"],
+          en: "Mrs Rossi, can you come at ten? (formal)",
+          g: 0,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "Sabato noi ___ festeggiare il compleanno di Tom al ristorante.",
+          a: "possiamo",
+          options: ["possiamo", "potete", "possono"],
+          en: "On Saturday we can celebrate Tom's birthday at the restaurant.",
+          g: 0,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ venire alla festa alle otto?",
+          a: "potete",
+          options: ["potete", "possiamo", "possono"],
+          en: "Guys, can you (plural) come to the party at eight?",
+          g: 0,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "Io ___ comprare un regalo per mio padre.",
+          a: "voglio",
+          options: ["vuole", "voglio", "vuoi"],
+          en: "I want to buy a present for my father.",
+          g: 0,
+          base: "volere",
+          typed: true
+        },
+        {
+          q: "Emma, ___ fare una passeggiata con me?",
+          a: "vuoi",
+          options: ["vuole", "vuoi", "volete"],
+          en: "Emma, do you want to go for a walk with me? (informal)",
+          g: 0,
+          base: "volere",
+          typed: true
+        },
+        {
+          q: "Signor Bianchi, Lei ___ bere un caffè?",
+          a: "vuole",
+          options: ["vuoi", "vuole", "voglio"],
+          en: "Mr Bianchi, do you want to drink a coffee? (formal)",
+          g: 0,
+          base: "volere",
+          typed: true
+        },
+        {
+          q: "Mio fratello ___ studiare in Italia.",
+          a: "vuole",
+          options: ["vogliono", "vuole", "vuoi"],
+          en: "My brother wants to study in Italy.",
+          g: 0,
+          base: "volere",
+          typed: true
+        },
+        {
+          q: "Voi che cosa ___ mangiare stasera?",
+          a: "volete",
+          options: ["volete", "vogliono", "vuoi"],
+          en: "What do you (plural) want to eat this evening?",
+          g: 0,
+          base: "volere",
+          typed: true
+        },
+        {
+          q: "Marco e Giulia ___ andare a teatro sabato.",
+          a: "vogliono",
+          options: ["vogliamo", "vogliono", "vuole"],
+          en: "Marco and Giulia want to go to the theatre on Saturday.",
+          g: 0,
+          base: "volere",
+          typed: true
+        },
+        {
+          q: "Domani io ___ a Bologna con mia madre.",
+          a: "vengo",
+          options: ["vieni", "vengo", "viene"],
+          en: "Tomorrow I'm coming to Bologna with my mother.",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Tom, ___ alla festa di Sara sabato?",
+          a: "vieni",
+          options: ["viene", "vieni", "venite"],
+          en: "Tom, are you coming to Sara's party on Saturday? (informal)",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Tu ___ in Italia a Natale?",
+          a: "vieni",
+          options: ["viene", "vieni", "vengono"],
+          en: "Are you coming to Italy at Christmas? (informal)",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Chi ___ al mare domenica?",
+          a: "viene",
+          options: ["viene", "vengo", "vieni"],
+          en: "Who's coming to the seaside on Sunday?",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Signora, Lei ___ alla festa sabato?",
+          a: "viene",
+          options: ["vieni", "venite", "viene"],
+          en: "Madam, are you coming to the party on Saturday? (formal)",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Noi ___ a casa tua alle otto.",
+          a: "veniamo",
+          options: ["veniamo", "venite", "vengono"],
+          en: "We're coming to your place at eight.",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Voi ___ al concerto stasera?",
+          a: "venite",
+          options: ["vieni", "venite", "veniamo"],
+          en: "Are you (plural) coming to the concert this evening?",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "I miei genitori ___ a Roma a Pasqua.",
+          a: "vengono",
+          options: ["viene", "veniamo", "vengono"],
+          en: "My parents are coming to Rome at Easter.",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Domenica io ___ a casa con il mio gatto.",
+          a: "sto",
+          options: ["stai", "sto", "sta"],
+          en: "On Sunday I'm staying at home with my cat.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        { q: "Ciao Pablo, come ___?", a: "stai", options: ["stai", "sta", "sto"], en: "Hi Pablo, how are you? (informal)", g: 1, base: "stare", typed: true },
+        { q: "Il nonno ___ bene, grazie.", a: "sta", options: ["sta", "stanno", "stai"], en: "Grandpa is well, thanks.", g: 1, base: "stare", typed: true },
+        {
+          q: "A Ferragosto noi ___ al mare con gli amici.",
+          a: "stiamo",
+          options: ["state", "stanno", "stiamo"],
+          en: "At Ferragosto we stay at the seaside with our friends.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        { q: "Ragazzi, come ___?", a: "state", options: ["stanno", "stai", "state"], en: "Guys, how are you (plural)?", g: 1, base: "stare", typed: true },
+        {
+          q: "Pablo e Ana ___ in Italia per un mese.",
+          a: "stanno",
+          options: ["stiamo", "stanno", "sta"],
+          en: "Pablo and Ana are staying in Italy for a month.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        { q: "___ vado al cinema con Emma.", a: "Sabato", options: ["Il sabato", "Sabato", "La sabato"], en: "This Saturday I'm going to the cinema with Emma.", g: 2 },
+        {
+          q: "___ c'è la festa di Emma: vieni?",
+          a: "Sabato",
+          options: ["La sabato", "Sabato", "Il sabato"],
+          en: "This Saturday there's Emma's party: are you coming? (informal)",
+          g: 2
+        },
+        { q: "___ Giulia gioca a tennis.", a: "Il martedì", options: ["Martedì", "Il martedì", "La martedì"], en: "On Tuesdays Giulia plays tennis.", g: 2 },
+        { q: "Il ___ vado in palestra.", a: "lunedì", options: ["lunedì", "settimana", "domenica"], en: "On Mondays I go to the gym.", g: 2 },
+        {
+          q: "___ di solito ceno con la mia famiglia.",
+          a: "La domenica",
+          options: ["Il domenica", "Domenica", "La domenica"],
+          en: "On Sundays I usually have dinner with my family.",
+          g: 2
+        },
+        {
+          q: "___ sto a casa: domani ho un esame.",
+          a: "Stasera",
+          options: ["Il sabato", "Fra", "Stasera"],
+          en: "This evening I'm staying at home: tomorrow I have an exam.",
+          g: 2
+        },
+        {
+          q: "___ ceniamo insieme al ristorante? - Sì, alle otto!",
+          a: "Stasera",
+          options: ["Il venerdì", "Fra", "Stasera"],
+          en: "Shall we have dinner together at the restaurant this evening? - Yes, at eight!",
+          g: 2
+        },
+        { q: "Oggi sono impegnato, ma ___ sono libero.", a: "domani", options: ["domani", "mai", "sempre"], en: "Today I'm busy, but tomorrow I'm free.", g: 2 },
+        {
+          q: "___ è il compleanno di Giulia: compro un regalo oggi.",
+          a: "Domani",
+          options: ["Domani", "Il sabato", "Fra"],
+          en: "Tomorrow is Giulia's birthday: I'm buying a present today.",
+          g: 2
+        },
+        { q: "Il compleanno di Sara è ___ tre giorni.", a: "fra", options: ["per", "fra", "a"], en: "Sara's birthday is in three days.", g: 2 },
+        { q: "Il concerto è ___ una settimana.", a: "fra", options: ["a", "fra", "di"], en: "The concert is in a week.", g: 2 },
+        { q: "Torno a casa ___ due ore.", a: "fra", options: ["di", "a", "fra"], en: "I'm going back home in two hours.", g: 2 },
+        { q: "Venerdì ___ andiamo a teatro.", a: "prossimo", options: ["sempre", "prossima", "prossimo"], en: "Next Friday we're going to the theatre.", g: 2 },
+        {
+          q: "Perché impari l'italiano? - ___ voglio studiare in Italia.",
+          a: "Perché",
+          options: ["Perché", "Quando", "Come"],
+          en: "Why are you learning Italian? - Because I want to study in Italy.",
+          g: 2
+        },
+        { q: "Non vengo al mare, ___ sto male.", a: "perché", options: ["perché", "dove", "chi"], en: "I'm not coming to the seaside, because I'm not well.", g: 2 }
+      ],
       pratica: {
         title: "Possiamo fare venerdì?",
         setting: "Marco calls Emma back after his voicemail. They were going to meet on Thursday to practise English and Italian, and now they move the meeting to Friday.",
@@ -3733,20 +5439,51 @@ ITALIANO.register({
           ["Refusing with regret", "Mi dispiace, venerdì pomeriggio sono impegnata.", "I'm sorry, I'm busy on Friday afternoon."],
           ["Fixing the hour and the place", "Ci vediamo alle dieci al bar.", "Let's meet at ten at the café."],
           ["Saying see you on a day", "Ciao, a venerdì!", "Bye, see you on Friday!"]
-        ]
+        ],
+        tf: [
+          ["Marco telefona per l'appuntamento di giovedì.", true, "Marco is calling about Thursday's meeting.", 0],
+          ["Emma telefona a Marco.", false, "Emma calls Marco.", 0],
+          ["Giovedì Marco deve studiare per un esame.", true, "On Thursday Marco has to study for an exam.", 2],
+          ["Emma è libera venerdì alle 5.", false, "Emma is free on Friday at 5.", 3],
+          ["Venerdì alle 5 Emma deve andare a prendere sua sorella.", true, "On Friday at 5 Emma has to go and pick up her sister.", 3],
+          ["L'appuntamento è venerdì alle 10 di sera.", false, "The meeting is on Friday at 10 in the evening.", 3],
+          ["L'appuntamento è al Bar Roma.", true, "The meeting is at the Bar Roma.", 5],
+          ["La festa di Giulia è domenica.", false, "Giulia's party is on Sunday.", 5]
+        ],
+        order: [[2, 6]]
       },
       realia: [
         {
           type: "card",
           title: "Festa di compleanno",
           rows: [["Quando", "Sabato 15 giugno, alle 8 di sera"], ["Dove", "Via Saragozza 31, Bologna"], ["Da portare", "Un dolce o una bottiglia di vino"], ["Telefono", "339 555 0173, aspetto la tua risposta!"]],
-          en: "Birthday party\nWhen: Saturday 15 June, at 8 in the evening\nWhere: Via Saragozza 31, Bologna\nTo bring: A dessert or a bottle of wine\nTelephone: 339 555 0173, I'm waiting for your reply!"
+          en: "Birthday party\nWhen: Saturday 15 June, at 8 in the evening\nWhere: Via Saragozza 31, Bologna\nTo bring: A dessert or a bottle of wine\nTelephone: 339 555 0173, I'm waiting for your reply!",
+          tf: [
+            ["È una festa di compleanno.", true, "It's a birthday party.", "Festa di compleanno"],
+            ["È una festa per Natale.", false, "It's a party for Christmas.", "Festa di compleanno"],
+            ["La festa è sabato.", true, "The party is on Saturday.", "Quando Sabato 15 giugno, alle 8 di sera"],
+            ["La festa è domenica.", false, "The party is on Sunday.", "Quando Sabato 15 giugno, alle 8 di sera"],
+            ["La festa è il 15 giugno.", true, "The party is on 15 June.", "Quando Sabato 15 giugno, alle 8 di sera"],
+            ["La festa comincia alle 8 di mattina.", false, "The party starts at 8 in the morning.", "Quando Sabato 15 giugno, alle 8 di sera"],
+            ["La festa è a Bologna.", true, "The party is in Bologna.", "Dove Via Saragozza 31, Bologna"],
+            ["La festa è a Roma.", false, "The party is in Rome.", "Dove Via Saragozza 31, Bologna"]
+          ]
         },
         {
           type: "card",
           title: "Buon compleanno!",
           rows: [["Per", "Giulia"], ["Auguri", "Tanti auguri per i tuoi 29 anni!"], ["Per te", "Una festa allegra e un anno felice!"], ["Firme", "Emma, Tom, Pablo e Ana"]],
-          en: "Happy birthday!\nTo: Giulia\nWishes: Best wishes on your 29th birthday!\nFor you: A cheerful party and a happy year!\nSignatures: Emma, Tom, Pablo and Ana"
+          en: "Happy birthday!\nTo: Giulia\nWishes: Best wishes on your 29th birthday!\nFor you: A cheerful party and a happy year!\nSignatures: Emma, Tom, Pablo and Ana",
+          tf: [
+            ["Sono auguri di buon compleanno.", true, "They are happy birthday wishes.", "Buon compleanno!"],
+            ["Sono auguri di Natale.", false, "They are Christmas wishes.", "Buon compleanno!"],
+            ["Gli auguri sono per Giulia.", true, "The wishes are for Giulia.", "Per Giulia"],
+            ["Gli auguri sono per Emma.", false, "The wishes are for Emma.", "Per Giulia"],
+            ["Giulia ha 29 anni.", true, "Giulia is 29.", "Auguri Tanti auguri per i tuoi 29 anni!"],
+            ["Giulia ha 19 anni.", false, "Giulia is 19.", "Auguri Tanti auguri per i tuoi 29 anni!"],
+            ["Per Giulia: una festa allegra e un anno felice.", true, "For Giulia: a cheerful party and a happy year.", "Per te Una festa allegra e un anno felice!"],
+            ["C'è la firma di Marco.", false, "Marco's signature is there.", "Firme Emma, Tom, Pablo e Ana"]
+          ]
         }
       ],
       listen: [
@@ -3755,14 +5492,36 @@ ITALIANO.register({
           voice: "m",
           title: "Marco telefona a Emma",
           text: "Ciao Emma, sono Marco. Mi dispiace, giovedì non posso venire, perché ho un esame all'università e devo studiare. Possiamo fare venerdì alle cinque, come giovedì? Puoi telefonare stasera? Grazie, ciao!",
-          en: "Hi Emma, it's Marco. I'm sorry, I can't come on Thursday, because I have an exam at the university and I have to study. Can we make it Friday at five, like Thursday? Can you call this evening? Thanks, bye!"
+          en: "Hi Emma, it's Marco. I'm sorry, I can't come on Thursday, because I have an exam at the university and I have to study. Can we make it Friday at five, like Thursday? Can you call this evening? Thanks, bye!",
+          questions: [
+            { q: "Which day can't Marco come?", options: ["Saturday", "Thursday", "Friday"], a: 1 },
+            { q: "Why can't Marco come?", options: ["He has to work", "He is going to the seaside", "He has an exam at the university"], a: 2 },
+            { q: "Which day does Marco suggest instead?", options: ["Sunday", "Wednesday", "Friday"], a: 2 }
+          ]
         }
       ],
       reading: {
         title: "Un invito",
         text: "Ciao Emma!\n\nSabato quindici giugno è il mio compleanno e voglio fare una festa a casa mia, in giardino. Vuoi venire? Puoi portare anche tua sorella.\n\nLa festa comincia alle otto. Non devi portare un regalo, ma puoi portare un dolce o una bottiglia di vino. Vengono anche Tom e Marco.\n\nDomenica voglio andare al mare con Tom. Sei libera? Possiamo andare insieme.\n\nA presto,\nGiulia",
         en: "Hi Emma!\n\nSaturday the fifteenth of June is my birthday and I want to have a party at my place, in the garden. Do you want to come? You can bring your sister too.\n\nThe party starts at eight. You don't have to bring a present, but you can bring a dessert or a bottle of wine. Tom and Marco are coming too.\n\nOn Sunday I want to go to the seaside with Tom. Are you free? We can go together.\n\nSee you soon,\nGiulia",
-        questions: []
+        questions: [
+          { q: "Why is Giulia writing to Emma?", options: ["To move a meeting", "To invite her to a party", "To ask for a present"], a: 1 },
+          { q: "When is Giulia's birthday?", options: ["On Saturday the fifteenth of June", "On Saturday the fifth of June", "On Sunday the fifteenth of June"], a: 0 },
+          { q: "Where exactly is the party?", options: ["In the garden at Giulia's place", "In a restaurant", "At the seaside"], a: 0 },
+          { q: "Who can Emma bring to the party?", options: ["Her brother", "Her mother", "Her sister"], a: 2 },
+          { q: "What time does the party start?", options: ["At nine", "At seven", "At eight"], a: 2 },
+          { q: "What can Emma bring?", options: ["Some bread", "Coffee", "A dessert or a bottle of wine"], a: 2 }
+        ],
+        tf: [
+          ["Il compleanno di Giulia è sabato quindici giugno.", true, "Giulia's birthday is on Saturday the fifteenth of June.", "Sabato quindici giugno è il mio compleanno"],
+          ["La festa è al ristorante.", false, "The party is at the restaurant.", "voglio fare una festa a casa mia"],
+          ["La festa è in giardino.", true, "The party is in the garden.", "a casa mia, in giardino"],
+          ["La festa comincia alle nove.", false, "The party starts at nine.", "La festa comincia alle otto"],
+          ["Emma può portare anche sua sorella.", true, "Emma can bring her sister too.", "Puoi portare anche tua sorella"],
+          ["Emma deve portare un regalo.", false, "Emma has to bring a present.", "Non devi portare un regalo"],
+          ["Emma può portare un dolce o una bottiglia di vino.", true, "Emma can bring a dessert or a bottle of wine.", "puoi portare un dolce o una bottiglia di vino"],
+          ["Tom e Marco non vengono alla festa.", false, "Tom and Marco aren't coming to the party.", "Vengono anche Tom e Marco"]
+        ]
       },
       writing: {
         prompt: "An Italian friend has invited you to a party on Saturday, but you cannot go. Write a short reply: thank them, say why you can't come and suggest doing something together on another day.",
@@ -3785,7 +5544,101 @@ ITALIANO.register({
         role: "an Italian friend who wants to organise a dinner at home",
         starter: "Ciao! Sei libero sabato sera? Vuoi venire a cena a casa mia?"
       },
-      culture: "The fifteenth of August is Ferragosto, the peak of the Italian summer holidays: many shops, offices and restaurants in the cities close, and half the country is at the seaside. When you are invited to dinner, it is usual to bring wine or a dessert."
+      culture: "The fifteenth of August is Ferragosto, the peak of the Italian summer holidays: many shops, offices and restaurants in the cities close, and half the country is at the seaside. When you are invited to dinner, it is usual to bring wine or a dessert.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["A che ora comincia la festa?", "Alle nove."],
+            ["Perché non vieni?", "Perché devo lavorare."],
+            ["Come stai?", "Sto bene, grazie."],
+            ["Chi viene alla festa?", "Marco e Giulia."],
+            ["Quando è il tuo compleanno?", "Il dodici marzo."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [["Grazie per", "l'invito!"], ["Tanti auguri per", "il tuo compleanno!"], ["Facciamo un", "brindisi!"], ["Mi dispiace, sabato", "sono impegnata."], ["Buon Natale e", "buon anno!"]]
+        },
+        {
+          t: "sort",
+          ask: "Does the speaker accept or refuse the invitation?",
+          bins: ["accepting", "refusing"],
+          items: [
+            ["Volentieri!", 0],
+            ["Certo, vengo!", 0],
+            ["Perfetto, a domani!", 0],
+            ["Grazie, vengo volentieri!", 0],
+            ["Mi dispiace, non posso.", 1],
+            ["Purtroppo devo lavorare.", 1],
+            ["Sabato sono impegnata.", 1],
+            ["No, grazie, stasera sto a casa.", 1]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Is it about every week or about one particular day?",
+          bins: ["every week", "one particular day"],
+          items: [
+            ["Il lunedì vado in palestra.", 0],
+            ["La domenica pranzo con i nonni.", 0],
+            ["Il venerdì sera esco con gli amici.", 0],
+            ["Il martedì studio l'inglese.", 0],
+            ["Sabato vado al cinema con Tom.", 1],
+            ["Domenica pranzo con mia madre.", 1],
+            ["Venerdì prossimo ceno con Sara.", 1],
+            ["Martedì ho un esame.", 1]
+          ]
+        },
+        {
+          t: "passage",
+          title: "Un invito per Sara",
+          text: "Ciao Sara! ___ libera venerdì sera? Faccio una festa per il mio compleanno. ___ venire? La festa ___ alle nove. ___ portare anche il tuo ragazzo! A presto, Emma",
+          gaps: [
+            { a: "Sei", options: ["Sei", "È", "Sono"] },
+            { a: "Vuoi", options: ["Vuoi", "Vuole", "Vogliamo"] },
+            { a: "comincia", base: "cominciare" },
+            { a: "Puoi", options: ["Puoi", "Può", "Posso"] }
+          ],
+          en: "Hi Sara! Are you free on Friday evening? I'm having a party for my birthday. Do you want to come? The party starts at nine. You can bring your boyfriend too! See you soon, Emma"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Puoi venire alle dieci?",
+          a: "Può venire alle dieci?",
+          also: ["Lei può venire alle dieci?"],
+          en: "Can you come at ten? (formal)"
+        },
+        { t: "transform", how: "formal", from: "Vuoi un caffè?", a: "Vuole un caffè?", also: ["Lei vuole un caffè?"], en: "Do you want a coffee? (formal)" },
+        { t: "transform", how: "informal", from: "Come sta?", a: "Come stai?", also: ["Tu come stai?", "Come stai tu?"], en: "How are you? (informal)" },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Viene alla festa sabato?",
+          a: "Vieni alla festa sabato?",
+          also: ["Tu vieni alla festa sabato?"],
+          en: "Are you coming to the party on Saturday? (informal)"
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Vieni al mare con noi?",
+          a: "Venite al mare con noi?",
+          also: ["Voi venite al mare con noi?"],
+          en: "Are you (plural) coming to the seaside with us?"
+        },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Domani devo lavorare.",
+          a: "Domani non devo lavorare.",
+          also: ["Non devo lavorare domani."],
+          en: "Tomorrow I don't have to work."
+        }
+      ]
     },
     {
       id: "a1-11",
@@ -3946,9 +5799,117 @@ ITALIANO.register({
           ["Giulia", "Ecco, è il numero 31. Il Bar Sole è di fronte: è molto buono e ci sono sempre molte persone.", "Here it is, it's number 31. The Bar Sole is opposite: it's very good and there are always lots of people."],
           ["Tom", "Che bello! La zona mi piace molto.", "How lovely! I really like the area."]
         ],
-        questions: []
+        questions: [
+          { q: "Com'è la zona di Giulia?", options: ["Tranquilla", "Vivace", "Brutta"], a: 0, en: "What is Giulia's area like?" },
+          { q: "Dov'è il parco?", options: ["In via Mazzini", "Vicino a casa di Giulia", "In piazza"], a: 1, en: "Where is the park?" },
+          { q: "Ci sono molti negozi?", options: ["No, non ci sono negozi", "No, pochi", "Sì, molti"], a: 1, en: "Are there many shops?" },
+          { q: "Dov'è il supermercato?", options: ["Di fronte alla farmacia", "Dietro la banca", "Accanto alla banca"], a: 2, en: "Where is the supermarket?" },
+          {
+            q: "Dov'è la fermata?",
+            options: ["Accanto al supermercato", "In via Mazzini, a destra", "In piazza, vicino alla farmacia"],
+            a: 2,
+            en: "Where is the bus stop?"
+          },
+          { q: "Che autobus prende Giulia per la scuola?", options: ["Il 31", "Il 25", "Il 15"], a: 1, en: "Which bus does Giulia take to the school?" }
+        ],
+        order: [[0, 4]]
       },
-      drills: [],
+      drills: [
+        { q: "In centro ___ una banca.", a: "c'è", options: ["ci sono", "c'è", "è"], en: "In the centre there is a bank.", g: 0 },
+        { q: "A Verona ___ due stazioni.", a: "ci sono", options: ["ci sono", "sono", "c'è"], en: "In Verona there are two stations.", g: 0 },
+        { q: "___ c'è una farmacia qui vicino.", a: "Non", options: ["No", "Non", "Ci"], en: "There isn't a pharmacy near here.", g: 0 },
+        { q: "Scusi, ___ un bar in piazza?", a: "c'è", options: ["è", "ci sono", "c'è"], en: "Excuse me, is there a café in the square?", g: 0 },
+        { q: "___ musei a Bologna?", a: "Ci sono", options: ["Ci sono", "Sono", "C'è"], en: "Are there museums in Bologna?", g: 0 },
+        {
+          q: "Qui ___ ristoranti: andiamo in centro.",
+          a: "non ci sono",
+          options: ["non c'è", "non sono", "non ci sono"],
+          en: "There are no restaurants here: let's go to the centre.",
+          g: 0
+        },
+        { q: "Vicino alla stazione ___ un albergo moderno.", a: "c'è", options: ["sono", "ci sono", "c'è"], en: "Near the station there's a modern hotel.", g: 0 },
+        { q: "A Milano ci sono ___ palazzi moderni.", a: "molti", options: ["molte", "molto", "molti"], en: "In Milan there are many modern buildings.", g: 0 },
+        { q: "A Roma ci sono ___ chiese antiche.", a: "molte", options: ["molta", "molti", "molte"], en: "In Rome there are many old churches.", g: 0 },
+        { q: "In via Dante ci sono ___ negozi.", a: "pochi", options: ["pochi", "poche", "poco"], en: "There are few shops in via Dante.", g: 0 },
+        {
+          q: "La sera in piazza ci sono ___ persone.",
+          a: "poche",
+          options: ["pochi", "poco", "poche"],
+          en: "In the evening there are few people in the square.",
+          g: 0
+        },
+        {
+          q: "Scusi, dov'è la banca? - ___ lì, a destra.",
+          a: "È",
+          options: ["Ci sono", "C'è", "È"],
+          en: "Excuse me, where's the bank? - It's there, on the right.",
+          g: 0
+        },
+        { q: "La biblioteca ___ in via Mazzini.", a: "è", options: ["c'è", "ci sono", "è"], en: "The library is in via Mazzini.", g: 0 },
+        { q: "Dov'è il parcheggio? - ___ dietro la chiesa.", a: "È", options: ["È", "Ci sono", "C'è"], en: "Where's the car park? - It's behind the church.", g: 0 },
+        {
+          q: "Dov'è il comune? - ___ in piazza, accanto alla banca.",
+          a: "È",
+          options: ["Ci sono", "È", "C'è"],
+          en: "Where's the town hall? - It's in the square, next to the bank.",
+          g: 0
+        },
+        {
+          q: "Qui ___ grattacieli: i palazzi sono antichi.",
+          a: "non ci sono",
+          options: ["ci sono", "non ci sono", "non c'è"],
+          en: "There are no skyscrapers here: the buildings are old.",
+          g: 0
+        },
+        { q: "Il sabato Marco va ___ stadio.", a: "allo", options: ["al", "alla", "allo"], en: "On Saturdays Marco goes to the stadium.", g: 1 },
+        { q: "Domenica vado ___ museo con mia sorella.", a: "al", options: ["allo", "alla", "al"], en: "On Sunday I'm going to the museum with my sister.", g: 1 },
+        { q: "Ci vediamo ___ stazione alle otto?", a: "alla", options: ["al", "alla", "all'"], en: "Shall we meet at the station at eight?", g: 1 },
+        { q: "Studio ___ università di Bologna.", a: "all'", options: ["allo", "alla", "all'"], en: "I study at the University of Bologna.", g: 1 },
+        { q: "Do i biscotti ___ bambini.", a: "ai", options: ["alle", "agli", "ai"], en: "I give the biscuits to the children.", g: 1 },
+        { q: "Il professore dà i compiti ___ studenti.", a: "agli", options: ["alle", "agli", "ai"], en: "The teacher gives the homework to the students.", g: 1 },
+        { q: "La biblioteca apre ___ nove.", a: "alle", options: ["alle", "ai", "al"], en: "The library opens at nine.", g: 1 },
+        { q: "Il negozio chiude ___ sette e mezza.", a: "alle", options: ["ai", "alle", "alla"], en: "The shop closes at half past seven.", g: 1 },
+        { q: "Ci vediamo ___ piazza alle sei?", a: "in", options: ["in", "al", "alla"], en: "Shall we meet in the square at six?", g: 1 },
+        { q: "Stasera ceniamo ___ centro.", a: "in", options: ["in", "di", "a"], en: "Tonight we're having dinner in the centre.", g: 1 },
+        { q: "Mio padre lavora ___ banca.", a: "in", options: ["al", "allo", "in"], en: "My father works in a bank.", g: 1 },
+        { q: "Torno ___ casa alle sette.", a: "a", options: ["alla", "al", "a"], en: "I go back home at seven.", g: 1 },
+        { q: "Compro il pane ___ supermercato.", a: "al", options: ["al", "alla", "allo"], en: "I buy bread at the supermarket.", g: 1 },
+        { q: "Andiamo ___ bar? Prendo un caffè.", a: "al", options: ["allo", "al", "all'"], en: "Shall we go to the café? I'll have a coffee.", g: 1 },
+        { q: "Mia sorella aspetta ___ fermata.", a: "alla", options: ["alla", "allo", "al"], en: "My sister is waiting at the stop.", g: 1 },
+        { q: "La fermata è ___ alla banca.", a: "davanti", options: ["dietro", "davanti", "tra"], en: "The stop is in front of the bank.", g: 2 },
+        { q: "Il parcheggio è ___ il museo.", a: "dietro", options: ["vicino", "accanto", "dietro"], en: "The car park is behind the museum.", g: 2 },
+        { q: "La farmacia è accanto ___ stazione.", a: "alla", options: ["al", "alla", "la"], en: "The pharmacy is next to the station.", g: 2 },
+        { q: "Il bar è di fronte ___ museo.", a: "al", options: ["il", "allo", "al"], en: "The café is opposite the museum.", g: 2 },
+        { q: "Lo stadio è lontano ___ qui.", a: "da", options: ["in", "da", "a"], en: "The stadium is far from here.", g: 2 },
+        { q: "Il bar è ___ la farmacia e la banca.", a: "tra", options: ["tra", "davanti", "accanto"], en: "The café is between the pharmacy and the bank.", g: 2 },
+        { q: "La chiesa è ___ al parco.", a: "vicino", options: ["dietro", "vicino", "lontano"], en: "The church is near the park.", g: 2 },
+        {
+          q: "Scusi, la stazione è a destra? - No, è a ___.",
+          a: "sinistra",
+          options: ["dietro", "destra", "sinistra"],
+          en: "Excuse me, is the station on the right? - No, it's on the left.",
+          g: 2
+        },
+        { q: "Ti aspetto ___ alla chiesa.", a: "davanti", options: ["tra", "davanti", "dietro"], en: "I'll wait for you (informal) in front of the church.", g: 2 },
+        { q: "La farmacia è ___ al ristorante.", a: "accanto", options: ["accanto", "dietro", "tra"], en: "The pharmacy is next to the restaurant.", g: 2 },
+        {
+          q: "L'ospedale è ___ da qui: prendo l'autobus.",
+          a: "lontano",
+          options: ["vicino", "lontano", "accanto"],
+          en: "The hospital is far from here: I take the bus.",
+          g: 2
+        },
+        { q: "Abito ___ alla scuola.", a: "di fronte", options: ["di fronte", "tra", "dietro"], en: "I live opposite the school.", g: 2 },
+        { q: "Il comune è tra la chiesa ___ il museo.", a: "e", options: ["e", "da", "a"], en: "The town hall is between the church and the museum.", g: 2 },
+        { q: "La stazione è vicino ___ piazza.", a: "alla", options: ["alla", "la", "al"], en: "The station is near the square.", g: 2 },
+        {
+          q: "Il cinema è a destra, il teatro è a ___.",
+          a: "sinistra",
+          options: ["fronte", "destra", "sinistra"],
+          en: "The cinema is on the right, the theatre is on the left.",
+          g: 2
+        }
+      ],
       pratica: {
         title: "All'ufficio turistico",
         setting: "Emma goes to the tourist office in piazza Maggiore to ask what there is for her sister to do in the centre.",
@@ -3983,7 +5944,18 @@ ITALIANO.register({
           ["Asking for a map", "Mi può dare una cartina?", "Can you give me a map?"],
           ["Asking whether it is far", "Il museo è lontano da qui?", "Is the museum far from here?"],
           ["Thanking for the information", "Grazie, Lei è molto gentile.", "Thank you, you're very kind."]
-        ]
+        ],
+        tf: [
+          ["Emma domanda che cosa c'è da fare in centro.", true, "Emma asks what there is to do in the centre.", 0],
+          ["Il museo è in via Roma.", false, "The museum is in via Roma.", 3],
+          ["Il centro storico ha molte chiese.", true, "The old town has many churches.", 1],
+          ["Il museo apre anche il lunedì.", false, "The museum opens on Mondays too.", 3],
+          ["Il museo chiude alle sei di sera.", true, "The museum closes at six in the evening.", 3],
+          ["Il museo apre alle nove.", false, "The museum opens at nine.", 3],
+          ["Il biglietto costa 8 euro.", true, "The ticket costs 8 euros.", 5],
+          ["Gli studenti pagano 8 euro.", false, "Students pay 8 euros.", 5]
+        ],
+        order: [[0, 3]]
       },
       realia: [
         {
@@ -3991,14 +5963,46 @@ ITALIANO.register({
           title: "Museo civico",
           head: ["Indirizzo", "via Dante 4"],
           rows: [["Da martedì a domenica", "10:00-18:00"], ["Lunedì", "chiuso"], ["Prezzo", "8 euro"], ["Studenti e anziani", "5 euro"], ["Bambini e ragazzi", "non pagano"]],
-          en: "Museo civico\nAddress | via Dante 4\nTuesday to Sunday | 10:00-18:00\nMonday | closed\nPrice | 8 euros\nStudents and senior citizens | 5 euros\nChildren and teenagers | do not pay"
+          en: "Museo civico\nAddress | via Dante 4\nTuesday to Sunday | 10:00-18:00\nMonday | closed\nPrice | 8 euros\nStudents and senior citizens | 5 euros\nChildren and teenagers | do not pay",
+          tf: [
+            ["Il lunedì il museo è chiuso.", true, "On Mondays the museum is closed.", "Lunedì chiuso"],
+            ["Il museo apre anche il lunedì.", false, "The museum opens on Mondays too.", "Lunedì chiuso"],
+            ["Il museo apre anche la domenica.", true, "The museum opens on Sundays too.", "Da martedì a domenica 10:00-18:00"],
+            ["Il museo apre alle nove.", false, "The museum opens at nine.", "Da martedì a domenica 10:00-18:00"],
+            ["Il museo chiude alle sei di sera.", true, "The museum closes at six in the evening.", "Da martedì a domenica 10:00-18:00"],
+            ["Per gli studenti il biglietto costa 8 euro.", false, "For students the ticket costs 8 euros.", "Studenti e anziani 5 euro"],
+            ["Il biglietto costa 8 euro.", true, "The ticket costs 8 euros.", "Prezzo 8 euro"],
+            ["I bambini pagano 5 euro.", false, "Children pay 5 euros.", "Bambini e ragazzi non pagano"]
+          ]
         }
       ],
       reading: {
         title: "Un messaggio dall'albergo",
         text: "Buongiorno, signora Smith!\n\nL'albergo Verdi è in centro, in via Roma. La stazione è vicina: dieci minuti a piedi. È dietro la banca.\n\nQui vicino ci sono due ristoranti e c'è un bar molto buono. In piazza Garibaldi c'è una farmacia. Il supermercato è lontano, ma c'è l'autobus: la fermata è in piazza, a destra.\n\nIl museo è vicino, in via Dante.\n\nA domani!\nStefano, albergo Verdi",
         en: "Good morning, Mrs Smith!\n\nThe Hotel Verdi is in the centre, in Via Roma. The station is close: ten minutes on foot. It's behind the bank.\n\nNear here there are two restaurants and there is a very good café. In Piazza Garibaldi there is a pharmacy. The supermarket is far, but there is the bus: the stop is in the square, on the right.\n\nThe museum is close, in Via Dante.\n\nSee you tomorrow!\nStefano, Hotel Verdi",
-        questions: []
+        questions: [
+          { q: "Chi scrive il messaggio?", options: ["Stefano", "La signora Smith", "Emma"], a: 0, en: "Who writes the message?" },
+          { q: "Dov'è l'albergo Verdi?", options: ["In via Dante", "In piazza Garibaldi", "In via Roma"], a: 2, en: "Where is the Hotel Verdi?" },
+          {
+            q: "La stazione è lontana?",
+            options: ["No, dieci minuti a piedi", "No, cinque minuti a piedi", "Sì, trenta minuti a piedi"],
+            a: 0,
+            en: "Is the station far?"
+          },
+          { q: "Dov'è la stazione?", options: ["Dietro la banca", "Davanti alla banca", "Accanto alla banca"], a: 0, en: "Where is the station?" },
+          { q: "Quanti ristoranti ci sono vicino all'albergo?", options: ["Tre", "Due", "Uno"], a: 1, en: "How many restaurants are there near the hotel?" },
+          { q: "Com'è il bar?", options: ["Nuovo e moderno", "Molto buono", "Brutto"], a: 1, en: "What is the café like?" }
+        ],
+        tf: [
+          ["L'albergo Verdi è in via Roma.", true, "The Hotel Verdi is in via Roma.", "è in centro, in via Roma"],
+          ["La stazione è lontana.", false, "The station is far.", "La stazione è vicina"],
+          ["Vicino all'albergo ci sono due ristoranti.", true, "Near the hotel there are two restaurants.", "Qui vicino ci sono due ristoranti"],
+          ["La stazione è davanti alla banca.", false, "The station is in front of the bank.", "È dietro la banca"],
+          ["La farmacia è in piazza Garibaldi.", true, "The pharmacy is in piazza Garibaldi.", "In piazza Garibaldi c'è una farmacia"],
+          ["Vicino all'albergo ci sono tre bar.", false, "Near the hotel there are three cafés.", "c'è un bar molto buono"],
+          ["Il museo è in via Dante.", true, "The museum is in via Dante.", "Il museo è vicino, in via Dante"],
+          ["Il supermercato è vicino.", false, "The supermarket is close.", "Il supermercato è lontano"]
+        ]
       },
       writing: {
         prompt: "A friend is coming to visit you. Write a short message describing the area where you live: what there is nearby and how to find the bus stop.",
@@ -4021,7 +6025,83 @@ ITALIANO.register({
         role: "a new neighbour who has just moved in next door",
         starter: "Buongiorno! Sono nuovo qui. Scusi, c'è un supermercato in zona?"
       },
-      culture: "In an Italian neighbourhood, look for a big T on a sign outside a small shop: it marks the tabaccheria. It sells far more than tobacco: bus tickets, stamps, top-ups for your phone and many small everyday things. With the bar and the newsstand, it is one of the places where a neighbourhood meets: people stop on their way to work, buy a ticket and say a few words to the owner."
+      culture: "In an Italian neighbourhood, look for a big T on a sign outside a small shop: it marks the tabaccheria. It sells far more than tobacco: bus tickets, stamps, top-ups for your phone and many small everyday things. With the bar and the newsstand, it is one of the places where a neighbourhood meets: people stop on their way to work, buy a ticket and say a few words to the owner.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["C'è una farmacia qui vicino?", "Sì, è in piazza, accanto alla banca."],
+            ["Il museo è lontano?", "No, cinque minuti a piedi."],
+            ["Quanto costa il biglietto?", "Otto euro."],
+            ["Il museo apre anche il lunedì?", "No, il lunedì è chiuso."],
+            ["A che ora chiude la farmacia?", "Alle sette e mezza."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "opposites",
+          pairs: [["vicino", "lontano"], ["a destra", "a sinistra"], ["nuovo", "vecchio"], ["davanti a", "dietro"], ["dentro", "fuori"]]
+        },
+        {
+          t: "sort",
+          ask: "c'è or ci sono?",
+          bins: ["c'è", "ci sono"],
+          items: [["un parco", 0], ["due banche", 1], ["molti negozi", 1], ["una farmacia", 0], ["poche chiese", 1], ["un supermercato", 0], ["tre alberghi", 1], ["traffico", 0]]
+        },
+        {
+          t: "passage",
+          title: "Il mio quartiere",
+          text: "Abito in un quartiere tranquillo. Qui ___ un parco grande e ___ due bar. Non c'è una farmacia, ma c'è un supermercato: è ___ alla banca. La sera vado ___ parco a piedi.",
+          gaps: [
+            { a: "c'è", options: ["c'è", "ci sono", "è"] },
+            { a: "ci sono", options: ["ci sono", "c'è", "sono"] },
+            { a: "accanto", options: ["accanto", "dietro", "tra"] },
+            { a: "al", options: ["al", "allo", "alla"] }
+          ],
+          en: "I live in a quiet neighbourhood. Here there's a big park and there are two cafés. There isn't a pharmacy, but there's a supermarket: it's next to the bank. In the evening I go to the park on foot."
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Abita lontano da qui?",
+          a: "Abiti lontano da qui?",
+          en: "Do you live far from here? (informal)",
+          also: ["Tu abiti lontano da qui?"]
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Vai in centro a piedi?",
+          a: "Va in centro a piedi?",
+          en: "Are you going to the centre on foot? (formal)",
+          also: ["Lei va in centro a piedi?"]
+        },
+        {
+          t: "sort",
+          ask: "a + the article: al, alla or allo?",
+          bins: ["al", "alla", "allo"],
+          items: [["museo", 0], ["parco", 0], ["supermercato", 0], ["stazione", 1], ["fermata", 1], ["biblioteca", 1], ["stadio", 2], ["zio", 2]]
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Abita vicino al parco?",
+          a: "Abiti vicino al parco?",
+          en: "Do you live near the park? (informal)",
+          also: ["Tu abiti vicino al parco?"]
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Lavori vicino alla stazione?",
+          a: "Lavora vicino alla stazione?",
+          en: "Do you work near the station? (formal)",
+          also: ["Lei lavora vicino alla stazione?"]
+        },
+        { t: "transform", how: "plural", from: "La chiesa è antica.", a: "Le chiese sono antiche.", en: "The churches are old." },
+        { t: "transform", how: "singular", from: "I palazzi sono moderni.", a: "Il palazzo è moderno.", en: "The building is modern." }
+      ]
     },
     {
       id: "a1-12",
@@ -4742,6 +6822,3469 @@ ITALIANO.register({
           a: "Non fumare davanti all'entrata!",
           en: "Don't smoke in front of the entrance! (informal)"
         }
+      ]
+    },
+    {
+      id: "a1-13",
+      title: "Un biglietto per Firenze",
+      subtitle: "Trains, tickets and timetables",
+      goals: ["Buy a train ticket and ask for the time and the platform", "Read a departures board and a ticket", "Understand a station announcement", "Say how long a journey takes", "Ask a stranger for information with Sa ...?"],
+      qlang: "it",
+      fields: [
+        { en: "transport", from: 0, to: 12 },
+        { en: "at the station", from: 13, to: 25 },
+        { en: "travel verbs and the verbs of the unit", from: 26, to: 33 }
+      ],
+      vocab: [
+        ["il treno", "train", "Il treno per Roma è alle dieci.", "The train to Rome is at ten."],
+        ["il viaggio", "trip, journey", "Il viaggio in pullman è lungo ma tranquillo.", "The coach journey is long but quiet."],
+        ["la macchina", "car", "Paola va al lavoro in macchina.", "Paola goes to work by car."],
+        ["la nave", "ship", "A Napoli prendo la nave per Capri.", "In Naples I take the ship to Capri."],
+        ["la metropolitana", "underground", "A Milano prendo spesso la metropolitana.", "In Milan I often take the underground."],
+        ["il tram", "tram", "Il tram si ferma davanti alla stazione.", "The tram stops in front of the station."],
+        ["l'aereo", "aeroplane", "Lucy arriva da Londra in aereo.", "Lucy arrives from London by plane."],
+        ["la bicicletta", "bicycle", "Giulia va in palestra in bicicletta.", "Giulia goes to the gym by bicycle."],
+        ["il motorino", "moped", "Mio cugino va a scuola in motorino.", "My cousin goes to school by moped."],
+        ["l'aeroporto", "airport", "L'aeroporto è lontano dal centro.", "The airport is far from the centre."],
+        ["il taxi", "taxi", "Di notte prendo un taxi.", "At night I take a taxi."],
+        ["il pullman", "coach", "Il pullman per Firenze costa otto euro.", "The coach to Florence costs eight euros."],
+        ["la moto", "motorbike", "Roberto ha una moto nuova.", "Roberto has a new motorbike."],
+        ["il biglietto", "ticket", "Ho il biglietto per il treno delle otto.", "I have the ticket for the eight o'clock train."],
+        ["l'ufficio informazioni", "information office", "L'ufficio informazioni è accanto alla biglietteria.", "The information office is next to the ticket office."],
+        ["la biglietteria", "ticket office", "La biglietteria apre alle sei.", "The ticket office opens at six."],
+        ["l'orario", "timetable; opening hours", "Guardo l'orario dei treni.", "I look at the train timetable."],
+        ["intero", "full-price, of a ticket", "Il biglietto intero costa nove euro.", "The full-price ticket costs nine euros."],
+        ["ridotto", "reduced, of a ticket", "I bambini hanno il biglietto ridotto.", "Children have a reduced ticket."],
+        ["l'adulto", "adult", "Due adulti e un bambino, per favore.", "Two adults and a child, please."],
+        ["la carrozza", "coach (of a train)", "La nostra carrozza è l'ultima.", "Our coach is the last one."],
+        ["il binario", "platform", "Il treno per Ravenna parte dal binario tre.", "The train to Ravenna leaves from platform three."],
+        ["la partenza", "departure", "La partenza è alle otto e dieci.", "Departure is at ten past eight."],
+        ["l'arrivo", "arrival", "L'arrivo a Roma è alle undici.", "Arrival in Rome is at eleven."],
+        ["il ritardo", "delay", "Il treno da Milano è in ritardo.", "The train from Milan is late."],
+        ["il posto", "seat", "Il mio posto è accanto al tuo.", "My seat is next to yours."],
+        ["partire", "to leave, to depart", "Il pullman parte alle sette.", "The coach leaves at seven."],
+        ["arrivare", "to arrive", "Siamo arrivati ieri.", "We arrived yesterday."],
+        ["dire", "to say, tell", "Scusa, che cosa dici? Non capisco.", "Sorry, what are you saying? I don't understand."],
+        ["sapere", "to know", "Sara sa nuotare molto bene.", "Sara can swim very well."],
+        ["chiedere", "to ask", "Chiedo l'orario all'ufficio informazioni.", "I ask for the timetable at the information office."],
+        ["scendere", "to get off", "Emma scende dall'autobus in piazza.", "Emma gets off the bus in the square."],
+        ["salire", "to get on", "Saliamo sul treno al binario sette.", "We get on the train at platform seven."],
+        ["timbrare", "to validate (a ticket)", "Sull'autobus devi timbrare il biglietto.", "On the bus you have to validate the ticket."]
+      ],
+      grammar: [
+        {
+          h: "Preposition + article: al, dal, del, nel, sul",
+          table: [
+            ["a", "al, allo, all', alla", "ai, agli, alle"],
+            ["da", "dal, dallo, dall', dalla", "dai, dagli, dalle"],
+            ["di", "del, dello, dell', della", "dei, degli, delle"],
+            ["in", "nel, nello, nell', nella", "nei, negli, nelle"],
+            ["su", "sul, sullo, sull', sulla", "sui, sugli, sulle"]
+          ],
+          tcols: "iii",
+          body: "The prepositions **a** (to, at), **da** (from), **di** (of), **in** (in) and **su** (on) join the definite article that follows them into one word: **da** + **il** gives **dal**, **su** + **il** gives **sul**. You already know the **a** row from Unit 11: **al bar**, **alla stazione**.\n\nThe ending is always the article you would use anyway: **il binario** gives **dal binario**, **lo zaino** gives **nello zaino**, **l'aeroporto** gives **all'aeroporto**, **le otto** gives **delle otto**. Notice that **in** becomes **ne-** and **di** becomes **de-**: **in** + **la** gives **nella**, **di** + **i** gives **dei**.\n\nThe prepositions **con**, **per** and **tra** stay separate: **con il treno**, **per la stazione**.\n\nMost countries take **in** with no article (**in Italia**, **in Spagna**), but a country with a plural name takes **in** + the article: **negli Stati Uniti**, **nei Paesi Bassi**. With a city you normally use **a** alone, with no article: **a Boston**, **a Firenze**.",
+          examples: [
+            ["Il treno per Firenze parte dal binario sette.", "The train to Florence leaves from platform seven."],
+            ["Prendiamo il treno delle otto e dieci.", "We are taking the ten past eight train."],
+            ["I biglietti sono nello zaino.", "The tickets are in the rucksack."],
+            ["La sorella di Tom abita negli Stati Uniti, a Boston.", "Tom's sister lives in the United States, in Boston."]
+          ]
+        },
+        {
+          h: "Dire and sapere",
+          table: [["io", "dico", "so"], ["tu", "dici", "sai"], ["lui / lei / Lei", "dice", "sa"], ["noi", "diciamo", "sappiamo"], ["voi", "dite", "sapete"], ["loro", "dicono", "sanno"]],
+          tcols: "sii",
+          verb: ["dire", "sapere"],
+          body: "**Dire** (to say, to tell) and **sapere** (to know) are two irregular verbs: learn their forms from the table. **Dire** has **dic-** in every form except **voi dite**.\n\n**Sa ...?** and **Sai ...?** open a question to someone who may know the answer. Use **Sa ...?** with a person you call Lei: **Scusi, sa dov'è il binario 7?** is the polite way to ask a stranger. Use **Sai ...?** with a friend you call tu: **Sai dov'è la fermata?**\n\nIf you do not know, the answer is **Non lo so** (I don't know): learn it as a whole.\n\n**Sapere** + infinitive means knowing how to do something: **So cucinare** (I can cook).\n\nTo ask for a word in Italian, use **Come si dice ...?** (How do you say ...?): **Come si dice 'ticket' in italiano?**",
+          examples: [
+            ["Scusi, sa dov'è la biglietteria?", "Excuse me, do you know where the ticket office is?"],
+            ["Non lo so, devo chiedere a Sara.", "I don't know, I have to ask Sara."],
+            ["Che cosa dice il professore?", "What is the teacher saying?"],
+            ["Pablo sa parlare spagnolo e inglese.", "Pablo can speak Spanish and English."]
+          ]
+        },
+        {
+          h: "Ci vuole, ci vogliono; da ... a; partire per",
+          table: [
+            ["ci vuole + singular", "it takes", "Ci vuole un'ora."],
+            ["ci vogliono + plural", "it takes", "Ci vogliono quaranta minuti."],
+            ["Quanto tempo ci vuole?", "How long does it take?", "Quanto tempo ci vuole in treno?"],
+            ["da ... a ...", "from ... to ...", "da Bologna a Firenze"],
+            ["partire per", "to leave for", "Parto per Firenze."],
+            ["partire da", "to leave from", "Il treno parte dal binario 5."],
+            ["arrivare a", "to arrive in, at", "Arriviamo a Firenze alle nove."],
+            ["in treno, in autobus, a piedi", "by train, by bus, on foot", "Vado a Firenze in treno."]
+          ],
+          tcols: "iei",
+          body: "To say how long something takes, use **ci vuole** with a singular (**ci vuole un'ora**) and **ci vogliono** with a plural (**ci vogliono due ore**). The question is **Quanto tempo ci vuole?**\n\nFor a route, use **da** ... **a** ...: **da Bologna a Firenze**. You **partire per** a destination (**parto per Roma**) and **partire da** a place or a platform (**parte dal binario 3**). You **arrivare a** a city (**arrivo a Firenze**), **arrivare in** a country or a region (**arrivare in Toscana**), and **arrivare alla stazione**.\n\nFor means of transport, use **in** with no article: **in treno**, **in autobus**, **in macchina**. When you mean a particular one, use **con** + the article: **con il treno delle 8:10**, **con l'autobus 25**. On foot is **a piedi**.",
+          examples: [
+            ["Domani vado al lavoro in bicicletta, non a piedi.", "Tomorrow I'm going to work by bicycle, not on foot."],
+            ["Da Bologna a Modena ci vogliono trenta minuti in treno.", "From Bologna to Modena it takes thirty minutes by train."],
+            ["Il treno per Venezia parte dal binario otto.", "The train to Venice leaves from platform eight."],
+            ["Quanto tempo ci vuole a piedi fino alla stazione?", "How long does it take to the station on foot?"]
+          ]
+        }
+      ],
+      phrases: [
+        ["Un biglietto per Firenze, per favore.", "A ticket to Florence, please."],
+        ["A che ora parte il prossimo treno?", "What time does the next train leave?"],
+        ["Da quale binario parte il treno?", "Which platform does the train leave from?"],
+        ["Quanto tempo ci vuole in pullman?", "How long does it take by coach?"],
+        ["In metropolitana ci vogliono dieci minuti.", "By underground it takes ten minutes."],
+        ["Il treno è in ritardo?", "Is the train late?"],
+        ["Scusi, sa dov'è l'ufficio informazioni?", "Excuse me, do you know where the information office is?"],
+        ["Devo timbrare il biglietto?", "Do I have to validate the ticket?"],
+        ["A quale fermata devo scendere?", "Which stop do I have to get off at?"],
+        ["Posso pagare con la carta di credito?", "Can I pay by credit card?"],
+        ["Scusi, il posto è libero?", "Excuse me, is the seat free?"],
+        ["Sali sul treno, è tardi!", "Get on the train, it's late!"],
+        ["Domani prendo il treno delle otto.", "Tomorrow I'm taking the eight o'clock train."],
+        ["Vado alla stazione in autobus.", "I'm going to the station by bus."],
+        ["Dove posso comprare il biglietto dell'autobus?", "Where can I buy the bus ticket?"],
+        ["A che ora arriva il treno a Ravenna?", "What time does the train arrive in Ravenna?"],
+        ["Dobbiamo partire presto domani.", "We have to leave early tomorrow."],
+        ["Voglio andare a Firenze sabato.", "I want to go to Florence on Saturday."],
+        ["Sai a che ora parte il pullman?", "Do you know what time the coach leaves?"],
+        ["A piedi ci vuole un quarto d'ora.", "On foot it takes a quarter of an hour."]
+      ],
+      dialogue: {
+        title: "Treno o pullman?",
+        setting: "At the school café, Pablo asks Sara how best to get to Florence.",
+        cast: { Pablo: "m", Sara: "f" },
+        lines: [
+          ["Pablo", "Ciao Sara! Sabato io e Ana partiamo per Firenze.", "Hi Sara! On Saturday Ana and I are leaving for Florence."],
+          ["Sara", "Che bello! Andate in treno o in pullman?", "How lovely! Are you going by train or by coach?"],
+          ["Pablo", "Non lo so. Sai quanto tempo ci vuole in treno?", "I don't know. Do you know how long it takes by train?"],
+          ["Sara", "Sì, in treno ci vogliono quaranta minuti.", "Yes, by train it takes forty minutes."],
+          ["Pablo", "E in pullman?", "And by coach?"],
+          ["Sara", "In pullman ci vogliono due ore.", "By coach it takes two hours."],
+          ["Pablo", "Due ore? Sono tante! E quanto costa il biglietto?", "Two hours? That's a lot! And how much is the ticket?"],
+          ["Sara", "Il treno costa 15 euro, il pullman 8.", "The train costs 15 euros, the coach 8."],
+          ["Pablo", "Va bene, prendiamo il treno. A che ora parte?", "All right, we'll take the train. What time does it leave?"],
+          ["Sara", "C'è un treno alle 8:10 dal binario 5. Arriva alle 8:48.", "There's a train at 8:10 from platform 5. It arrives at 8:48."],
+          ["Pablo", "E la sera, per tornare?", "And in the evening, to come back?"],
+          ["Sara", "C'è un treno alle 19:20. Comprate i biglietti in stazione!", "There's a train at 19:20. Buy the tickets at the station!"]
+        ],
+        questions: []
+      },
+      drills: [],
+      pratica: {
+        title: "Alla biglietteria",
+        setting: "At the ticket office of Bologna Centrale, Pablo buys return tickets to Florence for himself and his sister.",
+        cast: { Bigliettaio: "m", Pablo: "m" },
+        learner: "Pablo",
+        lines: [
+          ["Pablo", "Buongiorno. Sabato vado a Firenze con mia sorella: vorrei due biglietti.", "Good morning. On Saturday I'm going to Florence with my sister: I'd like two tickets."],
+          ["Bigliettaio", "Andata o andata e ritorno?", "Single or return?"],
+          ["Pablo", "Andata e ritorno. Torniamo con il treno delle 19:20.", "Return. We're coming back on the 19:20 train."],
+          ["Bigliettaio", "Bene. E a che ora vuole partire sabato mattina?", "Fine. And what time do you want to leave on Saturday morning?"],
+          ["Pablo", "Con il treno delle 8:10. Quanto costa in seconda classe?", "On the 8:10 train. How much is it in second class?"],
+          ["Bigliettaio", "Costa 15 euro a persona per l'andata e 15 per il ritorno.", "It costs 15 euros per person for the outward journey and 15 for the return."],
+          ["Pablo", "E da quale binario parte? Quanto tempo ci vuole?", "And which platform does it leave from? How long does it take?"],
+          ["Bigliettaio", "Dal binario 5. Arriva a Firenze alle 8:48: ci vogliono trentotto minuti.", "From platform 5. It arrives in Florence at 8:48: it takes thirty-eight minutes."],
+          ["Bigliettaio", "Per due persone, andata e ritorno, il totale è 60 euro.", "For two people, return, the total is 60 euros."],
+          ["Pablo", "Pago in contanti: ecco 60 euro. Grazie e arrivederci!", "I'm paying cash: here are 60 euros. Thank you and goodbye!"]
+        ],
+        phrases: [
+          ["Asking for a ticket to a place", "Vorrei un biglietto per Ravenna.", "I'd like a ticket to Ravenna."],
+          ["Single or return", "Andata e ritorno per Modena, per favore.", "A return to Modena, please."],
+          ["Asking when the next train leaves", "Quando parte il prossimo treno per Venezia?", "When does the next train to Venice leave?"],
+          ["Asking which platform", "Da quale binario parte il treno per Rimini?", "Which platform does the train to Rimini leave from?"],
+          ["Asking how long it takes", "Quanto tempo ci vuole per arrivare a Firenze?", "How long does it take to get to Florence?"],
+          ["Asking whether you have to change", "Per Ravenna devo prendere due treni?", "For Ravenna do I have to take two trains?"],
+          ["Asking the price", "Quanto costa un biglietto per Modena?", "How much is a ticket to Modena?"],
+          ["Asking another traveller", "Scusi, sa a che ora arriva il treno?", "Excuse me, do you know what time the train arrives?"]
+        ]
+      },
+      realia: [
+        {
+          type: "table",
+          title: "Partenze",
+          head: ["Ora", "Destinazione", "Treno", "Binario", "Minuti di ritardo"],
+          rows: [
+            ["7:52", "Milano Centrale", "FR", "6", "0"],
+            ["8:05", "Rimini", "REG", "2", "5"],
+            ["8:10", "Firenze", "FR", "5", "0"],
+            ["8:22", "Venezia", "FR", "8", "10"],
+            ["8:36", "Ravenna", "REG", "3", "0"],
+            ["8:50", "Modena", "REG", "4", "0"]
+          ],
+          en: "Departures\nTime | Destination | Train | Platform | Minutes late\n7:52 | Milano Centrale | High-speed | 6 | 0\n8:05 | Rimini | Regional | 2 | 5\n8:10 | Florence | High-speed | 5 | 0\n8:22 | Venice | High-speed | 8 | 10\n8:36 | Ravenna | Regional | 3 | 0\n8:50 | Modena | Regional | 4 | 0"
+        },
+        {
+          type: "ticket",
+          title: "Biglietto",
+          rows: [["Da", "Bologna Centrale"], ["A", "Firenze"], ["Giorno", "06/07"], ["Partenza", "8:10"], ["Arrivo", "8:48"], ["Classe", "Seconda"], ["Carrozza e posto", "4, 12A"], ["Prezzo", "15,00 euro"]],
+          en: "Ticket\nFrom: Bologna Centrale\nTo: Florence\nDay: 06/07\nDeparture: 8:10\nArrival: 8:48\nClass: Second\nCoach and seat: 4, 12A\nPrice: 15.00 euros"
+        }
+      ],
+      listen: [
+        {
+          kind: "announcement",
+          voice: "f",
+          title: "Il treno per Firenze",
+          text: "Signore e signori, buongiorno. Il treno per Firenze delle otto e dieci oggi non parte dal binario cinque. Il treno parte dal binario sette. Il treno delle otto e dieci per Firenze è al binario sette, non al binario cinque. Grazie.",
+          en: "Ladies and gentlemen, good morning. The ten past eight train to Florence is not leaving from platform five today. The train leaves from platform seven. The ten past eight train to Florence is at platform seven, not at platform five. Thank you."
+        },
+        {
+          kind: "announcement",
+          voice: "m",
+          title: "Il treno da Modena",
+          text: "Signore e signori, buonasera. Il treno da Modena delle diciotto e quindici arriva con dieci minuti di ritardo, alle diciotto e venticinque. Il treno arriva al binario quattro. Scusate il ritardo.",
+          en: "Ladies and gentlemen, good evening. The eighteen fifteen train from Modena is arriving ten minutes late, at eighteen twenty-five. The train arrives at platform four. Sorry for the delay."
+        }
+      ],
+      reading: {
+        title: "In treno a Ravenna",
+        text: "Ciao, ragazzi!\n\nVenerdì andiamo a Ravenna in treno. Ci vediamo alle 8:15 alla stazione, davanti alla biglietteria. Il treno parte alle 8:36 dal binario 3 e arriva a Ravenna alle 9:50: ci vuole un'ora e un quarto.\n\nIl biglietto costa 9 euro. Dovete comprare il biglietto prima e portare una bottiglia d'acqua. Per tornare, prendiamo il treno delle 18:05.\n\nSe avete domande, scrivete a me o alla segreteria.\n\nA presto!\nPaolo Bianchi",
+        en: "Hi, everyone!\n\nOn Friday we are going to Ravenna by train. We'll meet at 8:15 at the station, in front of the ticket office. The train leaves at 8:36 from platform 3 and arrives in Ravenna at 9:50: it takes an hour and a quarter.\n\nThe ticket costs 9 euros. You have to buy the ticket beforehand and bring a bottle of water. To come back, we are taking the 18:05 train.\n\nIf you have any questions, write to me or to the school office.\n\nSee you soon!\nPaolo Bianchi",
+        questions: []
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write an e-mail to a coach or railway company (15-30 words): you want to travel from one city to another on a given day. Ask the departure times and the price of a return ticket.",
+        words: [15, 30],
+        model: "Buongiorno, sabato voglio andare in treno da Bologna a Ferrara. A che ora partono i treni? Quanto costa un biglietto per andare e tornare? Grazie, Emma Walker"
+      },
+      speaking: {
+        prompt: "You are at a ticket office. Say where you want to go, when, and what kind of ticket you want; then ask three things.",
+        points: ["where you want to go", "when you want to leave", "what kind of ticket you want", "three questions: the price, the platform and how long it takes"],
+        model: "Buongiorno. Domani mattina vorrei andare a Venezia, con il treno delle nove. Vorrei un biglietto intero in seconda classe, per andare e tornare. Quanto costa? E da quale binario parte? Quanto tempo ci vuole fino a Venezia? Grazie."
+      },
+      roleplay: {
+        scenario: "You are at a small station and your train is not on the board. Ask the employee whether it is late, which platform it leaves from and how long the journey takes.",
+        role: "an employee at a small railway station",
+        starter: "Buonasera. Prego, mi dica."
+      },
+      culture: "On city buses you normally buy your ticket before boarding, at a tabaccheria (tobacconist's), a newsstand or a machine, and stamp it in the machine on board. Travelling with an unstamped ticket can earn you a fine."
+    },
+    {
+      id: "a1-14",
+      title: "La spesa della settimana",
+      subtitle: "Market, supermarket and quantities",
+      goals: [
+        "Ask for an amount of something and say how much you want",
+        "Ask the price of one thing and of several",
+        "Shop at a market stall and at a counter",
+        "Say there is much, little or too much of something",
+        "Follow a simple recipe"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "shops", from: 0, to: 15 },
+        { en: "fruit and vegetables", from: 16, to: 29 },
+        { en: "groceries and quantities", from: 30, to: 46 },
+        { en: "supermarket and cooking", from: 47, to: 61 }
+      ],
+      vocab: [
+        ["il mercato", "market", "Il sabato vado al mercato.", "On Saturdays I go to the market."],
+        ["fare la spesa", "to do the food shopping", "Faccio la spesa al supermercato.", "I do the food shopping at the supermarket."],
+        ["caro", "expensive", "Questo vino è caro.", "This wine is expensive."],
+        ["economico", "cheap, inexpensive", "Il mercato è economico.", "The market is cheap."],
+        ["fare shopping", "to go shopping", "Il sabato Giulia fa shopping in centro.", "On Saturdays Giulia goes shopping in the centre."],
+        ["la macelleria", "butcher's", "In macelleria compro il pollo.", "I buy chicken at the butcher's."],
+        ["il forno", "bakery; oven", "Compro il pane al forno vicino a casa.", "I buy bread at the bakery near home."],
+        ["la panetteria", "bakery", "La panetteria apre alle sette.", "The bakery opens at seven."],
+        ["il fruttivendolo", "greengrocer", "Il fruttivendolo ha delle arance molto buone.", "The greengrocer has some very good oranges."],
+        ["gli alimentari", "grocer's", "Il negozio di alimentari chiude alle otto.", "The grocer's closes at eight."],
+        ["il cliente", "customer", "Il cliente aspetta alla cassa.", "The customer is waiting at the till."],
+        ["il centro commerciale", "shopping centre", "Andiamo al centro commerciale in macchina.", "We're going to the shopping centre by car."],
+        ["costare", "to cost", "Le banane costano poco.", "Bananas don't cost much."],
+        ["l'offerta", "offer; in offerta: on offer", "Oggi il formaggio è in offerta.", "Today the cheese is on offer."],
+        ["la pescheria", "fishmonger's", "Il venerdì compro il pesce in pescheria.", "On Fridays I buy fish at the fishmonger's."],
+        ["la salumeria", "delicatessen", "La salumeria in piazza ha dei salumi molto buoni.", "The delicatessen in the square has some very good cold meats."],
+        ["la mela", "apple", "Le mele sono buone.", "The apples are good."],
+        ["il pomodoro", "tomato", "Mi piacciono i pomodori.", "I like tomatoes."],
+        ["la patata", "potato", "Compro un chilo di patate.", "I'm buying a kilo of potatoes."],
+        ["il fungo", "mushroom", "Non mi piacciono i funghi.", "I don't like mushrooms."],
+        ["la carota", "carrot", "Taglia le carote, per favore.", "Cut the carrots, please."],
+        ["la zucchina", "courgette", "Le zucchine costano tre euro al chilo.", "Courgettes cost three euros a kilo."],
+        ["la cipolla", "onion", "Non metto la cipolla nel sugo.", "I don't put onion in the sauce."],
+        ["l'aglio", "garlic", "Marco non mangia l'aglio.", "Marco doesn't eat garlic."],
+        ["l'arancia", "orange", "Mangio un'arancia ogni giorno.", "I eat an orange every day."],
+        ["la banana", "banana", "Tom mangia una banana a colazione.", "Tom eats a banana at breakfast."],
+        ["la pera", "pear", "Le pere sono un po' care.", "The pears are a bit expensive."],
+        ["l'oliva", "olive", "Metti delle olive nell'insalata.", "Put some olives in the salad."],
+        ["la fragola", "strawberry", "Le fragole sono molto buone a maggio.", "Strawberries are very good in May."],
+        ["il limone", "lemon", "Vorrei un tè con il limone.", "I'd like a tea with lemon."],
+        ["il chilo", "kilo", "Vorrei un chilo di mele.", "I'd like a kilo of apples."],
+        ["l'etto", "100 grams", "Un etto di olive, per favore.", "A hundred grams of olives, please."],
+        ["la fetta", "slice", "Ne prendo quattro fette.", "I'll take four slices (of it)."],
+        ["l'uovo", "egg", "A colazione mangio un uovo.", "At breakfast I eat an egg."],
+        ["il salame", "salami", "Il salame è troppo salato per me.", "The salami is too salty for me."],
+        ["il grammo", "gram", "Un etto è cento grammi.", "One etto is a hundred grams."],
+        ["mezzo chilo", "half a kilo", "Compro mezzo chilo di pane.", "I'm buying half a kilo of bread."],
+        ["il litro", "litre", "Bevo un litro d'acqua al giorno.", "I drink a litre of water a day."],
+        ["l'olio", "oil", "L'olio italiano è buono ma caro.", "Italian oil is good but expensive."],
+        ["il sale", "salt", "Nella pasta non metto molto sale.", "I don't put much salt in the pasta."],
+        ["il pepe", "pepper", "Vuoi del pepe sulla pasta?", "Do you want some pepper on the pasta?"],
+        ["la mozzarella", "mozzarella", "Compro una mozzarella per la pizza.", "I'm buying a mozzarella for the pizza."],
+        ["la confezione", "pack", "Una confezione di biscotti costa due euro.", "A pack of biscuits costs two euros."],
+        ["pesare", "to weigh", "Il fruttivendolo pesa le mele.", "The greengrocer weighs the apples."],
+        ["i salumi", "cold meats", "Mio marito non mangia i salumi.", "My husband doesn't eat cold meats."],
+        ["la farina", "flour", "Per la torta ci vuole mezzo chilo di farina.", "For the cake you need half a kilo of flour."],
+        ["la scatola", "box, tin", "Compro una scatola di pomodori.", "I'm buying a tin of tomatoes."],
+        ["la carta", "(bank) card", "Pago con la carta.", "I'll pay by card."],
+        ["mettere", "to put", "Metto il latte nel caffè.", "I put milk in my coffee."],
+        ["il condimento", "seasoning", "Per l'insalata il condimento è olio e sale.", "For the salad, the seasoning is oil and salt."],
+        ["la pentola", "pot", "Metti l'acqua nella pentola.", "Put the water in the pot."],
+        ["la padella", "frying pan", "Cucino i funghi in padella.", "I cook the mushrooms in a frying pan."],
+        ["il carrello", "trolley", "Prendo un carrello all'entrata.", "I take a trolley at the entrance."],
+        ["il sacchetto", "bag (plastic or paper)", "Vuole un sacchetto, signora?", "Would you like a bag, madam?"],
+        ["la cassa", "till", "Paghiamo alla cassa.", "We pay at the till."],
+        ["assaggiare", "to taste", "Posso assaggiare il formaggio?", "Can I taste the cheese?"],
+        ["l'ingrediente", "ingredient", "Quali ingredienti ci vogliono?", "Which ingredients do you need?"],
+        ["tagliare", "to cut", "Taglio il pane per la colazione.", "I cut the bread for breakfast."],
+        ["la fila", "queue", "Al supermercato c'è sempre la fila.", "At the supermarket there's always a queue."],
+        ["la lista della spesa", "shopping list", "Scrivo la lista della spesa.", "I write the shopping list."],
+        ["aggiungere", "to add", "Aggiungo un po' di sale.", "I add a bit of salt."],
+        ["mescolare", "to stir, to mix", "Mescola il sugo con il cucchiaio.", "Stir the sauce with the spoon."]
+      ],
+      grammar: [
+        {
+          h: "Some: del, della, dei ... and un po' di",
+          table: [
+            ["di + il", "del", "del pane"],
+            ["di + lo", "dello", "dello zucchero"],
+            ["di + l'", "dell'", "dell'acqua"],
+            ["di + la", "della", "della pasta"],
+            ["di + i", "dei", "dei pomodori"],
+            ["di + gli", "degli", "degli amici"],
+            ["di + le", "delle", "delle mele"]
+          ],
+          tcols: "iii",
+          body: "As the table in Unit 13 showed, **di** joins with the word for *the*: **di + il = del**, **di + la = della**, **di + i = dei**, and so on. Before a noun these forms also mean *some*, an amount you do not say exactly: **Compro del pane** means *I'm buying some bread*, and **Vorrei delle mele** means *I'd like some apples*.\n\nWith things you cannot count, such as milk, salt or cheese, you can also say **un po' di** (*a bit of*): **un po' di latte**, **un po' di sale**.\n\nAfter an exact amount use plain **di**, with no article: **un chilo di mele**, **una bottiglia di vino**, **due etti di prosciutto**. Before a vowel **di** often becomes **d'**: **un bicchiere d'acqua**.",
+          examples: [
+            ["Vorrei del pane e delle olive.", "I'd like some bread and some olives."],
+            ["Bevo un po' di latte la mattina.", "I drink a bit of milk in the morning."],
+            ["Compro mezzo chilo di funghi.", "I'm buying half a kilo of mushrooms."],
+            ["Prendi dell'acqua o della birra?", "Will you have some water or some beer?"]
+          ]
+        },
+        {
+          h: "How much, how many: quanto, quanta, quanti, quante; and Quanto costa, quanto costano?",
+          table: [
+            ["quanto", "how much (masculine)", "Quanto pane vuole?"],
+            ["quanta", "how much (feminine)", "Quanta pasta compro?"],
+            ["quanti", "how many (masculine)", "Quanti pomodori vuole?"],
+            ["quante", "how many (feminine)", "Quante mele prende?"],
+            ["un chilo di, mezzo chilo di", "a kilo of, half a kilo of", "un chilo di mele"],
+            ["un etto di", "100 grams of", "due etti di formaggio"],
+            ["un litro di", "a litre of", "un litro di latte"],
+            ["Quanto costa? / Quanto costano?", "how much is it? / are they?", "Quanto costano i pomodori?"]
+          ],
+          tcols: "iei",
+          body: "Before a noun, **quanto** means *how much* or *how many* and agrees with the noun like an adjective: **Quanto pane?**, **Quanta pasta?**, **Quanti pomodori?**, **Quante mele?**\n\nTo ask a price, use **quanto** with **costare**. Here **quanto** never changes; the verb agrees with the thing you ask about: **Quanto costa il formaggio?** for one thing, **Quanto costano le pere?** for several.\n\nAn amount is followed by plain **di**: **un chilo di**, **mezzo chilo di**, **un etto di** (100 grams, so **due etti** are 200 grams), **un litro di**. The price per kilo is **al chilo**: **Le mele costano due euro al chilo.**",
+          examples: [
+            ["Quante arance vuole, signora?", "How many oranges would you like, madam?"],
+            ["Quanto costano le zucchine? Due euro al chilo.", "How much are the courgettes? Two euros a kilo."],
+            ["Vorrei tre etti di salame.", "I'd like three hundred grams of salami."],
+            ["Quanta farina ci vuole?", "How much flour do you need?"]
+          ]
+        },
+        {
+          h: "Molto, poco, tanto, troppo, tutto",
+          table: [["molto", "molta", "molti", "molte"], ["poco", "poca", "pochi", "poche"], ["tanto", "tanta", "tanti", "tante"], ["troppo", "troppa", "troppi", "troppe"], ["tutto", "tutta", "tutti", "tutte"]],
+          tcols: "iiii",
+          body: "Before a noun, **molto**, **poco**, **tanto**, **troppo** and **tutto** agree with it like adjectives: **molta frutta** (a lot of fruit), **pochi soldi** (little money), **troppe cose** (too many things).\n\nWith a verb, or before an adjective, **molto**, **poco**, **tanto** and **troppo** are adverbs and never change: **mangio molto** (I eat a lot), **è troppo caro** (it's too expensive), **la pasta è molto buona** (the pasta is very good).\n\nOn its own, **tutto** means *everything*: **Mangio tutto.** Before a noun, **tutto** also takes the article: **tutto il giorno** (all day), **tutta la settimana** (all week), **tutti i giorni** (every day).",
+          examples: [
+            ["Giulia mangia molta frutta.", "Giulia eats a lot of fruit."],
+            ["Oggi il fruttivendolo ha poche fragole.", "Today the greengrocer has few strawberries."],
+            ["Le pere sono troppo care.", "The pears are too expensive."],
+            ["Sara studia tutto il pomeriggio.", "Sara studies all afternoon."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Vorrei un chilo di mele, per favore.", "I'd like a kilo of apples, please."],
+        ["Compro del pane e del formaggio.", "I'm buying some bread and some cheese."],
+        ["Vorrei un po' di formaggio.", "I'd like a bit of cheese."],
+        ["Faccio la spesa il sabato mattina.", "I do the food shopping on Saturday mornings."],
+        ["Va bene, pago con la carta.", "All right, I'll pay by card."],
+        ["Il sabato faccio la spesa con mia madre.", "On Saturdays I do the food shopping with my mother."],
+        ["Vorrei una bottiglia d'acqua e del pane.", "I'd like a bottle of water and some bread."],
+        ["Quanto costano le arance al chilo?", "How much are the oranges per kilo?"],
+        ["Mi dà mezzo chilo di funghi?", "Can you give me half a kilo of mushrooms?"],
+        ["Quanti pomodori ci vogliono per il sugo?", "How many tomatoes do you need for the sauce?"],
+        ["Oggi le fragole costano troppo.", "Strawberries cost too much today."],
+        ["Abbiamo poca pasta e poco latte.", "We have little pasta and little milk."],
+        ["Al mercato c'è molta frutta.", "There is a lot of fruit at the market."],
+        ["Le zucchine sono in offerta oggi.", "Courgettes are on offer today."],
+        ["Il pane del forno è molto buono.", "The bread from the bakery is very good."],
+        ["Mangio tutto, anche l'aglio.", "I eat everything, even garlic."],
+        ["Faccio la spesa tutte le settimane.", "I do the food shopping every week."],
+        ["Quanto costa un litro di latte?", "How much is a litre of milk?"],
+        ["Prendi il carrello, io prendo la lista.", "Take the trolley, I'll take the list."],
+        ["Alla cassa ci sono troppi clienti.", "There are too many customers at the till."]
+      ],
+      dialogue: {
+        title: "Al banco della frutta",
+        setting: "A fruit and vegetable stall at the market in the square.",
+        cast: { Venditore: "m", Emma: "f" },
+        lines: [
+          ["Venditore", "Buongiorno, signora! Prego?", "Good morning, madam! What would you like?"],
+          ["Emma", "Buongiorno. Vorrei delle mele. Quanto costano?", "Good morning. I'd like some apples. How much are they?"],
+          ["Venditore", "Le mele costano 2 euro al chilo.", "The apples cost 2 euros a kilo."],
+          ["Emma", "E le pere, quanto costano?", "And the pears, how much are they?"],
+          ["Venditore", "Le pere costano 3,50 euro al chilo, ma sono molto buone.", "The pears cost 3.50 euros a kilo, but they are very good."],
+          ["Emma", "Bene, prendo un chilo di mele.", "Good, I'll take a kilo of apples."],
+          ["Venditore", "Ecco. Altro?", "Here you are. Anything else?"],
+          ["Emma", "Sì, vorrei anche dei pomodori e un po' di insalata.", "Yes, I'd also like some tomatoes and a bit of salad."],
+          ["Venditore", "Mezzo chilo di pomodori va bene?", "Is half a kilo of tomatoes all right?"],
+          ["Emma", "Sì, va bene. Quant'è?", "Yes, that's fine. How much is it?"],
+          ["Venditore", "Sono cinque euro e ottanta.", "That's five euros eighty."],
+          ["Emma", "Ecco. Grazie e buona giornata!", "Here you are. Thank you and have a nice day!"]
+        ],
+        questions: []
+      },
+      drills: [],
+      pratica: {
+        title: "Al banco dei salumi",
+        setting: "The deli counter of a supermarket: Emma takes a number and waits her turn.",
+        cast: { Commessa: "f", Emma: "f" },
+        learner: "Emma",
+        lines: [
+          ["Commessa", "Buongiorno! Il trentasei?", "Good morning! Number thirty-six?"],
+          ["Emma", "Sì, sono io. Vorrei due etti di prosciutto, per favore.", "Yes, that's me. I'd like 200 grams of ham, please."],
+          ["Commessa", "Ecco. Così va bene o un po' di più?", "There. Is this all right, or a bit more?"],
+          ["Emma", "Un po' di più. Vorrei anche del formaggio: quanto costa al chilo?", "A bit more. I'd also like some cheese: how much is it per kilo?"],
+          ["Commessa", "Costa 18 euro al chilo. Quanto formaggio vuole?", "It's 18 euros a kilo. How much cheese would you like?"],
+          ["Emma", "Due etti, per favore.", "200 grams, please."],
+          ["Commessa", "Ecco a Lei. Altro?", "Here you are. Anything else?"],
+          ["Emma", "No, grazie, basta così. Posso pagare con il bancomat?", "No, thank you, that's all. Can I pay by debit card?"],
+          ["Commessa", "Sì, certo. Deve pagare alla cassa.", "Yes, of course. You have to pay at the till."],
+          ["Emma", "Va bene. Grazie, buona giornata!", "All right. Thank you, have a nice day!"]
+        ],
+        phrases: [
+          ["Saying it is your turn", "Sono io, buongiorno.", "That's me, good morning."],
+          ["Asking for an amount in etti", "Volevo tre etti di prosciutto.", "I'd like three hundred grams of ham."],
+          ["Saying a little more", "Un po' di più, per favore.", "A little more, please."],
+          ["Saying that is too much", "No, così è troppo.", "No, that's too much."],
+          ["Asking the price per kilo", "Quanto costa il salame al chilo?", "How much is the salami per kilo?"],
+          ["Asking for some slices", "Mi dà sei fette di salame?", "Can you give me six slices of salami?"],
+          ["Saying that is all", "Basta così, grazie.", "That's all, thank you."],
+          ["Asking whether you can pay by card", "Posso pagare con la carta?", "Can I pay by card?"],
+          ["Asking whether the customer wants anything else", "Vuole altro, signora?", "Anything else, madam?"]
+        ]
+      },
+      realia: [
+        {
+          type: "ad",
+          title: "Supermercato: le offerte della settimana",
+          lines: [
+            "Dal 10 al 16 giugno",
+            "Prosciutto, 1 etto: 2,20 euro",
+            "Mozzarella, 1 confezione: 1,10 euro",
+            "Pasta, 1 chilo: 1,60 euro",
+            "Olio, 1 litro: 6,90 euro, prima 8,50 euro",
+            "Pomodori, 1 chilo: 2,40 euro",
+            "Arance, 2 chili: 2,90 euro, prima 3,80 euro"
+          ],
+          en: "Supermarket: this week's offers\nFrom 10 to 16 June\nHam, 1 etto (100 g): 2.20 euros\nMozzarella, 1 pack: 1.10 euros\nPasta, 1 kilo: 1.60 euros\nOil, 1 litre: 6.90 euros, was 8.50 euros\nTomatoes, 1 kilo: 2.40 euros\nOranges, 2 kilos: 2.90 euros, was 3.80 euros"
+        },
+        {
+          type: "ticket",
+          title: "Scontrino",
+          rows: [
+            ["Prosciutto, 2 etti", "4,40 euro"],
+            ["Formaggio, 2 etti", "3,60 euro"],
+            ["Mozzarella, 1 confezione", "1,10 euro"],
+            ["Pasta, 1 chilo", "1,60 euro"],
+            ["Latte, 1 litro", "1,30 euro"],
+            ["Pane, mezzo chilo", "1,90 euro"],
+            ["Olio, 1 litro", "6,90 euro"],
+            ["Totale", "20,80 euro"],
+            ["Pagamento", "carta di credito"]
+          ],
+          en: "Receipt\nHam, 2 etti (200 g): 4.40 euros\nCheese, 2 etti (200 g): 3.60 euros\nMozzarella, 1 pack: 1.10 euros\nPasta, 1 kilo: 1.60 euros\nMilk, 1 litre: 1.30 euros\nBread, half a kilo: 1.90 euros\nOil, 1 litre: 6.90 euros\nTotal: 20.80 euros\nPayment: credit card"
+        },
+        {
+          type: "steps",
+          title: "Pasta al pomodoro",
+          lines: [
+            "Ingredienti per 4 persone",
+            "400 grammi di pasta",
+            "1 chilo di pomodori",
+            "1 cipolla",
+            "4 cucchiai di olio",
+            "1 etto di formaggio",
+            "un po' di sale",
+            "1. Taglia la cipolla e i pomodori.",
+            "2. Metti l'olio in una padella e cucina la cipolla per due minuti.",
+            "3. Aggiungi i pomodori e il sale. Cucina il sugo per quindici minuti.",
+            "4. Prepara la pasta come dice la confezione.",
+            "5. Metti la pasta nella padella con il sugo, mescola e aggiungi il formaggio."
+          ],
+          en: "Tomato pasta\nIngredients for 4 people\n400 grams of pasta\n1 kilo of tomatoes\n1 onion\n4 spoonfuls of oil\n1 etto (100 g) of cheese\na bit of salt\n1. Cut the onion and the tomatoes.\n2. Put the oil in a frying pan and cook the onion for two minutes.\n3. Add the tomatoes and the salt. Cook the sauce for fifteen minutes.\n4. Prepare the pasta as the packet says.\n5. Put the pasta in the frying pan with the sauce, stir and add the cheese."
+        }
+      ],
+      listen: [
+        {
+          kind: "announcement",
+          voice: "m",
+          title: "Annuncio al supermercato",
+          text: "Gentili clienti, buongiorno! Oggi in salumeria c'è un'offerta: il prosciutto costa diciotto euro al chilo, invece di ventidue. Anche la mozzarella è in offerta. Il supermercato oggi chiude alle venti. Grazie e buona spesa!",
+          en: "Dear customers, good morning! Today at the deli counter there is an offer: ham costs eighteen euros a kilo, instead of twenty-two. The mozzarella is on offer too. Today the supermarket closes at 20:00. Thank you and happy shopping!"
+        }
+      ],
+      reading: {
+        title: "Al mercato in piazza",
+        text: "Ciao Sara!\n\nOggi faccio la spesa al mercato in piazza. È molto economico! Le mele costano due euro al chilo e i pomodori tre euro. Compro anche del pane, del formaggio e una bottiglia di vino.\n\nAl mercato c'è anche molta verdura: patate, carote, zucchine e funghi. Le fragole sono molto buone, ma costano troppo: sei euro al chilo! Oggi ci sono poche pere.\n\nVieni anche tu?\nEmma",
+        en: "Hi Sara!\n\nToday I'm doing the food shopping at the market in the square. It's very cheap! The apples cost two euros a kilo and the tomatoes three euros. I'm also buying some bread, some cheese and a bottle of wine.\n\nAt the market there are also a lot of vegetables: potatoes, carrots, courgettes and mushrooms. The strawberries are very good, but they cost too much: six euros a kilo! Today there are few pears.\n\nAre you coming too?\nEmma",
+        questions: []
+      },
+      writing: {
+        prompt: "Your flatmate is going to the supermarket. Write a short note saying what you would like, with quantities, and ask the price of one thing.",
+        words: [20, 40],
+        model: "Ciao Tom! Oggi vai al supermercato? Vorrei del pane, un chilo di mele, dei pomodori e un po' di formaggio. Compri anche una bottiglia d'acqua, per favore? Ti do i soldi stasera. Quanto costa il prosciutto? Grazie!"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "A friend is going to the shop for your dinner for four tonight. Send a message with a shopping list with amounts, and ask about one price (15-30 words).",
+        words: [15, 30],
+        model: "Ciao Paola! Stasera siamo in quattro a cena. Compra mezzo chilo di pasta, un chilo di pomodori, due etti di formaggio e del vino. Quanto costa l'olio? Grazie!"
+      },
+      speaking: {
+        prompt: "Talk about your shopping habits.",
+        points: ["When and where you buy food", "What you usually buy", "How much you buy", "What is dear where you live"],
+        model: "Faccio la spesa al supermercato il venerdì sera, e il sabato vado al mercato. Di solito compro frutta, verdura, pane e latte. Compro molta frutta: due chili di mele e un chilo di arance. Qui la carne e il pesce sono cari, ma la verdura costa poco."
+      },
+      roleplay: {
+        scenario: "You are at a street market in Italy. Buy some fruit and vegetables: ask the prices, say how much you want and pay.",
+        role: "a cheerful stallholder at a fruit and vegetable market",
+        starter: "Buongiorno! Prego, che cosa prende oggi?"
+      },
+      culture: "At the deli counter Italians order in etti: un etto is 100 grams, so due etti di prosciutto is 200 grams of ham. Fare la spesa means food shopping only; shopping for clothes is fare shopping. At market stalls, let the seller pick the fruit rather than touching it yourself."
+    },
+    {
+      id: "a1-15",
+      title: "Posso provarlo?",
+      subtitle: "Clothes, colours and sizes",
+      goals: ["Name clothes and say what someone is wearing", "Say the colour of something", "Point things out with questo and quello", "Ask for a size, try something on and ask the price", "Say 'it' and 'them' with lo, la, li, le"],
+      qlang: "it",
+      fields: [
+        { en: "clothes", from: 0, to: 17 },
+        { en: "colours", from: 18, to: 29 },
+        { en: "size and fit", from: 30, to: 42 }
+      ],
+      vocab: [
+        ["i vestiti", "clothes", "Compro i vestiti in centro.", "I buy clothes in the centre."],
+        ["la maglietta", "T-shirt", "Questa maglietta è bella.", "This T-shirt is nice."],
+        ["i pantaloni", "trousers, pants", "Questi pantaloni sono grandi.", "These trousers are big."],
+        ["le scarpe", "shoes", "Quanto costano queste scarpe?", "How much do these shoes cost?"],
+        ["la giacca", "jacket", "Quella giacca è cara.", "That jacket is expensive."],
+        ["la camicia", "shirt", "La camicia bianca? La metto domani.", "The white shirt? I'll wear it tomorrow."],
+        ["il maglione", "sweater / jumper", "Il maglione rosso è molto caldo.", "The red sweater is very warm."],
+        ["la gonna", "skirt", "Questa gonna è troppo corta.", "This skirt is too short."],
+        ["gli stivali", "boots", "Questi stivali marroni sono comodi.", "These brown boots are comfortable."],
+        ["la sciarpa", "scarf", "Hai una sciarpa? Fa freddo.", "Have you got a scarf? It's cold."],
+        ["il cappello", "hat", "Tom porta un cappello blu.", "Tom is wearing a blue hat."],
+        ["il vestito", "dress", "Giulia mette un vestito rosso per la festa.", "Giulia puts on a red dress for the party."],
+        ["la borsa", "bag", "La borsa di Sara è nera.", "Sara's bag is black."],
+        ["un paio di", "a pair of", "Vorrei un paio di scarpe nere.", "I'd like a pair of black shoes."],
+        ["i jeans", "jeans", "Il sabato Marco porta sempre i jeans.", "On Saturdays Marco always wears jeans."],
+        ["l'abbigliamento", "clothing", "In questa via ci sono tre negozi di abbigliamento.", "In this street there are three clothes shops."],
+        ["la cintura", "belt", "Questa cintura è troppo lunga.", "This belt is too long."],
+        ["il cappotto", "coat", "Il cappotto grigio costa novanta euro.", "The grey coat costs ninety euros."],
+        ["rosso", "red", "Vorrei delle mele rosse.", "I'd like some red apples."],
+        ["verde", "green", "Preferisco la giacca verde.", "I prefer the green jacket."],
+        ["blu", "blue", "Ho due magliette blu.", "I have two blue T-shirts."],
+        ["rosa", "pink", "Laura ha una borsa rosa.", "Laura has a pink bag."],
+        ["marrone", "brown", "Daniel ha un cappotto marrone.", "Daniel has a brown coat."],
+        ["giallo", "yellow", "Chiara porta una maglietta gialla.", "Chiara is wearing a yellow T-shirt."],
+        ["viola", "purple", "Elena porta una gonna viola.", "Elena is wearing a purple skirt."],
+        ["grigio", "grey", "Franco cerca dei pantaloni grigi.", "Franco is looking for some grey trousers."],
+        ["arancione", "orange", "Questa giacca arancione è bella, ma cara.", "This orange jacket is nice, but expensive."],
+        ["azzurro", "light blue", "Pablo prova una camicia azzurra.", "Pablo tries on a light blue shirt."],
+        ["il colore", "colour", "Di che colore è la tua borsa?", "What colour is your bag?"],
+        ["beige", "beige", "Silvia porta un cappotto beige.", "Silvia is wearing a beige coat."],
+        ["la taglia", "size (clothes)", "Che taglia porta, signora?", "What size do you take, madam?"],
+        ["il camerino", "fitting room", "Il camerino è in fondo a destra.", "The fitting room is at the back on the right."],
+        ["provare", "to try on", "Posso provare questi pantaloni?", "Can I try these trousers on?"],
+        ["stretto", "tight / narrow", "Questi pantaloni sono un po' stretti.", "These trousers are a bit tight."],
+        ["largo", "loose / wide", "Il maglione è troppo largo.", "The sweater is too loose."],
+        ["lo sconto", "discount", "C'è uno sconto del venti per cento.", "There is a twenty per cent discount."],
+        ["comodo", "comfortable", "Queste scarpe sono molto comode.", "These shoes are very comfortable."],
+        ["scomodo", "uncomfortable", "Gli stivali neri sono scomodi.", "The black boots are uncomfortable."],
+        ["cambiare", "to change, to exchange", "Il maglione è stretto: lo cambio.", "The sweater is tight: I'll exchange it."],
+        ["spendere", "to spend (money)", "Non voglio spendere molto per un regalo.", "I don't want to spend a lot on a present."],
+        ["il numero", "size (of shoes)", "Per le scarpe porto il numero quaranta.", "For shoes I take a size forty."],
+        ["i saldi", "the sales", "I saldi cominciano a luglio.", "The sales start in July."],
+        ["stare bene", "to suit, to fit (of clothes)", "Questa giacca ti sta molto bene.", "This jacket suits you very well."]
+      ],
+      grammar: [
+        {
+          h: "This and that: questo, quello",
+          table: [
+            ["il negozio", "quel negozio", "quei negozi"],
+            ["lo studente", "quello studente", "quegli studenti"],
+            ["l'albergo", "quell'albergo", "quegli alberghi"],
+            ["la giacca", "quella giacca", "quelle giacche"],
+            ["l'amica", "quell'amica", "quelle amiche"]
+          ],
+          tcols: "iii",
+          body: "**Questo** (*this*) is a normal four-form adjective: **questo, questa, questi, queste**. It goes before the noun: **questa giacca**, **questi pantaloni**. Before a vowel you can also write **quest'**: **quest'anno**.\n\n**Quello** (*that*) is trickier: before a noun its endings copy the word for *the*. If you would say **il negozio**, say **quel negozio**; if you would say **lo studente**, say **quello studente**, and so on, as in the table. So **quello** has seven forms before a noun: **quel, quello, quell', quella, quei, quegli, quelle**.\n\n**Bello** before a noun takes the same endings as **quello**: **bel tempo**, **bei pantaloni**, **un bell'albergo**. After the noun or after **è** it is a normal adjective: **la giacca è bella**.\n\nIn shops you also hear **volevo** + infinitive or noun: **Volevo vedere la sciarpa verde in vetrina**. It is a past form used as a fixed phrase, and it is as polite as **vorrei**.",
+          examples: [
+            ["Questa camicia è bella, ma quella giacca è cara.", "This shirt is nice, but that jacket is expensive."],
+            ["Quei jeans sono troppo stretti.", "Those jeans are too tight."],
+            ["Quegli stivali sono di Giulia.", "Those boots are Giulia's."],
+            ["Queste scarpe rosse costano troppo.", "These red shoes cost too much."]
+          ]
+        },
+        {
+          h: "Colours",
+          table: [["rosso", "rossa", "rossi", "rosse"], ["nero", "nera", "neri", "nere"], ["bianco", "bianca", "bianchi", "bianche"], ["verde", "verde", "verdi", "verdi"], ["blu", "blu", "blu", "blu"]],
+          tcols: "iiii",
+          body: "Colours agree like other adjectives (**rosso, rossa, rossi, rosse**; **verde, verdi**) and come after the noun; **blu** never changes.\n\nThere are three kinds of colour. Four forms, like **rosso**: **bianco**, **nero**, **giallo**, **grigio** and **azzurro** (**bianco** gives **bianchi, bianche**, and **grigio** gives **grigi, grigie**). Two forms, like **verde**: **marrone** and **arancione**, with **-e** in the singular and **-i** in the plural: **le scarpe marroni**. One form, like **blu**: **rosa**, **viola** and also **beige** never change: **due borse rosa**.\n\nTo ask the colour, say **Di che colore è?** for one thing and **Di che colore sono?** for more than one.\n\nSome clothes are plural in Italian, like **i pantaloni** and **le scarpe**, so you ask **Quanto costano?**, not **Quanto costa?**: **Quanto costano le scarpe nere?**",
+          examples: [
+            ["Laura porta una gonna gialla.", "Laura is wearing a yellow skirt."],
+            ["Cerco delle scarpe marroni.", "I'm looking for some brown shoes."],
+            ["Vorrei quei jeans blu.", "I'd like those blue jeans."],
+            ["Di che colore sono i tuoi stivali?", "What colour are your boots?"]
+          ]
+        },
+        {
+          h: "It and them: lo, la, li, le",
+          table: [
+            ["lo", "him, it (masculine)", "Il maglione? Lo prendo."],
+            ["la", "her, it (feminine)", "La giacca? La provo."],
+            ["li", "them (masculine)", "I pantaloni? Li compro."],
+            ["le", "them (feminine)", "Le scarpe? Le prendo."],
+            ["provarlo, provarla, provarli, provarle", "to try it, them on", "La gonna? Posso provarla?"],
+            ["mi, ti, ci, vi", "me, you, us, you (plural)", "Mi chiami stasera? Ti vedo domani."]
+          ],
+          tcols: "iei",
+          beyond: true,
+          body: "**Lo**, **la**, **li** and **le** replace a noun you have already named, and they go **before** the verb: **Il maglione? Lo prendo.** **Lo** and **li** are for masculine nouns, **la** and **le** for feminine ones. In the negative, **non** goes before the pronoun: **non la compro**.\n\nWith **potere**, **volere** and **dovere** + infinitive, the pronoun can join the end of the infinitive, which loses its **-e**: **posso provarlo**. Or it goes before the modal verb: **lo posso provare**. Both mean the same. Now **Non lo so** is clear: *I don't know (it)*.\n\n**Mi**, **ti**, **ci** and **vi** (*me, you, us, you* plural) go in the same place: **Mi chiami stasera?**, **Ti vedo domani**. The formal *you* is **La**, which is **la** with a capital letter: **La chiamo domani**.",
+          examples: [
+            ["Questo cappotto è bello: posso provarlo?", "This coat is nice: can I try it on?"],
+            ["Le scarpe gialle? No, non le compro.", "The yellow shoes? No, I'm not buying them."],
+            ["Ciao Marco, ti chiamo domani mattina.", "Hi Marco, I'll call you tomorrow morning."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Scusi, dov'è il camerino?", "Excuse me, where is the fitting room?"],
+        ["Avete questa camicia in blu?", "Have you got this shirt in blue?"],
+        ["Che numero porta, signore?", "What shoe size do you take, sir?"],
+        ["Posso provare queste scarpe?", "Can I try on these shoes?"],
+        ["Questa giacca è troppo stretta.", "This jacket is too tight."],
+        ["Il cappotto è un po' largo.", "The coat is a bit loose."],
+        ["Quanto costano quei pantaloni grigi?", "How much are those grey trousers?"],
+        ["C'è uno sconto sulle scarpe?", "Is there a discount on the shoes?"],
+        ["Mi piace, la prendo.", "I like it, I'll take it."],
+        ["Mi dispiace, è troppo caro.", "I'm sorry, it's too expensive."],
+        ["Di che colore è la sciarpa?", "What colour is the scarf?"],
+        ["Questo colore ti sta bene.", "This colour suits you."],
+        ["Posso pagare con la carta?", "Can I pay by card?"],
+        ["Questi jeans sono stretti e scomodi.", "These jeans are tight and uncomfortable."],
+        ["Preferisco quella borsa bianca.", "I prefer that white bag."],
+        ["Cerco un paio di stivali neri.", "I'm looking for a pair of black boots."],
+        ["Che cosa metti stasera?", "What are you wearing tonight?"],
+        ["Quei jeans sono troppo cari.", "Those jeans are too expensive."],
+        ["Durante i saldi spendo sempre troppo.", "During the sales I always spend too much."],
+        ["Questa borsa è economica e bella.", "This bag is cheap and nice."]
+      ],
+      dialogue: {
+        title: "Un regalo per Ana",
+        setting: "Pablo and Giulia stop in front of a shop window in the centre: Ana's birthday is on Thursday.",
+        cast: { Pablo: "m", Giulia: "f" },
+        lines: [
+          ["Pablo", "Giulia, giovedì è il compleanno di Ana. Che cosa compro?", "Giulia, Ana's birthday is on Thursday. What shall I buy?"],
+          ["Giulia", "Guarda, ci sono i saldi! Ad Ana piacciono i vestiti verdi e blu.", "Look, the sales are on! Ana likes green and blue clothes."],
+          ["Pablo", "Ti piace quella gonna verde?", "Do you like that green skirt?"],
+          ["Giulia", "È bella, ma Ana non porta mai la gonna.", "It's nice, but Ana never wears a skirt."],
+          ["Pablo", "E quel cappello blu? O quegli stivali marroni?", "And that blue hat? Or those brown boots?"],
+          ["Giulia", "Quanto costano gli stivali?", "How much are the boots?"],
+          ["Pablo", "Costano 90 euro. Sono troppo cari.", "They cost 90 euros. They're too expensive."],
+          ["Giulia", "Guarda questa sciarpa verde: è leggera e bella.", "Look at this green scarf: it's light and pretty."],
+          ["Pablo", "Sì, mi piace. Quanto costa?", "Yes, I like it. How much is it?"],
+          ["Giulia", "Costa 25 euro, ma con lo sconto costa 18. È economica!", "It costs 25 euros, but with the discount it costs 18. It's cheap!"],
+          ["Pablo", "Perfetto, la prendo. E per me? Quei jeans neri o quei pantaloni bianchi?", "Perfect, I'll take it. And for me? Those black jeans or those white trousers?"],
+          ["Giulia", "I jeans neri: li preferisco. Entriamo!", "The black jeans: I prefer them. Let's go in!"]
+        ],
+        questions: [
+          { q: "Quando è il compleanno di Ana?", options: ["Sabato", "Lunedì", "Giovedì"], a: 2, en: "When is Ana's birthday?" },
+          {
+            q: "Quali colori piacciono ad Ana?",
+            options: ["Il rosso e il nero", "Il bianco e il grigio", "Il verde e il blu"],
+            a: 2,
+            en: "Which colours does Ana like?"
+          },
+          {
+            q: "Perché Giulia non vuole la gonna per Ana?",
+            options: ["Perché Ana non porta mai la gonna", "Perché è brutta", "Perché è cara"],
+            a: 0,
+            en: "Why doesn't Giulia want the skirt for Ana?"
+          },
+          { q: "Quanto costano gli stivali?", options: ["18 euro", "25 euro", "90 euro"], a: 2, en: "How much are the boots?" },
+          { q: "Di che colore sono gli stivali?", options: ["Neri", "Blu", "Marroni"], a: 2, en: "What colour are the boots?" },
+          { q: "Com'è la sciarpa?", options: ["Leggera e bella", "Stretta e scomoda", "Grande e cara"], a: 0, en: "What is the scarf like?" }
+        ],
+        order: [[5, 10]]
+      },
+      drills: [
+        { q: "___ stivali sono comodi.", a: "Quegli", options: ["Quelle", "Quei", "Quegli"], en: "Those boots are comfortable.", g: 0, base: "quello", typed: true },
+        { q: "___ amica è francese.", a: "Quell'", options: ["Quel", "Quell'", "Quelle"], en: "That friend is French.", g: 0, base: "quello", typed: true },
+        { q: "___ cappello blu è caro.", a: "Quel", options: ["Quello", "Quei", "Quel"], en: "That blue hat is expensive.", g: 0, base: "quello", typed: true },
+        {
+          q: "___ maglietta gialla è di Chiara.",
+          a: "Quella",
+          options: ["Quel", "Quelle", "Quella"],
+          en: "That yellow T-shirt is Chiara's.",
+          g: 0,
+          base: "quello",
+          typed: true
+        },
+        { q: "Mi piacciono ___ scarpe nere.", a: "quelle", options: ["quegli", "quelle", "quei"], en: "I like those black shoes.", g: 0, base: "quello", typed: true },
+        { q: "___ jeans sono di Marco.", a: "Quei", options: ["Quei", "Quegli", "Quelle"], en: "Those jeans are Marco's.", g: 0, base: "quello", typed: true },
+        {
+          q: "___ albergo in piazza è nuovo.",
+          a: "Quell'",
+          options: ["Quella", "Quell'", "Quello"],
+          en: "That hotel in the square is new.",
+          g: 0,
+          base: "quello",
+          typed: true
+        },
+        {
+          q: "___ studenti parlano inglese.",
+          a: "Quegli",
+          options: ["Quei", "Quelle", "Quegli"],
+          en: "Those students speak English.",
+          g: 0,
+          base: "quello",
+          typed: true
+        },
+        { q: "Chi è ___ studente?", a: "quello", options: ["quegli", "quello", "quel"], en: "Who is that student?", g: 0, base: "quello", typed: true },
+        { q: "___ negozio di scarpe è nuovo.", a: "Quel", options: ["Quello", "Quel", "Quell'"], en: "That shoe shop is new.", g: 0, base: "quello", typed: true },
+        {
+          q: "___ maglione è troppo largo.",
+          a: "Questo",
+          options: ["Questa", "Questo", "Questi"],
+          en: "This sweater is too loose.",
+          g: 0,
+          base: "questo",
+          typed: true
+        },
+        {
+          q: "Mi piace ___ camicia azzurra.",
+          a: "questa",
+          options: ["questo", "queste", "questa"],
+          en: "I like this light blue shirt.",
+          g: 0,
+          base: "questo",
+          typed: true
+        },
+        {
+          q: "Quanto costano ___ stivali?",
+          a: "questi",
+          options: ["questo", "queste", "questi"],
+          en: "How much do these boots cost?",
+          g: 0,
+          base: "questo",
+          typed: true
+        },
+        {
+          q: "___ gonne sono troppo corte.",
+          a: "Queste",
+          options: ["Queste", "Questi", "Questa"],
+          en: "These skirts are too short.",
+          g: 0,
+          base: "questo",
+          typed: true
+        },
+        { q: "Marco ha un ___ cappotto.", a: "bel", options: ["bella", "bello", "bel"], en: "Marco has a nice coat.", g: 0, base: "bello", typed: true },
+        {
+          q: "Pablo porta un maglione ___.",
+          a: "rosso",
+          options: ["rossa", "rossi", "rosso"],
+          en: "Pablo is wearing a red sweater.",
+          g: 1,
+          base: "rosso",
+          typed: true
+        },
+        { q: "Sara compra una borsa ___.", a: "rossa", options: ["rosse", "rossa", "rosso"], en: "Sara buys a red bag.", g: 1, base: "rosso", typed: true },
+        { q: "Mi piacciono gli stivali ___.", a: "rossi", options: ["rosse", "rosso", "rossi"], en: "I like the red boots.", g: 1, base: "rosso", typed: true },
+        {
+          q: "Paola cerca delle scarpe ___.",
+          a: "rosse",
+          options: ["rosse", "rossa", "rossi"],
+          en: "Paola is looking for some red shoes.",
+          g: 1,
+          base: "rosso",
+          typed: true
+        },
+        { q: "Tom ha un cappotto ___.", a: "nero", options: ["nera", "neri", "nero"], en: "Tom has a black coat.", g: 1, base: "nero", typed: true },
+        { q: "La gonna di Elena è ___.", a: "nera", options: ["nero", "nera", "nere"], en: "Elena's skirt is black.", g: 1, base: "nero", typed: true },
+        { q: "Marco porta i pantaloni ___.", a: "neri", options: ["nero", "neri", "nere"], en: "Marco is wearing black trousers.", g: 1, base: "nero", typed: true },
+        {
+          q: "Queste scarpe ___ sono comode.",
+          a: "nere",
+          options: ["nere", "nera", "neri"],
+          en: "These black shoes are comfortable.",
+          g: 1,
+          base: "nero",
+          typed: true
+        },
+        {
+          q: "Franco porta un cappello ___.",
+          a: "bianco",
+          options: ["bianchi", "bianco", "bianca"],
+          en: "Franco is wearing a white hat.",
+          g: 1,
+          base: "bianco",
+          typed: true
+        },
+        { q: "Vorrei una camicia ___.", a: "bianca", options: ["bianco", "bianca", "bianche"], en: "I'd like a white shirt.", g: 1, base: "bianco", typed: true },
+        { q: "Ana ha due vestiti ___.", a: "bianchi", options: ["bianchi", "bianci", "bianche"], en: "Ana has two white dresses.", g: 1, base: "bianco", typed: true },
+        {
+          q: "Le magliette ___ sono in offerta.",
+          a: "bianche",
+          options: ["bianchi", "bianche", "bianca"],
+          en: "The white T-shirts are on offer.",
+          g: 1,
+          base: "bianco",
+          typed: true
+        },
+        {
+          q: "Chiara porta una sciarpa ___.",
+          a: "verde",
+          options: ["verde", "verdi", "verda"],
+          en: "Chiara is wearing a green scarf.",
+          g: 1,
+          base: "verde",
+          typed: true
+        },
+        {
+          q: "I pantaloni ___ sono troppo stretti.",
+          a: "verdi",
+          options: ["verdo", "verdi", "verde"],
+          en: "The green trousers are too tight.",
+          g: 1,
+          base: "verde",
+          typed: true
+        },
+        { q: "Le scarpe ___ sono di Ana.", a: "blu", options: ["blu", "blui", "blue"], en: "The blue shoes are Ana's.", g: 1, base: "blu", typed: true },
+        {
+          q: "Cerco degli stivali ___.",
+          a: "marroni",
+          options: ["marrone", "marrona", "marroni"],
+          en: "I'm looking for some brown boots.",
+          g: 1,
+          base: "marrone",
+          typed: true
+        },
+        {
+          q: "Quella gonna viola è bella: posso ___?",
+          a: "provarla",
+          options: ["provarla", "provarle", "provarlo"],
+          en: "That purple skirt is nice: can I try it on?",
+          g: 2
+        },
+        { q: "Quella sciarpa è bella: ___ prendo.", a: "la", options: ["le", "lo", "la"], en: "That scarf is nice: I'll take it.", g: 2 },
+        { q: "Gli stivali marroni? Non ___ porto mai.", a: "li", options: ["li", "lo", "le"], en: "The brown boots? I never wear them.", g: 2 },
+        { q: "Le magliette rosa? ___ cambio domani.", a: "Le", options: ["Le", "La", "Li"], en: "The pink T-shirts? I'll exchange them tomorrow.", g: 2 },
+        {
+          q: "Queste gonne sono belle: voglio ___.",
+          a: "provarle",
+          options: ["provarle", "provarla", "provarli"],
+          en: "These skirts are nice: I want to try them on.",
+          g: 2
+        },
+        { q: "Ana, ___ chiami domani?", a: "mi", options: ["ti", "mi", "me"], en: "Ana, will you call me tomorrow? (informal)", g: 2 },
+        { q: "Ciao Laura, ___ aspetto al bar.", a: "ti", options: ["ti", "te", "vi"], en: "Hi Laura, I'll wait for you at the bar. (informal)", g: 2 },
+        { q: "Marco e Paola ___ invitano alla festa.", a: "ci", options: ["noi", "ci", "vi"], en: "Marco and Paola are inviting us to the party.", g: 2 },
+        { q: "Ragazzi, ___ chiamo domani mattina.", a: "vi", options: ["ti", "vi", "voi"], en: "Guys, I'll call you (plural) tomorrow morning.", g: 2 },
+        { q: "Signora, ___ aspetto alla cassa.", a: "La", options: ["Li", "La", "Ti"], en: "Madam, I'll wait for you at the till. (formal)", g: 2 },
+        { q: "La borsa nera? Sara ___ porta sempre.", a: "la", options: ["le", "la", "lo"], en: "The black bag? Sara always carries it.", g: 2 },
+        { q: "Le scarpe sono strette: ___ posso cambiare?", a: "le", options: ["li", "la", "le"], en: "The shoes are tight: can I exchange them?", g: 2 },
+        {
+          q: "Questi stivali sono belli: posso ___?",
+          a: "provarli",
+          options: ["provarli", "provarle", "provarlo"],
+          en: "These boots are nice: can I try them on?",
+          g: 2
+        }
+      ],
+      pratica: {
+        title: "In un negozio di abbigliamento",
+        setting: "Inside the shop, Pablo buys the green scarf for Ana and tries on a shirt for himself.",
+        cast: { Commesso: "m", Pablo: "m" },
+        learner: "Pablo",
+        lines: [
+          ["Commesso", "Buongiorno, mi dica.", "Good morning, how can I help you?"],
+          ["Pablo", "Buongiorno. Volevo vedere la sciarpa in vetrina. È un regalo.", "Good morning. I wanted to see the scarf in the window. It's a present."],
+          ["Commesso", "Ecco. Ci sono tre colori: verde, blu e grigio. Quale preferisce?", "Here it is. There are three colours: green, blue and grey. Which do you prefer?"],
+          ["Pablo", "Verde, per favore. E quella camicia azzurra? Posso provarla?", "Green, please. And that light blue shirt? Can I try it on?"],
+          ["Commesso", "Certo, è una L. Il camerino è lì, a sinistra.", "Of course, it's an L. The fitting room is there, on the left."],
+          ["Pablo", "Scusi, la L è troppo larga. Ha la taglia M?", "Excuse me, the L is too big. Do you have size M?"],
+          ["Commesso", "Sì, ecco la M. Le sta bene?", "Yes, here's the M. Does it fit you?"],
+          ["Pablo", "Sì, è comoda. Quanto costa con lo sconto?", "Yes, it's comfortable. How much is it with the discount?"],
+          ["Commesso", "Costa 40 euro, con lo sconto 28. Con la sciarpa sono 46 euro.", "It costs 40 euros, 28 with the discount. With the scarf it's 46 euros."],
+          ["Pablo", "Bene, prendo tutte e due e pago con la carta. Grazie!", "Good, I'll take both and pay by card. Thank you!"]
+        ],
+        phrases: [
+          ["Saying what you are looking for", "Volevo vedere la sciarpa verde in vetrina.", "I wanted to see the green scarf in the window."],
+          ["Saying you are just looking", "Do solo un'occhiata, grazie.", "I'm just having a look, thanks."],
+          ["Asking for a colour", "Ha questa giacca in grigio?", "Do you have this jacket in grey?"],
+          ["Asking for a size", "Ha una taglia più piccola?", "Do you have a smaller size?"],
+          ["Asking to try something on", "Posso provarlo nel camerino?", "Can I try it on in the fitting room?"],
+          ["Saying it is too tight or too big", "Questa camicia è troppo stretta.", "This shirt is too tight."],
+          ["Asking the price and the reduction", "Quanto costa? C'è uno sconto?", "How much is it? Is there a discount?"],
+          ["Saying you take it or leave it", "No, grazie, non la prendo.", "No, thanks, I won't take it."]
+        ],
+        tf: [
+          ["Pablo vuole vedere la sciarpa in vetrina.", true, "Pablo wants to see the scarf in the window.", 1],
+          ["La sciarpa è un regalo.", true, "The scarf is a present.", 1],
+          ["La sciarpa c'è in quattro colori.", false, "The scarf comes in four colours.", 2],
+          ["Pablo preferisce la sciarpa grigia.", false, "Pablo prefers the grey scarf.", 3],
+          ["Pablo vuole provare una camicia azzurra.", true, "Pablo wants to try on a light blue shirt.", 3],
+          ["Il camerino è a destra.", false, "The fitting room is on the right.", 4],
+          ["La camicia M è scomoda.", false, "The M shirt is uncomfortable.", 7],
+          ["Pablo paga 40 euro in tutto.", false, "Pablo pays 40 euros in all.", 8]
+        ],
+        order: [[4, 8]]
+      },
+      realia: [
+        {
+          type: "signs",
+          title: "Saldi in vetrina",
+          lines: ["SALDI! SCONTO DEL 30% SU TUTTO", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO", "SALDI FINO AL 31 AGOSTO", "DURANTE I SALDI NON SI CAMBIANO I VESTITI"],
+          en: "Sales in the window\nSALES! 30% DISCOUNT ON EVERYTHING\nJACKETS AND COATS: FROM 90 TO 60 EUROS\nSALES UNTIL 31 AUGUST\nDURING THE SALES CLOTHES CANNOT BE EXCHANGED",
+          tf: [
+            ["Lo sconto è del 30%.", true, "The discount is 30%.", "SALDI! SCONTO DEL 30% SU TUTTO"],
+            ["Lo sconto è solo sulle giacche.", false, "The discount is only on jackets.", "SALDI! SCONTO DEL 30% SU TUTTO"],
+            ["C'è uno sconto del 50%.", false, "There is a 50% discount.", "SALDI! SCONTO DEL 30% SU TUTTO"],
+            ["Con i saldi un cappotto costa 60 euro.", true, "In the sales a coat costs 60 euros.", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO"],
+            ["Senza saldi le giacche costano 90 euro.", true, "Without the sales the jackets cost 90 euros.", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO"],
+            ["Con i saldi le giacche costano 30 euro.", false, "In the sales the jackets cost 30 euros.", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO"],
+            ["I saldi cominciano il 31 agosto.", false, "The sales start on 31 August.", "SALDI FINO AL 31 AGOSTO"],
+            ["I saldi finiscono a luglio.", false, "The sales end in July.", "SALDI FINO AL 31 AGOSTO"]
+          ]
+        },
+        {
+          type: "notice",
+          title: "Prezzo e taglia",
+          lines: ["CAMICIA", "Taglia: M", "Colore: azzurro", "Prezzo: 40 euro", "Saldi: 28 euro", "Lavare a 30°"],
+          en: "Price and size\nSHIRT\nSize: M\nColour: light blue\nPrice: 40 euros\nSales: 28 euros\nWash at 30°",
+          tf: [
+            ["È il prezzo di una camicia.", true, "It is the price of a shirt.", "CAMICIA"],
+            ["È il prezzo di una giacca.", false, "It is the price of a jacket.", "CAMICIA"],
+            ["La taglia è M.", true, "The size is M.", "Taglia: M"],
+            ["La taglia è L.", false, "The size is L.", "Taglia: M"],
+            ["La camicia è azzurra.", true, "The shirt is light blue.", "Colore: azzurro"],
+            ["La camicia è bianca.", false, "The shirt is white.", "Colore: azzurro"],
+            ["Con i saldi la camicia costa 40 euro.", false, "In the sales the shirt costs 40 euros.", "Saldi: 28 euro"],
+            ["La camicia si lava a 60°.", false, "The shirt is washed at 60°.", "Lavare a 30°"]
+          ]
+        }
+      ],
+      reading: {
+        title: "Giacca di jeans",
+        text: "Una giacca di jeans leggera e comoda, perfetta per tutti i giorni. Ci sono tre colori: blu, nero e bianco. Taglie: S, M, L e XL.\n\nPrezzo: 60 euro. Con i saldi: 42 euro! La giacca sta bene con una maglietta bianca, con una gonna o con i pantaloni neri. Arriva a casa in tre giorni.\n\nPaola: La porto sempre, è molto comoda!\nFranco: È bella, ma la taglia M è un po' stretta per me.",
+        en: "A light, comfortable denim jacket, perfect for every day. There are three colours: blue, black and white. Sizes: S, M, L and XL.\n\nPrice: 60 euros. In the sales: 42 euros! The jacket goes well with a white T-shirt, with a skirt or with black trousers. It arrives at your home in three days.\n\nPaola: I wear it all the time, it's very comfortable!\nFranco: It's nice, but size M is a bit tight for me.",
+        questions: [
+          { q: "Com'è la giacca?", options: ["Grande e cara", "Leggera e comoda", "Stretta e scomoda"], a: 1, en: "What is the jacket like?" },
+          { q: "Quanti colori ci sono?", options: ["Due", "Tre", "Quattro"], a: 1, en: "How many colours are there?" },
+          { q: "Quali taglie ci sono?", options: ["S, M, L e XL", "S, M e L", "Solo M e L"], a: 0, en: "Which sizes are there?" },
+          { q: "Quanto costa la giacca senza i saldi?", options: ["90 euro", "42 euro", "60 euro"], a: 2, en: "How much is the jacket without the sales?" },
+          { q: "Quanto costa la giacca con i saldi?", options: ["42 euro", "60 euro", "30 euro"], a: 0, en: "How much is the jacket in the sales?" },
+          {
+            q: "Con che cosa sta bene la giacca?",
+            options: ["Con una maglietta bianca", "Con gli stivali rossi", "Con un cappotto grigio"],
+            a: 0,
+            en: "What does the jacket go well with?"
+          }
+        ],
+        tf: [
+          ["La giacca è leggera e comoda.", true, "The jacket is light and comfortable.", "leggera e comoda"],
+          ["La giacca c'è in quattro colori.", false, "The jacket comes in four colours.", "Ci sono tre colori"],
+          ["La giacca c'è anche in rosso.", false, "The jacket also comes in red.", "blu, nero e bianco"],
+          ["C'è anche la taglia XL.", true, "There is also size XL.", "Taglie: S, M, L e XL"],
+          ["Con i saldi la giacca costa 42 euro.", true, "In the sales the jacket costs 42 euros.", "Con i saldi: 42 euro!"],
+          ["Senza saldi la giacca costa 50 euro.", false, "Without the sales the jacket costs 50 euros.", "Prezzo: 60 euro"],
+          ["La giacca arriva a casa in una settimana.", false, "The jacket arrives at your home in a week.", "Arriva a casa in tre giorni"],
+          ["Per Franco la taglia M è un po' larga.", false, "For Franco size M is a bit loose.", "un po' stretta per me"]
+        ]
+      },
+      writing: {
+        prompt: "Describe what a person you can see or imagine is wearing today: four garments with their colours, and one thing you like (20-40 words).",
+        words: [20, 40],
+        model: "Oggi Sara porta una maglietta bianca, i jeans blu, una giacca verde e le scarpe nere. Ha anche una borsa rossa. Mi piace molto la sua borsa: è bella e grande."
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write a message to a shop: you saw a garment on its website. Ask if they have it in your size and in another colour, and how much it costs (15-30 words).",
+        words: [15, 30],
+        model: "Buongiorno,\nsul vostro sito web c'è un cappotto grigio molto bello. Avete la taglia M? L'avete anche in blu? E quanto costa?\nGrazie,\nEmma Walker"
+      },
+      speaking: {
+        prompt: "Talk about your clothes.",
+        points: ["what you wear to work or school", "what you wear at the weekend", "your favourite colours", "where you buy clothes", "what you want to buy next"],
+        model: "Al lavoro porto pantaloni neri, una camicia bianca e scarpe comode. Il fine settimana porto i jeans e una maglietta. I miei colori preferiti sono il blu e il verde. Compro i vestiti in un negozio vicino a casa, di solito durante i saldi. Il mese prossimo voglio comprare un cappotto nuovo, perché il mio è vecchio."
+      },
+      roleplay: {
+        scenario: "You are in a shoe shop. Ask for a pair of shoes you saw in the window, in your size, try them on, say they are too tight, and decide.",
+        role: "a shop assistant in a shoe shop",
+        starter: "Buongiorno! Cerca un paio di scarpe?"
+      },
+      culture: "In a small Italian shop you greet the assistant when you come in (Buongiorno or Buonasera) and say goodbye when you leave (Arrivederci, grazie), even if you buy nothing. If you only want to look around, say Do solo un'occhiata, grazie: it is the polite way to do it, and the assistant leaves you in peace. The sales, i saldi, run twice a year, in January and in July.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Che taglia porta?", "La M."],
+            ["Di che colore è la borsa?", "È rossa."],
+            ["Di che colore sono i pantaloni?", "Sono grigi."],
+            ["Quanto costano le scarpe?", "Sessanta euro."],
+            ["Posso provare la giacca?", "Certo, il camerino è a destra."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Avete questa gonna in blu?", "No, solo in nero e in rosso."],
+            ["Le sta bene la camicia?", "No, è troppo larga."],
+            ["Dov'è il camerino?", "Lì, a sinistra."],
+            ["Quanto costa il cappello?", "Venti euro."],
+            ["Che cosa metti stasera?", "Il vestito rosso."],
+            ["Ti piacciono questi stivali?", "Sì, li compro."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Who says it: the customer or the shop assistant?",
+          bins: ["the customer", "the shop assistant"],
+          items: [
+            ["Mi dica.", 1],
+            ["Posso provare questi pantaloni?", 0],
+            ["Che taglia porta?", 1],
+            ["Ha una taglia più piccola?", 0],
+            ["Il camerino è a destra.", 1],
+            ["Do solo un'occhiata, grazie.", 0],
+            ["Le sta bene?", 1],
+            ["Posso pagare con la carta?", 0]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Which form of quello goes before the noun?",
+          bins: ["quel", "quello", "quell'"],
+          items: [["cappello", 0], ["maglione", 0], ["cappotto", 0], ["zaino", 1], ["sconto", 1], ["studente", 1], ["albergo", 2], ["amica", 2], ["ufficio", 2]]
+        },
+        {
+          t: "passage",
+          title: "Ai saldi",
+          text: "Sara e Paola fanno shopping durante i saldi. Sara vede ___ stivali neri in vetrina: 'Sono belli! ___ provo subito.' Paola guarda una borsa rosa: '___ borsa è bella, ma costa 80 euro.' Poi vede lo sconto del 50%: 'Costa solo 40 euro! ___ prendo!'",
+          gaps: [
+            { a: "quegli", options: ["quei", "quegli", "quelle"] },
+            { a: "Li", options: ["Li", "Le", "Lo"] },
+            { a: "Quella", options: ["Quel", "Quelle", "Quella"] },
+            { a: "La", options: ["Lo", "La", "Le"] }
+          ],
+          en: "Sara and Paola go shopping during the sales. Sara sees those black boots in the window: 'They're nice! I'll try them on right away.' Paola looks at a pink bag: 'That bag is nice, but it costs 80 euros.' Then she sees the 50% discount: 'It only costs 40 euros! I'll take it!'"
+        },
+        { t: "transform", how: "negative", from: "Posso provarlo.", a: "Non posso provarlo.", also: ["Non lo posso provare."], en: "I can't try it on." },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Che taglia porti?",
+          a: "Che taglia porta?",
+          also: ["Lei che taglia porta?", "Che taglia porta Lei?"],
+          en: "What size do you take? (formal)"
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Le sta bene la giacca?",
+          a: "Ti sta bene la giacca?",
+          also: ["La giacca ti sta bene?"],
+          en: "Does the jacket fit you? (informal)"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Vuoi provarla?",
+          a: "Vuole provarla?",
+          also: ["Lei vuole provarla?", "La vuole provare?"],
+          en: "Do you want to try it on? (formal)"
+        }
+      ]
+    },
+    {
+      id: "a1-16",
+      title: "Casa dolce casa",
+      subtitle: "Homes, rooms and renting",
+      goals: ["Describe your home and its rooms", "Say where the furniture is", "Understand a rental advert and phone about it", "Say since when and what for", "Use the plurals that change spelling or do not change"],
+      qlang: "it",
+      fields: [
+        { en: "rooms", from: 0, to: 9 },
+        { en: "furniture and appliances", from: 10, to: 24 },
+        { en: "the building and renting", from: 25, to: 37 }
+      ],
+      vocab: [
+        ["la stanza", "room", "La mia casa ha cinque stanze.", "My house has five rooms."],
+        ["la cucina", "kitchen", "Mangiamo in cucina.", "We eat in the kitchen."],
+        ["il bagno", "bathroom", "Scusi, dov'è il bagno?", "Excuse me, where is the bathroom?"],
+        ["la camera", "bedroom", "La camera è grande.", "The bedroom is big."],
+        ["il soggiorno", "living room", "Il divano è nel soggiorno.", "The sofa is in the living room."],
+        ["il giardino", "garden", "Il cane è in giardino.", "The dog is in the garden."],
+        ["il balcone", "balcony", "Faccio colazione sul balcone.", "I have breakfast on the balcony."],
+        ["il terrazzo", "terrace", "L'appartamento all'ultimo piano ha un grande terrazzo.", "The top-floor flat has a big terrace."],
+        ["l'ingresso", "hall, entrance hall", "Nell'ingresso c'è un armadio piccolo.", "In the hall there is a small wardrobe."],
+        ["il garage", "garage", "La macchina è in garage.", "The car is in the garage."],
+        ["la porta", "door", "Le scarpe sono vicino alla porta.", "The shoes are near the door."],
+        ["la finestra", "window", "Apro la finestra.", "I'm opening the window."],
+        ["il letto", "bed", "Il gatto dorme sul letto.", "The cat sleeps on the bed."],
+        ["il divano", "sofa", "Leggo un libro sul divano.", "I'm reading a book on the sofa."],
+        ["la sedia", "chair", "Ci sono quattro sedie in cucina.", "There are four chairs in the kitchen."],
+        ["l'armadio", "wardrobe", "I vestiti sono nell'armadio.", "The clothes are in the wardrobe."],
+        ["il frigorifero", "fridge", "Il latte è nel frigorifero.", "The milk is in the fridge."],
+        ["sopra", "above, on top of", "Il libro è sopra il tavolo.", "The book is on top of the table."],
+        ["sotto", "under", "Il gatto è sotto il letto.", "The cat is under the bed."],
+        ["il lavandino", "sink", "Il lavandino del bagno è piccolo.", "The sink in the bathroom is small."],
+        ["la doccia", "shower", "La doccia è accanto al lavandino.", "The shower is next to the sink."],
+        ["lo specchio", "mirror", "C'è uno specchio sopra il lavandino.", "There is a mirror above the sink."],
+        ["la libreria", "bookcase", "In soggiorno c'è una libreria bianca.", "In the living room there is a white bookcase."],
+        ["la lavatrice", "washing machine", "Non ho una lavatrice.", "I don't have a washing machine."],
+        ["la lampada", "lamp", "C'è una lampada sul tavolo.", "There is a lamp on the table."],
+        ["l'appartamento", "apartment, flat", "Abito in un appartamento in centro.", "I live in an apartment in the centre."],
+        ["vedere", "to see", "Dalla finestra vedo la piazza.", "From the window I can see the square."],
+        ["la villetta", "small detached house", "I miei genitori abitano in una villetta con giardino.", "My parents live in a small detached house with a garden."],
+        ["silenzioso", "quiet", "La mia camera è molto silenziosa.", "My bedroom is very quiet."],
+        ["rumoroso", "noisy", "Il mio appartamento è rumoroso: c'è molto traffico.", "My flat is noisy: there is a lot of traffic."],
+        ["la chiave", "key", "Dove sono le chiavi di casa?", "Where are the house keys?"],
+        ["la periferia", "outskirts", "Abitiamo in periferia, lontano dal centro.", "We live on the outskirts, far from the centre."],
+        ["l'affitto", "rent", "L'affitto è di seicento euro al mese.", "The rent is six hundred euros a month."],
+        ["l'annuncio", "advert", "Questo annuncio è interessante.", "This advert is interesting."],
+        ["il piano", "floor, storey", "Abito al terzo piano.", "I live on the third floor."],
+        ["arredato", "furnished", "L'appartamento è arredato: c'è anche la lavatrice.", "The flat is furnished: there is a washing machine too."],
+        ["l'ascensore", "lift", "Il palazzo non ha l'ascensore.", "The building has no lift."],
+        ["il proprietario", "owner, landlord", "Il proprietario abita al primo piano.", "The owner lives on the first floor."]
+      ],
+      grammar: [
+        {
+          h: "In cucina, in bagno, a casa: rooms without the article",
+          table: [
+            ["in cucina", "in the kitchen"],
+            ["in bagno", "in the bathroom"],
+            ["in camera", "in the bedroom"],
+            ["in giardino", "in the garden"],
+            ["in soggiorno / nel soggiorno", "in the living room"],
+            ["a casa", "at home"],
+            ["nella mia camera", "in my bedroom"]
+          ],
+          tcols: "ie",
+          body: "To say where someone is or what they do in a room, Italian usually uses plain **in** with no article: **in cucina**, **in bagno**, **in camera**, **in giardino**. 'At home' is **a casa**.\n\nWhen you say more about the room (whose it is, or what it is like), the article comes back and joins **in**: **nella mia camera**, **nella cucina di Giulia**. So **Sono in cucina** (I'm in the kitchen), but **Sono nella cucina nuova** (I'm in the new kitchen).\n\nWith the living room both forms are common: **in soggiorno** and **nel soggiorno** mean the same.",
+          examples: [
+            ["La sera la mia famiglia cena in cucina.", "In the evening my family has dinner in the kitchen."],
+            ["Marco è in bagno.", "Marco is in the bathroom."],
+            ["Nella mia camera c'è una lampada blu.", "In my bedroom there is a blue lamp."]
+          ]
+        },
+        {
+          h: "The simple prepositions; da + time; per + infinitive",
+          table: [
+            ["di", "of; from (origin)", "la casa di Tom"],
+            ["a", "to, at; in (a city)", "Abito a Bologna."],
+            ["da", "from; since, for (time)", "Abito qui da due mesi."],
+            ["in", "in, to (a country, a room)", "in Italia, in cucina"],
+            ["con", "with", "Abito con un'amica."],
+            ["su", "on", "Il gatto dorme sul divano."],
+            ["per", "for; in order to", "Sono qui per studiare."],
+            ["tra / fra", "between; in (time)", "tra la cucina e il bagno"]
+          ],
+          tcols: "iei",
+          body: "Italian has eight simple prepositions: **di**, **a**, **da**, **in**, **con**, **su**, **per** and **tra** / **fra**. Each has several uses; the table gives the main ones. **Tra** and **fra** are the same word: use either.\n\n**Da** with a verb in the present says since when or for how long something has been going on: **Abito qui da marzo** (I have lived here since March), **Studio italiano da due mesi** (I have been studying Italian for two months). English uses 'have lived' or 'have been studying'; Italian uses the present.\n\n**Per** with an infinitive says what something is for, or why you do it: **Sono a Bologna per lavorare** (I'm in Bologna to work).\n\nInside and outside: **dentro** (**dentro l'armadio**, inside the wardrobe) and **fuori** (**fuori dalla porta**, outside the door).",
+          examples: [
+            ["Tom abita a Bologna da marzo.", "Tom has lived in Bologna since March."],
+            ["Sara lavora in ospedale da cinque anni.", "Sara has worked at the hospital for five years."],
+            ["Pablo è in Italia per studiare.", "Pablo is in Italy to study."],
+            ["Questo è l'appartamento di Tom.", "This is Tom's flat."]
+          ]
+        },
+        {
+          h: "Plurals that change spelling or do not change",
+          table: [
+            ["l'amico", "gli amici", "friend / friends (m.)"],
+            ["l'amica", "le amiche", "friend / friends (f.)"],
+            ["la banca", "le banche", "bank / banks"],
+            ["l'albergo", "gli alberghi", "hotel / hotels"],
+            ["largo, larga", "larghi, larghe", "wide"],
+            ["la città", "le città", "city / cities"],
+            ["il cinema", "i cinema", "cinema / cinemas"],
+            ["l'autobus", "gli autobus", "bus / buses"],
+            ["lo sport", "gli sport", "sport / sports"],
+            ["l'uovo", "le uova", "egg / eggs"]
+          ],
+          tcols: "iie",
+          pairs: "plural",
+          body: "Words in **-go** almost always add an **h** in the plural, to keep the hard sound: **albergo**, **alberghi**; **largo**, **larghi**; **dialogo**, **dialoghi**.\n\nWith **-co** it depends on the stress. If the stress falls on the syllable just before **-co**, the plural is usually **-chi**: **tedeschi**, **bianchi**, **pochi**, **parchi**. If the stress falls earlier, it is usually **-ci**: **simpatici**, **medici**, **economici**. **Amico** gives **amici** and **greco** gives **greci**: they break the pattern, so learn each one.\n\nThe feminine **-ca** and **-ga** always give **-che** and **-ghe**: **amiche**, **banche**, **larghe**.\n\nSome nouns never change, and only the article shows the plural: nouns ending in an accented vowel (**le città**), nouns ending in a consonant (**gli autobus**, **gli sport**) and shortened nouns (**i cinema**). **L'uovo** is masculine, but its plural **le uova** is feminine.",
+          examples: [
+            ["In centro ci sono due alberghi e tre banche.", "In the centre there are two hotels and three banks."],
+            ["Marco ha molti amici e molte amiche.", "Marco has a lot of male friends and a lot of female friends."],
+            ["Nel quartiere ci sono due cinema.", "There are two cinemas in the neighbourhood."],
+            ["Per la torta ci vogliono sei uova.", "For the cake you need six eggs."]
+          ]
+        }
+      ],
+      phrases: [
+        ["I libri sono sul tavolo.", "The books are on the table."],
+        ["Il bagno è accanto alla camera.", "The bathroom is next to the bedroom."],
+        ["Nel soggiorno ci sono due finestre.", "In the living room there are two windows."],
+        ["Il giardino è dietro la casa.", "The garden is behind the house."],
+        ["C'è una sedia davanti alla finestra.", "There is a chair in front of the window."],
+        ["Il cane dorme sotto il tavolo.", "The dog sleeps under the table."],
+        ["Mia sorella studia in camera.", "My sister studies in the bedroom."],
+        ["La cucina è accanto al soggiorno.", "The kitchen is next to the living room."],
+        ["Ci sono tre sedie sul balcone.", "There are three chairs on the balcony."],
+        ["La nonna fa colazione in giardino.", "Grandma has breakfast in the garden."],
+        ["Il mio appartamento ha quattro stanze.", "My apartment has four rooms."],
+        ["Abito qui da tre mesi.", "I have lived here for three months."],
+        ["Il mio appartamento è al secondo piano.", "My flat is on the second floor."],
+        ["C'è l'ascensore nel palazzo?", "Is there a lift in the building?"],
+        ["Quanto è l'affitto al mese?", "How much is the rent a month?"],
+        ["L'appartamento è arredato?", "Is the flat furnished?"],
+        ["La lampada è tra il letto e la finestra.", "The lamp is between the bed and the window."],
+        ["Lo specchio è dietro la porta.", "The mirror is behind the door."],
+        ["La fermata è vicino a casa mia.", "The stop is near my house."],
+        ["Il supermercato è davanti al palazzo.", "The supermarket is in front of the building."]
+      ],
+      dialogue: {
+        title: "Il nuovo appartamento",
+        setting: "Tom shows Giulia around his new flat in via Cavour.",
+        cast: { Giulia: "f", Tom: "m" },
+        lines: [
+          ["Giulia", "Che bello il tuo appartamento, Tom! Quante stanze ci sono?", "Your apartment is lovely, Tom! How many rooms are there?"],
+          ["Tom", "Grazie! Ci sono tre stanze: il soggiorno, la camera e la cucina.", "Thanks! There are three rooms: the living room, the bedroom and the kitchen."],
+          ["Giulia", "E il bagno dov'è?", "And where is the bathroom?"],
+          ["Tom", "È accanto alla camera, a destra.", "It's next to the bedroom, on the right."],
+          ["Giulia", "Il soggiorno è molto grande. Mi piace quel divano!", "The living room is very big. I like that sofa!"],
+          ["Tom", "Anche a me! Il mio gatto dorme sempre sul divano.", "Me too! My cat always sleeps on the sofa."],
+          ["Giulia", "Hai un gatto? Dov'è?", "You have a cat? Where is it?"],
+          ["Tom", "È nella camera, sotto il letto.", "It's in the bedroom, under the bed."],
+          ["Giulia", "C'è anche un balcone?", "Is there a balcony too?"],
+          ["Tom", "Sì, è davanti alla cucina. La mattina faccio colazione sul balcone.", "Yes, it's in front of the kitchen. In the morning I have breakfast on the balcony."],
+          ["Giulia", "E dalla finestra vedi la piazza!", "And from the window you can see the square!"],
+          ["Tom", "Sì, è bella! Prendiamo un caffè in cucina?", "Yes, it's beautiful! Shall we have a coffee in the kitchen?"]
+        ],
+        questions: []
+      },
+      drills: [],
+      pratica: {
+        title: "Telefono per l'annuncio",
+        setting: "In July Tom phones the owner about the advert for the flat in via Cavour.",
+        cast: { Proprietaria: "f", Tom: "m" },
+        learner: "Tom",
+        lines: [
+          ["Proprietaria", "Pronto, buongiorno.", "Hello, good morning."],
+          ["Tom", "Buongiorno, signora. Sono Tom Harris. Chiamo per l'annuncio dell'appartamento in via Cavour: è libero?", "Good morning. I'm Tom Harris. I'm calling about the advert for the flat in via Cavour: is it free?"],
+          ["Proprietaria", "Sì, è libero. Mi dica.", "Yes, it's free. Go ahead."],
+          ["Tom", "Quante stanze ha? A che piano è? C'è l'ascensore?", "How many rooms does it have? Which floor is it on? Is there a lift?"],
+          [
+            "Proprietaria",
+            "Ha tre stanze: soggiorno, camera e cucina. C'è anche un balcone. È al secondo piano, ma non c'è l'ascensore.",
+            "It has three rooms: living room, bedroom and kitchen. There is a balcony too. It's on the second floor, but there is no lift."
+          ],
+          ["Tom", "Quanto è l'affitto? E ci sono la lavatrice e il frigorifero?", "How much is the rent? And are there a washing machine and a fridge?"],
+          ["Proprietaria", "Sono 650 euro al mese. Sì, l'appartamento è arredato e c'è tutto.", "It's 650 euros a month. Yes, the flat is furnished and everything is there."],
+          ["Tom", "Bene. Da quando è libero? Posso vedere l'appartamento questa settimana?", "Good. From when is it free? Can I see the flat this week?"],
+          ["Proprietaria", "È libero da agosto. Può venire giovedì alle 18:00? L'indirizzo è via Cavour 8.", "It's free from August. Can you come on Thursday at 18:00? The address is via Cavour 8."],
+          ["Tom", "Perfetto: giovedì alle 18:00, via Cavour 8. Grazie, arrivederci!", "Perfect: Thursday at 18:00, via Cavour 8. Thank you, goodbye!"]
+        ],
+        phrases: [
+          ["Saying you are calling about an advert", "Chiamo per l'annuncio dell'appartamento.", "I'm calling about the advert for the flat."],
+          ["Asking whether it is still free", "L'appartamento è libero?", "Is the flat free?"],
+          ["Asking how many rooms", "Quante stanze ha l'appartamento?", "How many rooms does the flat have?"],
+          ["Asking which floor", "A che piano è l'appartamento?", "Which floor is the flat on?"],
+          ["Asking the rent and what it includes", "Quanto costa l'affitto? È arredato?", "How much is the rent? Is it furnished?"],
+          ["Asking from when", "Da quando è libero l'appartamento?", "From when is the flat free?"],
+          ["Asking to see it", "Posso vedere l'appartamento giovedì?", "Can I see the flat on Thursday?"],
+          ["Confirming day, hour and address", "Giovedì alle sei in via Cavour, va bene?", "Thursday at six in via Cavour, all right?"]
+        ]
+      },
+      realia: [
+        {
+          type: "ad",
+          title: "Annunci: appartamenti in affitto",
+          lines: [
+            "Appartamento in via Cavour",
+            "Secondo piano, senza ascensore, arredato.",
+            "Tre stanze: soggiorno, camera e cucina. Bagno e balcone.",
+            "Vicino alla fermata dell'autobus 25 e al supermercato.",
+            "Affitto: 650 euro al mese.",
+            "Libero da agosto. Telefono: 051 555 0188",
+            "Camera vicino all'università",
+            "Una camera arredata in un appartamento di quattro stanze, con due studenti.",
+            "Terzo piano, con ascensore. Zona tranquilla.",
+            "Affitto: 380 euro al mese.",
+            "Libera da settembre. Telefono: 348 555 0152"
+          ],
+          en: "Adverts: flats to rent\nFlat in via Cavour\nSecond floor, no lift, furnished.\nThree rooms: living room, bedroom and kitchen. Bathroom and balcony.\nNear the bus 25 stop and the supermarket.\nRent: 650 euros a month.\nFree from August. Telephone: 051 555 0188\nRoom near the university\nA furnished room in a four-room flat, with two students.\nThird floor, with lift. Quiet area.\nRent: 380 euros a month.\nFree from September. Telephone: 348 555 0152"
+        }
+      ],
+      listen: [
+        {
+          kind: "voicemail",
+          voice: "f",
+          title: "Messaggio della signora Ferri",
+          text: "Buongiorno, signor Harris, sono la signora Ferri, la proprietaria dell'appartamento di via Cavour. Mercoledì purtroppo non posso. Possiamo vedere l'appartamento giovedì alle sei? L'indirizzo è via Cavour 8, secondo piano. Può richiamare per confermare? Grazie, arrivederci!",
+          en: "Good morning, Mr Harris, this is Mrs Ferri, the owner of the flat in via Cavour. Unfortunately I can't on Wednesday. Can we see the flat on Thursday at six? The address is via Cavour 8, second floor. Can you call back to confirm? Thank you, goodbye!"
+        }
+      ],
+      reading: {
+        title: "Il Suo nuovo appartamento",
+        text: "Gentile signor Harris,\n\nbenvenuto in via Cavour! Le chiavi sono dalla signora Carla, al primo piano: può andare da lei dopo le 17:00. L'appartamento è chiuso da maggio.\n\nLa lavatrice è in bagno, accanto alla doccia, e il frigorifero è in cucina, vicino alla finestra. La carta e le bottiglie vanno in garage: ci sono due scatole grandi accanto alla porta.\n\nDeve pagare l'affitto il primo del mese. Per parlare con me, può chiamare il 051 555 0188.\n\nA presto,\nPaola Ferri",
+        en: "Dear Mr Harris,\n\nwelcome to via Cavour! The keys are with Signora Carla, on the first floor: you can go to her after 17:00. The flat has been closed since May.\n\nThe washing machine is in the bathroom, next to the shower, and the fridge is in the kitchen, near the window. Paper and bottles go in the garage: there are two big boxes next to the door.\n\nYou must pay the rent on the first of the month. To speak to me, you can call 051 555 0188.\n\nSee you soon,\nPaola Ferri",
+        questions: []
+      },
+      writing: {
+        prompt: "Write a short email to an Italian friend describing your home. Say what kind of home it is, which rooms there are and where one or two things are.",
+        words: [20, 40],
+        model: "Ciao Luca! Abito in un appartamento vicino al centro. Ci sono tre stanze: la cucina, il soggiorno e la camera. Nel soggiorno c'è un divano davanti alla finestra. Non c'è un giardino, ma c'è un balcone."
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Reply to a rental advert: say who you are and since when you have been in the city, say what you are looking for, and ask to see the flat (15-30 words).",
+        words: [15, 30],
+        model: "Buongiorno, sono Tom Harris, americano. Abito a Bologna da marzo e cerco un appartamento arredato in centro. Posso vedere il Suo appartamento sabato mattina? Grazie."
+      },
+      speaking: {
+        prompt: "Describe your home.",
+        points: ["House or apartment", "The rooms", "A room you like and what is in it", "Where the bathroom is"],
+        model: "Abito in una casa con un giardino. Ci sono cinque stanze: la cucina, il soggiorno e tre camere. Mi piace molto la cucina: è grande e c'è un tavolo davanti alla finestra. Il bagno è accanto alla mia camera."
+      },
+      roleplay: {
+        scenario: "An Italian friend wants to know what your home is like. Describe the rooms, say where a few pieces of furniture are, and ask about their home.",
+        role: "a curious Italian friend who is looking for a new apartment",
+        starter: "Com'è la tua casa? Quante stanze ci sono?"
+      },
+      culture: "In Italian buildings the ground floor is il piano terra, so il primo piano (first floor) is one flight up. In a bar or restaurant the polite way to ask for the toilet is Scusi, dov'è il bagno?"
+    },
+    {
+      id: "a1-17",
+      title: "Una camera per due notti",
+      subtitle: "Hotels, bookings and dates",
+      goals: [
+        "Book a room by phone and say for which dates",
+        "Check in and give your data",
+        "Say that something is missing or does not work",
+        "Say and write a date, a month and a year",
+        "Understand the notices and rules of a hotel"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "hotel and booking", from: 0, to: 13 },
+        { en: "problems", from: 14, to: 21 },
+        { en: "dates and periods", from: 22, to: 27 }
+      ],
+      vocab: [
+        ["l'hotel", "hotel", "L'hotel è in centro, vicino alla stazione.", "The hotel is in the centre, near the station."],
+        ["l'aria condizionata", "air conditioning", "In camera c'è l'aria condizionata.", "There is air conditioning in the room."],
+        ["il wi-fi", "wi-fi", "Il wi-fi dell'albergo è gratis.", "The hotel's wi-fi is free."],
+        ["la colazione inclusa", "breakfast included", "Costa novanta euro a notte, colazione inclusa.", "It costs ninety euros a night, breakfast included."],
+        ["la camera doppia", "twin room", "La camera doppia ha due letti.", "The twin room has two beds."],
+        ["la camera singola", "single room", "Vorrei una camera singola con bagno.", "I'd like a single room with a bathroom."],
+        ["la camera matrimoniale", "double room", "Prendiamo una camera matrimoniale per due notti.", "We're taking a double room for two nights."],
+        ["la sistemazione", "accommodation", "Cerchiamo una sistemazione economica in centro.", "We're looking for cheap accommodation in the centre."],
+        ["il bed and breakfast", "bed and breakfast", "Il bed and breakfast ha quattro camere.", "The bed and breakfast has four rooms."],
+        ["i servizi", "facilities", "L'albergo ha molti servizi: wi-fi, parcheggio e palestra.", "The hotel has many facilities: wi-fi, car park and gym."],
+        ["la reception", "reception (desk)", "La chiave è alla reception.", "The key is at reception."],
+        ["il receptionist", "receptionist", "Il receptionist parla inglese e francese.", "The receptionist speaks English and French."],
+        ["l'ospite", "guest", "Gli ospiti fanno colazione al primo piano.", "The guests have breakfast on the first floor."],
+        ["confermare", "to confirm", "Confermo la prenotazione per tre notti.", "I'm confirming the booking for three nights."],
+        ["pulito", "clean", "Le camere sono pulite e grandi.", "The rooms are clean and big."],
+        ["sporco", "dirty", "Il bicchiere in bagno è sporco.", "The glass in the bathroom is dirty."],
+        ["rotto", "broken", "La sedia del balcone è rotta.", "The balcony chair is broken."],
+        ["il tecnico", "technician", "Il tecnico viene domani mattina.", "The technician is coming tomorrow morning."],
+        ["la password", "password", "Il receptionist mi dà la password.", "The receptionist gives me the password."],
+        ["funzionare", "to work (of a thing)", "La doccia funziona bene.", "The shower works well."],
+        ["mancare", "to be missing", "Nella camera manca una sedia.", "A chair is missing in the room."],
+        ["l'asciugamano", "towel", "Ci sono due asciugamani puliti sul letto.", "There are two clean towels on the bed."],
+        ["la data", "date", "Scrivo la data sul modulo.", "I write the date on the form."],
+        ["l'inizio", "beginning, start", "L'inizio del corso è l'otto aprile.", "The start of the course is the eighth of April."],
+        ["la fine", "end", "Lucy torna a Londra alla fine di giugno.", "Lucy goes back to London at the end of June."],
+        ["da ... a", "from ... to", "Il bar ha i tavoli fuori da maggio a settembre.", "The café has tables outside from May to September."],
+        ["durare", "to last", "La lezione dura un'ora e mezza.", "The lesson lasts an hour and a half."],
+        ["il periodo", "period", "In questo periodo Giulia studia molto.", "Giulia is studying a lot in this period."]
+      ],
+      grammar: [
+        {
+          h: "Dates: il 3 maggio, dal ... al ..., a maggio, nel 2026",
+          table: [
+            ["il + number + month", "the date", "il tre maggio"],
+            ["il primo + month", "the first of", "il primo giugno"],
+            ["l'otto, l'undici", "the 8th, the 11th", "l'otto marzo, l'undici luglio"],
+            ["dal ... al ...", "from ... to ...", "dal due al quattro agosto"],
+            ["a + month", "in a month", "a maggio, ad agosto"],
+            ["nel + year", "in a year", "nel 2026"],
+            ["Che giorno è oggi?", "What is the date today?", "È il tre ottobre."]
+          ],
+          tcols: "iei",
+          body: "To say a date, use **il** + an ordinary number + the month: **il tre maggio**, **il quindici giugno**. Only the first of the month takes an ordinal: **il primo giugno**. Before **otto** and **undici**, which start with a vowel, **il** becomes **l'**: **l'otto marzo**, **l'undici luglio**. Dates are written day first (15/6 is **il quindici giugno**), and the months have a small letter: **gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre**.\n\nFor a stay, say **dal** ... **al** ...: **dal due al quattro agosto**. Before a vowel they become **dall'** and **all'**: **dall'otto all'undici agosto**. With months alone, use **da** ... **a** ... without the article: **da maggio a settembre**. With the weekday there is no article: **venerdì 2 agosto**.\n\nTo say *in* a month, use **a** (before a vowel **ad**) or **in**: **a maggio**, **ad agosto**, **in agosto**. For a year, use **nel**: **nel 2026**, and read the year as one number.\n\n**Che giorno è oggi?** is answered with the weekday (**È lunedì**) or with the date (**È il tre ottobre**). You will also hear **Quanti ne abbiamo?**, which asks only for the date.",
+          examples: [
+            ["Il compleanno di Ana è il diciotto luglio.", "Ana's birthday is on the eighteenth of July."],
+            ["Lucy è a Bologna dal quattordici al ventotto giugno.", "Lucy is in Bologna from the fourteenth to the twenty-eighth of June."],
+            ["Ad agosto la scuola è chiusa per due settimane.", "In August the school is closed for two weeks."],
+            ["Nel 2027 Tom torna negli Stati Uniti.", "In 2027 Tom goes back to the United States."]
+          ]
+        },
+        {
+          h: "Niente, nessuno, qualcosa, qualcuno",
+          table: [
+            ["qualcosa", "something", "Vuole qualcosa da bere?"],
+            ["qualcuno", "someone", "C'è qualcuno alla reception?"],
+            ["non ... niente", "nothing, not anything", "Non funziona niente."],
+            ["non ... nessuno", "nobody, not anyone", "Non c'è nessuno."],
+            ["Nessuno ...", "nobody (at the start)", "Nessuno risponde."]
+          ],
+          tcols: "iei",
+          body: "**Qualcosa** means *something* and **qualcuno** means *someone*: **C'è qualcosa in frigorifero?** (*Is there something in the fridge?*), **C'è qualcuno alla reception?** (*Is there someone at reception?*).\n\nWhen **niente** (*nothing*) or **nessuno** (*nobody*) comes after the verb, the verb needs **non** before it: **Non c'è niente** (*There is nothing*), **Non c'è nessuno** (*There is nobody*), **Non funziona niente** (*Nothing works*).\n\nWhen **nessuno** starts the sentence, there is no **non**: **Nessuno risponde** (*Nobody answers*).\n\nFor *something to* do, use **qualcosa da** + infinitive: **qualcosa da bere** (*something to drink*), **qualcosa da mangiare** (*something to eat*).",
+          examples: [
+            ["Prendi qualcosa da bere, Marco?", "Are you having something to drink, Marco?"],
+            ["Scusi, qualcuno parla inglese qui?", "Excuse me, does anyone here speak English?"],
+            ["Oggi Giulia non mangia niente.", "Today Giulia isn't eating anything."],
+            ["Alla reception non risponde nessuno.", "Nobody answers at reception."]
+          ]
+        },
+        {
+          h: "Reading notices: vietato, è permesso, non puoi, si prega di",
+          table: [
+            ["vietato + infinitive", "it is forbidden to", "Vietato fumare."],
+            ["è vietato + infinitive", "it is forbidden to", "È vietato entrare."],
+            ["è permesso / non è permesso", "it is allowed / not allowed", "Non è permesso portare animali."],
+            ["non puoi + infinitive", "you cannot", "Qui non puoi fumare."],
+            ["si prega di + infinitive", "please (written, formal)", "Si prega di chiudere la porta."]
+          ],
+          tcols: "iei",
+          body: "Most public notices use the infinitive, not the imperative. **Vietato** + infinitive forbids something: **Vietato fumare**, **È vietato entrare**. **Non** + infinitive is a notice of its own: **Non toccare**, **Non fumare**. Some notices use the voi imperative: **Spegnete i cellulari**.\n\nWith a noun, **vietato** agrees with it like any adjective: **Vietato l'ingresso**, **Vietata la sosta**.\n\n**È permesso** + infinitive says that something is allowed, and **non è permesso** that it is not. **Si prega di** + infinitive is a polite written request, often to guests or customers: **Si prega di chiudere la porta**.\n\nIn speech the same rule sounds different: to a friend you say **Qui non puoi** + infinitive (**Qui non puoi fumare**), and for everybody **Non si può** + infinitive (**Non si può entrare**). You need to read the notices and to say the spoken kind.",
+          examples: [
+            ["È vietato fumare in tutto l'albergo.", "Smoking is forbidden in the whole hotel."],
+            ["In questo ristorante è permesso portare i cani.", "In this restaurant you are allowed to bring dogs."],
+            ["Tom, qui non puoi parcheggiare la macchina.", "Tom, you can't park the car here."],
+            ["Si prega di fare colazione prima delle dieci.", "Please have breakfast before ten."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Avete una camera libera per stasera?", "Do you have a free room for tonight?"],
+        ["Vorrei una camera singola per una notte.", "I'd like a single room for one night."],
+        ["Quanto costa la camera doppia a notte?", "How much is the twin room a night?"],
+        ["La colazione è inclusa nel prezzo?", "Is breakfast included in the price?"],
+        ["Posso pagare con la carta?", "Can I pay by card?"],
+        ["Non posso aprire la finestra.", "I can't open the window."],
+        ["Non posso chiudere la porta del bagno.", "I can't close the bathroom door."],
+        ["Il letto della camera è rotto.", "The bed in the room is broken."],
+        ["Gli asciugamani non sono puliti.", "The towels are not clean."],
+        ["Scusi, c'è qualcuno qui?", "Excuse me, is anyone here?"],
+        ["Qual è la password del wi-fi?", "What is the wi-fi password?"],
+        ["Il wi-fi non funziona in camera.", "The wi-fi doesn't work in the room."],
+        ["Quando viene il tecnico?", "When is the technician coming?"],
+        ["Siamo qui per il fine settimana.", "We're here for the weekend."],
+        ["Partiamo domenica mattina.", "We're leaving on Sunday morning."],
+        ["Cerco una sistemazione per una settimana.", "I'm looking for accommodation for a week."],
+        ["Il bed and breakfast è vicino alla stazione.", "The bed and breakfast is near the station."],
+        ["Quali servizi ha l'hotel?", "What facilities does the hotel have?"],
+        ["Non c'è niente nel frigorifero.", "There's nothing in the fridge."],
+        ["Nessuno sa la password del wi-fi.", "Nobody knows the wi-fi password."]
+      ],
+      dialogue: {
+        title: "Una camera a Verona",
+        setting: "Emma phones the Hotel Aurora from Bologna: she wants a room for the first weekend of August.",
+        cast: { Receptionist: "m", Emma: "f" },
+        lines: [
+          ["Receptionist", "Hotel Aurora, buonasera.", "Hotel Aurora, good evening."],
+          ["Emma", "Buonasera. Avete una camera libera dal 2 al 4 agosto?", "Good evening. Do you have a free room from 2 to 4 August?"],
+          ["Receptionist", "Per quante persone?", "For how many people?"],
+          ["Emma", "Per due: io e mio marito. Una camera matrimoniale, per favore.", "For two: my husband and me. A double room, please."],
+          ["Receptionist", "Per due notti, sì: c'è una camera matrimoniale con bagno.", "For two nights, yes: there is a double room with a bathroom."],
+          ["Emma", "Quanto costa? E la colazione è inclusa?", "How much is it? And is breakfast included?"],
+          ["Receptionist", "Sì, è inclusa. La camera costa 95 euro a notte.", "Yes, it's included. The room costs 95 euros a night."],
+          ["Emma", "Va bene, la prendo.", "All right, I'll take it."],
+          ["Receptionist", "Il Suo nome, per favore?", "Your name, please?"],
+          ["Emma", "Emma Walker. Walker si scrive vu doppia, a, elle, kappa, e, erre.", "Emma Walker. Walker is spelled W, A, L, K, E, R."],
+          ["Receptionist", "Grazie, signora. Adesso non deve pagare niente: paga qui all'arrivo.", "Thank you, madam. You don't have to pay anything now: you pay here on arrival."],
+          ["Emma", "Perfetto. Mi conferma tutto per e-mail, a emma.walker@example.com?", "Perfect. Will you confirm everything by e-mail, to emma.walker@example.com?"]
+        ],
+        questions: []
+      },
+      drills: [],
+      pratica: {
+        title: "Alla reception",
+        setting: "On Friday evening Emma and Daniel arrive at the Hotel Aurora in Verona, and Emma speaks at the desk. Twenty minutes later she comes back down: there is a problem in the room.",
+        cast: { Receptionist: "m", Emma: "f" },
+        learner: "Emma",
+        lines: [
+          ["Receptionist", "Buonasera, benvenuti all'Hotel Aurora.", "Good evening, welcome to the Hotel Aurora."],
+          ["Emma", "Buonasera. Abbiamo una prenotazione per due notti, a nome Walker.", "Good evening. We have a booking for two nights, in the name of Walker."],
+          ["Receptionist", "Sì, una camera matrimoniale. Ha un documento, per favore?", "Yes, a double room. Do you have a document, please?"],
+          ["Emma", "Sì, ecco i nostri passaporti.", "Yes, here are our passports."],
+          ["Receptionist", "Grazie. È la camera 12, al primo piano. L'ascensore è in fondo, a sinistra.", "Thank you. It's room 12, on the first floor. The lift is at the end, on the left."],
+          ["Emma", "A che ora c'è la colazione?", "What time is breakfast?"],
+          ["Receptionist", "Dalle 7:00 alle 10:00, qui dietro la reception.", "From 7:00 to 10:00, here behind reception."],
+          ["Emma", "Scusi, nella camera 12 l'aria condizionata non funziona, e in bagno non ci sono asciugamani.", "Excuse me, in room 12 the air conditioning doesn't work, and there are no towels in the bathroom."],
+          ["Receptionist", "Mi dispiace molto. Se vuole, può cambiare camera: la 14 è libera.", "I'm very sorry. If you like, you can change rooms: 14 is free."],
+          ["Emma", "Sì, grazie, è molto gentile.", "Yes, thank you, that's very kind."]
+        ],
+        phrases: [
+          ["Saying you have a booking", "Ho una prenotazione per due notti.", "I have a booking for two nights."],
+          ["Asking what time breakfast is", "Da che ora c'è la colazione?", "From what time is breakfast?"],
+          ["Asking for the key", "Posso avere la chiave della camera?", "Can I have the room key?"],
+          ["Saying something does not work", "La doccia non funziona bene.", "The shower doesn't work properly."],
+          ["Saying something is missing", "Manca un asciugamano in bagno.", "A towel is missing in the bathroom."],
+          ["Asking to change room", "Vorrei cambiare camera, per favore.", "I'd like to change rooms, please."],
+          ["Asking by what hour you have to leave the room", "Fino a che ora posso stare in camera?", "Until what time can I stay in the room?"],
+          ["Asking for the bill", "Vorrei pagare il conto, per favore.", "I'd like to pay the bill, please."]
+        ]
+      },
+      realia: [
+        {
+          type: "card",
+          title: "Hotel Aurora - Prenotazione confermata",
+          rows: [
+            ["Ospite", "Emma Walker"],
+            ["Camera", "matrimoniale con bagno"],
+            ["Arrivo", "venerdì 2 agosto"],
+            ["Partenza", "domenica 4 agosto"],
+            ["Notti", "2"],
+            ["Prezzo a notte", "95,00 euro"],
+            ["Totale", "190,00 euro"],
+            ["Colazione", "inclusa"]
+          ],
+          en: "Hotel Aurora - Booking confirmed\nGuest: Emma Walker\nRoom: double with bathroom\nArrival: Friday 2 August\nDeparture: Sunday 4 August\nNights: 2\nPrice per night: 95.00 euros\nTotal: 190.00 euros\nBreakfast: included"
+        },
+        {
+          type: "notice",
+          title: "Hotel Aurora: per gli ospiti",
+          lines: [
+            "GENTILI OSPITI",
+            "Vietato fumare in camera e sul balcone.",
+            "In giardino è permesso fumare.",
+            "Non è permesso portare animali in hotel.",
+            "È vietato mangiare in camera.",
+            "Si prega di chiudere le finestre prima di uscire.",
+            "Colazione: dalle 7:00 alle 10:00.",
+            "Il giorno della partenza la camera deve essere libera prima delle 11:00."
+          ],
+          en: "Hotel Aurora: for guests\nDEAR GUESTS\nNo smoking in the room or on the balcony.\nSmoking is allowed in the garden.\nAnimals are not allowed in the hotel.\nEating in the room is forbidden.\nPlease close the windows before going out.\nBreakfast: from 7:00 to 10:00.\nOn the day of departure the room must be free before 11:00."
+        }
+      ],
+      listen: [
+        {
+          kind: "machine",
+          voice: "f",
+          title: "Hotel Aurora, Verona",
+          text: "Hotel Aurora di Verona, buongiorno. La nostra reception è aperta giorno e notte. La colazione per gli ospiti è dalle 7:00 alle 10:00. Per prenotare una camera premete 1, o aspettate: un receptionist risponde fra un momento.",
+          en: "Hotel Aurora in Verona, good morning. Our reception is open day and night. Breakfast for guests is from 7:00 to 10:00. To book a room, press 1, or wait: a receptionist will answer in a moment."
+        }
+      ],
+      reading: {
+        title: "Hotel Aurora: gli ospiti scrivono",
+        text: "Chiara, Milano - Un albergo bello e tranquillo, a dieci minuti a piedi dal centro storico. Le camere sono grandi e pulite e il wi-fi funziona bene. La colazione è buona, con dolci freschi e frutta. Alla reception c'è sempre qualcuno, giorno e notte. E il prezzo, 95 euro a notte, è giusto.\n\nRoberto, Torino - L'hotel è in una zona comoda, ma la mia camera è piccola e rumorosa. L'aria condizionata non funziona e ad agosto fa molto caldo. A colazione non c'è niente di salato, e io non mangio dolci. E 95 euro a notte sono troppi.",
+        en: "Chiara, Milan - A nice, quiet hotel, ten minutes on foot from the old town. The rooms are big and clean and the wi-fi works well. Breakfast is good, with fresh pastries and fruit. There is always someone at reception, day and night. And the price, 95 euros a night, is right.\n\nRoberto, Turin - The hotel is in a convenient area, but my room is small and noisy. The air conditioning doesn't work and in August it is very hot. At breakfast there is nothing savoury, and I don't eat sweet things. And 95 euros a night is too much.",
+        questions: []
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write an e-mail to a hotel to book a room: say the kind of room, the dates (dal ... al ...) and how many people, and ask one question (15-30 words).",
+        words: [15, 30],
+        model: "Buongiorno, vorrei prenotare una camera doppia per due persone, dal 10 al 13 settembre. Quanto costa a notte, con la colazione? Grazie. Pablo García"
+      },
+      speaking: {
+        prompt: "You arrive at a hotel where you have a booking. Check in.",
+        points: ["say you have a booking and give your name", "give the dates of your stay", "ask about breakfast", "ask for the key", "ask by what time you must leave the room"],
+        model: "Buonasera. Ho una prenotazione a nome Harris: una camera doppia per una notte, dal 3 al 4 agosto. Ecco il mio passaporto. La colazione è inclusa? Da che ora è? Mi può dare la chiave, per favore? E domani a che ora deve essere libera la camera?"
+      },
+      roleplay: {
+        scenario: "You arrive at a small hotel without a booking. Ask for a room for two nights, the price and what it includes; then report one problem with the room you are given.",
+        role: "the receptionist of a small hotel, who says Lei to the guest",
+        starter: "Buonasera! Ha una prenotazione?"
+      },
+      culture: "In Italy every guest shows a passport or identity card at check-in, not only the person who booked: hotels must register everybody who stays with them, so the receptionist may keep the documents for a few minutes. Many towns also add a small tourist tax, per person and per night, to the bill; it is often paid at the hotel at the end of the stay."
+    },
+    {
+      id: "a1-18",
+      title: "Che cosa hai fatto?",
+      subtitle: "The weekend and the post office",
+      goals: ["Say what you did yesterday and last weekend", "Ask someone about their weekend", "Choose avere or essere for the past", "Use the time words of the past", "Send a parcel and buy stamps at the post office"],
+      qlang: "it",
+      fields: [
+        { en: "the past and travel", from: 0, to: 19 },
+        { en: "weekend and post office", from: 20, to: 29 }
+      ],
+      vocab: [
+        ["ieri", "yesterday", "Ieri ho lavorato molto.", "Yesterday I worked a lot."],
+        ["ieri sera", "yesterday evening, last night", "Ieri sera ho guardato un film.", "Last night I watched a film."],
+        ["stamattina", "this morning", "Stamattina ho fatto colazione al bar.", "This morning I had breakfast at the café."],
+        ["la settimana scorsa", "last week", "La settimana scorsa sono andato a Roma.", "Last week I went to Rome."],
+        ["l'anno scorso", "last year", "L'anno scorso siamo stati in Italia.", "Last year we were in Italy."],
+        ["fa", "ago", "Sono arrivato due giorni fa.", "I arrived two days ago."],
+        ["già", "already", "Ho già mangiato.", "I have already eaten."],
+        ["non ... ancora", "not yet", "Non ho ancora finito.", "I haven't finished yet."],
+        ["restare", "to stay, to remain", "Sono restata a casa.", "I stayed at home."],
+        ["visitare", "to visit (a place)", "Abbiamo visitato il museo.", "We visited the museum."],
+        ["incontrare", "to meet", "Ho incontrato un'amica in centro.", "I met a friend in the centre."],
+        ["la foto", "photo", "Ho fatto molte foto.", "I took a lot of photos."],
+        ["stanco", "tired", "Oggi sono stanca.", "I'm tired today."],
+        ["divertente", "fun, entertaining", "La festa è stata divertente.", "The party was fun."],
+        ["ieri mattina", "yesterday morning", "Ieri mattina sono andata in palestra.", "Yesterday morning I went to the gym."],
+        ["oggi pomeriggio", "this afternoon", "Oggi pomeriggio ho studiato in biblioteca.", "This afternoon I studied at the library."],
+        ["alla fine", "in the end", "Alla fine abbiamo preso un taxi.", "In the end we took a taxi."],
+        ["l'altro ieri", "the day before yesterday", "L'altro ieri sono tornato a casa tardi.", "The day before yesterday I got home late."],
+        ["divertirsi", "to have fun", "Alle feste di Giulia ci divertiamo sempre.", "We always have fun at Giulia's parties."],
+        ["conoscere", "to get to know, to meet", "Vorrei conoscere la tua famiglia.", "I'd like to meet your family."],
+        ["il mittente", "sender", "Il nome del mittente è sul pacco.", "The sender's name is on the parcel."],
+        ["il destinatario", "recipient", "Scrivi qui l'indirizzo del destinatario.", "Write the recipient's address here."],
+        ["il contenuto", "contents", "Deve scrivere il contenuto sul modulo.", "You must write the contents on the form."],
+        ["il peso", "weight", "Qual è il peso del pacco?", "What is the weight of the parcel?"],
+        ["la lettera", "letter", "Ieri ho ricevuto una lettera da mia madre.", "Yesterday I received a letter from my mother."],
+        ["il pacco", "parcel", "Ho spedito un pacco a mia sorella.", "I sent a parcel to my sister."],
+        ["il francobollo", "stamp", "Quanto costa un francobollo per la Spagna?", "How much is a stamp for Spain?"],
+        ["spedire", "to send", "Devo spedire questa lettera oggi.", "I have to send this letter today."],
+        ["lo sportello", "counter, window", "C'è una lunga fila allo sportello.", "There's a long queue at the counter."],
+        ["l'ufficio postale", "post office", "L'ufficio postale apre alle otto e mezza.", "The post office opens at half past eight."]
+      ],
+      grammar: [
+        {
+          h: "The passato prossimo with avere",
+          table: [
+            ["io", "ho mangiato", "I ate / I have eaten"],
+            ["tu", "hai mangiato", "you ate"],
+            ["lui / lei / Lei", "ha mangiato", "he / she ate"],
+            ["noi", "abbiamo mangiato", "we ate"],
+            ["voi", "avete mangiato", "you (plural) ate"],
+            ["loro", "hanno mangiato", "they ate"]
+          ],
+          tcols: "sie",
+          body: "The **passato prossimo** has two parts: the present of **avere** (**ho, hai, ha, abbiamo, avete, hanno**) and the past participle of the verb. Verbs in -are give **-ato** (mangiare, **mangiato**), verbs in -ere give **-uto** (ricevere, **ricevuto**) and verbs in -ire give **-ito** (dormire, **dormito**).\n\nItalian uses this one tense for both 'I ate' and 'I have eaten': **Ho mangiato** can mean either.\n\nFor the negative, put **non** before avere: **Non ho mangiato**. With avere the participle does not change: **Giulia ha mangiato**, **le ragazze hanno mangiato**.\n\nA verb followed by a direct object (it answers 'what?' or 'whom?') takes avere: **Ho mangiato una pizza**, **Ho visto Giulia**.",
+          examples: [
+            ["Ieri Sara ha lavorato in ospedale.", "Yesterday Sara worked at the hospital."],
+            ["Hai dormito bene?", "Did you sleep well?"],
+            ["Abbiamo comprato un regalo per Ana.", "We bought a present for Ana."],
+            ["Marco non ha cenato a casa.", "Marco didn't have dinner at home."]
+          ]
+        },
+        {
+          h: "The passato prossimo with essere",
+          table: [
+            ["io", "sono andato / andata", "I went"],
+            ["tu", "sei andato / andata", "you went"],
+            ["lui / lei", "è andato / è andata", "he went / she went"],
+            ["noi", "siamo andati / andate", "we went"],
+            ["voi", "siete andati / andate", "you (plural) went"],
+            ["loro", "sono andati / andate", "they went"]
+          ],
+          tcols: "sie",
+          body: "A group of verbs takes **essere** instead of avere. They are mostly verbs of movement or of staying: **andare, arrivare, partire, tornare, uscire, entrare, restare, stare, essere**. These verbs never have a direct object.\n\nWith essere the participle agrees with the subject, like an adjective: **Tom è andato**, **Giulia è andata**, **Tom e Pablo sono andati**, **Giulia e Marta sono andate**.\n\nA group of men and women takes the masculine plural: **Emma e Daniel sono andati** a Roma.",
+          examples: [
+            ["Pablo è andato in biblioteca.", "Pablo went to the library."],
+            ["Sara è tornata a casa tardi.", "Sara came home late."],
+            ["Gli studenti sono arrivati alle due e mezza.", "The students arrived at half past two."],
+            ["Emma e Lucy sono uscite insieme.", "Emma and Lucy went out together."]
+          ]
+        },
+        {
+          h: "Four irregular participles and past time words",
+          table: [["fare", "fatto", "Ho fatto una passeggiata."], ["vedere", "visto", "Ho visto un film."], ["prendere", "preso", "Ho preso il treno."], ["essere", "stato / stata", "Sono stata a Milano."]],
+          tcols: "iii",
+          pairs: "participle",
+          body: "Some verbs have an irregular participle. Four very common ones are **fatto** (fare), **visto** (vedere) and **preso** (prendere), all with avere, and **stato / stata** (essere), with essere, so it agrees like an adjective.\n\nThe time words of the past: **ieri**, **ieri sera**, **stamattina**, **la settimana scorsa**, **il mese scorso**, **l'anno scorso**. **Fa** (ago) comes after a period of time: **due giorni fa**, **un mese fa**.\n\n**Già** (already) and **mai** (ever) go between the two parts of the verb: **Ho già mangiato**, **Sei mai stato a Roma?** For 'not yet', put **non** before the verb and **ancora** between the two parts: **Non ho ancora finito**.",
+          examples: [
+            ["Che cosa hai fatto ieri, Pablo?", "What did you do yesterday, Pablo?"],
+            ["Ieri sera abbiamo visto un film francese.", "Last night we saw a French film."],
+            ["Stamattina ho preso un caffè con Marco.", "This morning I had a coffee with Marco."],
+            ["Sei mai stata a Napoli, Ana?", "Have you ever been to Naples, Ana?"]
+          ]
+        }
+      ],
+      phrases: [
+        ["Che cosa hai fatto ieri?", "What did you do yesterday?"],
+        ["Ieri sera ho visto un film.", "Last night I saw a film."],
+        ["Sabato siamo andati al mare.", "On Saturday we went to the seaside."],
+        ["Ho preso il treno alle otto.", "I took the train at eight."],
+        ["Sei mai stato in Italia?", "Have you ever been to Italy?"],
+        ["La settimana scorsa ho lavorato molto.", "Last week I worked a lot."],
+        ["Non ho ancora comprato i biglietti.", "I haven't bought the tickets yet."],
+        ["Giulia è tornata a casa tardi.", "Giulia got home late."],
+        ["Abbiamo mangiato in un ristorante molto buono.", "We ate in a very good restaurant."],
+        ["Stamattina ho fatto colazione con mia sorella.", "This morning I had breakfast with my sister."],
+        ["Ieri pomeriggio abbiamo giocato a calcio.", "Yesterday afternoon we played football."],
+        ["Sono arrivati alla stazione tre giorni fa.", "They arrived at the station three days ago."],
+        ["L'anno scorso abbiamo fatto un viaggio in Francia.", "Last year we took a trip to France."],
+        ["Ieri sera mia madre è uscita con le amiche.", "Last night my mother went out with her friends."],
+        ["Com'è andato il fine settimana?", "How did the weekend go?"],
+        ["Siamo partiti presto e siamo tornati tardi.", "We left early and came back late."],
+        ["Domenica sera siamo andati al cinema.", "On Sunday evening we went to the cinema."],
+        ["Ieri mattina ho spedito un pacco.", "Yesterday morning I sent a parcel."],
+        ["Hai già visitato il museo?", "Have you already visited the museum?"],
+        ["Alla fine siamo restati a casa.", "In the end we stayed at home."]
+      ],
+      dialogue: {
+        title: "Un fine settimana a Firenze",
+        setting: "On Monday morning Giulia asks Tom about his weekend.",
+        cast: { Giulia: "f", Tom: "m" },
+        lines: [
+          ["Giulia", "Ciao, Tom! Che cosa hai fatto nel fine settimana?", "Hi, Tom! What did you do at the weekend?"],
+          ["Tom", "Sono andato a Firenze con Pablo.", "I went to Florence with Pablo."],
+          ["Giulia", "Che bello! Avete preso il treno?", "How lovely! Did you take the train?"],
+          ["Tom", "Sì, siamo partiti sabato mattina alle otto.", "Yes, we left on Saturday morning at eight."],
+          ["Giulia", "E che cosa avete visto?", "And what did you see?"],
+          ["Tom", "Abbiamo visitato un museo e abbiamo visto il Duomo. Ho fatto molte foto!", "We visited a museum and we saw the cathedral. I took lots of photos!"],
+          ["Giulia", "Avete mangiato bene?", "Did you eat well?"],
+          ["Tom", "Benissimo! Sabato sera abbiamo cenato in un ristorante in centro.", "Really well! On Saturday evening we had dinner in a restaurant in the centre."],
+          ["Giulia", "Io sono restata a casa e ho studiato molto.", "I stayed at home and studied a lot."],
+          ["Tom", "Non sei uscita?", "Didn't you go out?"],
+          ["Giulia", "Sì, ieri sera sono stata al cinema con mia sorella.", "Yes, I did: last night I went to the cinema with my sister."],
+          ["Tom", "Brava! Io oggi sono molto stanco: siamo tornati tardi.", "Good for you! I'm very tired today: we got back late."]
+        ],
+        questions: [
+          { q: "Con chi è andato a Firenze Tom?", options: ["Con sua sorella", "Con Giulia", "Con Pablo"], a: 2, en: "Who did Tom go to Florence with?" },
+          { q: "Quando sono partiti Tom e Pablo?", options: ["Sabato mattina", "Sabato sera", "Domenica mattina"], a: 0, en: "When did Tom and Pablo leave?" },
+          { q: "A che ora sono partiti?", options: ["Alle otto", "Alle undici", "Alle nove"], a: 0, en: "What time did they leave?" },
+          { q: "Che cosa hanno visto a Firenze?", options: ["Il Colosseo", "Il Duomo", "Lo stadio"], a: 1, en: "What did they see in Florence?" },
+          { q: "Chi ha fatto molte foto?", options: ["Pablo", "Giulia", "Tom"], a: 2, en: "Who took lots of photos?" },
+          {
+            q: "Dove hanno cenato sabato sera?",
+            options: ["In un bar vicino al Duomo", "In un ristorante in centro", "A casa di Pablo"],
+            a: 1,
+            en: "Where did they have dinner on Saturday evening?"
+          }
+        ],
+        order: [[8, 11]]
+      },
+      drills: [
+        {
+          q: "Ieri io ___ molto in ufficio.",
+          a: "ho lavorato",
+          options: ["ho lavorato", "hai lavorato", "sono lavorato"],
+          en: "Yesterday I worked a lot at the office.",
+          g: 0,
+          base: "lavorare",
+          typed: true
+        },
+        {
+          q: "Tu ___ la lettera di Giulia?",
+          a: "hai ricevuto",
+          options: ["hai ricevuto", "ha ricevuto", "sei ricevuto"],
+          en: "Did you get Giulia's letter? (informal)",
+          g: 0,
+          base: "ricevere",
+          typed: true
+        },
+        {
+          q: "Noi ___ il pranzo per i nonni.",
+          a: "abbiamo preparato",
+          options: ["siamo preparati", "avete preparato", "abbiamo preparato"],
+          en: "We made lunch for the grandparents.",
+          g: 0,
+          base: "preparare",
+          typed: true
+        },
+        {
+          q: "Voi ___ il calcio alla televisione?",
+          a: "avete guardato",
+          options: ["siete guardati", "abbiamo guardato", "avete guardato"],
+          en: "Did you (plural) watch the football on television?",
+          g: 0,
+          base: "guardare",
+          typed: true
+        },
+        {
+          q: "Pablo e Tom ___ un regalo per Giulia.",
+          a: "hanno comprato",
+          options: ["hanno comprato", "sono comprati", "ha comprato"],
+          en: "Pablo and Tom bought a present for Giulia.",
+          g: 0,
+          base: "comprare",
+          typed: true
+        },
+        {
+          q: "Professore, ___ bene?",
+          a: "ha dormito",
+          options: ["è dormito", "ha dormito", "hai dormito"],
+          en: "Professor, did you sleep well? (formal)",
+          g: 0,
+          base: "dormire",
+          typed: true
+        },
+        {
+          q: "Scusi, ___ il modulo?",
+          a: "ha compilato",
+          options: ["ha compilato", "hai compilato", "avete compilato"],
+          en: "Excuse me, have you filled in the form? (formal)",
+          g: 0,
+          base: "compilare",
+          typed: true
+        },
+        {
+          q: "Lei ___ con il bancomat?",
+          a: "ha pagato",
+          options: ["è pagata", "ha pagato", "hai pagato"],
+          en: "Did you pay by debit card? (formal)",
+          g: 0,
+          base: "pagare",
+          typed: true
+        },
+        {
+          q: "Ieri sera io non ___ con la mia famiglia.",
+          a: "ho cenato",
+          options: ["hai cenato", "ho cenato", "sono cenato"],
+          en: "Last night I didn't have dinner with my family.",
+          g: 0,
+          base: "cenare",
+          typed: true
+        },
+        {
+          q: "Tu ___ il museo con Pablo?",
+          a: "hai visitato",
+          options: ["hanno visitato", "hai visitato", "sei visitato"],
+          en: "Did you visit the museum with Pablo? (informal)",
+          g: 0,
+          base: "visitare",
+          typed: true
+        },
+        {
+          q: "Sara e Marta ___ Giulia alla stazione.",
+          a: "hanno incontrato",
+          options: ["abbiamo incontrato", "sono incontrate", "hanno incontrato"],
+          en: "Sara and Marta met Giulia at the station.",
+          g: 0,
+          base: "incontrare",
+          typed: true
+        },
+        {
+          q: "L'anno scorso noi ___ l'italiano a Bologna.",
+          a: "abbiamo studiato",
+          options: ["abbiamo studiato", "siamo studiati", "hanno studiato"],
+          en: "Last year we studied Italian in Bologna.",
+          g: 0,
+          base: "studiare",
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ i compiti?",
+          a: "avete finito",
+          options: ["hai finito", "siete finiti", "avete finito"],
+          en: "Guys, have you (plural) finished your homework?",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        {
+          q: "Ieri pomeriggio io ___ musica italiana.",
+          a: "ho ascoltato",
+          options: ["ho ascoltato", "sono ascoltato", "ha ascoltato"],
+          en: "Yesterday afternoon I listened to Italian music.",
+          g: 0,
+          base: "ascoltare",
+          typed: true
+        },
+        {
+          q: "Emma e Daniel ___ una camera doppia.",
+          a: "hanno prenotato",
+          options: ["sono prenotati", "hanno prenotato", "avete prenotato"],
+          en: "Emma and Daniel booked a double room.",
+          g: 0,
+          base: "prenotare",
+          typed: true
+        },
+        {
+          q: "Ieri sera Giulia ___ con Marta.",
+          a: "è uscita",
+          options: ["ha uscito", "è uscita", "è uscito"],
+          en: "Last night Giulia went out with Marta.",
+          g: 1,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Sono Tom. Stamattina ___ in ufficio alle otto.",
+          a: "sono arrivato",
+          options: ["sono arrivato", "sono arrivata", "ho arrivato"],
+          en: "I'm Tom. This morning I arrived at the office at eight.",
+          g: 1,
+          base: "arrivare",
+          typed: true
+        },
+        {
+          q: "Sono Ana. Domenica ___ a casa con mia madre.",
+          a: "sono restata",
+          options: ["sono restata", "ho restato", "sono restato"],
+          en: "I'm Ana. On Sunday I stayed at home with my mother.",
+          g: 1
+        },
+        {
+          q: "Marco, quando ___ da Londra?",
+          a: "sei tornato",
+          options: ["sei tornato", "è tornato", "sei tornata"],
+          en: "Marco, when did you get back from London? (informal)",
+          g: 1,
+          base: "tornare",
+          typed: true
+        },
+        {
+          q: "Ana, a che ora ___ ieri sera?",
+          a: "sei uscita",
+          options: ["è uscita", "sei uscita", "sei uscito"],
+          en: "Ana, what time did you go out last night? (informal)",
+          g: 1,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ alla stazione in taxi?",
+          a: "siete andati",
+          options: ["siete andati", "siamo andati", "sei andato"],
+          en: "Guys, did you (plural) go to the station by taxi?",
+          g: 1
+        },
+        {
+          q: "Giulia e Marta, ___ a Roma in treno?",
+          a: "siete arrivate",
+          options: ["siete arrivate", "siete arrivati", "sono arrivate"],
+          en: "Giulia and Marta, did you (plural) arrive in Rome by train?",
+          g: 1,
+          base: "arrivare",
+          typed: true
+        },
+        {
+          q: "Io e Pablo ___ per Milano sabato mattina.",
+          a: "siamo partiti",
+          options: ["siamo partiti", "abbiamo partito", "siamo partite"],
+          en: "Pablo and I left for Milan on Saturday morning.",
+          g: 1,
+          base: "partire",
+          typed: true
+        },
+        {
+          q: "Sono Giulia. Io e mia sorella ___ al mare domenica.",
+          a: "siamo andate",
+          options: ["siamo andate", "sono andate", "siamo andati"],
+          en: "I'm Giulia. My sister and I went to the seaside on Sunday.",
+          g: 1,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Io e Pablo ___ a Firenze tre giorni.",
+          a: "siamo restati",
+          options: ["siamo restati", "abbiamo restato", "siamo restate"],
+          en: "Pablo and I stayed in Florence for three days.",
+          g: 1
+        },
+        {
+          q: "L'altro ieri Daniel ___ dal lavoro alle dieci.",
+          a: "è tornato",
+          options: ["ha tornato", "è tornata", "è tornato"],
+          en: "The day before yesterday Daniel came back from work at ten.",
+          g: 1,
+          base: "tornare",
+          typed: true
+        },
+        {
+          q: "Gli studenti ___ in classe alle nove.",
+          a: "sono entrati",
+          options: ["hanno entrato", "sono entrate", "sono entrati"],
+          en: "The students went into the classroom at nine.",
+          g: 1
+        },
+        {
+          q: "Emma e Lucy ___ per Londra ieri mattina.",
+          a: "sono partite",
+          options: ["siete partite", "sono partiti", "sono partite"],
+          en: "Emma and Lucy left for London yesterday morning.",
+          g: 1
+        },
+        {
+          q: "Il treno ___ in ritardo.",
+          a: "è arrivato",
+          options: ["è arrivato", "è arrivata", "sono arrivati"],
+          en: "The train arrived late.",
+          g: 1,
+          base: "arrivare",
+          typed: true
+        },
+        {
+          q: "Sono Sara. La settimana scorsa ___ a Londra in aereo.",
+          a: "sono andata",
+          options: ["sono andato", "sono andata", "ho andato"],
+          en: "I'm Sara. Last week I went to London by plane.",
+          g: 1,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Daniel, ___ in palestra stamattina?",
+          a: "sei andato",
+          options: ["sei andata", "sei andato", "siete andati"],
+          en: "Daniel, did you go to the gym this morning? (informal)",
+          g: 1,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Ieri sera Marco ha ___ un film alla televisione.",
+          a: "visto",
+          options: ["vista", "visto", "vedito"],
+          en: "Last night Marco saw a film on television.",
+          g: 2,
+          base: "vedere",
+          typed: true
+        },
+        {
+          q: "Ho ___ Sara in centro tre giorni fa.",
+          a: "visto",
+          options: ["vedito", "visto", "vista"],
+          en: "I saw Sara in the centre three days ago.",
+          g: 2,
+          base: "vedere",
+          typed: true
+        },
+        {
+          q: "Stamattina Ana ha ___ una passeggiata nel parco.",
+          a: "fatto",
+          options: ["fatta", "fatto", "fatti"],
+          en: "This morning Ana went for a walk in the park.",
+          g: 2,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Che cosa avete ___ sabato sera, ragazzi?",
+          a: "fatto",
+          options: ["fatti", "fatte", "fatto"],
+          en: "What did you (plural) do on Saturday evening, guys?",
+          g: 2,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Ieri mia madre ha ___ una torta per il compleanno di Tom.",
+          a: "fatto",
+          options: ["fatte", "fatto", "fatta"],
+          en: "Yesterday my mother made a cake for Tom's birthday.",
+          g: 2,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Stamattina ho ___ l'autobus delle sette.",
+          a: "preso",
+          options: ["prenduto", "preso", "presa"],
+          en: "This morning I took the seven o'clock bus.",
+          g: 2,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Emma e Daniel hanno ___ un taxi per l'aeroporto.",
+          a: "preso",
+          options: ["prenduto", "presi", "preso"],
+          en: "Emma and Daniel took a taxi to the airport.",
+          g: 2,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Che cosa hai ___ al bar, Lucy?",
+          a: "preso",
+          options: ["prenduto", "presa", "preso"],
+          en: "What did you have at the café, Lucy?",
+          g: 2,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Sei mai ___ a Londra, Pablo?",
+          a: "stato",
+          options: ["stato", "stati", "stata"],
+          en: "Have you ever been to London, Pablo?",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "L'anno scorso le mie sorelle sono ___ in Spagna.",
+          a: "state",
+          options: ["state", "stata", "stati"],
+          en: "Last year my sisters were in Spain.",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Ieri Tom e Pablo sono ___ al mare.",
+          a: "stati",
+          options: ["stato", "stati", "state"],
+          en: "Yesterday Tom and Pablo were at the seaside.",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "La settimana scorsa Ana è ___ a Roma con Emma.",
+          a: "stata",
+          options: ["stata", "stati", "stato"],
+          en: "Last week Ana was in Rome with Emma.",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        { q: "Sono arrivata a Bologna due mesi ___.", a: "fa", options: ["scorso", "fa", "già"], en: "I arrived in Bologna two months ago.", g: 2 },
+        { q: "Ho ___ comprato i biglietti per il concerto.", a: "già", options: ["già", "ancora", "fa"], en: "I've already bought the tickets for the concert.", g: 2 },
+        { q: "Marco non ha ___ finito il lavoro.", a: "ancora", options: ["ancora", "fa", "già"], en: "Marco hasn't finished the work yet.", g: 2 }
+      ],
+      pratica: {
+        title: "Alla posta",
+        setting: "At the post office, Tom sends a parcel to his sister in Boston and buys two stamps.",
+        cast: { Impiegata: "f", Tom: "m" },
+        learner: "Tom",
+        lines: [
+          ["Tom", "Buongiorno. Vorrei spedire questo pacco negli Stati Uniti.", "Good morning. I'd like to send this parcel to the United States."],
+          ["Impiegata", "Buongiorno. Che cosa c'è dentro?", "Good morning. What's inside?"],
+          ["Tom", "Un libro e una maglietta. Ho già compilato il modulo.", "A book and a T-shirt. I've already filled in the form."],
+          ["Impiegata", "Bene, pesa un chilo. Posta ordinaria o veloce?", "Good, it weighs one kilo. Ordinary or fast post?"],
+          ["Tom", "Ordinaria, per favore. Quanti giorni ci vogliono? E quanto costa?", "Ordinary, please. How many days does it take? And how much is it?"],
+          ["Impiegata", "Di solito ci vogliono dieci giorni. Sono 28 euro.", "It usually takes ten days. That's 28 euros."],
+          ["Tom", "D'accordo. Vorrei anche due francobolli per gli Stati Uniti.", "All right. I'd also like two stamps for the United States."],
+          ["Impiegata", "Ecco i francobolli. In tutto sono 33 euro.", "Here are the stamps. That's 33 euros altogether."],
+          ["Tom", "Pago con il bancomat. Mi dà la ricevuta, per favore?", "I'll pay by debit card. Can you give me the receipt, please?"],
+          ["Impiegata", "Certo, ecco la ricevuta. Grazie e buona giornata!", "Of course, here's the receipt. Thank you and have a good day!"]
+        ],
+        phrases: [
+          ["Saying you want to send something", "Vorrei spedire un pacco a mia sorella.", "I'd like to send a parcel to my sister."],
+          ["Saying where to", "Il pacco va a Boston, negli Stati Uniti.", "The parcel is going to Boston, in the United States."],
+          ["Saying what is inside", "Dentro ci sono un libro e una maglietta.", "Inside there's a book and a T-shirt."],
+          ["Asking how long it takes", "Quanti giorni ci vogliono per Boston?", "How many days does it take to Boston?"],
+          ["Asking the price", "Quanto costa la posta veloce?", "How much is fast post?"],
+          ["Choosing the kind of post", "Preferisco la posta ordinaria.", "I prefer ordinary post."],
+          ["Asking for stamps", "Vorrei anche due francobolli, per favore.", "I'd also like two stamps, please."],
+          ["Saying you have filled in the form", "Ho già compilato il modulo per il pacco.", "I've already filled in the form for the parcel."],
+          ["Asking for the receipt", "Posso avere la ricevuta, per favore?", "Can I have the receipt, please?"]
+        ],
+        tf: [
+          ["Tom vuole spedire un pacco negli Stati Uniti.", true, "Tom wants to send a parcel to the United States.", 0],
+          ["Nel pacco ci sono due libri.", false, "There are two books in the parcel.", 2],
+          ["Tom non ha ancora compilato il modulo.", false, "Tom hasn't filled in the form yet.", 2],
+          ["Il pacco pesa un chilo.", true, "The parcel weighs one kilo.", 3],
+          ["Tom sceglie la posta veloce.", false, "Tom chooses fast post.", 4],
+          ["Di solito ci vogliono dieci giorni.", true, "It usually takes ten days.", 5],
+          ["Il pacco costa 33 euro.", false, "The parcel costs 33 euros.", 5],
+          ["Tom paga in contanti.", false, "Tom pays in cash.", 8]
+        ],
+        order: [[5, 9]]
+      },
+      realia: [
+        {
+          type: "form",
+          title: "Ufficio postale: modulo per pacchi",
+          source: "Mi chiamo Tom Harris e abito in via Irnerio 15, 40126 Bologna. Sabato ho comprato un libro e una maglietta per mia sorella. Mia sorella si chiama Kate Miller e abita a Boston, negli Stati Uniti. Il suo indirizzo è 45 Elm Street. Ieri sera ho compilato il modulo e stamattina sono andato all'ufficio postale. Ho spedito il pacco per via aerea: pesa un chilo.",
+          en: "My name is Tom Harris and I live at via Irnerio 15, 40126 Bologna. On Saturday I bought a book and a T-shirt for my sister. My sister is called Kate Miller and she lives in Boston, in the United States. Her address is 45 Elm Street. Last night I filled in the form and this morning I went to the post office. I sent the parcel by airmail: it weighs one kilo.",
+          tf: [
+            ["Tom abita a Firenze.", false, "Tom lives in Florence.", "abito in via Irnerio 15, 40126 Bologna"],
+            ["Tom ha comprato un libro e una maglietta.", true, "Tom bought a book and a T-shirt.", "ho comprato un libro e una maglietta"],
+            ["Tom ha comprato i regali domenica.", false, "Tom bought the presents on Sunday.", "Sabato ho comprato un libro"],
+            ["La sorella di Tom si chiama Kate Miller.", true, "Tom's sister is called Kate Miller.", "Mia sorella si chiama Kate Miller"],
+            ["Kate abita a Londra.", false, "Kate lives in London.", "abita a Boston, negli Stati Uniti"],
+            ["L'indirizzo di Kate è 45 Elm Street.", true, "Kate's address is 45 Elm Street.", "Il suo indirizzo è 45 Elm Street."],
+            ["Tom ha compilato il modulo stamattina.", false, "Tom filled in the form this morning.", "Ieri sera ho compilato il modulo"],
+            ["Il pacco pesa due chili.", false, "The parcel weighs two kilos.", "pesa un chilo"]
+          ],
+          fields: [
+            ["Mittente: nome e cognome", "Tom Harris"],
+            ["Indirizzo del mittente", "via Irnerio 15"],
+            ["CAP", "40126"],
+            ["Città", "Bologna"],
+            ["Destinatario: nome e cognome", "Kate Miller"],
+            ["Indirizzo del destinatario", "45 Elm Street"],
+            ["Città del destinatario", "Boston"],
+            ["Paese del destinatario", "Stati Uniti", ["gli Stati Uniti"]],
+            ["Contenuto", "un libro e una maglietta", ["libro e maglietta", "un libro, una maglietta"]],
+            ["Peso", "un chilo", ["1 chilo", "1 kg"]],
+            ["Spedizione", "per via aerea", ["via aerea"]]
+          ]
+        }
+      ],
+      reading: {
+        title: "Una settimana a Roma",
+        text: "Cara Giulia,\n\nla settimana scorsa sono stata a Roma con mio marito. Siamo partiti lunedì mattina e abbiamo preso il treno. Siamo arrivati alle undici.\n\nAbbiamo visitato molti musei e abbiamo visto il Colosseo. Ho fatto molte foto! Mercoledì ho incontrato un'amica e abbiamo cenato insieme in un ristorante in centro.\n\nIeri siamo tornati a casa. Il viaggio è stato divertente, ma oggi sono molto stanca!\n\nA presto,\nEmma",
+        en: "Dear Giulia,\n\nlast week I was in Rome with my husband. We left on Monday morning and took the train. We arrived at eleven.\n\nWe visited lots of museums and we saw the Colosseum. I took lots of photos! On Wednesday I met a friend and we had dinner together in a restaurant in the centre.\n\nYesterday we came back home. The trip was fun, but today I'm very tired!\n\nSee you soon,\nEmma",
+        questions: [
+          { q: "Con chi è andata a Roma Emma?", options: ["Con un'amica", "Con suo marito", "Con Giulia"], a: 1, en: "Who did Emma go to Rome with?" },
+          { q: "Quando sono partiti?", options: ["Lunedì mattina", "Mercoledì sera", "Sabato mattina"], a: 0, en: "When did they leave?" },
+          { q: "Come sono andati a Roma?", options: ["In treno", "In aereo", "In macchina"], a: 0, en: "How did they travel to Rome?" },
+          { q: "A che ora sono arrivati?", options: ["Alle nove", "Alle otto", "Alle undici"], a: 2, en: "What time did they arrive?" },
+          { q: "Che cosa hanno visto?", options: ["Il Colosseo", "Lo stadio", "Il Duomo"], a: 0, en: "What did they see?" },
+          { q: "Chi ha incontrato Emma mercoledì?", options: ["Un'amica", "Giulia", "Suo marito"], a: 0, en: "Who did Emma meet on Wednesday?" }
+        ],
+        tf: [
+          ["Emma è stata a Roma con suo marito.", true, "Emma was in Rome with her husband.", "sono stata a Roma con mio marito"],
+          ["Emma e suo marito sono partiti sabato.", false, "Emma and her husband left on Saturday.", "Siamo partiti lunedì mattina"],
+          ["Sono andati a Roma in macchina.", false, "They went to Rome by car.", "abbiamo preso il treno"],
+          ["Sono arrivati alle undici.", true, "They arrived at eleven.", "Siamo arrivati alle undici."],
+          ["Hanno visto il Colosseo.", true, "They saw the Colosseum.", "abbiamo visto il Colosseo"],
+          ["Emma non ha fatto foto.", false, "Emma didn't take any photos.", "Ho fatto molte foto!"],
+          ["Emma e l'amica hanno cenato a casa.", false, "Emma and her friend had dinner at home.", "abbiamo cenato insieme in un ristorante in centro"],
+          ["Il viaggio è stato noioso.", false, "The trip was boring.", "Il viaggio è stato divertente"]
+        ]
+      },
+      writing: {
+        prompt: "Write a short email to an Italian friend about your last weekend. Say where you went, how you travelled, what you did, and ask about their weekend.",
+        words: [20, 40],
+        model: "Ciao Marco! Sabato sono andato al mare con i miei amici. Abbiamo preso il treno. Abbiamo mangiato il pesce e ho fatto molte foto. Domenica sono restato a casa e ho visto un film. E tu, che cosa hai fatto?"
+      },
+      writing2: { kind: "form", realia: 0, prompt: "Fill in the parcel form for a parcel you send to a friend abroad." },
+      speaking: {
+        prompt: "Say what you did yesterday and recently.",
+        points: ["Your day yesterday", "Yesterday evening", "This morning", "A recent trip"],
+        model: "Ieri ho lavorato molto e sono tornato a casa alle sette. Ho cenato con la mia famiglia e poi abbiamo visto un film. Stamattina ho fatto colazione al bar. La settimana scorsa sono stato a Londra."
+      },
+      roleplay: {
+        scenario: "It is Monday and an Italian friend asks about your weekend. Say where you went, what you did and saw, who you were with, and ask what they did.",
+        role: "a friendly Italian colleague catching up on Monday morning",
+        starter: "Ciao! Che cosa hai fatto nel fine settimana?"
+      },
+      culture: "The passato prossimo is the everyday spoken past tense in most of Italy, covering both 'I did' and 'I have done'. After a trip or an event, Italians will often ask Com'è andata? (How did it go?); a simple answer is Benissimo!",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Che cosa hai visto al cinema?", "Un film francese."],
+            ["Dove sei andata sabato?", "Al mare."],
+            ["Con chi hai cenato ieri?", "Con mia sorella."],
+            ["A che ora sei tornato a casa?", "Alle undici."],
+            ["Hai già spedito il pacco?", "No, non ancora."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [["Stamattina ho preso", "l'autobus delle otto."], ["La settimana scorsa siamo stati", "a Napoli."], ["Ho fatto", "molte foto al mare."], ["Non ho ancora", "finito i compiti."], ["Sono arrivati due giorni", "fa."]]
+        },
+        {
+          t: "sort",
+          ask: "Which verb does it take in the passato prossimo: avere or essere?",
+          bins: ["avere", "essere"],
+          items: [["mangiare", 0], ["andare", 1], ["visitare", 0], ["partire", 1], ["comprare", 0], ["tornare", 1], ["dormire", 0], ["restare", 1]]
+        },
+        {
+          t: "sort",
+          ask: "Does it talk about the past, or about now and later?",
+          bins: ["the past", "now or later"],
+          items: [["ieri sera", 0], ["domani", 1], ["la settimana scorsa", 0], ["stasera", 1], ["due giorni fa", 0], ["il mese prossimo", 1], ["l'altro ieri", 0], ["adesso", 1]]
+        },
+        {
+          t: "passage",
+          title: "Il sabato di Marco",
+          text: "Sabato mattina Marco ___ in palestra. Poi ___ un caffè al bar con Pablo. Il pomeriggio ___ a casa e ___ un film. La sera ___ con gli amici e ___ a casa tardi.",
+          gaps: [
+            { a: "è andato", base: "andare" },
+            { a: "ha preso", options: ["ha preso", "ha prenduto", "è preso"] },
+            { a: "è restato", base: "restare" },
+            { a: "ha visto", options: ["ha visto", "è visto", "ha vista"] },
+            { a: "è uscito", base: "uscire" },
+            { a: "è tornato", base: "tornare" }
+          ],
+          en: "On Saturday morning Marco went to the gym. Then he had a coffee at the café with Pablo. In the afternoon he stayed at home and watched a film. In the evening he went out with his friends and came home late."
+        },
+        { t: "transform", how: "negative", from: "Ho visto il Duomo.", a: "Non ho visto il Duomo.", en: "I didn't see the cathedral." },
+        { t: "transform", how: "negative", from: "Marco è andato al cinema.", a: "Marco non è andato al cinema.", en: "Marco didn't go to the cinema." },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Hai spedito la lettera?",
+          a: "Ha spedito la lettera?",
+          also: ["Lei ha spedito la lettera?"],
+          en: "Did you send the letter? (formal)"
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Dove ha comprato il biglietto?",
+          a: "Dove hai comprato il biglietto?",
+          also: ["Tu dove hai comprato il biglietto?", "Dove hai comprato il biglietto tu?"],
+          en: "Where did you buy the ticket? (informal)"
+        },
+        { t: "transform", how: "plural", from: "La ragazza è tornata tardi.", a: "Le ragazze sono tornate tardi.", en: "The girls came home late." },
+        { t: "transform", how: "formal", from: "Sei stata a Roma?", a: "È stata a Roma?", also: ["Lei è stata a Roma?"], en: "Have you been to Rome? (formal)" }
+      ]
+    },
+    {
+      id: "a1-19",
+      title: "Di ritorno dalle vacanze",
+      subtitle: "Holidays, the weather and a lost rucksack",
+      goals: ["Tell someone about a trip", "Say what the weather is like and what it was like", "Say how a place or a holiday was", "Report a lost thing and describe it", "Write a postcard"],
+      qlang: "it",
+      fields: [
+        { en: "weather", from: 0, to: 10 },
+        { en: "seasons and holidays", from: 11, to: 28 },
+        { en: "luggage and describing a thing", from: 29, to: 42 }
+      ],
+      vocab: [
+        ["il tempo", "weather", "Che tempo fa oggi?", "What's the weather like today?"],
+        ["piovere", "to rain", "Oggi piove.", "It's raining today."],
+        ["il sole", "sun", "Oggi c'è il sole e fa caldo.", "Today the sun is out and it's hot."],
+        ["nevicare", "to snow", "In inverno in montagna nevica spesso.", "In winter it often snows in the mountains."],
+        ["il vento", "wind", "Oggi al mare c'è molto vento.", "Today it's very windy at the seaside."],
+        ["nuvoloso", "cloudy", "Stamattina è nuvoloso, ma non piove.", "This morning it's cloudy, but it isn't raining."],
+        ["la temperatura", "temperature", "Oggi la temperatura è di trenta gradi.", "Today the temperature is thirty degrees."],
+        ["sereno", "clear, fine (of the sky)", "Oggi è sereno e fa bel tempo.", "Today it's clear and the weather is fine."],
+        ["la nuvola", "cloud", "C'è una nuvola nera sopra il lago.", "There's a black cloud over the lake."],
+        ["il temporale", "storm", "Ieri sera c'è stato un temporale.", "Yesterday evening there was a storm."],
+        ["il grado", "degree", "Stamattina a Trento ci sono quindici gradi.", "This morning it's fifteen degrees in Trento."],
+        ["l'estate", "summer", "In estate andiamo al mare.", "In summer we go to the seaside."],
+        ["l'inverno", "winter", "In inverno sto spesso a casa.", "In winter I often stay at home."],
+        ["le vacanze", "holidays, vacation", "Ad agosto sono in vacanza.", "In August I'm on holiday."],
+        ["rimanere", "to stay / to remain", "Siamo rimasti a Firenze due giorni.", "We stayed in Florence for two days."],
+        ["l'agriturismo", "farm holiday", "Abbiamo dormito in un agriturismo in campagna.", "We slept at a farm stay in the countryside."],
+        ["la primavera", "spring", "In primavera il parco è molto bello.", "In spring the park is very beautiful."],
+        ["l'autunno", "autumn", "In autunno a Bologna piove spesso.", "In autumn it often rains in Bologna."],
+        ["la montagna", "mountains", "Ad agosto vado in montagna con gli amici.", "In August I go to the mountains with my friends."],
+        ["la spiaggia", "beach", "La spiaggia è piena di turisti.", "The beach is full of tourists."],
+        ["la visita guidata", "guided tour", "La visita guidata del museo dura un'ora.", "The guided tour of the museum lasts an hour."],
+        ["la natura", "nature", "Mi piace la natura, e vado spesso in montagna.", "I like nature, and I often go to the mountains."],
+        ["la campagna", "countryside", "I miei nonni abitano in campagna.", "My grandparents live in the countryside."],
+        ["il campeggio", "campsite", "Il campeggio è vicino al lago.", "The campsite is near the lake."],
+        ["passare", "to spend (time)", "Abbiamo passato una settimana al mare.", "We spent a week at the seaside."],
+        ["la cartolina", "postcard", "Ho comprato una cartolina per mia madre.", "I bought a postcard for my mother."],
+        ["la gita", "day trip", "Domenica facciamo una gita a Ferrara.", "On Sunday we're going on a day trip to Ferrara."],
+        ["il lago", "lake", "L'acqua del lago è fresca.", "The water of the lake is cool."],
+        ["l'isola", "island", "La Sicilia è un'isola molto grande.", "Sicily is a very big island."],
+        ["la valigia", "suitcase", "Ho messo tutto in una valigia piccola.", "I put everything in a small suitcase."],
+        ["perdere", "to lose / to miss", "Ho perso il treno delle otto.", "I missed the eight o'clock train."],
+        ["nascere", "to be born", "Pablo è nato a Madrid.", "Pablo was born in Madrid."],
+        ["l'ombrello", "umbrella", "Prendi l'ombrello, oggi piove!", "Take the umbrella, it's raining today!"],
+        ["la macchina fotografica", "camera", "Ho una macchina fotografica nuova.", "I have a new camera."],
+        ["le scarpe da trekking", "walking boots", "In montagna porto sempre le scarpe da trekking.", "In the mountains I always wear walking boots."],
+        ["la crema solare", "sun cream", "Al mare metto sempre la crema solare.", "At the seaside I always put on sun cream."],
+        ["la guida", "guidebook", "Ho comprato una guida di Verona.", "I bought a guidebook to Verona."],
+        ["gli occhiali da sole", "sunglasses", "Ho perso gli occhiali da sole in spiaggia.", "I lost my sunglasses on the beach."],
+        ["il costume", "swimsuit", "Metti il costume nella valigia!", "Put the swimsuit in the suitcase!"],
+        ["il bagaglio", "luggage", "Il mio bagaglio è arrivato in ritardo.", "My luggage arrived late."],
+        ["l'ufficio oggetti smarriti", "lost property office", "L'ufficio oggetti smarriti è in stazione.", "The lost property office is in the station."],
+        ["pieno", "full", "Il treno era pieno.", "The train was full."],
+        ["vuoto", "empty", "Il frigorifero è vuoto.", "The fridge is empty."]
+      ],
+      grammar: [
+        {
+          h: "Nine more irregular participles",
+          table: [
+            ["dire", "detto", "said"],
+            ["leggere", "letto", "read"],
+            ["scrivere", "scritto", "written"],
+            ["mettere", "messo", "put"],
+            ["chiedere", "chiesto", "asked"],
+            ["aprire", "aperto", "opened"],
+            ["chiudere", "chiuso", "closed"],
+            ["perdere", "perso", "lost"],
+            ["bere", "bevuto", "drunk"]
+          ],
+          tcols: "iie",
+          pairs: "participle",
+          body: "Many everyday verbs, most of them in **-ere**, have a participle that you learn by heart, together with the infinitive: **dire** gives **detto**, **leggere** gives **letto**, **chiudere** gives **chiuso**. The table has nine of these verbs.\n\nAll nine verbs in the table take **avere** in the passato prossimo: **Ho detto**, **Hai letto**, **Abbiamo bevuto**.",
+          examples: [
+            ["Daniel ha perso la guida sul treno.", "Daniel lost the guidebook on the train."],
+            ["Tom ha scritto e spedito una cartolina a Kate.", "Tom wrote and sent a postcard to Kate."],
+            ["Emma ha letto due libri in spiaggia.", "Emma read two books on the beach."],
+            ["Pablo ha chiesto un modulo allo sportello.", "Pablo asked for a form at the counter."]
+          ]
+        },
+        {
+          h: "Nato, rimasto, venuto; and ci for a place",
+          table: [["nascere", "nato / nata", "Sono nata a Londra."], ["rimanere", "rimasto / rimasta", "Siamo rimasti una settimana."], ["venire", "venuto / venuta", "È venuta anche Ana."]],
+          tcols: "iii",
+          pairs: "participle",
+          body: "Three more irregular participles take **essere**, so they agree with the subject: **nato / nata**, **rimasto / rimasta**, **venuto / venuta**, and **-i** or **-e** in the plural.\n\nTo say where and when you were born: **sono nato a** (a man) or **sono nata a** (a woman) + city, and **nel** + year. **Rimanere** means to stay: **Siamo rimasti tre giorni**.\n\n**Ci** stands for a place you have just named, so you do not repeat it. It goes before the verb: **Ci vado spesso** (I often go there), **Ci sono stato due volte** (I have been there twice), **Non ci sono mai stata** (I have never been there).",
+          examples: [
+            ["Tom è nato a Boston nel 2000.", "Tom was born in Boston in 2000."],
+            ["Emma e Daniel sono rimasti tre giorni a Verona.", "Emma and Daniel stayed in Verona for three days."],
+            ["Il lago di Garda? Ci vado ogni estate.", "Lake Garda? I go there every summer."],
+            ["La Sicilia? Roberto non ci è mai stato.", "Sicily? Roberto has never been there."]
+          ]
+        },
+        {
+          h: "Ero, eri, era: how it was; and the weather",
+          table: [
+            ["io", "ero", "I was"],
+            ["tu", "eri", "you were"],
+            ["lui / lei / Lei", "era", "he / she was, you (formal) were"],
+            ["noi", "eravamo", "we were"],
+            ["voi", "eravate", "you (plural) were"],
+            ["loro", "erano", "they were"],
+            ["c'era", "there was"],
+            ["c'erano", "there were"]
+          ],
+          tcols: ["sie", "sie", "sie", "sie", "sie", "sie", "ie", "ie"],
+          beyond: true,
+          body: "The imperfetto of **essere** says how things were: what a place, a person or a feeling was like. **Il mare era bello**. **Eravamo stanchi**.\n\n**C'era** and **c'erano** are the past of **c'è** and **ci sono**: **C'era un bar**, **C'erano molti turisti**.\n\nThe weather now: **Che tempo fa?** **Fa caldo**, **fa freddo**, **fa bel tempo**, **fa brutto tempo**, **c'è il sole**, **c'è vento**, **piove**, **nevica**.\n\nThe weather then: **c'era il sole**, **era brutto**, **ha piovuto**.",
+          examples: [
+            ["L'albergo era vecchio ma pulito.", "The hotel was old but clean."],
+            ["Dopo il viaggio eravamo molto stanchi.", "After the journey we were very tired."],
+            ["In piazza c'erano tanti turisti.", "In the square there were lots of tourists."],
+            ["Sabato c'era il sole, ma domenica ha piovuto.", "On Saturday it was sunny, but on Sunday it rained."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Com'è andato il viaggio?", "How did the journey go?"],
+        ["Che tempo fa da voi?", "What's the weather like where you are?"],
+        ["Stamattina fa un po' freddo.", "It's a bit cold this morning."],
+        ["Ieri ha piovuto tutto il giorno.", "Yesterday it rained all day."],
+        ["Il mare era pulito e caldo.", "The sea was clean and warm."],
+        ["Eravamo stanchi ma felici.", "We were tired but happy."],
+        ["Siamo rimasti tre giorni in campagna.", "We stayed in the countryside for three days."],
+        ["Ci andiamo spesso in primavera.", "We often go there in spring."],
+        ["Tu ci sei mai stato?", "Have you ever been there?"],
+        ["Sono nata a Bologna, e tu?", "I was born in Bologna, and you?"],
+        ["Ho scritto una cartolina ai miei nonni.", "I wrote a postcard to my grandparents."],
+        ["Abbiamo fatto una gita in montagna.", "We went on a day trip to the mountains."],
+        ["La visita guidata è stata divertente.", "The guided tour was fun."],
+        ["Sono partiti la settimana scorsa.", "They left last week."],
+        ["Sono tornata una settimana fa.", "I came back a week ago."],
+        ["Abbiamo passato due notti in un agriturismo.", "We spent two nights at a farm stay."],
+        ["Siamo arrivati a Bologna in ritardo.", "We arrived in Bologna late."],
+        ["Guarda le foto della spiaggia!", "Look at the photos of the beach!"],
+        ["Hai messo la crema solare?", "Have you put on sun cream?"],
+        ["Ho perso l'ombrello sull'autobus.", "I lost my umbrella on the bus."]
+      ],
+      dialogue: {
+        title: "Di nuovo a scuola",
+        setting: "Sara and Pablo meet at the school café on the day the school opens again after the summer break.",
+        cast: { Sara: "f", Pablo: "m" },
+        lines: [
+          ["Sara", "Pablo, ciao! Sei già tornato dalla Spagna?", "Pablo, hi! Are you already back from Spain?"],
+          ["Pablo", "Sì, siamo arrivati ieri. Siamo rimasti due settimane: una a Madrid e una al mare.", "Yes, we arrived yesterday. We stayed two weeks: one in Madrid and one at the seaside."],
+          ["Sara", "Che tempo ha fatto?", "What was the weather like?"],
+          ["Pablo", "Ha fatto caldo, molto caldo! Al mare c'era il sole dalla mattina alla sera.", "It was hot, very hot! At the seaside it was sunny from morning to evening."],
+          ["Sara", "Io invece sono andata in Trentino, in montagna, e ha piovuto per tre giorni.", "I, on the other hand, went to Trentino, to the mountains, and it rained for three days."],
+          ["Pablo", "Mi dispiace! Ma il posto era bello?", "I'm sorry! But was the place nice?"],
+          ["Sara", "Sì, molto. Ci sono già stata tre volte.", "Yes, very. I've already been there three times."],
+          ["Pablo", "E che cosa avete fatto nei giorni di brutto tempo?", "And what did you do on the days of bad weather?"],
+          ["Sara", "Abbiamo scritto cartoline e letto tanto. E voi?", "We wrote postcards and read a lot. And you two?"],
+          ["Pablo", "Noi abbiamo nuotato ogni giorno e abbiamo bevuto litri d'acqua!", "We swam every day and drank litres of water!"],
+          ["Sara", "E il viaggio? Siete stanchi?", "And the journey? Are you tired?"],
+          ["Pablo", "Un po'. E ho perso il mio zaino sul treno da Milano: oggi vado all'ufficio oggetti smarriti.", "A bit. And I lost my rucksack on the train from Milan: today I'm going to the lost property office."]
+        ],
+        questions: [
+          { q: "Da dove è tornato Pablo?", options: ["Dalla Francia", "Dal Trentino", "Dalla Spagna"], a: 2, en: "Where has Pablo come back from?" },
+          { q: "Quando è arrivato Pablo?", options: ["La settimana scorsa", "Oggi", "Ieri"], a: 2, en: "When did Pablo arrive?" },
+          { q: "Quanto tempo è rimasto in Spagna Pablo?", options: ["Una settimana", "Due settimane", "Tre giorni"], a: 1, en: "How long did Pablo stay in Spain?" },
+          { q: "Che tempo ha fatto al mare?", options: ["C'era vento", "Ha piovuto", "C'era il sole"], a: 2, en: "What was the weather like at the seaside?" },
+          { q: "Dove è andata in vacanza Sara?", options: ["In Trentino", "In Spagna", "Al mare"], a: 0, en: "Where did Sara go on holiday?" },
+          {
+            q: "Che tempo ha fatto in Trentino?",
+            options: ["Ha fatto molto caldo", "Ha nevicato", "Ha piovuto per tre giorni"],
+            a: 2,
+            en: "What was the weather like in Trentino?"
+          }
+        ],
+        order: [[0, 4]]
+      },
+      drills: [
+        { q: "Dove ___ le chiavi, Marco?", a: "hai messo", options: ["hai messo", "hai mettuto", "sei messo"], en: "Where did you put the keys, Marco?", g: 0 },
+        {
+          q: "Avete ___ il conto?",
+          a: "chiesto",
+          options: ["chieduto", "chiesto", "chiesti"],
+          en: "Have you (plural) asked for the bill?",
+          g: 0,
+          base: "chiedere",
+          typed: true
+        },
+        {
+          q: "Ho ___ il libro in due giorni.",
+          a: "letto",
+          options: ["leggiuto", "letto", "letti"],
+          en: "I read the book in two days.",
+          g: 0,
+          base: "leggere",
+          typed: true
+        },
+        { q: "Chi ha ___ la porta?", a: "chiuso", options: ["chiuso", "chiuduto", "chiudito"], en: "Who closed the door?", g: 0, base: "chiudere", typed: true },
+        {
+          q: "Ieri sera abbiamo ___ un buon vino rosso.",
+          a: "bevuto",
+          options: ["bevito", "bevuto", "beuto"],
+          en: "Last night we drank a good red wine.",
+          g: 0,
+          base: "bere",
+          typed: true
+        },
+        { q: "Hai ___ la finestra?", a: "aperto", options: ["aperta", "aperto", "aprito"], en: "Did you open the window?", g: 0, base: "aprire", typed: true },
+        {
+          q: "Anna ___ una cartolina alla nonna.",
+          a: "ha scritto",
+          options: ["ha scrivuto", "è scritta", "ha scritto"],
+          en: "Anna wrote a postcard to her grandmother.",
+          g: 0,
+          base: "scrivere",
+          typed: true
+        },
+        {
+          q: "Ieri Luca ___ l'ombrello al ristorante.",
+          a: "ha perso",
+          options: ["perde", "ha perso", "è perso"],
+          en: "Yesterday Luca lost his umbrella at the restaurant.",
+          g: 0,
+          base: "perdere",
+          also: ["ha perduto"],
+          typed: true
+        },
+        {
+          q: "Che cosa avete ___ al bar?",
+          a: "bevuto",
+          options: ["bevete", "bere", "bevuto"],
+          en: "What did you (plural) drink at the bar?",
+          g: 0,
+          base: "bere",
+          typed: true
+        },
+        { q: "Marco non ha ___ niente.", a: "detto", options: ["dice", "detto", "dire"], en: "Marco didn't say anything.", g: 0, base: "dire", typed: true },
+        { q: "Il museo ha ___ alle sei.", a: "chiuso", options: ["chiude", "chiuso", "chiudito"], en: "The museum closed at six.", g: 0 },
+        {
+          q: "Ho ___ gli occhiali da sole nello zaino.",
+          a: "messo",
+          options: ["mettato", "mettuto", "messo"],
+          en: "I put the sunglasses in the rucksack.",
+          g: 0,
+          base: "mettere",
+          typed: true
+        },
+        {
+          q: "Ieri al ristorante Pablo ___ il menù in inglese.",
+          a: "ha chiesto",
+          options: ["ha chiesto", "ha chieduto", "è chiesto"],
+          en: "Yesterday at the restaurant Pablo asked for the menu in English.",
+          g: 0,
+          base: "chiedere",
+          typed: true
+        },
+        {
+          q: "Hai ___ la guida del museo?",
+          a: "letto",
+          options: ["letto", "leggi", "leggere"],
+          en: "Have you read the museum guidebook?",
+          g: 0,
+          base: "leggere",
+          typed: true
+        },
+        {
+          q: "Dopo la palestra i ragazzi ___ un litro d'acqua.",
+          a: "hanno bevuto",
+          options: ["hanno bevuto", "sono bevuti", "hanno bevito"],
+          en: "After the gym the boys drank a litre of water.",
+          g: 0,
+          base: "bere",
+          typed: true
+        },
+        { q: "Ana ___ in Brasile.", a: "è nata", options: ["ha nato", "è nato", "è nata"], en: "Ana was born in Brazil.", g: 1, base: "nascere", typed: true },
+        { q: "Mio fratello è ___ nel 1998.", a: "nato", options: ["nato", "nata", "nati"], en: "My brother was born in 1998.", g: 1, base: "nascere", typed: true },
+        {
+          q: "Le mie sorelle sono ___ a Bologna.",
+          a: "nate",
+          options: ["nate", "nata", "nati"],
+          en: "My sisters were born in Bologna.",
+          g: 1,
+          base: "nascere",
+          typed: true
+        },
+        {
+          q: "Ieri Paola ___ a casa tutto il giorno.",
+          a: "è rimasta",
+          options: ["è rimasta", "ha rimasto", "è rimasto"],
+          en: "Yesterday Paola stayed at home all day.",
+          g: 1,
+          base: "rimanere",
+          typed: true
+        },
+        {
+          q: "Io e Luigi siamo ___ al lago una settimana.",
+          a: "rimasti",
+          options: ["rimaste", "rimasti", "rimasto"],
+          en: "Luigi and I stayed at the lake for a week.",
+          g: 1,
+          base: "rimanere",
+          typed: true
+        },
+        {
+          q: "Carla e Anna sono ___ in albergo due notti.",
+          a: "rimaste",
+          options: ["rimasti", "rimasta", "rimaste"],
+          en: "Carla and Anna stayed at the hotel for two nights.",
+          g: 1,
+          base: "rimanere",
+          typed: true
+        },
+        {
+          q: "Tom, quanto tempo sei ___ a Verona?",
+          a: "rimasto",
+          options: ["rimasti", "rimasto", "rimasta"],
+          en: "Tom, how long did you stay in Verona?",
+          g: 1,
+          base: "rimanere",
+          typed: true
+        },
+        {
+          q: "Alla festa è ___ anche Roberto.",
+          a: "venuto",
+          options: ["venuti", "venuto", "venuta"],
+          en: "Roberto came to the party too.",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Ieri Emma ___ a scuola in bicicletta.",
+          a: "è venuta",
+          options: ["è venuta", "è venuto", "ha venuto"],
+          en: "Yesterday Emma came to school by bike.",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "I tuoi amici sono ___ alla festa?",
+          a: "venuti",
+          options: ["venuto", "venuti", "venute"],
+          en: "Did your friends come to the party?",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        { q: "Verona? ___ vado ogni anno.", a: "Ci", options: ["La", "Ci", "Lo"], en: "Verona? I go there every year.", g: 1 },
+        {
+          q: "La Sicilia? Roberto ci ___ l'anno scorso.",
+          a: "è andato",
+          options: ["ha andato", "è andato", "è andata"],
+          en: "Sicily? Roberto went there last year.",
+          g: 1,
+          base: "andare",
+          typed: true
+        },
+        { q: "Al lago? Sì, ___ andiamo domenica.", a: "ci", options: ["lo", "ci", "la"], en: "To the lake? Yes, we're going there on Sunday.", g: 1 },
+        {
+          q: "Sei mai stata a Firenze? No, non ___ sono mai stata.",
+          a: "ci",
+          options: ["la", "lo", "ci"],
+          en: "Have you ever been to Florence? No, I've never been there.",
+          g: 1
+        },
+        {
+          q: "I miei nonni ___ in Italia nel 1950.",
+          a: "sono nati",
+          options: ["hanno nato", "sono nate", "sono nati"],
+          en: "My grandparents were born in Italy in 1950.",
+          g: 1,
+          base: "nascere",
+          typed: true
+        },
+        {
+          q: "Signora, Lei dove ___?",
+          a: "è nata",
+          options: ["è nata", "sei nata", "è nato"],
+          en: "Where were you born? (formal)",
+          g: 1,
+          base: "nascere",
+          typed: true
+        },
+        { q: "Da piccola Sara ___ molto timida.", a: "era", options: ["erano", "era", "ero"], en: "As a child Sara was very shy.", g: 2 },
+        { q: "Nel mio paese non ___ molti negozi.", a: "c'erano", options: ["c'era", "c'erano", "c'eravamo"], en: "In my village there weren't many shops.", g: 2 },
+        { q: "Tu ___ timido da bambino?", a: "eri", options: ["ero", "eri", "era"], en: "Were you shy as a child? (informal)", g: 2 },
+        {
+          q: "Quando ero piccola, vicino a casa mia ___ un cinema.",
+          a: "c'era",
+          options: ["c'è", "c'era", "c'erano"],
+          en: "When I was little, there was a cinema near my house.",
+          g: 2
+        },
+        { q: "Ieri io ___ molto stanco dopo il lavoro.", a: "ero", options: ["eri", "ero", "eravamo"], en: "Yesterday I was very tired after work.", g: 2 },
+        {
+          q: "Ieri sera io e Luigi ___ al cinema.",
+          a: "eravamo",
+          options: ["erano", "eravate", "eravamo"],
+          en: "Yesterday evening Luigi and I were at the cinema.",
+          g: 2
+        },
+        { q: "Ragazzi, dove ___ ieri sera?", a: "eravate", options: ["eravamo", "eravate", "erano"], en: "Guys, where were you (plural) yesterday evening?", g: 2 },
+        { q: "Le camere dell'albergo ___ piccole ma pulite.", a: "erano", options: ["erano", "eravate", "era"], en: "The hotel rooms were small but clean.", g: 2 },
+        { q: "Al concerto ___ tante persone.", a: "c'erano", options: ["c'erano", "erano", "c'era"], en: "There were lots of people at the concert.", g: 2 },
+        { q: "In spiaggia ___ molto vento.", a: "c'era", options: ["era", "c'era", "c'erano"], en: "There was a lot of wind on the beach.", g: 2 },
+        {
+          q: "Signor Rossi, Lei ___ in vacanza la settimana scorsa?",
+          a: "era",
+          options: ["ero", "eri", "era"],
+          en: "Mr Rossi, were you on holiday last week? (formal)",
+          g: 2
+        },
+        { q: "Il viaggio ___ lungo ma interessante.", a: "era", options: ["eri", "era", "erano"], en: "The journey was long but interesting.", g: 2 },
+        { q: "Domenica in montagna ___ il sole.", a: "c'era", options: ["c'era", "c'erano", "era"], en: "On Sunday it was sunny in the mountains.", g: 2 },
+        {
+          q: "Alla fine della gita Kate e Tom ___ stanchi ma felici.",
+          a: "erano",
+          options: ["eravamo", "erano", "era"],
+          en: "At the end of the day trip Kate and Tom were tired but happy.",
+          g: 2
+        },
+        { q: "Voi ___ stanchi dopo il viaggio?", a: "eravate", options: ["eravate", "eravamo", "erano"], en: "Were you (plural) tired after the journey?", g: 2 },
+        { q: "Scusa, ieri tu non ___ a scuola?", a: "eri", options: ["ero", "eri", "era"], en: "Sorry, weren't you at school yesterday? (informal)", g: 2 }
+      ],
+      pratica: {
+        title: "All'ufficio oggetti smarriti",
+        setting: "At the lost property office of Bologna station, Pablo reports the rucksack he lost on the train.",
+        cast: { Impiegato: "m", Pablo: "m" },
+        learner: "Pablo",
+        lines: [
+          ["Pablo", "Buongiorno, ho perso uno zaino.", "Good morning, I've lost a rucksack."],
+          ["Impiegato", "Su quale treno, e quando?", "On which train, and when?"],
+          ["Pablo", "Sul treno delle 17:40 da Milano a Bologna, ieri, domenica 25 agosto.", "On the 17:40 train from Milan to Bologna, yesterday, Sunday 25 August."],
+          ["Impiegato", "Com'è lo zaino? E che cosa c'era dentro?", "What is the rucksack like? And what was in it?"],
+          ["Pablo", "È piccolo e blu. Dentro c'erano un libro, un paio di occhiali da sole e una bottiglia d'acqua.", "It's small and blue. In it there were a book, a pair of sunglasses and a bottle of water."],
+          ["Impiegato", "Il Suo nome e il Suo numero di telefono, per favore?", "Your name and your telephone number, please?"],
+          ["Pablo", "Pablo García. Il mio numero è 320 555 0164.", "Pablo García. My number is 320 555 0164."],
+          [
+            "Impiegato",
+            "Non è ancora arrivato niente. Deve compilare questo modulo, e quando arriva lo zaino La chiamiamo noi.",
+            "Nothing has arrived yet. You must fill in this form, and when the rucksack arrives we'll call you."
+          ],
+          ["Pablo", "Grazie mille, arrivederci.", "Thank you very much, goodbye."]
+        ],
+        phrases: [
+          ["Saying you have lost something", "Ho perso il mio zaino.", "I've lost my rucksack."],
+          ["Saying where you left it", "L'ho perso sul treno da Milano.", "I lost it on the train from Milan."],
+          ["Saying when", "L'ho perso ieri sera.", "I lost it yesterday evening."],
+          ["Describing its size and colour", "È uno zaino piccolo e blu.", "It's a small blue rucksack."],
+          ["Saying what was in it", "Dentro c'erano un libro e gli occhiali da sole.", "In it there were a book and my sunglasses."],
+          ["Asking whether someone has found it", "Qualcuno ha portato qui uno zaino blu?", "Has anyone brought a blue rucksack here?"],
+          ["Asking when you can come back", "Quando posso tornare qui?", "When can I come back here?"],
+          ["Giving your number", "Le do il mio numero di cellulare.", "I'll give you my mobile number."],
+          ["Promising to phone", "La chiamiamo noi quando arriva.", "We'll call you when it arrives."]
+        ],
+        tf: [
+          ["Pablo ha perso uno zaino.", true, "Pablo has lost a rucksack.", 0],
+          ["Pablo ha perso lo zaino su un autobus.", false, "Pablo lost the rucksack on a bus.", 2],
+          ["Il treno delle 17:40 va da Milano a Bologna.", true, "The 17:40 train goes from Milan to Bologna.", 2],
+          ["Pablo ha perso lo zaino sabato.", false, "Pablo lost the rucksack on Saturday.", 2],
+          ["Lo zaino è grande e rosso.", false, "The rucksack is big and red.", 4],
+          ["Nello zaino c'era una bottiglia d'acqua.", true, "In the rucksack there was a bottle of water.", 4],
+          ["Lo zaino è già arrivato all'ufficio.", false, "The rucksack has already arrived at the office.", 7],
+          ["Pablo deve chiamare l'ufficio quando arriva lo zaino.", false, "Pablo must call the office when the rucksack arrives.", 7]
+        ],
+        order: [[0, 4]]
+      },
+      realia: [
+        {
+          type: "form",
+          title: "Ufficio oggetti smarriti: modulo",
+          source: "Mi chiamo Pablo García e abito in via Zamboni 22, 40126 Bologna. Il mio numero di telefono è 320 555 0164. Domenica 25 agosto ho perso uno zaino piccolo, di colore blu, sul treno delle 17:40 da Milano a Bologna. Dentro c'erano un libro, un paio di occhiali da sole e una bottiglia d'acqua.",
+          en: "My name is Pablo García and I live at via Zamboni 22, 40126 Bologna. My telephone number is 320 555 0164. On Sunday 25 August I lost a small rucksack, blue in colour, on the 17:40 train from Milan to Bologna. In it there were a book, a pair of sunglasses and a bottle of water.",
+          tf: [
+            ["Pablo abita a Bologna.", true, "Pablo lives in Bologna.", "abito in via Zamboni 22, 40126 Bologna"],
+            ["Pablo abita in via Zamboni 12.", false, "Pablo lives at via Zamboni 12.", "abito in via Zamboni 22"],
+            ["Il CAP di Pablo è 40126.", true, "Pablo's postcode is 40126.", "via Zamboni 22, 40126 Bologna"],
+            ["Pablo ha perso lo zaino sabato 25 agosto.", false, "Pablo lost the rucksack on Saturday 25 August.", "Domenica 25 agosto ho perso"],
+            ["Lo zaino è piccolo.", true, "The rucksack is small.", "uno zaino piccolo"],
+            ["Lo zaino è nero.", false, "The rucksack is black.", "di colore blu"],
+            ["Pablo ha perso lo zaino sul treno da Bologna a Milano.", false, "Pablo lost the rucksack on the train from Bologna to Milan.", "da Milano a Bologna"],
+            ["Nello zaino c'erano due libri.", false, "In the rucksack there were two books.", "Dentro c'erano un libro"]
+          ],
+          fields: [
+            ["Nome", "Pablo"],
+            ["Cognome", "García", ["Garcia"]],
+            ["Indirizzo", "via Zamboni 22"],
+            ["CAP", "40126"],
+            ["Città", "Bologna"],
+            ["Numero di telefono", "320 555 0164", ["3205550164"]],
+            ["Data", "domenica 25 agosto", ["25 agosto"]],
+            ["Oggetto", "zaino", ["uno zaino"]],
+            ["Colore", "blu"],
+            ["Treno", "17:40 da Milano a Bologna", ["treno delle 17:40 da Milano a Bologna"]],
+            ["Contenuto", "un libro, un paio di occhiali da sole e una bottiglia d'acqua"]
+          ]
+        },
+        {
+          type: "table",
+          title: "Il tempo nei prossimi giorni",
+          head: ["Città", "Martedì", "Mercoledì", "Giovedì"],
+          rows: [["Bologna", "sereno, 32°", "nuvoloso, 30°", "temporale, 26°"], ["Rimini", "sole, 30°", "sereno, 31°", "vento, 27°"], ["Trento", "nuvoloso, 25°", "temporale, 21°", "sereno, 23°"]],
+          en: "The weather in the next few days\nCity | Tuesday | Wednesday | Thursday\nBologna | clear, 32° | cloudy, 30° | storm, 26°\nRimini | sun, 30° | clear, 31° | wind, 27°\nTrento | cloudy, 25° | storm, 21° | clear, 23°",
+          tf: [
+            ["Martedì a Bologna è sereno.", true, "On Tuesday it's clear in Bologna.", "Bologna sereno, 32° nuvoloso, 30° temporale, 26°"],
+            ["Mercoledì a Bologna c'è il sole.", false, "On Wednesday it's sunny in Bologna.", "Bologna sereno, 32° nuvoloso, 30° temporale, 26°"],
+            ["Giovedì a Bologna c'è un temporale.", true, "On Thursday there's a storm in Bologna.", "Bologna sereno, 32° nuvoloso, 30° temporale, 26°"],
+            ["Martedì a Rimini ci sono trenta gradi.", true, "On Tuesday it's thirty degrees in Rimini.", "Rimini sole, 30° sereno, 31° vento, 27°"],
+            ["Mercoledì a Rimini piove.", false, "On Wednesday it's raining in Rimini.", "Rimini sole, 30° sereno, 31° vento, 27°"],
+            ["Martedì a Trento è sereno.", false, "On Tuesday it's clear in Trento.", "Trento nuvoloso, 25° temporale, 21° sereno, 23°"],
+            ["Giovedì a Trento è nuvoloso.", false, "On Thursday it's cloudy in Trento.", "Trento nuvoloso, 25° temporale, 21° sereno, 23°"],
+            ["Giovedì a Bologna ci sono trentadue gradi.", false, "On Thursday it's thirty-two degrees in Bologna.", "Bologna sereno, 32° nuvoloso, 30° temporale, 26°"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "forecast",
+          voice: "m",
+          title: "Il tempo di domani",
+          text: "Buonasera. Ecco il tempo di domani. Al nord ci sono molte nuvole e in montagna piove. Al centro c'è il sole e fa molto caldo. Al sud c'è vento sul mare. A Bologna la temperatura va da ventidue a trentaquattro gradi.",
+          en: "Good evening. Here is tomorrow's weather. In the north there are a lot of clouds and it's raining in the mountains. In the centre the sun is out and it's very hot. In the south it's windy on the sea. In Bologna the temperature goes from twenty-two to thirty-four degrees.",
+          questions: [
+            { q: "Che tempo fa domani in montagna?", options: ["C'è il sole", "Nevica", "Piove"], a: 2, en: "What will the weather be like in the mountains tomorrow?" },
+            {
+              q: "Che tempo fa al centro?",
+              options: ["C'è vento", "Ci sono molte nuvole", "C'è il sole e fa molto caldo"],
+              a: 2,
+              en: "What is the weather like in the centre?"
+            },
+            { q: "Dove c'è vento?", options: ["Al nord", "Al centro", "Al sud"], a: 2, en: "Where is it windy?" }
+          ]
+        }
+      ],
+      reading: {
+        title: "Dal lago di Garda",
+        text: "Ciao a tutti!\n\nSono al lago di Garda con la mia famiglia da dieci giorni. Qui fa bel tempo: c'è il sole e fa caldo, ma la sera c'è un po' di vento.\n\nHo nuotato ogni giorno, ho letto tre libri e ho scritto molte cartoline. Giovedì siamo andati a Sirmione in pullman: è una piccola città antica sul lago, molto bella. Il centro storico era pieno di turisti, ma è stata una giornata divertente.\n\nTorno a Bologna sabato. Ci vediamo lunedì a scuola!\n\nMarco",
+        en: "Hi everyone!\n\nI've been at Lake Garda with my family for ten days. The weather here is fine: the sun is out and it's hot, but in the evening it's a bit windy.\n\nI've swum every day, I've read three books and I've written lots of postcards. On Thursday we went to Sirmione by coach: it's a small old town on the lake, very beautiful. The historic centre was full of tourists, but it was a fun day.\n\nI'm coming back to Bologna on Saturday. See you on Monday at school!\n\nMarco",
+        questions: [
+          {
+            q: "Con chi è Marco al lago di Garda?",
+            options: ["Con gli amici", "Con la sua classe", "Con la sua famiglia"],
+            a: 2,
+            en: "Who is Marco with at Lake Garda?"
+          },
+          { q: "Da quanto tempo è al lago Marco?", options: ["Da due settimane", "Da dieci giorni", "Da tre giorni"], a: 1, en: "How long has Marco been at the lake?" },
+          { q: "Che tempo fa la sera?", options: ["Piove", "C'è un po' di vento", "Fa freddo"], a: 1, en: "What is the weather like in the evening?" },
+          { q: "Quanti libri ha letto Marco?", options: ["Tre", "Due", "Quattro"], a: 0, en: "How many books has Marco read?" },
+          { q: "Quando è andato a Sirmione Marco?", options: ["Lunedì", "Giovedì", "Sabato"], a: 1, en: "When did Marco go to Sirmione?" },
+          { q: "Come sono andati a Sirmione?", options: ["In treno", "In macchina", "In pullman"], a: 2, en: "How did they get to Sirmione?" }
+        ],
+        tf: [
+          ["Marco è al lago di Garda con la sua famiglia.", true, "Marco is at Lake Garda with his family.", "con la mia famiglia da dieci giorni"],
+          ["Marco è al lago da una settimana.", false, "Marco has been at the lake for a week.", "da dieci giorni"],
+          ["Al lago piove ogni giorno.", false, "At the lake it rains every day.", "c'è il sole e fa caldo"],
+          ["La sera c'è un po' di vento.", true, "In the evening it's a bit windy.", "la sera c'è un po' di vento"],
+          ["Marco ha letto tre libri.", true, "Marco has read three books.", "ho letto tre libri"],
+          ["Marco non ha scritto cartoline.", false, "Marco hasn't written any postcards.", "ho scritto molte cartoline"],
+          ["Giovedì Marco è andato a Sirmione in treno.", false, "On Thursday Marco went to Sirmione by train.", "siamo andati a Sirmione in pullman"],
+          ["Sirmione è una grande città moderna.", false, "Sirmione is a big modern town.", "è una piccola città antica sul lago"]
+        ]
+      },
+      writing: {
+        prompt: "Write a postcard to a friend from your holiday: where you are, what the weather is like, two things you have done and what the place is like.",
+        words: [20, 40],
+        model: "Ciao Paola! Sono al mare in Puglia con Luigi. Fa caldo e c'è sempre il sole. Ieri abbiamo visitato Lecce e abbiamo mangiato il pesce. Il posto è bello e tranquillo. A presto! Carla"
+      },
+      writing2: { kind: "form", realia: 0, prompt: "Fill in the lost property form for something you have lost: describe it and say where and when you lost it." },
+      speaking: {
+        prompt: "Tell someone about a trip you have made.",
+        points: ["where you went and who with", "how long you stayed", "what you did", "what the weather and the place were like"],
+        model: "A luglio sono andato in montagna con due amici. Siamo rimasti cinque giorni in un campeggio vicino a un lago. Abbiamo fatto molte passeggiate e io ho fatto tante foto. Il primo giorno ha piovuto, poi c'era sempre il sole. Il posto era molto bello e tranquillo, ma le notti erano fredde."
+      },
+      roleplay: {
+        scenario: "You are back from a holiday and meet an Italian friend in the street. Say where you were, what the weather was like and what you did, and say whether you would go back there.",
+        role: "an Italian friend who is curious about your holiday",
+        starter: "Ciao! Dove hai passato le vacanze?"
+      },
+      culture: "In August many Italian shops, cafés and offices close for two or three weeks, and a sign on the door says 'chiuso per ferie' (closed for the holidays). On the beaches, most of the sand belongs to bathing establishments: you pay by the day and rent a beach umbrella and two sunbeds.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Che tempo fa da voi?", "Piove e fa freddo."],
+            ["Dove sei nato?", "A Madrid."],
+            ["Quanto tempo siete rimasti?", "Tre giorni."],
+            ["Com'era l'albergo?", "Vecchio ma pulito."],
+            ["Che cosa hai perso?", "Il mio ombrello."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "opposites",
+          pairs: [["pieno", "vuoto"], ["caldo", "freddo"], ["aperto", "chiuso"], ["bello", "brutto"], ["vecchio", "nuovo"], ["l'estate", "l'inverno"]]
+        },
+        {
+          t: "sort",
+          ask: "A word for the weather, or a thing you pack?",
+          bins: ["the weather", "things you pack"],
+          items: [["il temporale", 0], ["la nuvola", 0], ["nevicare", 0], ["sereno", 0], ["il costume", 1], ["la crema solare", 1], ["la macchina fotografica", 1], ["le scarpe da trekking", 1]]
+        },
+        {
+          t: "sort",
+          ask: "The weather now, or the weather in the past?",
+          bins: ["the weather now", "the weather in the past"],
+          items: [["Fa caldo.", 0], ["C'era il sole.", 1], ["Piove.", 0], ["Ha piovuto.", 1], ["C'è vento.", 0], ["Era brutto.", 1], ["Nevica.", 0], ["C'era molto vento.", 1]]
+        },
+        {
+          t: "passage",
+          title: "Una cartolina dalla Sicilia",
+          text: "Cara Paola, sono in Sicilia con Luigi. Qui ___ bel tempo e c'è sempre il sole. Ieri abbiamo ___ il museo della città: ___ molto interessante. La sera abbiamo mangiato il pesce e abbiamo ___ un buon vino bianco. ___ torniamo l'anno prossimo! A presto, Carla",
+          gaps: [
+            { a: "fa", options: ["fa", "è", "ha"] },
+            { a: "visitato", base: "visitare" },
+            { a: "era", options: ["era", "erano", "eri"] },
+            { a: "bevuto", base: "bere" },
+            { a: "Ci", options: ["Ci", "Lo", "La"] }
+          ],
+          en: "Dear Paola, I'm in Sicily with Luigi. The weather here is fine and it's always sunny. Yesterday we visited the city museum: it was very interesting. In the evening we ate fish and drank a good white wine. We'll come back here next year! See you soon, Carla"
+        },
+        { t: "transform", how: "singular", from: "Siamo nate a Bologna.", a: "Sono nata a Bologna.", also: ["Io sono nata a Bologna."], en: "I was born in Bologna." },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Ha letto la guida di Verona?",
+          a: "Hai letto la guida di Verona?",
+          also: ["Tu hai letto la guida di Verona?"],
+          en: "Have you read the guidebook to Verona? (informal)"
+        }
+      ]
+    },
+    {
+      id: "a1-20",
+      title: "Come ti senti?",
+      subtitle: "Feeling ill and getting advice",
+      goals: ["Name the parts of the body", "Say what hurts and how you feel", "Ask for a remedy at the pharmacy", "Give and follow advice and instructions", "Cancel an appointment or say you are not coming"],
+      qlang: "it",
+      fields: [
+        { en: "body", from: 0, to: 16 },
+        { en: "ailments", from: 17, to: 27 },
+        { en: "remedies and pharmacy", from: 28, to: 40 },
+        { en: "expressions with avere", from: 41, to: 47 }
+      ],
+      vocab: [
+        ["la testa", "head", "Mi fa male la testa da stamattina.", "My head has been hurting since this morning."],
+        ["la gola", "throat", "Ho mal di gola: non posso parlare.", "I have a sore throat: I can't talk."],
+        ["la bocca", "mouth", "Apri la bocca, per favore.", "Open your mouth, please."],
+        ["lo stomaco", "stomach", "Non bere caffè a stomaco vuoto.", "Don't drink coffee on an empty stomach."],
+        ["la schiena", "back", "Dopo la palestra mi fa male la schiena.", "After the gym my back hurts."],
+        ["il braccio", "arm (plural: le braccia)", "Alza il braccio destro, per favore.", "Raise your right arm, please."],
+        ["la gamba", "leg", "Dopo la corsa mi fanno male le gambe.", "After my run my legs hurt."],
+        ["la mano", "hand", "Lavati le mani prima di mangiare.", "Wash your hands before eating."],
+        ["il dito", "finger", "Mi fa male questo dito.", "This finger hurts."],
+        ["l'orecchio", "ear", "Il gatto ha un orecchio bianco e uno nero.", "The cat has one white ear and one black one."],
+        ["il ginocchio", "knee", "Roberto non gioca a calcio sabato: gli fa male il ginocchio.", "Roberto isn't playing football on Saturday: his knee hurts."],
+        ["l'occhio", "eye", "Chiara ha gli occhi azzurri.", "Chiara has blue eyes."],
+        ["il naso", "nose", "Ho il naso rosso per il raffreddore.", "My nose is red because of my cold."],
+        ["il piede", "foot", "Queste scarpe sono strette: mi fanno male i piedi.", "These shoes are tight: my feet hurt."],
+        ["il dente", "tooth", "Ho mal di denti: devo andare dal dentista.", "I have toothache: I have to go to the dentist's."],
+        ["il collo", "neck", "Ho dormito male e mi fa male il collo.", "I slept badly and my neck hurts."],
+        ["la pancia", "tummy, belly", "Ho mangiato troppo: adesso mi fa male la pancia.", "I ate too much: now my tummy hurts."],
+        ["la febbre", "fever / temperature", "Hai la febbre? Resta a letto!", "Have you got a temperature? Stay in bed!"],
+        ["la tosse", "cough", "Per la tosse prendi questo sciroppo.", "For your cough, take this syrup."],
+        ["il raffreddore", "cold (illness)", "Ho preso il raffreddore in treno.", "I caught a cold on the train."],
+        ["il mal di testa", "headache", "Quando ho mal di testa, dormo un po'.", "When I have a headache, I sleep for a while."],
+        ["fare male", "to hurt / to ache", "Dove ti fa male?", "Where does it hurt?"],
+        ["sentirsi", "to feel", "Come ti senti oggi?", "How do you feel today?"],
+        ["l'influenza", "flu", "Silvia ha l'influenza e resta a letto.", "Silvia has flu and is staying in bed."],
+        ["respirare", "to breathe", "Con questo raffreddore respiro male.", "With this cold I don't breathe well."],
+        ["il dolore", "pain", "Ho un forte dolore alla schiena.", "I have a bad pain in my back."],
+        ["il mal di gola", "sore throat", "Per il mal di gola bevi un tè caldo.", "For a sore throat, drink a hot tea."],
+        ["la nausea", "nausea", "Non mangio niente: ho la nausea.", "I'm not eating anything: I feel sick."],
+        ["la medicina", "medicine", "Prendi la medicina dopo pranzo.", "Take the medicine after lunch."],
+        ["la ricetta", "prescription / recipe", "Per questa medicina serve la ricetta.", "You need a prescription for this medicine."],
+        ["la pastiglia", "tablet / pill", "Prendete una pastiglia la mattina e una la sera.", "Take one tablet in the morning and one in the evening."],
+        ["lo sciroppo", "syrup / cough mixture", "Lo sciroppo è dolce: ai bambini piace.", "The syrup is sweet: children like it."],
+        ["guarire", "to get better / to recover", "Mia nonna è guarita in una settimana.", "My grandmother got better in a week."],
+        ["consigliare", "to advise, recommend", "Il medico mi consiglia di dormire molto.", "The doctor advises me to sleep a lot."],
+        ["il medico", "doctor", "Domani vado dal medico alle nove.", "Tomorrow I'm going to the doctor's at nine."],
+        ["il farmacista", "pharmacist", "Il farmacista mi ha dato uno sciroppo.", "The pharmacist gave me a syrup."],
+        ["riposare", "to rest", "Dopo il lavoro riposo un'ora sul divano.", "After work I rest for an hour on the sofa."],
+        ["forte", "strong", "Questo caffè è troppo forte per me.", "This coffee is too strong for me."],
+        ["l'emergenza", "emergency", "Questa è un'emergenza: dov'è l'ospedale?", "This is an emergency: where is the hospital?"],
+        ["le gocce", "drops", "Prendi venti gocce prima di dormire.", "Take twenty drops before you go to sleep."],
+        ["l'antibiotico", "antibiotic", "Per il raffreddore non serve l'antibiotico.", "You don't need an antibiotic for a cold."],
+        ["avere ragione", "to be right", "Paola ha ragione: il museo è chiuso.", "Paola is right: the museum is closed."],
+        ["avere torto", "to be wrong", "Scusa, hai ragione tu e io ho torto.", "Sorry, you're right and I'm wrong."],
+        ["avere fretta", "to be in a hurry", "Non posso parlare adesso: ho fretta.", "I can't talk now: I'm in a hurry."],
+        ["avere sonno", "to be sleepy", "Dopo pranzo ho sempre sonno.", "After lunch I'm always sleepy."],
+        ["avere bisogno di", "to need", "Ho bisogno di una medicina per la tosse.", "I need some medicine for my cough."],
+        ["avere paura", "to be afraid", "Il mio gatto ha paura dei cani.", "My cat is afraid of dogs."],
+        ["avere voglia di", "to feel like", "Stasera non ho voglia di uscire.", "This evening I don't feel like going out."]
+      ],
+      grammar: [
+        {
+          h: "Ho mal di ..., mi fa male; expressions with avere",
+          table: [
+            ["ho mal di + part", "I have a ...ache", "Ho mal di testa."],
+            ["mi fa male + singular", "my ... hurts", "Mi fa male la gola."],
+            ["mi fanno male + plural", "my ... hurt", "Mi fanno male le gambe."],
+            ["avere fame, avere sete", "to be hungry, thirsty", "Ho sete."],
+            ["avere caldo, avere freddo", "to be hot, cold", "Hai freddo?"],
+            ["avere sonno", "to be sleepy", "Ho sonno."],
+            ["avere paura", "to be afraid", "Ha paura del medico."],
+            ["avere fretta", "to be in a hurry", "Abbiamo fretta."],
+            ["avere ragione, avere torto", "to be right, to be wrong", "Hai ragione."],
+            ["avere bisogno di, avere voglia di", "to need, to feel like", "Ho bisogno di dormire."]
+          ],
+          tcols: "iei",
+          body: "To say that something aches, use **ho mal di** + the part of the body, with no article: **ho mal di testa**, **ho mal di gola**, **ho mal di denti**.\n\nOr use **fare male**, built like **mi piace**: the part of the body is the subject, and the verb agrees with it. Say **mi fa male** + a singular and **mi fanno male** + a plural. Use the article and no possessive: **mi fa male la schiena** (my back hurts), **ti fanno male i piedi?** (do your feet hurt?).\n\nItalian says many states with **avere** where English uses 'to be': **ho fame**, **ho freddo**, **ho sonno**, **ho fretta**, **hai ragione**. **Avere bisogno di** and **avere voglia di** take a noun or an infinitive: **ho bisogno di riposare**.\n\nTo say how you feel in general, use **mi sento bene** or **mi sento male**.",
+          examples: [
+            ["Paola ha mal di denti.", "Paola has toothache."],
+            ["Ti fa male il piede?", "Does your foot hurt?"],
+            ["A Carla fanno male le orecchie.", "Carla's ears hurt."],
+            ["Ho bisogno di bere un po' d'acqua.", "I need to drink a little water."]
+          ]
+        },
+        {
+          h: "Body plurals: le mani, le braccia, le dita, le orecchie, le ginocchia",
+          table: [
+            ["la mano", "le mani", "hand / hands"],
+            ["il braccio", "le braccia", "arm / arms"],
+            ["il dito", "le dita", "finger / fingers"],
+            ["l'orecchio", "le orecchie", "ear / ears"],
+            ["il ginocchio", "le ginocchia", "knee / knees"]
+          ],
+          tcols: "iie",
+          pairs: "plural",
+          body: "**La mano** is feminine although it ends in **-o**: **la mano**, **le mani**.\n\n**Il braccio**, **il dito** and **il ginocchio** are masculine in the singular, but their plurals are feminine and end in **-a**: **le braccia**, **le dita**, **le ginocchia**. You saw the same thing with **l'uovo**, **le uova** (Unit 16). An adjective with these plurals is feminine plural too: **le dita lunghe**.\n\n**L'orecchio** gives **le orecchie**: feminine, ending in **-e**.\n\nMost other parts of the body are regular: **l'occhio**, **gli occhi**; **il piede**, **i piedi**; **la gamba**, **le gambe**.",
+          examples: [["Ho le mani fredde.", "My hands are cold."], ["Dopo il calcio mi fanno male le ginocchia.", "After football my knees hurt."], ["Stasera ho le braccia molto stanche.", "This evening my arms are very tired."]]
+        },
+        {
+          h: "Cominciare a, continuare a, finire di, cercare di; dal medico; da ieri",
+          table: [
+            ["cominciare a + infinitive", "to start doing", "Comincio a lavorare alle sette."],
+            ["continuare a + infinitive", "to go on doing", "Continua a prendere lo sciroppo."],
+            ["finire di + infinitive", "to finish doing", "Finisco di lavorare alle sei."],
+            ["cercare di + infinitive", "to try to", "Cerca di dormire."],
+            ["da + person", "at, to someone's place", "Vado dal medico."],
+            ["da + time", "since, for", "Ho la febbre da ieri."]
+          ],
+          tcols: "iei",
+          body: "Some verbs join a following infinitive with **a**: **cominciare a**, **continuare a**. Others use **di**: **finire di**, **cercare di**. The modal verbs **dovere**, **potere** and **volere** take nothing: **devo dormire**, **posso uscire**.\n\n**Da** + a person means at or to that person's place. With a name there is no article: **vado da Giulia**. With a common noun, **da** joins the article: **dal medico**, **dalla farmacista**, **dalla nonna**.\n\n**Da** + a time, with the present, says since when something has been going on, as in Unit 16: **ho la tosse da ieri**, **sto male da due giorni**. English uses 'have been' or 'have had' here.",
+          examples: [
+            ["Comincio ad avere fame.", "I'm starting to get hungry."],
+            ["Continua a bere molta acqua!", "Keep drinking lots of water!"],
+            ["Domani vado dalla farmacista.", "Tomorrow I'm going to the pharmacist's."],
+            ["Elena ha l'influenza da tre giorni.", "Elena has had flu for three days."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Non mi sento molto bene oggi.", "I don't feel very well today."],
+        ["Ho mal di stomaco da ieri sera.", "I've had a stomach ache since yesterday evening."],
+        ["Mi fanno male le gambe e i piedi.", "My legs and feet hurt."],
+        ["Comincio ad avere mal di testa.", "I'm starting to get a headache."],
+        ["Ho freddo e ho sonno.", "I'm cold and I'm sleepy."],
+        ["Resta a letto e bevi molto.", "Stay in bed and drink a lot."],
+        ["Non andare a scuola domani.", "Don't go to school tomorrow."],
+        ["Cerca di dormire un po'.", "Try to sleep a little."],
+        ["Vado dal medico stamattina.", "I'm going to the doctor's this morning."],
+        ["Posso avere un appuntamento per domani?", "Can I have an appointment for tomorrow?"],
+        ["Mi dispiace, domani non posso venire.", "I'm sorry, I can't come tomorrow."],
+        ["Oggi non vengo a lezione.", "I'm not coming to class today."],
+        ["Che cosa mi consiglia per il raffreddore?", "What do you recommend for a cold?"],
+        ["Hai ragione, devo riposare.", "You're right, I must rest."],
+        ["Ho bisogno di una pastiglia per la gola.", "I need a throat tablet."],
+        ["Non ho fame, ma ho sete.", "I'm not hungry, but I'm thirsty."],
+        ["Riposa e guarisci presto!", "Rest and get well soon!"],
+        ["Puoi andare in farmacia per me?", "Can you go to the pharmacy for me?"],
+        ["Ho la febbre da due giorni.", "I've had a temperature for two days."],
+        ["Quando torni al lavoro?", "When are you going back to work?"]
+      ],
+      dialogue: {
+        title: "Al telefono con Sara",
+        setting: "Sara phones Tom, who did not come to the café near the school today.",
+        cast: { Sara: "f", Tom: "m" },
+        lines: [
+          ["Sara", "Ciao Tom! Oggi non sei venuto al bar. Come ti senti?", "Hi Tom! You didn't come to the café today. How do you feel?"],
+          ["Tom", "Male, Sara. Ho il raffreddore e ho mal di gola.", "Not well, Sara. I have a cold and a sore throat."],
+          ["Sara", "Da quando?", "Since when?"],
+          ["Tom", "Da domenica. E oggi mi fa male anche la testa.", "Since Sunday. And today my head hurts too."],
+          ["Sara", "E hai anche la febbre?", "And do you have a temperature too?"],
+          ["Tom", "Un po': 37,8. E mi fanno male gli occhi.", "A little: 37.8. And my eyes hurt."],
+          ["Sara", "Resta a casa oggi e domani, e bevi molta acqua.", "Stay at home today and tomorrow, and drink a lot of water."],
+          ["Tom", "Ma domani devo lavorare al bar.", "But tomorrow I have to work at the café."],
+          ["Sara", "No, non andare al lavoro! Dormi e cerca di riposare.", "No, don't go to work! Sleep and try to rest."],
+          ["Tom", "Hai ragione. Sono molto stanco.", "You're right. I'm very tired."],
+          ["Sara", "Se la febbre continua, vai dal medico. E guarisci presto!", "If the fever goes on, go to the doctor's. And get well soon!"],
+          ["Tom", "D'accordo. Grazie, Sara, sei molto gentile.", "All right. Thanks, Sara, you're very kind."]
+        ],
+        questions: [
+          {
+            q: "Perché Sara telefona a Tom?",
+            options: ["Perché vuole andare al cinema", "Perché Tom oggi non è venuto al bar", "Perché ha bisogno di una medicina"],
+            a: 1,
+            en: "Why does Sara phone Tom?"
+          },
+          { q: "Che cosa ha Tom?", options: ["Mal di denti", "Il raffreddore e mal di gola", "Mal di stomaco e la nausea"], a: 1, en: "What's wrong with Tom?" },
+          { q: "Da quando sta male Tom?", options: ["Da domenica", "Da ieri", "Da una settimana"], a: 0, en: "Since when has Tom been ill?" },
+          { q: "Che cosa fa male a Tom oggi?", options: ["Lo stomaco", "La testa", "La schiena"], a: 1, en: "What hurts Tom today?" },
+          { q: "Quanta febbre ha Tom?", options: ["38,7", "37,8", "39"], a: 1, en: "How high is Tom's temperature?" },
+          {
+            q: "Che cosa consiglia Sara a Tom?",
+            options: ["Di restare a casa e bere molta acqua", "Di andare in farmacia", "Di andare al lavoro"],
+            a: 0,
+            en: "What does Sara advise Tom?"
+          }
+        ],
+        order: [[0, 4]]
+      },
+      drills: [
+        { q: "Mi ___ male lo stomaco.", a: "fa", options: ["fa", "ho", "fanno"], en: "My stomach hurts.", g: 0 },
+        { q: "Dopo la palestra mi ___ male le gambe.", a: "fanno", options: ["fa", "fanno", "ho"], en: "After the gym my legs hurt.", g: 0 },
+        { q: "Ho ___ di gola da ieri.", a: "mal", options: ["ragione", "mal", "fame"], en: "I've had a sore throat since yesterday.", g: 0 },
+        { q: "Ho ___: vorrei un panino.", a: "fame", options: ["torto", "sete", "fame"], en: "I'm hungry: I'd like a sandwich.", g: 0 },
+        {
+          q: "Fa caldo e ho ___: vorrei un bicchiere d'acqua.",
+          a: "sete",
+          options: ["paura", "sete", "fame"],
+          en: "It's hot and I'm thirsty: I'd like a glass of water.",
+          g: 0
+        },
+        { q: "Hai ___? Chiudo la finestra.", a: "freddo", options: ["freddo", "caldo", "fame"], en: "Are you (informal) cold? I'll close the window.", g: 0 },
+        {
+          q: "Sono le undici di sera e i bambini hanno ___: vanno a letto.",
+          a: "sonno",
+          options: ["sonno", "ragione", "fame"],
+          en: "It's eleven in the evening and the children are sleepy: they're going to bed.",
+          g: 0
+        },
+        { q: "Chiara ha ___ del dentista.", a: "paura", options: ["paura", "sete", "fame"], en: "Chiara is afraid of the dentist.", g: 0 },
+        {
+          q: "Scusa, non posso parlare: ho ___, il treno parte alle otto.",
+          a: "fretta",
+          options: ["torto", "sonno", "fretta"],
+          en: "Sorry, I can't talk: I'm in a hurry, the train leaves at eight.",
+          g: 0
+        },
+        {
+          q: "Sì, hai ___: Roma è la capitale d'Italia.",
+          a: "ragione",
+          options: ["ragione", "torto", "paura"],
+          en: "Yes, you're right: Rome is the capital of Italy.",
+          g: 0
+        },
+        { q: "Sono molto stanco: ho ___ di dormire.", a: "bisogno", options: ["fame", "bisogno", "ragione"], en: "I'm very tired: I need to sleep.", g: 0 },
+        { q: "Fa freddo e non ho ___ di uscire.", a: "voglia", options: ["voglia", "ragione", "sonno"], en: "It's cold and I don't feel like going out.", g: 0 },
+        {
+          q: "Prima di pranzo i bambini si lavano le ___.",
+          a: "mani",
+          options: ["mano", "mane", "mani"],
+          en: "Before lunch the children wash their hands.",
+          g: 1,
+          base: "mano",
+          typed: true
+        },
+        { q: "Carla ha le ___ piccole.", a: "mani", options: ["mano", "mani", "mane"], en: "Carla has small hands.", g: 1, base: "mano", typed: true },
+        {
+          q: "Alza le ___, per favore.",
+          a: "braccia",
+          options: ["bracci", "braccia", "braccio"],
+          en: "Raise your arms, please. (informal)",
+          g: 1,
+          base: "braccio",
+          typed: true
+        },
+        { q: "Il musicista ha le ___ lunghe.", a: "dita", options: ["diti", "dito", "dita"], en: "The musician has long fingers.", g: 1, base: "dito", typed: true },
+        {
+          q: "Il mio cane ha le ___ lunghe.",
+          a: "orecchie",
+          options: ["orecchie", "orecchia", "orecchio"],
+          en: "My dog has long ears.",
+          g: 1,
+          base: "orecchio",
+          typed: true
+        },
+        {
+          q: "Quando piove, al nonno fanno male le ___.",
+          a: "ginocchia",
+          options: ["ginocchio", "ginocchia", "ginocchie"],
+          en: "When it rains, Grandpa's knees hurt.",
+          g: 1
+        },
+        { q: "Dopo il nuoto ho le braccia ___.", a: "stanche", options: ["stanche", "stanco", "stanchi"], en: "After swimming my arms are tired.", g: 1 },
+        { q: "Mia sorella ha le dita molto ___.", a: "lunghe", options: ["lunga", "lunghe", "lunghi"], en: "My sister has very long fingers.", g: 1 },
+        { q: "Mi fa male ___ mano.", a: "la", options: ["la", "il", "lo"], en: "My hand hurts.", g: 1 },
+        {
+          q: "Mio fratello ha gli ___ castani.",
+          a: "occhi",
+          options: ["occhi", "occhia", "occhie"],
+          en: "My brother has brown eyes.",
+          g: 1,
+          base: "occhio",
+          typed: true
+        },
+        { q: "Domani comincio ___ lavorare in un nuovo ufficio.", a: "a", options: ["a", "da", "di"], en: "Tomorrow I start working in a new office.", g: 2 },
+        { q: "Continua ___ piovere.", a: "a", options: ["di", "a", "da"], en: "It keeps raining.", g: 2 },
+        { q: "Silvia comincia ___ studiare l'italiano.", a: "a", options: ["da", "a", "di"], en: "Silvia is starting to study Italian.", g: 2 },
+        { q: "Continuo ___ prendere le pastiglie per la gola.", a: "a", options: ["di", "da", "a"], en: "I keep taking the throat tablets.", g: 2 },
+        { q: "Alle sei Marco finisce ___ lavorare e torna a casa.", a: "di", options: ["a", "di", "da"], en: "At six Marco finishes work and goes home.", g: 2 },
+        { q: "Cerco ___ mangiare poco la sera.", a: "di", options: ["a", "da", "di"], en: "I try to eat little in the evening.", g: 2 },
+        { q: "Abbiamo finito ___ mangiare: possiamo avere il conto?", a: "di", options: ["a", "di", "da"], en: "We've finished eating: can we have the bill?", g: 2 },
+        { q: "Cercate ___ arrivare presto domani!", a: "di", options: ["a", "da", "di"], en: "Try to arrive early tomorrow! (plural)", g: 2 },
+        { q: "Se la tosse continua, Elena va ___ medico.", a: "dal", options: ["dal", "del", "da"], en: "If the cough goes on, Elena goes to the doctor's.", g: 2 },
+        { q: "Stasera ceniamo ___ Giulia.", a: "da", options: ["dal", "da", "a"], en: "This evening we're having dinner at Giulia's.", g: 2 },
+        { q: "Domenica andiamo ___ nonni.", a: "dai", options: ["dei", "dai", "da"], en: "On Sunday we're going to our grandparents'.", g: 2 },
+        {
+          q: "Domani Paola va ___ farmacista per uno sciroppo.",
+          a: "dal",
+          options: ["dal", "di", "da"],
+          en: "Tomorrow Paola is going to the pharmacist's for a syrup.",
+          g: 2
+        },
+        { q: "Ho mal di schiena ___ sabato.", a: "da", options: ["da", "a", "di"], en: "I've had back pain since Saturday.", g: 2 },
+        { q: "Silvia ha la tosse ___ una settimana.", a: "da", options: ["da", "di", "a"], en: "Silvia has had a cough for a week.", g: 2 },
+        { q: "Abito in questo quartiere ___ due anni.", a: "da", options: ["da", "fa", "a"], en: "I've lived in this neighbourhood for two years.", g: 2 },
+        {
+          q: "Non mangio niente ___ ieri sera: ho la nausea.",
+          a: "da",
+          options: ["di", "a", "da"],
+          en: "I haven't eaten anything since yesterday evening: I feel sick.",
+          g: 2
+        },
+        {
+          q: "Dopo la ginnastica mi fanno male le ___.",
+          a: "ginocchia",
+          options: ["ginocchie", "ginocchia", "ginocchio"],
+          en: "After gymnastics my knees hurt.",
+          g: 1,
+          base: "ginocchio",
+          typed: true
+        },
+        {
+          q: "Mia figlia ha le ___ piccole.",
+          a: "orecchie",
+          options: ["orecchia", "orecchie", "orecchio"],
+          en: "My daughter has small ears.",
+          g: 1,
+          base: "orecchio",
+          typed: true
+        },
+        {
+          q: "Dopo il tennis mi fanno male le ___.",
+          a: "braccia",
+          options: ["braccia", "bracci", "braccio"],
+          en: "After tennis my arms hurt.",
+          g: 1,
+          base: "braccio",
+          typed: true
+        },
+        { q: "Ho le ___ fredde.", a: "dita", options: ["dita", "dito", "diti"], en: "My fingers are cold.", g: 1, base: "dito", typed: true }
+      ],
+      pratica: {
+        title: "In farmacia",
+        setting: "At the pharmacy in piazza della Pace, near his new flat, Tom asks for something for his cold.",
+        cast: { Farmacista: "f", Tom: "m" },
+        learner: "Tom",
+        lines: [
+          ["Farmacista", "Buongiorno, mi dica.", "Good morning, how can I help?"],
+          ["Tom", "Buongiorno. Ho la tosse e mi fa male la gola.", "Good morning. I have a cough and my throat hurts."],
+          ["Farmacista", "Da quando? Ha anche la febbre?", "Since when? Do you have a temperature too?"],
+          ["Tom", "Da domenica. Sì, ho 37,8.", "Since Sunday. Yes, it's 37.8."],
+          [
+            "Farmacista",
+            "Le consiglio questo sciroppo e queste pastiglie per la gola. Deve prendere un cucchiaio di sciroppo tre volte al giorno, dopo i pasti.",
+            "I recommend this syrup and these throat tablets. You must take one spoonful of syrup three times a day, after meals."
+          ],
+          ["Tom", "E le pastiglie, quante al giorno?", "And the tablets, how many a day?"],
+          ["Farmacista", "Al massimo sei. E non deve andare al lavoro: se la febbre continua, deve andare dal medico.", "Six at most. And you mustn't go to work: if the fever goes on, you must go to the doctor's."],
+          ["Tom", "D'accordo. Quanto costa tutto? Pago con la carta.", "All right. How much is it all? I'll pay by card."],
+          ["Farmacista", "Sono 14,30 euro. Ecco lo scontrino. Auguri!", "That's 14.30 euros. Here's the receipt. All the best!"],
+          ["Tom", "Grazie, arrivederci!", "Thank you, goodbye!"]
+        ],
+        phrases: [
+          ["Saying what hurts", "Mi fanno male le orecchie.", "My ears hurt."],
+          ["Saying you have a temperature or a cough", "Ho la febbre e la tosse.", "I have a temperature and a cough."],
+          ["Asking for something for an ailment", "Ha qualcosa per il mal di gola?", "Do you have something for a sore throat?"],
+          ["Asking how many times a day", "Quante volte al giorno, al massimo?", "How many times a day, at most?"],
+          ["Asking before or after meals", "Lo prendo prima o dopo i pasti?", "Do I take it before or after meals?"],
+          ["Asking whether you need a prescription", "Ci vuole la ricetta?", "Is a prescription needed?"],
+          ["Saying since when", "Sto male da tre giorni.", "I've been ill for three days."],
+          ["Asking whether to see a doctor", "Devo andare dal medico?", "Do I have to go to the doctor's?"]
+        ],
+        tf: [
+          ["Tom ha la tosse.", true, "Tom has a cough.", 1],
+          ["Tom sta male da sabato.", false, "Tom has been ill since Saturday.", 3],
+          ["Tom ha la febbre.", true, "Tom has a temperature.", 3],
+          ["Tom deve prendere lo sciroppo prima dei pasti.", false, "Tom must take the syrup before meals.", 4],
+          ["La farmacista consiglia uno sciroppo e delle pastiglie.", true, "The pharmacist recommends a syrup and some tablets.", 4],
+          ["Tom può prendere al massimo dieci pastiglie al giorno.", false, "Tom can take ten tablets a day at most.", 6],
+          ["Tom deve prendere lo sciroppo tre volte al giorno.", true, "Tom must take the syrup three times a day.", 4],
+          ["La farmacista dice che Tom può andare al lavoro.", false, "The pharmacist says Tom can go to work.", 6]
+        ],
+        order: [[0, 5]]
+      },
+      realia: [
+        {
+          type: "steps",
+          title: "Sciroppo per la tosse",
+          lines: [
+            "Per la tosse e il raffreddore.",
+            "Un cucchiaio tre volte al giorno.",
+            "Prendere dopo colazione, pranzo e cena.",
+            "Prendere per cinque giorni.",
+            "Non dare ai bambini sotto i sei anni.",
+            "Se la tosse continua, andare dal medico."
+          ],
+          en: "Cough syrup\nFor coughs and colds.\nOne spoonful three times a day.\nTake after breakfast, lunch and dinner.\nTake for five days.\nDo not give to children under six.\nIf the cough goes on, go to the doctor.",
+          tf: [
+            ["Lo sciroppo è per la tosse e il raffreddore.", true, "The syrup is for coughs and colds.", "Per la tosse e il raffreddore."],
+            ["Devi prendere lo sciroppo due volte al giorno.", false, "You must take the syrup twice a day.", "Un cucchiaio tre volte al giorno."],
+            ["Devi prendere un cucchiaio tre volte al giorno.", true, "You must take one spoonful three times a day.", "Un cucchiaio tre volte al giorno."],
+            ["Devi prendere lo sciroppo prima dei pasti.", false, "You must take the syrup before meals.", "Prendere dopo colazione, pranzo e cena."],
+            ["Devi prendere lo sciroppo anche dopo cena.", true, "You must take the syrup after dinner too.", "Prendere dopo colazione, pranzo e cena."],
+            ["Devi prendere lo sciroppo solo la sera.", false, "You must take the syrup only in the evening.", "Prendere dopo colazione, pranzo e cena."],
+            ["Devi prendere lo sciroppo per cinque giorni.", true, "You must take the syrup for five days.", "Prendere per cinque giorni."],
+            ["Devi prendere lo sciroppo per due settimane.", false, "You must take the syrup for two weeks.", "Prendere per cinque giorni."]
+          ]
+        },
+        {
+          type: "table",
+          title: "Studio del dott. Riva",
+          head: ["Giorno", "Orario"],
+          rows: [
+            ["Lunedì", "8:30-12:30"],
+            ["Martedì", "15:00-19:00"],
+            ["Mercoledì", "8:30-12:30"],
+            ["Giovedì", "15:00-19:00"],
+            ["Venerdì", "8:30-12:30"],
+            ["Visite", "su appuntamento"],
+            ["Telefono", "051 555 0155"],
+            ["Emergenze", "112"]
+          ],
+          en: "Dr Riva's surgery\nDay | Hours\nMonday | 8:30-12:30\nTuesday | 15:00-19:00\nWednesday | 8:30-12:30\nThursday | 15:00-19:00\nFriday | 8:30-12:30\nVisits | by appointment\nTelephone | 051 555 0155\nEmergencies | 112",
+          tf: [
+            ["Il lunedì lo studio apre alle 8:30.", true, "On Mondays the surgery opens at 8:30.", "Lunedì 8:30-12:30"],
+            ["Il martedì lo studio è aperto la mattina.", false, "On Tuesdays the surgery is open in the morning.", "Martedì 15:00-19:00"],
+            ["Il giovedì lo studio chiude alle 19:00.", true, "On Thursdays the surgery closes at 19:00.", "Giovedì 15:00-19:00"],
+            ["Il mercoledì lo studio è aperto il pomeriggio.", false, "On Wednesdays the surgery is open in the afternoon.", "Mercoledì 8:30-12:30"],
+            ["Il venerdì lo studio chiude alle 12:30.", true, "On Fridays the surgery closes at 12:30.", "Venerdì 8:30-12:30"],
+            ["Per le emergenze il numero è 118.", false, "For emergencies the number is 118.", "Emergenze 112"],
+            ["Per una visita serve un appuntamento.", true, "For a visit you need an appointment.", "Visite su appuntamento"],
+            ["Il lunedì lo studio chiude alle 19:00.", false, "On Mondays the surgery closes at 19:00.", "Lunedì 8:30-12:30"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "machine",
+          voice: "f",
+          title: "Lo studio del dottor Riva",
+          text: "Studio del dottor Riva, buongiorno. Lo studio è aperto il lunedì, il mercoledì e il venerdì dalle 8:30 alle 12:30, il martedì e il giovedì dalle 15:00 alle 19:00. Per un appuntamento può venire allo studio in questi orari. Per un'emergenza il numero è 112.",
+          en: "Dr Riva's surgery, good morning. The surgery is open on Mondays, Wednesdays and Fridays from 8:30 to 12:30, and on Tuesdays and Thursdays from 15:00 to 19:00. For an appointment you can come to the surgery during these hours. For an emergency the number is 112.",
+          questions: [
+            {
+              q: "Quali giorni è aperto lo studio la mattina?",
+              options: ["Il martedì e il giovedì", "Il lunedì, il mercoledì e il venerdì", "Tutti i giorni"],
+              a: 1,
+              en: "Which days is the surgery open in the morning?"
+            },
+            { q: "A che ora chiude lo studio il venerdì?", options: ["Alle 12:30", "Alle 15:00", "Alle 19:00"], a: 0, en: "What time does the surgery close on Fridays?" },
+            { q: "A che ora apre lo studio il giovedì?", options: ["Alle 15:00", "Alle 19:00", "Alle 8:30"], a: 0, en: "What time does the surgery open on Thursdays?" }
+          ]
+        }
+      ],
+      reading: {
+        title: "Oggi non vengo a lezione",
+        text: "Gentile professore,\n\noggi e domani non vengo a lezione perché sto male. Ho il raffreddore da domenica: ho la tosse, mal di gola e un po' di febbre, e sono molto stanco.\n\nIeri sono andato in farmacia. La farmacista mi ha dato uno sciroppo e delle pastiglie per la gola e mi ha detto di restare a casa e di bere molta acqua.\n\nHo già fatto i compiti per oggi. Quali sono i compiti per giovedì?\n\nGrazie e a presto,\nTom Harris",
+        en: "Dear Professor,\n\ntoday and tomorrow I'm not coming to class because I'm ill. I've had a cold since Sunday: I have a cough, a sore throat and a slight temperature, and I'm very tired.\n\nYesterday I went to the pharmacy. The pharmacist gave me a syrup and some throat tablets and told me to stay at home and drink a lot of water.\n\nI've already done the homework for today. What is the homework for Thursday?\n\nThank you, and see you soon,\nTom Harris",
+        questions: [
+          { q: "A chi scrive Tom?", options: ["Alla farmacista", "Al professore", "A un collega"], a: 1, en: "Who is Tom writing to?" },
+          { q: "Quando non va a lezione Tom?", options: ["Giovedì", "Oggi e domani", "Solo oggi"], a: 1, en: "When isn't Tom going to class?" },
+          { q: "Da quando ha il raffreddore Tom?", options: ["Da domenica", "Da ieri", "Da sabato"], a: 0, en: "Since when has Tom had a cold?" },
+          { q: "Tom ha la febbre?", options: ["No, non ha la febbre", "Sì, un po'", "Sì, molto alta"], a: 1, en: "Does Tom have a temperature?" },
+          { q: "Dove è andato Tom ieri?", options: ["Al bar", "In farmacia", "Dal medico"], a: 1, en: "Where did Tom go yesterday?" },
+          {
+            q: "Che cosa ha dato la farmacista a Tom?",
+            options: ["Uno sciroppo e delle pastiglie", "Delle gocce", "Un antibiotico"],
+            a: 0,
+            en: "What did the pharmacist give Tom?"
+          }
+        ],
+        tf: [
+          ["Tom non va a lezione oggi e domani.", true, "Tom isn't going to class today and tomorrow.", "oggi e domani non vengo a lezione"],
+          ["Tom ha il raffreddore da lunedì.", false, "Tom has had a cold since Monday.", "Ho il raffreddore da domenica"],
+          ["Tom ha mal di gola.", true, "Tom has a sore throat.", "ho la tosse, mal di gola"],
+          ["Tom non ha la febbre.", false, "Tom doesn't have a temperature.", "un po' di febbre"],
+          ["Tom è molto stanco.", true, "Tom is very tired.", "e sono molto stanco"],
+          ["La farmacista ha detto a Tom di andare al lavoro.", false, "The pharmacist told Tom to go to work.", "mi ha detto di restare a casa"],
+          ["La farmacista ha dato a Tom uno sciroppo.", true, "The pharmacist gave Tom a syrup.", "La farmacista mi ha dato uno sciroppo"],
+          ["Tom non ha fatto i compiti per oggi.", false, "Tom hasn't done the homework for today.", "Ho già fatto i compiti per oggi"]
+        ]
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write a short message to cancel an appointment (with a doctor, a teacher or a colleague): say that you cannot come, why (how you feel), and ask for another day (15-30 words).",
+        words: [15, 30],
+        model: "Gentile dottor Riva, domani non posso venire all'appuntamento delle 9:00 perché ho l'influenza e sto molto male. Posso venire lunedì prossimo? Grazie, Emma Walker"
+      },
+      speaking: {
+        prompt: "Say how you feel today and what you do when you have a cold.",
+        points: ["how you feel today", "what hurts when you have a cold", "what you take, eat and drink", "when you go to the doctor's"],
+        model: "Oggi mi sento bene, ma ho sonno. Quando ho il raffreddore, mi fanno male la testa e la gola. Prendo uno sciroppo, bevo molto tè caldo e mangio una minestra, ma di solito non ho fame. Resto a casa e dormo molto. Se la febbre continua, vado dal medico."
+      },
+      roleplay: {
+        scenario: "Your Italian friend looks ill. Ask how they feel and what hurts, give four pieces of advice with the imperative, and offer to go to the pharmacy for them.",
+        role: "an Italian friend who has a bad cold",
+        starter: "Ciao. Scusa, oggi non mi sento per niente bene."
+      },
+      culture: "Everyone who lives in Italy chooses a family doctor, il medico di base, and the visits are free. At night and at weekends a duty doctor, la guardia medica, answers instead. In an emergency, call 112: it is the single emergency number.",
+      tasks: [
+        {
+          t: "match",
+          kind: "colloc",
+          pairs: [["Ho mal", "di testa"], ["Mi fanno male", "le ginocchia"], ["Mi fa male", "il collo"], ["Cerco", "di dormire"], ["Comincio", "a lavorare"]]
+        },
+        {
+          t: "match",
+          kind: "opposites",
+          pairs: [["bene", "male"], ["avere ragione", "avere torto"], ["cominciare", "finire"], ["aperto", "chiuso"], ["caldo", "freddo"]]
+        },
+        {
+          t: "sort",
+          ask: "Who says it: the customer or the pharmacist?",
+          bins: ["the customer", "the pharmacist"],
+          items: [
+            ["Ho mal di gola da ieri.", 0],
+            ["Ha qualcosa per la tosse?", 0],
+            ["Ci vuole la ricetta?", 0],
+            ["Quanto costa?", 0],
+            ["Mi dica.", 1],
+            ["Le consiglio queste pastiglie.", 1],
+            ["Deve prendere un cucchiaio dopo i pasti.", 1],
+            ["Per questo antibiotico serve la ricetta.", 1]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Singular or plural?",
+          bins: ["singular", "plural"],
+          items: [["le dita", 1], ["la mano", 0], ["le braccia", 1], ["il ginocchio", 0], ["le orecchie", 1], ["il dito", 0], ["le mani", 1], ["l'orecchio", 0]]
+        },
+        {
+          t: "passage",
+          title: "Elena sta male",
+          text: "Oggi Elena non va al lavoro perché sta male. Ha la febbre ___ ieri sera e le ___ male la testa e la gola. Stamattina è andata ___ medico. Il medico le ha detto di restare a letto e di ___ molto. Elena ha anche ___ di dormire.",
+          gaps: [
+            { a: "da", options: ["da", "a", "di"] },
+            { a: "fanno", options: ["fa", "fanno", "ha"] },
+            { a: "dal", options: ["dal", "da", "del"] },
+            { a: "bere", options: ["beve", "bevi", "bere"] },
+            { a: "bisogno", options: ["fame", "bisogno", "ragione"] }
+          ],
+          en: "Today Elena isn't going to work because she's ill. She's had a temperature since yesterday evening and her head and throat hurt. This morning she went to the doctor's. The doctor told her to stay in bed and to drink a lot. Elena also needs to sleep."
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Come ti senti?",
+          a: "Come si sente?",
+          also: ["Lei come si sente?", "Come si sente Lei?"],
+          en: "How do you feel? (formal)"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Hai bisogno di una medicina?",
+          a: "Ha bisogno di una medicina?",
+          also: ["Lei ha bisogno di una medicina?"],
+          en: "Do you need some medicine? (formal)"
+        },
+        { t: "transform", how: "informal", from: "Ha la febbre?", a: "Hai la febbre?", also: ["Tu hai la febbre?"], en: "Do you have a temperature? (informal)" },
+        { t: "transform", how: "plural", from: "Hai freddo?", a: "Avete freddo?", also: ["Voi avete freddo?"], en: "Are you (plural) cold?" },
+        { t: "transform", how: "plural", from: "Mi fa male il braccio.", a: "Mi fanno male le braccia.", en: "My arms hurt." },
+        { t: "transform", how: "negative", from: "Ho fame.", a: "Non ho fame.", en: "I'm not hungry.", also: ["Io non ho fame."] }
       ]
     }
   ]

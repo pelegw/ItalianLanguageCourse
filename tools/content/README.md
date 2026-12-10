@@ -310,7 +310,9 @@ What each gate does:
   (`faithful` / `not`); each packet has three plants (a sentence with another's English, a wrong sentence and a wrong
   rule from `traps/read-a1.json`), and a reader who passes one is refused. An Italian fault (a line not natural, a rule
   wrong) drops the piece: a list item is dropped, a text is dropped whole and the other candidate is used (A before B),
-  every candidate faulted puts it on the next round's list (two new candidates, with the readers' notes on the earlier
+  a candidate held for its English beside an accepted text that uses words the unit does not know, when the held one
+  does not, is its replacement: asked as English only, not as new candidates (a held text's unknown words show in
+  `status` at once); every candidate faulted puts it on the next round's list (two new candidates, with the readers' notes on the earlier
   ones quoted), as does a faulted grammar body (rewrite; the faulted bodies and notes are quoted) or model. A text or
   list item (vocabulary example, grammar example, phrase) whose Italian both readers accept and whose English one
   faults is held (`english` in the state), not dropped: the next round lists it under "English only", the writer sends
@@ -328,7 +330,15 @@ What each gate does:
   card titled "...")), never a bare "<kind> <index>", which writers read as a count; from round 2 it says that a part
   marked 0 or "none" is left out and a part marked REQUIRED must be in the answer. A form with no fields yet is asked
   as "REQUIRED: the fields of the form titled ..." with the shape and an example. Counts are what the staged unit has
-  plus what was accepted and not merged yet (never both). Writers are told to choose transformations with one natural
+  plus what was accepted and not merged yet (never both). What is still missing comes from `practiceNeeds` in
+  `tools/coverage.js`, the rule coverage reports by, so the two never disagree: drills per section (rounds have no cap),
+  questions per text, order runs, tasks by kind (transforms are a soft target: asked, a warning in coverage), form
+  fields, and true or false: a text with fewer than the minimum (perText) that it can keep 30-70% true is topped up (the
+  packet says when the other kind is needed: "at least 2 false"), and texts without any are chosen in the order
+  transaction, reading, everyday texts, monologues, dialogue until the unit has `tfTexts` texts and `tfMin` statements
+  (an everyday text with neither true or false nor questions always). The example's questions are in the unit's
+  question language. A task or drill about the transaction carries `"about": "pratica"` (not stored): only then may it
+  use the transaction's formula words. An empty `also`, or one equal to the key, is left out (noted), the item kept. Writers are told to choose transformations with one natural
   answer and to list foreseeable variants (with or without the subject pronoun) in `also`.
 - **Rows of everyday texts**: a card's or ticket's row is shown in every packet as `label: value` (`Caffè: 1,10`), a
   table's as `cell | cell`; a true-or-false proof that is a whole row or line, compared normalised (case,
@@ -345,7 +355,9 @@ What each gate does:
   questions need verbatim evidence and a reason per wrong option, in Italian with `en` where the unit has `qlang: "it"`;
   order runs 4-6 lines; tasks through validate.js `checkFormats` and the word check; form fields through `checkPractice`.
 - **solve import**: per solver, every item answered and every plant caught (`traps/next-a1.json`, plus the drill traps
-  of `traps/a1.json`). Kept only if both solvers find the key: drills and questions as in the other levels; true or
+  of `traps/a1.json`; a plant must be plainly wrong, and a choice plant with must `any` or `others` is also caught by a
+  pick other than its key, so a plant keyed wrong is caught by the solver who picks the right option). `solve prepare`
+  says when a round has only the open or only the main packet. Kept only if both solvers find the key: drills and questions as in the other levels; true or
   false the same answer and the same line; order the same order and not ambiguous; match every pair; sort every bin
   with nothing unsure; transform and form the key or an `also`. A drill with `base` is also solved open (typed, no
   options): `typed: true` only if both type the key or an `also` and offer no other answer; otherwise it stays a choice
@@ -359,12 +371,14 @@ What each gate does:
   **The variant rule** (typed answers and `others`): an answer that equals the key or an `also` after (a) adding or
   removing one subject pronoun (io, tu, lui, lei, Lei, noi, voi, loro) at the start or directly after an initial
   question word (transformations only: `Lei quanti anni ha?` for `Quanti anni ha?`), (b) `e-mail` written `email`, (c)
-  final punctuation and case, counts as the key, and the variant is added to the item's `also` (both solvers'
+  final punctuation and case, (d) on a transformation, exactly the same words in another order (`Ci sono due musei in
+  centro.` for `In centro ci sono due musei.`), counts as the key, and the variant is added to the item's `also` (both solvers'
   variants, each once; `variants` on the accepted entry). A typed drill's open solve takes only (b) and (c), and never
   a variant that is one of the drill's options. Any other differing answer still drops the item (`Quanti anni ha Lei?`,
   the pronoun at the end, does). Re-running `solve import` on recorded replies applies the rule to them.
 - **practice merge**: at most perSection + 4 drills a section and the unit's maximum, true or false 4-8 a text with
-  30-70% true, the targets' numbers of questions and tasks; options shuffled; nothing merged twice (`practice/merged.json`).
+  30-70% true (the largest set within that share is taken, the merged ones staying, the rest spares; fewer than 4
+  waits, and the next round asks for the other kind), the targets' numbers of questions and tasks; options shuffled; nothing merged twice (`practice/merged.json`).
   A form with no fields yet, or an everyday text or monologue with no true or false or questions yet (all its
   statements dropped), does not block it: the staged file's check takes them as warnings, the rest is merged, and
   they (with the writing task 2 that uses the form) are listed as still needed by `practice merge`, `status` and

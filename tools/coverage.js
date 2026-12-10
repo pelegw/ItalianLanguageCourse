@@ -10,6 +10,93 @@
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
 const ROOT = path.join(__dirname, "..");
+
+/* ---------------- what a staged unit's practice still lacks: one rule for this script and for `practice prepare`
+   (tools/content/next.js), so the two never disagree. Text keys as practice items name them: dialogue, pratica,
+   reading, realia N, listen N (N from 0). `practice prepare` calls it on the staged unit with the items accepted and
+   not merged yet added; this script on the staged unit. */
+const val = (x, d) => (x === undefined || x === null ? d : x);
+const holderOf = (u, k) => (k === "dialogue" ? u.dialogue : k === "pratica" ? u.pratica : k === "reading" ? u.reading : /^realia \d+$/.test(k) ? (u.realia || [])[Number(k.split(" ")[1])] : /^listen \d+$/.test(k) ? (u.listen || [])[Number(k.split(" ")[1])] : null);
+// the texts true or false may be on, in the order they are chosen when a unit needs more of them (the transaction, the
+// reading, the everyday texts, the monologues, then the dialogue, which has its questions)
+const tfKeys = (u) => [u.pratica && "pratica", u.reading && "reading"].concat((u.realia || []).map((r, i) => "realia " + i), (u.listen || []).map((m, i) => "listen " + i), [u.dialogue && "dialogue"]).filter(Boolean);
+const tfRange = (T) => ((T.perUnit || {}).tf || {}).perText || [6, 8];
+const tfOf = (u) => tfKeys(u).map((k) => [k, (holderOf(u, k) || {}).tf || []]).filter(([, l]) => Array.isArray(l) && l.length);
+function textName(u, k) {
+  if (/^realia /.test(k)) { const i = Number(k.split(" ")[1]); return "everyday text " + (i + 1) + " (" + ((u.realia || [])[i] || {}).type + ")"; }
+  if (/^listen /.test(k)) return "monologue " + (Number(k.split(" ")[1]) + 1);
+  return k === "pratica" ? "transaction" : k;
+}
+// The largest set of true-or-false statements a text can keep, at most `max`, 30-70% true, from `t` true and `f` false
+// ones on it (with `fixT`/`fixF` that must stay: the merged ones): { t, f } (0, 0 when none is balanced)
+function tfBalanced(t, f, max, fixT, fixF) {
+  let best = { t: 0, f: 0 };
+  for (let a = fixT || 0; a <= t; a++) for (let b = fixF || 0; b <= f; b++) { const n = a + b; if (n && n <= max && a >= 0.3 * n - 1e-9 && a <= 0.7 * n + 1e-9 && n > best.t + best.f) best = { t: a, f: b }; }
+  return best;
+}
+// a unit's practice targets (targets.json: the unit's counts, then perUnit; the defaults are the A1 specification's)
+function practiceTargets(u, t, T) {
+  const pu = T.perUnit || {}, c = (t && t.counts) || {}, d = pu.drills || {}, nsec = (u.grammar || []).length, mono = (u.listen || []).length;
+  const tk = Object.assign({ match: 2, sort: 2, passage: 1, transform: [6, 8], max: 14 }, pu.tasks || {}), lqAll = val(c.listenQuestions, 3 * mono);
+  return { perSection: Math.max(val(d.perSection, 12), nsec ? Math.ceil(val(d.min, 0) / nsec) : 0), drillsMin: val(d.min, 0), drillsMax: val(d.max, 48),
+    dq: val(c.dialogueQuestions, val((pu.dialogue || {}).questions, 6)), rq: val(c.readingQuestions, val((pu.reading || {}).questions, 6)), lq: mono ? Math.ceil(lqAll / mono) : 0,
+    tf: tfRange(T), tfTexts: val(c.tfTexts, 0), tfMin: val(c.tfMin, val((pu.tf || {}).min, 0)),
+    tasks: tk, tasksMin: c.tasks ? Math.min(c.tasks, tk.min || c.tasks) : val(tk.min, 0), orderRuns: val(c.orderRuns, 0) };
+}
+// What is still missing, as a list of { kind, text?, section?, t?, have, want, name, soft? }:
+//   drill (per section; without section: the unit's minimum), question (per text), tf (per text: a text with fewer than
+//   the minimum, and the texts without any, chosen in tfKeys order until the unit has its number of texts and of
+//   statements; an everyday text with neither true or false nor questions always), tfTexts / tfMin (the unit's
+//   totals, for this script's report), order (the runs; `texts`: those to ask them on), task (per kind; `soft` for
+//   transformations, a target "where the unit has such a contrast"; without t: the unit's minimum), form (no fields yet).
+function practiceNeeds(u, t, T) {
+  const K = practiceTargets(u, t, T), out = [], drills = u.drills || [], name = (k) => textName(u, k);
+  (u.grammar || []).forEach((g, i) => { const n = drills.filter((x) => x.g === i).length; if (n < K.perSection) out.push({ kind: "drill", section: i, have: n, want: K.perSection, name: "section " + (i + 1) }); });
+  if (drills.length < K.drillsMin) out.push({ kind: "drill", have: drills.length, want: K.drillsMin, name: "drills" });
+  [["dialogue", K.dq], ["reading", K.rq]].concat((u.listen || []).map((m, i) => ["listen " + i, K.lq])).forEach(([k, want]) => {
+    const h = holderOf(u, k); if (!h || !want) return;
+    const n = (h.questions || []).length; if (n < want) out.push({ kind: "question", text: k, have: n, want, name: name(k) });
+  });
+  const [lo, hi] = K.tf, keys = tfKeys(u), nTf = (k) => ((holderOf(u, k) || {}).tf || []).length, withTf = keys.filter((k) => nTf(k) > 0);
+  // a text's statements count as many as it can keep balanced (30-70% true): too many true (or false) ones ask for the
+  // other kind, so that `hi` balanced ones can be kept
+  withTf.forEach((k) => {
+    const l = (holderOf(u, k) || {}).tf || [], T1 = l.filter((x) => x[1] === true).length, F1 = l.length - T1, b = tfBalanced(T1, F1, hi), eff = b.t + b.f;
+    if (eff >= lo) return;
+    const tT = Math.min(Math.max(T1, Math.ceil(0.3 * hi - 1e-9)), Math.floor(0.7 * hi + 1e-9)), needT = Math.max(0, tT - T1), needF = Math.max(0, hi - tT - F1);
+    out.push({ kind: "tf", text: k, have: eff, want: hi, name: name(k), needTrue: needT, needFalse: needF, held: l.length - eff });
+  });
+  const bare = keys.filter((k) => !nTf(k)), noQ = (k) => !((holderOf(u, k) || {}).questions || []).length;
+  const chosen = bare.filter((k) => (/^realia /.test(k) && holderOf(u, k).type !== "form" && noQ(k)) || (/^listen /.test(k) && !K.lq && noQ(k)));
+  const projected = () => withTf.reduce((s, k) => s + (nTf(k) < lo ? hi : nTf(k)), 0) + chosen.length * hi;
+  for (const k of bare) if (chosen.indexOf(k) < 0 && (withTf.length + chosen.length < K.tfTexts || projected() < K.tfMin)) chosen.push(k);
+  keys.filter((k) => chosen.indexOf(k) >= 0).forEach((k) => out.push({ kind: "tf", text: k, have: 0, want: hi, name: name(k), bare: noQ(k) && /^realia /.test(k) }));
+  if (withTf.length < K.tfTexts) out.push({ kind: "tfTexts", have: withTf.length, want: K.tfTexts });
+  const tfAll = withTf.reduce((s, k) => s + nTf(k), 0); if (tfAll < K.tfMin) out.push({ kind: "tfMin", have: tfAll, want: K.tfMin });
+  const runK = ["dialogue", "pratica", "reading"].filter((k) => holderOf(u, k)), runs = (k) => ((holderOf(u, k) || {}).order || []).length, runAll = runK.reduce((s, k) => s + runs(k), 0);
+  if (runAll < K.orderRuns) out.push({ kind: "order", have: runAll, want: K.orderRuns, texts: runK.filter((k) => !runs(k)).slice(0, K.orderRuns - runAll) });
+  const tasks = u.tasks || [];
+  ["match", "sort", "passage", "transform"].forEach((k) => { const want = [].concat(K.tasks[k] || 0)[0], n = tasks.filter((x) => x.t === k).length; if (n < want) out.push(Object.assign({ kind: "task", t: k, have: n, want }, k === "transform" ? { soft: true, range: [].concat(K.tasks[k]).join("-") } : {})); });
+  if (tasks.length < K.tasksMin) out.push({ kind: "task", have: tasks.length, want: K.tasksMin });
+  (u.realia || []).forEach((r, i) => { if (r && r.type === "form" && !(r.fields || []).length) out.push({ kind: "form", text: "realia " + i, name: name("realia " + i) }); });
+  return out;
+}
+// one need as this script reports it
+function needLine(n) {
+  if (n.kind === "drill") return n.section !== undefined ? n.name + ": " + n.have + " drills, want " + n.want : n.have + " drills, want " + n.want;
+  if (n.kind === "question") return (n.text === "dialogue" || n.text === "reading" ? n.text + " questions " + n.have : n.name + ": " + n.have + " questions") + ", want " + n.want;
+  if (n.kind === "tf") return n.name + ": " + (n.held ? n.have + " true-or-false statements that can be kept 30-70% true (" + n.held + " more wait for " + (n.needFalse ? "false" : "true") + " ones), want " + n.want : n.have ? n.have + " true-or-false statements, want " + n.want : n.bare ? "no true or false or questions yet" : "no true or false yet");
+  if (n.kind === "tfTexts") return "true or false on " + n.have + " texts, want " + n.want;
+  if (n.kind === "tfMin") return n.have + " true-or-false statements, want " + n.want;
+  if (n.kind === "order") return n.have + " order runs, want " + n.want;
+  if (n.kind === "task") return n.t === "transform" ? n.have + " transformations (target " + n.range + " where the unit has such a contrast)" : n.t ? n.have + " " + n.t + " tasks, want " + n.want : n.have + " tasks, want " + n.want;
+  if (n.kind === "form") return n.name + ": no fields yet";
+  return JSON.stringify(n);
+}
+module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf };
+if (require.main === module) main();
+
+function main() {
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const lv = String(argv.find((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))) || "").toLowerCase();
 if (!/^(a1|a2|b1|b2)$/.test(lv)) { console.error("usage: node tools/coverage.js a1 [--file content/next/a1.js] [--targets FILE]"); process.exit(2); }
@@ -72,8 +159,7 @@ for (const t of T.unitList || []) {
     }
     const want = (t.pratica.realia || []).map((r) => r.type), got = (u.realia || []).map((r) => r.type);
     if (!same(got, want)) miss(at, "everyday texts " + JSON.stringify(got) + ", want " + JSON.stringify(want));
-    (u.realia || []).forEach((r, i) => { if (r && r.type === "form" && !(r.fields || []).length) miss(at, "everyday text " + (i + 1) + " (form): no fields yet"); else if (r && r.type !== "form" && !r.tf && !r.questions) miss(at, "everyday text " + (i + 1) + " (" + r.type + "): no true or false or questions yet"); });
-  }
+      }
   const mono = ((tot.monologues || {}).list || []).filter((m) => m.unit === t.id);
   if (!same((u.listen || []).map((m) => m.kind + "/" + m.voice), mono.map((m) => m.kind + "/" + m.voice))) miss(at, "monologues " + JSON.stringify((u.listen || []).map((m) => m.kind)) + ", want " + JSON.stringify(mono.map((m) => m.kind)));
   (u.listen || []).forEach((m, i) => { if (!between(wc(m.text), (tot.monologues || {}).words)) miss(at, "monologue " + (i + 1) + ": " + wc(m.text) + " words"); });
@@ -81,27 +167,14 @@ for (const t of T.unitList || []) {
   if (t.writing2 && !(u.writing2 && u.writing2.kind === t.writing2)) miss(at, "no writing task 2 (" + t.writing2 + ")");
   else if (t.writing2 === "request" && !(u.writing2.model && u.writing2.prompt)) miss(at, "writing task 2 (request) without its prompt and model");
   else if (t.writing2 === "form") { const r = (u.realia || [])[u.writing2.realia]; if (!r || r.type !== "form" || !(r.fields || []).some((f) => f[1] != null)) miss(at, "writing task 2 (form): its form has no fields to fill in yet"); }
-  // counts
+  // counts: phrases here; practice (drills, questions, true or false, tasks, order runs, forms) by practiceNeeds, the
+  // one rule `practice prepare` (tools/content/next.js) also asks by
   const c = t.counts || {}, d = pu.drills || {};
   if (c.phrases && (u.phrases || []).length < c.phrases) miss(at, (u.phrases || []).length + " phrases, want " + c.phrases);
   const drills = u.drills || [];
-  if (d.min && drills.length < d.min) miss(at, drills.length + " drills, want " + d.min + "-" + d.max);
   if (d.max && drills.length > d.max) miss(at, drills.length + " drills, at most " + d.max);
-  if (d.perSection) (u.grammar || []).forEach((g, i) => { const n = drills.filter((x) => x.g === i).length; if (n < d.perSection) miss(at, "section " + (i + 1) + ": " + n + " drills, want " + d.perSection); });
-  if (c.dialogueQuestions && ((u.dialogue || {}).questions || []).length < c.dialogueQuestions) miss(at, "dialogue questions " + ((u.dialogue || {}).questions || []).length + ", want " + c.dialogueQuestions);
-  if (c.readingQuestions && ((u.reading || {}).questions || []).length < c.readingQuestions) miss(at, "reading questions " + ((u.reading || {}).questions || []).length + ", want " + c.readingQuestions);
-  const tfLists = [["dialogue", (u.dialogue || {}).tf], ["transaction", (u.pratica || {}).tf], ["reading", (u.reading || {}).tf]].concat((u.realia || []).map((r, i) => ["realia " + (i + 1), r.tf]), (u.listen || []).map((m, i) => ["monologue " + (i + 1), m.tf])).filter(([, l]) => Array.isArray(l) && l.length);
-  const tfAll = tfLists.reduce((n, [, l]) => n + l.length, 0);
-  if (c.tfMin && tfAll < c.tfMin) miss(at, tfAll + " true-or-false statements, want " + c.tfMin);
-  if (c.tfTexts && tfLists.length < c.tfTexts) miss(at, "true or false on " + tfLists.length + " texts, want " + c.tfTexts);
-  tfLists.forEach(([w, l]) => { if (!between(l.length, (pu.tf || {}).perText)) warn.push(at + ": " + w + " has " + l.length + " true-or-false statements (target " + (pu.tf || {}).perText + ")"); });
-  if (c.listenQuestions) { const n = (u.listen || []).reduce((s, m) => s + (m.questions || []).length, 0); if (n < c.listenQuestions) miss(at, n + " monologue questions, want " + c.listenQuestions); }
-  const tasks = u.tasks || [], tk = pu.tasks || {};
-  if (c.tasks && tasks.length < Math.min(c.tasks, tk.min || c.tasks)) miss(at, tasks.length + " tasks, want " + (tk.min || c.tasks) + "-" + (tk.max || c.tasks));
-  ["match", "sort", "passage"].forEach((k) => { if (tk[k] && tasks.filter((x) => x.t === k).length < tk[k]) miss(at, tasks.filter((x) => x.t === k).length + " " + k + " tasks, want " + tk[k]); });
-  if (tk.transform && tasks.filter((x) => x.t === "transform").length < [].concat(tk.transform)[0]) warn.push(at + ": " + tasks.filter((x) => x.t === "transform").length + " transformations (target " + [].concat(tk.transform).join("-") + " where the unit has such a contrast)");
-  const runs = [(u.dialogue || {}).order, (u.pratica || {}).order, (u.reading || {}).order].reduce((n, l) => n + (l || []).length, 0);
-  if (c.orderRuns && runs < c.orderRuns) miss(at, runs + " order runs, want " + c.orderRuns);
+  practiceNeeds(u, t, T).forEach((n) => (n.soft ? warn.push(at + ": " + needLine(n)) : miss(at, needLine(n))));
+  tfOf(u).forEach(([w, l]) => { if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
 }
 // the level's totals
 const all = mod.units;
@@ -133,3 +206,4 @@ warn.forEach((w) => console.log("  ! " + w));
 missing.forEach((m) => console.log("  ✗ " + m));
 console.log(missing.length ? "coverage: " + missing.length + " missing" : "coverage: OK");
 process.exit(missing.length ? 1 : 0);
+}

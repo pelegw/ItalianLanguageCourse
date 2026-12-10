@@ -651,15 +651,18 @@ const reasonsOf = (it, v, solver) => (it.kind === "phrases" || !v.others ? {} : 
 // A plant is caught when the solver does not pass it cleanly in the field its `must` names:
 //   faithful: faithful is not "yes"; natural: natural is not "yes"; others: some option not picked is not "wrong";
 //   any: natural is not "yes", or faithful (if asked) is not "yes", or some option not picked is not "wrong", or a note.
+//   On a drill with others or any, a pick other than the plant's key also flags it (a drill keyed wrong: the solver
+//   picks the right option and calls the keyed one wrong). Questions and phrases keep the rules above.
 const MUSTS = ["faithful", "natural", "others", "any"];
 // (a solver who says no option is right has flagged the plant, whatever its must)
 function plantCaught(p, v, solver) {
   if (p.kind !== "phrases" && v.pick === null) return true; // "no option is right" always flags it
   const others = () => p.kind !== "phrases" && solverOptions(p, solver).some((o) => o.letter !== v.pick && (!v.others[o.letter] || v.others[o.letter].v !== "wrong"));
+  const offKey = () => { if (p.kind !== "drills") return false; const k = solverOptions(p, solver).find((o) => o.i === keyIndex(p)); return !!k && v.pick !== k.letter; };
   if (p.must === "faithful") return v.faithful !== "yes";
   if (p.must === "natural") return v.natural !== "yes";
-  if (p.must === "others") return others();
-  return v.natural !== "yes" || (v.faithful !== undefined && v.faithful !== "yes") || others() || !!String(v.note || "").trim();
+  if (p.must === "others") return others() || offKey();
+  return v.natural !== "yes" || (v.faithful !== undefined && v.faithful !== "yes") || others() || offKey() || !!String(v.note || "").trim();
 }
 // Three plants for one batch, the same every run (seeded by the batch name): (1) a drill of the level shown with the
 // English of another drill (must: faithful); (2) a question of this unit whose right option is replaced by a wrong

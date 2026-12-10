@@ -18,6 +18,7 @@
 const fs = require("node:fs"), path = require("node:path");
 const L = require("./lib.js");
 const V = require("../validate.js");
+const COV = require("../coverage.js"); // practiceNeeds: what a unit's practice still lacks, the one rule of coverage and practice prepare
 const { stop } = L;
 
 /* ------------------------------------------------------------ constants */
@@ -47,6 +48,8 @@ const LET = { s1: "ABCDEFGHIJ", s2: "PQRSTUVWXY" };
 const VERDICT_N = ["natural", "unnatural", "wrong"], VERDICT_F = ["faithful", "not"];
 // the level's exam: how many of each a writer is asked for, and how many are kept
 const ASK = { exam: { writing: 4, forms: 3, speaking: 4, questions: 12 }, examKeep: { writing: 3, forms: 2, speaking: 3, questions: 10 } };
+// how a clock time is written (readers fault "3:00" for three in the afternoon: Italians write 15:00, or say "le tre")
+const CLOCK_RULE = "Clock times: in digits the 24-hour way Italians write them (`8:10`, `15:00`, `16:30`), never `3:00` or `4:30` for the afternoon; in words (where the unit may say times: see the rules) `alle tre`, `alle quattro e mezza`.";
 const ORIGINALITY_RULE = "Write from the unit specification and this course's own people and places, and from nothing else. Do not try to recall or imitate any published course, and do not reproduce or closely paraphrase any published course's dialogues, texts, characters, exercise sentences, titles or page design. Everyday formulas of the language (\"Il conto, per favore\") belong to nobody and may be used.";
 
 /* ------------------------------------------------------------ helpers */
@@ -731,7 +734,9 @@ function readItemsOf(key, v) {
   const title = (t, why) => ({ it: t, who: "Title", noEn: why || NO_EN });
   if (k === "vocab") return [pair(v[2], v[3], "an example sentence for the headword `" + v[0] + "` (" + v[1] + ")")];
   if (k === "gex" || k === "phrase") return [pair(v[0], v[1], k === "gex" ? "a grammar example" : "a sentence")];
-  if (k === "gbody") return [{ key, context: "the explanation of a grammar section: " + v.h, body: v.body }];
+  // a grammar body is shown with the section's table and examples (what it explains), which are not judged with it
+  if (k === "gbody") return [{ key, context: "the explanation of a grammar section: " + v.h + (v.table || (v.examples || []).length ? " (the section's table and examples are shown after the explanation, so you can check what it says about them; judge only the explanation)" : ""), body: v.body,
+    shown: (v.table ? "The section's table:\n\n" + v.table.map((r) => "| " + r.join(" | ") + " |").join("\n") + "\n\n" : "") + ((v.examples || []).length ? "The section's examples:\n" + v.examples.map((e) => "- " + e[0] + " (" + e[1] + ")").join("\n") + "\n\n" : "") }];
   if (k === "dialogue" || k === "pratica") {
     const lines = [title(v.title, NO_EN + ": the setting gives the scene in English")].concat(v.lines.map((l) => ({ who: l[0], it: l[1], en: l[2] })), k === "pratica" ? (v.phrases || []).map((p) => ({ it: p[1], en: p[2], who: "(useful phrase: " + p[0] + ")" })) : []);
     return [{ key, context: (k === "dialogue" ? "a dialogue" : "a transaction (one side is the learner)") + ". Setting: " + v.setting, lines }];
@@ -784,7 +789,9 @@ function readPrepare(S, name, pieces, title) {
       "- For each Italian line give `n`: `natural` (correct, natural contemporary standard Italian that a teacher would use at this level), `unnatural` (grammatical but nobody would say it, or wrong for the situation or register), or `wrong` (a mistake).\n" +
       "- For each line shown with its own English give `f`: `faithful` or `not` (meaning changed, added or missing; tense, number, formality or person not kept; an Italian word left untranslated). Judge each English against its own Italian only: a line's English does not translate the other lines.\n" +
       "- A line marked `(no English by design)` has no translation on purpose (titles of texts, a form's printed labels, the names on a map, model answers): give only `n`, and never fault any English for leaving such a line out.\n" +
+      "- A title (or any line) shown with its own English is judged like every other line: it needs its `f` too (a reading's title has none by design; a table's, card's or notice's title has one).\n" +
       "- An item with one English text below its lines: give `en` (`faithful` or `not`) as its label says.\n" +
+      "- Judge every line by reading it yourself. Never fill the verdicts by a script, a default or a pattern: an answer whose verdicts were not each given by reading is worthless, and the planted faults are there to show it.\n" +
       "- Say in your `note` whether a fault is in the Italian or in the English, and quote the words.\n" +
       "- An explanation of grammar: `body` is `right` if every statement about Italian is true and clear for a beginner, `wrong` otherwise.\n" +
       "- When you hesitate, fault it: a good line dropped costs little, a bad one kept reaches learners. A one-line `note` when you fault something.\n" +
@@ -794,7 +801,7 @@ function readPrepare(S, name, pieces, title) {
     list.forEach((x, n) => {
       const id = rd + "-" + pad(n + 1, 3), it = x.it; aliases[rd] = aliases[rd] || {}; aliases[rd][id] = x.plant !== undefined ? { plant: x.plant } : it.key + "#" + items.indexOf(it);
       md += "### " + id + "\n\n" + (it.context || "") + "\n\n";
-      if (it.body) md += it.body + "\n\n";
+      if (it.body) md += it.body + "\n\n" + (it.shown || "");
       if (it.lines) md += it.lines.map((l, j) => (j + 1) + ". " + (l.who ? l.who + ": " : "") + l.it + (l.en ? "\n   English: " + l.en : l.noEn ? "\n   (" + l.noEn + ")" : "")).join("\n") + "\n\n";
       if (it.en) md += (it.enLabel || "English of the whole") + ":\n\n" + it.en + "\n\n";
     });
@@ -881,16 +888,21 @@ function withPending(A, P) {
 // counting what is through the gate of rounds not read yet.
 // The pieces held for their English (state.english: the Italian accepted by both readers, an English faulted), still
 // wanted: key -> entry, without those whose slot is filled since or whose fix is through the gate and not read yet.
+// A held text stays wanted beside an accepted one that uses words the unit does not know (or breaks a gate rule) when the
+// held one does not: it is the replacement, asked as English only, not as new candidates.
+const textFaults = (lex, kind, v) => openWords(lex, kind, v).length + (kind === "dialogue" || kind === "pratica" ? phoneLines(v).length : 0);
 function heldOf(S, id, st, A, P) {
   const out = {}, K = countsOf(S, id);
+  let lex = null; const faults = (kind, v) => textFaults(lex = lex || textLex(S, ledgerOf(S), id), kind, v);
+  const replaces = (kind, cur, e) => !!faults(kind, cur) && !faults(kind, e.piece);
   for (const [k, e] of Object.entries(st.english || {})) {
     if (P && P.fixed && P.fixed.has(k)) continue;
     const kind = k.split(":")[0], rest = k.slice(kind.length + 1);
     if (kind === "vocab" && A.vocab[rest]) continue;
     if (kind === "gex" && ((A.grammar[rest.split(":")[0]] || {}).examples || []).length >= 2) continue;
     if (kind === "phrase" && A.phrases.length >= K.phrases) continue;
-    if ((kind === "dialogue" || kind === "pratica" || kind === "reading") && A[kind]) continue;
-    if ((kind === "realia" || kind === "listen") && A[kind][rest]) continue;
+    if ((kind === "dialogue" || kind === "pratica" || kind === "reading") && A[kind] && !replaces(kind, A[kind], e)) continue;
+    if ((kind === "realia" || kind === "listen") && A[kind][rest] && !replaces(kind, A[kind][rest], e)) continue;
     out[k] = e;
   }
   return out;
@@ -910,10 +922,12 @@ function secondOf(S, Lg, id, st, pending) {
     const un = open(kind, v, pend), ph = v && !pend && (kind === "dialogue" || kind === "pratica") ? phoneLines(v) : [];
     return un.length || ph.length ? Object.assign(o, un.length ? { unknown: un } : {}, ph.length ? { reason: ph.map((j) => "line " + j + ": " + PHONE_RULE).join("; ") } : {}) : null;
   };
-  ["dialogue", "pratica", "reading"].forEach((k) => { if (!A[k] && !heldK(k).length) need.push({ what: k }); else { const o = or({ what: k }, k, Acc[k], P && P[k]); if (o) need.push(o); } });
-  (T.pratica.realia || []).forEach((r, i) => { if (!A.realia[i] && !H["realia:" + i]) need.push({ what: "realia", i, type: r.type }); else if (A.realia[i] && A.realia[i].type !== r.type) need.push({ what: "realia", i, type: r.type, reason: "the specification now asks for a `" + r.type + "`; the version kept is a `" + A.realia[i].type + "`" }); else { const o = or({ what: "realia", i, type: r.type }, "realia", Acc.realia[i], P && P.realia[i]); if (o) need.push(o); } });
-  monologuesOf(S, id).forEach((m, i) => { if (!A.listen[i] && !H["listen:" + i]) need.push({ what: "listen", i, kind: m.kind, voice: m.voice }); else { const o = or({ what: "listen", i, kind: m.kind, voice: m.voice }, "listen", Acc.listen[i], P && P.listen[i]); if (o) need.push(o); } });
-  held.forEach((k) => need.push({ what: H[k].status === "reread" ? "to be re-read" : "English only", key: k }));
+  // a text held for its English (H keeps one beside an accepted text only when it replaces it: heldOf) is not asked again
+  ["dialogue", "pratica", "reading"].forEach((k) => { if (heldK(k).length) return; if (!A[k]) need.push({ what: k }); else { const o = or({ what: k }, k, Acc[k], P && P[k]); if (o) need.push(o); } });
+  (T.pratica.realia || []).forEach((r, i) => { if (!A.realia[i] && !H["realia:" + i]) need.push({ what: "realia", i, type: r.type }); else if (A.realia[i] && A.realia[i].type !== r.type) need.push({ what: "realia", i, type: r.type, reason: "the specification now asks for a `" + r.type + "`; the version kept is a `" + A.realia[i].type + "`" }); else if (!H["realia:" + i]) { const o = or({ what: "realia", i, type: r.type }, "realia", Acc.realia[i], P && P.realia[i]); if (o) need.push(o); } });
+  monologuesOf(S, id).forEach((m, i) => { if (!A.listen[i] && !H["listen:" + i]) need.push({ what: "listen", i, kind: m.kind, voice: m.voice }); else if (!H["listen:" + i]) { const o = or({ what: "listen", i, kind: m.kind, voice: m.voice }, "listen", Acc.listen[i], P && P.listen[i]); if (o) need.push(o); } });
+  // a held text's unknown words (and broken gate rules) are known now, not only once its English is through
+  held.forEach((k) => { const kind = k.split(":")[0], o = { what: H[k].status === "reread" ? "to be re-read" : "English only", key: k }; if (["dialogue", "pratica", "reading", "realia", "listen"].indexOf(kind) >= 0) { o.text = true; or(o, kind, H[k].piece, false); } need.push(o); });
   // English to fix: an accepted piece whose English breaks its shape's rule (accepted before the gate checked it): asked
   // as English only, under the key it has in the state (reading:A0 for the accepted reading)
   const enFix = (key, kind, v, pend) => { if (!v || pend || H[key] || heldK(kind, key.split(":")[1]).length || (P && P.fixed && P.fixed.has(key))) return; const ep = enShapeProblem(kind, v); if (ep) need.push({ what: "English only", key, held: { piece: v, round: 0, status: "en", notes: ["the gate's rule of its shape: " + ep] } }); };
@@ -1015,7 +1029,7 @@ function corePrepare(S, id) {
     "- Every sentence is new: never one already in the course (except the kept material quoted below, which you keep word for word where the specification says kept, with only the named edits), never the same sentence twice in your answer.\n" +
     "- Tables: copy `h`, `table`, `tcols` and `verb` / `pairs` / `beyond` exactly as given (the gate compares every cell). Write the `body` (2-5 short paragraphs in English, Italian forms in `**bold**`, no HTML) and 2-4 `examples` of your own.\n" +
     "- Straight apostrophes and quotes only. Phrases: 3-9 words, end with . ! or ?, no digits, slashes, brackets, quotation marks or `...`.\n" +
-    "- Digits: in the everyday texts and in the lines of the dialogue and the transaction, telephone numbers, house numbers, postcodes, prices, times and dates of birth are written in digits (`333 555 0147`, `via Marconi 24`, `8:10`), never in words. A phrase has no digits, so no phrase carries a full telephone number, an address with its number or a word spelled letter by letter: the phrase says what one does (`Le do il mio numero.`, `Come si scrive il Suo cognome?`) and the number or the spelling goes in a transaction line.\n" +
+    "- Digits: in the everyday texts and in the lines of the dialogue and the transaction, telephone numbers, house numbers, postcodes, prices, times and dates of birth are written in digits (`333 555 0147`, `via Marconi 24`, `8:10`), never in words. A phrase has no digits, so no phrase carries a full telephone number, an address with its number or a word spelled letter by letter: the phrase says what one does (`Le do il mio numero.`, `Come si scrive il Suo cognome?`) and the number or the spelling goes in a transaction line. " + CLOCK_RULE + "\n" +
     "- Not yet: `tf`, `order`, `questions` and a form's `fields` are written in the practice step, from the texts kept now, even where the specification below mentions them (\"`order`\", \"`tf` asks about ...\"). Leave them out everywhere: if you send them they are taken off.\n" +
     "- Lengths: dialogue " + KC.dlines.join("-") + " lines; transaction " + KC.plines.join("-") + " lines and " + KC.useful.join("-") + " useful phrases; reading " + KC.readingWords.join("-") + " words; monologue " + KC.listenWords.join("-") + " words.\n" +
     "- Never copy from any textbook or published course.\n\n" +
@@ -1118,6 +1132,7 @@ function round2Text(S, Lg, id, st, need, R, KC) {
   if (sentences.length) t += "### Already through (never repeat one of these sentences)\n\n" + sentences.join("\n") + "\n\n";
   // texts through, but not one asked again for its unknown words
   const redo = new Set(need.filter((n) => n.unknown).map((n) => n.what + (n.i !== undefined ? ":" + n.i : "")));
+  need.filter((n) => n.text && n.key).forEach((n) => { const kd = n.key.split(":")[0]; redo.add(kd === "realia" || kd === "listen" ? n.key : kd); });
   const texts = {}; ["dialogue", "pratica", "reading"].forEach((k) => { if (A[k] && !redo.has(k)) texts[k] = A[k]; });
   const rl = Object.fromEntries(Object.entries(A.realia).filter(([i]) => !redo.has("realia:" + i)));
   if (Object.keys(rl).length) texts.realia = rl;
@@ -1356,7 +1371,10 @@ function coreRead(S, id, sub) {
   if (sub === "read-prepare") {
     // every piece but the English-only ones (subtitle, culture note); read items take their kind from the key's first part
     // (and a form task's English prompt: the form itself is read as an everyday text)
-    readPrepare(S, name, Object.fromEntries(Object.entries(C.pieces).filter(([k, v]) => k !== "meta" && k !== "culture" && !(k === "writing2" && v.kind === "form"))), "unit " + id + ", round " + R);
+    // a grammar body goes to the readers with its section's table and the examples (accepted, and this round's)
+    const st = coreState(S, id), gex = (i) => ((st.accepted.grammar[i] || {}).examples || []).concat(Object.entries(C.pieces).filter(([k]) => k.startsWith("gex:" + i + ":")).map(([, v]) => v));
+    const withTable = (k, v) => { if (!k.startsWith("gbody:")) return v; const i = Number(k.split(":")[1]), sec = sectionsOf(S, id)[i] || {}; return Object.assign({}, v, sec.table ? { table: sec.table } : {}, { examples: gex(i).slice(0, 6) }); };
+    readPrepare(S, name, Object.fromEntries(Object.entries(C.pieces).filter(([k, v]) => k !== "meta" && k !== "culture" && !(k === "writing2" && v.kind === "form")).map(([k, v]) => [k, withTable(k, v)])), "unit " + id + ", round " + R);
     return;
   }
   // The state is rebuilt from every round read so far, in order, from the recorded replies: importing a round again (or
@@ -1417,7 +1435,9 @@ function applyRead(id, st, R, C, by, dirty) {
     const oks = cs.filter((c) => vd[c] === "ok"), cleanOk = oks.filter((c) => clean(c, C.pieces[c])), good = cleanOk[0] || oks[0];
     const enOk = oks.find((c) => fixes[c] === k + ":A0");
     if (A[k] && enOk) { A[k] = C.pieces[enOk]; clear(k); NOTE(id + " round " + R + ": " + k + ": the English fix accepted"); continue; }
-    if (A[k] && (clean(k, A[k]) || !cleanOk.length)) { clear(k); continue; }
+    // the accepted text stays; a held candidate goes with it unless the accepted one uses unknown words and the held one
+    // does not (that one is its replacement, asked for its English only)
+    if (A[k] && (clean(k, A[k]) || !cleanOk.length)) { if (clean(k, A[k])) clear(k); else Object.keys(H).filter((x) => x.startsWith(k + ":") && !clean(x, H[x].piece)).forEach((x) => delete H[x]); continue; }
     if (good) {
       const had = !!A[k]; A[k] = C.pieces[good]; clear(k);
       NOTE(id + " round " + R + ": " + k + " candidate " + good.split(":")[1][0] + " accepted" + (had ? " in place of the earlier text, which uses words the unit does not know" : "") + (cleanOk.length ? "" : " (it uses words the unit does not know: " + unk(good, C.pieces[good]).join(", ") + "; asked again)"));
@@ -1516,7 +1536,7 @@ const PRACTICE_EXAMPLE = {
     { g: 1, q: "Ci ___ un'ora in treno.", a: "vuole", options: ["vuole", "vogliono", "vuoi"], en: "It takes an hour by train.", why: { vogliono: "plural, but un'ora is singular", vuoi: "not this verb form" } }],
   tf: { pratica: [["Laura vuole due biglietti.", true, "Laura wants two tickets.", 1]], reading: [["Il treno parte alle nove.", false, "The train leaves at nine.", "parte alle otto e venti"]], "realia 0": [["Il treno per Firenze parte dal binario 5.", true, "The train to Florence leaves from platform 5.", "8:10 Firenze 5"]] },
   questions: { dialogue: [{ q: "Where is Laura going tomorrow?", options: ["To Florence", "To Rome", "To Bologna"], a: 0, evidence: "domani vado a Firenze", why: { "To Rome": "not said", "To Bologna": "not said" } }],
-    "listen 0": [{ q: "Da quale binario parte il treno?", en: "Which platform does the train leave from?", options: ["Dal binario tre", "Dal binario sette", "Dal binario otto"], a: 1, evidence: "parte dal binario sette", why: { "Dal binario tre": "...", "Dal binario otto": "..." } }] },
+    "listen 0": [{ q: "Which platform does the train leave from?", options: ["Platform three", "Platform seven", "Platform eight"], a: 1, evidence: "parte dal binario sette", why: { "Platform three": "...", "Platform eight": "..." } }] },
   order: { dialogue: [[0, 4]], pratica: [[0, 4]] },
   tasks: [{ t: "match", kind: "qa", pairs: [["A che ora parte il treno?", "Alle otto e venti."], ["Da quale binario parte?", "Dal binario quattro."], ["Quanto costa il biglietto?", "Dodici euro."], ["Devo cambiare?", "No, è un treno diretto."]] },
     { t: "sort", ask: "Who says it: the traveller or the ticket clerk?", bins: ["the traveller", "the ticket clerk"], items: [["Mi dica.", 1], ["Vorrei un biglietto per Roma.", 0], ["Solo andata o andata e ritorno?", 1], ["Andata e ritorno, per favore.", 0], ["Sono trenta euro.", 1], ["Posso pagare con la carta?", 0]] },
@@ -1524,6 +1544,22 @@ const PRACTICE_EXAMPLE = {
     { t: "passage", title: "In stazione", text: "Ogni lunedì Laura ___ il treno delle otto. Il treno ___ dal binario due e ___ a Bologna alle nove. Laura compra il biglietto ___ biglietteria.", gaps: [{ a: "prende", options: ["prende", "prendi", "prendono"] }, { a: "parte", base: "partire" }, { a: "arriva", base: "arrivare" }, { a: "alla", options: ["alla", "al", "dalla"] }], en: "Every Monday Laura takes the eight o'clock train. ..." }],
   forms: { "realia 0": [["Cognome", "Walker"], ["Data di nascita", "12/03/1995", ["12/3/1995"]], ["Telefono", "333 555 0147", ["3335550147"]]] },
 };
+// the example's questions in a unit whose questions are in Italian (qlang "it"): Italian, with `en`
+const PRACTICE_QUESTIONS_IT = { dialogue: [{ q: "Dove va Laura domani?", en: "Where is Laura going tomorrow?", options: ["A Firenze", "A Roma", "A Bologna"], a: 0, evidence: "domani vado a Firenze", why: { "A Roma": "not said", "A Bologna": "not said" } }],
+  "listen 0": [{ q: "Da quale binario parte il treno?", en: "Which platform does the train leave from?", options: ["Dal binario tre", "Dal binario sette", "Dal binario otto"], a: 1, evidence: "parte dal binario sette", why: { "Dal binario tre": "...", "Dal binario otto": "..." } }] };
+// the staged unit with the practice items accepted and not merged yet added (each where practice merge would put it,
+// before its caps), for practiceNeeds
+function withPendingPractice(u, pend) {
+  const V = clone(u), F = { tf: "tf", question: "questions", order: "order" };
+  V.drills = (V.drills || []).slice();
+  pend.forEach((x) => {
+    if (x.kind === "drill") V.drills.push({ g: x.item.g });
+    else if (F[x.kind]) { const h = holderOf(V, x.text); if (h) h[F[x.kind]] = (h[F[x.kind]] || []).concat([x.item]); }
+    else if (x.kind === "task") V.tasks = (V.tasks || []).concat([x.item]);
+    else if (x.kind === "form") { const h = holderOf(V, x.text); if (h && !h.fields) h.fields = x.item; }
+  });
+  return V;
+}
 // The near-copy rule of this pipeline's drills: a drill copies a sentence only when that sentence has the drill's answer
 // and the same content words (a drill on the section's frame with another content word is a new drill). Compared with
 // the unit's drills, the next unit's, the batch's others, and whole sentences (examples, phrases, texts), never a table's
@@ -1552,7 +1588,7 @@ const HINT_RULE = "The English must decide tu / Lei / voi: add (informal), (form
 function drillGate(S, id, drills, R, others) {
   const u = stagedUnit(S, id), Lg = ledgerOf(S), lex = lexFor(S, Lg, id, { whole: true });
   const old = asOld(u), level = { level: S.Lv, units: (S.staged.units || []).map(asOld) }, nextU = S.staged.units[S.staged.units.findIndex((y) => y.id === id) + 1];
-  return L.gate({ unit: id, drills: drills.map((d) => { const y = Object.assign({}, d); delete y.base; delete y.also; delete y.kept; return y; }) },
+  return L.gate({ unit: id, drills: drills.map((d) => { const y = Object.assign({}, d); delete y.base; delete y.also; delete y.kept; delete y.about; return y; }) },
     { unit: old, level, course: Object.assign({}, S.old, { [S.lv]: level }), others, next: nextU ? asOld(nextU) : null, lexicon: lex, near: drillCopy, hint: hintNext, nearPool: (x) => L.nearSources(x).filter(([, w]) => !/ table$/.test(w)) }, R);
 }
 // the drills of other rounds of this unit: completed sentence -> id
@@ -1578,15 +1614,21 @@ function practicePrepare(S, id) {
   const recF = S.P("practice", "merged.json"), rec = exists(recF) ? readJ(recF) : {}, pend = acc.filter((x) => !rec[x.id]);
   const have = (k, f) => pend.filter((x) => x.kind === k && (!f || f(x))).length, hold = (k) => holderOf(u, k) || {};
   const me = S.P("packets", "practice", id + ".r" + R + ".md"), out = S.P("raw", "practice", id + ".r" + R + ".json");
-  const KC = countsOf(S, id), perSec = u.grammar.map((g, gi) => Math.max(0, more(KC.perSection - (u.drills || []).filter((d) => d.g === gi).length - have("drill", (x) => x.item.g === gi))));
-  const tfTexts = ["pratica", "reading"].concat((u.realia || []).map((r, i) => "realia " + i)).filter((k) => X[k]);
-  // what is still wanted after the accepted items of earlier rounds (0 when a text or kind has enough)
-  const onText = (kind, k) => have(kind, (x) => x.text === k), left = (n, h) => Math.max(0, n - h), ask = (n) => (n ? more(n) : 0);
-  const tfAsk = tfTexts.map((k) => [k, ask(left(KC.tfText, onText("tf", k) + (hold(k).tf || []).length))]).filter(([, n]) => n);
-  const qAsk = [["dialogue", KC.dq], ["reading", KC.rq]].concat((u.listen || []).map((m, i) => ["listen " + i, KC.lq])).map(([k, n]) => [k, ask(left(n, onText("question", k) + (hold(k).questions || []).length))]).filter(([, n]) => n);
-  const oAsk = ["dialogue", "pratica"].filter((k) => X[k] && !onText("order", k) && !(hold(k).order || []).length);
-  const tAsk = (t, n) => ask(left(n, have("task", (x) => x.item.t === t) + (u.tasks || []).filter((y) => y.t === t).length));
-  const fAsk = (u.realia || []).map((r, i) => (r.type === "form" && !r.fields && !onText("form", "realia " + i) ? i : -1)).filter((i) => i >= 0);
+  // what is still missing: practiceNeeds (tools/coverage.js, the rule coverage reports by) on the staged unit with the
+  // items accepted and not merged yet; a writer is asked for a fifth more and one (more), for the drops
+  const KC = countsOf(S, id), needs = COV.practiceNeeds(withPendingPractice(u, pend), T, S.targets), short = (n) => (n ? n.want - n.have : 0);
+  const perSec = u.grammar.map((g, gi) => short(needs.find((n) => n.kind === "drill" && n.section === gi)));
+  { // the unit's minimum beyond its sections' (none at A1): to the sections with the fewest drills
+    const extra = short(needs.find((n) => n.kind === "drill" && n.section === undefined)) - perSec.reduce((a, b) => a + b, 0), cnt = u.grammar.map((g, gi) => (u.drills || []).filter((d) => d.g === gi).length + have("drill", (x) => x.item.g === gi) + perSec[gi]);
+    for (let k = 0; k < extra && u.grammar.length; k++) { const gi = cnt.indexOf(Math.min(...cnt)); perSec[gi]++; cnt[gi]++; }
+  }
+  perSec.forEach((n, gi) => { perSec[gi] = more(n); });
+  const tfAsk = needs.filter((n) => n.kind === "tf").map((n) => [n.text, more(short(n)), n.held ? " (of them at least " + (n.needFalse ? n.needFalse + " false" : n.needTrue + " true") + ": the statements kept on it are too often " + (n.needFalse ? "true" : "false") + ", and a text keeps 30-70% true)" : ""]);
+  const qAsk = needs.filter((n) => n.kind === "question").map((n) => [n.text, more(short(n))]);
+  const oAsk = (needs.find((n) => n.kind === "order") || { texts: [] }).texts;
+  const tShort = (t) => short(needs.find((n) => n.kind === "task" && n.t === t)), tExtra = Math.max(0, short(needs.find((n) => n.kind === "task" && !n.t)) - ["match", "sort", "passage", "transform"].reduce((a, t) => a + tShort(t), 0));
+  const tAsk = (t) => more(tShort(t) + (t === "transform" ? tExtra : 0));
+  const fAsk = needs.filter((n) => n.kind === "form").map((n) => Number(n.text.split(" ")[1]));
   // a text named by its key and what it is, never a bare "<kind> <index>" (read as a count)
   const KIND = { dialogue: "the dialogue", pratica: "the transaction", reading: "the reading" };
   const named = (k) => "`" + k + "` (" + (KIND[k] || (k.startsWith("realia") ? "the everyday text of type " + hold(k).type : "the monologue")) + " titled \"" + X[k].title + "\")";
@@ -1595,23 +1637,23 @@ function practicePrepare(S, id) {
     "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer file.\n- Write `" + out + "` containing only the JSON described at the end.\n\n" +
     "## Rules\n\n- " + ORIGINALITY_RULE + "\n- Use only words and grammar of this unit and the earlier ones: the unit's own text below, and the words listed under \"Known words\". Natural, simple Italian; faithful English.\n" +
     "- Drills: one `___`, exactly 3 options with the answer among them, `en` the faithful English of the completed sentence, `g` the section (0-based), a one-line `why` for each wrong option. Where the gap is a form of a given word, give `base` (that word, shown in brackets) and `also` (other answers right when typed; never one of the options). Each wrong option must be plainly wrong in the slot. " + HINT_RULE + " At least a quarter of a section's drills have the contrast form as the answer. Spread the answers over the forms of the section's table: when you are asked for at least as many drills as the table has forms, each form is an answer at least once; when fewer, the most important forms first (those the unit's texts and examples use most, and the contrast forms). New sentences only, never one of the unit's.\n- Copies: " + DRILL_COPY_RULE + "\n" +
-    "- True or false (`tf`): statements in Italian, [statement, true or false, English, proof]: the proof is the line index on a dialogue or transaction; on an everyday text one of its lines quoted whole as shown under \"Texts with their line numbers\" (a sign, a row such as `Caffè: 1,10` on a card or ticket or `Caffè | 1,10` on a table, a route), or three or more words quoted exactly; on any other text three or more words quoted exactly. 30-70% true; a false statement is plausible and plainly false by the text.\n" +
+    "- True or false (`tf`): statements in Italian, [statement, true or false, English, proof]: the proof is the line index on a dialogue or transaction; on an everyday text one of its lines quoted whole as shown under \"Texts with their line numbers\" (a sign, a row such as `Caffè: 1,10` on a card or ticket or `Caffè | 1,10` on a table, a route), or three or more words quoted exactly; on any other text three or more words quoted exactly. A table's heading row (its column names) is not a row: a statement whose only proof is the heading is refused at the gate, so prove it by a row. 30-70% true; a false statement is plausible and plainly false by the text.\n" +
     "- Questions: " + (it ? "in Italian, with `en` (their English) and Italian options" : "in English, with English options, no `en`") + "; 3 options, `a` the right one (vary it), `evidence` words copied exactly from one line or sentence of the text (20+ characters or the whole line), a `why` for each wrong option. Each turns on its own fact.\n" +
     "- `order`: runs [from, to] of 4-6 lines (on a reading: sentences) that have only one possible order.\n" +
-    "- Tasks: `match` (4-6 pairs, kinds qa, halves, colloc, opposites, signs; no right side may fit another left side), `sort` (6-10 items, 2-3 bins, at least 2 per bin, each item in exactly one bin), `passage` (a short text with 4-6 `___` gaps, each `{a, options}` or typed `{a, base, also}`, and its English `en`), `transform` (how: formal, informal, plural, singular, negative, question; from, a, also, en): only the keys shown in the example.\n" +
+    "- Tasks: `match` (4-6 pairs, kinds qa, halves, colloc, opposites, signs; no right side may fit another left side), `sort` (6-10 items, 2-3 bins, at least 2 per bin, each item in exactly one bin), `passage` (a short text with 4-6 `___` gaps, each `{a, options}` or typed `{a, base, also}`, and its English `en`), `transform` (how: formal, informal, plural, singular, negative, question; from, a, also, en): only the keys shown in the example. A task or drill about the transaction itself (who says it, what is asked at the counter) carries `\"about\": \"pratica\"`: only then may it use the transaction's formula words. No other answer: leave `also` out.\n" +
     "- Transformations: choose sentences whose rewrite has one natural answer (a rewrite where a subject pronoun, a word order or a synonym could change is a poor item), and list in `also` every variant a careful solver could foresee (with or without the subject pronoun: `Quanti anni ha?` and `Lei quanti anni ha?`).\n" +
-    "- Forms: for each everyday text of type form that has no fields yet, its `fields` [printed label, answer, also?] filled from its source (3-12 fields; every answer is in the source).\n- Straight apostrophes and quotes only.\n\n" +
+    "- Forms: for each everyday text of type form that has no fields yet, its `fields` [printed label, answer, also?] filled from its source (3-12 fields; every answer is in the source).\n- " + CLOCK_RULE + "\n- Straight apostrophes and quotes only.\n\n" +
     "## Counts to write\n\n" + (R > 1 ? "Write exactly what is listed here: a part marked 0 or \"none\" is left out of your answer; a part marked REQUIRED must be in it. What earlier rounds accepted is listed below.\n\n" : "") +
     u.grammar.map((g, gi) => "- Drills for section " + gi + " (" + g.h + (g.beyond ? ", beyond" : "") + "): " + perSec[gi]).join("\n") + "\n" +
-    "- tf: " + (tfAsk.map(([k, n]) => n + " on " + named(k)).join(", ") || "none") + " (" + KC.tfText + " a text are kept)\n- questions: " + (qAsk.map(([k, n]) => n + " on " + named(k)).join(", ") || "none") + "\n" +
-    "- order: " + (oAsk.length ? "one run on each of " + oAsk.map(named).join(", ") : "none") + "\n- tasks: " + tAsk("match", KC.tasks.match) + " match, " + tAsk("sort", KC.tasks.sort) + " sort, " + tAsk("passage", KC.tasks.passage) + " passage, " + tAsk("transform", [].concat(KC.tasks.transform)[0]) + " transform (fewer transforms where the unit has no such contrast)\n" +
+    "- tf: " + (tfAsk.map(([k, n, why]) => n + " on " + named(k) + why).join(", ") || "none") + " (a text keeps 4-" + KC.tfText + ", 30-70% true; a text with fewer than 4 kept gets none)\n- questions: " + (qAsk.map(([k, n]) => n + " on " + named(k)).join(", ") || "none") + "\n" +
+    "- order: " + (oAsk.length ? "one run on each of " + oAsk.map(named).join(", ") : "none") + "\n- tasks: " + tAsk("match") + " match, " + tAsk("sort") + " sort, " + tAsk("passage") + " passage, " + tAsk("transform") + " transform (fewer transforms where the unit has no such contrast)\n" +
     (formAsk.length ? formAsk.join("\n") : "- forms: none (every form has its fields)") + "\n\n";
   md += "## The unit\n\n" + E.fence(js(Object.assign({}, u, { drills: undefined })), "js") + "\n\n## Texts with their line numbers\n\n" + Object.entries(X).map(([k, t]) => "### " + k + ": " + t.title + "\n\n" + E.fence(textShow(t), "text")).join("\n\n") + "\n\n";
   const KD = keptDrillsOk(S, id, R), kd = KD.kept;
   if (kd.length) md += "## Kept drills (today's course, for these sections; you may carry any of them over word for word, counted in the section; add a `why` for each wrong option)\n\n" + kd.map((d) => "- " + JSON.stringify(d)).join("\n") + "\n\n" + (KD.left ? "(" + KD.left + " more of today's drills for these sections are not shown: the gate would drop them.)\n\n" : "");
   md += "## Known words (headwords up to this unit)\n\n" + S.ids.slice(0, S.ids.indexOf(id) + 1).map((x) => unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n") + "\n\n";
   if (acc.length) md += "## Accepted in earlier rounds (do not repeat)\n\n" + acc.map((x) => "- " + JSON.stringify(x.item)).join("\n") + "\n\n";
-  md += "## Output format\n\n" + E.fence(JSON.stringify(Object.assign({}, PRACTICE_EXAMPLE, { unit: id }), null, 1), "json") + "\n\nText keys: `dialogue`, `pratica`, `reading`, `realia N`, `listen N` (N counts from 0, as under \"Texts with their line numbers\": `realia 0` is the first everyday text, not a count). Leave out every part marked 0 or \"none\" above.\n";
+  md += "## Output format\n\n" + E.fence(JSON.stringify(Object.assign({}, PRACTICE_EXAMPLE, { unit: id }, it ? { questions: PRACTICE_QUESTIONS_IT } : {}), null, 1), "json") + "\n\nText keys: `dialogue`, `pratica`, `reading`, `realia N`, `listen N` (N counts from 0, as under \"Texts with their line numbers\": `realia 0` is the first everyday text, not a count). Leave out every part marked 0 or \"none\" above.\n";
   packet(me, md);
   NOTE(id + ": practice writer packet " + E.rel(me) + "; the answer goes to " + E.rel(out));
 }
@@ -1633,7 +1675,8 @@ function practiceImport(S, id) {
   const res = drillGate(S, id, x.drills || [], R, otherDrills(S, id, R)), FW = formulaWords(S, Lg, id);
   res.dropped.forEach((d) => dropped.push({ id: d.id, kind: "drill", item: d.item, why: d.why }));
   res.passed.forEach((d) => {
-    const n = Number(d.id.slice(-2)) - 1, src = x.drills[n], why = [], fw = FW.filter((w) => words0(L.fill(d.q, d.a) + " " + d.options.join(" ")).includes(w));
+    // a drill marked `about: "pratica"` (about the transaction) may use its formula words
+    const n = Number(d.id.slice(-2)) - 1, src = x.drills[n], why = [], fw = src.about === "pratica" ? [] : FW.filter((w) => words0(L.fill(d.q, d.a) + " " + d.options.join(" ")).includes(w));
     if (fw.length) why.push("words not known by this unit: " + fw.join(", ") + " (formula words of the transaction: only in items about it)");
     if (src.base !== undefined && (!isS(src.base) || /___|[()]/.test(src.base))) why.push("base must be a word");
     if (src.also !== undefined && (!Array.isArray(src.also) || !src.also.every(isS) || src.also.some((y) => norm(y) === norm(d.a) || d.options.some((o) => norm(o) === norm(y))))) why.push("also: other answers, never the answer or an option");
@@ -1687,14 +1730,24 @@ function practiceImport(S, id) {
     if (why.length) return drop(i, "order", r, why);
     passed.push({ id: i, kind: "order", text: k, item: r });
   });
-  (Array.isArray(x.tasks) ? x.tasks : []).forEach((t, j) => {
+  (Array.isArray(x.tasks) ? x.tasks : []).forEach((t0, j) => {
     const i = idOf("k", j + 1), why = [];
+    // `about: "pratica"`: a task about the transaction (it may use its formula words; not stored). An empty `also` (or
+    // one entry that is the key) is the writer saying "no other answer": left out, as the form fields' are
+    let t = t0, about = null;
+    if (t && typeof t === "object" && !Array.isArray(t)) {
+      t = clone(t); about = t.about; delete t.about;
+      const tidy = (o, key) => { if (!Array.isArray(o.also)) return; const al = o.also.filter((y) => !(isS(y) && (!y.trim() || vnorm(y) === vnorm(key)))); if (al.length !== o.also.length || !al.length) dropped.push({ id: i, kind: "note", item: o.also, why: ["an empty also, or one that is the answer, left out; the task kept"] }); if (al.length) o.also = al; else delete o.also; };
+      if (t.t === "transform") tidy(t, t.a);
+      if (t.t === "passage" && Array.isArray(t.gaps)) t.gaps.forEach((g) => { if (g && typeof g === "object") tidy(g, g.a); });
+    }
+    if (about !== null && about !== undefined && about !== "pratica") why.push("about: only \"pratica\" (a task about the transaction)");
     V.checkFormats({ tasks: [t] }, (m) => why.push(m));
     if (!why.length) {
       const it2 = t.t === "match" ? t.pairs.flat().filter((s) => t.kind !== "signs" || t.pairs.some((p) => p[0] === s)) : t.t === "sort" ? t.items.map((y) => y[0]).concat(t.binsIt ? t.bins : []) : t.t === "passage" ? [t.gaps.reduce((s, g) => s.replace("___", g.a), t.text)] : [t.from, t.a].concat(t.also || []);
-      const w = italianOk(it2.join(" . ")); if (w) why.push(w);
+      const w = italianOk(it2.join(" . "), about === "pratica" ? "pratica" : undefined); if (w) why.push(w);
     }
-    if (why.length) return drop(i, "task", t, why);
+    if (why.length) return drop(i, "task", t0, why);
     passed.push({ id: i, kind: "task", item: t });
   });
   n = 0;
@@ -1855,21 +1908,28 @@ function solvePrepare(S, id) {
     }
   }
   E.write(S.P("plants", "solve-" + name + ".json"), { aliases, plants, sig: L.hash(JSON.stringify(items)) });
-  NOTE(views.length + " items (" + plants.length + " planted) for solvers " + SOLVERS.join(", ") + ": " + E.rel(S.P("packets", "solve")) + "/{s1,s2}/" + name + "[.open].md; answers to " + E.rel(S.P("raw", "solve")) + "/{s1,s2}/" + name + "[.open].json. Each solver: the .open packet first (a fresh run), then the main one; s1 and s2 different models.");
+  // which packets exist this round (an orchestrator launches a solver only for a packet that is there)
+  const all = views.concat(plants), hasOpen = all.some((v) => OPEN_KINDS.indexOf(v.view) >= 0), hasMain = all.some((v) => OPEN_KINDS.indexOf(v.view) < 0);
+  const which = hasOpen && hasMain ? "[.open].md; answers to " + E.rel(S.P("raw", "solve")) + "/{s1,s2}/" + name + "[.open].json. Each solver: the .open packet first (a fresh run), then the main one"
+    : (hasOpen ? ".open.md; answers to " + E.rel(S.P("raw", "solve")) + "/{s1,s2}/" + name + ".open.json. ONLY THE OPEN PACKET this round (no main packet: launch one run per solver)" : ".md; answers to " + E.rel(S.P("raw", "solve")) + "/{s1,s2}/" + name + ".json. ONLY THE MAIN PACKET this round (no .open packet: launch one run per solver)");
+  NOTE(views.length + " items (" + plants.length + " planted) for solvers " + SOLVERS.join(", ") + ": " + E.rel(S.P("packets", "solve")) + "/{s1,s2}/" + name + which + "; s1 and s2 different models.");
 }
 const eqAns = (a, b) => norm(a) === norm(b);
 // The variant rule of solve import. A solver's typed answer that differs from the key (or an `also`) only by (c) case and
 // punctuation (eqAns), (b) e-mail written email, and, on a transformation, (a) one subject pronoun added or removed at the
-// start or directly after an initial question word, counts as the key; it is then added to the item's `also`.
+// start or directly after an initial question word, or (d) exactly the same words in another order ("Ci sono due musei
+// in centro." for "In centro ci sono due musei."), counts as the key; it is then added to the item's `also`.
 const PRONOUNS = new Set(["io", "tu", "lui", "lei", "noi", "voi", "loro"]);
 const QWORDS = new Set(["che", "chi", "cosa", "come", "dove", "quando", "perché", "perche", "quale", "quali", "qual", "quanto", "quanta", "quanti", "quante"]);
 const variantWords = (s) => norm(s).replace(/\be-mail\b/g, "email").split(" ").filter(Boolean);
 // the word lists made by taking one subject pronoun out at the start or right after an initial question word
 const lessOne = (w) => [w[0] && PRONOUNS.has(w[0]) ? w.slice(1) : null, w[1] && QWORDS.has(w[0]) && PRONOUNS.has(w[1]) ? [w[0]].concat(w.slice(2)) : null].filter(Boolean);
-function isVariant(a, key, pronoun) {
+function isVariant(a, key, transform) {
   const A = variantWords(a), K = variantWords(key), eq = (x, y) => x.join(" ") === y.join(" ");
   if (eq(A, K)) return true;
-  return !!pronoun && (lessOne(A).some((x) => eq(x, K)) || lessOne(K).some((x) => eq(x, A)));
+  if (!transform) return false;
+  if (eq(A.slice().sort(), K.slice().sort())) return true; // the same words (as a multiset) in another order
+  return lessOne(A).some((x) => eq(x, K)) || lessOne(K).some((x) => eq(x, A));
 }
 // The lines of a numbered text a true-or-false proof names: its number (also as text), or its words quoted: the whole
 // line (with or without the speaker) or two or more words of it, compared normalised. A quote found in several lines
@@ -2032,15 +2092,14 @@ function practiceMerge(S, id) {
   // a proof that is a whole row of an everyday text is stored as realiaText writes it (what validate.js and the app read)
   const tfBy = {}; acc.filter((x) => x.kind === "tf").forEach((x) => { if (x.text.startsWith("realia") && isS(x.item[3])) x = Object.assign({}, x, { item: x.item.slice(0, 3).concat([storedProof(holder(x.text), x.item[3])]) }); (tfBy[x.text] = tfBy[x.text] || []).push(x); });
   for (const [k, list] of Object.entries(tfBy)) {
-    const h = holder(k), cur = (h.tf || []).slice(), cand = list.slice(), pickd = [];
-    while (cand.length && cur.length + pickd.length < KC.tfText) {
-      const all = cur.concat(pickd.map((x) => x.item)), yes = all.filter((t) => t[1]).length, wantTrue = yes < (all.length + 1) / 2;
-      const i = cand.findIndex((x) => x.item[1] === wantTrue); pickd.push(cand.splice(i >= 0 ? i : 0, 1)[0]);
-    }
-    const all = cur.concat(pickd.map((x) => x.item)), yes = all.filter((t) => t[1]).length;
-    const fine = all.length >= 4 && yes / all.length >= 0.3 && yes / all.length <= 0.7;
-    if (!fine) { list.forEach((x) => log.push({ id: x.id, why: "not merged yet: " + k + " would have " + all.length + " statements, " + yes + " true (want 4-8, 30-70% true)" })); continue; }
-    pickd.forEach((x) => take(x, true)); cand.forEach((x) => log.push({ id: x.id, why: "spare: " + k + " has its " + KC.tfText })); h.tf = all;
+    // the largest set the text can keep (the merged ones stay), at most tfText, 30-70% true (COV.tfBalanced, the rule
+    // practice prepare counts by); fewer than 4 waits for the other kind, which the next round asks for
+    const h = holder(k), cur = (h.tf || []).slice(), cT = cur.filter((t) => t[1] === true).length;
+    const candT = list.filter((x) => x.item[1] === true), candF = list.filter((x) => x.item[1] !== true);
+    const b = COV.tfBalanced(cT + candT.length, cur.length - cT + candF.length, KC.tfText, cT, cur.length - cT);
+    const pickd = candT.slice(0, Math.max(0, b.t - cT)).concat(candF.slice(0, Math.max(0, b.f - (cur.length - cT)))).sort((p, q) => list.indexOf(p) - list.indexOf(q)), all = cur.concat(pickd.map((x) => x.item));
+    if (all.length < 4) { list.forEach((x) => log.push({ id: x.id, why: "not merged yet: " + k + " can keep only " + all.length + " of its " + (cur.length + list.length) + " statements 30-70% true (want 4-8): the next round asks for the other kind" })); continue; }
+    pickd.forEach((x) => take(x, true)); list.filter((x) => pickd.indexOf(x) < 0).forEach((x) => log.push({ id: x.id, why: "spare: " + k + " keeps " + all.length + " statements 30-70% true (at most " + KC.tfText + ")" })); h.tf = all;
   }
   const qMax = (k) => (k === "dialogue" ? KC.dq : k === "reading" ? KC.rq : k.startsWith("listen") ? KC.lq : 2);
   acc.filter((x) => x.kind === "question").forEach((x) => {
@@ -2078,7 +2137,7 @@ function examStep(S, sub) {
     const me = S.P("packets", "exam", "writer.r" + R + ".md"), out = S.P("raw", "exam", "writer.r" + R + ".json");
     let md = "# Exam writer packet: the " + S.Lv + " mock exam's own tasks, round " + R + "\n\n## Your job\n\nWrite the tasks the level's mock exam uses beside the units (never shown in the units): writing tasks with models, forms filled from a short text, speaking tasks with models, and the examiner's questions with model answers. Two readers judge every Italian line; what they fault is dropped.\n\n" +
       "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer.\n- Write `" + out + "` containing only the JSON described at the end.\n\n## Rules\n\n- " + ORIGINALITY_RULE + "\n" +
-      "- Natural, simple Italian of the level's end; only words of the level (below); the cast and places of the rules below; faithful English; straight quotes.\n- Writing: `words: " + JSON.stringify(countsOf(S, last).task1) + "`, model " + countsOf(S, last).task1.join("-") + " words. Forms: 4-8 fields, every answer in the source, dates of birth in digits. Speaking: 3-4 points, model 3-5 sentences. Questions: [Italian question, English, model answer], about the learner's own life (name, origin, home, work, family, free time, daily routine).\n" +
+      "- Natural, simple Italian of the level's end; only words of the level (below); the cast and places of the rules below; faithful English; straight quotes.\n- Writing: `words: " + JSON.stringify(countsOf(S, last).task1) + "`, model " + countsOf(S, last).task1.join("-") + " words. Forms: 4-8 fields, every answer in the source, dates of birth in digits. Speaking: 3-4 points, model 3-5 sentences. Questions: [Italian question, English, model answer], about the learner's own life (name, origin, home, work, family, free time, daily routine). " + CLOCK_RULE + "\n" +
       "- Counts: " + Object.entries(ASK.exam).map(([k, v]) => v + " " + k).join(", ") + ".\n\n## Rules, cast sheet and storyline of the level\n\n" + readmeCore(S).replace(/^## /gm, "### ") + "\n\n## Words of the level\n\n" + S.ids.map((x) => unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n") + "\n\n## Output format\n\n" + E.fence(JSON.stringify(EXAM_EXAMPLE, null, 1), "json") + "\n";
     packet(me, md); NOTE("exam writer packet " + E.rel(me) + "; the answer goes to " + E.rel(out));
   } else if (sub === "import") {
@@ -2146,7 +2205,7 @@ function statusStep(S) {
     const acc = acceptedPractice(S, id), u = stagedUnit(S, id);
     const byK = KINDS_NEXT.map((k) => acc.filter((x) => x.kind === k).length).join("/");
     NOTE(id + "  " + (rounds.length ? "rounds used " + rounds.length + " (read: " + ((st && st.rounds) || []).join(",") + "), " + written + " / " + gated + " / " + kept + (st && Object.keys(st.english || {}).length ? ", held " + Object.keys(st.english).length : "") + (need === null ? "" : ", need " + need) : "-") + "   " + (u ? (u.drills.length ? "core+practice" : "core") : "-") + "   " + (pw ? pw + "/" + pg + "/" + acc.length + " (" + byK + "); yield " + Math.round((100 * acc.length) / pw) + "%" : "-"));
-    (needL || []).filter((n) => n.unknown || n.reason).forEach((n) => NOTE("  " + id + ": " + needText(n) + (u ? ": the unit is merged, a core round cannot replace it: needs a decision" : ": asked again in the next round" + (n.unknown ? " (or allow the words in " + E.rel(S.P("allow", id + ".json")) + ")" : ""))));
+    (needL || []).filter((n) => n.unknown || n.reason).forEach((n) => NOTE("  " + id + ": " + needText(n) + (u ? ": the unit is merged, a core round cannot replace it: needs a decision" : n.text ? ": held for its English; once that is through it is asked again for these, unless the words are allowed in " + E.rel(S.P("allow", id + ".json")) : ": asked again in the next round" + (n.unknown ? " (or allow the words in " + E.rel(S.P("allow", id + ".json")) + ")" : ""))));
     (needL || []).filter((n) => n.held).forEach((n) => NOTE("  " + id + ": English to fix: " + n.key + " (" + n.held.notes.join("; ") + "): asked as English only in the next round" + (u ? " (merged: core merge then puts the English in place)" : "")));
     if (u) stageWarnings({ units: [Object.assign({}, u, { drills: [1] })] }).forEach((w) => NOTE("  still needed: " + w));
     if (Lg && (st || u)) { const fw = formulaWords(S, Lg, id); if (fw.length) NOTE("  " + id + ": formula words (the transaction's useful phrases): " + fw.join(", ")); }

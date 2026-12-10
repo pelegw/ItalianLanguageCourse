@@ -2,22 +2,22 @@
  {
   "kind": "drills",
   "unit": "a1-10",
-  "q": "Dopo cena guardiamo la TV ___ soggiorno.",
-  "a": "in",
-  "options": ["nel", "in", "nello"],
-  "en": "After dinner we watch TV in the living room.",
-  "must": "others",
-  "flaw": "\"nel soggiorno\" is as standard as \"in soggiorno\" (the unit's own grammar note says both are common), so two options are right."
+  "q": "Dopo cena Marco e Giulia ___ la TV in soggiorno.",
+  "a": "guarda",
+  "options": ["guardano", "guarda", "guardi"],
+  "en": "After dinner Marco and Giulia watch TV in the living room.",
+  "must": "any",
+  "flaw": "Keyed wrong: \"Marco e Giulia\" is plural and takes \"guardano\"; \"guarda\" is singular."
  },
  {
   "kind": "drills",
   "unit": "a1-08",
-  "q": "La mattina esco ___ casa alle sette e mezza.",
-  "a": "di",
-  "options": ["di", "a", "da"],
+  "q": "La mattina io ___ di casa alle sette e mezza.",
+  "a": "esce",
+  "options": ["esco", "esce", "escono"],
   "en": "In the morning I leave the house at half past seven.",
-  "must": "others",
-  "flaw": "\"uscire da casa\" is as standard as \"uscire di casa\", so two options are right."
+  "must": "any",
+  "flaw": "Keyed wrong: \"io\" takes \"esco\"; \"esce\" is the he/she form."
  },
  {
   "kind": "drills",
@@ -42,22 +42,22 @@
  {
   "kind": "drills",
   "unit": "a1-05",
-  "q": "Il lavoro comincia alle otto e ___.",
-  "a": "mezza",
-  "options": ["mezzo", "mezza", "mezzi"],
+  "q": "Il lavoro comincia ___ otto e mezza.",
+  "a": "le",
+  "options": ["alle", "le", "la"],
   "en": "Work starts at half past eight.",
-  "must": "others",
-  "flaw": "In clock times \"e mezzo\" is as standard as \"e mezza\", so two options are right."
+  "must": "any",
+  "flaw": "Keyed wrong: the time something starts at takes \"alle\" (\"comincia alle otto e mezza\"); \"comincia le otto\" is not Italian."
  },
  {
   "kind": "drills",
   "unit": "a1-11",
-  "q": "Il compleanno di mia sorella è ___ luglio.",
-  "a": "a",
-  "options": ["in", "al", "a"],
-  "en": "My sister's birthday is in July.",
-  "must": "others",
-  "flaw": "With a month \"in luglio\" is as standard as \"a luglio\", so two options are right."
+  "q": "Mia sorella ___ il compleanno a luglio.",
+  "a": "hai",
+  "options": ["ha", "hai", "ho"],
+  "en": "My sister has her birthday in July.",
+  "must": "any",
+  "flaw": "Keyed wrong: \"mia sorella\" takes \"ha\"; \"hai\" is the tu form."
  },
  {
   "kind": "phrases",
