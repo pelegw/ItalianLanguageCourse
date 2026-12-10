@@ -155,7 +155,7 @@ function unitSentences(u) {
   const out = [];
   u.vocab.forEach((v, j) => out.push([v[2], u.id + " vocab " + j]));
   u.grammar.forEach((g, gi) => g.examples.forEach((e, j) => out.push([e[0], u.id + " grammar " + gi + " example " + j])));
-  u.dialogue.lines.forEach((l, j) => out.push([l[1], u.id + " dialogue line " + j]));
+  u.dialogue.lines.forEach((l, j) => out.push([l[1], l[3] || u.id + " dialogue line " + j]));
   u.phrases.forEach((p, j) => out.push([p[0], u.id + " phrase " + j]));
   u.drills.forEach((d, j) => out.push([fill(d.q, d.a), u.id + " drill " + j]));
   return out;
@@ -436,7 +436,7 @@ function nearSources(u) {
     g.examples.forEach((e, j) => out.push([e[0], u.id + " grammar " + gi + " example " + j]));
     (g.table || []).forEach((r, ri) => r.forEach((c, j) => { if (/[is]/.test(kindsOf(g, ri)[j] || "") && nearWords(c).length >= 3) out.push([c, u.id + " grammar " + gi + " table"]); }));
   });
-  u.dialogue.lines.forEach((l, j) => [l[1]].concat(sentencesOf(l[1]).length > 1 ? sentencesOf(l[1]) : []).forEach((x) => out.push([x, u.id + " dialogue line " + j])));
+  u.dialogue.lines.forEach((l, j) => [l[1]].concat(sentencesOf(l[1]).length > 1 ? sentencesOf(l[1]) : []).forEach((x) => out.push([x, l[3] || u.id + " dialogue line " + j])));
   if (u.reading) sentencesOf(u.reading.text).forEach((x) => out.push([x, u.id + " reading text"]));
   u.phrases.forEach((p, j) => out.push([p[0], u.id + " phrase " + j]));
   u.drills.forEach((d, j) => out.push([fill(d.q, d.a), u.id + " drill " + j]));
@@ -467,7 +467,7 @@ function gate(batch, ctx, round) {
   const level = ctx.level, course = ctx.course, all = courseSentences(course), levelSet = new Map(), put = (t, w) => { const k = norm(t); if (k && !levelSet.has(k)) levelSet.set(k, w); };
   level.units.forEach((x) => unitSentences(x).forEach(([t, w]) => put(t, w)));
   // and every sentence of the unit's own dialogue lines and reading text
-  u.dialogue.lines.forEach((l, j) => sentencesOf(l[1]).forEach((t) => put(t, u.id + " dialogue line " + j)));
+  u.dialogue.lines.forEach((l, j) => sentencesOf(l[1]).forEach((t) => put(t, l[3] || u.id + " dialogue line " + j)));
   if (u.reading) sentencesOf(u.reading.text).forEach((t) => put(t, u.id + " reading text"));
   const speakers = [...new Set(u.dialogue.lines.map((l) => l[0]))], Lv = level.level;
   const pre = ctx.lexicon || lexicon(course, u.id), passed = [], dropped = [], mine = new Map();
@@ -517,7 +517,8 @@ function gate(batch, ctx, round) {
       if (!Array.isArray(it.options) || it.options.length !== 3 || !it.options.every(isS)) drop("options must be 3 pieces of text");
       else {
         if (it.options.indexOf(it.a) < 0) drop("the answer is not among the options");
-        if (new Set(it.options.map(norm)).size !== 3) drop("options are not distinct");
+        // a drill whose point is the capital letter (`caseOptions`, set by the pipeline) compares its options with case
+        if (new Set(it.options.map(it.caseOptions ? (o) => o.trim() : norm)).size !== 3) drop("options are not distinct");
         if (it.options.some((o) => o !== o.trim())) drop("an option starts or ends with a space");
         if (it.options.some((o) => /_/.test(o))) drop("an option holds a gap");
         it.options.forEach((o) => { if (o !== it.a) TRAPS.forEach(([t, m]) => { if (isS(it.a) && t(it.a, o)) drop(m); }); });

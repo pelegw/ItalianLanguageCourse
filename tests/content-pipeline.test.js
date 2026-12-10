@@ -40,7 +40,7 @@ put(path.join(SPECS, "targets.json"), {
   totals: { headwords: { min: 12 }, fields: { min: 3 }, sections: { exact: 3 }, presentTables: { verbs: { essere: "a1-01 s1", abitare: "a1-02 s1" } },
     dialogues: { exact: 2 }, transactions: { exact: 2 }, readings: { exact: 2, words: [8, 60] }, realia: { min: 2 },
     monologues: { min: 1, words: [20, 60], list: [{ unit: "a1-02", kind: "voicemail", voice: "m" }] }, writingTasks: { task1Words: [8, 40], task2Words: [5, 30] } },
-  perUnit: { phrases: 3, drills: { min: 3, max: 48, perSection: 2 }, dialogue: { lines: [8, 12], questions: 2 }, pratica: { lines: [6, 10], useful: [4, 10] }, reading: { questions: 2 }, tf: { perText: [4, 8] },
+  perUnit: { phrases: 3, drills: { min: 3, max: 72, perSection: 2 }, dialogue: { lines: [8, 12], questions: 2 }, pratica: { lines: [6, 10], useful: [4, 10] }, reading: { questions: 2 }, tf: { perText: [4, 8] },
     tasks: { match: 1, sort: 0, passage: 0, transform: [0, 2], max: 4 } },
   forms: { present: { essere: ["sono", "sei", "è"], abitare: ["abito", "abiti", "abita"] } },
   checklist: [{ area: "Present", item: "essere", unit: "a1-01", section: 1 }, { area: "Present", item: "abitare", unit: "a1-02", section: 1 }],
@@ -636,7 +636,7 @@ const WL = () => J(F("fix/a1-01.work.json")), itemBy = (re) => WL().items.find((
 ok(/a1-01: fix worklist: 5 open/.test(run("status").out), "status counts the worklist");
 must(run("fix", "prepare", "a1-01"), "fix prepare a1-01");
 { const p = fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8");
-  ok(/A reader gave this exact text[^\n]*Il gatto è qui, in casa\./.test(p) && /   4\. Tom: E Marco è qui\?  \(And is Marco here\?\)\n>> 5\. Emma: Marco è in giardino\./.test(p) && /Exercises on this text, checked again[^\n]*`dialogue\.questions\[1\]`/.test(p) && /Add 1 new drills[^\n]*\*\*tu sei\*\*/.test(p) && /il cane è in giardino/.test(p) && !/level-wide pattern/.test(p),
+  ok(/A reader gave this exact text[^\n]*Il gatto è qui, in casa\./.test(p) && /   4\. Tom: E Marco è qui\?  \(And is Marco here\?\)\n>> 5\. Emma: Marco è in giardino\./.test(p) && /Exercises on this text, checked again[\s\S]*?- `dialogue\.questions\[1\]`/.test(p) && /Add 1 new drills[^\n]*\*\*tu sei\*\*/.test(p) && /il cane è in giardino/.test(p) && !/level-wide pattern/.test(p),
     "the fix packet quotes each piece in its context, the suggestion, the exercises on a changed text and what to add; a finding to decide is not in it"); }
 const iPh = itemBy(/part1:a1-01:0$/).id, iLn = itemBy(/part1:a1-01:1$/).id, iDr = itemBy(/part1:a1-01:2$/).id, iPt = itemBy(/^point:/).id, iRp = itemBy(/^phrase:/).id;
 const wy = (o, a) => Object.fromEntries(o.filter((x) => x !== a).map((x) => [x, "another person"]));
@@ -650,33 +650,36 @@ put(F("raw/fix/a1-01.r1.json"), { unit: "a1-01", changes: [
   { id: iRp, action: "add", to: "phrases", new: ["Tom, il cane è in giardino.", "Tom, the dog is in the garden."] }] });
 must(run("fix", "import", "a1-01"), "fix import a1-01");
 { const lg = J(F("log/fix-a1-01.r1.json")), gt = J(F("fix/a1-01.r1.gated.json"));
-  ok(lg.some((d) => d.change.path === "phrases[2]" && /not one of this item's pieces/.test(d.why.join())) && lg.some((d) => /not on the point "tu sei"/.test(d.why.join())) && gt.changes.length === 5,
-    "the gate refuses a piece the item does not name and a drill that is not on its point: " + JSON.stringify(lg).slice(0, 600));
+  ok(lg.some((d) => d.change.path === "phrases[2]" && /not one of this item's pieces/.test(d.why.join())) && lg.some((d) => d.change.path === "phrases[1]" && /goes with a refused change/.test(d.why.join())) && lg.some((d) => /not on the point "tu sei"/.test(d.why.join())) && gt.changes.length === 4,
+    "the gate refuses a piece the item does not name, the item's other change with it (all or nothing), and a drill that is not on its point (the other addition stands alone): " + JSON.stringify(lg).slice(0, 600));
   ok(gt.changes.find((g) => g.path === "dialogue.lines[5]").deps.map((d) => d.path).join() === "dialogue.questions[0],dialogue.questions[1],dialogue.order[0]", "a changed line carries the exercises on its text"); }
+{ const p = fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8");
+  ok(/As a proof quotes it/.test(p) && /NO bracketed hint/.test(p) && /`dialogue\.questions\[1\]` \(question, shape/.test(p) && /A drill counts for the point only when the completed sentence matches the pattern `\\btu sei\\b`/.test(p), "the packet shows the proof lines of an everyday text, the phrase rule, each exercise on a changed text in full and the point's rule"); }
 must(run("fix", "read-prepare", "a1-01"), "fix read-prepare a1-01");
 readers("fix-a1-01.r1");
 // the question about the garden no longer holds against the new line: a solver finds no right option
 solvers("fix-a1-01", { tweak: (s, v, a) => (v.view === "question" && /garden/.test(v.item.q) ? { pick: null, natural: "yes", note: "no option is right" } : a) });
-ok(J(F("practice/fix-a1-01.r1.json")).some((x) => /d\d\d$/.test(x.id) && x.kind === "question"), "the exercises on the changed text go to the solvers");
+{ const pi = J(F("practice/fix-a1-01.r1.json")); ok(pi.some((x) => /^dep-/.test(x.id) && x.kind === "question") && new Set(pi.map((x) => x.id)).size === pi.length, "the exercises on the changed text go to the solvers, each once"); }
 must(run("fix", "read-import", "a1-01"), "fix read-import a1-01");
 { const W = WL(), st = (i) => W.items.find((x) => x.id === i).status;
-  ok(st(iPh) === "accepted" && st(iDr) === "accepted" && st(iPt) === "accepted" && st(iRp) === "accepted" && st(iLn) === "open" && /no longer hold/.test(JSON.stringify(W.items.find((x) => x.id === iLn).history)),
+  ok(st(iPh) === "open" && st(iDr) === "accepted" && st(iPt) === "accepted" && st(iRp) === "accepted" && st(iLn) === "open" && /no longer hold/.test(JSON.stringify(W.items.find((x) => x.id === iLn).history)),
     "a line whose exercises no longer hold is refused with the reason; the rest accepted: " + JSON.stringify(W.items.map((x) => [x.id, x.status]))); }
 // an accepted change whose piece is no longer what it was made against is not merged, and its item is asked again
-{ const rf = F("fix/a1-01.r1.result.json"), res = J(rf); res.accepted.find((g) => g.path === "phrases[1]").old = ["Il cane è altrove.", "x"]; put(rf, res); }
+{ const rf = F("fix/a1-01.r1.result.json"), res = J(rf); res.accepted.find((g) => g.path === "drills[0]").old = { q: "x ___", a: "y", options: ["y", "z", "w"], en: "x", g: 0 }; put(rf, res); }
 must(run("fix", "merge", "a1-01"), "fix merge a1-01");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
-{ const u = staged.units[0];
-  ok(u.phrases[1][0] === "Il gatto è in giardino." && u.phrases.some((p) => p[0] === "Tom, il cane è in giardino.") && u.drills.length === 5 && !u.drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && u.drills.some((d) => /in casa con il gatto\?$/.test(d.q) && !d.why) && u.dialogue.lines[5][1] === "Marco è in giardino.",
-    "merge: the drop and the additions land, the piece that changed underneath is left alone: " + JSON.stringify(u.phrases));
-  ok(WL().items.find((x) => x.id === iPh).status === "open" && /no longer what the change was made against/.test(JSON.stringify(WL().items.find((x) => x.id === iPh).history)) && WL().items.find((x) => x.id === iDr).status === "done", "the refused merge goes back to the list, the merged items are done"); }
+{ const u = staged.units[0], nd = u.drills.find((d) => /in casa con il gatto\?$/.test(d.q));
+  ok(u.phrases[1][0] === "Il gatto è in giardino." && u.phrases.some((p) => p[0] === "Tom, il cane è in giardino.") && u.drills.length === 6 && u.drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && nd && !nd.why && nd.options[0] !== nd.a && u.dialogue.lines[5][1] === "Marco è in giardino.",
+    "merge: the additions land (options placed, the right one not first), the drop whose piece changed underneath is left alone: " + JSON.stringify(u.drills.map((d) => d.q)));
+  ok(WL().items.find((x) => x.id === iDr).status === "open" && /no longer what the change was made against/.test(JSON.stringify(WL().items.find((x) => x.id === iDr).history)) && WL().items.find((x) => x.id === iRp).status === "done", "the refused merge goes back to the list, the merged items are done"); }
 cov = coverage();
 ok(!/point "tu sei"/.test(cov.stdout) && !/required phrase/.test(cov.stdout), "coverage: the point and the expression are covered now: " + cov.stdout);
-// round 2: the line with the question that depends on it, under the same item; the phrase again
+// round 2: the line with the question that depends on it, under the same item; the phrase and the drop again
 must(run("fix", "prepare", "a1-01", "--round", "2"), "fix prepare a1-01, round 2");
 ok(/Round 1: refused by the readers or solvers/.test(fs.readFileSync(F("packets/fix/a1-01.r2.md"), "utf8")), "round 2's packet says why round 1 was refused");
 put(F("raw/fix/a1-01.r2.json"), { unit: "a1-01", changes: [
   { id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto è qui, in casa.", "The cat is here, in the house."] },
+  { id: iDr, action: "drop", path: "drills[0]" },
   { id: iLn, action: "replace", path: "dialogue.lines[5]", new: ["Emma", "Marco è in casa con il cane.", "Marco is in the house with the dog."] },
   { id: iLn, action: "replace", path: "dialogue.questions[1]", new: { q: "Where is Marco?", options: ["In the house", "In the garden", "At the café"], a: 0, evidence: "Marco è in casa con il cane.", why: { "In the garden": "the cat", "At the café": "not said" } } }] });
 must(run("fix", "import", "a1-01", "--round", "2"), "fix import a1-01, round 2");
@@ -685,8 +688,17 @@ readers("fix-a1-01.r2"); solvers("fix-a1-01", { round: 2 });
 must(run("fix", "read-import", "a1-01", "--round", "2"), "fix read-import a1-01, round 2");
 must(run("fix", "merge", "a1-01"), "fix merge a1-01, round 2");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
-ok(staged.units[0].dialogue.lines[5][1] === "Marco è in casa con il cane." && staged.units[0].dialogue.questions[1].q === "Where is Marco?" && staged.units[0].phrases[1][0] === "Il gatto è qui, in casa." && WL().items.filter((x) => x.status === "open").length === 0,
-  "round 2: the line and its question merged in place, the phrase too; nothing open: " + JSON.stringify(WL().items.map((x) => [x.id, x.status])));
+{ const q1 = staged.units[0].dialogue.questions[1];
+  ok(staged.units[0].dialogue.lines[5][1] === "Marco è in casa con il cane." && q1.q === "Where is Marco?" && q1.options[q1.a] === "In the house" && staged.units[0].phrases[1][0] === "Il gatto è qui, in casa." && !staged.units[0].drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && WL().items.filter((x) => x.status === "open").length === 0,
+    "round 2: the line and its question merged together in place, the phrase and the drop too; nothing open: " + JSON.stringify(WL().items.map((x) => [x.id, x.status]))); }
+// fix revert: an item's merged replacement goes back to its old value and the item is open again
+must(run("fix", "revert", "a1-01", iPh), "fix revert");
+ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].phrases[1][0] === "Il gatto è in giardino." && WL().items.find((x) => x.id === iPh).status === "open", "a reverted item's piece is back and the item open");
+{ const FX = require(path.join(REPO, "tools/content/fix.js"))._internals, u = { dialogue: { lines: [["A", "a0", ""], ["B", "b1", ""], ["B", "b2", ""], ["A", "a3", ""], ["B", "b4", ""]], tf: [["x", true, "x", 3], ["y", false, "y", 2], ["z", true, "z", 4]], order: [[1, 4]] } };
+  const j = FX.applyAll(u, [{ action: "join", path: "dialogue.lines[1]", kind: "line", new: ["B", "b1 b2", ""] }]);
+  ok(j.dialogue.lines.length === 4 && j.dialogue.lines[1][1] === "b1 b2" && JSON.stringify(j.dialogue.tf.map((t) => t[3])) === "[2,1,3]" && JSON.stringify(j.dialogue.order) === "[[1,3]]", "join: two lines of one speaker become one, later proofs and order runs move up: " + JSON.stringify(j.dialogue));
+  const g = FX.groupsOf([{ id: "w1", path: "dialogue.lines[1]", action: "replace" }, { id: "w2", path: "dialogue.tf[0]", action: "replace" }, { id: "w3", action: "add", kind: "drill", to: "drills" }, { id: "w3", action: "add", kind: "drill", to: "drills" }, { id: "w4", path: "phrases[0]", action: "replace" }, { id: "w4", path: "phrases[1]", action: "replace" }]);
+  ok(g.length === 4 && g.some((x) => x.length === 2 && x[0].id === "w1" && x[1].id === "w2") && g.some((x) => x.length === 2 && x[0].id === "w4"), "groups: one text with its exercises, one item, each added drill alone: " + JSON.stringify(g.map((x) => x.map((y) => y.id)))); }
 ok(N.stageProblems(staged).length === 0, "the staged level is valid after the fix rounds: " + N.stageProblems(staged).join("; "));
 must(run("fix", "merge", "a1-01"), "fix merge again (nothing new)");
 // the cast check: candidates with the rule that fired, on the real staged level and cast sheet

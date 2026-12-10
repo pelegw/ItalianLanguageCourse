@@ -360,7 +360,7 @@
   "phrases": 20,
   "drills": {
    "min": 36,
-   "max": 48,
+   "max": 72,
    "plan": 40,
    "perSection": 12
   },
@@ -2068,42 +2068,49 @@
     },
     {
      "h": "Fare, and saying what you do",
-     "tcols": "sii",
+     "tcols": "siii",
      "table": [
       [
        "io",
        "faccio",
-       "studio"
+       "studio",
+       "abito"
       ],
       [
        "tu",
        "fai",
-       "studi"
+       "studi",
+       "abiti"
       ],
       [
        "lui / lei / Lei",
        "fa",
-       "studia"
+       "studia",
+       "abita"
       ],
       [
        "noi",
        "facciamo",
-       "studiamo"
+       "studiamo",
+       "abitiamo"
       ],
       [
        "voi",
        "fate",
-       "studiate"
+       "studiate",
+       "abitate"
       ],
       [
        "loro",
        "fanno",
-       "studiano"
+       "studiano",
+       "abitano"
       ]
      ],
      "verb": [
       "fare",
-      "studiare"
+      "studiare",
+      "abitare"
      ],
      "pairs": null,
      "beyond": false
@@ -2811,42 +2818,49 @@
    "sections": [
     {
      "h": "Regular verbs in -ere and -ire",
-     "tcols": "sii",
+     "tcols": "siii",
      "table": [
       [
        "io",
        "prendo",
-       "dormo"
+       "dormo",
+       "apro"
       ],
       [
        "tu",
        "prendi",
-       "dormi"
+       "dormi",
+       "apri"
       ],
       [
        "lui / lei / Lei",
        "prende",
-       "dorme"
+       "dorme",
+       "apre"
       ],
       [
        "noi",
        "prendiamo",
-       "dormiamo"
+       "dormiamo",
+       "apriamo"
       ],
       [
        "voi",
        "prendete",
-       "dormite"
+       "dormite",
+       "aprite"
       ],
       [
        "loro",
        "prendono",
-       "dormono"
+       "dormono",
+       "aprono"
       ]
      ],
      "verb": [
       "prendere",
-      "dormire"
+      "dormire",
+      "aprire"
      ],
      "pairs": null,
      "beyond": false
@@ -3636,42 +3650,49 @@
     },
     {
      "h": "Venire and stare",
-     "tcols": "sii",
+     "tcols": "siii",
      "table": [
       [
        "io",
        "vengo",
-       "sto"
+       "sto",
+       "sento"
       ],
       [
        "tu",
        "vieni",
-       "stai"
+       "stai",
+       "senti"
       ],
       [
        "lui / lei / Lei",
        "viene",
-       "sta"
+       "sta",
+       "sente"
       ],
       [
        "noi",
        "veniamo",
-       "stiamo"
+       "stiamo",
+       "sentiamo"
       ],
       [
        "voi",
        "venite",
-       "state"
+       "state",
+       "sentite"
       ],
       [
        "loro",
        "vengono",
-       "stanno"
+       "stanno",
+       "sentono"
       ]
      ],
      "verb": [
       "venire",
-      "stare"
+      "stare",
+      "sentire"
      ],
      "pairs": null,
      "beyond": false
@@ -4145,6 +4166,16 @@
        "avere",
        "abbi!",
        "abbiate!"
+      ],
+      [
+       "rimanere",
+       "rimani!",
+       "rimanete!"
+      ],
+      [
+       "leggere",
+       "leggi!",
+       "leggete!"
       ]
      ],
      "verb": null,
@@ -4382,42 +4413,49 @@
     },
     {
      "h": "Dire and sapere",
-     "tcols": "sii",
+     "tcols": "siii",
      "table": [
       [
        "io",
        "dico",
-       "so"
+       "so",
+       "parto"
       ],
       [
        "tu",
        "dici",
-       "sai"
+       "sai",
+       "parti"
       ],
       [
        "lui / lei / Lei",
        "dice",
-       "sa"
+       "sa",
+       "parte"
       ],
       [
        "noi",
        "diciamo",
-       "sappiamo"
+       "sappiamo",
+       "partiamo"
       ],
       [
        "voi",
        "dite",
-       "sapete"
+       "sapete",
+       "partite"
       ],
       [
        "loro",
        "dicono",
-       "sanno"
+       "sanno",
+       "partono"
       ]
      ],
      "verb": [
       "dire",
-      "sapere"
+      "sapere",
+      "partire"
      ],
      "pairs": null,
      "beyond": false
@@ -5684,6 +5722,11 @@
        "essere",
        "stato / stata",
        "Sono stata a Milano."
+      ],
+      [
+       "avere",
+       "avuto",
+       "Ieri ho avuto un esame."
       ]
      ],
      "verb": null,

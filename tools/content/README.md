@@ -4,7 +4,7 @@ New items are written by model agents and kept only when two other models, solvi
 Every check accepts or drops; nothing ever rewrites an item. A bad item therefore costs yield, not correctness, and
 the writer makes about a third more than is needed.
 
-Targets per unit: 12 drills per grammar section (each tagged `g`), at most 48 drills in all, 16 phrases, 6 dialogue
+Targets per unit: 12 drills per grammar section (each tagged `g`), at most 72 drills in all, 16 phrases, 6 dialogue
 questions (English at every level), 6 reading questions at A1/A2 (English) and 8 at B1/B2 (Italian); the app shows 3
 and 4 per visit and deals the rest. Format: `tools/SCHEMA.md`.
 
@@ -49,7 +49,7 @@ After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`to
   reading), the grammar headings of every earlier unit, the existing drills by section, every vocab word taught before
   the unit, the counts to write, the rules and trap list, and the output format: a one-line `why` per wrong option,
   `evidence` for each question, `newWords`. The counts: what brings each section to 12, given the content and what
-  earlier rounds accepted and merge has not appended yet, with the unit at most 48 drills in all (tagged, untagged and
+  earlier rounds accepted and merge has not appended yet, with the unit at most 72 drills in all (tagged, untagged and
   new; the thinnest sections first); then about a third more as spares, but never more drills in all than the cap
   leaves room for (each section's line says how many it has room for, and the packet says how many drills the unit
   has, how many are in no section, and that those fill the cap too; b1-01, with 19 of 22 untagged, was asked for 36
@@ -160,7 +160,7 @@ After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`to
   packets were made is listed under `to prepare again`. A batch already imported from the same packets and verdict
   files (`log/import-<batch>.json`) is not redone, so replacing one refused file and running `import` again takes
   only that batch.
-- **merge** appends accepted items not merged before, up to the targets and the cap of 48 drills (the thinnest sections
+- **merge** appends accepted items not merged before, up to the targets and the cap of 72 drills (the thinnest sections
   first; the rest are logged as spare), and skips any sentence or question already in the level. Reviewers' decisions
   go in `hold.json` in the flow folder (optional): `{"hold": [{"id": "a1-05.r1.d12", "why": "..."}], "prefer":
   ["a1-06.r1.d11"], "fix": [{"id": "a1-05.r1.d03", "field": "en", "to": "...", "why": "..."}]}`. A held item is never
@@ -427,6 +427,20 @@ node tools/content/run.js cast                    (the cast check alone: candida
   blind solvers (with plants); every exercise on a changed line or text is solved again against the new text, and if
   one no longer holds the text change is refused (send the exercise's replacement or drop with the same item). An item
   is accepted when all its changes of the round are.
+- **All or nothing.** The changes of one item, and every change on one text with the exercises on it (whichever items
+  they come from), form a group: import, read-import and merge take a group whole or refuse it whole, and check it with
+  all of it applied (validate.js --full and the quotes of the exercises: every question's evidence and every proof must
+  be words of its text). Each addition of drills, phrases or grammar examples stands alone. A dialogue or transaction
+  line may be dropped or joined with the next line of its speaker (`join`); the proofs and order runs after it are
+  renumbered and the exercises on the text solved again. An exercise the solvers cannot settle against a changed text in
+  two rounds becomes an item of its own. Drills and questions added or replaced get their options shuffled, the right
+  one never first; options that differ only by a capital letter make a choice drill (`typed: false`).
+- **Coverage.** After each merge the worklist follows coverage.js: every gap it lists (grammar points, required phrases,
+  forms, drills of a section, questions, true or false, order runs) is an open addition with what it still lacks; a gap
+  gone closes its item. `fix build` does the same and keeps the items the rounds made and the ids it gave.
+- **fix revert <unit> <item>** puts an item's merged replacements (and an added table column) back to their old values
+  and reopens it; **fix rejudge <unit> --round N** applies today's acceptance rules to a round's recorded answers (a
+  restored kept text is not judged by readers for style).
 - **merge** (under the merge lock, reload-and-compare, validate.js) applies the accepted changes of the round that
   accepted each item: in place by path and exact old value (found once elsewhere in its list after an earlier drop, or
   refused), additions appended, drops last. A refused change reopens its item with the reason. A table changed in place

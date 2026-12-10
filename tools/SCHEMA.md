@@ -83,7 +83,7 @@ UNIT:
       { q: "What is the woman's name?", options: ["Anna", "Giulia", "Sara"], a: 1 }
     ]                             // A visit shows 3, dealt: with 6, the next visit asks the other 3.
   },
-  drills: [                       // 20-48 fill-the-gap items targeting this unit's GRAMMAR (see the extension below)
+  drills: [                       // 20-72 fill-the-gap items targeting this unit's GRAMMAR (see the extension below)
     { q: "Io ___ italiano.", a: "sono", options: ["sono", "sei", "è"], en: "I am Italian.", g: 0 }
     // q has exactly one ___ ; a is the exact text that fills it; options has 3-4 entries and
     // includes a; en is the English meaning of the full sentence. Exactly one option may be correct.

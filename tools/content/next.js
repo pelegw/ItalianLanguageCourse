@@ -181,7 +181,7 @@ function countsOf(S, id) {
     readingWords: (tot.readings || {}).words || [60, 110], listenWords: (tot.monologues || {}).words || [25, 50],
     task1: (tot.writingTasks || {}).task1Words || [20, 40], task2: (tot.writingTasks || {}).task2Words || [15, 30],
     dlines: (pu.dialogue || {}).lines || [8, 12], plines: (pu.pratica || {}).lines || [6, 10], useful: (pu.pratica || {}).useful || [8, 10],
-    perSection: (pu.drills || {}).perSection || 12, drillsMax: (pu.drills || {}).max || 48,
+    perSection: (pu.drills || {}).perSection || 12, drillsMax: (pu.drills || {}).max || 72,
     tasks: Object.assign({ match: 2, sort: 2, passage: 1, transform: [6, 8], max: 14 }, pu.tasks || {}) };
 }
 const more = (n) => Math.ceil(n * 1.2) + (n ? 1 : 0); // what a writer is asked for: a fifth more and one, for the drops
@@ -437,9 +437,11 @@ function stagedUnit(S, id) { return S.staged ? S.staged.units.find((u) => u.id =
 function asOld(u) {
   // a staged unit in the shape lib.js reads, with its transaction, everyday texts and monologues as extra lines
   const x = clone(u), extra = [];
-  if (u.pratica) { u.pratica.lines.forEach((l) => extra.push(l)); (u.pratica.phrases || []).forEach((p) => extra.push(["", p[1], p[2]])); }
-  (u.realia || []).forEach((r) => extra.push(["", realiaText(r), ""]));
-  (u.listen || []).forEach((m) => extra.push(["", m.text, ""]));
+  // each with its own name (a fourth element lib.js reports), and the everyday texts and monologues line by line, so that a
+  // near copy is found against a sentence, never against a whole form or text
+  if (u.pratica) { u.pratica.lines.forEach((l, j) => extra.push([l[0], l[1], l[2], u.id + " transaction line " + j])); (u.pratica.phrases || []).forEach((p, j) => extra.push(["", p[1], p[2], u.id + " transaction phrase " + j])); }
+  (u.realia || []).forEach((r, i) => realiaText(r).split("\n").forEach((t) => L.sentencesOf(t).forEach((x) => extra.push(["", x, "", u.id + " everyday text " + i + " (" + r.type + ")"]))));
+  (u.listen || []).forEach((m, i) => L.sentencesOf(m.text).forEach((x) => extra.push(["", x, "", u.id + " monologue " + i])));
   x.dialogue = Object.assign({ questions: [] }, x.dialogue || {}, { lines: ((u.dialogue || {}).lines || []).concat(extra) });
   x.phrases = x.phrases || []; x.drills = x.drills || []; x.vocab = x.vocab || []; x.grammar = x.grammar || [];
   x.roleplay = x.roleplay || { starter: "" };
@@ -1832,7 +1834,20 @@ function practiceGate(S, id, x, R, u, opts) {
 //   { kind: "form", source, fields }                                 (a field's key not what the source says)
 function solveTraps(S) {
   const f = path.join(E.ROOT, "tools", "content", "traps", "next-" + S.lv + ".json"), g = path.join(E.ROOT, "tools", "content", "traps", S.lv + ".json");
-  return (exists(f) ? readJ(f) : []).concat(exists(g) ? readJ(g).filter((t) => t.kind === "drills").map((t) => Object.assign({}, t, { kind: "drill" })) : []);
+  return (exists(f) ? readJ(f) : []).concat(exists(g) ? readJ(g).filter((t) => t.kind === "drills").map((t) => Object.assign({}, t, { kind: "drill" })) : [], madeTraps(S));
+}
+// Plants made by rule from today's course (deterministic, so that a recorded round still knows them): an order run of four
+// vocabulary examples of four different units (no one order: caught as ambiguous), and a reading question of today's
+// course whose right option is replaced by a wrong option of another question (no option right). The packet's seed
+// picks among them and the traps file, so packets do not all show the same plants.
+function madeTraps(S) {
+  const units = Object.values(S.old).flatMap((m) => m.units), out = [];
+  const ex = units.map((u) => (u.vocab || []).map((v) => v[2]).find((t) => isS(t) && wc(t) >= 4 && wc(t) <= 9 && !/[?]/.test(t))).filter(Boolean);
+  for (let i = 0; i + 15 < ex.length && out.length < 8; i += 2) { const lines = [ex[i], ex[i + 5], ex[i + 10], ex[i + 15]]; if (new Set(lines.map(norm)).size === 4) out.push({ kind: "order", lines, key: [0, 1, 2, 3], made: true }); }
+  const qs = units.filter((u) => u.reading && isS(u.reading.text) && (u.reading.questions || []).length >= 2 && (u.reading.questions || []).every((q) => Array.isArray(q.options) && q.options.length === 3 && Number.isInteger(q.a)));
+  qs.slice(0, 40).forEach((u, n) => { if (out.filter((t) => t.kind === "question").length >= 8 || n % 3) return; const q = u.reading.questions[0], o = qs[(n + 7) % qs.length].reading.questions[1], wrong = o.options.find((y, j) => j !== o.a && q.options.every((z) => norm(z) !== norm(y)));
+    if (!wrong) return; const opts = q.options.map((y, j) => (j === q.a ? wrong : y)); out.push({ kind: "question", text: u.reading.text, item: { q: q.q, options: opts, a: q.a === 0 ? 1 : 0 }, made: true }); });
+  return out;
 }
 const OPEN_KINDS = ["open", "transform", "form"];
 function solveViews(S, u, items) {
@@ -1853,6 +1868,7 @@ function trapViews(S, views, seed) {
   const want = uniq(views.map((v) => v.view)), map = { drill: "drill", open: "open", match: "match", sort: "sort", order: "order", transform: "transform", tf: "tf", question: "question", form: "form", passage: null };
   want.forEach((k) => {
     const pool = traps.filter((t) => t.kind === map[k]); if (!pool.length) return;
+    // a packet takes its plant by its own seed, from the traps file and the plants made from today's course
     out.push(trapView(k, pick(pool)));
   });
   return out;
@@ -2028,9 +2044,12 @@ function judgeView(v, x, s, alias, add) {
     if (x.answer !== it[1]) why.push(s + " answered " + x.answer + ", the key is " + it[1]);
     if (x.natural !== "yes") why.push(s + ": natural " + x.natural);
     const tx = v.tx;
-    if (tx && tx.lines) { if (!lineProof(tx.lines, x.proof).includes(it[3])) why.push(s + " cited line " + x.proof + ", the key line is " + it[3]); }
-    else if (tx && tx.realia) { const key = proofRows(tx.realia, it[3]), got = proofRows(tx.realia, String(x.proof == null ? "" : x.proof)); if (!got.some((l) => key.includes(l)) && !pnorm(x.proof).includes(pnorm(it[3]))) why.push(s + " cited other words than the key's line"); }
-    else if (tx) { const sent = (tx.text || "").split(/\n+/).flatMap(L.sentencesOf).find((y) => y.includes(it[3])) || it[3]; if (!isS(String(x.proof)) || !(sent.includes(String(x.proof)) || String(x.proof).includes(it[3]))) why.push(s + " cited other words than the key's line"); }
+    // the right answer with another proof: noted, the key's proof kept (a solver may find the statement decided by another
+    // line too); only a wrong or missing answer, or "not natural", drops the statement. A plant is still caught by it.
+    const other = (m) => { if (Array.isArray(add)) add.push({ proofNote: m }); else why.push(m); };
+    if (tx && tx.lines) { if (!lineProof(tx.lines, x.proof).includes(it[3])) other(s + " cited line " + x.proof + ", the key line is " + it[3]); }
+    else if (tx && tx.realia) { const key = proofRows(tx.realia, it[3]), got = proofRows(tx.realia, String(x.proof == null ? "" : x.proof)); if (!got.some((l) => key.includes(l)) && !pnorm(x.proof).includes(pnorm(it[3]))) other(s + " cited other words than the key's line"); }
+    else if (tx) { const sent = (tx.text || "").split(/\n+/).flatMap(L.sentencesOf).find((y) => y.includes(it[3])) || it[3]; if (!isS(String(x.proof)) || !(sent.includes(String(x.proof)) || String(x.proof).includes(it[3]))) other(s + " cited other words than the key's line"); }
     return why;
   }
   if (v.view === "order") { const shown = orderShown(v, s, alias), L2 = letters(s).map((c) => c.toLowerCase()), got = (x.order || []).map((c) => shown[L2.indexOf(String(c).toLowerCase())]); const key = v.key || range(it[0], it[1]); if (!same(got, key)) why.push(s + " rebuilt another order"); if (x.ambiguous) why.push(s + ": more than one order possible"); return why; }
@@ -2050,7 +2069,7 @@ function judgeView(v, x, s, alias, add) {
       const a = (x.fields || {})[j + 1], keys = [f[1]].concat(f[2] || []);
       if (isS(a) && keys.some((y) => eqAns(a, y))) return;
       const m = s + " filled " + f[0] + " with " + JSON.stringify(a);
-      if (add && isS(a) && softField(a, keys)) add.push({ field: j, why: m + " (the same word with another ending, or more or fewer of its words: the field is ambiguous)" }); else why.push(m);
+      if (add && isS(a)) add.push({ field: j, why: m + (softField(a, keys) ? " (the same word with another ending, or more or fewer of its words: the field is ambiguous)" : " (another answer: the field is not decided by its source alone)") }); else why.push(m);
     });
     return why;
   }
@@ -2127,8 +2146,9 @@ function solveJudge(S, u, items, name) {
       if (w.length) { delete y.item.base; delete y.item.also; y.note = "chosen only: the open solves did not agree (" + w.join("; ") + ")"; } else { y.item.typed = true; va.push(...withVariants(y.item, x.id + "|open")); }
     }
     if (va.length) y.variants = va;
+    if (main.view === "tf") { const pn = (variants[x.id + "|tf"] || []).filter((z) => z.proofNote).map((z) => z.proofNote); if (pn.length) y.note = "the key's proof kept; " + pn.join("; "); }
     if (main.view === "form") {
-      const soft = (variants[x.id + "|form"] || []), out = new Set(soft.map((z) => z.field));
+      const soft = (variants[x.id + "|form"] || []).filter((z) => z.field !== undefined), out = new Set(soft.map((z) => z.field));
       if (out.size) {
         const keep = y.item.filter((f, j) => !out.has(j)), whyS = soft.map((z) => z.why);
         if (keep.length < 3) return dropped.push(Object.assign({}, x, { why: whyS.concat(["fewer than 3 fields to fill would remain without the ambiguous ones: write the form's fields again"]) }));
@@ -2147,7 +2167,7 @@ function practiceMerge(S, id) {
   const mod = stagedModule(S), u = mod.units.find((y) => y.id === id), log = [], took = [], KC = countsOf(S, id), keepSec = KC.perSection + 4;
   const take = (x, ok, why) => { if (ok) took.push(x.id); else log.push({ id: x.id, why }); return ok; };
   const shuffle = (q, seed, key) => { const order = L.shuffled(q.options.map((o, i) => i), "merge|" + seed); return { options: order.map((i) => q.options[i]), a: key === undefined ? order.indexOf(q.a) : q.a }; };
-  // drills: up to 16 a section, 48 in all
+  // drills: up to 16 a section, 72 in all (targets.json)
   acc.filter((x) => x.kind === "drill").forEach((x) => {
     const d = x.item, n = u.drills.filter((y) => y.g === d.g).length;
     if (!take(x, n < keepSec && u.drills.length < KC.drillsMax, "spare: the section has " + keepSec + " or the unit " + KC.drillsMax)) return;
@@ -2319,4 +2339,4 @@ module.exports = function next(env) {
 module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

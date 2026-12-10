@@ -38,7 +38,7 @@ function tfBalanced(t, f, max, fixT, fixF) {
 function practiceTargets(u, t, T) {
   const pu = T.perUnit || {}, c = (t && t.counts) || {}, d = pu.drills || {}, nsec = (u.grammar || []).length, mono = (u.listen || []).length;
   const tk = Object.assign({ match: 2, sort: 2, passage: 1, transform: [6, 8], max: 14 }, pu.tasks || {}), lqAll = val(c.listenQuestions, 3 * mono);
-  return { perSection: Math.max(val(d.perSection, 12), nsec ? Math.ceil(val(d.min, 0) / nsec) : 0), drillsMin: val(d.min, 0), drillsMax: val(d.max, 48),
+  return { perSection: Math.max(val(d.perSection, 12), nsec ? Math.ceil(val(d.min, 0) / nsec) : 0), drillsMin: val(d.min, 0), drillsMax: val(d.max, 72),
     dq: val(c.dialogueQuestions, val((pu.dialogue || {}).questions, 6)), rq: val(c.readingQuestions, val((pu.reading || {}).questions, 6)), lq: mono ? Math.ceil(lqAll / mono) : 0,
     tf: tfRange(T), tfTexts: val(c.tfTexts, 0), tfMin: val(c.tfMin, val((pu.tf || {}).min, 0)),
     tasks: tk, tasksMin: c.tasks ? Math.min(c.tasks, tk.min || c.tasks) : val(tk.min, 0), orderRuns: val(c.orderRuns, 0) };
@@ -115,7 +115,26 @@ function pointGaps(u, T) { return pointsOf(T).filter((p) => p.unit === u.id).map
 // order, punctuation and case ignored, "..." standing for any words)
 function phraseRe(r) { return r.match ? new RegExp(r.match, r.flags !== undefined ? r.flags : "iu") : new RegExp("(^| )" + pnormC(r.it).split(/ ?\.\.\.? ?| … /).map((x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean).join("( .*)? ") + "( |$)", "u"); }
 function phraseTaught(u, r) { const re = phraseRe(r); return (u.phrases || []).map((p) => p[0]).concat(((u.pratica || {}).phrases || []).map((p) => p[1])).some((t) => re.test(r.match ? t : pnormC(t))); }
-module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, phraseRe, phraseTaught };
+// The quotes of the exercises (validate.js checks a true-or-false proof, not a question's evidence): every question's
+// evidence and every quoted proof must be words of its text, compared with case, punctuation, a table's "|" and spaces
+// ignored. Returns ["<text> question 2: the evidence \"...\" is not words of the text", ...].
+const qtext = (s) => String(s == null ? "" : s).normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[|:;,.!?"«»()\[\]…–—-]/g, " ").replace(/\s+/g, " ").trim();
+function textOfHolder(k, h) {
+  if (!h) return "";
+  if (h.lines && Array.isArray(h.lines[0])) return h.lines.map((l) => l[1]).join("\n");
+  if (/^realia/.test(k)) { const V = require("./validate.js"); return V.realiaText(h) + "\n" + (h.rows || []).map((r) => [].concat(r).join(" | ")).join("\n"); }
+  return h.text || "";
+}
+function evidenceProblems(u) {
+  const out = [], keys = ["dialogue", "pratica", "reading"].concat((u.realia || []).map((x, i) => "realia " + i), (u.listen || []).map((x, i) => "listen " + i));
+  keys.forEach((k) => {
+    const h = holderOf(u, k); if (!h) return; const T = " " + qtext(textOfHolder(k, h)) + " ";
+    (h.questions || []).forEach((q, j) => { if (q && typeof q.evidence === "string" && q.evidence.trim() && !T.includes(" " + qtext(q.evidence) + " ")) out.push(k + " question " + j + ": the evidence " + JSON.stringify(q.evidence) + " is not words of the text"); });
+    (h.tf || []).forEach((t, j) => { if (Array.isArray(t) && typeof t[3] === "string" && t[3].trim() && !T.includes(" " + qtext(t[3]) + " ")) out.push(k + " tf " + j + ": the proof " + JSON.stringify(t[3]) + " is not words of the text"); });
+  });
+  return out;
+}
+module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, phraseRe, phraseTaught, evidenceProblems };
 if (require.main === module) main();
 
 function main() {
@@ -198,6 +217,7 @@ for (const t of T.unitList || []) {
   if (d.max && drills.length > d.max) miss(at, drills.length + " drills, at most " + d.max);
   practiceNeeds(u, t, T).forEach((n) => (n.soft ? warn.push(at + ": " + needLine(n)) : miss(at, needLine(n))));
   // the parity floor: grammar points and required phrases
+  evidenceProblems(u).forEach((m) => miss(at, m));
   pointGaps(u, T).forEach((g) => miss(at, "point \"" + g.point.label + "\" (s" + g.point.section + "): " + g.have + " drills, want " + g.want));
   ((RP.units || {})[at] || []).forEach((r) => { if (!phraseTaught(u, r)) miss(at, "required phrase \"" + r.it + "\" is not a phrase or useful phrase of the unit"); });
   tfOf(u).forEach(([w, l]) => { if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
