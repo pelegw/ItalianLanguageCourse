@@ -742,7 +742,7 @@
           h("button.btn.ghost.bad", { type: "button", onclick: () => clear(confirmBox).append(h("div.confirm", h("p", t("Erase all progress, scores and review history? This cannot be undone.")), h("div.row", h("button.btn.ghost", { type: "button", onclick: () => clear(confirmBox) }, t("Keep my progress")), h("button.btn.primary.danger", { type: "button", onclick: () => { Store.reset(); go("path"); } }, t("Erase everything"))))) }, t("Reset progress")), confirmBox)));
   }
 
-  /* ---------- Basics ("Le basi"): numbers, days, dates, clock times; generators and rounds in js/basics.js ---------- */
+  /* ---------- Basics ("Le basi"): the alphabet, numbers, countries, days, dates, clock times; generators and rounds in js/basics.js ---------- */
   const B = () => I.Basics;
   const stepHash = (id) => { const tp = B().topicOf(id); return "basics-" + tp.id + "-" + (tp.steps.indexOf(id) + 1); };
   // a card per topic (the home screen's "Le basi" section and the hub), as the units' cards
@@ -753,11 +753,12 @@
       done ? h("span.tick", { title: t("Mastered") }, icon("check")) : null));
   }));
   const basicsHome = () => h("section.level.basics-home", { id: "basics-home" },
-    h("header.basics-head", h("h2.it", link("basics", "", "Le basi")), h("p.muted", { dir: "auto" }, t("Numbers, days, dates and the time: short rounds you can play any time, beside the weekly units."))), basicsCards());
-  // "Practise this any time:" under a unit's goals and after its grammar, for the units that teach a step
+    h("header.basics-head", h("h2.it", link("basics", "", "Le basi")), h("p.muted", { dir: "auto" }, t("The alphabet, numbers, countries, days, dates and the time: short rounds you can play any time, beside the weekly units."))), basicsCards());
+  // "Practise this any time:" under a unit's goals and after its grammar, for the units that teach a step: one link per topic
   const basicsLink = (unitId) => {
-    const id = B().forUnit(unitId);
-    return id ? h("p.basics-link", { dir: "auto" }, t("Practise this any time:"), " ", link(stepHash(id), ".link", h("span.it", B().topicOf(id).it + " · " + B().TITLE[id]))) : null;
+    const ids = B().linksFor(unitId);
+    return ids.length ? h("p.basics-link", { dir: "auto" }, t("Practise this any time:"), " ",
+      ...ids.flatMap((id, k) => [k ? ", " : null, link(stepHash(id), ".link", h("span.it", { dir: "ltr" }, B().topicOf(id).it + " · " + B().TITLE[id]))])) : null;
   };
   // Mixed practice: offered once two steps are passed (it says so before)
   const basicsMixCard = () => {
@@ -814,7 +815,7 @@
     const host = h("div.block-body"), k = tp.steps.indexOf(id), nx = tp.steps[k + 1], state = { quiet: false };
     const card = () => { live = null; clear(host).append(
       h("section.gram.bcard", h("h3", { dir: "auto" }, t("How it works")), I.md(B().rules(id).join("\n\n")),
-        h("ul.bex", B().examples(id).map((x) => h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: x.show && x.kind !== "month" ? "ltr" : "auto" }, B().label(x)), h("span.it", x.text), sayBtn(x.text, { name: x.text }))))),
+        h("ul.bex", B().examples(id).map((x) => { const c = B().card(x); return h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: c.ltr ? "ltr" : "auto" }, c.label), h("span.it", c.it), sayBtn(c.say, { name: c.it })); }))),
       h("div.intro", h("p.lead", { dir: "auto" }, t("Score 80% or more to pass this step. What you missed comes back next time.")), quietSwitch(state, B().listens(id)),
         h("button.btn.primary.big", { type: "button", onclick: start }, t("Start"), icon("next")))); };
     const result = (res, practice) => {
@@ -849,7 +850,7 @@
       const u = I.unitById(m[1] + "-" + m[2]);
       view = m[3] && BLOCKS[m[3]] && has(u, m[3]) ? blockView(u, m[3]) : unitView(u);
     } else if ((m = hash.match(/^esame-(a1|a2|b1|b2)$/)) && I.levels[m[1].toUpperCase()]) view = examView(m[1].toUpperCase());
-    else if ((m = hash.match(/^basics(?:-(numbers|days|dates|time|mix)(?:-(\d))?)?$/))) view = basicsView(m[1] === "mix" && m[2] ? null : m[1], m[2]); // #basics-mix-1: the Basics home
+    else if ((m = hash.match(/^basics(?:-(alphabet|numbers|countries|days|dates|time|mix)(?:-(\d))?)?$/))) view = basicsView(m[1] === "mix" && m[2] ? null : m[1], m[2]); // #basics-mix-1: the Basics home
     else if (hash === "review") { view = reviewView(); active = hash; }
     else if (hash === "tutor") { view = tutorView(); active = hash; }
     else if (hash === "listen") { view = listenView(); active = hash; }

@@ -12,6 +12,9 @@
      node tools/content/run.js pack-todo <ru|he>
      node tools/content/run.js pack-apply <ru|he>
 
+   Whole new units into a staging file (next.js): ledger, core, practice, solve, exam, status, each with
+   --level <level> --file content/next/<level>.js (README.md, "Whole units").
+
    Options: --units a1-03,a1-04 (default: every unit of the level), --root DIR (a copy of the course; default this
    repository), --flow DIR (where packets and results live; default tests/out/content/<level> or .../pack-<lang>). */
 "use strict";
@@ -772,8 +775,13 @@ function packApply(lang) {
 /* ------------------------------------------------------------ main */
 try {
   const [step, a, b] = pos;
+  // nothing under tests/out/dieci (the surveys of a textbook) is ever an input of the pipeline
+  const dieci = path.join(REPO, "tests", "out", "dieci");
+  argv.forEach((x) => { const r = path.resolve(x); if (/out[\\/]+dieci/i.test(x) || r === dieci || r.startsWith(dieci + path.sep)) stop("input path under tests/out/dieci refused: " + x); });
   if (!Number.isInteger(ROUND) || ROUND < 1) stop("--round must be 1, 2, ...");
-  if (step === "tag") tag(a, levelArg(b));
+  const NEXT = require("./next.js");
+  if (NEXT.NEXT_STEPS.indexOf(step) >= 0) NEXT({ argv, pos, opt, ROOT, REPO, readJson, write, fence, rel, listFiles });
+  else if (step === "tag") tag(a, levelArg(b));
   else if (step === "write") writeStep(levelArg(a));
   else if (step === "check") checkStep(levelArg(a));
   else if (step === "blind") blind(a, levelArg(b));
@@ -782,7 +790,7 @@ try {
   else if (step === "replace") replaceStep(levelArg(a), b);
   else if (step === "pack-todo") packTodo(String(a || ""));
   else if (step === "pack-apply") packApply(String(a || ""));
-  else stop("steps: tag prepare|import|apply <level>, write <level>, check <level>, blind prepare|import <level>, merge <level>, sheet <level> [--all], replace <level> <file.json>, pack-todo <lang>, pack-apply <lang> (see tools/content/README.md)");
+  else stop("steps: tag prepare|import|apply <level>, write <level>, check <level>, blind prepare|import <level>, merge <level>, sheet <level> [--all], replace <level> <file.json>, pack-todo <lang>, pack-apply <lang>; whole new units (--level <level> --file content/next/<level>.js): ledger, core, practice, solve, exam, status (see tools/content/README.md)");
 } catch (e) {
   if (e instanceof L.Stop) { console.error("refused: " + e.message); process.exit(1); }
   throw e;

@@ -20,11 +20,14 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   (gender, "who says it"; deck `x`, fixed slots: `Pool.marks`); renderers `sort`, `order`, `passage` in `RENDER`, by keys
   only as well; a text with gaps scores one per gap (`score` in `api.answer`). Pairs items have their own deck `fp`.
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
-- `js/basics.js` — "Le basi": numbers, prices, days, months and dates, clock and timetable times, made by rule
-  (generators, strict typed-answer check `check`/`checkDigits`, the clock face `face()`), twelve frozen decks (n1–n5,
-  d1, m1, m2, t1–t4; tools/SCHEMA.md), step rounds of ten, `mixed()` (ten items from the passed steps, once two are
-  passed; keeps misses, passes or fails nothing), `forRound()` (at most two unscored, labelled items in the `p2` round
-  of a1-02, a1-03, a1-05, a1-08 and a1-11, only from passed steps) and `sayable()` (every text it can say). Progress in
+- `js/basics.js` — "Le basi": the alphabet (letter names, spelling names and e-mail addresses), numbers, prices,
+  countries (nationalities, capitals with di + article, continents), days, months and dates, clock and timetable times,
+  made by rule (generators and frozen tables, strict typed-answer check `check`/`checkDigits`/`checkSpelling`, the clock
+  face `face()`), eighteen frozen decks (l1, l2, n1–n5, c1–c4, d1, m1, m2, t1–t4; tools/SCHEMA.md), step rounds of ten,
+  `mixed()` (ten items from the passed steps, once two are passed; keeps misses, passes or fails nothing), `forRound()`
+  (at most two unscored, labelled items in the `p2` round of the units in `UNITS`, only from passed steps; `UNITS` is the
+  one table of unit links, one link per topic: `linksFor()`) and `sayable()` (every text it can say; a letter only by its
+  name, a word to spell only spelled out). Progress in
   `Store.s.basics` (per step: seed, deal mask, misses, best, rounds). Routes `#basics`, `#basics-<topic>`,
   `#basics-<topic>-<n>`, `#basics-mix`; a "Le basi" section on the home screen and links from those units. A round can
   be played without sound ("I can't listen right now", or no voice on the device): it has no listening questions and
@@ -95,7 +98,8 @@ at 11; every marked section must pass. The tutor marks writing and speaking out 
 (`I.fromTwenty`: 11 → 7, 10 → 6). A writing or speaking section without a tutor mark (rated by the learner, left,
 or no tutor) is shown as not marked, takes no part in the pass rule, and the result says so. Results saved before
 this rule (no `v: 2`) are shown out of 20 as old and never count as passed.
-Beside the units, "Le basi" (js/basics.js) has four topics of short steps (numbers, days, months and dates, the time);
+Beside the units, "Le basi" (js/basics.js) has six topics of short steps (the alphabet, numbers, countries, days,
+months and dates, the time);
 a step passes at 80% on the first try, a topic is mastered when all its steps pass, and nothing in it changes a week's
 completion or the weekly check.
 
@@ -121,7 +125,10 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
 - Basics (js/basics.js) Italian is made by rule and its accepted answers were chosen by rule; Claude read them and three
   review rounds checked them, but no native speaker has. Keyboard focus in Basics rounds (the first option takes the
   focus only after a key; Enter held or within 400 ms of a question is ignored) was tried in Chromium only. The recorded Basics audio has not been made or checked yet
-  (rerun the pre-recording: `node tools/voice-list.js` lists its texts). Clock faces are small on phones (the "pick the
+  (rerun the pre-recording: `node tools/voice-list.js` lists its texts). The alphabet and countries topics (2026-12-10)
+  are made by rule from tables Claude wrote (letter names and their variants, the city spelling alphabet, the spelled
+  words, the countries from `tools/content/specs/a1/basics-countries.json` plus i Paesi Bassi); no native speaker has
+  checked them, and their audio (letter names said alone, long spellings) has not been recorded or listened to. Clock faces are small on phones (the "pick the
   clock" options, about 100 px), and on 320 px screens the reference card's rows wrap.
 - Italian content was written by Claude and has not had a native-speaker review.
 - Written formats: only a2-04 has data (12 tasks, 12 true/false, 4 ordering runs), written by Claude in one pass and not

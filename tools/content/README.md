@@ -202,3 +202,87 @@ After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`to
   touched. It refuses a file with another language's slots and translations that are empty, still English, or change
   `**`, `___` or paragraph breaks; slots of an earlier todo.json are skipped with a message. It reloads the pack and
   compares before writing. Never run `tools/.packwork/build.js` for this.
+
+## Whole units: rebuilding a level into a staging file
+
+`tools/content/next.js` (called by `run.js`) builds whole new units from the specifications in
+`tools/content/specs/<level>/` (README.md, targets.json, `<unit>.md`) into a staging file, `content/next/<level>.js`:
+a level module like `content/<level>.js` (`level: "A1"`, `next: true`, units a1-01 to a1-20), **never loaded by
+index.html**. Every step takes `--level a1 --file content/next/a1.js`; others: `--round N` (default 1), `--flow DIR`
+(default `tests/out/content/a1next`), `--specs DIR`, `--originality FILE` (default
+`tests/out/content/originality/a1.json`, read only if present, never put in a packet), `--root DIR`. Any input path
+under `tests/out/dieci` is refused, and a packet that would name a textbook or the surveys is not written.
+
+Each packet is one self-contained markdown file with the agent's instructions at the top, the exact reply path and
+the JSON shape; the agent reads only that file and writes only that reply. Models: **writers Opus**; the two
+**readers** (`r1`, `r2`) and the two **solvers** (`s1`, `s2`) are **Sonnet and Opus**, one each, never the same model
+twice on one packet and never the model that wrote it (when Opus wrote, prefer Sonnet for `r1`/`s1` and a fresh Opus
+context for `r2`/`s2`; a fresh context every run). A reply with a planted item passed is refused whole: run that
+reader or solver again with a fresh agent.
+
+Once for the level, the ledger (headwords):
+
+    node tools/content/run.js ledger prepare --level a1 --file content/next/a1.js
+      # writer (Opus) reads  packets/ledger/writer.r1.md   writes raw/ledger/writer.r1.json
+    node tools/content/run.js ledger import  --level a1 --file content/next/a1.js
+      # reviewer (Sonnet) reads packets/ledger/review.r1.md writes raw/ledger/review.r1.json
+    node tools/content/run.js ledger review  --level a1 --file content/next/a1.js     # -> ledger.json
+    # if ledger.json says fields are short: the same three with --round 2, 3, ...
+
+For each unit, in order (a unit's known words are the earlier units' staged text and ledger words):
+
+    node tools/content/run.js core prepare a1-05 ...          # Opus: packets/core/a1-05.r1.md -> raw/core/a1-05.r1.json
+    node tools/content/run.js core import a1-05 ...           # gate -> core/a1-05.r1.json, log/core-a1-05.r1.json
+    node tools/content/run.js core read-prepare a1-05 ...     # packets/read/{r1,r2}/core-a1-05.r1.md
+      # r1 (Sonnet) and r2 (Opus) -> raw/read/{r1,r2}/core-a1-05.r1.json
+    node tools/content/run.js core read-import a1-05 ...      # -> core/a1-05.state.json (accepted, still needed)
+    # still needed? core prepare/import/read-prepare/read-import a1-05 --round 2 (asks only for what is missing)
+    # words reported as unknown and accepted by the orchestrator: allow/a1-05.json {"words": [...], "why": "..."}
+    node tools/content/run.js core merge a1-05 ...            # into content/next/a1.js, reloaded and compared
+    node tools/content/run.js practice prepare a1-05 ...      # Opus: packets/practice/a1-05.r1.md -> raw/practice/a1-05.r1.json
+    node tools/content/run.js practice import a1-05 ...       # gate -> practice/a1-05.r1.json
+    node tools/content/run.js solve prepare a1-05 ...         # packets/solve/{s1,s2}/a1-05.r1.open.md and .md
+      # each solver: the .open packet first (fresh run), then the main one -> raw/solve/{s1,s2}/a1-05.r1[.open].json
+    node tools/content/run.js solve import a1-05 ...          # -> practice/a1-05.acc.r1.json
+    node tools/content/run.js practice merge a1-05 ...        # appended to the unit; --round 2 for what is short
+    node tools/coverage.js a1 --file content/next/a1.js       # what is still missing (exit 1 while anything is)
+
+Once at the end: `exam prepare | import | read-prepare | read-import | merge` (same pattern; Opus writes, r1/r2
+read). `status` prints per unit which steps are done, counts written / through the gate / kept, and the yield.
+
+What each gate does:
+
+- **ledger import**: the reply is refused whole if a field's count is not what it asked, a headword is already in the
+  level (also with another article) or twice in the reply, a noun lacks its definite article, a verb is not one word in
+  the infinitive, `pos` is missing, or the word is on the refuse list (Le basi: numbers, days, months,
+  basics-countries.json; a field's "(not `x`)"). The review packet adds two planted known-bad words (a placed noun with
+  the wrong article); keeping one refuses the reviewer. Kept and moved words carry today's entry; required words the
+  specification's English.
+- **core import**: refused whole if the vocabulary is not exactly the unit's ledger headwords, two glosses are the same,
+  or a grammar section's `h`, `table` (every cell), `tcols`, `verb`, `pairs`, `beyond` differ from targets.json.
+  Dropped with a reason (log/): a list item (example, phrase) with a word the unit does not know (reported with the
+  word), a sentence of 3+ words already in the course or an earlier staged unit (kept material excepted), a sentence
+  twice, a title equal to one on the originality list, three or more of its names together (the cast excepted), one
+  of its places, a piece of the wrong shape (validate.js `checkPractice`/`checkFormats`, the lengths in targets.json).
+  A text (dialogue, transaction, reading, everyday text, monologue, model) with unknown words is kept and listed; it
+  cannot be merged until those words are in `allow/<unit>.json` or another round replaces it. Known words: the earlier
+  units and this unit's headwords with their inflections (lib.js word check, with the rebuilt level's map of where each
+  ending is taught), the forms in this unit's tables and backticks, function words, the cast's names, Le basi words from
+  the unit that links them, c'è / ci sono from a1-04.
+- **core read-import**: both readers must judge every line (`natural` / `unnatural` / `wrong`) and translation
+  (`faithful` / `not`); each packet has three plants (a sentence with another's English, a wrong sentence and a wrong
+  rule from `traps/read-a1.json`), and a reader who passes one is refused. Anything not natural and faithful for either
+  reader is faulted: a list item is dropped, a text is dropped whole and the other candidate is used (A before B),
+  both faulted puts it on the next round's list, as does a faulted grammar body (rewrite) or model.
+- **practice import**: drills through the gate of the other levels (lib.js `gate`, this level's known words: options,
+  English hints, near copies, reasons); true or false needs its proof (a line index, or 3+ words of the text);
+  questions need verbatim evidence and a reason per wrong option, in Italian with `en` where the unit has `qlang: "it"`;
+  order runs 4-6 lines; tasks through validate.js `checkFormats` and the word check; form fields through `checkPractice`.
+- **solve import**: per solver, every item answered and every plant caught (`traps/next-a1.json`, plus the drill traps
+  of `traps/a1.json`). Kept only if both solvers find the key: drills and questions as in the other levels; true or
+  false the same answer and the same line; order the same order and not ambiguous; match every pair; sort every bin
+  with nothing unsure; transform and form the key or an `also`. A drill with `base` is also solved open (typed, no
+  options): `typed: true` only if both type the key or an `also` and offer no other answer; otherwise it stays a choice
+  drill without `base`.
+- **practice merge**: at most perSection + 4 drills a section and the unit's maximum, true or false 4-8 a text with
+  30-70% true, the targets' numbers of questions and tasks; options shuffled; nothing merged twice (`practice/merged.json`).

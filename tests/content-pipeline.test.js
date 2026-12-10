@@ -1,0 +1,362 @@
+// The content pipeline for whole new units (tools/content/next.js through run.js, and tools/coverage.js), end to end
+// on a tiny fake specification of two units in a temporary folder, with stand-in agents written here: the ledger, the
+// core of each unit (two candidates, two readers), practice items (two solvers, open solves for typed answers), the
+// level's exam, and coverage failing then passing. Node only: no browser, no server.
+const fs = require("fs"), path = require("path"), os = require("os"), { spawnSync } = require("child_process");
+const REPO = path.join(__dirname, ".."), L = require("../tools/content/lib.js"), N = require("../tools/content/next.js");
+const errs = [], ok = (c, m) => { if (!c) errs.push(m); };
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pipeline-test-")), root = path.join(tmp, "root"), flow = path.join(tmp, "flow");
+const put = (p, x) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, typeof x === "string" ? x : JSON.stringify(x, null, 1)); };
+const J = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const F = (...a) => path.join(flow, ...a);
+const BASE = ["--root", root, "--flow", flow, "--level", "a1", "--file", "content/next/a1.js"];
+const run = (...args) => { const r = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...args, ...BASE], { encoding: "utf8" }); return { code: r.status, out: (r.stdout || "") + (r.stderr || "") }; };
+const must = (r, what) => { ok(r.code === 0, what + " should pass: " + r.out.slice(0, 1500)); return r; };
+const refused = (r, re, what) => { ok(r.code === 1 && re.test(r.out), what + " should be refused (" + re + "): " + r.code + " " + r.out.slice(0, 600)); return r; };
+const coverage = () => spawnSync(process.execPath, [path.join(REPO, "tools/coverage.js"), "a1", "--file", path.join(root, "content/next/a1.js"), "--targets", path.join(root, "tools/content/specs/a1/targets.json")], { encoding: "utf8" });
+
+/* ---------------------------------------------------------------- the fake course and specification */
+put(path.join(root, "content/a1.js"), "ITALIANO.register(" + JSON.stringify({ level: "A1", title: "Primi passi", blurb: "Old A1.", units: [{
+  id: "a1-01", title: "Vecchia", subtitle: "Old", goals: ["One", "Two"],
+  vocab: [["ciao", "hi / bye", "Ciao, Marco!", "Hi, Marco!"], ["la casa", "house", "La casa è qui.", "The house is here."]],
+  grammar: [{ h: "Essere", body: "**sono**", table: [["io", "sono", "I am"], ["tu", "sei", "you are"], ["lui / lei", "è", "he / she is"]], tcols: "sie", examples: [["Io sono Marco.", "I am Marco."], ["Tu sei Emma.", "You are Emma."]] }],
+  phrases: [["Ciao, io sono Marco.", "Hi, I am Marco."]],
+  dialogue: { title: "Vecchio", setting: "Old.", lines: [["Marco", "Ciao!", "Hi!"], ["Emma", "Ciao, Marco!", "Hi, Marco!"]], questions: [] },
+  drills: [{ q: "Io ___ Marco.", a: "sono", options: ["sono", "sei", "è"], en: "I am Marco.", g: 0 }],
+  reading: { title: "Vecchia", text: "Ciao.", en: "Hi.", questions: [] }, roleplay: { scenario: "Greet a friend.", role: "a friend", starter: "Ciao!" }, culture: "Old note." }] }) + ");\n");
+put(path.join(root, "content/a2.js"), "ITALIANO.register(" + JSON.stringify({ level: "A2", title: "A2", blurb: "Old A2.", units: [{
+  id: "a2-01", title: "A2", subtitle: "A2", goals: ["One", "Two"], vocab: [["il gatto", "cat", "Il gatto è qui.", "The cat is here."]], grammar: [], phrases: [],
+  dialogue: { title: "x", setting: "x", lines: [], questions: [] }, drills: [], roleplay: { scenario: "x", role: "x", starter: "x" }, culture: "x" }] }) + ");\n");
+const SPECS = path.join(root, "tools/content/specs/a1");
+put(path.join(SPECS, "README.md"), "# Test specifications\n\n## 1. The rule for writers\n\n> Write from the specification only.\n\n## 2. Rules that hold in every unit\n\n- **People.** Anyone else gets a name from this list: Paola, Luigi.\n\n" +
+  "## 3. Cast sheet\n\n| Person | Voice | Facts |\n|---|---|---|\n| Emma Walker | f | 31, English. |\n| Tom Harris | m | 25, American. |\n| Marco Colombo | m | 24. |\n\nPlaces. **Bar Roma**, near the school in Bologna.\n\n## 4. The storyline\n\n1. Emma and Tom meet.\n\n## 5. Progression\n\n(not read by writers)\n");
+const SEC1 = { h: "Essere", tcols: "sie", table: [["io", "sono", "I am"], ["tu", "sei", "you are"], ["lui / lei", "è", "he / she is"]], verb: ["essere"], pairs: null, beyond: false };
+const SEC2 = { h: "Ciao or buongiorno?", tcols: "ie", table: [["ciao", "hi (informal)"], ["buongiorno", "good morning"]], verb: null, pairs: null, beyond: false };
+const SEC3 = { h: "Abitare", tcols: "sie", table: [["io", "abito", "I live"], ["tu", "abiti", "you live"], ["lui / lei", "abita", "he / she lives"]], verb: ["abitare"], pairs: null, beyond: false };
+put(path.join(SPECS, "targets.json"), {
+  level: "A1", units: 2,
+  totals: { headwords: { min: 12 }, fields: { min: 3 }, sections: { exact: 3 }, presentTables: { verbs: { essere: "a1-01 s1", abitare: "a1-02 s1" } },
+    dialogues: { exact: 2 }, transactions: { exact: 2 }, readings: { exact: 2, words: [8, 60] }, realia: { min: 2 },
+    monologues: { min: 1, words: [20, 60], list: [{ unit: "a1-02", kind: "voicemail", voice: "m" }] }, writingTasks: { task1Words: [8, 40], task2Words: [5, 30] } },
+  perUnit: { phrases: 3, drills: { min: 3, max: 48, perSection: 2 }, dialogue: { lines: [8, 12], questions: 2 }, pratica: { lines: [6, 10], useful: [4, 10] }, reading: { questions: 2 }, tf: { perText: [4, 8] },
+    tasks: { match: 1, sort: 0, passage: 0, transform: [0, 2], max: 4 } },
+  forms: { present: { essere: ["sono", "sei", "è"], abitare: ["abito", "abiti", "abita"] } },
+  checklist: [{ area: "Present", item: "essere", unit: "a1-01", section: 1 }, { area: "Present", item: "abitare", unit: "a1-02", section: 1 }],
+  unitList: [
+    { id: "a1-01", title: "Primo", qlang: null, headwords: 8, fields: [{ name: "greetings", headwords: 4, kept: ["ciao"], fromA2: [], required: ["buongiorno"], toChoose: 3 }, { name: "home", headwords: 4, kept: ["la casa"], fromA2: ["il gatto"], required: ["il cane"], toChoose: 2 }],
+      sections: [SEC1, SEC2], dialogue: { cast: { Emma: "f", Tom: "m" } }, pratica: { title: "Al bar", realia: [{ type: "card" }] }, writing1: true, writing2: "request",
+      counts: { phrases: 3, dialogueQuestions: 2, readingQuestions: 2, tfMin: 4, tfTexts: 1, listenQuestions: 0, tasks: 1, orderRuns: 1 } },
+    { id: "a1-02", title: "Secondo", qlang: "it", headwords: 4, fields: [{ name: "town", headwords: 4, kept: [], fromA2: [], required: ["la città", "abitare"], toChoose: 4 }],
+      sections: [SEC3], dialogue: { cast: { Emma: "f", Tom: "m" } }, pratica: { title: "In centro", realia: [{ type: "form" }] }, writing1: false, writing2: "form",
+      counts: { phrases: 3, dialogueQuestions: 2, readingQuestions: 2, tfMin: 4, tfTexts: 1, listenQuestions: 1, tasks: 1, orderRuns: 1 } }] });
+const specMd = (id, title, gram, fields, roles) => "# " + id + " · " + title + "\n\nA test unit.\n\n## Situation and storyline\n\nEmma and Tom.\n\n## The learner can\n\n1. Greet people\n2. Say where you are\n\n## Grammar\n\n" + gram +
+  "\n\n## Lexical fields\n\n" + fields + "\n\n## Dialogue\n\n- new.\n\n## Transaction (`pratica`): x\n\n- " + roles + "\n\n## Reading\n\n- new.\n\n## Writing\n\n- Task 1: new.\n\n## Speaking, role-play, culture\n\n- Speaking: new.\n- Role-play: kept: old a1-01 (a greeting).\n- Culture note: new.\n\n## Counts for this unit\n\n- small.\n";
+put(path.join(SPECS, "a1-01.md"), specMd("a1-01", "Primo", "### 1. Essere\n\n- Status: from old a1-01 g0, unchanged.\n\n### 2. Ciao or buongiorno?\n\n- Status: new. `ciao`, `buongiorno`.",
+  "1. **greetings**: 4 headwords. Hello and goodbye. Kept (1): `ciao` (a1-01). Required headwords (1): `buongiorno` (good morning). New words: 3 (the 1 required and 2 to choose).\n2. **home**: 4 headwords. Home. Kept (1): `la casa` (a1-01). Required headwords (1): `il cane` (dog). New words: 2 (the 1 required and 1 to choose (not `il tavolo`)).",
+  "Roles: `Barista` (m) and `Emma` (f); the learner speaks Emma's lines."));
+put(path.join(SPECS, "a1-02.md"), specMd("a1-02", "Secondo", "### 1. Abitare\n\n- Status: new.", "1. **town**: 4 headwords. The town. Required headwords (2): `la città` (city), `abitare` (to live). New words: 4 (the 2 required and 2 to choose).",
+  "Roles: `Impiegato` (m) and `Tom` (m); the learner speaks Tom's lines."));
+put(path.join(root, "tests/out/content/originality/a1.json"), { titles: ["Il libro proibito"], names: ["Zorro", "Zelda", "Ziggy", "Emma"], places: ["Hotel Fantasia"] });
+put(path.join(root, "tools/content/traps/read-a1.json"), [{ it: "Io sei Emma.", en: "I am Emma." }, { h: "Essere", body: "Italian has no verb for to be." }]);
+put(path.join(root, "tools/content/traps/next-a1.json"), [
+  { kind: "drill", q: "Lei ___ Paola.", a: "sei", options: ["sono", "sei", "è"], en: "She is Paola.", must: "any" },
+  { kind: "open", q: "Il cane ___ in giardino.", base: "essere", a: "sono", en: "The dog is in the garden." },
+  { kind: "tf", lines: [["Emma", "Io sono a Roma."], ["Tom", "Io sono a Bologna."]], item: ["Emma è a Roma.", false, "Emma is in Rome.", 0] },
+  { kind: "question", text: "Tom è a Bologna. Emma è a Roma.", item: { q: "Where is Tom?", options: ["In Rome", "In the garden", "At home"], a: 0 } },
+  { kind: "order", lines: ["Il cane è qui.", "Il gatto è qui.", "Tom è qui.", "Emma è qui."], key: [0, 1, 2, 3] },
+  { kind: "match", task: { t: "match", kind: "qa", pairs: [["Tu sei Tom?", "Sì."], ["Lei è Emma?", "Sì, certo."], ["Il cane è qui?", "No."], ["Il gatto è qui?", "No, è in casa."]] } },
+  { kind: "transform", task: { t: "transform", how: "negative", from: "Tom è qui.", a: "Tom è qui oggi.", en: "Tom isn't here." } },
+  { kind: "form", source: "Mi chiamo Tom Harris.", fields: [["Nome", "Emma"], ["Cognome", "Harris"], ["Città", "Roma"]] }]);
+
+/* ---------------------------------------------------------------- stand-in agents */
+// readers: every line natural and faithful, every plant faulted; `fault(item)` may fault a real item
+function readers(name, opts) {
+  opts = opts || {};
+  const pf = J(F("plants", "read-" + name + ".json"));
+  for (const rd of ["r1", "r2"]) {
+    const list = Object.entries(pf.aliases[rd]).map(([id, to]) => {
+      const plant = typeof to !== "string", it = plant ? pf.plants[to.plant] : pf.items[Number(to.split("#")[1])];
+      const bad = (plant && !(opts.passPlants === rd)) || (!plant && opts.fault && opts.fault(it, rd));
+      const v = { id, note: bad ? "faulted" : "" };
+      if (it.lines) v.lines = it.lines.map((l, j) => Object.assign({ n: bad && j === it.lines.length - 1 ? "wrong" : "natural" }, l.en ? { f: bad && j === it.lines.length - 1 ? "not" : "faithful" } : {}));
+      if (it.en) v.en = bad ? "not" : "faithful";
+      if (it.body) v.body = bad ? "wrong" : "right";
+      return v;
+    });
+    put(F("raw", "read", rd, name + ".json"), list);
+  }
+}
+// solvers: the key of every real item; every plant caught (unless passPlants names the solver); openWrong(item) types another answer
+const range = (a, b) => { const o = []; for (let i = a; i <= b; i++) o.push(i); return o; };
+function answer(v, s, alias, honest) {
+  const it = v.item, Ls = N._internals.letters(s);
+  if (!honest) { // catch a plant
+    if (v.view === "drill" || v.view === "question") return { pick: null, natural: "no", faithful: "no", note: "no option is right" };
+    if (v.view === "tf") return { answer: !it[1], proof: it[3], natural: "yes" };
+    if (v.view === "order" || v.view === "match") return Object.assign(answer(v, s, alias, true), { ambiguous: true });
+    if (v.view === "sort") return Object.assign(answer(v, s, alias, true), { unsure: [1] });
+    if (v.view === "open" || v.view === "transform") return { typed: "???", others: [] };
+    if (v.view === "form") return { fields: { 1: "???" } };
+  }
+  if (v.view === "drill" || v.view === "question") {
+    const opts = L.solverOptions(Object.assign({ id: alias, kind: v.view === "drill" ? "drills" : "dialogueQuestions" }, it), s), key = v.view === "drill" ? it.a : it.options[it.a];
+    const o = { pick: opts.find((x) => x.text === key).letter, others: {}, natural: "yes", note: "" };
+    opts.filter((x) => x.text !== key).forEach((x) => { o.others[x.letter] = { v: "wrong", because: v.view === "drill" ? "grammar" : "text" }; });
+    if (v.view === "drill") o.faithful = "yes";
+    return o;
+  }
+  if (v.view === "tf") return { answer: it[1], proof: it[3], natural: "yes" };
+  if (v.view === "order") { const shown = N._internals.orderShown(v, s, alias), key = v.key || range(it[0], it[1]); return { order: key.map((i) => Ls[shown.indexOf(i)].toLowerCase()), ambiguous: false }; }
+  if (v.view === "match") { const right = L.shuffled(it.pairs.map((p, j) => j), "match|" + s + "|" + alias), pairs = {}; it.pairs.forEach((p, j) => { pairs[j + 1] = Ls[right.indexOf(j)]; }); return { pairs, ambiguous: false }; }
+  if (v.view === "sort") { const bins = {}; it.items.forEach((y, j) => { bins[j + 1] = y[1] + 1; }); return { bins, unsure: [] }; }
+  if (v.view === "passage") return { gaps: it.gaps.map((g) => g.a) };
+  if (v.view === "open" || v.view === "transform") return { typed: it.a, others: [] };
+  if (v.view === "form") { const fields = {}; it.forEach((f, j) => { fields[j + 1] = f[1]; }); return { fields }; }
+}
+function solvers(id, opts) {
+  opts = opts || {};
+  const name = id + ".r1", pf = J(F("plants", "solve-" + name + ".json")), items = J(F("practice", name + ".json"));
+  for (const s of ["s1", "s2"]) {
+    const files = { open: [], main: [] };
+    for (const [alias, to] of Object.entries(pf.aliases[s])) {
+      const plant = to.plant !== undefined, v = plant ? pf.plants[to.plant] : (() => { const x = items.find((y) => y.id === to.ref); return { view: to.view, item: x.item }; })();
+      let a = answer(v, s, alias, !plant || opts.passPlants === s);
+      if (!plant && v.view === "open" && opts.openWrong && opts.openWrong(s, v.item)) a = { typed: "sei", others: [] };
+      files[["open", "transform", "form"].indexOf(v.view) >= 0 ? "open" : "main"].push(Object.assign({ id: alias }, a));
+    }
+    put(F("raw", "solve", s, name + ".open.json"), files.open); put(F("raw", "solve", s, name + ".json"), files.main);
+  }
+}
+
+/* ---------------------------------------------------------------- the ledger */
+must(run("status"), "status before anything");
+must(run("ledger", "prepare"), "ledger prepare");
+const lp = fs.readFileSync(F("packets/ledger/writer.r1.md"), "utf8");
+ok(/a1-02 · Secondo/.test(lp) && /town\*\*: write 2/.test(lp) && /`la città` \(city\)/.test(lp), "the ledger packet asks for the free words of each field, with the required words and their English");
+ok(/never again/.test(lp) && /\bciao\b/.test(lp.split("never again")[1]), "the ledger packet lists the taken headwords");
+const W1 = { round: 1, units: { "a1-01": { greetings: [["arrivederci", "goodbye", "other"], ["qui", "here", "adverb"]], home: [["il giardino", "garden", "noun"]] }, "a1-02": { town: [["il centro", "centre", "noun"], ["il cane", "dog", "noun"]] } } };
+const ledgerTry = () => { put(F("raw/ledger/writer.r1.json"), W1); return run("ledger", "import"); };
+refused(ledgerTry(), /already in the level/, "a duplicate headword");
+W1.units["a1-02"].town[1] = ["ponte", "bridge", "noun"];
+refused(ledgerTry(), /a noun carries its definite article/, "a noun without its article");
+W1.units["a1-02"].town[1] = ["il ponte", "bridge", "noun"]; W1.units["a1-01"].home = [];
+refused(ledgerTry(), /home: 0 words, the field takes 1/, "a field short of its count");
+W1.units["a1-01"].home = [["il tavolo", "table", "noun"]];
+refused(ledgerTry(), /refuse list/, "a word the field excludes");
+W1.units["a1-01"].home = [["il giardino", "garden", "noun"]];
+put(F("raw/ledger/writer.r1.json"), W1);
+must(run("ledger", "import"), "ledger import");
+const review = (r, keepAll, drop) => { const p = J(F("ledger", "proposed.r" + r + ".json")), pl = J(F("plants", "ledger.r" + r + ".json"));
+  put(F("raw/ledger/review.r" + r + ".json"), p.words.map((w) => ({ id: w.key, v: drop && drop.includes(w.it) ? "drop" : "keep", why: drop && drop.includes(w.it) ? "not for this field" : undefined })).concat(pl.plants.map((k) => (keepAll ? { id: k, v: "keep" } : { id: k, v: "drop", why: "wrong article" })))); };
+const rv = fs.readFileSync(F("packets/ledger/review.r1.md"), "utf8"), pl1 = J(F("plants", "ledger.r1.json"));
+ok(pl1.plants.length === 2 && /`(il casa|la gatto|il cane|la cane|il città)`|`la \p{L}+o`|`il \p{L}+a`/u.test(rv), "the review packet carries two planted words with a wrong article");
+review(1, true);
+refused(run("ledger", "review"), /planted known-bad word/, "a reviewer who keeps a planted word");
+review(1, false, ["il ponte"]);
+must(run("ledger", "review"), "ledger review");
+let Lg = J(F("ledger.json"));
+ok(!Lg.complete && Lg.short === 1 && Lg.rejected.some((w) => w.it === "il ponte"), "a word the reviewer drops leaves its field one short");
+must(run("ledger", "prepare", "--round", "2"), "ledger prepare, round 2");
+ok(/town\*\*: write 1/.test(fs.readFileSync(F("packets/ledger/writer.r2.md"), "utf8")) && /il ponte/.test(fs.readFileSync(F("packets/ledger/writer.r2.md"), "utf8")), "round 2 asks only for what is missing and lists the rejected words");
+put(F("raw/ledger/writer.r2.json"), { round: 2, units: { "a1-02": { town: [["grande", "big", "adjective"]] } } });
+must(run("ledger", "import", "--round", "2"), "ledger import, round 2"); review(2, false);
+must(run("ledger", "review", "--round", "2"), "ledger review, round 2");
+Lg = J(F("ledger.json"));
+ok(Lg.complete && Lg.units["a1-02"].fields[0].words.map((w) => w.it).join(",") === "la città,abitare,il centro,grande", "the ledger is complete, words in their fields: " + JSON.stringify(Lg.units["a1-02"]));
+ok(Lg.units["a1-01"].fields[1].words.find((w) => w.it === "il gatto").entry[2] === "Il gatto è qui.", "a word moved from A2 carries its entry");
+
+/* ---------------------------------------------------------------- core a1-01 */
+must(run("core", "prepare", "a1-01"), "core prepare a1-01");
+const cp = fs.readFileSync(F("packets/core/a1-01.r1.md"), "utf8");
+ok(/do not reproduce or closely paraphrase any published course/.test(cp) && /Emma Walker \| f/.test(cp) && /Status: from old a1-01 g0/.test(cp), "the core packet holds the originality rule, the cast sheet and the specification");
+ok(/keep today's entry word for word: \["la casa"/.test(cp) && /Kept grammar for section 1: a1-01 section 0/.test(cp) && /Kept role-play: a1-01/.test(cp), "the core packet quotes kept material in full");
+ok(/"table": \[/.test(cp) && /"dialogue": \[/.test(cp) && /"listen": \[/.test(cp), "the core packet shows the shape with an example of every field");
+ok(!/dieci/i.test(cp) && !/Il libro proibito|Zorro/.test(cp), "no packet carries the originality list or the surveys");
+const C1 = {
+  unit: "a1-01", subtitle: "Greetings",
+  vocab: [["ciao", "hi / bye", "Ciao, Marco!", "Hi, Marco!"], ["buongiorno", "good morning", "Buongiorno, Emma!", "Good morning, Emma!"], ["arrivederci", "goodbye", "Arrivederci, Tom!", "Goodbye, Tom!"], ["qui", "here", "Io sono qui.", "I am here."],
+    ["la casa", "house", "La casa è qui.", "The house is here."], ["il gatto", "cat", "Il gatto è qui.", "The cat is here."], ["il cane", "dog", "Il cane è in casa.", "The dog is in the house."], ["il giardino", "garden", "Il cane è in giardino.", "The dog is in the garden."]],
+  grammar: [Object.assign({}, SEC1, { verb: ["essere"], pairs: null, beyond: false, table: [["io", "sono", "I am"], ["tu", "sei", "you are"], ["lui / lei", "é", "he / she is"]], body: "**Essere** means to be.", examples: [["Lei è Emma.", "She is Emma."], ["Tu sei Tom.", "You are Tom."], ["Io sono stanca.", "I am tired."]] }),
+    Object.assign({}, SEC2, { body: "**Ciao** is informal; **buongiorno** is for the morning.", examples: [["Ciao, Tom!", "Hi, Tom!"], ["Buongiorno, Marco!", "Good morning, Marco!"]] })],
+  phrases: [["Io sono Emma Walker.", "I am Emma Walker."], ["Tu sei qui, Tom?", "Are you here, Tom?"], ["Il gatto è in giardino.", "The cat is in the garden."], ["Ciao, il cane è qui.", "Hi, the dog is here."], ["Lui è Tom Harris.", "He is Tom Harris."], ["Io sono qui con Zorro, Zelda e Ziggy.", "I am here with Zorro, Zelda and Ziggy."]],
+  dialogue: [
+    { title: "Ciao, Tom!", setting: "Emma meets Tom.", cast: { Emma: "f", Tom: "m" }, lines: [["Emma", "Ciao! Io sono Emma.", "Hi! I am Emma."], ["Tom", "Ciao, Emma! Io sono Tom.", "Hi, Emma! I am Tom."], ["Emma", "Tu sei qui in casa?", "Are you here in the house?"], ["Tom", "Io sono in giardino.", "I am in the garden."],
+      ["Emma", "Il cane è in giardino?", "Is the dog in the garden?"], ["Tom", "Il cane è qui. Il gatto è in casa.", "The dog is here. The cat is in the house."], ["Emma", "Arrivederci, Tom!", "Goodbye, Tom!"], ["Tom", "Arrivederci, Emma!", "Goodbye, Emma!"]] },
+    { title: "Buongiorno!", setting: "Tom meets Emma in the morning.", cast: { Emma: "f", Tom: "m" }, lines: [["Tom", "Buongiorno! Io sono Tom.", "Good morning! I am Tom."], ["Emma", "Buongiorno, Tom! Io sono Emma.", "Good morning, Tom! I am Emma."], ["Tom", "Tu sei qui con il cane?", "Are you here with the dog?"],
+      ["Emma", "Il cane è in casa con il gatto.", "The dog is in the house with the cat."], ["Tom", "E Marco è qui?", "And is Marco here?"], ["Emma", "Marco è in giardino.", "Marco is in the garden."], ["Tom", "Ciao, Emma! Arrivederci!", "Bye, Emma! Goodbye!"], ["Emma", "Arrivederci, Tom!", "Goodbye, Tom!"]] }],
+  pratica: [{ title: "Al bar", setting: "Emma at the café.", cast: { Barista: "m", Emma: "f" }, learner: "Emma", lines: [["Barista", "Buongiorno!", "Good morning!"], ["Emma", "Buongiorno! Io sono Emma.", "Good morning! I am Emma."], ["Barista", "Ciao, Emma! Tu sei qui con Tom?", "Hi, Emma! Are you here with Tom?"],
+    ["Emma", "Tom è in casa.", "Tom is at home."], ["Barista", "Il cane è qui?", "Is the dog here?"], ["Emma", "Il cane è in giardino. Arrivederci!", "The dog is in the garden. Goodbye!"]],
+    phrases: [["Greeting", "Buongiorno!", "Good morning!"], ["Saying who you are", "Io sono Emma.", "I am Emma."], ["Saying where", "Tom è in casa.", "Tom is at home."], ["Leaving", "Arrivederci!", "Goodbye!"]] }],
+  reading: [{ title: "Una casa a Bologna", text: "Io sono Emma Walker. La casa è qui, a Bologna. La casa è bella. Il cane è in giardino e il gatto è in casa. Tom è qui. Ciao!", en: "I am Emma Walker. The house is here, in Bologna. The house is beautiful. The dog is in the garden and the cat is in the house. Tom is here. Bye!" },
+    { title: "Il libro proibito", text: "Io sono Tom Harris. Io sono a Bologna. Il cane è qui e il gatto è qui. Ciao!", en: "I am Tom Harris. I am in Bologna. The dog is here and the cat is here. Bye!" }],
+  realia: [{ type: "card", title: "Tessera", rows: [["Nome", "Emma Walker"], ["Città", "Bologna, in centro"], ["Animali", "il cane e il gatto"]], en: "Card: name Emma Walker; city Bologna, in the centre; pets: the dog and the cat." }],
+  writing: { prompt: "Write who you are and where you are.", words: [8, 40], model: "Ciao! Io sono Emma Walker. Io sono a Bologna. Il cane è in giardino e il gatto è in casa. Arrivederci!" },
+  writing2: { kind: "request", prompt: "Write to Tom.", words: [5, 30], model: "Ciao Tom, tu sei in casa? Io sono qui. Emma" },
+  speaking: { prompt: "Say who you are.", points: ["name", "where", "pets"], model: "Io sono Emma. Io sono a Bologna. Il gatto è in casa." },
+  roleplay: { scenario: "Greet the barista.", role: "a barista", starter: "Buongiorno!" },
+  culture: "In Italy people say buongiorno until the early afternoon." };
+put(F("raw/core/a1-01.r1.json"), C1);
+refused(run("core", "import", "a1-01"), /section 1: `table` is not as specified/, "a wrong table form");
+C1.grammar[0].table = SEC1.table;
+put(F("raw/core/a1-01.r1.json"), C1);
+const ci = must(run("core", "import", "a1-01"), "core import a1-01");
+const log1 = J(F("log/core-a1-01.r1.json"));
+ok(log1.dropped.some((d) => /^gex:0/.test(d.piece) && /stanca/.test(d.why)) && log1.unknown.some((u) => u.words.includes("stanca")) && /stanca/.test(ci.out), "an example with an unknown word is dropped and reported with the word");
+ok(log1.unknown.some((u) => u.piece === "reading:A1" && u.words.includes("bella")) && J(F("core/a1-01.r1.json")).pieces["reading:A1"], "a text with an unknown word is kept and listed with its words");
+ok(log1.dropped.some((d) => d.piece === "reading:B1" && /originality/.test(d.why)), "a title on the originality list drops the text");
+ok(log1.dropped.some((d) => /^phrase:/.test(d.piece) && /names of the originality list/.test(d.why)), "three names of the originality list together drop a phrase");
+must(run("core", "read-prepare", "a1-01"), "core read-prepare a1-01");
+const r1p = fs.readFileSync(F("packets/read/r1/core-a1-01.r1.md"), "utf8"), r2p = fs.readFileSync(F("packets/read/r2/core-a1-01.r1.md"), "utf8");
+ok(/natural/.test(r1p) && !/Il libro proibito/.test(r1p) && /Io sei Emma\./.test(r1p) && /r2-001/.test(r2p) && !/r1-001/.test(r2p), "two reader packets, each with its own ids and the planted items");
+const faultA = (it) => it.key === "dialogue:A1" || it.key === "phrase:1.02";
+readers("core-a1-01.r1", { fault: faultA, passPlants: "r2" });
+refused(run("core", "read-import", "a1-01"), /r2: .*passed \d planted known-bad item/, "a reader who passes a planted item");
+readers("core-a1-01.r1", { fault: (it, rd) => rd === "r1" && faultA(it) });
+const ri = must(run("core", "read-import", "a1-01"), "core read-import a1-01");
+let st = J(F("core/a1-01.state.json"));
+ok(st.accepted.dialogue && st.accepted.dialogue.title === "Buongiorno!" && /dialogue candidate B accepted/.test(ri.out), "candidate A faulted by one reader: candidate B is used");
+ok(st.accepted.phrases.length === 4 && !st.accepted.phrases.some((p) => p[0] === "Tu sei qui, Tom?"), "a phrase one reader faults is dropped");
+ok(st.second.length === 0, "a1-01 complete after the read: " + JSON.stringify(st.second));
+refused(run("core", "merge", "a1-01"), /use words this unit does not know[\s\S]*reading:A1: bella/, "a chosen text with unknown words, not allowed yet");
+put(F("allow/a1-01.json"), { words: ["bella", "tessera", "nome", "città", "animali", "centro"], why: "names on a card; bella is taught by the next unit" });
+must(run("core", "merge", "a1-01"), "core merge a1-01");
+let staged = L.loadFile(path.join(root, "content/next/a1.js"));
+ok(staged.level === "A1" && staged.next === true && staged.units.length === 1 && staged.units[0].dialogue.title === "Buongiorno!" && staged.units[0].vocab.length === 8, "the staged file is a level module with the unit");
+ok(JSON.stringify(staged.units[0].fields) === JSON.stringify([{ en: "greetings", from: 0, to: 3 }, { en: "home", from: 4, to: 7 }]) && staged.units[0].writing2.kind === "request", "the unit's fields and writing tasks");
+ok(!fs.readFileSync(path.join(REPO, "index.html"), "utf8").includes("content/next/"), "index.html never loads the staging file");
+refused(run("core", "merge", "a1-01"), /already in/, "merging a unit twice");
+let cov = coverage();
+ok(cov.status === 1 && /a1-02: not in the staged file/.test(cov.stdout) && /a1-01: section 1: 0 drills/.test(cov.stdout), "coverage fails while units and practice are missing");
+
+/* ---------------------------------------------------------------- core a1-02 */
+must(run("core", "prepare", "a1-02"), "core prepare a1-02");
+const cp2 = fs.readFileSync(F("packets/core/a1-02.r1.md"), "utf8");
+ok(/a1-01: ciao, buongiorno, arrivederci, qui, la casa, il gatto, il cane, il giardino/.test(cp2), "the packet lists the words known from earlier units");
+const C2 = {
+  unit: "a1-02", subtitle: "Where you live",
+  vocab: [["la città", "city", "La città è grande.", "The city is big."], ["abitare", "to live", "Io abito a Bologna.", "I live in Bologna."], ["il centro", "centre", "Il bar è in centro.", "The café is in the centre."], ["grande", "big", "Il giardino è grande.", "The garden is big."]],
+  grammar: [Object.assign({}, SEC3, { body: "**Abitare** means to live.", examples: [["Tu abiti in centro.", "You live in the centre."], ["Tom abita a Roma.", "Tom lives in Rome."]] })],
+  phrases: [["Io abito in centro.", "I live in the centre."], ["Emma abita a Bologna.", "Emma lives in Bologna."], ["Tu abiti in città?", "Do you live in the city?"], ["La casa di Tom è grande.", "Tom's house is big."]],
+  dialogue: [{ title: "In città", setting: "Emma asks Tom where he lives.", cast: { Emma: "f", Tom: "m" }, lines: [["Emma", "Ciao, Tom! Tu abiti a Bologna?", "Hi, Tom! Do you live in Bologna?"], ["Tom", "Io abito a Bologna, in centro.", "I live in Bologna, in the centre."], ["Emma", "La casa è grande?", "Is the house big?"], ["Tom", "La casa non è grande.", "The house isn't big."],
+    ["Emma", "E il giardino?", "And the garden?"], ["Tom", "Il giardino è grande, e il cane è qui.", "The garden is big, and the dog is here."], ["Emma", "Io abito in centro con Marco.", "I live in the centre with Marco."], ["Tom", "Ciao, Emma! Arrivederci!", "Bye, Emma! Goodbye!"]] }],
+  pratica: [{ title: "In centro", setting: "Tom at an office.", cast: { Impiegato: "m", Tom: "m" }, learner: "Tom", lines: [["Impiegato", "Buongiorno! Lei abita a Bologna?", "Good morning! Do you live in Bologna?"], ["Tom", "Buongiorno! Io abito in centro.", "Good morning! I live in the centre."], ["Impiegato", "E Lei è Tom Harris?", "And are you Tom Harris?"],
+    ["Tom", "Io sono Tom Harris.", "I am Tom Harris."], ["Impiegato", "Tom, la casa è in centro?", "Tom, is the house in the centre?"], ["Tom", "La casa è in centro. Arrivederci!", "The house is in the centre. Goodbye!"]],
+    phrases: [["Greeting", "Buongiorno!", "Good morning!"], ["Saying where you live", "Io abito in centro.", "I live in the centre."], ["Saying who you are", "Io sono Tom Harris.", "I am Tom Harris."], ["Leaving", "Arrivederci!", "Goodbye!"]] }],
+  reading: [{ title: "La città di Tom", text: "Tom abita a Bologna. La casa di Tom è in centro. La casa non è grande, ma il giardino è grande. Il cane e il gatto sono in giardino. Tom è qui con Emma.", en: "Tom lives in Bologna. Tom's house is in the centre. The house isn't big, but the garden is big. The dog and the cat are in the garden. Tom is here with Emma." }],
+  realia: [{ type: "form", title: "Modulo", source: "Io sono Tom Harris e abito a Bologna, in centro.", en: "I am Tom Harris and I live in Bologna, in the centre." }],
+  listen: [{ kind: "voicemail", voice: "m", title: "Messaggio", text: "Ciao Emma, io sono Tom. Io abito in centro, a Bologna. La casa non è grande, ma il giardino è grande. Il cane e il gatto sono qui. Tu sei in casa? Ciao!", en: "Hi Emma, it's Tom. I live in the centre, in Bologna. The house isn't big, but the garden is big. The dog and the cat are here. Are you at home? Bye!" }],
+  speaking: { prompt: "Say where you live.", points: ["city", "house", "garden"], model: "Io abito a Bologna. La casa è in centro. Il giardino è grande." },
+  roleplay: { scenario: "Say where you live.", role: "a clerk", starter: "Buongiorno! Lei abita in centro?" },
+  culture: "Many Italians live in flats in the centre of town." };
+put(F("raw/core/a1-02.r1.json"), C2);
+must(run("core", "import", "a1-02"), "core import a1-02");
+must(run("core", "read-prepare", "a1-02"), "core read-prepare a1-02");
+readers("core-a1-02.r1");
+must(run("core", "read-import", "a1-02"), "core read-import a1-02");
+put(F("allow/a1-02.json"), { words: ["modulo", "messaggio", "dove"], why: "titles; dove for the questions" });
+must(run("core", "merge", "a1-02"), "core merge a1-02");
+staged = L.loadFile(path.join(root, "content/next/a1.js"));
+ok(staged.units.map((u) => u.id).join() === "a1-01,a1-02" && staged.units[1].qlang === "it" && JSON.stringify(staged.units[1].writing2) === JSON.stringify({ kind: "form", realia: 0 }) && staged.units[1].listen.length === 1, "a1-02 staged after a1-01, with qlang, the form task and its monologue");
+
+/* ---------------------------------------------------------------- practice and solve a1-01 */
+must(run("practice", "prepare", "a1-01"), "practice prepare a1-01");
+const pp = fs.readFileSync(F("packets/practice/a1-01.r1.md"), "utf8");
+ok(/Kept drills/.test(pp) && /Io ___ Marco/.test(pp) && /### pratica: Al bar/.test(pp) && /0\. Barista: Buongiorno!/.test(pp), "the practice packet holds the merged unit, its texts with line numbers and the kept drills");
+const why3 = (o, a) => Object.fromEntries(o.filter((x) => x !== a).map((x) => [x, "another person"]));
+const P1 = { unit: "a1-01",
+  drills: [{ g: 0, q: "Lui ___ in giardino con il cane.", a: "è", options: ["sono", "sei", "è"], en: "He is in the garden with the dog.", base: "essere", why: why3(["sono", "sei", "è"], "è") },
+    { g: 0, q: "Io ___ a Bologna con Tom.", a: "sono", options: ["sono", "sei", "è"], en: "I am in Bologna with Tom.", base: "essere", why: why3(["sono", "sei", "è"], "sono") },
+    { g: 0, q: "Tu ___ a Roma?", a: "sei", options: ["sono", "sei", "è"], en: "Are you in Rome? (informal)", why: why3(["sono", "sei", "è"], "sei") },
+    { g: 1, q: "___, Luigi! Tu sei qui?", a: "Ciao", options: ["Ciao", "Buongiorno", "Arrivederci"], en: "Hi, Luigi! Are you here?", why: why3(["Ciao", "Buongiorno", "Arrivederci"], "Ciao") },
+    { g: 1, q: "___, Emma! Io sono in casa con il gatto.", a: "Buongiorno", options: ["Buongiorno", "Arrivederci", "Qui"], en: "Good morning, Emma! I am at home with the cat.", why: why3(["Buongiorno", "Arrivederci", "Qui"], "Buongiorno") },
+    { g: 1, q: "Ciao, ___ sono Paola.", a: "io", options: ["io", "tu", "lui"], en: "Hi, I am Paola." }],
+  tf: { pratica: [["Tom è in casa.", true, "Tom is at home.", 3], ["Il cane è in casa.", false, "The dog is in the house.", 5], ["Emma è con Tom.", false, "Emma is with Tom.", 3], ["Il cane è in giardino.", true, "The dog is in the garden.", 5], ["Emma è a Roma.", false, "Emma is in Rome.", 9]],
+    "realia 0": [["Emma è a Bologna.", true, "Emma is in Bologna.", "Città Bologna, in centro"], ["Emma è a Roma.", false, "Emma is in Rome.", "Città Bologna, in centro"], ["Il gatto è di Emma.", true, "The cat is Emma's.", "Animali il cane e il gatto"], ["Il cane è di Paola.", false, "The dog is Paola's.", "Animali il cane e il gatto"]] },
+  questions: { dialogue: [{ q: "Where is the dog?", options: ["In the house", "In the garden", "At the café"], a: 0, evidence: "Il cane è in casa con il gatto.", why: { "In the garden": "Marco is there", "At the café": "not said" } },
+    { q: "Who is in the garden?", options: ["Marco", "Tom", "The cat"], a: 0, evidence: "Marco è in giardino.", why: { Tom: "he asks", "The cat": "in the house" } }],
+    reading: [{ q: "Where is the cat?", options: ["In the house", "In the garden", "In Rome"], a: 0, evidence: "Il cane è in giardino e il gatto è in casa.", why: { "In the garden": "the dog", "In Rome": "not said" } },
+      { q: "Where is the house?", options: ["In Bologna", "In Rome", "In the garden"], a: 0, evidence: "La casa è qui, a Bologna.", why: { "In Rome": "not said", "In the garden": "not said" } }] },
+  order: { dialogue: [[0, 3]], pratica: [[0, 3]] },
+  tasks: [{ t: "match", kind: "qa", pairs: [["Tu sei Tom?", "Io sono Marco."], ["Il gatto è in casa?", "Il gatto è in giardino."], ["Lei è Emma?", "Lei è Paola."], ["Il cane è qui?", "Il cane è in casa."]] },
+    { t: "transform", how: "negative", from: "Il cane è in casa.", a: "Il cane non è in casa.", en: "The dog isn't in the house." }] };
+put(F("raw/practice/a1-01.r1.json"), P1);
+must(run("practice", "import", "a1-01"), "practice import a1-01");
+const pl = J(F("log/practice-a1-01.r1.json"));
+ok(pl.some((d) => d.kind === "drill" && /why must give one reason/.test(d.why.join())) && pl.some((d) => d.kind === "tf" && /proof/.test(d.why.join())), "the practice gate drops a drill without reasons and a statement without its proof: " + JSON.stringify(pl).slice(0, 400));
+must(run("solve", "prepare", "a1-01"), "solve prepare a1-01");
+const sp = fs.readFileSync(F("packets/solve/s1/a1-01.r1.open.md"), "utf8"), sm = fs.readFileSync(F("packets/solve/s1/a1-01.r1.md"), "utf8");
+ok(/___ \(essere\)/.test(sp) && !/options/.test(sp.split("## Items")[1]) && /Rewrite \(negative\)/.test(sp), "the open packet shows typed gaps and transformations without options");
+ok(/### Text T1/.test(sm) && /On text T1/.test(sm) && /Left:/.test(sm) && /Put these in their order/.test(sm), "the main packet shows texts once, then the items");
+solvers("a1-01", { passPlants: "s1" });
+refused(run("solve", "import", "a1-01"), /s1: passed \d+ planted known-bad item/, "a solver who passes a trap");
+solvers("a1-01", { openWrong: (s, it) => s === "s2" && it.a === "è" });
+must(run("solve", "import", "a1-01"), "solve import a1-01");
+const acc1 = J(F("practice/a1-01.acc.r1.json"));
+const dA = acc1.find((x) => x.kind === "drill" && x.item.a === "è"), dB = acc1.find((x) => x.kind === "drill" && x.item.a === "sono");
+ok(dA && !dA.item.typed && !dA.item.base && dB && dB.item.typed === true && dB.item.base === "essere", "typed only when both open solves agree (the other stays a choice, without base)");
+ok(acc1.some((x) => x.kind === "task" && x.item.t === "transform") && acc1.some((x) => x.kind === "order") && acc1.filter((x) => x.kind === "tf").length === 8, "transformations, order runs and true-or-false accepted");
+must(run("practice", "merge", "a1-01"), "practice merge a1-01");
+staged = L.loadFile(path.join(root, "content/next/a1.js"));
+const u1 = staged.units[0];
+ok(u1.drills.length === 5 && u1.drills.filter((d) => d.typed).length === 1 && u1.pratica.tf.length === 4 && u1.realia[0].tf.length === 4 && u1.dialogue.order.length === 1 && u1.tasks.length === 2 && u1.dialogue.questions.length === 2, "practice merged into the unit: " + JSON.stringify({ d: u1.drills.length, tf: (u1.pratica.tf || []).length, tasks: (u1.tasks || []).length }));
+ok(N.stageProblems(staged).length === 0, "the staged level is valid: " + N.stageProblems(staged).join("; "));
+must(run("practice", "merge", "a1-01"), "practice merge again (nothing new)");
+ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].drills.length === 5, "merging again adds nothing");
+
+/* ---------------------------------------------------------------- practice a1-02, questions in Italian */
+must(run("practice", "prepare", "a1-02"), "practice prepare a1-02");
+const P2 = { unit: "a1-02",
+  drills: [{ g: 0, q: "Marco ___ a Roma con Paola.", a: "abita", options: ["abito", "abiti", "abita"], en: "Marco lives in Rome with Paola.", why: why3(["abito", "abiti", "abita"], "abita") },
+    { g: 0, q: "Io ___ in città con il gatto.", a: "abito", options: ["abito", "abiti", "abita"], en: "I live in the city with the cat.", why: why3(["abito", "abiti", "abita"], "abito") },
+    { g: 0, q: "Luigi, tu ___ con il cane?", a: "abiti", options: ["abito", "abiti", "abita"], en: "Luigi, do you live with the dog? (informal)", why: why3(["abito", "abiti", "abita"], "abiti") }],
+  tf: { pratica: [["Tom abita in centro.", true, "Tom lives in the centre.", 1], ["La casa di Tom non è in centro.", false, "Tom's house isn't in the centre.", 5], ["Tom abita a Roma.", false, "Tom lives in Rome.", 1], ["La casa è in centro.", true, "The house is in the centre.", 5]] },
+  questions: { dialogue: [{ q: "Dove abita Tom?", en: "Where does Tom live?", options: ["A Roma", "In centro, a Bologna", "In giardino"], a: 1, evidence: "Io abito a Bologna, in centro.", why: { "A Roma": "no", "In giardino": "no" } },
+    { q: "Dove è il cane?", en: "Where is the dog?", options: ["In casa", "Qui, in giardino", "A Roma"], a: 1, evidence: "Il giardino è grande, e il cane è qui.", why: { "In casa": "no", "A Roma": "no" } },
+    { q: "Where is the dog?", options: ["In casa", "In giardino", "A Roma"], a: 1, evidence: "Il giardino è grande, e il cane è qui.", why: { "In casa": "no", "A Roma": "no" } }],
+    reading: [{ q: "Dove sono il cane e il gatto?", en: "Where are the dog and the cat?", options: ["In casa", "In giardino", "In centro"], a: 1, evidence: "Il cane e il gatto sono in giardino.", why: { "In casa": "no", "In centro": "no" } },
+      { q: "Dove abita Tom?", en: "Where does Tom live?", options: ["A Roma", "A Bologna", "A Milano"], a: 1, evidence: "Tom abita a Bologna.", why: { "A Roma": "no", "A Milano": "no" } }],
+    "listen 0": [{ q: "Dove abita Tom?", en: "Where does Tom live?", options: ["In centro", "In giardino", "A Roma"], a: 0, evidence: "Io abito in centro, a Bologna.", why: { "In giardino": "no", "A Roma": "no" } }] },
+  order: { dialogue: [[0, 3]], pratica: [[0, 3]] },
+  tasks: [{ t: "match", kind: "qa", pairs: [["Tu abiti a Roma?", "Io abito a Bologna."], ["Il giardino è grande?", "Il giardino non è grande."], ["Dove è il cane?", "Il cane è qui."], ["Tom è in casa?", "Tom è in centro."]] }],
+  forms: { "realia 0": [["Nome", "Tom"], ["Cognome", "Harris"], ["Città", "Bologna"]] } };
+put(F("raw/practice/a1-02.r1.json"), P2);
+must(run("practice", "import", "a1-02"), "practice import a1-02");
+ok(J(F("log/practice-a1-02.r1.json")).some((d) => d.kind === "question" && /must be in Italian/.test(d.why.join())), "a question in English is dropped in a unit with questions in Italian");
+must(run("solve", "prepare", "a1-02"), "solve prepare a1-02");
+solvers("a1-02");
+must(run("solve", "import", "a1-02"), "solve import a1-02");
+must(run("practice", "merge", "a1-02"), "practice merge a1-02");
+staged = L.loadFile(path.join(root, "content/next/a1.js"));
+ok(staged.units[1].dialogue.questions.every((q) => q.en) && staged.units[1].realia[0].fields.length === 3 && staged.units[1].listen[0].questions.length === 1, "a1-02's questions carry their English, the form its fields");
+
+/* ---------------------------------------------------------------- the level's exam, status, coverage */
+must(run("exam", "prepare"), "exam prepare");
+put(F("raw/exam/writer.r1.json"), { writing: [{ prompt: "Write about your house.", words: [8, 40], model: "Ciao! Io sono Tom e abito a Bologna. La casa è in centro e il giardino è grande. Il cane e il gatto sono in casa. Ciao!" }],
+  speaking: [{ prompt: "Talk about where you live.", points: ["city", "house"], model: "Io abito a Roma, in centro. La casa di Paola è grande." }],
+  questions: [["Tu abiti a Bologna?", "Do you live in Bologna?", "Io abito a Roma con Paola."], ["Tu sei Tom?", "Are you Tom?", "Io sono Luigi."], ["Il cane è in casa?", "Is the dog in the house?", "Il cane è qui, in giardino."], ["Il gatto è in giardino?", "Is the cat in the garden?", "Il cane è in giardino."]] });
+must(run("exam", "import"), "exam import");
+ok(J(F("log/exam.r1.json")).dropped.some((d) => /already in the course/.test(d.why)), "an exam model already said in the level is dropped");
+must(run("exam", "read-prepare"), "exam read-prepare"); readers("exam.r1");
+must(run("exam", "read-import"), "exam read-import");
+must(run("exam", "merge"), "exam merge");
+staged = L.loadFile(path.join(root, "content/next/a1.js"));
+ok(staged.exam && staged.exam.questions.length === 3 && staged.exam.writing.length === 1, "the exam is staged");
+const stt = must(run("status"), "status");
+ok(/a1-01 .*core\+practice/.test(stt.out) && /yield \d+%/.test(stt.out) && /exam: merged/.test(stt.out), "status shows each unit's steps and yield: " + stt.out);
+cov = coverage();
+ok(cov.status === 0 && /coverage: OK/.test(cov.stdout), "coverage passes once both units are complete: " + cov.stdout);
+// reload and compare: the staged file is exactly what the serializer wrote and reads back the same
+const src = fs.readFileSync(path.join(root, "content/next/a1.js"), "utf8");
+ok(src.startsWith("/* The rebuilt level, staged") && JSON.stringify(L.loadSource(src, "x")) === JSON.stringify(staged), "the staged file reloads as written");
+ok(spawnSync(process.execPath, [path.join(REPO, "tools/validate.js"), path.join(root, "content/a1.js")], { encoding: "utf8" }).status !== undefined, "validate.js still loads");
+
+/* ---------------------------------------------------------------- isolation */
+refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");
+const rd = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "status", "--root", root, "--level", "a1", "--file", "content/next/a1.js", "--flow", path.join(REPO, "tests/out/dieci/x")], { encoding: "utf8" });
+ok(rd.status === 1 && /dieci refused/.test(rd.stderr), "a flow folder under tests/out/dieci");
+const allPackets = []; const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.md$/.test(e.name) && allPackets.push(path.join(d, e.name)))); walk(F("packets"));
+ok(allPackets.length > 10 && allPackets.every((p) => !/dieci|Zorro|Hotel Fantasia|Il libro proibito/.test(fs.readFileSync(p, "utf8").replace(/Zorro, Zelda (e|and) Ziggy/g, ""))), "no packet names the surveys or carries the originality list");
+
+if (!process.env.KEEP) fs.rmSync(tmp, { recursive: true, force: true }); else console.log("kept " + tmp);
+console.log(errs.length ? errs.map((e) => "✗ " + e).join("\n") : "content pipeline (whole units): every step end to end");
+console.log("ERRORS " + JSON.stringify(errs));

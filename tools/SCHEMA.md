@@ -307,10 +307,14 @@ Besides drills, vocab and phrases, the rounds make questions from what a unit al
 
 ### Basics ("Le basi", js/basics.js): frozen decks, and what it relies on
 Basics content is not written in `content/`: every item comes from the generators in js/basics.js (`num`, `euro`,
-`clock`, `time24`, `date`, `DAYS`, `MONTHS`). The twelve decks (`DECKS`: n1–n5, d1, m1, m2, t1–t4) map an index to an
-item, and saved progress (`Store.s.basics[step]`: seed, day, cycle mask, misses `m`, best `b`, rounds `n`) points at items
+`clock`, `time24`, `date`, `DAYS`, `MONTHS`) and its frozen tables (`LETTERS`, `SPELL`, `CITY`, `COUNTRIES`,
+`CONTINENTS`; append, never reorder). The eighteen decks (`DECKS`: l1, l2, n1–n5, c1–c4, d1, m1, m2, t1–t4) map an index
+to an item (l1 the 26 letters, said by their names; l2 words to spell, said only spelled out, with the city alphabet for
+plain names; c1 countries with the article; c2 nationalities, index 2 × country + 0 him / 1 her; c3 "di" + article +
+country, said in "Parigi è la capitale della Francia."; c4 continents), and saved progress (`Store.s.basics[step]`: seed, day, cycle mask, misses `m`, best `b`, rounds `n`) points at items
 by that index, so a published deck must never be reordered or changed; add a new step id instead. `tests/basics.test.js`
-holds each deck's size and checksum. Everything Basics can hand to a voice is `Basics.sayable()` (deck texts, the runs of
+holds each deck's size and checksum. A unit's links are the one table `UNITS` in js/basics.js (renumbering the A1 units
+changes that line only). Everything Basics can hand to a voice is `Basics.sayable()` (deck texts or their sentences, the runs of
 days and months, "Oggi è … Domani è …"); `tools/voice-list.js` lists it.
 From js/exercises.js it relies on these item fields (all optional for other items):
 - `nokeys`: a choice without number badges or number keys (digit options); its first option takes the focus instead,

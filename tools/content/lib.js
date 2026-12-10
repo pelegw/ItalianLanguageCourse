@@ -305,7 +305,8 @@ const ARTICLE = /^(il|lo|la|i|gli|le|l|un|uno|una|un')$/;
 // how the check treats existing items as if they were new).
 function lexicon(course, unitId, opts) {
   const known = knownWords(course, unitId, opts), rank = unitRank(course), here = rank.get(unitId);
-  const on = (k) => rank.has(TAUGHT[k]) && rank.get(TAUGHT[k]) <= here;
+  // opts.taught: another map of where each ending is taught (the rebuilt A1 teaches them in other units: tools/content/next.js)
+  const T = (opts && opts.taught) || TAUGHT, on = (k) => rank.has(T[k]) && rank.get(T[k]) <= here;
   // verb lemmas: infinitives of the vocabulary and of the course text (alzarsi counts as alzare)
   const verbs = { are: new Set(), ere: new Set(), ire: new Set() };
   const addVerb = (w) => { const v = verbOf(w); if (v && v.stem.length >= 2) verbs[v.cls].add(v.stem); };
@@ -736,4 +737,4 @@ function checkTraps(list, file) {
 
 module.exports = { LEVELS, Stop, stop, loadSource, loadFile, loadCourse, norm, fill, sentencesOf, ODD, closeOf, elements, listSpan, unitSpan, appendText, replaceText, tagText, sameAs, clone,
   unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
-  langOf, questionLang, sigOf, qaSig, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS };
+  langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS };
