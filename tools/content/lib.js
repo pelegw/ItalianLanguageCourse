@@ -453,7 +453,9 @@ const PROPS = 3; // a run of words may be in this many items of the unit and the
 /* The mechanical gate on one writer batch. It accepts or drops; it never changes an item.
    ctx: { unit, level (module), course, others: Map sigOf -> where (items of other batches and rounds, also those dropped),
    replacing: true for an item that corrects one in place (`replace`): no reasons or evidence are asked for, and the unit
-   and level passed must already leave out the item it replaces }.
+   and level passed must already leave out the item it replaces; optional, for the whole-unit pipeline: near(s, t, it):
+   the near-copy measure (default nearCopy), nearPool(u): the sentences compared (default nearSources(u)), hint(en): the
+   rule on (formal) / (informal) / (plural) in a drill's English (default hintProblem) }.
    Returns { passed: [items with id], dropped: [{ id, kind, item, why }] }; throws Stop on a batch that is not the format. */
 function gate(batch, ctx, round) {
   const u = ctx.unit, problems = [];
@@ -473,12 +475,13 @@ function gate(batch, ctx, round) {
   const oldQs = { dialogueQuestions: new Set(u.dialogue.questions.map((q) => norm(q.q))), readingQuestions: new Set((u.reading ? u.reading.questions : []).map((q) => norm(q.q))) };
   const oldQa = new Set(u.dialogue.questions.concat(u.reading ? u.reading.questions : []).map((q) => "qa:" + norm(q.q) + "|" + norm(q.options[q.a])));
   // near-copies: the unit's sentences, the next unit's drills (they belong to next week), and this batch's earlier items
-  const nearPool = nearSources(u).concat(ctx.next ? ctx.next.drills.map((d, j) => [fill(d.q, d.a), ctx.next.id + " drill " + j + " (next unit)"]) : []), batchSents = [];
+  const near = ctx.near || nearCopy, hint = ctx.hint || hintProblem;
+  const nearPool = (ctx.nearPool ? ctx.nearPool(u) : nearSources(u)).concat(ctx.next ? ctx.next.drills.map((d, j) => [fill(d.q, d.a), ctx.next.id + " drill " + j + " (next unit)"]) : []), batchSents = [];
   const props = new Map(); new Set(nearSources(u).flatMap(([t]) => [...trigrams(t).keys()])).forEach((k) => props.set(k, 1));
-  const nearCheck = (s, drop) => {
-    const hit = nearPool.find(([t]) => nearCopy(s, t));
+  const nearCheck = (s, drop, it) => {
+    const hit = nearPool.find(([t]) => near(s, t, it));
     if (hit) return drop("a near-copy of " + hit[1] + ": " + hit[0] + " (build new sentences from the vocabulary)");
-    const twin = batchSents.find(([t]) => nearCopy(s, t) || nearCopy(t, s));
+    const twin = batchSents.find(([t, , o]) => near(s, t, it) || near(t, s, o));
     if (twin) return drop("a twin of " + twin[1] + " of this batch: " + twin[0]);
     const tg = trigrams(s), over = [...tg.keys()].filter((k) => (props.get(k) || 0) >= PROPS);
     if (over.length) drop("\"" + tg.get(over[0]) + "\" is already in " + PROPS + " items of this unit and batch: overused");
@@ -509,7 +512,7 @@ function gate(batch, ctx, round) {
     if (k === "drills") {
       if (!GAP(it.q)) drop("q must hold exactly one ___ and no other underscore");
       if (!isS(it.a) || !isS(it.en) || /_/.test(it.en)) drop("a and en must be text (en without a gap)");
-      else if (hintProblem(it.en)) drop(hintProblem(it.en));
+      else if (hint(it.en)) drop(hint(it.en));
       if (!Number.isInteger(it.g) || it.g < 0 || it.g >= u.grammar.length) drop("g must be the index of one of the unit's " + u.grammar.length + " grammar sections");
       if (!Array.isArray(it.options) || it.options.length !== 3 || !it.options.every(isS)) drop("options must be 3 pieces of text");
       else {
@@ -528,7 +531,7 @@ function gate(batch, ctx, round) {
           for (const s of [fill(it.q, o), gapSentence ? fill(gapSentence, o) : null]) if (s && all.has(norm(s))) { drop("the wrong option " + JSON.stringify(o) + " makes a sentence the course uses (" + all.get(norm(s)) + "): " + s); break; }
         });
         sig = norm(right);
-        if (!why.length && !ctx.replacing) nearCheck(right, drop);
+        if (!why.length && !ctx.replacing) nearCheck(right, drop, it);
       }
     } else if (k === "phrases") {
       if (!isS(it.it) || !isS(it.en)) drop("it and en must be text");
@@ -566,7 +569,7 @@ function gate(batch, ctx, round) {
     }
     if (why.length) return dropped.push({ id, kind: k, item: it, why });
     mine.set(sig, id); if (qa) mine.set(qa, id);
-    if (k === "drills" || k === "phrases") { const s = k === "drills" ? fill(it.q, it.a) : it.it; batchSents.push([s, id]); trigrams(s).forEach((v, key) => props.set(key, (props.get(key) || 0) + 1)); }
+    if (k === "drills" || k === "phrases") { const s = k === "drills" ? fill(it.q, it.a) : it.it; batchSents.push([s, id, it]); trigrams(s).forEach((v, key) => props.set(key, (props.get(key) || 0) + 1)); }
     // the gate's own fields last: a writer's "id" or "kind" never stands
     passed.push(Object.assign(clone(it), { id, kind: k, newWords: Array.isArray(it.newWords) ? it.newWords : [] }));
   });
@@ -740,4 +743,4 @@ function checkTraps(list, file) {
 
 module.exports = { LEVELS, Stop, stop, loadSource, loadFile, loadCourse, norm, fill, sentencesOf, ODD, closeOf, elements, listSpan, unitSpan, appendText, replaceText, tagText, sameAs, clone,
   unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
-  langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS, tokens };
+  langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, NEAR_STOP, nearWords, nstem, lcsLen, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS, tokens };

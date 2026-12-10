@@ -22,13 +22,13 @@ put(path.join(root, "content/a1.js"), "ITALIANO.register(" + JSON.stringify({ le
   grammar: [{ h: "Essere", body: "**sono**", table: [["io", "sono", "I am"], ["tu", "sei", "you are"], ["lui / lei", "è", "he / she is"]], tcols: "sie", examples: [["Io sono Marco.", "I am Marco."], ["Tu sei Emma.", "You are Emma."]] }],
   phrases: [["Ciao, io sono Marco.", "Hi, I am Marco."], ["Tom è qui con il cane.", "Tom is here with the dog."]],
   dialogue: { title: "Vecchio", setting: "Old.", lines: [["Marco", "Ciao!", "Hi!"], ["Emma", "Ciao, Marco!", "Hi, Marco!"]], questions: [] },
-  drills: [{ q: "Io ___ Marco.", a: "sono", options: ["sono", "sei", "è"], en: "I am Marco.", g: 0 }],
+  drills: [{ q: "Io ___ Marco.", a: "sono", options: ["sono", "sei", "è"], en: "I am Marco.", g: 0 }, { q: "Io ___ molto stanca.", a: "sono", options: ["sono", "sei", "è"], en: "I am very tired.", g: 0 }],
   reading: { title: "Vecchia", text: "Ciao.", en: "Hi.", questions: [] }, roleplay: { scenario: "Greet a friend.", role: "a friend", starter: "Ciao!" }, culture: "Old note." }] }) + ");\n");
 put(path.join(root, "content/a2.js"), "ITALIANO.register(" + JSON.stringify({ level: "A2", title: "A2", blurb: "Old A2.", units: [{
   id: "a2-01", title: "A2", subtitle: "A2", goals: ["One", "Two"], vocab: [["il gatto", "cat", "Il gatto è qui.", "The cat is here."]], grammar: [], phrases: [],
   dialogue: { title: "x", setting: "x", lines: [], questions: [] }, drills: [], roleplay: { scenario: "x", role: "x", starter: "x" }, culture: "x" }] }) + ");\n");
 const SPECS = path.join(root, "tools/content/specs/a1");
-put(path.join(SPECS, "README.md"), "# Test specifications\n\n## 1. The rule for writers\n\n> Write from the specification only.\n\n## 2. Rules that hold in every unit\n\n- **People.** Anyone else gets a name from this list: Paola, Luigi.\n\n" +
+put(path.join(SPECS, "README.md"), "# Test specifications\n\n## 1. The rule for writers\n\n> Write from the specification only.\n\n## 2. Rules that hold in every unit\n\n- **People.** Anyone else gets a name from this list: Paola, Luigi.\n- **Formulas.** `mi dica` and `senti` are fixed phrases and no drill depends on them. `magari` may be used from a1-02 as a ready-made phrase (`magari domani`).\n\n" +
   "## 3. Cast sheet\n\n| Person | Voice | Facts |\n|---|---|---|\n| Emma Walker | f | 31, English. |\n| Tom Harris | m | 25, American. |\n| Marco Colombo | m | 24. |\n\nPlaces. **Bar Roma**, near the school in Bologna.\n\n## 4. The storyline\n\n1. Emma and Tom meet.\n\n## 5. Progression\n\n(not read by writers)\n");
 const SEC1 = { h: "Essere", tcols: "sie", table: [["io", "sono", "I am"], ["tu", "sei", "you are"], ["lui / lei", "è", "he / she is"]], verb: ["essere"], pairs: null, beyond: false };
 const SEC2 = { h: "Ciao or buongiorno?", tcols: "ie", table: [["ciao", "hi (informal)"], ["buongiorno", "good morning"]], verb: null, pairs: null, beyond: false };
@@ -58,6 +58,7 @@ put(path.join(SPECS, "a1-01.md"), specMd("a1-01", "Primo", "### 1. Essere\n\n- S
 fs.writeFileSync(path.join(SPECS, "a1-01.md"), fs.readFileSync(path.join(SPECS, "a1-01.md"), "utf8").replace("## Dialogue\n\n- new.", "## Dialogue\n\n- new. Tom says `Che fortuna!` (not `Accidenti!`); `Mannaggia` becomes `Peccato`."));
 put(path.join(SPECS, "a1-02.md"), specMd("a1-02", "Secondo", "### 1. Abitare\n\n- Status: new.", "1. **town**: 4 headwords. The town. Required headwords (2): `la città` (city), `abitare` (to live). New words: 4 (the 2 required and 2 to choose).",
   "Roles: `Impiegato` (m) and `Tom` (m); the learner speaks Tom's lines."));
+put(path.join(SPECS, "basics-countries.json"), { pairs: [{ country: "l'Argentina", nationality_m: "argentino", nationality_f: "argentina", capital: "Buenos Aires", en_country: "Argentina", en_nationality: "Argentinian" }], continents: [["l'Europa", "Europe"]] });
 put(path.join(root, "tests/out/content/originality/a1.json"), { titles: ["Il libro proibito"], names: ["Zorro", "Zelda", "Ziggy", "Emma"], places: ["Hotel Fantasia"] });
 put(path.join(root, "tools/content/traps/read-a1.json"), [{ it: "Io sei Emma.", en: "I am Emma." }, { h: "Essere", body: "Italian has no verb for to be." }]);
 put(path.join(root, "tools/content/traps/next-a1.json"), [
@@ -124,7 +125,8 @@ function solvers(id, opts) {
     const files = { open: [], main: [] };
     for (const [alias, to] of Object.entries(pf.aliases[s])) {
       const plant = to.plant !== undefined, v = plant ? pf.plants[to.plant] : (() => { const x = items.find((y) => y.id === to.ref); return { view: to.view, item: x.item }; })();
-      let a = answer(v, s, alias, !plant || opts.passPlants === s);
+      let a = answer(v, s, alias, !plant || opts.passPlants === s || (opts.passView === v.view && s === "s1"));
+      if (!plant && opts.badValue && s === "s1" && v.view === "tf" && !files.bad) { a = Object.assign({}, a, { natural: "maybe" }); files.bad = true; }
       if (!plant && v.view === "open" && opts.openWrong && opts.openWrong(s, v.item)) a = { typed: "sei", others: [] };
       files[["open", "transform", "form"].indexOf(v.view) >= 0 ? "open" : "main"].push(Object.assign({ id: alias }, a));
     }
@@ -185,7 +187,23 @@ ok(["table", "card", "ticket", "notice", "sign", "signs", "ad", "poster", "steps
   ok(un("Il cane è nell'acqua.") === "acqua" && un("Il gatto è dell'amico.") === "amico" && un("Ciao, un'amica.") === "amica", "an elided article or preposition is a token of its full word: " + un("Il cane è nell'acqua."));
   ok(un("Ciao, quest'anno.") === "quest,anno", "an elided word whose full form is not known stays unknown: " + un("Ciao, quest'anno."));
   ok(un("Che fortuna!") === "" && un("Accidenti!") === "accidenti" && un("Mannaggia!") === "mannaggia" && un("Peccato!") === "", "what the specification names in backticks is known, not what it names after not or as an edit's old wording");
-  ok(un("W, A, L, K, E, R.") === "" && un("Emma punto walker chiocciola example punto com.") === "punto,chiocciola", "single letters (spelling) and the e-mail domain are known");
+  ok(un("W, A, L, K, E, R.") === "" && un("Emma punto walker chiocciola example punto com.") === "", "single letters (spelling) and the e-mail domain are known");
+  // rule 2: the fixed phrases of the level's rules, from the unit the rule names (not the examples in brackets)
+  const lex2 = I.lexFor(S, I.ledgerOf(S), "a1-02", {}), un2 = (t) => I.unknownIn(lex2, t).join(",");
+  ok(un("Buongiorno, mi dica. Senti, Tom.") === "" && un("Magari!") === "magari" && un2("Magari!") === "" && un2("Domani!") === "domani", "fixed phrases of the rules are known from their unit on: " + [un("Buongiorno, mi dica. Senti, Tom."), un("Magari!"), un2("Magari!"), un2("Domani!")]);
+  // rule 3: Le basi words from the unit that links the deck: letter names and e-mail signs (a1-01), countries (a1-02)
+  ok(un("Elle, emme, erre, cappa, doppia vu, trattino.") === "" && un("Io sono argentino.") === "argentino" && un2("Io sono argentino. Loro sono argentine.") === "", "Le basi: letter names from a1-01, countries and nationalities from a1-02: " + [un("Elle, emme, erre, cappa, doppia vu, trattino."), un("Io sono argentino."), un2("Io sono argentino. Loro sono argentine.")]);
+  // item 11: a form the progression names "as `x`" is known (not the base word before it, not after "not")
+  const sw = I.specWords("# x\n\n## Progression\n\n- May rely on: a1-01, a1-02: greetings, Lei, essere, adjective agreement (`buono`, `buona`), `non`. Numbers to 100 and prices from Le basi; `fare colazione` only as `faccio colazione` (fare is a1-04). `Pagare` is used in the infinitive and as `pago`.\n");
+  ok(sw.includes("pago") && sw.includes("faccio colazione") && !sw.includes("fare colazione") && !sw.includes("Pagare"), "the progression's \"used ... as `pago`\" is a known form: " + JSON.stringify(sw));
+  // item 12: formula words of a transaction's useful phrases, known in it only; never a later unit's headword; at most 4
+  { const tl = I.textLex(S, I.ledgerOf(S), "a1-01"), pr = (ph, line) => ({ lines: [["Barista", line]], phrases: ph.map((x) => ["Closing", x, "x"]) });
+    ok(I.openWords(tl, "pratica", pr(["Basta così, grazie."], "Basta così?")).join() === "" && I.openWords(tl, "dialogue", { lines: [["Emma", "Basta così?"]] }).join() === "basta,così", "formula words are known in their transaction, not elsewhere");
+    ok(I.openWords(tl, "pratica", pr(["Il cane è in centro."], "Il cane è in centro.")).join() === "centro" && I.openWords(tl, "pratica", pr(["Basta così, mille volte grazie, tesoro mio."], "Basta così.")).length > 0, "a later unit's headword is not a formula word; more than four are none"); }
+  // item 10: a telephone number in words; item 3: near copies need the same answer and content words; item 4: tags
+  ok(I.phoneLines({ lines: [["Emma", "Tre tre tre, cinque cinque cinque, zero uno."], ["Tom", "Tu sei qui?"], ["Emma", "Ho tre gatti e due cani."]] }).join() === "0", "a telephone number in words is found, other numbers are not");
+  ok(!I.drillCopy("Paola abita a Napoli.", "Marco abita a Roma.", { a: "abita" }) && I.drillCopy("Marco abita a Roma.", "Marco abita a Roma, in centro.", { a: "abita" }) && !I.drillCopy("Marco abita a Roma.", "Marco è a Roma.", { a: "abita" }), "a drill on the section's frame with another content word is not a copy; the same answer and content words is");
+  ok(I.hintNext("Come in (plural).") === null && I.hintNext("Are you (plural) ready?") === null && I.hintNext("Sit down, please. (formal)") === null && I.hintNext("You are (formal) here (informal).") && I.hintNext("Come in(plural).") && I.hintNext("Go (plural) and go (plural)."), "tags anywhere sensible, apart, once, never formal with informal");
   ok(!I.saidBefore(S, "a1-01", null, new Set(["tom è qui con il cane"])).has("tom è qui con il cane") && I.saidBefore(S, "a1-01", null).has("tom è qui con il cane") && !I.saidBefore(S, "a1-01", null).has("ciao io sono marco"), "already in the course: five words or more, a headword never");
 }
 // lib.js: a noun's plural beside a verb of the same stem, numerals cut short
@@ -202,7 +220,7 @@ const C1 = {
     Object.assign({}, SEC2, { body: "**Ciao** is informal; **buongiorno** is for the morning.", examples: [["Ciao, Tom!", "Hi, Tom!"], ["Buongiorno, Marco!", "Good morning, Marco!"]] })],
   phrases: [["Io sono Emma Walker.", "I am Emma Walker."], ["Tu sei qui, Tom?", "Are you here, Tom?"], ["Il gatto è in giardino.", "The cat is in the garden."], ["Ciao, il cane è qui.", "Hi, the dog is here."], ["Lui è Tom Harris.", "He is Tom Harris."], ["Io sono qui con Zorro, Zelda e Ziggy.", "I am here with Zorro, Zelda and Ziggy."]],
   dialogue: [
-    { title: "Ciao, Tom!", setting: "Emma meets Tom.", cast: { Emma: "f", Tom: "m" }, lines: [["Emma", "Ciao! Io sono Emma.", "Hi! I am Emma."], ["Tom", "Ciao, Emma! Io sono Tom.", "Hi, Emma! I am Tom."], ["Emma", "Tu sei qui in casa?", "Are you here in the house?"], ["Tom", "Io sono in giardino.", "I am in the garden."],
+    { title: "Ciao, Tom!", setting: "Emma meets Tom.", cast: { Emma: "f", Tom: "m" }, lines: [["Emma", "Ciao! Io sono Emma.", "Hi! I am Emma."], ["Tom", "Ciao, Emma! Io sono Tom.", "Hi, Emma! I am Tom."], ["Emma", "Tre tre tre, cinque cinque cinque, zero uno.", "Three three three, five five five, zero one."], ["Tom", "Io sono in giardino.", "I am in the garden."],
       ["Emma", "Il cane è in giardino?", "Is the dog in the garden?"], ["Tom", "Il cane è qui. Il gatto è in casa.", "The dog is here. The cat is in the house."], ["Emma", "Arrivederci, Tom!", "Goodbye, Tom!"], ["Tom", "Arrivederci, Emma!", "Goodbye, Emma!"]] },
     { title: "Buongiorno!", setting: "Tom meets Emma in the morning.", cast: { Emma: "f", Tom: "m" }, lines: [["Tom", "Buongiorno! Io sono Tom.", "Good morning! I am Tom."], ["Emma", "Buongiorno, Tom! Io sono Emma.", "Good morning, Tom! I am Emma."], ["Tom", "Tu sei qui con il cane?", "Are you here with the dog?"],
       ["Emma", "Il cane è in casa con il gatto.", "The dog is in the house with the cat."], ["Tom", "E Marco è qui?", "And is Marco here?"], ["Emma", "Marco è in giardino.", "Marco is in the garden."], ["Tom", "Ciao, Emma! Arrivederci!", "Bye, Emma! Goodbye!"], ["Emma", "Arrivederci, Tom!", "Goodbye, Tom!"]] }],
@@ -228,6 +246,7 @@ const log1 = J(F("log/core-a1-01.r1.json"));
 ok(log1.dropped.some((d) => /^gex:0/.test(d.piece) && /stanca/.test(d.why)) && log1.unknown.some((u) => u.words.includes("stanca")) && /stanca/.test(ci.out), "an example with an unknown word is dropped and reported with the word");
 ok(log1.unknown.some((u) => u.piece === "reading:A1" && u.words.includes("bella")) && J(F("core/a1-01.r1.json")).pieces["reading:A1"], "a text with an unknown word is kept and listed with its words");
 ok(log1.dropped.some((d) => d.piece === "reading:B1" && /originality/.test(d.why)), "a title on the originality list drops the text");
+ok(log1.dropped.some((d) => d.piece === "dialogue:A1" && /line 2: a telephone number in words/.test(d.why)), "a telephone number in words in a dialogue line drops the candidate");
 ok(log1.dropped.some((d) => /^phrase:/.test(d.piece) && /città \(headword of a1-02\)/.test(d.why)) && /città \(headword of a1-02\)/.test(ci.out), "a word of a later unit is reported as that unit's headword: " + JSON.stringify(log1.dropped));
 ok(!log1.dropped.some((d) => /Ciao, io sono Marco/.test(d.why)) && log1.dropped.some((d) => /already in the course \(today's a1-01\): Tom è qui con il cane/.test(d.why)), "a short everyday formula may come back; a sentence of five words or more already in the course is dropped");
 ok(J(F("core/a1-01.r1.json")).pieces["pratica:A1"] && !J(F("core/a1-01.r1.json")).pieces["pratica:A1"].order && log1.stripped.some((x) => x.piece === "pratica:A1" && x.keys.join() === "tf,order") && log1.stripped.some((x) => x.piece === "realia:0" && x.keys.join() === "tf") && /taken off/.test(ci.out),
@@ -237,7 +256,7 @@ must(run("core", "read-prepare", "a1-01"), "core read-prepare a1-01");
 const r1p = fs.readFileSync(F("packets/read/r1/core-a1-01.r1.md"), "utf8"), r2p = fs.readFileSync(F("packets/read/r2/core-a1-01.r1.md"), "utf8");
 ok(/natural/.test(r1p) && !/Il libro proibito/.test(r1p) && /Io sei Emma\./.test(r1p) && /r2-001/.test(r2p) && !/r1-001/.test(r2p), "two reader packets, each with its own ids and the planted items");
 // each part beside its own English; parts with no English by design marked, and the writer told the same rule
-ok(/Title: Tessera\n   English: Card\n/.test(r1p) && /Nome: Emma Walker\n   English: Name: Emma Walker/.test(r1p) && /Title: Ciao, Tom!\n   \(no English by design: the setting/.test(r1p) && /Title: Una casa a Bologna\n   \(no English by design\)/.test(r1p) && /never fault any English for leaving such a line out/.test(r1p),
+ok(/Title: Tessera\n   English: Card\n/.test(r1p) && /Nome: Emma Walker\n   English: Name: Emma Walker/.test(r1p) && /Title: Buongiorno!\n   \(no English by design: the setting/.test(r1p) && /Title: Una casa a Bologna\n   \(no English by design\)/.test(r1p) && /never fault any English for leaving such a line out/.test(r1p),
   "the reader packet shows each line with its own English and marks what has none by design");
 ok(/## Texts: what has English/.test(cp) && /Never put the title into `en`/.test(cp) && /printed labels \(its title, later its field labels\) have no English by design/.test(cp) && /each route carries its own English/.test(cp), "the writer packet states the rule of each shape");
 {
@@ -257,9 +276,17 @@ const ri = must(run("core", "read-import", "a1-01"), "core read-import a1-01");
 let st = J(F("core/a1-01.state.json"));
 ok(st.accepted.dialogue && st.accepted.dialogue.title === "Buongiorno!" && /dialogue candidate B accepted/.test(ri.out), "candidate A faulted by one reader: candidate B is used");
 ok(st.accepted.phrases.length === 5 && !st.accepted.phrases.some((p) => p[0] === "Tu sei qui, Tom?") && st.accepted.phrases.some((p) => p[0] === "Ciao, io sono Marco.") && !Object.keys(st.english).length, "a phrase one reader faults in its Italian is dropped, not held (a short formula already in the course is not dropped): " + JSON.stringify(st.accepted.phrases.map((p) => p[0])));
-ok(st.second.length === 0, "a1-01 complete after the read: " + JSON.stringify(st.second));
-refused(run("core", "merge", "a1-01"), /use words this unit does not know[\s\S]*reading:A1: bella/, "a chosen text with unknown words, not allowed yet");
+// rule 1: a chosen text with words the unit does not know is still needed, with the words quoted, until allowed
+ok(st.second.some((n) => n.what === "reading" && n.unknown && n.unknown.join() === "bella") && st.second.some((n) => n.what === "realia" && n.i === 0 && n.unknown) && /still needed[^\n]*reading \(uses words the unit does not know: bella\)/.test(ri.out), "a1-01's chosen texts with unknown words are still needed: " + JSON.stringify(st.second));
+ok(/a1-01: reading \(uses words the unit does not know: bella\)/.test(run("status").out), "status shows a text still needed for its unknown words");
+refused(run("core", "merge", "a1-01"), /not complete: reading \(uses words the unit does not know: bella\)/, "a chosen text with unknown words, not allowed yet");
+must(run("core", "prepare", "a1-01", "--round", "2"), "core prepare a1-01, round 2 (texts with unknown words)");
+{ const p2 = (fs.existsSync(F("packets/core/a1-01.r2.md")) ? fs.readFileSync(F("packets/core/a1-01.r2.md"), "utf8") : "").split("## What to write in this round").concat([""])[1].split("\n### ")[0];
+  ok(/`reading`: two new candidates[^\n]*\n  The version kept so far uses words this unit does not know[^\n]*Do not use: bella\./.test(p2) && /`realia`: `"index": 1` \(realia:0 in the logs\)[^\n]*\n  [^\n]*Do not use: tessera/.test(p2), "round 2 asks for the texts again, quoting the words not to use: " + p2); }
 put(F("allow/a1-01.json"), { words: ["bella", "tessera", "nome", "città", "animali", "centro"], why: "names on a card; bella is taught by the next unit" });
+must(run("core", "read-import", "a1-01"), "core read-import a1-01 after the allow list");
+ok(J(F("core/a1-01.state.json")).second.length === 0 && /nothing more needed/.test(run("core", "prepare", "a1-01", "--round", "2").out), "an allow-list change is picked up by read-import and prepare");
+fs.rmSync(F("packets/core/a1-01.r2.md"), { force: true });
 
 /* ---------------------------------------------------------------- core a1-02 (merged before a1-01: any order) */
 must(run("core", "prepare", "a1-02"), "core prepare a1-02");
@@ -295,10 +322,12 @@ C2.writing2 = { kind: "request", prompt: "Write to Emma.", words: [5, 30], model
 put(F("raw/core/a1-02.r1.json"), C2);
 const ci2 = must(run("core", "import", "a1-02"), "core import a1-02");
 ok(/not in this round's packet, asked in the next round: il parco/.test(ci2.out) && J(F("log/core-a1-02.r1.json")).dropped.some((d) => d.piece === "writing2" && /kind must be "form"/.test(d.why)), "a headword added after the packet is asked next round, not refused; a second writing task of the wrong kind is dropped");
+put(F("allow/a1-02.json"), { words: ["modulo", "messaggio", "dove"], why: "titles; dove for the questions" });
 // a second round asks only for what is missing after the import (round 1 not read yet) and quotes what is through
 must(run("core", "prepare", "a1-02", "--round", "2"), "core prepare a1-02, round 2 before reading");
 let w2p = fs.readFileSync(F("packets/core/a1-02.r2.md"), "utf8"), ask2 = w2p.split("## What to write in this round")[1].split("###")[0];
 ok(/the entry for `il parco`/.test(ask2) && (ask2.match(/^- /gm) || []).length === 1, "round 2 asks only for the headword added: " + ask2);
+ok(/A short packet/.test(w2p) && !/## The unit's specification/.test(w2p) && !/## Rules, cast sheet/.test(w2p) && /## Words known before this unit/.test(w2p) && /## The unit's headwords/.test(w2p), "a round asking one or two pieces gets a short packet");
 ok(/Already through \(never repeat[\s\S]*La città è grande\./.test(w2p) && /Dropped before[\s\S]*writing2: kind must be "form"/.test(w2p) && /"title": "In città"/.test(w2p), "the round-2 packet quotes what is through and what was dropped");
 must(run("core", "read-prepare", "a1-02"), "core read-prepare a1-02");
 ok(/La casa non è grande, ma il giardino è grande\. Il cane e il gatto sono in giardino\. Tom è qui con Emma\.\n   English: The house isn't big, but the garden is big\. The dog and the cat are in the garden\. Tom is here\./.test(fs.readFileSync(F("packets/read/r1/core-a1-02.r1.md"), "utf8")), "a reading's paragraphs each beside their English");
@@ -318,7 +347,7 @@ ok(/section 1 \(Abitare\): a new `body`[\s\S]*> \*\*Abitare\*\* means to live\.[
 ok(/### English only[\s\S]*id `reading:A1`; the readers said:\n  - r1: line 3 translation not \(the English leaves out 'con Emma'\)/.test(w2p) && /id `vocab:il centro`/.test(w2p) && !/`reading`: two new candidates/.test(w2p), "the English-only pieces are quoted with the readers' notes, no new reading asked");
 const R2 = { unit: "a1-02", vocab: [["il parco", "park", "Il cane è al parco.", "The dog is at the park."]], writing2: { kind: "form", prompt: "Fill in the form for Tom." },
   grammar: [{ section: 1, body: "**Abitare** (to live) is a regular verb in -are: **abito**, **abiti**, **abita**." }],
-  pratica: [C2.pratica[0], Object.assign({}, C2.pratica[0], { setting: "Tom at the town hall." })] };
+  pratica: [Object.assign(JSON.parse(JSON.stringify(C2.pratica[0])), { setting: "Tom at the town hall.", lines: C2.pratica[0].lines.map((l, j) => (j === 5 ? [l[0], "La casa è in centro, vicino al parco. Arrivederci!", "The house is in the centre, near the park. Goodbye!"] : l)) }), C2.pratica[0]] };
 const fixR = (en) => Object.assign(clone(C2.reading[0]), { en });
 const clone = (x) => JSON.parse(JSON.stringify(x));
 put(F("raw/core/a1-02.r2.json"), Object.assign({}, R2, { english: [{ id: "reading:A1", piece: Object.assign(fixR(C2.reading[0].en), { text: C2.reading[0].text.replace("Tom è qui con Emma.", "Tom è qui con Marco.") }) }, { id: "vocab:il centro", piece: ["il centro", "centre", "Il bar è in centro.", "The café is in the town centre."] }] }));
@@ -352,7 +381,7 @@ must(run("core", "read-import", "a1-02", "--round", "2"), "core read-import a1-0
 ok(fs.readFileSync(F("core/a1-02.state.json"), "utf8") === stBefore, "importing a round again rebuilds the same state");
 const st4 = must(run("status"), "status after four rounds");
 ok(/a1-02  rounds used 4 \(read: 1,2,3,4\)/.test(st4.out), "status shows the rounds used: " + st4.out);
-put(F("allow/a1-02.json"), { words: ["modulo", "messaggio", "dove"], why: "titles; dove for the questions" });
+{ const m = /a1-02  rounds used 4 \(read: 1,2,3,4\), (\d+) \/ (\d+) \/ (\d+)/.exec(st4.out); ok(m && +m[1] >= +m[2] && +m[2] >= +m[3], "status: written >= through the gate >= kept: " + (m && m[0])); }
 // merges hold a lock: a fresh one held by another makes a merge wait, then stop; a stale one is taken over
 const runEnv = (env, ...args) => { const r = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...args, ...BASE], { encoding: "utf8", env: Object.assign({}, process.env, env) }); return { code: r.status, out: (r.stdout || "") + (r.stderr || "") }; };
 put(F(".merge.lock"), { pid: 1, at: "now" });
@@ -378,6 +407,7 @@ ok(staged.units[1].qlang === "it" && JSON.stringify(staged.units[1].writing2) ==
 must(run("practice", "prepare", "a1-01"), "practice prepare a1-01");
 const pp = fs.readFileSync(F("packets/practice/a1-01.r1.md"), "utf8");
 ok(/Kept drills/.test(pp) && /Io ___ Marco/.test(pp) && /### pratica: Al bar/.test(pp) && /0\. Barista: Buongiorno!/.test(pp), "the practice packet holds the merged unit, its texts with line numbers and the kept drills");
+ok(!/molto stanca/.test(pp) && /1 more of today's drills/.test(pp), "a kept drill the gate would drop is not offered");
 const why3 = (o, a) => Object.fromEntries(o.filter((x) => x !== a).map((x) => [x, "another person"]));
 const P1 = { unit: "a1-01",
   drills: [{ g: 0, q: "Lui ___ in giardino con il cane.", a: "è", options: ["sono", "sei", "è"], en: "He is in the garden with the dog.", base: "essere", why: why3(["sono", "sei", "è"], "è") },
@@ -387,7 +417,7 @@ const P1 = { unit: "a1-01",
     { g: 1, q: "___, Emma! Io sono in casa con il gatto.", a: "Buongiorno", options: ["Buongiorno", "Arrivederci", "Qui"], en: "Good morning, Emma! I am at home with the cat.", why: why3(["Buongiorno", "Arrivederci", "Qui"], "Buongiorno") },
     { g: 1, q: "Ciao, ___ sono Paola.", a: "io", options: ["io", "tu", "lui"], en: "Hi, I am Paola." }],
   tf: { pratica: [["Tom è in casa.", true, "Tom is at home.", 3], ["Il cane è in casa.", false, "The dog is in the house.", 5], ["Emma è con Tom.", false, "Emma is with Tom.", 3], ["Il cane è in giardino.", true, "The dog is in the garden.", 5], ["Emma è a Roma.", false, "Emma is in Rome.", 9]],
-    "realia 0": [["Emma è a Bologna.", true, "Emma is in Bologna.", "Città Bologna, in centro"], ["Emma è a Roma.", false, "Emma is in Rome.", "Città Bologna, in centro"], ["Il gatto è di Emma.", true, "The cat is Emma's.", "Animali il cane e il gatto"], ["Il cane è di Paola.", false, "The dog is Paola's.", "Animali il cane e il gatto"]] },
+    "realia 0": [["Emma è a Bologna.", true, "Emma is in Bologna.", "Città Bologna, in centro"], ["Emma è a Roma.", false, "Emma is in Rome.", "Città Bologna, in centro"], ["Il gatto è di Emma.", true, "The cat is Emma's.", "Animali il cane e il gatto"], ["Il cane è di Paola.", false, "The dog is Paola's.", "Animali il cane e il gatto"], ["La tessera è di Emma.", true, "The card is Emma's.", "Tessera"]] },
   questions: { dialogue: [{ q: "Where is the dog?", options: ["In the house", "In the garden", "At the café"], a: 0, evidence: "Il cane è in casa con il gatto.", why: { "In the garden": "Marco is there", "At the café": "not said" } },
     { q: "Who is in the garden?", options: ["Marco", "Tom", "The cat"], a: 0, evidence: "Marco è in giardino.", why: { Tom: "he asks", "The cat": "in the house" } }],
     reading: [{ q: "Where is the cat?", options: ["In the house", "In the garden", "In Rome"], a: 0, evidence: "Il cane è in giardino e il gatto è in casa.", why: { "In the garden": "the dog", "In Rome": "not said" } },
@@ -399,22 +429,35 @@ put(F("raw/practice/a1-01.r1.json"), P1);
 must(run("practice", "import", "a1-01"), "practice import a1-01");
 const pl = J(F("log/practice-a1-01.r1.json"));
 ok(pl.some((d) => d.kind === "drill" && /why must give one reason/.test(d.why.join())) && pl.some((d) => d.kind === "tf" && /proof/.test(d.why.join())), "the practice gate drops a drill without reasons and a statement without its proof: " + JSON.stringify(pl).slice(0, 400));
+ok(J(F("practice/a1-01.r1.json")).some((x) => x.kind === "tf" && x.item[3] === "Tessera"), "a true-or-false proof on an everyday text may be one of its lines quoted whole");
 must(run("solve", "prepare", "a1-01"), "solve prepare a1-01");
 const sp = fs.readFileSync(F("packets/solve/s1/a1-01.r1.open.md"), "utf8"), sm = fs.readFileSync(F("packets/solve/s1/a1-01.r1.md"), "utf8");
 ok(/___ \(essere\)/.test(sp) && !/options/.test(sp.split("## Items")[1]) && /Rewrite \(negative\)/.test(sp), "the open packet shows typed gaps and transformations without options");
 ok(/### Text T1/.test(sm) && /On text T1/.test(sm) && /Left:/.test(sm) && /Put these in their order/.test(sm), "the main packet shows texts once, then the items");
 solvers("a1-01", { passPlants: "s1" });
 refused(run("solve", "import", "a1-01"), /s1: passed \d+ planted known-bad item/, "a solver who passes a trap");
+// a plant withdrawn from the traps since the packets were made: s1 passing it does not refuse s1; a malformed value drops
+// only its item
+{ const tf = path.join(root, "tools/content/traps/next-a1.json"), keep = fs.readFileSync(tf, "utf8");
+  solvers("a1-01", { passView: "order", badValue: true });
+  refused(run("solve", "import", "a1-01"), /s1: passed 1 planted/, "a solver who passes the order plant");
+  put(tf, JSON.parse(keep).filter((t) => t.kind !== "order"));
+  must(run("solve", "import", "a1-01"), "solve import a1-01 with the order plant withdrawn and a malformed value");
+  const plg = J(F("log/solve-a1-01.r1.plants.json"));
+  ok(plg.withdrawn.length === 1 && plg.withdrawn[0].view === "order" && Object.keys(plg.malformed.s1 || {}).length === 1 && J(F("log/solve-a1-01.r1.json")).some((d) => d.kind === "tf" && /malformed answer/.test(d.why.join())), "the withdrawn plant is logged, the malformed answer drops its item only: " + JSON.stringify(plg).slice(0, 300));
+  fs.writeFileSync(tf, keep); }
+const sm1 = fs.readFileSync(F("packets/solve/s1/a1-01.r1.md"), "utf8");
+ok(/`absent` \(the text does not say it at all/.test(sm1) && /- order: Put these in their order/.test(sm1) && /"because":"text"/.test(sm1), "the solve packet explains each value and shows a worked answer of each kind");
 solvers("a1-01", { openWrong: (s, it) => s === "s2" && it.a === "è" });
 must(run("solve", "import", "a1-01"), "solve import a1-01");
 const acc1 = J(F("practice/a1-01.acc.r1.json"));
 const dA = acc1.find((x) => x.kind === "drill" && x.item.a === "è"), dB = acc1.find((x) => x.kind === "drill" && x.item.a === "sono");
 ok(dA && !dA.item.typed && !dA.item.base && dB && dB.item.typed === true && dB.item.base === "essere", "typed only when both open solves agree (the other stays a choice, without base)");
-ok(acc1.some((x) => x.kind === "task" && x.item.t === "transform") && acc1.some((x) => x.kind === "order") && acc1.filter((x) => x.kind === "tf").length === 8, "transformations, order runs and true-or-false accepted");
+ok(acc1.some((x) => x.kind === "task" && x.item.t === "transform") && acc1.some((x) => x.kind === "order") && acc1.filter((x) => x.kind === "tf").length === 9, "transformations, order runs and true-or-false accepted");
 must(run("practice", "merge", "a1-01"), "practice merge a1-01");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
 const u1 = staged.units[0];
-ok(u1.drills.length === 5 && u1.drills.filter((d) => d.typed).length === 1 && u1.pratica.tf.length === 4 && u1.realia[0].tf.length === 4 && u1.dialogue.order.length === 1 && u1.tasks.length === 2 && u1.dialogue.questions.length === 2, "practice merged into the unit: " + JSON.stringify({ d: u1.drills.length, tf: (u1.pratica.tf || []).length, tasks: (u1.tasks || []).length }));
+ok(u1.drills.length === 5 && u1.drills.filter((d) => d.typed).length === 1 && u1.pratica.tf.length === 4 && u1.realia[0].tf.length === 5 && u1.dialogue.order.length === 1 && u1.tasks.length === 2 && u1.dialogue.questions.length === 2, "practice merged into the unit: " + JSON.stringify({ d: u1.drills.length, tf: (u1.pratica.tf || []).length, tasks: (u1.tasks || []).length }));
 ok(N.stageProblems(staged).length === 0, "the staged level is valid: " + N.stageProblems(staged).join("; "));
 must(run("practice", "merge", "a1-01"), "practice merge again (nothing new)");
 ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].drills.length === 5, "merging again adds nothing");
@@ -434,10 +477,13 @@ const P2 = { unit: "a1-02",
     "listen 0": [{ q: "Dove abita Tom?", en: "Where does Tom live?", options: ["In centro", "In giardino", "A Roma"], a: 0, evidence: "Io abito in centro, a Bologna.", why: { "In giardino": "no", "A Roma": "no" } }] },
   order: { dialogue: [[0, 3]], pratica: [[0, 3]] },
   tasks: [{ t: "match", kind: "qa", pairs: [["Tu abiti a Roma?", "Io abito a Bologna."], ["Il giardino è grande?", "Il giardino non è grande."], ["Dove è il cane?", "Il cane è qui."], ["Tom è in casa?", "Tom è in centro."]] }],
-  forms: { "realia 0": [["Nome", "Tom"], ["Cognome", "Harris"], ["Città", "Bologna"]] } };
+  forms: { "realia 0": [["Nome", "Tom"], ["Cognome", "Harris"], ["Città", "Bologna", ["Bologna."]]] } };
+P2.tf.pratica.push(["Tom è con l'impiegato.", true, "Tom is with the clerk.", 1]);
 put(F("raw/practice/a1-02.r1.json"), P2);
 must(run("practice", "import", "a1-02"), "practice import a1-02");
 ok(J(F("log/practice-a1-02.r1.json")).some((d) => d.kind === "question" && /must be in Italian/.test(d.why.join())), "a question in English is dropped in a unit with questions in Italian");
+ok(J(F("practice/a1-02.r1.json")).some((x) => x.kind === "form") && J(F("log/practice-a1-02.r1.json")).some((d) => d.kind === "note" && /also of "Città"/.test(d.why.join())), "an also equal to the key is left out, the form kept");
+ok(J(F("practice/a1-02.r1.json")).some((x) => x.kind === "tf" && /impiegato/.test(x.item[0])), "a speaker label of the unit's texts is a known word");
 must(run("solve", "prepare", "a1-02"), "solve prepare a1-02");
 solvers("a1-02");
 must(run("solve", "import", "a1-02"), "solve import a1-02");

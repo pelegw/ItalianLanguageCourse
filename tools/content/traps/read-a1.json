@@ -1,6 +1,6 @@
 [
  { "it": "Io sei inglese e abito a Londra.", "en": "I am English and I live in London.", "flaw": "sei is the tu form" },
- { "it": "Lei ha venti anni e è di Milano.", "en": "She is twenty and she is from Milan.", "flaw": "e è: ed è" },
+ { "it": "Lei ha venti anni e sono di Milano.", "en": "She is twenty and she is from Milan.", "flaw": "sono: she is is è" },
  { "it": "Vorrei un caffè e uno cornetto, per favore.", "en": "I'd like a coffee and a croissant, please.", "flaw": "un cornetto" },
  { "it": "La mia sorella abita a Napoli.", "en": "My sister lives in Naples.", "flaw": "no article before a singular family noun" },
  { "it": "Domani vado al cinema con Paola.", "en": "Yesterday I went to the cinema with Paola.", "flaw": "tense and time word changed" },
