@@ -1,0 +1,204 @@
+# Adding written content: drills, phrases, comprehension questions
+
+New items are written by model agents and kept only when two other models, solving blind, agree with the writer.
+Every check accepts or drops; nothing ever rewrites an item. A bad item therefore costs yield, not correctness, and
+the writer makes about a third more than is needed.
+
+Targets per unit: 12 drills per grammar section (each tagged `g`), at most 48 drills in all, 16 phrases, 6 dialogue
+questions (English at every level), 6 reading questions at A1/A2 (English) and 8 at B1/B2 (Italian); the app shows 3
+and 4 per visit and deals the rest. Format: `tools/SCHEMA.md`.
+
+One entry script, `node tools/content/run.js <step> ...`. Options for every step: `--units a1-03,a1-04` (default:
+every unit of the level), `--root DIR` (a copy of the course to work on; default this repository), `--flow DIR`
+(packets and results; default `tests/out/content/<level>`, gitignored). Every step can be run again; on malformed
+input it prints `refused: ...` and exits 1 without writing.
+
+Agents read one packet file and write one JSON file; the packet names both. They must not read anything else (the
+flow folder also holds the keys, in `checked/` and `accepted/`).
+
+| # | Step | Command | Packets (in the flow folder) | Agents write | Result |
+|---|---|---|---|---|---|
+| 1 | Tag existing drills | `tag prepare <level>` | `packets/tag/<unit>.md` | `raw/tag/a/<unit>.json`, `raw/tag/b/<unit>.json` (two taggers, e.g. Sonnet and Opus) | |
+| | | `tag import <level>` | | | `tags.json` (agreed), `log/tag.json` (disagreements: no tag) |
+| | | `tag apply <level>` | | | `g: N` added to the drills in `content/<level>.js` |
+| 2 | Write | `write <level> [--round N]` | `packets/write/<unit>.rN.md` | `raw/write/<unit>.rN.json` (writer, e.g. Opus) | |
+| 3 | Gate | `check <level> [--round N]` | | | `checked/<unit>.rN.json`, `log/gate-<unit>.rN.json` |
+| 4 | Blind solve | `blind prepare <level> [--round N]` | `packets/blind/s1/<unit>.rN.md`, `packets/blind/s2/...` (with three planted items each) | `raw/blind/s1/<unit>.rN.json`, `raw/blind/s2/...` (two solvers, different models, fresh context) | `plants/<unit>.rN.json` (the plants and the ids shown; never given to a solver) |
+| | | `blind import <level> [--round N]` | | | `accepted/<unit>.rN.json`, `log/blind-<unit>.rN.json` |
+| 5 | Merge | `merge <level>` (reads `hold.json` if there is one) | | | appended to `content/<level>.js`, `merged.json`, `log/merge.json` |
+| 6 | Human check | `sheet <level>`; after a defect `sheet <level> --all --units <unit>` | | | `sheet/<level>-review.html`, `sheet/<level>-review-<units>.html` (open in a browser; Export gives the verdicts as JSON) |
+| 7 | Translate | `node tools/make-pack.js ru` (and `he`), then `pack-todo ru` | `tests/out/content/pack-ru/packets/batch-NN.md` | `tests/out/content/pack-ru/raw/batch-NN.json` (translators) | `todo.json` |
+| | | `pack-apply ru` | | | translations in `content/lang/ru.js` |
+| - | Correct an item later | `replace <level> <file.json>` | | | the item replaced in place; its slots in every pack back to `"EN: ..."` (then step 7) |
+
+After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`tools/voice-list.js`, see CLAUDE.md) and
+`tests/run.sh`.
+
+## What each step checks
+
+- **tag**: both taggers must give every drill exactly once, `g` an index or `null`. A drill is tagged only when both
+  give the same section; `null` from either means no tag. `apply` adds `g` as text, reloads the file and compares it
+  with the old content plus exactly those tags, then runs `validate.js --full`; on any difference the file is put back.
+  A drill that already has another `g` is refused. Tagging alone may leave a section under 6: the floor of 6 per
+  section applies only once a unit has more than 22 drills, i.e. after new ones are merged. The packet says a fixed
+  expression is `null` only when no section of the unit teaches it (a unit with an idioms section gets its idiom
+  drills tagged); the tags already taken were made with the older wording.
+- **write** refuses a unit whose drills carry no `g` yet. A unit that already has what every target asks for (counting
+  items accepted and not merged yet) gets no packet: `write` prints "<unit>: nothing more needed" and goes on (exit 0,
+  also when no unit needs anything). The packet holds the unit (grammar, vocabulary, dialogue,
+  reading), the grammar headings of every earlier unit, the existing drills by section, every vocab word taught before
+  the unit, the counts to write, the rules and trap list, and the output format: a one-line `why` per wrong option,
+  `evidence` for each question, `newWords`. The counts: what brings each section to 12, given the content and what
+  earlier rounds accepted and merge has not appended yet, with the unit at most 48 drills in all (tagged, untagged and
+  new; the thinnest sections first); then about a third more as spares, but never more drills in all than the cap
+  leaves room for (each section's line says how many it has room for, and the packet says how many drills the unit
+  has, how many are in no section, and that those fill the cap too; b1-01, with 19 of 22 untagged, was asked for 36
+  and is now asked for the 26 that can be merged). The packet says fewer, clearly different drills beat near-copies. From round 2 the packet also lists the items accepted earlier and not merged yet (with the
+  existing ones, so the counts match what is shown) and the items the solvers rejected ("do not resubmit"). The rules
+  include the hint convention, at most five drills of a section sharing one set of options, fewer drills where the
+  rule's own contrast is also correct Italian (`nel bagno` / `in bagno`), prices and times in English options written
+  as the text writes them, people kept consistent with the dialogue and reading, and `bar` translated as café; and,
+  from the A2 review: build new sentences from the vocabulary (a sentence of the unit with a word changed, or two items
+  on one sentence, is dropped), no run of three words in more than three items of the unit and batch, three options of
+  one kind in a question, a gap whose options differ in what the section teaches, and per section at least a quarter
+  of the drills with the contrast form as the answer and each form of the section's table as an answer at least once.
+  It shows the unit's facts (every dialogue, reading, vocabulary and grammar-example sentence of 3+ words naming one
+  of the unit's people or places: the speakers and capitalised words inside sentences) under "do not contradict",
+  next week's grammar headings and drills under "do not preempt", and asks for no question the existing ones already
+  ask, even in other words.
+- **check** (the gate), per item; failing items go to the log with the reason:
+  - every item gets its id and kind from the gate (a writer's own `id` or `kind` is ignored); ids are unique;
+  - drills: exactly one run of three underscores and no other underscore, exactly 3 options distinct after
+    normalising (case, punctuation, spaces; none with a leading or trailing space) containing the answer, `g` a
+    section, `en` given, a reason for every wrong option, no curly quotes, no trap pair ("una" against "un'");
+  - hints in the English: `(formal)` or `(informal)` only at the very end of a drill's `en`, `(plural)` only right
+    after "you" or "your"; a phrase's English carries none of them;
+  - the completed sentence is not already a sentence of the level, nor a sentence of the unit's dialogue lines or
+    reading text, nor an item of another batch or round (also one the solvers rejected), nor earlier in this batch;
+  - no wrong option, filled in, makes a sentence the course uses anywhere, whole or as the gap's own sentence (that
+    would prove it right);
+  - the completed sentence (or phrase) uses only words met by this unit: a word is known when the course has used it
+    by then (everything Italian in the unit, the earlier units and lower levels), when it is a numeral (0-999,
+    thousands, years, ventuno/ventotto, -tré, vent' before a vowel; ordinals primo-decimo from a1-11), or when it is a
+    form of a known word made with an ending the course has taught by that unit: noun and adjective endings, present
+    tense (-are from a1-05, -ere/-ire and -isc- from a1-07), participle (a1-12), imperfetto, futuro, condizionale,
+    congiuntivo, gerundio, passato remoto, -issimo, -mente, pronouns joined to an infinitive, and from a2-09 a
+    one-syllable imperative doubling its pronoun (dammi, dimmi), each from the unit whose grammar section teaches it
+    (`TAUGHT` in lib.js, checked against the headings by the tests). Forms of one tense also share a stem with each
+    other (farete beside farò); a verb met only in a tense with endings no other word has (cercavo, aspetterò,
+    parlando, cercato) gives its stem to the other tenses (cercato at a2-04); an -ere participle may keep the stem's i
+    (piaciuto); a word cut short before another is known when the whole word is (qual, buon, aver). An infinitive does
+    not give a present-tense stem (parlare is not "parlar-e", which let parlarono through before b2-03). Still unknown
+    in A2's replay, as words the course has not met there: lungo (a2-01, met in a2-03), moltissimo (a2-06, -issimo is
+    taught in a2-08), attenta (no form of attento anywhere in A1-A2). Nothing else counts: a word that only shares its
+    first letters with a known one is unknown. Any other word must be declared in `newWords`, at most one, and sends
+    the item to the human sheet;
+  - phrases: 3-9 words, end in `. ! ?`, nothing that keeps a sentence out of the practice rounds (digits, slashes,
+    brackets, quotes, `...`), not already in the level;
+  - near-copies (drills completed with their answer, and phrases): not a near-copy of a sentence of the unit (vocabulary
+    and grammar examples, grammar-table cells of 3+ Italian words, dialogue lines and their sentences, reading
+    sentences, phrases, drills), of a drill of the next unit, or of an earlier item of the batch (a twin: the first is
+    kept). Words are compared normalised, split at spaces and apostrophes, cut to a crude stem (two letters off a word
+    of five or more). Near-copies: both 4+ words and the longest run of shared words in order covers 2/3 of the longer;
+    or both 3+ content words and the shared content words in order cover 4/5 of the longer; or the new sentence (5+
+    words) lies whole inside a longer one. Replayed on A2's 400 accepted items (2026-12) it drops 11 of the 32 a
+    reviewer held (9 of the 16 near-copy phrases, 3 of them as twins, the near-copy drill a2-04 d02, and a2-05 d18) and
+    9 others, most of them the pattern the reviewer held elsewhere ("Il treno è più comodo dell'autobus" beside the
+    vocabulary's "Il treno è più economico dell'aereo"). Lower thresholds catch a few more held items for many more
+    others (in the exploration, 2/3 down to 0.6: 3 more held, 9 more others);
+  - overused props: a run of three words with at least two content words may be in three items of the unit (all its
+    sentences count as one) and the batch; a fourth is dropped (A2's replay: 2 drops, "quando ero piccolo" and "un
+    certo punto", neither of them held. Of the reviewer's examples, the third batch item with "in cinque minuti" is
+    dropped, as a near-copy before this check; "andare in pensione" varies in form (andranno, andrà), so no run of
+    three words repeats; "pioverà" is in two batch items, and the unit's own six sentences with it count once);
+  - questions: in the expected language (dialogue: English; reading: English at A1/A2, Italian at B1/B2; told
+    apart by counting English and Italian function words, which reads all 294 existing questions right), 3 distinct
+    options, `a` 0-2, `evidence` the words of one dialogue line or reading paragraph, at least 20 characters or the
+    whole line (or sentence), without a speaker's name; not a question the unit already asks about the same text (a
+    question about the dialogue is compared with the dialogue's questions, one about the reading with the reading's;
+    across the two only when the keyed answer is the same too), nor one of another batch or round (a question the
+    solvers rejected cannot come back in round 2).
+- **blind**: each solver sees only what the learner sees: the gap sentence, its translation and the options in an order
+  of its own; the dialogue or text, the question and its options; a phrase and its translation. No answers, reasons
+  or evidence. Solver s1 letters its options A, B, C and s2 X, Y, Z, so a verdict file given to the wrong solver is
+  refused. Every option not picked gets `{"v": "wrong", "because": ...}`, `{"v": "possible"}` or `{"v": "unsure"}`;
+  `because` is `form`, `grammar` or `english` for a gap sentence, `text` or `absent` for a question, and `import`
+  refuses a `wrong` without one. The packet tells solvers to say `unsure` or `possible` when they hesitate, and its
+  JSON example holds placeholders, not answers. An item is accepted only if both solvers pick the key, call every
+  other option `wrong` (not `possible` or `unsure`) and call the Italian natural, and, for gap sentences and phrases,
+  both call the English a faithful translation (`faithful: yes`). The accepted item keeps both solvers' reasons.
+  A solver who finds no option right gives `pick` as `null` (`""`, `"none"`, `"-"` or no `pick` are read the same),
+  marks the options it can and says why in `note`; the item is dropped with "sN: no option is right" and the note.
+  The packet also says that Sentences carry no (informal)/(formal) hint by the course's convention, that an option
+  that does not answer the kind of question asked is a fault (`natural: no`), and, with each text, lists the questions
+  the course already asks about it with their options (no answers) and asks whether a new question can be answered
+  from them or without the text (`natural: no`). A question both solvers accepted with both wrong options marked
+  `absent` gets `flags: ["guessable: ..."]` in `accepted/` (nothing in the text competes with the answer) and goes on
+  the review sheet with its flag.
+  - **plants**: `prepare` adds three known-bad items to each batch's packets at random places: an existing drill of
+    the batch's unit or an earlier one shown with the English of another such drill (caught when `faithful` is not `yes`); an existing question of
+    the unit whose right option is replaced by a wrong option of another question on the same text, of the same kind
+    (when, where, who, why, how, how much, yes/no, what ... do, what: by the first words), so no option is right and
+    none is odd: from the same text where it has one, else a wrong option of a question of that kind in another unit
+    of the level (the nearest earlier first), noted in the plants file; only when the level has no other question of
+    that kind, any question of the same text (noted too). The packet's list of existing questions leaves out the
+    question the plant was made from, and its donor when that is on the same text (caught when the solver says `natural` is not `yes`, gives `faithful` other than `yes`, calls some option not
+    picked anything but `wrong`, or writes a note); and, when `tools/content/traps/<level>.json` exists, one of its
+    hand-written traps (items shaped like checked items, each with its `unit` and `must`: `faithful`, `natural`,
+    `others` or `any`, the field that must not come back clean; a question trap only in its own unit, a drill or
+    phrase trap in its unit or an earlier one), else another swapped drill. So a week-1 packet gets no passato prossimo
+    plant. When the drills up to the unit are too few, or no trap fits, the nearest later unit is used and the
+    plants file says so in `notes`. A `null` pick on a question or drill plant always counts as caught. Every item in a
+    packet, real or planted, is shown under an id that only gives its kind and place (`b1-06.r1.d03`); the real ids and
+    the plants are kept in `plants/<batch>.json`, which no packet names. `import` checks the plants first: a verdict
+    file that passes any plant cleanly is refused whole, to be done again by a fresh solver (the message gives the
+    solver, the batch and how many plants passed, never which item was planted). Plants never reach `accepted/` or
+    the logs. Everything else is dropped with the reasons in `log/blind-*.json`. `prepare` refuses a checked batch with
+  an id twice. `import` checks every batch and imports each one whose two files are valid and catch every plant; at
+  the end it lists each refused file (missing, malformed with its problems under the ids the solver saw, or a plant
+  passed) and a line `to solve again: s2 a1-11.r1, ...`, and exits 1. A batch the gate produced again after its
+  packets were made is listed under `to prepare again`. A batch already imported from the same packets and verdict
+  files (`log/import-<batch>.json`) is not redone, so replacing one refused file and running `import` again takes
+  only that batch.
+- **merge** appends accepted items not merged before, up to the targets and the cap of 48 drills (the thinnest sections
+  first; the rest are logged as spare), and skips any sentence or question already in the level. Reviewers' decisions
+  go in `hold.json` in the flow folder (optional): `{"hold": [{"id": "a1-05.r1.d12", "why": "..."}], "prefer":
+  ["a1-06.r1.d11"], "fix": [{"id": "a1-05.r1.d03", "field": "en", "to": "...", "why": "..."}]}`. A held item is never
+  merged (logged "held by review: <why>"); preferred items are taken first within their section (or list); a fix
+  rewrites, before merging, a drill's `en` or the `q` of a question written in English (dialogue questions, and
+  reading questions at A1/A2) and is recorded with the item in `merged.json` (`fix: {field, from, to, why}`); a fix of
+  anything else (Italian, options, a phrase), of a held item, a second fix of one item, an English with a gap or a
+  misplaced hint, and an id that is not an accepted item are refused. At most 5 drills of one section may
+  share a set of options (compared normalised, in any order; the existing drills count): past that merge logs the
+  item as "same options as N others" and takes the next. Among a section's candidates it takes preferred ones first,
+  then those whose answer would not make one answer (the answer string, normalised: cheap, so "andavo" and "era"
+  count as different answers even though both are imperfetto) more than 2/3 of the section's drills (from 3 drills
+  on), then the option set least used so far, then batch order. Answer balance orders, it never refuses: with room
+  left, a heavy answer still goes in. A unit whose new
+  drills would leave a section under 6 (the floor; the target stays 12, but a narrow one-rule section may not honestly
+  reach it) gets its phrases and questions but not its drills (write a round 2: `write <level> --round 2` asks only
+  for what is still missing; at most two rounds). A section that ends between 6 and 11 is logged as a "short section". Options are put in a seeded
+  order (writers tend to put the answer first) and a question's `a` follows its key. The file is reloaded and compared
+  with the old content plus exactly the new items, then `validate.js --full` runs; on any problem the file is put
+  back. `merged.json` records what was merged by the item's content (with its id), so a later `check` that gives ids
+  again cannot mislabel anything; delete it if the content file is put back to an earlier state.
+- **sheet**: per unit one drill of each section, one phrase and one question, chosen at random but the same every
+  run, plus every item with a flag (guessable), a new word or a solver's note, and every drill both solvers excluded
+  by the English only. Not done: a flag for a drill whose three options share what the section teaches (A2's
+  a2-02 d11); no cheap rule told it apart, so it is only a writer rule.
+  Each drill shows its section, the gap sentence with the gap marked, the translation, the completed sentence, every
+  wrong option filled in with the writer's reason and the solvers' (`form`, `grammar`, `english`; `text`, `absent`),
+  and both solvers' verdicts. A drill where both solvers say every wrong option is excluded only by the English is
+  marked: it tests vocabulary, not the rule. Any defect in a unit means reading that unit's whole batch: `sheet <level> --all --units <unit>`.
+- **replace**: a bad item found later is corrected in place, never deleted (indices must not move). The file:
+  `{ "unit": "a1-03", "list": "drills" | "phrases" | "dialogue.questions" | "reading.questions", "index": 5, "item": ... }`,
+  the item written as in the content file, plus `"newWords": [...]` if it needs one. The item must pass the gate's
+  mechanical checks (against the level without the item it replaces; no reasons or evidence). The content is reloaded and compared, `validate.js --full` runs, and the
+  item's slots in every language pack go back to `"EN: ..."` so no stale translation survives; then step 7.
+- **pack-todo / pack-apply**: `make-pack.js` keeps the translations of a list that grew and offers only the new
+  entries as `"EN: ..."`. `pack-todo` lists every `EN:` slot of the units and levels (not interface strings) with its
+  Italian, in batches of 80, with ids that stay the same between runs and carry the language (`ru-...`). `pack-apply`
+  writes a translation only into a slot that still holds `"EN: "` and the same English; a translated slot is never
+  touched. It refuses a file with another language's slots and translations that are empty, still English, or change
+  `**`, `___` or paragraph breaks; slots of an earlier todo.json are skipped with a message. It reloads the pack and
+  compares before writing. Never run `tools/.packwork/build.js` for this.

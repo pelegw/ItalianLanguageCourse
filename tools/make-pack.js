@@ -43,22 +43,34 @@ for (const L in levels) {
 }
 const out = path.join(root, "content", "lang", code + ".js");
 // An existing pack is updated, not replaced: every translation already made is kept and only strings that are
-// new (or whose list changed length) come back as "EN: ..." or "". If you reword English in the course, delete
-// the old translation of that string in the pack so it is offered again.
+// new come back as "EN: ..." or "". Content lists only grow at the end (tools/SCHEMA.md), so a list that grew keeps the
+// translations of its first entries and offers the new ones; a list that shrank has moved, and all its translations
+// are dropped with a warning. Every change of length is printed. If you reword English in the course, delete the old
+// translation of that string in the pack so it is offered again.
 let old = null;
 if (fs.existsSync(out)) { global.ITALIANO.addLanguage = (p) => { old = p; }; new Function("ITALIANO", fs.readFileSync(out, "utf8"))(global.ITALIANO); }
 const done = (v) => typeof v === "string" && v !== "" && !/^EN: /.test(v);
-const keep = (fresh, was) => {
+const changes = [];
+const keep = (fresh, was, at) => {
   if (typeof fresh === "string") return done(was) ? was : fresh;
-  if (Array.isArray(fresh)) return Array.isArray(was) && was.length === fresh.length ? fresh.map((v, i) => keep(v, was[i])) : fresh;
-  if (fresh && typeof fresh === "object") { const o = {}; for (const k in fresh) o[k] = keep(fresh[k], was && typeof was === "object" ? was[k] : undefined); return o; }
+  if (Array.isArray(fresh)) {
+    if (!Array.isArray(was)) return fresh;
+    if (was.length !== fresh.length) changes.push([at, was.length, fresh.length]);
+    if (was.length > fresh.length) return fresh; // shrank: the entries have moved, so no translation can be trusted
+    return fresh.map((v, i) => (i < was.length ? keep(v, was[i], at + "[" + i + "]") : v));
+  }
+  if (fresh && typeof fresh === "object") { const o = {}; for (const k in fresh) o[k] = keep(fresh[k], was && typeof was === "object" ? was[k] : undefined, at + "." + k); return o; }
   return fresh;
 };
 let kept = 0;
 if (old) {
   for (const k in ui) if (done((old.ui || {})[k])) { ui[k] = old.ui[k]; kept++; }
-  for (const L in lv) lv[L] = keep(lv[L], (old.levels || {})[L]);
-  for (const id in units) { const t = units[id].grammar.map((g) => g.table); units[id] = keep(units[id], (old.units || {})[id]); units[id].grammar.forEach((g, i) => { const was = (((old.units || {})[id] || {}).grammar || [])[i]; if (t[i] && was && was.table && JSON.stringify(was.table.map((r) => r.length)) === JSON.stringify(t[i].map((r) => r.length))) g.table = was.table; }); }
+  for (const L in lv) lv[L] = keep(lv[L], (old.levels || {})[L], "levels." + L);
+  for (const id in units) { const t = units[id].grammar.map((g) => g.table); units[id] = keep(units[id], (old.units || {})[id], id); units[id].grammar.forEach((g, i) => { const was = (((old.units || {})[id] || {}).grammar || [])[i]; if (t[i] && was && was.table && JSON.stringify(was.table.map((r) => r.length)) === JSON.stringify(t[i].map((r) => r.length))) g.table = was.table; }); }
+}
+for (const [at, a, b] of changes) {
+  if (b > a) console.log("grew   " + at + ": " + a + " -> " + b + " (the first " + a + " kept, " + (b - a) + " new)");
+  else console.warn("\n!!! SHRANK " + at + ": " + a + " -> " + b + ". Content lists must only grow at the end; every translation in this list was dropped.\n");
 }
 const pack = { code: code, name: name || (old && old.name), english: english || (old && old.english) || name, dir: rtl === "rtl" || (old && old.dir === "rtl" && rtl !== "ltr") ? "rtl" : "ltr", ui, levels: lv, units };
 fs.mkdirSync(path.dirname(out), { recursive: true });

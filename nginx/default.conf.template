@@ -1,6 +1,7 @@
 # Front door of the self-hosted course. Only the sign-in page and the stylesheet are open;
 # the course itself is served after the app confirms a signed-in learner.
 # ${SIGNIN_RATE}, ${SIGNIN_BURST}, ${API_RATE}, ${API_BURST}, ${TUTOR_RATE} and ${TUTOR_BURST} are filled in from the environment when the container starts (see compose.yml).
+# ${COURSE_VERSION} is the hash of the course files, taken by nginx/version.sh at the same moment.
 include /etc/nginx/cloudflare.inc;
 limit_req_zone $binary_remote_addr zone=signin:10m rate=${SIGNIN_RATE};
 limit_req_zone $binary_remote_addr zone=api:10m rate=${API_RATE};
@@ -46,6 +47,14 @@ server {
     proxy_set_header Content-Length "";
     proxy_set_header Host $http_host;
   }
+  # The version of the course files, taken when this container started (nginx/version.sh), answered by nginx itself:
+  # an exact match, so no proxy and no limit_req; open without a session (an opaque hash, like /api/health), never stored.
+  location = /api/version {
+    include /etc/nginx/headers.inc;
+    add_header Cache-Control "no-store" always;
+    default_type application/json;
+    return 200 '{"v":"${COURSE_VERSION}"}';
+  }
   location /api/auth/ {
     limit_req zone=signin burst=${SIGNIN_BURST} nodelay;
     include /etc/nginx/proxy.inc;
@@ -77,8 +86,9 @@ server {
     error_page 401 = @signin;
     include /etc/nginx/headers.inc;
     add_header Cache-Control no-store;
-    # Tells the page that it runs on its own server (the published artifact has no such tag).
-    sub_filter '<head>' '<head><meta name="italiano-backend" content="api/">';
+    # Tells the page that it runs on its own server (the published artifact has no such tag), and which version of
+    # the course files it is (the same value as /api/version).
+    sub_filter '<head>' '<head><meta name="italiano-backend" content="api/"><meta name="italiano-version" content="${COURSE_VERSION}">';
     include /etc/nginx/asset-version.inc;
     sub_filter_once on;
     try_files /index.html =404;

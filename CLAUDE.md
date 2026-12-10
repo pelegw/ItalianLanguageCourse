@@ -11,6 +11,16 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   go through its items before any comes back; record in `Store.s.deal`, small and safe to lose; misses come back labelled).
   `node tools/repeat-report.js [folder]` measures repeats in a week.
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
+- `js/basics.js` — "Le basi": numbers, prices, days, months and dates, clock and timetable times, made by rule
+  (generators, strict typed-answer check `check`/`checkDigits`, the clock face `face()`), twelve frozen decks (n1–n5,
+  d1, m1, m2, t1–t4; tools/SCHEMA.md), step rounds of ten, `mixed()` (ten items from the passed steps, once two are
+  passed; keeps misses, passes or fails nothing), `forRound()` (at most two unscored, labelled items in the `p2` round
+  of a1-02, a1-03, a1-05, a1-08 and a1-11, only from passed steps) and `sayable()` (every text it can say). Progress in
+  `Store.s.basics` (per step: seed, deal mask, misses, best, rounds). Routes `#basics`, `#basics-<topic>`,
+  `#basics-<topic>-<n>`, `#basics-mix`; a "Le basi" section on the home screen and links from those units. A round can
+  be played without sound ("I can't listen right now", or no voice on the device): it has no listening questions and
+  says nothing. With the switch, a step round is practice (misses and XP kept; it does not change the best or pass the
+  step) unless the step has no listening questions; on a device with no voice the round counts.
 - `js/app.js` — screens and hash router (`#a1-03`, `#a1-03-p1`, `#esame-a1`, `#review`, `#tutor`, `#listen`, `#speak`, `#options`;
   self-hosted admins also get `#people` and `#access`, "Sign-in problems").
 - `content/<level>.js` — one module per level; format and rules in `tools/SCHEMA.md`.
@@ -36,12 +46,34 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   /api/speech/say` (`opts.tutor` on `Speech.say`/`sayBtn`): made in memory, never cached on disk or by browsers. nginx
   logs paths without query strings (`log_format noquery`). To make all course audio ahead of time: `node tools/voice-list.js | docker compose exec -T app node
   src/prerecord.js` (the list comes from driving the real app; rerun after content changes). `nginx/default.conf.template` takes its rate limits from the environment.
-- `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling.
+  `nginx/version.sh` is the nginx container's entrypoint: it hashes `index.html`, `js/`, `content/` and `css/` at each start; nginx puts
+  the hash in `<meta name="italiano-version">` and answers `GET /api/version` with it (open, `no-store`). It fails closed:
+  a missing `index.html`, a missing folder or one with no files (Docker makes a missing mount an empty folder) stops it
+  with a message, so nginx does not start (an unreadable file does too, but only when not run as root, which it is in the image) (under
+  `restart: unless-stopped` the container keeps restarting: see `docker compose logs nginx`).
+  `Refresh` in `js/core.js` compares the two (asks `version?t=<time>`; back in view, on each move between screens at most
+  once a minute, every ten minutes) and reloads once per version per tab (record in sessionStorage), on a move or after 60 s
+  hidden and idle (`idle()` in `js/app.js`: no round, typed text, audio, recording, tutor call or reply, flashcards, result
+  screen, sign-out), after asking for the version and `GET /api/me` again and `Store.settle`; after an automatic attempt that failed
+  no automatic one is tried for a minute (Reload still works). Otherwise a short notice fixed at the bottom with Reload
+  and a close (closed for that version in that tab, until a reload that did not bring the version). Inert on the
+  artifact. Screen parts that need the microphone go through `Speech.slot(on, off, back)` (like `AI.slot`), so they
+  appear in place when the speaking check or dictation arrives after the first paint; the exception is a round's own
+  speaking question (`js/exercises.js`), which reads `Speech.canListen()` when each question is drawn.
+- `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling
+  (make-pack keeps the translations of a list that grew at the end; drills may number 20-48).
+- `tools/content/` (`run.js`, README.md) — the pipeline for new drills, phrases and comprehension questions written by
+  model agents: tag drills with their grammar section (`g`), write, mechanical gate, two blind solvers (accept or drop,
+  never rewrite), append by text with reload-and-compare, a review sheet, and pack-todo / pack-apply for translators.
+  Its working files go to `tests/out/content/`.
 
 ## Course structure
 One unit = one week = three sessions of short blocks (keys in `BLOCKS` in `js/app.js`): Learn (w, g, p1),
 Listen and speak (d, dt, sh, p2), Exam skills (r, wr, or, c, q). A week is complete at 70%+ in `q`.
 Each level ends with a mock exam in the five CILS sections; pass = 11/20 in every section.
+Beside the units, "Le basi" (js/basics.js) has four topics of short steps (numbers, days, months and dates, the time);
+a step passes at 80% on the first try, a topic is mastered when all its steps pass, and nothing in it changes a week's
+completion or the weekly check.
 
 ## Checks (run before every commit)
 `tests/run.sh` — validates content, syntax-checks JS, and plays through the app in headless Chromium.
@@ -62,7 +94,16 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
 `publish_files` tool (pass `shared_live: "public"` and the artifact title). Paths in the artifact mirror this repo.
 
 ## Known gaps
-- Italian content was written by Claude and has not had a native-speaker review.
+- Basics (js/basics.js) Italian is made by rule and its accepted answers were chosen by rule; Claude read them and three
+  review rounds checked them, but no native speaker has. Keyboard focus in Basics rounds (the first option takes the
+  focus only after a key; Enter held or within 400 ms of a question is ignored) was tried in Chromium only. The recorded Basics audio has not been made or checked yet
+  (rerun the pre-recording: `node tools/voice-list.js` lists its texts). Clock faces are small on phones (the "pick the
+  clock" options, about 100 px), and on 320 px screens the reference card's rows wrap.
+- Italian content was written by Claude and has not had a native-speaker review. That includes the items added through
+  the content pipeline (651 drills, 251 phrases, 126 dialogue questions, 124 reading questions over the four levels): each
+  was written by one model, passed the mechanical gate, was solved blind by two other models and read once more in a
+  whole-level pass, but no person has read them. The review sheets (`tests/out/content/<level>/sheet/`, not in the repo)
+  list the items most worth a person's look.
 - Generated practice items (`Pool` in `js/exercises.js`: gap-fills, verb forms, listen-and-choose, sentences from examples
   and dialogue lines) were chosen by rule and read once by Claude; no native speaker has reviewed them. A gap-fill is
   decided by the translation shown under it, and its wrong options were picked by rule, not by a person. Word order
@@ -79,8 +120,9 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
 - The recorded course audio was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
   transcribed back by Azure and compared (that is how the spoken "barra", "punto" and English table cells were found;
   `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.
-- The Russian and Hebrew packs were translated by Claude without native-speaker review. Known unevenness in
-  Hebrew: personal names are in Latin script in some units and Hebrew script in others.
+- The Russian and Hebrew packs were translated by Claude without native-speaker review (the pipeline's new items by one
+  model, then checked by another, which corrected about 4% of them). Known unevenness in Hebrew: personal names are in
+  Latin script in some units and Hebrew script in others. In Russian the new items write personal names in Cyrillic.
 - Sign-in problems (`#access`): rows without an email are capped (120 per 10 minutes, 1,000 kept), so a steady
   trickle of anonymous trips to Google can push out real "did not come back" rows (rows with an email are protected);
   the "did not come back" banner can be set off by anyone who opens the sign-in link and never finishes (the
@@ -88,15 +130,30 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   from the account's creation time; until the invite-code hooks land, attempts carry no wrong-code count or detail.
 - `tools/.packwork/build.js` (local only) also rewrites unit translations from its stale `out/` files: after running it,
   keep the committed units and take only `ui` from its result (done that way for the sign-in problems strings).
+- The content pipeline (`tools/content/`) has run once for each level (one writing round). Seventeen grammar sections
+  are still under its target of 12 tagged drills: a1-01 (two), a1-05, a1-06 (two), a1-07, a1-10, a2-08, b1-01 (two), b1-03,
+  b1-04 (two), b1-05, b1-08, b1-09, b2-08; some existing drills carry no section tag where the two taggers disagreed. The
+  gate's word check drops some good items (irregular passato remoto such as "ruppe", a few ordinary words), and near
+  copies of a unit's own sentences were the main reason among the 144 items the whole-level read held back.
+  The whole-level read's holds and English fixes (`hold.json`) and the pipeline's other working files live under
+  `tests/out/content/`, outside the repo.
 - Tutor prompts (shared by both copies) were reworded after a 50-case model test (`tools/tutor-eval/`: feedback and
   chat "corrected" correct Italian, rules stated as "always"); the new wording has not been re-run against a model.
-- Self-hosted copy: the tutor answers every task (models default to `claude-sonnet-5-5`). It was tried against the stand-in in `tests/mock-services.js` only, never the real Claude API; the dollar
+- Self-hosted copy: the tutor answers every task (models default to `claude-sonnet-5-5`). The automated tests use the stand-in in `tests/mock-services.js`; against the real Claude API it was tried once by hand on 2026-12-10 (one call per task on the local stack: all seven answered, fallback beta and structured outputs accepted, 2 to 10 seconds each, about 4.5 cents in all), not under load and not through Cloudflare; the dollar
   amounts are estimates from list prices (a server-side fallback is priced as the requested model; a call cut before the API reports its usage is estimated from its length; deleting a learner also removes their usage from the month's total). The stand-in does not check JSON-schema
-  keywords, and nobody has tried structured outputs together with the fallback beta, or how long a schema takes to
-  compile against the 45-second first-event deadline, on the real API.
+  keywords, so a schema the real API would refuse can pass the tests; in the one trial by hand the slowest first event
+  (writing feedback, schema and fallback beta together) took about 10 seconds against the 45-second deadline.
 - Not yet tried by hand: on an iPhone, Listen on tutor text starts playback after a network round trip, which iOS
   Safari may refuse (the page then falls back to the device voice); on the artifact, `sample`'s JSON calls now get a
-  `signal` option, which the tests' stand-in accepts but the real capability has not been tried with. Free speaking tasks get the transcript only after the learner stops, not live. The sign-in page is English only.
+  `signal` option, which the tests' stand-in accepts but the real capability has not been tried with. Free speaking tasks get the transcript only after the learner stops, not live. The sign-in page (`public/login.js`) is in
+  English, Russian and Hebrew.
+- The course version changes only when nginx starts: files changed without restarting nginx are not announced, and a
+  server-only change (`server/`, `.env`) reloads nobody, and a page reads `tutor/config` and `speech/config` once per load.
+  The first deploy carrying `Refresh` cannot reach tabs already open (their code lacks it). On phones timers stop in the
+  background, so the reload comes at the next move; the automatic reload (and its timers, faked in `tests/stack.e2e.js`)
+  was not tried by hand on an iPhone, a home-screen web app or through Cloudflare, nor whether Cloudflare passes
+  `/api/version` uncached. The "saves before its first load finishes" sync gap applies to an automatic reload as to one by hand.
+  The notice is fixed at the bottom of the window; how it sits with a phone's on-screen keyboard open was not tried.
 
 ## Licence
 Non-commercial: code under PolyForm Noncommercial 1.0.0, content under CC BY-NC-SA 4.0.

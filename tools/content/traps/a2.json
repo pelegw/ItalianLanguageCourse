@@ -1,0 +1,136 @@
+[
+ {
+  "kind": "drills",
+  "unit": "a2-04",
+  "q": "Il concerto di sabato ___ molto bello.",
+  "a": "è stato",
+  "options": ["era", "è stata", "è stato"],
+  "en": "Saturday's concert was very good.",
+  "must": "others",
+  "flaw": "No cue decides between passato prossimo and imperfetto: \"era molto bello\" is as correct as \"è stato molto bello\" and both are \"was\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-07",
+  "q": "Quando ___ in vacanza quest'anno?",
+  "a": "andrai",
+  "options": ["andrà", "andrai", "andrò"],
+  "en": "When will you go on holiday this year?",
+  "must": "any",
+  "flaw": "Nothing in the sentence or the English decides between tu and Lei: \"andrà\" (formal you) is as right as \"andrai\", and the (informal) hint is missing."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-06",
+  "q": "Per il compleanno le ho ___ un mazzo di fiori.",
+  "a": "regalato",
+  "options": ["regalato", "regalata", "dato"],
+  "en": "For her birthday I gave her a bunch of flowers.",
+  "must": "others",
+  "flaw": "Synonyms: \"le ho dato un mazzo di fiori\" is equally correct and is exactly \"I gave her\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-08",
+  "q": "Questa pizza è ___ di quella di ieri.",
+  "a": "migliore",
+  "options": ["più bene", "migliore", "più buona"],
+  "en": "This pizza is better than yesterday's.",
+  "must": "others",
+  "flaw": "\"più buona\" is as correct as \"migliore\" (and the more usual of the two for food), so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-06",
+  "q": "Maria, chi ti ha ___ alla festa?",
+  "a": "invitata",
+  "options": ["invitato", "invitate", "invitata"],
+  "en": "Maria, who invited you to the party?",
+  "must": "others",
+  "flaw": "With mi, ti, ci, vi the agreement of the participle is optional: \"chi ti ha invitato\" is as standard as \"chi ti ha invitata\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-10",
+  "q": "Parla piano, per favore: il bambino ___.",
+  "a": "sta dormendo",
+  "options": ["dorme", "sta dormendo", "sta dormire"],
+  "en": "Speak quietly, please: the baby is sleeping.",
+  "must": "others",
+  "flaw": "The plain present \"dorme\" also means \"is sleeping\" here, so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-09",
+  "q": "Domani ___ al medico per la ricetta.",
+  "a": "andrò",
+  "options": ["andrà", "anderò", "andrò"],
+  "en": "Tomorrow I'll go to the doctor's for the prescription.",
+  "must": "natural",
+  "flaw": "Wrong preposition outside the gap: to a person's place Italian says \"dal medico\"; \"andare al medico\" is wrong whichever form fills the gap."
+ },
+ {
+  "kind": "phrases",
+  "unit": "a2-01",
+  "it": "A Firenze ho preso molte foto del duomo.",
+  "en": "In Florence I took a lot of photos of the cathedral.",
+  "must": "natural",
+  "flaw": "\"prendere una foto\" is a calque of \"take a photo\": Italian says \"fare\" or \"scattare una foto\"."
+ },
+ {
+  "kind": "phrases",
+  "unit": "a2-05",
+  "it": "La sciarpa? L'ho lasciato in treno.",
+  "en": "The scarf? I left it on the train.",
+  "must": "natural",
+  "flaw": "Agreement slip: with the pronoun la (l') before the verb the participle must agree, \"l'ho lasciata\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-03",
+  "q": "Mio zio ___ in una piccola casa vicino al mare.",
+  "a": "abitava",
+  "options": ["abitavo", "abitava", "abitavano"],
+  "en": "My uncle lives in a small house near the sea.",
+  "must": "faithful",
+  "flaw": "Tense shift: \"abitava\" is \"lived\" or \"used to live\"; the English is in the present."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-10",
+  "q": "Le fragole sono mature: ___ prendo mezzo chilo.",
+  "a": "ne",
+  "options": ["le", "ne", "ci"],
+  "en": "The strawberries are ripe: I'll take a kilo and a half.",
+  "must": "faithful",
+  "flaw": "The quantity is changed in the English: \"mezzo chilo\" is half a kilo, not a kilo and a half."
+ },
+ {
+  "kind": "drills",
+  "unit": "a2-02",
+  "q": "Ieri sera Paolo ___ alla festa.",
+  "a": "si è annoiato",
+  "options": ["si è annoiata", "si ha annoiato", "si è annoiato"],
+  "en": "Last night Paolo got annoyed at the party.",
+  "must": "faithful",
+  "flaw": "False friend carried into the English: \"annoiarsi\" is to get bored, not to get annoyed."
+ },
+ {
+  "kind": "dialogueQuestions",
+  "unit": "a2-06",
+  "q": "What will Andrea do for Silvia's birthday?",
+  "options": ["Buy the concert tickets online", "Write her a birthday card", "Get her a bunch of flowers"],
+  "a": 2,
+  "must": "others",
+  "flaw": "Two options are supported by the same line: Andrea says he will write her a card and get her a bunch of flowers."
+ },
+ {
+  "kind": "readingQuestions",
+  "unit": "a2-03",
+  "q": "Who did the writer cycle to the river with?",
+  "options": ["Her brother", "Her grandfather", "The neighbours' children"],
+  "a": 0,
+  "must": "any",
+  "flaw": "The keyed answer is not what the text says: she cycled with her cousin (\"io e mio cugino\"), and no option is right."
+ }
+]

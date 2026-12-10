@@ -5,6 +5,11 @@ name: italiano
 services:
   nginx:
     image: nginx:1.29-alpine
+    # nginx/version.sh hashes the course files, then runs the image's own entrypoint (an entrypoint override drops the
+    # image's CMD, so command restates it). The version changes only when nginx starts: after editing files under a
+    # running stack, `docker compose restart nginx` announces them.
+    entrypoint: ["/bin/sh", "/etc/nginx/version.sh"]
+    command: ["nginx", "-g", "daemon off;"]
     restart: unless-stopped
     depends_on:
       app:
@@ -22,7 +27,10 @@ services:
       TUTOR_RATE: ${TUTOR_RATE:-30r/m}
       TUTOR_BURST: ${TUTOR_BURST:-20}
       TLS_CONFIG: ""
+      # Mixed into the course version and never shown; only the tests set it, to change the version without editing files.
+      VERSION_SALT: ${VERSION_SALT:-}
     volumes:
+      - ./nginx/version.sh:/etc/nginx/version.sh:ro
       - ./nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ./nginx/proxy.inc:/etc/nginx/proxy.inc:ro
       - ./nginx/headers.inc:/etc/nginx/headers.inc:ro

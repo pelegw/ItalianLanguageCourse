@@ -13,6 +13,29 @@ dc down -v --remove-orphans >/dev/null 2>&1 || true
 dc up -d --build --wait >/dev/null
 out=$(BASE="http://localhost:$PORT" MOCK="http://localhost:$MOCK_PORT" timeout 300 node tests/stack.e2e.js || true); echo "$out" | tail -1
 echo "$out" | tail -1 | grep -q "ERRORS \[\]" || { echo "FAILED: stack"; dc logs --tail 40 app nginx; exit 1; }
+# The course version (nginx/version.sh): the same tree gives the same value after a restart, another salt another,
+# and the signed-in page carries whatever /api/version says; without the salt the first value returns.
+jar=$(mktemp); trap 'rm -f "$jar"; dc down -v --remove-orphans >/dev/null 2>&1' EXIT
+version() { for i in $(seq 30); do v=$(curl -s "http://localhost:$PORT/api/version" | sed -n 's/^{"v":"\([0-9a-f]\{16\}\)"}$/\1/p'); [ -n "$v" ] && break; sleep 1; done; echo "$v"; }
+inpage() { curl -s -b "$jar" "http://localhost:$PORT/" | sed -n 's/.*<meta name="italiano-version" content="\([^"]*\)">.*/\1/p'; }
+curl -s -c "$jar" -o /dev/null -H 'Content-Type: application/json' -H 'X-Requested-With: italiano' -d '{"email":"boss@example.com"}' "http://localhost:$PORT/api/auth/dev"
+v1=$(version); dc restart nginx >/dev/null 2>&1; v2=$(version)
+VERSION_SALT=x dc up -d --wait nginx >/dev/null 2>&1; v3=$(version); p3=$(inpage)
+dc up -d --wait nginx >/dev/null 2>&1; v4=$(version); p4=$(inpage)
+[ -n "$v1" ] && [ "$v2" = "$v1" ] && [ -n "$v3" ] && [ "$v3" != "$v1" ] && [ "$p3" = "$v3" ] && [ "$v4" = "$v1" ] && [ "$p4" = "$v1" ] \
+  || { echo "FAILED: course version (first $v1, after a restart $v2, salted $v3 page $p3, unsalted again $v4 page $p4)"; dc logs --tail 20 nginx; exit 1; }
+# nginx/version.sh itself, in throwaway containers of the same image on small trees: a changed or renamed file changes
+# the version, a symlink does not count, and a missing directory, an empty one (what Docker makes of a missing mount)
+# or an unreadable file stops it (exit 1, so no nginx).
+vt=tests/out/version-cases; rm -rf "$vt"; mkdir -p "$vt/a/js" "$vt/a/content" "$vt/a/css"; echo page > "$vt/a/index.html"; echo one > "$vt/a/js/a.js"; echo c > "$vt/a/content/a1.js"; echo s > "$vt/a/css/app.css"
+for c in edit rename link nocss nojs unread; do cp -a "$vt/a" "$vt/$c"; done
+echo two > "$vt/edit/js/a.js"; mv "$vt/rename/js/a.js" "$vt/rename/js/b.js"; ln -s ../index.html "$vt/link/js/l.js"; rm -r "$vt/nocss/css"; rm "$vt/nojs/js/a.js"; ln -s ../index.html "$vt/nojs/js/l.js"; echo s > "$vt/unread/css/s.css"; chmod 000 "$vt/unread/css/s.css"
+vcase() { { docker run --rm --network none --user 65534 -v "$PWD/$vt/$1:/srv/www:ro" -v "$PWD/nginx/version.sh:/v.sh:ro" --entrypoint sh nginx:1.29-alpine /v.sh true 2>&1 || true; } | sed -n 's/^version.sh: course version \([0-9a-f]\{16\}\)$/\1/p'; }
+va=$(vcase a); ve=$(vcase edit); vr=$(vcase rename); vl=$(vcase link); vn=$(vcase nocss); vj=$(vcase nojs); vu=$(vcase unread)
+docker run --rm --network none --user 65534 -v "$PWD/$vt/nocss:/srv/www:ro" -v "$PWD/nginx/version.sh:/v.sh:ro" --entrypoint sh nginx:1.29-alpine /v.sh true >/dev/null 2>&1 && nrc=0 || nrc=$?
+chmod -R u+rwX "$vt"; rm -rf "$vt"
+[ -n "$va" ] && [ -n "$ve" ] && [ "$ve" != "$va" ] && [ -n "$vr" ] && [ "$vr" != "$va" ] && [ "$vl" = "$va" ] && [ -z "$vn" ] && [ -z "$vj" ] && [ -z "$vu" ] && [ "$nrc" = 1 ] \
+  || { echo "FAILED: version.sh (tree $va, a file changed $ve, renamed $vr, with a symlink $vl, no css/ '$vn' exit $nrc, js/ without files '$vj', unreadable '$vu')"; exit 1; }
 # An existing database from before the sign-in record and the tutor's usage (the live server's case): the app adds the tables at its next start.
 dc exec -T db psql -q -U italiano -d italiano -c 'DROP TABLE signin_events; DROP TABLE tutor_usage' >/dev/null
 dc restart app >/dev/null 2>&1 && dc up -d --wait >/dev/null 2>&1

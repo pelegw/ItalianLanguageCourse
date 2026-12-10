@@ -1,0 +1,138 @@
+[
+ {
+  "kind": "drills",
+  "unit": "b1-04",
+  "q": "Non so se Marco ___ ancora in ufficio.",
+  "a": "sia",
+  "options": ["è", "essere", "sia"],
+  "en": "I don't know if Marco is still in the office.",
+  "must": "others",
+  "flaw": "After \"non so se\" the indicative is standard in writing as well as in speech: \"è\" is as right as \"sia\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-06",
+  "q": "Siamo andati a letto dopo che gli ospiti ___.",
+  "a": "erano partiti",
+  "options": ["sono partiti", "erano partiti", "avevano partito"],
+  "en": "We went to bed after the guests left.",
+  "must": "others",
+  "flaw": "After \"dopo che\" both \"erano partiti\" and \"sono partiti\" are correct and both fit \"left\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-03",
+  "q": "Il paese ___ sono nata è molto piccolo.",
+  "a": "in cui",
+  "options": ["che", "in cui", "dove"],
+  "en": "The village where I was born is very small.",
+  "must": "others",
+  "flaw": "For a place \"dove\" is as standard as \"in cui\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-01",
+  "q": "___ dirmi dov'è la fermata dell'autobus?",
+  "a": "Potresti",
+  "options": ["Potrebbe", "Potrei", "Potresti"],
+  "en": "Could you tell me where the bus stop is?",
+  "must": "any",
+  "flaw": "Nothing in the sentence or the English decides between tu and Lei: \"Potrebbe\" (formal you) is as right as \"Potresti\", and the (informal) hint is missing."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-05",
+  "q": "Ti scrivo l'indirizzo ___ tu possa trovare la casa.",
+  "a": "affinché",
+  "options": ["benché", "affinché", "perché"],
+  "en": "I'm writing down the address for you so that you can find the house.",
+  "must": "others",
+  "flaw": "\"perché\" with the congiuntivo also means \"so that\" (and is the more usual word in speech), so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-10",
+  "q": "In questo albergo la colazione ___ servita dalle sette alle dieci.",
+  "a": "viene",
+  "options": ["viene", "vengono", "è"],
+  "en": "In this hotel breakfast is served from seven to ten.",
+  "must": "others",
+  "flaw": "The passive with essere is as correct as the passive with venire here: \"è servita\" and \"viene servita\" are both right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-09",
+  "q": "Se pagassi più attenzione, ___ meno errori.",
+  "a": "faresti",
+  "options": ["facessi", "faresti", "fai"],
+  "en": "If you paid more attention, you would make fewer mistakes.",
+  "must": "natural",
+  "flaw": "\"pagare attenzione\" is a calque of \"pay attention\": Italian says \"fare\" or \"prestare attenzione\", so the sentence is wrong whichever form fills the gap."
+ },
+ {
+  "kind": "phrases",
+  "unit": "b1-10",
+  "it": "Quest'anno i prezzi hanno aumentato molto.",
+  "en": "Prices have gone up a lot this year.",
+  "must": "natural",
+  "flaw": "Wrong auxiliary: aumentare without an object takes essere, \"i prezzi sono aumentati\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-08",
+  "q": "Appena ___ finito, telefonerò mia madre.",
+  "a": "avrò",
+  "options": ["sarò", "avrei", "avrò"],
+  "en": "As soon as I've finished, I'll phone my mother.",
+  "must": "natural",
+  "flaw": "Wrong construction outside the gap: telefonare takes \"a\" (\"telefonerò a mia madre\"); \"telefonare mia madre\" is a calque of \"phone my mother\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-06",
+  "q": "I miei genitori non ___ mai stati in montagna d'inverno.",
+  "a": "erano",
+  "options": ["avevano", "erano", "era"],
+  "en": "My parents have never been to the mountains in winter.",
+  "must": "faithful",
+  "flaw": "Tense shift: \"non erano mai stati\" is \"had never been\"; the English \"have never been\" would be \"non sono mai stati\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-05",
+  "q": "Il mio capo pretende che noi ___ anche il sabato.",
+  "a": "lavoriamo",
+  "options": ["lavoriamo", "lavoriate", "lavorano"],
+  "en": "My boss pretends that we work on Saturdays too.",
+  "must": "faithful",
+  "flaw": "False friend carried into the English: \"pretendere\" is to demand or expect, not to pretend."
+ },
+ {
+  "kind": "drills",
+  "unit": "b1-02",
+  "q": "Mi serve il modulo entro giovedì: ___ mandi per email?",
+  "a": "me lo",
+  "options": ["me la", "mi lo", "me lo"],
+  "en": "I need the form by Tuesday: will you send it to me by email?",
+  "must": "faithful",
+  "flaw": "The day is changed in the English: \"giovedì\" is Thursday, not Tuesday."
+ },
+ {
+  "kind": "dialogueQuestions",
+  "unit": "b1-02",
+  "q": "What does Matteo say he will do?",
+  "options": ["Collect his parcel tomorrow", "Pay the gas bill on Saturday", "Forward the rent receipt to Chiara"],
+  "a": 2,
+  "must": "others",
+  "flaw": "Two options are supported by the dialogue: Matteo says he will forward the receipt (\"Te la inoltro subito\") and that he will collect the parcel tomorrow (\"vado a ritirarlo domani\")."
+ },
+ {
+  "kind": "readingQuestions",
+  "unit": "b1-08",
+  "q": "Che cosa avrà aperto Samuele tra dieci anni?",
+  "options": ["Un agriturismo", "Un ristorante", "Una libreria"],
+  "a": 0,
+  "must": "any",
+  "flaw": "The keyed answer is not what the text says: Samuele will have opened a small brewery (\"un piccolo birrificio\"); the agriturismo is Tommaso's plan in the unit's dialogue, and no option is right."
+ }
+]

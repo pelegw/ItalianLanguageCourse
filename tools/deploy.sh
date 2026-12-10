@@ -8,7 +8,8 @@
 # if there is none, copies this folder to ~/italiano, writes ~/italiano/.env the first time only (a new database
 # password; the Google, Azure, admin and invite-code settings from the local .env; DEV_LOGIN off), then builds
 # and starts the containers on ports 80 and 443 (443 with a self-signed certificate, for Cloudflare's "Full" mode).
-# nginx is restarted after every update (single-file mounts keep the old inode after rsync, and the template is read only at start).
+# nginx is restarted after every update (single-file mounts keep the old inode after rsync, and the template is read only at start);
+# that restart is what announces a new course version (nginx/version.sh), so the version before and after is printed.
 # An existing .env on the server is kept; only a missing COMPOSE_FILE line is added to it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -17,6 +18,8 @@ PUBLIC_URL="${PUBLIC_URL:-https://italian.wasserman.me}"
 SSH=(ssh -o StrictHostKeyChecking=accept-new -o ConnectTimeout=15); [ -n "$KEY" ] && SSH+=(-i "$KEY")
 [ -f .env ] || { echo "No local .env to take the Google, Azure and invite-code settings from."; exit 1; }
 remote() { "${SSH[@]}" "$TARGET" "$@"; }
+# The course version the server announces now ("" when nothing answers, or an older stack whose app says not_found).
+version() { remote 'curl -s --max-time 5 http://localhost/api/version || true' | sed -n 's/.*"v":"\([0-9a-f]*\)".*/\1/p'; }
 
 echo "== 1/4 Docker, Compose, swap"
 remote 'bash -s' <<'REMOTE'
@@ -44,6 +47,7 @@ mkdir -p ~/italiano
 echo "$(sudo docker --version); $(sudo docker compose version); $(uname -m); swap $(free -m | awk '/Swap/{print $2}') MB; disk free $(df -h --output=avail / | tail -1)"
 REMOTE
 
+BEFORE=$(version || true)
 echo "== 2/4 Course files"
 rsync -az --delete -e "${SSH[*]}" \
   --exclude .git --exclude .env --exclude node_modules --exclude tests/out --exclude tools/.packwork --exclude tools/tutor-eval --exclude nginx/certs --exclude '*.log' \
@@ -67,4 +71,15 @@ remote "cd ~/italiano && mkdir -p nginx/certs && { [ -f nginx/certs/origin.crt ]
   && { grep -q '^COMPOSE_FILE=' .env || echo 'COMPOSE_FILE=compose.yml:compose.tls.yml' >> .env; } && echo 'certificate in place, 443 enabled'"
 
 echo "== 4/4 Build and start"
-remote 'set -o pipefail; cd ~/italiano && sudo docker compose up -d --build --wait 2>&1 | tail -4 && sudo docker compose restart nginx 2>&1 | tail -2 && for i in $(seq 30); do [ "$(curl -s -o /dev/null -w %{http_code} http://localhost/login)" = 200 ] && break; sleep 1; done && sudo docker compose ps --format "{{.Service}}: {{.Status}}" && curl -sf -o /dev/null -w "sign-in page on the server -> HTTP %{http_code}\n" http://localhost/login && sudo docker compose logs app 2>&1 | grep "italiano server" | tail -1'
+remote 'set -o pipefail; cd ~/italiano && sudo docker compose up -d --build --wait 2>&1 | tail -4 && sudo docker compose restart nginx 2>&1 | tail -2 && for i in $(seq 30); do [ "$(curl -s -o /dev/null -w %{http_code} http://localhost/login)" = 200 ] && break; sleep 1; done && sudo docker compose ps --format "{{.Service}}: {{.Status}}" && curl -sf -o /dev/null -w "sign-in page on the server -> HTTP %{http_code}\n" http://localhost/login && sudo docker compose logs app 2>&1 | grep "italiano server" | tail -1' || {
+  # a failed start (--wait) or no sign-in page: nginx/version.sh refuses to start nginx on a broken course tree, and says why
+  echo "== the start failed; the last nginx log lines:"
+  remote 'cd ~/italiano && sudo docker compose ps --format "{{.Service}}: {{.Status}}"; sudo docker compose logs --tail 30 nginx 2>&1' || true
+  exit 1
+}
+
+# Read after nginx's restart, which is the moment it computes the version: only then do open pages see it.
+AFTER=$(version || true)
+if [ -z "$AFTER" ]; then echo "course version: the server did not answer /api/version"
+elif [ "$AFTER" = "$BEFORE" ]; then echo "course version unchanged ($AFTER): no open page is reloaded"
+else echo "course version $AFTER (was ${BEFORE:-none}): open pages that check for it will reload themselves"; fi

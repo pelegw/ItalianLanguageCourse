@@ -4,8 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 node tools/validate.js --full content/a1.js content/a2.js content/b1.js content/b2.js | tail -1
-for f in js/*.js public/*.js server/src/*.js tools/*.js content/lang/*.js; do node --check "$f"; done
-python3 -m http.server 8765 >/dev/null 2>&1 & SERVER=$!
+for f in js/*.js public/*.js server/src/*.js tools/*.js tools/content/*.js content/lang/*.js; do node --check "$f"; done
+sh -n nginx/version.sh
+python3 -m http.server 8765 --bind 127.0.0.1 >/dev/null 2>&1 & SERVER=$!
 trap 'kill $SERVER' EXIT
 sleep 1
 for t in tests/*.test.js; do

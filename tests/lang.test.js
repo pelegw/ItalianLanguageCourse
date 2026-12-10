@@ -48,7 +48,7 @@ const OUT = (process.env.OUT || path.join(__dirname, 'out')) + '/'; fs.mkdirSync
       return bad;
     }, script.source);
     errs.push(...cov.map((x) => code + ' ' + x));
-    for (const r of ['', 'a1-01', 'a1-01-w', 'a1-01-g', 'a1-01-d', 'a2-03-g', 'b1-04', 'b2-01-w', 'review', 'tutor', 'listen', 'speak', 'esame-a1', 'options']) {
+    for (const r of ['', 'a1-01', 'a1-01-w', 'a1-01-g', 'a1-01-d', 'a2-03-g', 'b1-04', 'b2-01-w', 'review', 'tutor', 'listen', 'speak', 'esame-a1', 'options', 'basics', 'basics-numbers', 'basics-dates', 'basics-time', 'basics-time-2']) {
       await p.goto(base + '#' + r); await p.waitForTimeout(200);
       const text = await p.textContent('#main');
       if (!script.test(text)) errs.push(code + ' #' + r + ': no translated text on screen');
@@ -99,7 +99,7 @@ const OUT = (process.env.OUT || path.join(__dirname, 'out')) + '/'; fs.mkdirSync
   for (const code of ['en', 'ru', 'he']) {
     await p.setViewportSize({ width: 360, height: 740 });
     await p.selectOption('#top-lang', code); await p.waitForTimeout(300);
-    for (const r of ['', 'a1-01', 'a1-01-g', 'options']) {
+    for (const r of ['', 'a1-01', 'a1-01-g', 'options', 'basics', 'basics-numbers', 'basics-days-1', 'basics-time']) {
       await p.goto(base + '#' + r); await p.waitForTimeout(200);
       const m = await p.evaluate(() => {
         const box = (q) => document.querySelector(q).getBoundingClientRect(), W = window.innerWidth;

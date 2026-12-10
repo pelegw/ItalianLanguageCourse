@@ -61,8 +61,13 @@
     const upd = () => { counter.textContent = t("{n} words", { n: wc(box.value) }) + (task.words ? " · " + t("target {a}-{b}", { a: task.words[0], b: task.words[1] }) : ""); };
     box.addEventListener("input", upd); upd();
     let base = "";
-    const mic = speak && Speech.canListen() ? micBtn({ onText: (x) => { box.value = (base + " " + x).trim(); upd(); }, onEnd: () => { base = box.value; } }) : null;
-    if (mic) mic.addEventListener("click", () => { if (!mic.classList.contains("on")) base = box.value; }, true);
+    // the microphone can arrive after the first paint (the course server's speaking check, the artifact's dictation)
+    const mic = speak ? Speech.slot(() => {
+      box.placeholder = t("Press Speak and talk. Your words appear here.");
+      const m = micBtn({ onText: (x) => { box.value = (base + " " + x).trim(); upd(); }, onEnd: () => { base = box.value; } });
+      m.addEventListener("click", () => { if (!m.classList.contains("on")) base = box.value; }, true);
+      return m;
+    }, () => { box.placeholder = t("Say it aloud. You can also type what you said to get feedback."); }, box) : null;
     add(model, h("div.eyebrow", t("Model answer")), h("p.it", task.model), sayBtn(task.model, { label: t("Listen") }));
     let finished = false;
     const finish = (score) => { if (!finished) { finished = true; Store.addXP(25); } onDone && onDone(score); };
@@ -131,7 +136,7 @@
     const send = h("button.btn.primary", { type: "button", onclick: () => submit() }, t("Send"));
     let base = "", cut = false;
     const fit = (x) => { if (!self || x.length <= CAP) return x; if (!cut) { cut = true; I.toast(t("Your message was cut to {n} characters.", { n: CAP })); } return x.slice(0, CAP); };
-    const mic = Speech.canListen() ? micBtn({ onText: (x) => { input.value = fit((base + " " + x).trim()); }, onEnd: () => { base = ""; cut = false; if (input.value.trim()) submit(); } }, { autoStop: true }) : null;
+    const mic = Speech.slot(() => micBtn({ onText: (x) => { input.value = fit((base + " " + x).trim()); }, onEnd: () => { base = ""; cut = false; if (input.value.trim()) submit(); } }, { autoStop: true }), null, input);
     const hints = h("div.hints");
     // On the course's own server the button shows only while the server answers suggestions; on the artifact it is always there.
     const hintBtn = h("button.btn.ghost.small", { type: "button", onclick: suggest }, t("Suggest a reply"));

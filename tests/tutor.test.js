@@ -109,19 +109,23 @@ const { chromium } = require('playwright');
       ok((await last()).prompt.length < 3200, 'a 4,200-character typed answer is cut so "Why?" stays within the task\'s size: ' + (await last()).prompt.length);
     }
   }
-  // 50 answered questions leave no growing number of listeners ("Why?" slots that are gone stop following)
+  // 50 wrong answers, each with its "Why?" slot, leave no growing number of listeners: slots whose screen is gone stop
+  // following when the next one is made, whether or not anything changed meanwhile (always a wrong option: a right one
+  // makes no slot, and the shuffled order used to decide whether this tested anything)
   { await p.goto(base + '#review'); await p.waitForTimeout(100);
     const before = await p.evaluate(() => ITALIANO.Store.listening);
-    await p.evaluate(() => { const host = document.createElement('div'); host.id = 'many'; document.querySelector('main').append(host);
+    const right = await p.evaluate(() => { const host = document.createElement('div'); host.id = 'many'; document.querySelector('main').append(host);
       const u = ITALIANO.unitById('a2-03'), one = ITALIANO.Rounds.reading(u)[0], items = []; for (let i = 0; i < 50; i++) items.push(Object.assign({}, one));
-      window.__many = 0; ITALIANO.run(host, items, { onFinish: () => {} }); });
+      ITALIANO.run(host, items, { onFinish: () => {} }); return one.options[one.answer].label; });
+    let slots = 0;
     for (let i = 0; i < 50; i++) {
-      await p.click('#many .opt >> nth=' + ((await p.evaluate(() => { const o = [...document.querySelectorAll('#many .opt')]; return o.length; })) - 1));
+      await p.locator('#many .opt:not([disabled])').filter({ hasNotText: right }).first().click();
+      if (await p.$('#many .rfoot.bad .tutor-slot')) slots++;
       const go = await p.$('#many button:has-text("Continue")'); if (go) await go.click();
     }
     await p.waitForTimeout(100);
     const after = await p.evaluate(() => ITALIANO.Store.listening);
-    ok(after <= before + 1, '50 answered questions leave the listener count as it was: ' + before + ' -> ' + after);
+    ok(slots === 50 && after <= before + 1, '50 wrong answers (' + slots + ' "Why?" slots) leave the listener count as it was: ' + before + ' -> ' + after);
   }
   // hint: a reply with no suggestions is refused
   await p.goto(base + '#tutor'); await p.waitForSelector('#chat-input');
@@ -207,6 +211,21 @@ const { chromium } = require('playwright');
   await lw.waitForSelector('.task button:has-text("Get feedback from the tutor")');
   ok(!/check yourself against the model answer/.test(await lw.textContent('.task')) && (await lw.inputValue('#write-answer')) === 'Sto scrivendo il testo', 'and when sample arrives the feedback button appears in place, the text kept');
   await ctx.close();
+  // the microphone refused (the artifact's dictation says not_granted): the Speak button goes, and the keyboard focus
+  // goes to the text field it was filling, not to the page's start
+  {
+    const q = await b.newPage({ viewport: { width: 1200, height: 900 } });
+    q.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+    await q.addInitScript(() => {
+      const dict = { onPartial() {}, onFinal() {}, onState() {}, start: () => Promise.reject({ code: 'not_granted' }), stop: () => Promise.resolve() };
+      window.claude = { use: (n) => (n === 'dictation' ? Promise.resolve(dict) : Promise.reject(new Error('not here'))) };
+    });
+    await q.goto(base + '#a1-01-or'); await q.waitForSelector('#speak-answer'); await q.waitForSelector('button.mic');
+    await q.focus('button.mic'); await q.keyboard.press('Enter');
+    await q.waitForFunction(() => !document.querySelector('button.mic'));
+    ok(await q.evaluate(() => document.activeElement && document.activeElement.id === 'speak-answer'), 'the Speak button refused and gone: the focus is on the answer field: ' + (await q.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.tagName))));
+    await q.close();
+  }
   await b.close();
   console.log('ERRORS ' + JSON.stringify(errs));
 })().catch((e) => { console.log('ERRORS ' + JSON.stringify(['CRASH ' + e.message])); process.exit(0); });

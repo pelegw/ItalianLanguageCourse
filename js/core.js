@@ -322,10 +322,11 @@
     },
     get admin() { return !!Account.me && Account.me.role === "admin"; },
     signIn() { location.href = "login"; },
+    leaving: false, // true while signOut runs (Refresh does not reload then)
     // Saves anything still waiting, then leaves nothing of this learner behind in the browser. If the server cannot be reached
     // the learner stays signed in with their progress intact; resolves whether they left.
     async signOut() {
-      cloud.lost = false;
+      Account.leaving = true; cloud.lost = false;
       const loaded = () => cloud.ready.state && cloud.ready.srs;
       // Progress that was never fetched is not safe to leave behind: fetch it first, so local changes are compared with it
       // (the newer copy wins; a newer local copy is then queued for upload below) instead of being wiped unseen.
@@ -344,7 +345,7 @@
       // Session already gone (401): the server stored nothing, so keep the local copy for this learner's next sign-in.
       if (cloud.lost) { cloud.refs = null; location.href = "login"; return true; }
       if (ok) ok = await Account.api("POST", "auth/logout", null, SIGNOUT_WAIT).then(() => true, (e) => !!e && e.code === 401); // 2xx or 401 (already out); anything else, stay
-      if (!ok) { toast(I.t("Could not reach the server, so you are still signed in. Your progress on this device is kept.")); return false; }
+      if (!ok) { Account.leaving = false; toast(I.t("Could not reach the server, so you are still signed in. Your progress on this device is kept.")); return false; }
       // Something changed while the requests above ran: it was never sent, so keep the copy, as after a 401. The same learner's
       // next sign-in uploads it (marker and owner key stay); anyone else's sign-in wipes it.
       const unsent = cloud.dirty.state || cloud.dirty.srs || cloud.busy.state || cloud.busy.srs;
@@ -408,6 +409,24 @@
     },
     card(key) { return srs.c[key]; },
     reset() { state = blank(); srs = { t: 0, c: {} }; persist("state"); persist("srs"); changed(); },
+    // Before Refresh reloads the page: true when a reload cannot lose progress. Either everything waiting has reached the
+    // server within ms, or this browser holds the newest copy of both documents (persist() writes it at once, and after the
+    // reload initServer's first pull uploads a browser copy that is newer, as the italiano.based.v1 marker survives a reload).
+    async settle(ms) {
+      const flush = async () => {
+        for (const which of ["state", "srs"]) {
+          if (!cloud.refs || !cloud.ready[which]) continue;
+          clearTimeout(cloud.timer[which]);
+          while (cloud.busy[which]) await cloud.busy[which];
+          await push(which);
+        }
+        return !cloud.dirty.state && !cloud.dirty.srs;
+      };
+      const kept = () => {
+        try { return [[state, K_STATE], [srs, K_SRS]].every(([doc, key]) => !doc.t || (JSON.parse(localStorage.getItem(key)) || {}).t === doc.t); } catch (e) { return false; }
+      };
+      return (await Promise.race([flush(), new Promise((r) => setTimeout(() => r(false), ms))])) || kept();
+    },
   };
 
   /* ---------- speech out (listening) and in (speaking) ---------- */
@@ -456,6 +475,29 @@
     return new Blob([view.buffer], { type: "audio/wav" });
   }
 
+  // A piece of a screen that depends on something that can arrive after the first paint (the tutor, the microphone):
+  // on() while can() holds, off() (or nothing) while it does not. Only the slot's own contents are swapped when it
+  // changes, so nothing else on the screen is redrawn (no typed text, choice or playing audio is lost). It stops
+  // following once it is off the page: checked one task after it was made (screens are built and attached in one go),
+  // and again whenever it is asked to redraw, or another slot is made (so slots of screens that are gone do not pile up
+  // between changes). back: where the keyboard focus goes if it was inside what was swapped out.
+  const slots = new Map(); // draw -> its box, once settled
+  function slotWhen(sel, can, on, off, back) {
+    slots.forEach((b, d) => { if (!b.isConnected) { listeners.delete(d); slots.delete(d); } });
+    const box = h(sel);
+    let now = null, settled = false;
+    const draw = () => {
+      if (settled && !box.isConnected) { listeners.delete(draw); slots.delete(draw); return; }
+      const c = can(); if (c === now) return; now = c;
+      const el = c ? on && on() : off && off(), had = box.contains(document.activeElement);
+      box.replaceChildren(...(el ? [el] : []));
+      if (had && back && !box.contains(document.activeElement)) back.focus({ preventScroll: true });
+    };
+    draw(); listeners.add(draw);
+    setTimeout(() => { settled = true; if (!box.isConnected) listeners.delete(draw); else slots.set(draw, box); }, 0);
+    return box;
+  }
+
   const Speech = {
     tts: null, dict: null, ttsOff: false, warned: false, handler: null, buffer: "", partial: "", listening: false,
     remote: null, audio: null, turn: 0, rec: null, settle: null, // the self-hosted course server's voice and speaking check
@@ -490,6 +532,11 @@
     emit(final) { const hd = Speech.handler; if (hd && hd.onText) hd.onText((Speech.buffer + " " + Speech.partial).trim(), !!final); },
     canRecord() { return !!(Speech.remote && Speech.remote.listen && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); },
     canListen() { return !!Speech.dict || Speech.canRecord(); },
+    // The microphone's parts of a screen (the Speak button, a sentence that depends on it), swapped in place when the
+    // dictation capability or the course server's speaking check arrives after the first paint (AI.slot's rule). back:
+    // the text field the Speak button fills, which takes the focus if the button goes (the microphone refused).
+    slot(on, off, back) { return slotWhen("span.mic-slot", () => Speech.canListen(), on, off, back); },
+    voiceSlot(on, off) { return slotWhen("span.voice-slot", () => Speech.canSpeak(), on, off); }, // the same, for a voice
     // The course server: record, send, and get back what was heard, with pronunciation scores when handler.ref
     // names the sentence the learner is reading. There is no live text while speaking.
     listenRemote(handler) {
@@ -566,15 +613,25 @@
         return r.ok ? URL.createObjectURL(await r.blob()) : null;
       } catch (e) { return null; }
     },
+    // What is being read aloud now (one token per Speech.say not yet settled; stop() empties it), and whether the voice or
+    // the microphone is in use: Refresh does not reload the page while it is (busy()).
+    saying: new Set(),
+    busy() { return Speech.listening || Speech.saying.size > 0; },
     stop() {
-      Speech.turn++;
+      Speech.turn++; Speech.saying.clear();
       if (Speech.audio) { try { Speech.audio.pause(); } catch (e) { /* ignore */ } }
       if (Speech.settle) Speech.settle(null);
       if (Speech.tts) Speech.tts.stop().catch(() => {});
       if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
     },
     // what: Italian string, or [{text, voice}] lines read in order. opts: {slow, onLine(i)}
-    async say(what, opts) {
+    say(what, opts) {
+      const mine = {}; Speech.saying.add(mine);
+      const run = Speech.sayNow(what, opts);
+      run.then(() => Speech.saying.delete(mine), () => Speech.saying.delete(mine));
+      return run;
+    },
+    async sayNow(what, opts) {
       opts = opts || {};
       if (Speech.ttsOff) return false;
       const rate = Math.max(0.7, Math.min(1.5, (state.prefs.rate || 0.9) * (opts.slow ? 0.8 : 1)));
@@ -718,23 +775,16 @@
     // (switched off for the page): the slot swaps only its own contents then, so nothing else on the screen is redrawn
     // (no typed text, choice or playing audio is lost). It stops following once it is off the page: checked one task
     // after it was made (screens are built and attached in one go), and again whenever it is asked to redraw.
-    slot(task, on, off) {
-      const box = h("span.tutor-slot");
-      let now = null, settled = false;
-      const draw = () => {
-        if (settled && !box.isConnected) { listeners.delete(draw); return; }
-        const can = AI.can(task); if (can === now) return; now = can;
-        const el = can ? on && on() : off && off();
-        box.replaceChildren(...(el ? [el] : []));
-      };
-      draw(); listeners.add(draw);
-      setTimeout(() => { settled = true; if (!box.isConnected) listeners.delete(draw); }, 0);
-      return box;
-    },
+    slot(task, on, off) { return slotWhen("span.tutor-slot", () => AI.can(task), on, off); },
     // Every tutor call is given AI.signal(): it is cancelled when the learner leaves the screen (AI.leave, called on
     // every navigation), and also by `own` when given (a Stop button). A cancelled call shows nothing.
     screen: new AbortController(),
-    leave() { AI.screen.abort(); AI.screen = new AbortController(); },
+    leave() { AI.screen.abort(); AI.screen = new AbortController(); AI.shown = false; },
+    // For Refresh, which does not reload while a tutor call runs (pending) or a reply is on screen (shown: a reply has
+    // arrived since the last AI.leave, which every navigation and every switch inside a screen calls).
+    pending: 0, shown: false,
+    get busy() { return AI.pending > 0 || AI.shown; },
+    track(run) { AI.pending++; const end = () => { AI.pending = Math.max(0, AI.pending - 1); }; run.then(end, end); return run; },
     signal(own) {
       const c = new AbortController(), stop = () => c.abort();
       [AI.screen.signal, own].forEach((s) => { if (!s) return; if (s.aborted) stop(); else s.addEventListener("abort", stop, { once: true }); });
@@ -748,9 +798,9 @@
       return code;
     },
     // A reply that arrives after its call was stopped (a copy whose `sample` ignores the signal) is not used.
-    text(input, opts) { return AI.fn(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; }); },
-    json(input, opts) { return AI.fn.json(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; }); },
-    kept: (opts) => (v) => { if (opts && opts.signal && opts.signal.aborted) throw { code: "cancelled" }; return v; },
+    text(input, opts) { return AI.track(AI.fn(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; })); },
+    json(input, opts) { return AI.track(AI.fn.json(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; })); },
+    kept: (opts) => (v) => { if (opts && opts.signal && opts.signal.aborted) throw { code: "cancelled" }; AI.shown = true; return v; },
     say(code) {
       /* i18n:start */
       const SAY = {
@@ -779,6 +829,129 @@
     B2: "B2: natural adult Italian with idioms, subjunctive and hypotheticals, at a normal conversational length.",
   };
 
-  Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, levelGuide });
+  /* ---------- a new version of the course: an open page picks it up by itself (self-hosted copy only) ---------- */
+  // nginx puts the version of the course files in <meta name="italiano-version"> and answers GET api/version with the
+  // version it serves now (nginx/version.sh). When they differ, the page reloads itself once per version per tab, only
+  // when nothing can be lost: on the next move between screens (that screen is replaced anyway), or after a while hidden
+  // and idle (Refresh.safe, set by js/app.js). Before any automatic reload it asks for the version and the session again
+  // and settles progress, so it never reloads offline, in the middle of a deploy or into the sign-in page. Otherwise, or
+  // if a reload did not bring the version, a notice (js/app.js) offers a Reload button; it can be closed for that version.
+  // After an automatic attempt that failed (a request failed or timed out), none is tried for cfg.gap, so moves are not
+  // held up again and again while the server half-answers. Without the backend tag (the artifact) nothing here runs.
+  // A check that fails does nothing.
+  const K_REFRESH = "italiano.refresh.v1"; // sessionStorage: per tab, survives the reload: { v, at, y, hash }
+  const K_CLOSED = "italiano.refresh.closed.v1"; // sessionStorage: the version whose notice was closed in this tab
+  const Refresh = (() => {
+    const meta = document.querySelector('meta[name="italiano-version"]');
+    const loaded = meta ? meta.content : "";
+    // every: a check while open; gap: the least time between checks on moves and returns; hiddenFor: hidden this long
+    // (and idle) before a reload; noteAfter: a pending version shows the notice after this long; wait: each request's limit.
+    const cfg = { every: 600000, gap: 60000, hiddenFor: 60000, noteAfter: 900000, wait: 4000 };
+    let latest = "", since = 0, going = false, last = null, hidAt = 0, hideTimer = 0, noteTimer = 0, started = false, canWrite = null, told = false, failedAt = null, inflight = null;
+    const ago = (at) => Math.abs(Date.now() - at); // intervals on this device only; a clock set back cannot block anything
+    const record = () => { try { const r = JSON.parse(sessionStorage.getItem(K_REFRESH)); return r && typeof r === "object" ? r : null; } catch (e) { return null; } };
+    const writable = () => {
+      if (canWrite === null) try { sessionStorage.setItem(K_REFRESH + ".probe", "1"); sessionStorage.removeItem(K_REFRESH + ".probe"); canWrite = true; } catch (e) { canWrite = false; }
+      return canWrite;
+    };
+    const tried = () => !!latest && (record() || {}).v === latest;
+    // the closed version is also kept here, so Close works when sessionStorage cannot be written
+    let shut = "";
+    const closed = () => { try { return sessionStorage.getItem(K_CLOSED) || shut; } catch (e) { return shut; } };
+    const tell = () => { if (R.note !== told) { told = R.note; changed(); } }; // the header redraws when the notice comes or goes
+    // The version now served, or "" (offline, an older nginx without it, an error, no answer within cfg.wait). Never throws.
+    async function ask() {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), cfg.wait);
+      try {
+        // ?t=: a cache in front (a Cloudflare rule that overrides the origin's no-store) cannot keep an old answer; nginx's
+        // exact location ignores the query, and its log leaves queries out
+        const r = await fetch(backend + "version?t=" + Date.now(), { cache: "no-store", credentials: "same-origin", signal: ctl.signal });
+        const d = r.status === 200 ? await r.json() : null;
+        return d && typeof d.v === "string" && /^[\w.-]{1,64}$/.test(d.v) ? d.v : "";
+      } catch (e) { return ""; } finally { clearTimeout(timer); }
+    }
+    // One reload attempt (see go): resolves false when it did not reload.
+    async function attempt(why, still) {
+      const auto = why !== "asked", failed = () => { if (auto) failedAt = Date.now(); return false; };
+      if (auto && !R.due()) return false;
+      if (why === "hidden" && !R.safe()) return false;
+      going = true;
+      try {
+        const v = await ask();
+        if (!v) return failed();
+        if (v === loaded) { latest = ""; tell(); return false; }
+        latest = v;
+        if (auto) {
+          if (!R.due()) return false;
+          // a 401: the session ended without the page knowing, and a reload would land on the sign-in page; a 502:
+          // the app is still being rebuilt
+          try { await Account.api("GET", "me", null, cfg.wait); } catch (e) { return failed(); }
+        }
+        if (!(await Store.settle(cfg.wait))) return failed();
+        if (Account.leaving || (still && !still())) return false;
+        if (why === "hidden" && !(document.hidden && R.safe())) return false;
+        try { sessionStorage.setItem(K_REFRESH, JSON.stringify({ v, at: Date.now(), y: why === "hidden" ? Math.round(window.scrollY) : 0, hash: location.hash })); }
+        catch (e) { if (auto) return false; }
+        // a notice closed before: if this reload does not bring the version, the notice comes back (no attempt is left)
+        try { sessionStorage.removeItem(K_CLOSED); } catch (e) { /* nothing kept */ }
+        location.reload();
+        return true;
+      } finally { going = false; }
+    }
+    const R = {
+      cfg, get loaded() { return loaded; }, get latest() { return latest; }, get going() { return going; },
+      get pending() { return latest !== "" && latest !== loaded; },
+      // an automatic reload is still allowed for the pending version (and the last attempt did not just fail)
+      due() { return R.pending && !tried() && writable() && (failedAt === null || ago(failedAt) >= cfg.gap); },
+      // the notice shows: this tab already reloaded for this version, cannot keep a record, or waited long enough; and
+      // it was not closed for this version
+      get note() { return R.pending && closed() !== latest && (tried() || !writable() || ago(since) >= cfg.noteAfter); },
+      close() { shut = latest; try { sessionStorage.setItem(K_CLOSED, latest); } catch (e) { /* kept in shut for this page */ } tell(); },
+      safe: () => !document.querySelector("#main > *"), // nothing was ever drawn; js/app.js replaces it with its idle()
+      async check(force) {
+        if (!Account.backend) return;
+        if (!force && last !== null && ago(last) < cfg.gap) return;
+        last = Date.now();
+        const v = await ask();
+        if (!v) return;
+        if (v === loaded) latest = ""; // a rolled-back deploy withdraws the notice
+        else if (v !== latest) {
+          latest = v; since = Date.now();
+          clearTimeout(noteTimer); noteTimer = setTimeout(tell, cfg.noteAfter + 50);
+        }
+        tell();
+        if (document.hidden && hidAt && ago(hidAt) >= cfg.hiddenFor) R.go("hidden");
+      },
+      // why: "move" (the hash changed: the new screen is about to be drawn), "hidden" (hidden and idle), "asked" (the
+      // notice's button). still(): for a move, false once something else has drawn a screen meanwhile. Resolves false
+      // when it did not reload.
+      go(why, still) {
+        // the Reload button pressed while an automatic attempt runs: its outcome, then (if it did not reload) one of its own
+        if (going && why === "asked" && inflight) return inflight.then((ok) => ok || R.go(why, still));
+        if (!Account.backend || going || Account.leaving || !R.pending) return Promise.resolve(false);
+        return (inflight = attempt(why, still));
+      },
+      // Where a reload while hidden left the page: the same screen, scrolled as it was (js/app.js, after the first draw).
+      back() { const r = record(); return r && ago(r.at || 0) < 15000 && r.hash === location.hash && r.y > 0 ? r.y : 0; },
+      start() {
+        if (!Account.backend || started) return;
+        started = true;
+        setInterval(() => R.check(true), cfg.every);
+        const hide = () => { clearTimeout(hideTimer); hidAt = Date.now(); hideTimer = setTimeout(() => R.go("hidden"), cfg.hiddenFor); };
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) hide();
+          else { clearTimeout(hideTimer); hidAt = 0; R.check(); }
+        });
+        window.addEventListener("pageshow", (e) => { if (e.persisted) R.check(); });
+        if (document.hidden) hide(); // opened in a background tab
+        R.check(true);
+      },
+    };
+    return R;
+  })();
+
+  Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, Refresh, levelGuide });
   I.boot = function () { initCloud(); Speech.init(); AI.init(); };
+  // Started here, not from I.boot: a tab whose later scripts failed to load in the middle of a deploy still heals.
+  Refresh.start();
 })();

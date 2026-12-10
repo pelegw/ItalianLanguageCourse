@@ -18,7 +18,10 @@ explanation language is separate and already works for English, Russian and Hebr
 
 After adding interface strings or course content, run the same command again with just the code
 (`node tools/make-pack.js ru`): translations already made are kept and only the new strings come back as
-`"EN: ..."` or `""`. If you reword existing English, delete its old translation in the pack so it is offered again.
+`"EN: ..."` or `""`. A content list that grew at the end (new drills, phrases, questions) keeps the translations of its
+first entries; every change of length is printed, and a list that shrank loses all its translations with a warning
+(lists must only grow: tools/SCHEMA.md). `node tools/content/run.js pack-todo ru` lists the new `EN:` slots for
+translators and `pack-apply ru` writes their work into slots that are still open (tools/content/README.md). If you reword existing English, delete its old translation in the pack so it is offered again.
 `tests/lang.test.js` fails while any `"EN: ..."` value is left in a pack.
 
 Adding course content: each level is one file in `content/` (format in `tools/SCHEMA.md`,

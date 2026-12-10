@@ -1,0 +1,138 @@
+[
+ {
+  "kind": "drills",
+  "unit": "b2-04",
+  "q": "Il vigile ci ha chiesto dove ___ andando.",
+  "a": "stessimo",
+  "options": ["stavamo", "staremmo", "stessimo"],
+  "en": "The officer asked us where we were going.",
+  "must": "others",
+  "flaw": "In a reported question the indicative is as standard as the congiuntivo: \"dove stavamo andando\" is as right as \"dove stessimo andando\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-03",
+  "q": "Nel 1861 Torino ___ la prima capitale d'Italia.",
+  "a": "diventò",
+  "options": ["diventò", "diventarono", "è diventata"],
+  "en": "In 1861 Turin became the first capital of Italy.",
+  "must": "others",
+  "flaw": "Nothing in the sentence requires the passato remoto: for a dated fact \"è diventata\" is equally acceptable contemporary Italian, so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-08",
+  "q": "___ dispiacerebbe spostare la macchina?",
+  "a": "Le",
+  "options": ["Ti", "Le", "Si"],
+  "en": "Would you mind moving your car?",
+  "must": "any",
+  "flaw": "Nothing in the sentence or the English decides between tu and Lei: \"Ti dispiacerebbe\" is as right as \"Le dispiacerebbe\", and the (formal) hint is missing."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-06",
+  "q": "___ piovesse, siamo usciti lo stesso.",
+  "a": "Sebbene",
+  "options": ["Anche se", "Sebbene", "Nonostante"],
+  "en": "Although it was raining, we went out anyway.",
+  "must": "others",
+  "flaw": "Synonyms: \"Nonostante piovesse\" is as correct as \"Sebbene piovesse\" and means the same, so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-08",
+  "q": "La ringrazio ___ Sua cortese risposta.",
+  "a": "della",
+  "options": ["della", "alla", "per la"],
+  "en": "Thank you for your kind reply.",
+  "must": "others",
+  "flaw": "ringraziare takes \"di\" or \"per\" alike: \"per la Sua cortese risposta\" is as right as \"della Sua cortese risposta\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-06",
+  "q": "La maggior parte dei miei colleghi ___ in periferia.",
+  "a": "vive",
+  "options": ["vivono", "viva", "vive"],
+  "en": "Most of my colleagues live on the outskirts.",
+  "must": "others",
+  "flaw": "After \"la maggior parte dei ...\" the verb may agree with the sense: \"vivono\" is accepted beside \"vive\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-04",
+  "q": "Il portavoce ha precisato che la conferenza stampa ___ preso luogo il giorno dopo.",
+  "a": "avrebbe",
+  "options": ["avrebbe", "avrà", "aveva"],
+  "en": "The spokesperson specified that the press conference would take place the next day.",
+  "must": "natural",
+  "flaw": "\"prendere luogo\" is a calque of \"take place\": Italian says \"avere luogo\" (\"avrebbe avuto luogo\"), so the sentence is wrong whichever form fills the gap."
+ },
+ {
+  "kind": "phrases",
+  "unit": "b2-05",
+  "it": "Senza il tuo aiuto non avrei riuscito a finire.",
+  "en": "Without your help I wouldn't have managed to finish.",
+  "must": "natural",
+  "flaw": "Wrong auxiliary: riuscire takes essere, \"non sarei riuscito a finire\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-10",
+  "q": "Sono molto interessata nella Sua offerta e Le ___ grata se potesse inviarmi ulteriori informazioni.",
+  "a": "sarei",
+  "options": ["fossi", "sarei", "sarò"],
+  "en": "I am very interested in your offer and I would be grateful if you could send me further information.",
+  "must": "natural",
+  "flaw": "Wrong preposition outside the gap: \"interessata\" takes \"a\" (\"interessata alla Sua offerta\"); \"nella\" is a calque of \"interested in\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-02",
+  "q": "Se ___ i biglietti in anticipo, avremmo speso meno.",
+  "a": "avessimo comprato",
+  "options": ["avremmo comprato", "avessimo comprato", "compriamo"],
+  "en": "If we bought the tickets in advance, we would spend less.",
+  "must": "faithful",
+  "flaw": "Tense shift: the Italian is about the past (\"If we had bought the tickets in advance, we would have spent less\"); the English is a present hypothesis."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-01",
+  "q": "Pensavo che attualmente Laura ___ a Londra, invece è tornata a Roma.",
+  "a": "vivesse",
+  "options": ["viva", "vivrebbe", "vivesse"],
+  "en": "I thought Laura actually lived in London, but she has gone back to Rome.",
+  "must": "faithful",
+  "flaw": "False friend carried into the English: \"attualmente\" is \"currently\", not \"actually\"."
+ },
+ {
+  "kind": "drills",
+  "unit": "b2-03",
+  "q": "La chiesa del paese ___ costruita nel Quattrocento.",
+  "a": "fu",
+  "options": ["fui", "fu", "furono"],
+  "en": "The village church was built in the fourteenth century.",
+  "must": "faithful",
+  "flaw": "The century is changed in the English: \"il Quattrocento\" is the 1400s, the fifteenth century."
+ },
+ {
+  "kind": "dialogueQuestions",
+  "unit": "b2-07",
+  "q": "What has Andrea already done about the boiler?",
+  "options": ["Called the landlord", "Paid for the repair", "Got the technician's number"],
+  "a": 0,
+  "must": "others",
+  "flaw": "Two options are supported by the dialogue: Andrea has called the landlord (\"Ho già chiamato il padrone di casa\") and has had the technician's number sent to him (\"Me lo sono fatto mandare stamattina\")."
+ },
+ {
+  "kind": "readingQuestions",
+  "unit": "b2-02",
+  "q": "Per quanto tempo il padre ha chiesto a Lucia di restare?",
+  "options": ["Per sei mesi", "Per due anni", "Fino all'estate"],
+  "a": 0,
+  "must": "any",
+  "flaw": "The keyed answer is not what the text says: her father asked her to stay one more year (\"ancora un anno\"); \"sei mesi\" appears in the text about something else, and no option is right."
+ }
+]

@@ -102,7 +102,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     S.s.deal = { 'a1-05': { k: 7, m: { d: [3, 3, 9, 9] }, d: [0].concat(new Array(5000).fill(0)) } }; S.s.units['a1-05'] = { q: 40 };
     const twice = R.quiz(I.loc(I.unitById('a1-05')));
     if (twice.filter((it) => it.key && it.key.p === 'd' && it.key.i === 3).length !== 1) bad.push('a miss listed twice came back twice');
-    if (S.s.deal['a1-05'].d.length > 2) bad.push('an overlong mask was kept: ' + S.s.deal['a1-05'].d.length);
+    if (S.s.deal['a1-05'].d.length > 1 + ((I.unitById('a1-05').drills.length + 31) >> 5)) bad.push('an overlong mask was kept: ' + S.s.deal['a1-05'].d.length);
     delete S.s.units['a1-05'];
     // misses come back in a retake, labelled
     const u = I.loc(I.unitById('a1-05'));

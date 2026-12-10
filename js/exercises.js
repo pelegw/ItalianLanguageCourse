@@ -28,7 +28,7 @@
   function sayBtn(what, opts) {
     opts = opts || {};
     const b = h("button.say" + (opts.slow ? ".slow" : "") + (opts.big ? ".big" : ""), {
-      type: "button", title: opts.slow ? t("Play slowly") : t("Listen"), "aria-label": opts.slow ? t("Play slowly") : t("Listen"),
+      type: "button", title: opts.slow ? t("Play slowly") : t("Listen"), "aria-label": (opts.slow ? t("Play slowly") : t("Listen")) + (opts.name ? ": " + opts.name : ""), // name: the word, for screen readers
       onclick: (e) => { e.stopPropagation(); b.classList.add("on"); Speech.say(typeof what === "function" ? what() : what, { slow: opts.slow, onLine: opts.onLine, tutor: opts.tutor }).finally(() => b.classList.remove("on")); },
     }, icon(opts.slow ? "slow" : "play"), opts.label ? h("span", opts.label) : null);
     return b;
@@ -93,7 +93,8 @@
     },
     drill(unit, d) {
       const opts = shuffle(d.options);
-      return { type: "choice", unit: unit.id, ask: t("Fill the gap"), prompt: d.q, promptIt: true, sub: d.en, options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(d.a), after: d.q.replace("___", d.a), sayAfter: d.q.replace("___", d.a), grammar: unit.grammar.map((g) => g.h).join("; ") };
+      return { type: "choice", unit: unit.id, ask: t("Fill the gap"), prompt: d.q, promptIt: true, sub: d.en, options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(d.a), after: d.q.replace("___", d.a), sayAfter: d.q.replace("___", d.a),
+        grammar: Number.isInteger(d.g) && unit.grammar[d.g] ? unit.grammar[d.g].h : unit.grammar.map((g) => g.h).join("; ") }; // g: the grammar section it practises
     },
     build(unit, ph) {
       const clean = ph[0].replace(/[.!?]+$/, "");
@@ -259,7 +260,8 @@
   /* ---------- dealing: a unit's own rounds go through its items before any comes back ---------- */
   // Store.s.deal[unitId] = { k: seed, t: day last used, d|v|s|f: [cycle, ...32-bit words: bit i = item i dealt this cycle],
   //   m: { d|v|s|f: [items missed on the first try and not answered right since] } }. Safe to lose: it is rebuilt when
-  // missing or malformed, and the worst that can happen is a few repeats. Pools: d drills, v vocab, s Pool.sentences, f Pool.forms.
+  // missing or malformed, and the worst that can happen is a few repeats. Pools: d drills, v vocab, s Pool.sentences, f Pool.forms,
+  // dq the dialogue's questions, rq the reading's (dealt, never noted as missed: they make sense only beside their text).
   const fnv = (str) => { let x = 2166136261; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
   const seeded = (n, seed) => { // mulberry32 + Fisher-Yates
     const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
@@ -267,7 +269,7 @@
     for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   };
-  const POOLS = ["d", "v", "s", "f"], KEEP = 12, ints = (a) => Array.isArray(a) && a.every((x) => Number.isInteger(x) && x >= 0);
+  const POOLS = ["d", "v", "s", "f"], DECKS = POOLS.concat(["dq", "rq"]), KEEP = 12, ints = (a) => Array.isArray(a) && a.every((x) => Number.isInteger(x) && x >= 0);
   const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
   const has = (a, i) => ((a[1 + (i >> 5)] || 0) >>> (i & 31)) & 1;
   const mark = (a, i, on) => { const w = 1 + (i >> 5); while (a.length <= w) a.push(0); a[w] = (on ? a[w] | (1 << (i & 31)) : a[w] & ~(1 << (i & 31))) >>> 0; };
@@ -279,25 +281,28 @@
       const all = Deal.all();
       let r = all[uid];
       if (!isObj(r) || !Number.isInteger(r.k)) r = all[uid] = { k: Deal.seed() };
-      POOLS.forEach((p) => { if (r[p] !== undefined && !(ints(r[p]) && r[p].length)) delete r[p]; });
+      DECKS.forEach((p) => { if (r[p] !== undefined && !(ints(r[p]) && r[p].length)) delete r[p]; });
       if (!isObj(r.m)) r.m = {};
       POOLS.forEach((p) => { if (r.m[p] !== undefined) { if (ints(r.m[p])) r.m[p] = [...new Set(r.m[p])].slice(-6); else delete r.m[p]; } });
       return r;
     },
     missed(uid, p) { const r = isObj(Store.s.deal) && Store.s.deal[uid]; return isObj(r) && isObj(r.m) && ints(r.m[p]) ? [...new Set(r.m[p])] : []; },
-    // want indices of n items, none dealt before in this cycle; o: { pred(i), rank(i) (lower first), missed: how many may be the learner's misses }
+    // want indices of n items, none dealt before in this cycle; o: { pred(i), rank(i) (lower first), missed: how many may be the learner's misses,
+    //   group(i): items of different groups take turns (a unit's drills by grammar section), rec: a record kept elsewhere to use
+    //   instead of Deal.rec(uid) (js/basics.js), misses: the list of misses to bring back instead of Deal.missed(uid, p) }
     take(uid, p, n, want, o) {
       o = o || {};
-      const r = Deal.rec(uid), a = r[p] || (r[p] = [0]), taken = drawn[uid + "|" + p] || (drawn[uid + "|" + p] = new Set());
+      const r = o.rec || Deal.rec(uid), a = r[p] || (r[p] = [0]), taken = drawn[uid + "|" + p] || (drawn[uid + "|" + p] = new Set());
       r.t = I.dayNum(); // only dealing counts as use: a miss noted elsewhere never outranks a unit's deck when records are pruned
       if (a.length > 1 + ((n + 31) >> 5)) a.length = 1 + ((n + 31) >> 5); // a mask longer than its pool (a damaged copy) is cut
       const pred = (i) => !taken.has(i) && (!o.pred || o.pred(i)), out = [];
       want = Math.min(want, [...Array(n).keys()].filter(pred).length);
       const got = (i, again) => { out.push({ i, again }); taken.add(i); mark(a, i, true); };
       const most = Math.min(o.missed || 0, want);
-      if (most > 0) Deal.missed(uid, p).filter((i) => i < n && pred(i)).slice(-most).forEach((i) => got(i, true));
+      if (most > 0) (o.misses || Deal.missed(uid, p)).filter((i) => i < n && pred(i)).slice(-most).forEach((i) => got(i, true));
       const order = () => {
         const c = seeded(n, fnv(uid + "|" + p + "|" + r.k + "|" + a[0])).filter((i) => pred(i) && !has(a, i));
+        if (o.group) { const turn = {}; return c.map((i, k) => [i, k, (turn[o.group(i)] = (turn[o.group(i)] || 0) + 1)]).sort((x, y) => x[2] - y[2] || x[1] - y[1]).map((x) => x[0]); }
         return o.rank ? c.map((i, k) => [i, k]).sort((x, y) => o.rank(x[0]) - o.rank(y[0]) || x[1] - y[1]).map((x) => x[0]) : c;
       };
       let next = order();
@@ -334,7 +339,7 @@
 
   /* ---------- rounds ---------- */
   const keyed = (item, u, p, i, again) => (item ? Object.assign(item, { key: { u: u.id, p, i }, again: !!again }) : null);
-  const sizeOf = (u, p) => { const r = raw(u); return p === "d" ? r.drills.length : p === "v" ? r.vocab.length : p === "s" ? Pool.sentences(r).length : Pool.forms(r).length; };
+  const sizeOf = (u, p) => { const r = raw(u); return p === "d" ? r.drills.length : p === "v" ? r.vocab.length : p === "s" ? Pool.sentences(r).length : p === "dq" ? r.dialogue.questions.length : p === "rq" ? r.reading.questions.length : Pool.forms(r).length; };
   // which sentences a mode may use; dialogue lines only once the unit's dialogue has been met
   const fits = (s, mode, dlg) => (s.src !== "d" || dlg) && (mode === "cloze" ? !!s.cloze : mode === "speak" ? s.dict : s[mode]);
   const MAKE = {
@@ -343,7 +348,9 @@
   };
   // dealt from the unit's own decks
   const deal = (u, p, want, o) => Deal.take(u.id, p, sizeOf(u, p), want, o);
-  const drills = (u, n, missed) => deal(u, "d", n, { missed }).map(({ i, again }) => keyed(Q.drill(u, u.drills[i]), u, "d", i, again));
+  // once a unit's drills say which grammar section they practise (g), the sections take turns, so a round is never all one section
+  const sectioned = (u) => { const r = raw(u); return r.drills.some((d) => Number.isInteger(d.g)) ? (i) => (Number.isInteger(r.drills[i].g) ? r.drills[i].g : -1) : null; };
+  const drills = (u, n, missed) => deal(u, "d", n, { missed, group: sectioned(u) }).map(({ i, again }) => keyed(Q.drill(u, u.drills[i]), u, "d", i, again));
   const sent = (u, mode, n, dlg) => {
     const all = Pool.sentences(raw(u));
     // sentences fit for fewer modes go first, so the short ones stay for dictation and word order
@@ -393,7 +400,8 @@
     // Session 2: sentences, plus a few items from earlier weeks so they keep coming back.
     p2(u) {
       const vs = deal(u, "v", 3).map(({ i }) => keyed(u.vocab[i][0].split(" ").length <= 2 ? Q.translate(u, u.vocab[i]) : Q.vocab(u, u.vocab[i], "en-it"), u, "v", i));
-      return dealt(shuffle(fill(u, [].concat(sent(u, "build", 4), drills(u, 6, 2), sent(u, "cloze", 1), vs, sent(u, "mean", 2), earlier(u, 4)), 20)));
+      // then at most two labelled, unscored items from the Basics steps of this unit the learner has passed (none, and no draws, otherwise)
+      return dealt(shuffle(fill(u, [].concat(sent(u, "build", 4), drills(u, 6, 2), sent(u, "cloze", 1), vs, sent(u, "mean", 2), earlier(u, 4)), 20))).concat(I.Basics ? I.Basics.forRound(u.id, 2) : []);
     },
     dictation(u) { return dealt(sent(u, "dict", 6)); },
     shadow(u) { return dealt(sent(u, "speak", 6)); },
@@ -402,8 +410,14 @@
       const vs = deal(u, "v", 4).map(({ i }, k) => keyed(Q.vocab(u, u.vocab[i], k < 3 ? "en-it" : "listen"), u, "v", i));
       return dealt(shuffle(fill(u, [].concat(drills(u, 7, Store.unit(u.id).q != null ? 3 : 0), formsOr(u, 1), vs, sent(u, "mean", 1), sent(u, "build", 2), sent(u, "dict", 1)), 16)));
     },
-    listening(u) { const c = audioContext(u); const text = u.dialogue.lines.map((l) => (l[0] ? l[0] + ": " : "") + l[1]).join("\n"); return u.dialogue.questions.map((q) => Q.comp(q, c, { unit: u.id, text })); },
-    reading(u) { const c = { kind: "text", title: u.reading.title, text: u.reading.text }; return u.reading.questions.map((q) => Q.comp(q, c, { unit: u.id })); },
+    // A visit's comprehension questions, in the order written: 3 of the dialogue's, 4 of the text's. The unit's own block deals
+    // them, so another visit brings the others while the unit has more; o.free draws at random and leaves the deck alone (the
+    // mock exam); o.shown: the text is on the page already, so it is not repeated above the question (the tutor still gets it).
+    listening(u, o) { const c = audioContext(u), text = u.dialogue.lines.map((l) => (l[0] ? l[0] + ": " : "") + l[1]).join("\n"); return asked(u, "dq", u.dialogue.questions, o).map((q) => Q.comp(q, c, { unit: u.id, text })); },
+    reading(u, o) {
+      const shown = !!(o && o.shown), c = shown ? null : { kind: "text", title: u.reading.title, text: u.reading.text };
+      return asked(u, "rq", u.reading.questions, o).map((q) => Q.comp(q, c, { unit: u.id, text: shown ? u.reading.text : undefined }));
+    },
     // Mixed practice: up to five of the learner's misses, then distinct random items. Never touches a unit's deck.
     mixed(units, n) {
       const out = [], seen = new Set(), add1 = (it) => { if (!it) return; const k = it.key.u + it.key.p + it.key.i; if (!seen.has(k)) { seen.add(k); out.push(it); } };
@@ -418,6 +432,8 @@
       return pick(all, n).map(([u, s]) => keyed(MAKE[kind === "shadow" ? "speak" : "dict"](u, s), u, "s", s.i));
     },
   };
+  const ASK = { dq: 3, rq: 4 };
+  const asked = (u, p, list, o) => (o && o.free ? pick([...list.keys()], ASK[p]) : dealt(deal(u, p, ASK[p]).map(({ i }) => i))).sort((a, b) => a - b).map((i) => list[i]);
   function audioContext(u) {
     const names = [...new Set(u.dialogue.lines.map((l) => l[0]))];
     return { kind: "audio", title: u.dialogue.title, note: u.dialogue.setting, lines: I.cast(u.dialogue.lines) };
@@ -430,7 +446,7 @@
     const queue = items.map((it) => ({ it, first: true }));
     const total = items.length;
     let pos = 0, right = 0, counted = 0, current = null, answered = false, keyHandler = null;
-    const bar = h("div.rbar-fill"), count = h("span.rcount");
+    const bar = h("div.rbar-fill"), count = h("span.rcount", { dir: "ltr" }); // "1 / 10", also in Hebrew
     const stage = h("div.stage"), foot = h("div.rfoot");
     const root = h("div.runner",
       h("div.rtop", h("button.icon-btn", { type: "button", "aria-label": t("Leave this round"), title: t("Leave this round"), onclick: () => { done(); (opts.onExit || (() => {}))(); } }, icon("x")),
@@ -448,12 +464,14 @@
       keys(f) { keyHandler = f; },
       answer(ok, info) {
         if (answered) return; answered = true; info = info || {};
-        if (current.first) { counted++; if (ok) right++; }
+        if (current.first && !current.it.extra) { counted++; if (ok) right++; } // extra: shown and kept by its owner, never scored here (Basics items in a unit's round)
         if (current.first && current.it.key && current.it.type !== "speak") Deal.note(current.it.key, ok);
+        if (current.first && current.it.onFirst) current.it.onFirst(ok); // items without a key keep their own record (js/basics.js)
         if (!ok && opts.retry && current.first) queue.push({ it: current.it, first: false });
         clear(foot); foot.className = "rfoot show " + (ok ? "good" : "bad");
-        const body = h("div.rfoot-body", h("strong", ok ? (info.title || "Giusto!") : (info.title || "Non proprio")),
-          info.detail ? h("div.rdetail", { dir: "auto" }, info.detail) : null, info.note ? h("div.rnote", { dir: "auto" }, info.note) : null);
+        const said = [info.detail ? h("div.rdetail", { dir: "auto" }, info.detail) : null, info.note ? h("div.rnote", { dir: "auto" }, info.note) : null];
+        if (info.noteFirst) said.reverse(); // "Also right. The course's form:" comes before the form
+        const body = h("div.rfoot-body", h("strong", h("span", { dir: "ltr" }, ok ? (info.title || "Giusto!") : (info.title || "Non proprio"))), said); // Italian titles: "Giusto!", not "!Giusto" in Hebrew
         const why = h("div.why", { dir: "auto" });
         const actions = h("div.rfoot-actions");
         if (!ok && current.it.type !== "speak" && current.it.type !== "match") {
@@ -463,7 +481,7 @@
         const go = h("button.btn.primary", { type: "button", onclick: next }, t("Continue"), icon("next"));
         actions.append(go);
         foot.append(body, actions, why);
-        if (info.say) Speech.say(info.say);
+        if (info.say && !current.it.quiet) Speech.say(info.say); // quiet: a round played without listening says nothing
         go.focus({ preventScroll: true });
       },
       skip() { if (!answered) { answered = true; next(); } },
@@ -473,9 +491,9 @@
         if (answered) return; answered = true; info = info || {};
         if (opts.retry && current.first) queue.push({ it: current.it, first: false });
         clear(foot); foot.className = "rfoot show even";
-        foot.append(h("div.rfoot-body", h("strong", info.title || "Anche così?"), info.note ? h("div.rnote", { dir: "auto" }, info.note) : null,
+        foot.append(h("div.rfoot-body", h("strong", h("span", { dir: "ltr" }, info.title || "Anche così?")), info.note ? h("div.rnote", { dir: "auto" }, info.note) : null,
           info.detail ? h("div.rdetail", { dir: "auto" }, info.detail) : null), h("div.rfoot-actions", h("button.btn.primary", { type: "button", onclick: next }, t("Continue"), icon("next"))));
-        if (info.say) Speech.say(info.say);
+        if (info.say && !current.it.quiet) Speech.say(info.say); // quiet: a round played without listening says nothing
         foot.querySelector(".btn.primary").focus({ preventScroll: true });
       },
     };
@@ -493,6 +511,7 @@
       const it = current.it;
       if (!current.first) stage.append(h("div.pill.warn", t("One more try")));
       else if (it.again) stage.append(h("div.pill.warn", t("You missed this one earlier")));
+      if (it.badge) stage.append(h("div.pill", it.badge()));
       if (it.context) stage.append(contextPanel(it.context, pos === 0 || queue[pos - 1].it.context !== it.context));
       stage.append(RENDER[it.type](it, api));
       stage.scrollTop = 0;
@@ -507,9 +526,9 @@
       if (opts.quiet) return opts.onFinish && opts.onFinish(res);
       clear(host).append(h("div.result",
         h("div.eyebrow", opts.title || t("Round complete")),
-        h("div.score", h("span.it", pct == null ? "–" : String(pct)), pct == null ? null : h("small", "%")),
-        h("p.lead", pct == null ? "Fatto." : pct >= 90 ? "Bravissimo!" : pct >= 70 ? "Ben fatto!" : "Continua così, ci sei quasi."),
-        h("p.muted", t("{r} of {n} right on the first try", { r: right, n: counted }) + " · +" + xp + " XP"),
+        h("div.score", { dir: "ltr" }, h("span.it", pct == null ? "–" : String(pct)), pct == null ? null : h("small", "%")),
+        h("p.lead", h("span.it", { dir: "ltr" }, pct == null ? "Fatto." : pct >= 90 ? "Bravissimo!" : pct >= 70 ? "Ben fatto!" : "Continua così, ci sei quasi.")),
+        h("p.muted", t("{r} of {n} right on the first try", { r: right, n: counted }), " · ", h("span", { dir: "ltr" }, "+" + xp + " XP")),
         opts.resultNote ? h("p.muted", opts.resultNote(res)) : null,
         h("div.row.center", h("button.btn.primary", { type: "button", onclick: () => opts.onFinish && opts.onFinish(res) }, t("Continue"), icon("next")))));
     }
@@ -536,12 +555,13 @@
     out.textContent = t("Thinking…");
     const level = item.level || I.levelOf({ id: item.unit || "a1" }), passage = withText ? passageOf(item) : "";
     given = given && String(given).slice(0, 300); // a typed answer can be any length; the task's size is fixed
-    const about = item.type === "build" ? "Translate into Italian: \"" + item.en + "\". Correct answer: \"" + item.it + "\"."
+    const about = item.about ? item.about : item.type === "build" ? "Translate into Italian: \"" + item.en + "\". Correct answer: \"" + item.it + "\"."
       : item.type === "type" ? (item.audio ? "Dictation of: \"" + item.answer + "\"." : "Translate \"" + item.prompt + "\" into Italian. Correct answer: \"" + item.answer + "\".")
       : "Question: \"" + (item.prompt || item.audio) + "\". Options: " + item.options.map((o) => o.label).join(" | ") + ". Correct answer: \"" + item.options[item.answer].label + "\"." +
         (item.sub ? " The learner was shown this meaning: \"" + String(item.sub).slice(0, 300) + "\"." : ""); // a cloze's translation is what decides it
     try {
       await AI.text("You are a patient Italian teacher. A learner at level " + level + " got an exercise wrong. " + about +
+        (item.rules ? " Rules that apply: " + item.rules : "") +
         (passage ? "\nThe question is about this text:\n\"\"\"\n" + passage + "\n\"\"\"\n" : "") +
         (given ? " The learner answered: \"" + given + "\"." : "") + (item.grammar ? " Grammar topic of the unit: " + item.grammar + "." : "") +
         " In at most 50 words, in " + I.explainIn() + ", explain why the correct answer is right" + (passage ? " (point to the part of the text that shows it)" : "") + " and what was wrong with the learner's answer. If you state a rule, give its real scope, not \"always\" unless it is. Plain text, no markdown.",
@@ -549,38 +569,56 @@
     } catch (e) { out.textContent = AI.say(e.code); }
   }
 
+  // was the last input a key (not a pointer)? Then a question without number keys focuses its first option.
+  let byKeys = false;
+  document.addEventListener("keydown", () => { byKeys = true; }, true);
+  document.addEventListener("pointerdown", () => { byKeys = false; }, true);
+
   /* ---------- renderers ---------- */
   const RENDER = {
     choice(it, api) {
-      const btns = it.options.map((o, i) => h("button.opt" + (o.it ? ".it" : ""), { type: "button", dir: o.it ? "ltr" : "auto", onclick: () => choose(i) }, h("kbd", String(i + 1)), h("span", o.label)));
+      // an option may carry node() (a picture shown instead of its label; the label stays the text for feedback and the tutor)
+      // it.nokeys: no number badges or keys (on digit options, pressing 3 for "tre" would choose option 3). Its first option
+      // takes the focus only for someone using the keyboard, and Enter on an option is ignored when held or within 400 ms
+      // of the question appearing (the Enter that pressed Continue must not answer the next question).
+      const shownAt = Date.now(), askId = "ask-" + shownAt + "-" + Math.floor(Math.random() * 1e6);
+      const early = (e) => { if (e.key === "Enter" && (e.repeat || Date.now() - shownAt < 400)) { e.preventDefault(); e.stopPropagation(); } };
+      const btns = it.options.map((o, i) => h("button.opt" + (o.it ? ".it" : ""), { type: "button", dir: o.it ? "ltr" : "auto", onclick: () => choose(i), onkeydown: it.nokeys ? early : null }, it.nokeys ? null : h("kbd", String(i + 1)), o.node ? o.node() : h("span", o.label)));
       function choose(i) {
         if (btns[0].disabled) return;
         btns.forEach((b, j) => { b.disabled = true; if (j === it.answer) b.classList.add("right"); else if (j === i) b.classList.add("wrong"); });
         api.answer(i === it.answer, { detail: it.after || it.options[it.answer].label, given: it.options[i].label, say: it.sayAfter });
       }
-      api.keys((e) => { const n = Number(e.key); if (n >= 1 && n <= btns.length) choose(n - 1); });
+      if (!it.nokeys) api.keys((e) => { const n = Number(e.key); if (n >= 1 && n <= btns.length) choose(n - 1); });
+      else if (byKeys) setTimeout(() => { if (btns[0].isConnected && !btns[0].disabled) btns[0].focus({ preventScroll: true }); }, 30); // no number keys: Tab and Enter instead
       if (it.audio && it.hidden) Speech.say(it.audio);
-      return h("div.q", h("div.ask", it.ask),
+      return h("div.q", h("div.ask", { id: askId }, it.ask), it.pic ? it.pic() : null,
         it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : ""), { dir: it.promptIt ? "ltr" : "auto" }, it.prompt, it.audio && !it.hidden ? sayBtn(it.audio) : null) : null,
         it.audio && it.hidden ? listenRow(it.audio, true) : null,
-        it.sub ? h("div.sub", { dir: "auto" }, it.sub) : null, h("div.opts", btns));
+        it.sub ? h("div.sub", { dir: "auto" }, it.sub) : null, h("div.opts" + (it.options.some((o) => o.node) ? ".pics" : ""), { role: "group", "aria-labelledby": askId }, btns));
     },
     type(it, api) {
-      const input = h("input.answer.it", { type: "text", id: "answer-input", autocomplete: "off", autocapitalize: "off", spellcheck: false, lang: "it", placeholder: t("Type in Italian"), "aria-label": t("Your answer") });
+      // no phone autocorrect or capitals: the strict checks would mark the rewritten Italian wrong
+      const input = h("input.answer.it", { type: "text", id: "answer-input", autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: "false", lang: it.digits ? null : "it",
+        inputmode: it.inputmode || (it.digits ? "numeric" : null), placeholder: it.digits ? t("Type the digits") : t("Type in Italian"), "aria-label": t("Your answer") });
       const check = h("button.btn.primary", { type: "button", onclick: submit }, t("Check"));
       function submit() {
         if (input.disabled || !input.value.trim()) return;
-        let g = I.grade(input.value, it.answer);
+        let g = it.grade ? it.grade(input.value) : I.grade(input.value, it.answer); // it.grade: the item's own check ("alt", "joined": js/basics.js)
+        let own = null; // an item's grade may also be { g, note }: its own note for this answer
+        if (g && typeof g === "object") { own = g.note; g = g.g; }
         if (g === "no" && it.article) g = I.grade(input.value, it.answer.replace(/^(il|lo|la|i|gli|le|un|uno|una) |^(l'|un')/i, "")) === "ok" ? "article" : "no";
         input.disabled = true; check.disabled = true;
-        const note = { accent: t("Right letters, but check the accents."), typo: t("Almost: one small spelling slip."), article: t("Right word. Learn it with its article.") }[g];
-        api.answer(g !== "no", { detail: it.after || it.answer, note, given: input.value, say: it.audio ? null : it.answer });
+        const note = { accent: t("Right letters, but check the accents."), typo: t("Almost: one small spelling slip."), article: t("Right word. Learn it with its article."),
+          alt: t("Also right. The course's form:"), joined: t("Right. In Italian a number is written as one word."), bare: t("Right. Learn it with its article:") }[g] || own;
+        // said after: never digits ("17"); an item may name its words (sayAfter)
+        api.answer(g !== "no", { detail: it.after || it.answer, note, noteFirst: g === "alt" || g === "bare", given: input.value, say: it.audio ? null : it.sayAfter || (it.digits ? null : it.answer) });
       }
       input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !input.disabled) { e.preventDefault(); e.stopPropagation(); submit(); } });
       if (it.audio) Speech.say(it.audio);
       setTimeout(() => input.focus({ preventScroll: true }), 30);
-      return h("div.q", h("div.ask", it.ask), it.prompt ? h("div.prompt", { dir: "auto" }, it.prompt) : null, it.audio ? listenRow(it.audio, true) : null,
-        input, accentBar(input), h("div.row", check));
+      return h("div.q", h("div.ask", it.ask), it.pic ? it.pic() : null, it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : ""), { dir: it.promptIt ? "ltr" : "auto" }, it.prompt) : null, it.audio ? listenRow(it.audio, true) : null,
+        input, it.digits ? null : accentBar(input), h("div.row", check));
     },
     build(it, api) {
       const line = h("div.build-line.it", { "aria-label": t("Your sentence") }), bank = h("div.bank");
@@ -592,10 +630,10 @@
         check.dataset.done = "1"; check.disabled = true;
         const bag = (x) => I.norm(x).split(" ").sort().join(" ");
         // the same words in another order: often right too, and nothing here can tell, so it is shown, not scored
-        if (I.grade(given, it.it) === "no" && bag(given) === bag(it.it)) return api.pass({ note: t("Another order can also be right. The course's sentence:"), detail: it.it + " = " + it.en, say: it.it });
+        if (!it.exact && I.grade(given, it.it) === "no" && bag(given) === bag(it.it)) return api.pass({ note: t("Another order can also be right. The course's sentence:"), detail: it.it + " = " + it.en, say: it.it });
         api.answer(I.grade(given, it.it) !== "no", { detail: it.it, given, say: it.it });
       }
-      return h("div.q", h("div.ask", t("Build the sentence in Italian")), h("div.prompt", { dir: "auto" }, it.en), line, bank, h("div.row", check));
+      return h("div.q", h("div.ask", it.ask || t("Build the sentence in Italian")), it.en ? h("div.prompt", { dir: "auto" }, it.en) : null, line, bank, h("div.row", check));
     },
     speak(it, api) {
       const heard = h("div.heard", { "aria-live": "polite" }), tries = { n: 0 };
@@ -631,18 +669,18 @@
     },
     match(it, api) {
       let sel = null, left = it.pairs.length, slips = 0;
-      const mk = (text, i, side) => { const b = h("button.tile.m" + (side ? "" : ".it"), { type: "button", dir: side ? "auto" : "ltr", onclick: () => tap(b, i, side) }, text); return b; };
+      const mk = (text, i, side) => { const b = h("button.tile.m" + (side ? "" : ".it"), { type: "button", dir: side && !it.ltr ? "auto" : "ltr", onclick: () => tap(b, i, side) }, text); return b; }; // it.ltr: the right column is digits
       const A = it.pairs.map((p, i) => mk(p[0], i, 0)), B = shuffle(it.pairs.map((p, i) => mk(p[1], i, 1)));
       function tap(b, i, side) {
         if (b.disabled) return;
-        if (!side) Speech.say(it.pairs[i][0]);
+        if (!side && !it.quiet) Speech.say(it.pairs[i][0]);
         if (!sel || sel.side === side) { sel && sel.b.classList.remove("sel"); sel = { b, i, side }; b.classList.add("sel"); return; }
         if (sel.i === i) { [b, sel.b].forEach((x) => { x.disabled = true; x.classList.remove("sel"); x.classList.add("right"); }); left--; }
         else { slips++; const o = sel.b; [b, o].forEach((x) => x.classList.add("wrong")); setTimeout(() => [b, o].forEach((x) => x.classList.remove("wrong", "sel")), 500); }
         sel = null;
         if (!left) api.answer(slips <= 1, { title: slips <= 1 ? "Giusto!" : "Fatto", detail: slips ? t("{n} slips", { n: slips }) : "" });
       }
-      return h("div.q", h("div.ask", t("Match each Italian word with its meaning")), h("div.match", h("div.col", A), h("div.col", B)));
+      return h("div.q", h("div.ask", it.ask || t("Match each Italian word with its meaning")), h("div.match", h("div.col", A), h("div.col", B)));
     },
   };
 

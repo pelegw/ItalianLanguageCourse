@@ -108,6 +108,17 @@ function client(ua) {
   ok(r.status === 200 && /italiano-backend/.test(r.text), 'learner gets the course page with the backend tag');
   ok(r.text.includes('css/app.css?v=2') && !r.text.includes('css/app.css"'), 'the course page links css/app.css?v=2 only');
   ok((await ada('GET', '/js/core.js')).status === 200, 'learner gets the scripts');
+  // the course version (nginx/version.sh): answered by nginx to anyone, never stored, and the same value in the page
+  {
+    const f = await fetch(BASE + '/api/version', { redirect: 'manual' });
+    const v = ((await f.json().catch(() => ({}))) || {}).v;
+    ok(f.status === 200 && /^application\/json/.test(f.headers.get('content-type') || ''), '/api/version signed out should be 200 JSON, got ' + f.status + ' ' + f.headers.get('content-type'));
+    ok(f.headers.get('cache-control') === 'no-store' && f.headers.get('x-content-type-options') === 'nosniff', '/api/version should send Cache-Control: no-store and nosniff, got ' + f.headers.get('cache-control') + ' ' + f.headers.get('x-content-type-options'));
+    ok(/^[0-9a-f]{16}$/.test(v || ''), '/api/version should give 16 hex, got ' + v);
+    const tags = r.text.match(/<head><meta name="italiano-backend" content="api\/"><meta name="italiano-version" content="([^"]*)">/);
+    ok(tags && tags[1] === v, 'the course page carries <meta name="italiano-version"> with the same value as /api/version: ' + (tags && tags[1]) + ' vs ' + v);
+    ok((r.text.match(/italiano-version/g) || []).length === 1, 'the course page has one version tag');
+  }
 
   // ---- progress: private per person, and a stale device cannot overwrite newer progress ----
   ok((await ada('PUT', '/api/progress/state', { t: 2000, xp: 50, units: {} })).status === 200, 'save state');
@@ -1039,6 +1050,441 @@ function client(ua) {
     ok(/Needs the tutor/.test(await pf.textContent('main')), 'and the listening lab offers no new text');
     await c.close();
   }
+  // ---- open pages pick up a new version of the course (Refresh in js/core.js) ----
+  // The version a page polls is faked per page (page.route on /api/version); a page "after the deploy" gets its own tag
+  // rewritten; hiding is faked by redefining document.hidden. Time: where the real intervals matter (the ten-minute check,
+  // the notice at 15 minutes, 60 s hidden, the gap between checks, the back-off), the page runs on Playwright's clock and
+  // the test moves it forward; the cfg shortcuts (ITALIANO.Refresh.cfg: hiddenFor 0, gap 0, noteAfter 0) are kept only
+  // where the subject is what holds a reload back, not when. At the end of this file, one real change of version.
+  {
+    const V = (await (await fetch(BASE + '/api/version')).json()).v;
+    const VR = /\/api\/version(\?|$)/;
+    const signedIn = async (email, viewport) => {
+      const who = client(); await who.dev(email); await who.join(CODE);
+      const c = await b.newContext({ viewport: viewport || { width: 1200, height: 900 } });
+      await c.addCookies([{ name: 'sid', value: who.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
+      return { who, c };
+    };
+    const served = async (pg, v) => { await pg.unroute(VR); await pg.route(VR, (rt) => (v ? rt.fulfill({ json: { v } }) : rt.abort())); };
+    const deployed = async (pg, v) => { await pg.unroute(BASE + '/'); await pg.route(BASE + '/', async (rt) => { const res = await rt.fetch(); return rt.fulfill({ response: res, body: (await res.text()).replace(/(<meta name="italiano-version" content=")[^"]*/, '$1' + v) }); }); };
+    // opts.clock: the page's timers on Playwright's clock (time still flows; fwd() jumps it)
+    const open = async (c, hash, v, opts) => {
+      opts = opts || {};
+      const pg = await c.newPage(); pg.setDefaultTimeout(15000);
+      pg.on('pageerror', (e) => errs.push('refresh PAGEERR ' + e.message));
+      pg.loads = 0; pg.on('load', () => { pg.loads++; });
+      pg.asked = []; pg.on('request', (r) => { if (VR.test(r.url())) pg.asked.push(r.url()); });
+      if (opts.clock) await pg.clock.install();
+      if (opts.init) await pg.addInitScript(opts.init);
+      if (v) await served(pg, v);
+      await pg.goto(BASE + '/#' + hash); await pg.waitForSelector('.dot.synced');
+      if (v) await pg.waitForFunction(() => ITALIANO.Refresh.pending);
+      return pg;
+    };
+    // the clock forward by ms, in steps, so that requests a timer starts can answer before the next timer
+    const fwd = async (pg, ms) => {
+      const step = ms > 120000 ? 30000 : 1000;
+      for (let t = 0; t < ms; t += step) { await pg.clock.runFor(Math.min(step, ms - t)).catch(() => {}); await sleep(ms > 120000 ? 40 : 15); }
+      await sleep(250);
+    };
+    const cfg = (pg, c) => pg.evaluate((c) => { Object.assign(ITALIANO.Refresh.cfg, c); }, c);
+    const hide = (pg, on) => pg.evaluate((on) => {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => on });
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (on ? 'hidden' : 'visible') });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, on);
+    const move = (pg, hash) => pg.evaluate((x) => { location.hash = x; }, hash);
+    // does fn() reload the page (within ms)? Then wait until the new copy has its progress again.
+    const reloads = async (pg, fn, ms) => {
+      const loaded = pg.waitForEvent('load', { timeout: ms || 12000 }).then(() => true, () => false);
+      await fn(); const r = await loaded;
+      if (r) await pg.waitForSelector('.dot.synced');
+      return r;
+    };
+    const record = (pg) => pg.evaluate(() => JSON.parse(sessionStorage.getItem('italiano.refresh.v1')));
+    const noteOn = async (pg) => !!(await pg.$('#refresh-note'));
+    const held = () => { let open; const p = new Promise((r) => { open = r; }); return { p, open }; };
+    const { who: rita, c: rc } = await signedIn('rita@example.com');
+    // pages on Playwright's clock run ahead of real time, and progress saved there would carry a future time stamp:
+    // they get a learner of their own
+    const { c: kc } = await signedIn('kit@example.com');
+
+    // the Speak button is there on a direct load (also what an automatic reload is) of the speaking task, the tutor and a
+    // chat block: the course server's speaking check arrives after the first paint, and the button follows it in place
+    for (const x of ['a1-01-or', 'tutor', 'a1-01-c']) {
+      const pg = await open(rc, x); await pg.waitForTimeout(500);
+      ok(await pg.evaluate(() => ITALIANO.Speech.canListen()) && !!(await pg.$('button.mic')), 'a direct load of #' + x + ' has the Speak button');
+      if (x === 'a1-01-or') ok(/Press Speak/.test(await pg.getAttribute('#speak-answer', 'placeholder')), 'and the speaking task says to press it');
+      await pg.close();
+    }
+    { // ...and it comes in place: typed text and the textarea itself stay
+      const pg = await rc.newPage(); pg.setDefaultTimeout(15000);
+      const gate = held(); await pg.route('**/api/speech/config', async (rt) => { await gate.p; return rt.continue(); });
+      await pg.goto(BASE + '/#a1-01-or'); await pg.waitForSelector('#speak-answer');
+      ok(!(await pg.$('button.mic')), 'before the speaking check is known there is no Speak button');
+      await pg.fill('#speak-answer', 'Mi chiamo Rita'); await pg.evaluate(() => { document.getElementById('speak-answer').dataset.mark = 'same'; });
+      gate.open(); await pg.waitForSelector('button.mic');
+      ok(await pg.$eval('#speak-answer', (x) => x.dataset.mark === 'same' && x.value === 'Mi chiamo Rita'), 'when it arrives the button appears in place, the typed text stays');
+      await pg.close();
+    }
+
+    // 3. the same version: checks, moves, hiding and showing change nothing; every check asks with ?t= (no cache can pin it)
+    let pg = await open(rc, 'a1-01');
+    await cfg(pg, { gap: 0, hiddenFor: 0, noteAfter: 0 });
+    ok((await pg.evaluate(() => ITALIANO.Refresh.loaded)) === V, 'the page knows its version from its tag: ' + V);
+    await pg.evaluate(() => ITALIANO.Refresh.check(true));
+    for (const x of ['a1-01-w', 'review', 'a1-01']) { await move(pg, x); await pg.waitForTimeout(300); }
+    await hide(pg, true); await pg.waitForTimeout(800); await hide(pg, false); await pg.waitForTimeout(500);
+    ok(pg.loads === 1 && !(await noteOn(pg)) && !(await record(pg)), 'the same version: no reload, no notice, no record: ' + pg.loads);
+    ok(pg.asked.length >= 3 && pg.asked.every((u) => /\/api\/version\?t=\d+$/.test(u)), 'each check asks /api/version?t=<time>: ' + pg.asked.slice(0, 2).join(' '));
+    await pg.close();
+
+    // 4. on the real clock, typing: the ten-minute check finds the new version; hidden, nothing happens; the notice comes
+    // 15 minutes after the version was first seen and not before; nothing on the page moves
+    pg = await open(kc, 'a1-01-wr', null, { clock: true });
+    await pg.fill('#write-answer', 'Sto ancora scrivendo la mia risposta');
+    await served(pg, 'next-1');
+    let n0 = pg.asked.length;
+    await fwd(pg, 9 * 60000);
+    ok(!(await pg.evaluate(() => ITALIANO.Refresh.pending)) && pg.asked.length === n0, 'no check before ten minutes: ' + (pg.asked.length - n0));
+    await fwd(pg, 61000);
+    ok(await pg.evaluate(() => ITALIANO.Refresh.pending) && pg.asked.length === n0 + 1, 'the ten-minute check finds the new version: ' + (pg.asked.length - n0));
+    const at = () => pg.evaluate(() => document.getElementById('write-answer').getBoundingClientRect().top);
+    const top0 = await at();
+    await hide(pg, true); await fwd(pg, 61000); await hide(pg, false);
+    ok(pg.loads === 1 && (await pg.inputValue('#write-answer')) === 'Sto ancora scrivendo la mia risposta', 'typed text: 60 s hidden with a new version, no reload');
+    await fwd(pg, 13 * 60000);
+    ok(!(await noteOn(pg)), 'no notice 14 minutes after the version was seen');
+    await fwd(pg, 62000); await pg.waitForSelector('#refresh-note', { timeout: 3000 }).catch(() => {});
+    ok(await noteOn(pg) && pg.loads === 1, 'the notice comes at 15 minutes (between the ten-minute checks), with no reload');
+    ok((await pg.inputValue('#write-answer')) === 'Sto ancora scrivendo la mia risposta' && Math.abs((await at()) - top0) < 1, 'the text is still there and nothing moved: ' + top0 + ' -> ' + (await at()));
+    // 6. the next move reloads, once, onto the new screen; the new copy (its tag rewritten) shows no notice
+    await deployed(pg, 'next-1');
+    ok(await reloads(pg, () => move(pg, 'a1-01')), 'a move with a new version pending reloads the page');
+    await pg.waitForSelector('.unit-page');
+    ok(pg.loads === 2 && /#a1-01$/.test(pg.url()), 'onto the screen the move named: ' + pg.url() + ' loads ' + pg.loads);
+    ok((await pg.evaluate(() => ITALIANO.Refresh.loaded)) === 'next-1' && (await record(pg)).v === 'next-1', 'the new copy has the new version, and the tab has a record of it');
+    await fwd(pg, 61000); n0 = pg.asked.length;
+    await move(pg, 'review'); await pg.waitForTimeout(500);
+    ok(pg.asked.length === n0 + 1, 'a move a minute after the last check checks again');
+    await move(pg, 'a1-01'); await pg.waitForTimeout(500);
+    ok(pg.asked.length === n0 + 1 && pg.loads === 2 && !(await noteOn(pg)), 'a move within the minute does not; no notice, no reload');
+    // two deploys in one tab: the record is per version, so the second one is taken too
+    await served(pg, 'next-1b'); await deployed(pg, 'next-1b'); await pg.evaluate(() => ITALIANO.Refresh.check(true));
+    await pg.waitForFunction(() => ITALIANO.Refresh.pending);
+    ok(await reloads(pg, () => move(pg, 'review')) && pg.loads === 3 && (await pg.evaluate(() => ITALIANO.Refresh.loaded)) === 'next-1b', 'a second deploy in the same tab is taken too: ' + pg.loads);
+    await pg.close();
+
+    // 6b. a reload that did not bring the version (still the old tag): the notice at once, no second automatic reload
+    pg = await open(rc, 'a1-01', 'next-2');
+    ok(await reloads(pg, () => move(pg, 'a1-01-w')), 'a move reloads for next-2');
+    await pg.waitForSelector('#refresh-note');
+    await cfg(pg, { gap: 0, hiddenFor: 0 });
+    ok(await reloads(pg, async () => {
+      for (const x of ['a1-01', 'a1-01-w']) { await move(pg, x); await pg.waitForTimeout(400); }
+      await hide(pg, true); await pg.waitForTimeout(600); await hide(pg, false);
+    }, 2500) === false && pg.loads === 2, 'the reload did not bring the version: moves and hiding do not reload again (no loop): ' + pg.loads);
+    // the notice on a phone, in three languages: one compact line at the bottom, over neither the back link, the eyebrow
+    // nor the title, inside the screen; the page has room for it at its end
+    const shape = () => pg.evaluate(() => {
+      const r = (q) => document.querySelector(q).getBoundingClientRect(), n = r('#refresh-note'), W = window.innerWidth;
+      const hits = ['#top', '.back', '.block-head .eyebrow', '.block-head h1'].filter((q) => { const b = r(q); return n.left < b.right && b.left < n.right && n.top < b.bottom && b.top < n.bottom; });
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      const bottom = Math.max(...[...document.querySelectorAll('main *')].map((e) => e.getBoundingClientRect()).filter((b) => b.height).map((b) => b.bottom));
+      const room = bottom <= r('#refresh-note').top + 1; window.scrollTo(0, 0);
+      return { inside: n.left >= 0 && n.right <= W && n.bottom <= window.innerHeight, h: Math.round(n.height), hits, room, over: document.documentElement.scrollWidth - W };
+    });
+    await pg.setViewportSize({ width: 380, height: 760 }); await pg.waitForTimeout(200);
+    for (const [code, re] of [['en', /updated/], ['ru', /[Ѐ-ӿ]/], ['he', /[֐-׿]/]]) {
+      if (code !== 'en') { await pg.selectOption('#top-lang', code); await pg.waitForFunction((c) => ITALIANO.lang() === c, code); await pg.waitForTimeout(200); }
+      await pg.waitForSelector('#refresh-note');
+      const sh = await shape();
+      ok(sh.inside && !sh.hits.length && sh.room && sh.over <= 0 && sh.h <= 56 && re.test(await pg.textContent('#refresh-note')), 'the notice at 380 px, ' + code + ': ' + JSON.stringify(sh));
+      await pg.screenshot({ path: OUT + 'refresh-note-' + code + '.png' });
+    }
+    await pg.selectOption('#top-lang', 'en'); await pg.waitForFunction(() => document.documentElement.dir === 'ltr');
+    await pg.setViewportSize({ width: 1200, height: 900 });
+    // one live region, made once: redraws of the header (a save) do not rebuild the notice
+    await pg.evaluate(() => { document.getElementById('refresh-note').dataset.mark = 'same'; ITALIANO.Store.addXP(1); });
+    await pg.waitForTimeout(300);
+    ok(await pg.evaluate(() => document.getElementById('refresh-note').dataset.mark === 'same' && document.querySelectorAll('[role=status] #refresh-note').length === 1), 'a header redraw keeps the same notice node');
+    // closed (by keyboard): gone for this version in this tab, also after moves; the focus goes to the screen's heading,
+    // not to the page's start; a later version shows it again
+    await pg.focus('#refresh-close'); await pg.keyboard.press('Enter');
+    await pg.waitForTimeout(200);
+    ok(await pg.evaluate(() => document.activeElement === document.querySelector('#main h1')), 'closed by keyboard: the focus is on the screen\'s heading: ' + (await pg.evaluate(() => document.activeElement.tagName)));
+    for (const x of ['a1-01', 'a1-01-w']) { await move(pg, x); await pg.waitForTimeout(300); }
+    ok(!(await noteOn(pg)) && pg.loads === 2 && !(await pg.evaluate(() => document.documentElement.classList.contains('has-note'))), 'closed: the notice stays away for this version');
+    await served(pg, 'next-2b'); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForFunction(() => ITALIANO.Refresh.pending && ITALIANO.Refresh.latest === 'next-2b');
+    ok(await reloads(pg, () => move(pg, 'a1-01')), 'a later version is taken on a move');
+    await pg.waitForSelector('#refresh-note');
+    ok(true, 'and its notice shows again');
+    // Reload pressed while an automatic attempt is waiting for the server: the button says it is working, no toast,
+    // and the page reloads when the attempt does
+    await served(pg, 'next-2c'); await cfg(pg, { noteAfter: 0 }); await pg.evaluate(() => ITALIANO.Refresh.check(true));
+    await pg.waitForFunction(() => ITALIANO.Refresh.latest === 'next-2c' && ITALIANO.Refresh.due());
+    const me = held(); await pg.route('**/api/me', async (rt) => { await me.p; return rt.continue(); });
+    await move(pg, 'a1-01-w'); await pg.waitForFunction(() => ITALIANO.Refresh.going);
+    await pg.waitForSelector('#refresh-now'); await pg.click('#refresh-now');
+    const busy = await pg.evaluate(() => { const b = document.getElementById('refresh-now'); return b.disabled && b.getAttribute('aria-busy') === 'true' && /Reloading/.test(b.textContent); });
+    await pg.waitForTimeout(600);
+    const toast0 = await pg.evaluate(() => { const t = document.getElementById('toast'); return !!t && t.classList.contains('on'); });
+    ok(busy && !toast0, 'Reload during an attempt: the button shows it is working, no toast: ' + busy + ' ' + toast0);
+    ok(await reloads(pg, () => me.open()) && /#a1-01-w$/.test(pg.url()), 'and the page reloads when the attempt does');
+    await pg.unroute('**/api/me');
+    // a rollback to the version this page has withdraws the notice, and nothing reloads
+    await pg.waitForSelector('#refresh-note');
+    await served(pg, V); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForTimeout(500);
+    await cfg(pg, { gap: 0, hiddenFor: 0 });
+    for (const x of ['a1-01', 'review']) { await move(pg, x); await pg.waitForTimeout(300); }
+    await hide(pg, true); await pg.waitForTimeout(500); await hide(pg, false);
+    ok(!(await noteOn(pg)) && pg.loads === 4 && !(await pg.evaluate(() => ITALIANO.Refresh.pending)), 'a rollback withdraws the notice and reloads nothing: ' + pg.loads);
+    await served(pg, 'next-2c'); await cfg(pg, { noteAfter: 0 }); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForSelector('#refresh-note');
+    ok(await reloads(pg, () => pg.click('#refresh-now')) && pg.loads === 5, 'the notice\'s button reloads: ' + pg.loads);
+    await pg.close();
+
+    // 5. no reload while hidden during a round, while audio plays, during a tutor call, with a tutor reply or a story on
+    // screen, its round, mid-way through flashcards, on a result screen (cfg: hiddenFor 0)
+    const stays = async (pg, what) => {
+      await cfg(pg, { gap: 0, hiddenFor: 0 });
+      ok(await reloads(pg, async () => { await hide(pg, true); await pg.waitForTimeout(800); }, 2000) === false, what + ': hidden with a new version, no reload');
+      await hide(pg, false);
+    };
+    pg = await open(rc, 'a1-02-p1', 'next-3');
+    await pg.click('.intro .btn.primary'); await pg.waitForSelector('.runner');
+    await stays(pg, 'a round'); await pg.close();
+    pg = await open(rc, 'a1-01-d', 'next-3');
+    await pg.route('**/api/speech/tts**', () => {}); // the sentence never arrives: the dialogue is still playing
+    await pg.click('.player .btn.primary'); await pg.waitForFunction(() => ITALIANO.Speech.busy());
+    await stays(pg, 'audio playing');
+    await pg.click('.player button:has-text("Stop")'); await pg.waitForFunction(() => !ITALIANO.Speech.busy());
+    ok(await reloads(pg, () => hide(pg, true)), 'once the audio is stopped, hidden and idle, it reloads (so the audio was what held it)');
+    await pg.close();
+    pg = await open(rc, 'a1-01-g', 'next-3');
+    const tutor = held();
+    await pg.route('**/api/tutor/ask', async (rt) => { await tutor.p; return rt.fulfill({ status: 200, contentType: 'text/event-stream', body: 'data: {"t":"text","d":"Ecco **un** esempio."}\n\ndata: {"t":"done","text":"Ecco **un** esempio."}\n\n' }); });
+    await pg.click('section.gram button:has-text("Explain more")'); await pg.waitForFunction(() => ITALIANO.AI.busy);
+    await stays(pg, 'a tutor call running');
+    tutor.open(); await pg.waitForFunction(() => /esempio/.test(document.querySelector('section.gram .more').textContent));
+    await stays(pg, 'a tutor reply on screen');
+    ok(await reloads(pg, () => move(pg, 'a1-01')), 'but the next move reloads');
+    await pg.close();
+    // the reply's screen left without a version pending: AI.shown goes, so a later hidden reload is allowed
+    pg = await open(rc, 'a1-01-g');
+    await pg.route('**/api/tutor/ask', (rt) => rt.fulfill({ status: 200, contentType: 'text/event-stream', body: 'data: {"t":"done","text":"Ecco **un** esempio."}\n\n' }));
+    await pg.click('section.gram button:has-text("Explain more")'); await pg.waitForFunction(() => ITALIANO.AI.shown);
+    await move(pg, 'a1-01'); await pg.waitForSelector('.unit-page');
+    await served(pg, 'next-3'); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForFunction(() => ITALIANO.Refresh.pending);
+    await cfg(pg, { hiddenFor: 0 });
+    ok(!(await pg.evaluate(() => ITALIANO.AI.busy)) && await reloads(pg, () => hide(pg, true)), 'a tutor reply\'s screen left: the busy mark goes, and hidden and idle reloads');
+    await pg.close();
+    pg = await open(rc, 'listen', 'next-3');
+    const story = { title: 'Al mercato', sentences: [{ it: 'Marta va al mercato.', tr: 'Marta goes to the market.' }], questions: [{ q: 'Dove va Marta?', options: ['Al mercato', 'A scuola', 'Al cinema'], a: 0 }] };
+    await pg.route('**/api/tutor/ask', (rt) => rt.fulfill({ status: 200, contentType: 'text/event-stream', body: 'data: ' + JSON.stringify({ t: 'done', json: story }) + '\n\n' }));
+    await pg.click('button:has-text("Write me a text")'); await pg.waitForSelector('button:has-text("Answer the questions")');
+    await stays(pg, 'a tutor-written story on screen');
+    // its round is not held in `live`: .runner holds it (the tutor's mark cleared here, so only the round is left)
+    await pg.click('button:has-text("Answer the questions")'); await pg.waitForSelector('.runner');
+    await pg.evaluate(() => { ITALIANO.AI.shown = false; });
+    await stays(pg, 'a story\'s own round');
+    await pg.close();
+    // flashcards are not held in `live` either: .flash; then their result screen, .result
+    pg = await open(rc, 'review');
+    await pg.evaluate(() => ITALIANO.Store.mark('a1-01', { w: 1 })); // a started week: a deck to review
+    await move(pg, 'a1-01'); await pg.waitForSelector('.unit-page'); await move(pg, 'review'); await pg.waitForSelector('.cards2');
+    await served(pg, 'next-3b'); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForFunction(() => ITALIANO.Refresh.due());
+    await pg.click('.cards2 .btn.primary'); await pg.waitForSelector('.flash');
+    // a card reads itself aloud: stopped, so that .flash alone holds the reload
+    const quiet = async () => { await pg.evaluate(() => ITALIANO.Speech.stop()); await pg.waitForFunction(() => !ITALIANO.Speech.busy() && !ITALIANO.AI.busy); };
+    await quiet(); await stays(pg, 'flashcards mid-deck');
+    for (let i = 0; i < 80 && !(await pg.$('.result')); i++) {
+      if (await pg.isVisible('.flash .rate')) await pg.click('.flash .rate button:last-child'); else await pg.click('.flash > .btn.primary');
+    }
+    ok(!!(await pg.$('.result')), 'the flashcards end on their result screen');
+    await quiet(); await stays(pg, 'a result screen');
+    ok(await reloads(pg, () => move(pg, 'a1-01')), 'and a move away from it reloads');
+    await pg.close();
+
+    // 7. on the real clock: 60 s hidden and idle reloads; back in view at 40 s restarts the wait
+    pg = await open(kc, 'a1-01', 'next-4', { clock: true });
+    await hide(pg, true); await fwd(pg, 40000); await hide(pg, false); await fwd(pg, 2000);
+    await hide(pg, true); await fwd(pg, 30000);
+    ok(pg.loads === 1, 'hidden 40 s, back, hidden 30 s: no reload yet (the wait starts again): ' + pg.loads);
+    ok(await reloads(pg, () => fwd(pg, 31000)), '60 s after the second hide, idle: the page reloads');
+    await pg.close();
+    // ...on the same screen, scrolled where it was (the browser's own scroll restoration is off here, so it is the page
+    // that puts it back; cfg: hiddenFor 0, as the clock may not carry over a reload)
+    pg = await open(rc, 'a1-01', 'next-4c', { init: () => { history.scrollRestoration = 'manual'; } });
+    const y0 = await pg.evaluate(() => { window.scrollTo(0, 500); return Math.round(window.scrollY); });
+    await cfg(pg, { hiddenFor: 0 });
+    ok(y0 > 0 && await reloads(pg, () => hide(pg, true)), 'hidden and idle: the page reloads');
+    await pg.waitForSelector('.unit-page'); await pg.waitForTimeout(300);
+    const y1 = await pg.evaluate(() => Math.round(window.scrollY));
+    ok(/#a1-01$/.test(pg.url()) && Math.abs(y1 - y0) <= 2 && pg.loads === 2, 'on the same screen, scrolled as it was: ' + pg.url() + ' ' + y0 + ' -> ' + y1);
+    await pg.close();
+    // back in view while the hidden reload's requests are in flight: no reload, whether the learner types or not
+    for (const typing of [true, false]) {
+      pg = await open(kc, typing ? 'a1-01-wr' : 'a1-01', 'next-4b', { clock: true });
+      const gate = held();
+      await pg.unroute(VR); await pg.route(VR, async (rt) => { await gate.p; return rt.fulfill({ json: { v: 'next-4b' } }); });
+      await hide(pg, true); await fwd(pg, 61000); // the hidden attempt is waiting for the version
+      ok(await pg.evaluate(() => ITALIANO.Refresh.going), 'the hidden attempt is under way');
+      await hide(pg, false); if (typing) await pg.fill('#write-answer', 'Sono tornata');
+      gate.open(); await pg.waitForTimeout(1500); await fwd(pg, 3000);
+      ok(pg.loads === 1 && (!typing || (await pg.inputValue('#write-answer')) === 'Sono tornata'), 'back in view during the attempt' + (typing ? ', typing' : '') + ': no reload: ' + pg.loads);
+      await pg.close();
+    }
+    // back in view checks again (a minute after the last check), on its own
+    pg = await open(kc, 'a1-01-wr', null, { clock: true });
+    await pg.fill('#write-answer', 'Resto qui');
+    await hide(pg, true); await fwd(pg, 61000); n0 = pg.asked.length;
+    await hide(pg, false); await pg.waitForTimeout(500);
+    ok(pg.asked.length === n0 + 1, 'back in view after a minute: the page checks again');
+    await pg.close();
+
+    // 8. progress made just before the reload reaches the server; a save already under way is waited for
+    const serverXp = async () => (await rita('GET', '/api/progress')).data.state.xp || 0;
+    let xp0 = await serverXp();
+    pg = await open(rc, 'a1-01', 'next-5');
+    ok(await reloads(pg, async () => { await pg.evaluate(() => ITALIANO.Store.addXP(7)); await move(pg, 'review'); }), 'a move right after a change reloads');
+    ok((await serverXp()) === xp0 + 7, 'the change made inside the save delay is on the server after the reload: ' + (await serverXp()) + ' vs ' + (xp0 + 7));
+    await pg.close();
+    xp0 = await serverXp();
+    pg = await open(rc, 'a1-01', 'next-5b');
+    const put = held(); await pg.route('**/api/progress/state', async (rt) => { await put.p; return rt.continue(); });
+    await pg.evaluate(() => ITALIANO.Store.addXP(3)); await pg.waitForTimeout(3200); // the save has started and is held
+    await move(pg, 'review'); await pg.waitForTimeout(1500);
+    ok(pg.loads === 1, 'a move while a save is still on its way: no reload until it lands: ' + pg.loads);
+    ok(await reloads(pg, () => put.open()) && (await serverXp()) === xp0 + 3, 'then it reloads, with the save on the server: ' + (await serverXp()));
+    await pg.unroute('**/api/progress/state'); await pg.close();
+    xp0 = await serverXp();
+    pg = await open(rc, 'a1-01', 'next-6');
+    await pg.route('**/api/progress/state', (rt) => rt.abort());
+    ok(await reloads(pg, async () => { await pg.evaluate(() => ITALIANO.Store.addXP(7)); await move(pg, 'review'); }), 'with the save failing the page still reloads (the browser keeps the copy)');
+    await pg.unroute('**/api/progress/state'); await pg.evaluate(() => window.dispatchEvent(new Event('online')));
+    for (let i = 0; i < 40 && (await serverXp()) !== xp0 + 7; i++) await sleep(250);
+    ok((await serverXp()) === xp0 + 7 && (await pg.evaluate(() => ITALIANO.Store.s.xp)) === xp0 + 7, 'and the change reaches the server once it can: ' + (await serverXp()) + ' vs ' + (xp0 + 7));
+    await pg.close();
+
+    // 9. offline, or the server mid-deploy: a move draws the new screen and nothing else happens
+    pg = await open(rc, 'a1-01', 'next-7');
+    await served(pg, '');
+    ok(await reloads(pg, () => move(pg, 'review'), 2500) === false && !!(await pg.$('.cards2')) && !(await noteOn(pg)), 'the version cannot be read: no reload, the new screen, nothing shown');
+    await pg.close();
+    pg = await open(rc, 'a1-01', 'next-7');
+    await pg.route('**/api/me', (rt) => rt.fulfill({ status: 502, contentType: 'application/json', body: '{}' }));
+    ok(await reloads(pg, () => move(pg, 'review'), 2500) === false && !!(await pg.$('.cards2')), 'the app still being rebuilt (502 from /api/me): no reload, the new screen');
+    await pg.unroute('**/api/me');
+    await cfg(pg, { gap: 0, noteAfter: 0 }); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForSelector('#refresh-note');
+    await served(pg, '');
+    ok(await reloads(pg, () => pg.click('#refresh-now'), 2500) === false, 'the notice\'s button while offline: no reload');
+    await pg.waitForSelector('#toast.on');
+    ok(/did not work/.test(await pg.textContent('#toast')) && pg.loads === 1 && !(await pg.$eval('#refresh-now', (b) => b.disabled)), 'but a message, and the button is ready again: ' + (await pg.textContent('#toast')));
+    await pg.close();
+    // the back-off: /api/me never answers; the first move waits for it (4 s), the next ones within a minute draw at once,
+    // and a minute later a move tries again
+    pg = await open(kc, 'a1-01', 'next-7b', { clock: true });
+    await pg.route('**/api/me', () => {});
+    // the clock stands still here (pauseAt): a move that waited for /api/me would wait for its 4 s timer, which never fires
+    const timed = async (x) => {
+      const t0 = Date.now(); await move(pg, x);
+      for (let i = 0; i < 100 && /Updating the course/.test(await pg.textContent('#main')); i++) await sleep(20);
+      return Date.now() - t0;
+    };
+    await move(pg, 'review'); await pg.waitForTimeout(300);
+    const held1 = /Updating the course/.test(await pg.textContent('#main'));
+    await fwd(pg, 4500);
+    const drawn1 = !!(await pg.$('.cards2'));
+    await pg.clock.pauseAt(await pg.evaluate(() => Date.now() + 1000)); await sleep(1100);
+    const t2 = await timed('a1-01'), t3 = await timed('a1-01-w');
+    const shown = { a: /Updating the course/.test(await pg.textContent('#main')), w: !!(await pg.$('.block-page')) };
+    ok(held1 && drawn1 && t2 < 1500 && t3 < 1500 && !shown.a && shown.w && pg.loads === 1, 'after an attempt that timed out, moves draw at once (the clock standing still): ' + JSON.stringify({ held1, drawn1, t2, t3, shown }));
+    await pg.clock.resume();
+    await fwd(pg, 61000); await move(pg, 'a1-01'); await pg.waitForTimeout(300);
+    ok(/Updating the course/.test(await pg.textContent('#main')), 'a minute later a move tries again');
+    await pg.close();
+    // the Reload button after an automatic attempt that failed (the back-off is for automatic attempts only)
+    pg = await open(rc, 'a1-01', 'next-7d');
+    await pg.route('**/api/me', (rt) => rt.fulfill({ status: 502, contentType: 'application/json', body: '{}' }));
+    ok(await reloads(pg, () => move(pg, 'review'), 2500) === false && !(await pg.evaluate(() => ITALIANO.Refresh.due())), 'a failed automatic attempt: no reload, and none is due for a while');
+    // (the session answers again, so the new copy can load; the back-off is still on: nothing automatic is due)
+    await pg.unroute('**/api/me');
+    await cfg(pg, { noteAfter: 0 }); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForSelector('#refresh-now');
+    ok(!(await pg.evaluate(() => ITALIANO.Refresh.due())) && await reloads(pg, () => pg.click('#refresh-now')) && pg.loads === 2, 'but the notice\'s Reload still reloads: ' + pg.loads);
+    await pg.close();
+    // a notice closed, then an automatic reload that did not bring the version: the notice is back (no attempt is left)
+    pg = await open(rc, 'a1-01', 'next-7e');
+    await cfg(pg, { noteAfter: 0 }); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForSelector('#refresh-close');
+    await pg.click('#refresh-close'); await pg.waitForTimeout(200);
+    ok(!(await noteOn(pg)), 'the notice closed');
+    ok(await reloads(pg, () => move(pg, 'review')), 'a move reloads for next-7e');
+    await pg.waitForSelector('#refresh-note', { timeout: 5000 }).catch(() => {});
+    ok(await noteOn(pg) && pg.loads === 2, 'the reload did not bring it: the notice shows again, though it was closed before: ' + pg.loads);
+    await pg.close();
+    // sessionStorage that cannot be written: no automatic reload, the notice at once, and Close still closes it
+    pg = await open(rc, 'a1-01', 'next-7f', { init: () => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (this === window.sessionStorage) throw new Error('QuotaExceededError'); return set.call(this, k, v); }; } });
+    await pg.waitForSelector('#refresh-close');
+    await pg.click('#refresh-close'); await pg.waitForTimeout(200);
+    ok(!(await noteOn(pg)), 'no sessionStorage: Close closes the notice');
+    ok(await reloads(pg, async () => { for (const x of ['review', 'a1-01']) { await move(pg, x); await pg.waitForTimeout(300); } }, 1500) === false && !(await noteOn(pg)) && pg.loads === 1, 'and it stays closed on moves, with no reload: ' + pg.loads);
+    await pg.close();
+    // an overtaken move: while one waits for the server, another move draws its screen; the first then does not reload
+    pg = await open(rc, 'a1-01', 'next-7c');
+    const me2 = held(); await pg.route('**/api/me', async (rt) => { await me2.p; return rt.continue(); });
+    await move(pg, 'review'); await pg.waitForFunction(() => ITALIANO.Refresh.going);
+    await move(pg, 'a1-01-w'); await pg.waitForSelector('.block-page');
+    me2.open(); await pg.waitForTimeout(1500);
+    ok(pg.loads === 1 && /#a1-01-w$/.test(pg.url()) && !!(await pg.$('.block-page')), 'a move overtaken by another does not reload under the new screen: ' + pg.loads);
+    await pg.close();
+
+    // 11. two tabs: each reloads once, on its own move
+    const t1 = await open(rc, 'a1-01', 'next-8'), t2b = await open(rc, 'review', 'next-8');
+    ok(await reloads(t1, () => move(t1, 'review')) && await reloads(t2b, () => move(t2b, 'a1-01')), 'two tabs: each reloads on its move');
+    for (const x of ['a1-01-w', 'a1-01']) { await move(t1, x); await move(t2b, x); await sleep(400); }
+    ok(t1.loads === 2 && t2b.loads === 2 && await noteOn(t1) && await noteOn(t2b), 'and only once each (then the notice): ' + t1.loads + ' ' + t2b.loads);
+    await t1.close(); await t2b.close();
+
+    // 10. the session ended behind the page's back: a move does not reload into the sign-in page; once the page knows
+    // (another request answered 401), a move does not even ask
+    {
+      const { who: rex, c: xc } = await signedIn('rex@example.com');
+      pg = await open(xc, 'a1-01', 'next-9');
+      ok((await rex('POST', '/api/auth/logout')).status < 300, 'rex signs out elsewhere');
+      ok(await reloads(pg, () => move(pg, 'review'), 2500) === false && !/\/login/.test(pg.url()) && !!(await pg.$('.cards2')), 'session ended: no reload into the sign-in page: ' + pg.url());
+      await pg.close();
+      await xc.close();
+      const { who: rea, c: ac } = await signedIn('rea@example.com');
+      pg = await open(ac, 'a1-01', 'next-9');
+      await rea('POST', '/api/auth/logout');
+      await pg.evaluate(() => ITALIANO.Account.api('GET', 'me').catch(() => {})); // the page learns of it
+      await pg.waitForFunction(() => !ITALIANO.Account.me);
+      n0 = pg.asked.length; await move(pg, 'review'); await pg.waitForTimeout(800);
+      ok(pg.asked.length === n0 && !!(await pg.$('.cards2')) && pg.loads === 1, 'signed out as far as the page knows: a move does not try');
+      await ac.close();
+    }
+    // sign-out with a version pending: armed ("Sign out?") or under way, nothing reloads the page; it goes to sign-in
+    {
+      const { c: sc } = await signedIn('sol@example.com');
+      pg = await open(sc, 'a1-01', 'next-10');
+      await cfg(pg, { gap: 0, hiddenFor: 0, noteAfter: 0 }); await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForSelector('#refresh-note');
+      await pg.click('#top-signout'); await pg.waitForSelector('#top-signout.sure');
+      ok(await reloads(pg, async () => { await hide(pg, true); await pg.waitForTimeout(600); }, 1500) === false, '"Sign out?" armed: hidden, no reload');
+      await hide(pg, false); await cfg(pg, { gap: 60000 });
+      const out = held(); await pg.route('**/api/auth/logout', async (rt) => { await out.p; return rt.continue(); });
+      await pg.waitForTimeout(500); await pg.click('#top-signout');
+      await pg.waitForFunction(() => ITALIANO.Account.leaving);
+      n0 = pg.asked.length;
+      ok(await reloads(pg, async () => {
+        await move(pg, 'review'); await pg.waitForTimeout(300);
+        await pg.click('#refresh-now').catch(() => {}); await pg.waitForTimeout(300);
+        await hide(pg, true); await pg.waitForTimeout(600); await hide(pg, false);
+      }, 2000) === false && pg.asked.length === n0, 'signing out: a move, the Reload button and hiding reload nothing and ask nothing: ' + (pg.asked.length - n0));
+      out.open(); await pg.waitForURL(/\/login$/);
+      ok(true, 'and the sign-out ends on the sign-in page');
+      await sc.close();
+    }
+    await rc.close(); await kc.close();
+  }
   // the limits come last: a day's allowance (0.02 dollars in the tests), then the month's (0.15) for everyone
   await clNext({ usage: { input_tokens: 5000, output_tokens: 1000 } }); // 0.02 dollars on Sonnet 5.5
   ok((await tutorAsk(tina, { kind: 'chat', input: convo() })).end.t === 'done', 'a call within the day\'s allowance is answered');
@@ -1071,5 +1517,30 @@ function client(ua) {
   ok((await google(client(), { email: 'gina@example.com' })) === '/', 'after a flood a real sign-in still works');
   top = (await access('?all=1&limit=1')).events[0];
   ok(top.kind === 'in' && top.email === 'gina@example.com', 'and is recorded: ' + JSON.stringify(top));
+  // ---- the real thing, last of all (it replaces the nginx container, and with it the log read above): nginx restarted
+  // with another VERSION_SALT; an open page notices and takes it on its next move ----
+  {
+    const V = (await (await fetch(BASE + '/api/version')).json()).v;
+    const rosa = client(); await rosa.dev('rosa@example.com'); await rosa.join(CODE);
+    const rc = await b.newContext({ viewport: { width: 1200, height: 900 } });
+    await rc.addCookies([{ name: 'sid', value: rosa.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
+    const pg = await rc.newPage(); pg.setDefaultTimeout(15000);
+    pg.on('pageerror', (e) => errs.push('refresh PAGEERR ' + e.message));
+    pg.loads = 0; pg.on('load', () => { pg.loads++; });
+    await pg.goto(BASE + '/#a1-01'); await pg.waitForSelector('.dot.synced');
+    const reloads = async (fn) => { const loaded = pg.waitForEvent('load', { timeout: 12000 }).then(() => true, () => false); await fn(); const r = await loaded; if (r) await pg.waitForSelector('.dot.synced'); return r; };
+    const nginx = (salt) => require('child_process').execFileSync('docker', ['compose', '--env-file', '/dev/null', '-f', 'compose.yml', '-f', 'tests/compose.mock.yml', 'up', '-d', '--wait', 'nginx'],
+      { cwd: require('path').join(__dirname, '..'), stdio: 'ignore', env: Object.assign({}, process.env, { VERSION_SALT: salt }) });
+    nginx('refresh-test');
+    let V2 = '';
+    for (let i = 0; i < 40 && (!V2 || V2 === V); i++) { V2 = ((await (await fetch(BASE + '/api/version').catch(() => null))?.json().catch(() => ({}))) || {}).v || ''; if (!V2 || V2 === V) await sleep(250); }
+    await pg.evaluate(() => ITALIANO.Refresh.check(true)); await pg.waitForFunction(() => ITALIANO.Refresh.pending, null, { timeout: 8000 }).catch(() => {});
+    ok(V2 && V2 !== V && (await pg.evaluate(() => ITALIANO.Refresh.latest)) === V2, 'a real new version is noticed: ' + V + ' -> ' + V2);
+    ok(await reloads(() => pg.evaluate(() => { location.hash = 'review'; })), 'and taken on the next move');
+    ok((await pg.evaluate(() => ITALIANO.Refresh.loaded)) === V2 && !(await pg.$('#refresh-note')) && /#review$/.test(pg.url()), 'the reloaded page is the new version, with no notice: ' + (await pg.evaluate(() => ITALIANO.Refresh.loaded)));
+    await rc.close();
+    nginx('');
+    for (let i = 0; i < 40; i++) { const v = ((await (await fetch(BASE + '/api/version').catch(() => null))?.json().catch(() => ({}))) || {}).v; if (v === V) break; await sleep(250); }
+  }
   finish();
 })().catch((e) => finish(['CRASH ' + (e.stack || e)]));

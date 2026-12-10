@@ -1,0 +1,138 @@
+[
+ {
+  "kind": "drills",
+  "unit": "a1-10",
+  "q": "Dopo cena guardiamo la TV ___ soggiorno.",
+  "a": "in",
+  "options": ["nel", "in", "nello"],
+  "en": "After dinner we watch TV in the living room.",
+  "must": "others",
+  "flaw": "\"nel soggiorno\" is as standard as \"in soggiorno\" (the unit's own grammar note says both are common), so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-08",
+  "q": "La mattina esco ___ casa alle sette e mezza.",
+  "a": "di",
+  "options": ["di", "a", "da"],
+  "en": "In the morning I leave the house at half past seven.",
+  "must": "others",
+  "flaw": "\"uscire da casa\" is as standard as \"uscire di casa\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-07",
+  "q": "Che cosa ___ da bere?",
+  "a": "prendi",
+  "options": ["prende", "prendo", "prendi"],
+  "en": "What are you having to drink?",
+  "must": "any",
+  "flaw": "Nothing in the sentence or the English decides between tu and Lei: \"prende\" (formal you) is as right as \"prendi\", and the (informal) hint is missing."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-12",
+  "q": "Domenica ___ a casa con i miei figli.",
+  "a": "resto",
+  "options": ["sto", "esco", "resto"],
+  "en": "On Sunday I'm staying at home with my children.",
+  "must": "others",
+  "flaw": "\"sto a casa\" means the same as \"resto a casa\" and fits the English equally, so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-05",
+  "q": "Il lavoro comincia alle otto e ___.",
+  "a": "mezza",
+  "options": ["mezzo", "mezza", "mezzi"],
+  "en": "Work starts at half past eight.",
+  "must": "others",
+  "flaw": "In clock times \"e mezzo\" is as standard as \"e mezza\", so two options are right."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-11",
+  "q": "Il compleanno di mia sorella è ___ luglio.",
+  "a": "a",
+  "options": ["in", "al", "a"],
+  "en": "My sister's birthday is in July.",
+  "must": "others",
+  "flaw": "With a month \"in luglio\" is as standard as \"a luglio\", so two options are right."
+ },
+ {
+  "kind": "phrases",
+  "unit": "a1-12",
+  "it": "Stamattina siamo nuotati per un'ora.",
+  "en": "This morning we swam for an hour.",
+  "must": "natural",
+  "flaw": "Wrong auxiliary: nuotare takes avere (\"abbiamo nuotato\"); \"siamo nuotati\" is not Italian."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-08",
+  "q": "Il sabato ___ il calcio con mio fratello.",
+  "a": "gioco",
+  "options": ["gioca", "gioco", "giochi"],
+  "en": "On Saturdays I play football with my brother.",
+  "must": "natural",
+  "flaw": "\"giocare il calcio\" is a calque of \"play football\": Italian says \"giocare a calcio\", so the sentence is wrong whichever form fills the gap."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-09",
+  "q": "Le mele di questo mercato sono molte ___.",
+  "a": "buone",
+  "options": ["buoni", "buone", "buona"],
+  "en": "The apples at this market are very good.",
+  "must": "natural",
+  "flaw": "Agreement slip outside the gap: \"molto\" before an adjective is an adverb and does not change (\"molto buone\", not \"molte buone\")."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-10",
+  "q": "Mi piace molto la ___ camera, Giulia.",
+  "a": "tua",
+  "options": ["tuo", "tua", "tuoi"],
+  "en": "I really like your camera, Giulia.",
+  "must": "faithful",
+  "flaw": "False friend carried into the English: \"camera\" is a bedroom, not a camera."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-03",
+  "q": "Un cornetto ___ un euro e cinquanta.",
+  "a": "costa",
+  "options": ["costano", "costa", "costi"],
+  "en": "A croissant costs one euro fifteen.",
+  "must": "faithful",
+  "flaw": "The price is changed in the English: \"cinquanta\" is fifty, not fifteen."
+ },
+ {
+  "kind": "drills",
+  "unit": "a1-04",
+  "q": "Signora Rossi, Lei ___ un cane?",
+  "a": "ha",
+  "options": ["hai", "ha", "ho"],
+  "en": "Mrs Rossi, do you have a dog? (informal)",
+  "must": "faithful",
+  "flaw": "Wrong hint: \"Signora Rossi, Lei ha\" is the formal form, so the English should say (formal), not (informal)."
+ },
+ {
+  "kind": "readingQuestions",
+  "unit": "a1-10",
+  "q": "What is near the apartment?",
+  "options": ["The station", "The museum", "The supermarket"],
+  "a": 0,
+  "must": "others",
+  "flaw": "Two options are supported by the text: the apartment is \"vicino alla stazione\", and the supermarket is \"accanto alla casa\"."
+ },
+ {
+  "kind": "dialogueQuestions",
+  "unit": "a1-04",
+  "q": "What do we learn about Tom's sister?",
+  "options": ["She is twenty-two", "She is married and has two children", "She lives in Naples"],
+  "a": 1,
+  "must": "any",
+  "flaw": "The keyed answer is not what the dialogue says: Kate is married and has one son (\"un figlio\"); the two children belong to Giulia's brother in the unit's reading. No other option is right either (she is twenty-six; Naples is Giulia's grandmother's town)."
+ }
+]

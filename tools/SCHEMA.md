@@ -51,7 +51,7 @@ UNIT:
   // Never guess a cell's language from its words: write it down here. validate.js rejects English words in i/s cells.
   // Everything the voice is given (any text) goes through `ITALIANO.spoken` (js/core.js): " / ", " ... ", " - " and "→"
   // become pauses; nothing else is touched.
-  phrases: [                      // 8-10 complete, natural sentences [italian, english],
+  phrases: [                      // 10-18 complete, natural sentences [italian, english] (16 is the target),
     ["Come ti chiami?", "What's your name?"],   // 3-9 words each, built from this unit's vocab+grammar.
   ],                              // Used for listening dictation, word-order and speaking drills.
   dialogue: {
@@ -60,14 +60,21 @@ UNIT:
     lines: [                      // 8-12 lines, exactly two speakers, [speaker, italian, english]
       ["Marco", "Ciao! Come ti chiami?", "Hi! What's your name?"],
     ],
-    questions: [                  // 3 comprehension questions in English, 3 options, a = index of correct
+    questions: [                  // 3-6 comprehension questions in English, 3 options, a = index of correct.
       { q: "What is the woman's name?", options: ["Anna", "Giulia", "Sara"], a: 1 }
-    ]
+    ]                             // A visit shows 3, dealt: with 6, the next visit asks the other 3.
   },
-  drills: [                       // 20-22 fill-the-gap items targeting this unit's GRAMMAR (see the extension below)
-    { q: "Io ___ italiano.", a: "sono", options: ["sono", "sei", "è"], en: "I am Italian." }
+  drills: [                       // 20-48 fill-the-gap items targeting this unit's GRAMMAR (see the extension below)
+    { q: "Io ___ italiano.", a: "sono", options: ["sono", "sei", "è"], en: "I am Italian.", g: 0 }
     // q has exactly one ___ ; a is the exact text that fills it; options has 3-4 entries and
     // includes a; en is the English meaning of the full sentence. Exactly one option may be correct.
+    // Hints in en where Italian marks what English does not: (formal) or (informal) only at the very end
+    // ("Are you Italian? (formal)"), (plural) right after "you" or "your". Phrases carry no such hints.
+    // g (optional): the 0-based index of the grammar section the drill practises. "Why?" then names that section
+    // only, and the practice rounds let the sections take turns. Leave it out for a drill on vocabulary or a fixed
+    // expression. Once a unit has more than 22 drills and any of them has g, each section needs at least 6. The target
+    // is 12 per section (a narrow one-rule section may stop short of it); the cap of 48 leaves room for that even in a unit whose existing drills lean to one section.
+    // No two drills of a level may complete to the same sentence.
   ],
   roleplay: {
     scenario: "English, 1-2 sentences, addressed to the learner: the situation and what they must achieve.",
@@ -89,10 +96,16 @@ Rules
 - In dialogue `questions`, vary `a` across 0, 1, 2.
 - English is written for an English-speaking adult learner. No emoji.
 - Validate before finishing: `node tools/validate.js content/<level>.js` must print OK.
+- A phrase must not repeat a vocab example or a dialogue line of its unit (`--full`). The few repeats written before
+  that check are listed in `KNOWN` in tools/validate.js and stay as they are.
+- New drills, phrases and questions are added with the pipeline in `tools/content/` (README.md there): written by one
+  model, kept only when two others solving blind agree, appended at the end of the lists.
 - Learners' saved progress points at items by position: flashcards as `unitId:index` into `vocab`, and the practice
   rounds' record of what was dealt and missed as an index into `drills`, into `Pool.sentences` (vocab examples, then
   grammar examples section by section, then dialogue `lines`, then `phrases`, all in one list) and into `Pool.forms`
-  (conjugation-table cells in order). So in a published unit only `drills` and `phrases` may grow, and only at the end.
+  (conjugation-table cells in order), and the dialogue's and the reading's questions are dealt by their index too. So in
+  a published unit only `drills`, `phrases`, `dialogue.questions` and `reading.questions` may grow, and only at the end
+  (phrases are last in the sentence list and the questions are not in it, so no other index moves).
   Adding, removing or reordering a `vocab` entry, a grammar example, a dialogue line, a grammar section or a row or
   column of a conjugation table shifts every later sentence or form index: learners then see repeats and a wrong
   "You missed this one earlier". Never reorder or delete anything; to retire an item, correct it in place.
@@ -120,6 +133,27 @@ Besides drills, vocab and phrases, the rounds make questions from what a unit al
   loro) gives "choose the right form" items, one per Italian cell; cells with `/`, brackets, `+`, `=`, digits, `!`, `?`
   or stems are skipped.
 
+### Basics ("Le basi", js/basics.js): frozen decks, and what it relies on
+Basics content is not written in `content/`: every item comes from the generators in js/basics.js (`num`, `euro`,
+`clock`, `time24`, `date`, `DAYS`, `MONTHS`). The twelve decks (`DECKS`: n1–n5, d1, m1, m2, t1–t4) map an index to an
+item, and saved progress (`Store.s.basics[step]`: seed, day, cycle mask, misses `m`, best `b`, rounds `n`) points at items
+by that index, so a published deck must never be reordered or changed; add a new step id instead. `tests/basics.test.js`
+holds each deck's size and checksum. Everything Basics can hand to a voice is `Basics.sayable()` (deck texts, the runs of
+days and months, "Oggi è … Domani è …"); `tools/voice-list.js` lists it.
+From js/exercises.js it relies on these item fields (all optional for other items):
+- `nokeys`: a choice without number badges or number keys (digit options); its first option takes the focus instead,
+  only when the last input was a key, and Enter on an option is ignored when held or within 400 ms of the question.
+- `quiet`: nothing about the item is spoken (a round played with "I can't listen right now").
+- `pic()` and option `node()`: a clock face drawn instead of, or above, text; `ltr` on a match (right column in digits).
+- type items: `digits`, `inputmode` (numeric, decimal or text), `grade(given)` returning "ok", "alt", "accent", "joined",
+  "bare" (a date without its article: right, with "Learn it with its article"), "no", or `{ g, note }` for an answer
+  with its own note; `sayAfter` (what is said after; digits never are); `promptIt`.
+- build items: `exact` (only this order), `ask`.
+- `onFirst(ok)` (the item keeps its own misses), `again`, `about` and `rules` for "Why?"; `extra` (shown, not scored)
+  and `badge()` (a label above the question) for the Basics items in a unit's practice round.
+- `sayBtn(text, { name })`: the button's label names the word for screen readers.
+- `Deal.take(uid, pool, n, want, { rec, misses, missed, pred })` with Basics' own record, so `Store.s.deal` is untouched.
+
 ## Extension (required): exam-skills fields and more drills
 
 The learner is preparing for the CILS/CELI exams, and each unit is one week of study in three
@@ -134,10 +168,12 @@ sessions. Every UNIT therefore also carries:
           // An exam-style text type: postcard, message, notice, ad, email, short article, review,
           // blog post, interview... It recycles this unit's vocabulary and grammar.
     en: "Full English translation of the text.",   // A1 and A2 ONLY. Omit the field for B1 and B2.
-    questions: [                              // exactly 4, three options each, a = index of the correct one
+    questions: [                              // 4-8 (target: 6 at A1/A2, 8 at B1/B2), three options each, a = index of the correct one
       { q: "Where is Anna writing from?", options: ["Rome", "Milan", "Naples"], a: 0 }
     ]                                         // A1/A2: questions and options in English.
   },                                          // B1/B2: questions and options in ITALIAN (as in the exam).
+  // A visit to the reading block asks 4 of them, dealt: the next visit asks others while there are any. The mock exam
+  // takes 3 dialogue and 4 reading questions per unit at random.
   writing: {
     prompt: "English task, exam style, 1-3 sentences: text type, reader, and what to include.",
     words: [30, 50],                          // target length [min, max]: A1 25-50, A2 50-80, B1 90-130, B2 140-190

@@ -4,6 +4,20 @@ let bad = 0;
 const err = (m) => { bad++; console.log("  ✗ " + m); };
 const FULL = process.argv.includes("--full");
 const wc = (t) => t.trim().split(/\s+/).length;
+// the same comparison as ITALIANO.norm in js/core.js: case, punctuation and spacing do not make two sentences different
+const norm = (s) => String(s || "").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()\[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
+// Units that have had drills added since the course was first written (it had at most 22 per unit): only these must have
+// FLOOR tagged drills per grammar section, so tagging the existing drills can land before the new ones (tools/content/README.md).
+// The target is 12 per section; a narrow one-rule section may honestly stop short of it, but not under FLOOR.
+const GROWN = 22, FLOOR = 6;
+// Repeats written before these checks existed ("unit|Italian"): a drill whose completed sentence is another drill's, a phrase
+// that is a vocab example or dialogue line. Left as they are (indices must not move); nothing new may join them.
+const KNOWN = new Set(["a1-01|Come ti chiami?", "a1-01|Sto molto bene, grazie.", "a1-02|Parlo un po' di italiano.", "a1-02|Roma è una città molto bella.",
+  "a1-03|Quanto costa un panino?", "a1-03|Il conto, per favore.", "a1-03|Un bicchiere d'acqua, per favore.", "a1-04|Ho trentadue anni.", "a1-04|Mio fratello è sposato.",
+  "a1-06|Scusi, dov'è la stazione?", "a1-06|C'è una farmacia qui vicino?", "a1-07|Un tavolo per due, per favore.", "a1-10|Abito in un appartamento in centro.",
+  "a1-10|Il latte è nel frigorifero.", "a1-10|Il giardino è dietro la casa.", "a1-10|I vestiti sono nell'armadio.", "a1-11|Mi dispiace, non posso.", "a1-11|Che tempo fa oggi?",
+  "a2-01|Siamo partiti venerdì sera.", "a2-01|Ho perso il treno delle otto.", "a2-01|Abbiamo fatto la coda per un'ora.", "a2-01|Abbiamo visto una mostra molto interessante.",
+  "a2-07|Partiremo tra due settimane.", "b2-08|Resto in attesa di un Suo cortese riscontro."]);
 for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   let mod = null;
   global.ITALIANO = { register: (m) => { if (mod) err("register called twice"); mod = m; } };
@@ -13,6 +27,7 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   const isS = (x) => typeof x === "string" && x.trim().length > 0;
   if (!/^(A1|A2|B1|B2)$/.test(mod.level)) err("level");
   if (!isS(mod.title) || !isS(mod.blurb)) err("title/blurb");
+  const filled = new Map(); // a completed drill sentence -> where it first appears in the level
   mod.units.forEach((u, i) => {
     const p = (m) => err(u.id + ": " + m);
     const want = mod.level.toLowerCase() + "-" + String(i + 1).padStart(2, "0");
@@ -66,7 +81,8 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
     (d.questions || []).forEach((q) => { if (!isS(q.q) || !Array.isArray(q.options) || q.options.length !== 3 || !(q.a >= 0 && q.a < 3)) p("dialogue question " + q.q); });
     if (!Array.isArray(u.drills) || u.drills.length < 10) p("drills count");
     let first = 0;
-    (u.drills || []).forEach((x) => {
+    (u.drills || []).forEach((x, i) => {
+      if (x.g !== undefined && !(Number.isInteger(x.g) && x.g >= 0 && x.g < (u.grammar || []).length)) p("drill g must be the index of a grammar section (0-" + ((u.grammar || []).length - 1) + "): " + x.q);
       if (!isS(x.q) || (x.q.match(/___/g) || []).length !== 1) p("drill gap " + x.q);
       if (!isS(x.a) || !isS(x.en)) p("drill a/en " + x.q);
       if (!Array.isArray(x.options) || x.options.length < 3 || x.options.length > 4 || !x.options.includes(x.a)) p("drill options " + x.q);
@@ -78,12 +94,24 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
     if (!isS(u.culture)) p("culture");
     if (FULL) {
       const lo = mod.level[0] === "A";
-      if (u.drills.length < 20) p("drills count (need 20) " + u.drills.length);
+      if (u.drills.length < 20 || u.drills.length > 48) p("drills count (want 20-48) " + u.drills.length);
+      if (u.drills.length > GROWN && u.drills.some((x) => x.g !== undefined)) (u.grammar || []).forEach((g, gi) => {
+        const n = u.drills.filter((x) => x.g === gi).length; if (n < FLOOR) p("grammar section " + gi + " (" + g.h + ") has " + n + " drills, want at least " + FLOOR);
+      });
+      u.drills.forEach((x, i) => {
+        if (!isS(x.q) || !isS(x.a)) return;
+        const k = norm(x.q.replace("___", x.a));
+        if (filled.has(k) && !KNOWN.has(u.id + "|" + x.q.replace("___", x.a))) p("drill " + i + " repeats " + filled.get(k) + ": " + x.q.replace("___", x.a)); else filled.set(k, u.id + " drill " + i);
+      });
+      if (u.phrases.length < 10 || u.phrases.length > 18) p("phrases count (want 10-18) " + u.phrases.length);
+      const said = new Set((u.vocab || []).map((v) => norm(v[2])).concat((d.lines || []).map((l) => norm(l[1]))));
+      u.phrases.forEach((ph) => { if (said.has(norm(ph[0])) && !KNOWN.has(u.id + "|" + ph[0])) p("phrase is already a vocab example or dialogue line: " + ph[0]); });
+      if ((d.questions || []).length > 6) p("dialogue questions (want 3-6) " + d.questions.length);
       const rd = u.reading || {}, range = { A1: [50, 100], A2: [90, 155], B1: [155, 240], B2: [220, 320] }[mod.level];
       if (!isS(rd.title) || !isS(rd.text)) p("reading title/text");
       else { const n = wc(rd.text); if (n < range[0] || n > range[1]) p("reading length " + n + " words, want " + range); }
       if (lo && !isS(rd.en)) p("reading.en missing"); if (!lo && rd.en) p("reading.en should be omitted");
-      if (!Array.isArray(rd.questions) || rd.questions.length !== 4) p("reading questions");
+      if (!Array.isArray(rd.questions) || rd.questions.length < 4 || rd.questions.length > 8) p("reading questions (want 4-8) " + (rd.questions || []).length);
       (rd.questions || []).forEach((q) => { if (!isS(q.q) || !Array.isArray(q.options) || q.options.length !== 3 || !(q.a >= 0 && q.a < 3)) p("reading question " + q.q); });
       if (new Set((rd.questions || []).map((q) => q.a)).size < 2) p("reading answers all same index");
       const w = u.writing || {}; if (!isS(w.prompt) || !isS(w.model) || !Array.isArray(w.words) || w.words.length !== 2) p("writing");

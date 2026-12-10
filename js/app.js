@@ -1,7 +1,7 @@
 /* Screens and navigation. */
 (function () {
   "use strict";
-  const I = window.ITALIANO, { h, add, clear, Store, Speech, AI, Account, sayBtn, icon, pick } = I;
+  const I = window.ITALIANO, { h, add, clear, Store, Speech, AI, Account, Refresh, sayBtn, icon, pick } = I;
   const t = (...a) => I.t(...a);
   const main = () => document.getElementById("main");
   let live = null; // running activity with a stop()
@@ -41,6 +41,10 @@
   // Switching rebuilds the screen, which would throw away a running round, a started conversation or half-typed text, so those wait.
   const unsaved = () => !!(live && live.busy) || [...main().querySelectorAll("textarea, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button])")].some((x) => x.value.trim());
   let asking = 0, askedAt = 0, leaving = false; // asking: timer while the header button shows "Sign out?"
+  // Nothing on screen can be lost by a reload (Refresh, while the tab is hidden): no round (also those not held in `live`:
+  // .runner is I.run's root), no typed text, no audio or recording, no tutor call or reply, no flashcards, no sign-out.
+  // A result screen (.result) counts too: the learner may still be reading it (a move away from it is a fine moment).
+  const idle = () => !!Account.me && !leaving && !asking && !unsaved() && !Speech.busy() && !AI.busy && !main().querySelector(".runner, .flash, .result");
   const calm = () => { clearTimeout(asking); asking = 0; };
   async function leave() {
     if (leaving) return;
@@ -80,6 +84,38 @@
         link("options", ".stat.opt-link" + (active === "options" ? ".on" : ""), { title: sync }, h("i.dot." + Store.cloud), t("Options")),
         asking ? h("span.ask-q", { "aria-hidden": "true" }, t("Sign out?")) : null, out));
     const again = at >= 0 && tabbable()[at]; if (again) again.focus({ preventScroll: true });
+    refreshNote();
+  }
+
+  // A new version of the course that this tab could not take by itself (Refresh in js/core.js): a short notice fixed at the
+  // bottom of the window, with Reload and a close (for that version, in this tab). The page gets as much room at its end,
+  // so nothing moves and nothing is out of reach. Its live region is made once and the line is drawn only when it comes,
+  // goes or changes language, not on every redraw of the header (every save), so a screen reader hears it once.
+  let noteFor = null;
+  function refreshNote() {
+    let box = document.getElementById("refresh-live");
+    if (!box) { box = h("div#refresh-live", { role: "status" }); document.body.append(box); }
+    const want = Refresh.note ? Refresh.latest + " " + I.lang() : null;
+    if (want === noteFor) return;
+    noteFor = want;
+    document.documentElement.classList.toggle("has-note", !!want);
+    if (!want) { clear(box); return; }
+    const label = t("Reload"), btn = h("button.btn.small.primary", { type: "button", id: "refresh-now", title: t("Reload the page: this screen starts again."), onclick: async () => {
+      if (btn.disabled) return;
+      btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = t("Reloading…");
+      if (await Refresh.go("asked")) return;
+      btn.disabled = false; btn.removeAttribute("aria-busy"); btn.textContent = label;
+      if (Refresh.pending && !leaving) I.toast(t("That did not work. Check your connection and try again."));
+    } }, label);
+    clear(box).append(h("div.refresh-note", { id: "refresh-note" }, h("span", t("The course has been updated.")), btn,
+      h("button.icon-btn", { type: "button", id: "refresh-close", "aria-label": t("Close this notice"), title: t("Close this notice"), onclick: () => {
+        // the button is about to go: the focus goes to the screen's heading (or the main region), not to the page's start
+        const was = box.contains(document.activeElement);
+        Refresh.close();
+        const to = was && (document.querySelector("#main h1") || document.getElementById("main"));
+        if (to) { if (!to.hasAttribute("tabindex")) to.setAttribute("tabindex", "-1"); to.focus({ preventScroll: true }); }
+      } }, icon("x"))));
+    document.documentElement.style.setProperty("--note-h", box.firstChild.offsetHeight + 16 + "px");
   }
 
   /* ---------- home: the whole course ---------- */
@@ -101,6 +137,7 @@
           h("div.tile-stat", h("b.it", String(Store.todayXP())), h("span", t("XP today"))),
           h("div.tile-stat", h("b.it", String(Store.streak())), h("span", t("day streak"))),
           link("review", ".tile-stat.linky", h("b.it", String(due.length + Math.min(15, fresh.length))), h("span", t("words to review"))))),
+      basicsHome(),
       I.order.filter((x) => I.levels[x]).map((Lv) => {
         const m = I.levels[Lv], p = Store.levelProgress(Lv), test = Store.s.tests[Lv];
         return h("section.level", { id: "level-" + Lv.toLowerCase() },
@@ -125,7 +162,7 @@
     return h("div.unit-page",
       link("path", ".back", icon("back"), t("Course")),
       h("header.unit-head", h("div.eyebrow", L + " · " + t("Week {n}", { n: weekOf(u) })), h("h1.it", u.title), h("p.lead", { dir: "auto" }, u.subtitle),
-        h("ul.goals", u.goals.map((g) => h("li", { dir: "auto" }, g)))),
+        h("ul.goals", u.goals.map((g) => h("li", { dir: "auto" }, g))), basicsLink(u.id)),
       h("div.sessions", SESSIONS.map((s, i) => {
         const bs = s.blocks.filter((b) => has(u, b));
         return h("section.session", h("div.eyebrow", t("Session {n}", { n: i + 1 }) + " · " + t("about {n} min", { n: bs.reduce((a, b) => a + BLOCKS[b][2], 0) })),
@@ -190,13 +227,13 @@
           } }, t("Explain more"))), more));
       });
       host.querySelectorAll(".md").forEach((m) => m.setAttribute("dir", I.dirOf(m.textContent)));
-      host.append(after()); first(10);
+      add(host, basicsLink(u.id), after()); first(10);
     } else if (b === "p1" || b === "p2") {
       intro(b === "p1" ? t("A round on this week's words and forms: matching, listening, meaning and gap fills. Anything you miss comes back once at the end.") : t("Sentence building, gap fills and translation, with a few questions from earlier weeks mixed in."), t("Start"), () => round(I.Rounds[b](u)));
     } else if (b === "dt") {
       intro(t("You hear six sentences. Type each one exactly. Use the slow button as often as you need."), t("Start"), () => round(I.Rounds.dictation(u)));
     } else if (b === "sh") {
-      intro(Speech.canListen() ? t("You hear six sentences. Repeat each one aloud and the app checks which words it heard.") : t("You hear six sentences. Repeat each one aloud and rate yourself. (Automatic checking needs Chrome on a computer or the Claude desktop app.)"), t("Start"), () => round(I.Rounds.shadow(u)));
+      intro(Speech.slot(() => t("You hear six sentences. Repeat each one aloud and the app checks which words it heard."), () => t("You hear six sentences. Repeat each one aloud and rate yourself. (Automatic checking needs Chrome on a computer or the Claude desktop app.)")), t("Start"), () => round(I.Rounds.shadow(u)));
     } else if (b === "q") {
       intro(t("Sixteen questions, no second tries. Score 70% or more to complete the week."), t("Start the check"), () => round(I.Rounds.quiz(u), { retry: false, note: (r) => (r.pct >= 70 ? "Settimana completata!" : t("Not there yet. Review the grammar and practice rounds, then try again.")) }));
     } else if (b === "d") {
@@ -211,7 +248,7 @@
         h("div.row.wrap", sayBtn(u.reading.text.split(/\n{2,}/).map((p) => ({ text: p })), { label: t("Listen") }), u.reading.en ? h("button.btn.ghost.small", { type: "button", onclick: () => { tr.hidden = !tr.hidden; } }, t("Show translation")) : null), tr),
         h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
           e.target.hidden = true;
-          live = I.run(qh, u.reading.questions.map((q) => I.Q.comp(q, null, { unit: u.id, text: u.reading.text })), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
+          live = I.run(qh, I.Rounds.reading(u, { shown: true }), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
         } }, t("Answer the questions"))), qh);
     } else if (b === "wr" || b === "or") {
       const th = h("div"), done = h("div");
@@ -223,7 +260,7 @@
       live = I.chat(ch, { level: I.levelOf(u), roleplay: u.roleplay, onTurns: (n) => { if (n === 4) { mark(); clear(done).append(h("p.note.good", t("Four exchanges done: this block is complete. Keep talking as long as you like.")), after()); } } });
       done.append(AI.slot("chat", null, () => after())); // without the tutor the block can be left at once
     }
-    return h("div.block-page", link(u.id, ".back", icon("back"), u.title),
+    return h("div.block-page", link(u.id, ".back", icon("back"), h("bdi", { dir: "ltr" }, u.title)), // Italian: "Di dove sei?", not "?Di dove sei" in Hebrew
       h("header.block-head", h("div.eyebrow", I.levelOf(u) + " · " + t("Week {n}", { n: weekOf(u) }) + " · " + t(BLOCKS[b][1])), h("h1.it", BLOCKS[b][0])), host);
   }
 
@@ -247,8 +284,8 @@
       // exam: "Why?" is not given the reading or transcript, which could help with the section's other questions
       const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
       const start = () => {
-        if (k === "a") quiz(fresh(units, "a").flatMap((u) => I.Rounds.listening(u)));
-        else if (k === "l") quiz(fresh(units.filter((u) => u.reading), "l").flatMap((u) => I.Rounds.reading(u)));
+        if (k === "a") quiz(fresh(units, "a").flatMap((u) => I.Rounds.listening(u, { free: true })));
+        else if (k === "l") quiz(fresh(units.filter((u) => u.reading), "l").flatMap((u) => I.Rounds.reading(u, { free: true })));
         else if (k === "s") quiz(I.shuffle(pick(units.flatMap((u) => u.drills.map((d) => I.Q.drill(u, d))), 16).concat(pick(units, 4).map((u) => I.Q.vocab(u, pick(u.vocab, 1)[0], "en-it")))));
         else {
           const pool = units.filter((u) => (k === "w" ? u.writing : u.speaking)), u = pick(pool, 1)[0], th = h("div"), done = h("div");
@@ -357,7 +394,7 @@
     const host = h("div.block-body");
     const menu = () => clear(host).append(
       h("div.cards2",
-        h("section.card", h("h2.it", "Ripeti"), h("p", { dir: "auto" }, Speech.canListen() ? t("Eight sentences from the weeks you have started. Say each aloud and see which words were understood.") : t("Eight sentences from the weeks you have started. Say each aloud and rate yourself. Automatic checking needs Chrome on a computer or the Claude desktop app.")),
+        h("section.card", h("h2.it", "Ripeti"), h("p", { dir: "auto" }, Speech.slot(() => t("Eight sentences from the weeks you have started. Say each aloud and see which words were understood."), () => t("Eight sentences from the weeks you have started. Say each aloud and rate yourself. Automatic checking needs Chrome on a computer or the Claude desktop app."))),
           h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, I.Rounds.lab("shadow", startedUnits(), 8), { title: "Ripeti", onExit: menu, onFinish: menu }); } }, t("Start speaking practice"))),
         h("section.card", h("h2.it", "Conversazione"), h("p", { dir: "auto" }, t("Role-play real situations with the tutor by voice or keyboard, with a correction after every message.")), link("tutor", ".btn.primary", t("Open the tutor")))),
       h("section.card.sounds", h("h2.it", "I suoni dell'italiano"), h("p", { dir: "auto" }, t("Italian is spelled as it sounds. Learn these few rules and you can read any word aloud. Tap a word to hear it.")),
@@ -566,6 +603,103 @@
           h("button.btn.ghost.bad", { type: "button", onclick: () => clear(confirmBox).append(h("div.confirm", h("p", t("Erase all progress, scores and review history? This cannot be undone.")), h("div.row", h("button.btn.ghost", { type: "button", onclick: () => clear(confirmBox) }, t("Keep my progress")), h("button.btn.primary.danger", { type: "button", onclick: () => { Store.reset(); go("path"); } }, t("Erase everything"))))) }, t("Reset progress")), confirmBox)));
   }
 
+  /* ---------- Basics ("Le basi"): numbers, days, dates, clock times; generators and rounds in js/basics.js ---------- */
+  const B = () => I.Basics;
+  const stepHash = (id) => { const tp = B().topicOf(id); return "basics-" + tp.id + "-" + (tp.steps.indexOf(id) + 1); };
+  // a card per topic (the home screen's "Le basi" section and the hub), as the units' cards
+  const basicsCards = () => h("ol.units", B().topics().map((tp) => {
+    const s = B().topicState(tp.id), done = s.done === s.total;
+    return h("li", link("basics-" + tp.id, ".unit" + (done ? ".done" : s.done ? ".going" : ""), h("span.wk", t("{d} of {n} steps done", { d: s.done, n: s.total })),
+      h("span.it.ut", tp.it), h("span.us", { dir: "auto" }, tp.sub ? tp.sub() : ""), h("span.umeter", h("i", { style: "width:" + (s.total ? (s.done / s.total) * 100 : 0) + "%" })),
+      done ? h("span.tick", { title: t("Mastered") }, icon("check")) : null));
+  }));
+  const basicsHome = () => h("section.level.basics-home", { id: "basics-home" },
+    h("header.basics-head", h("h2.it", link("basics", "", "Le basi")), h("p.muted", { dir: "auto" }, t("Numbers, days, dates and the time: short rounds you can play any time, beside the weekly units."))), basicsCards());
+  // "Practise this any time:" under a unit's goals and after its grammar, for the units that teach a step
+  const basicsLink = (unitId) => {
+    const id = B().forUnit(unitId);
+    return id ? h("p.basics-link", { dir: "auto" }, t("Practise this any time:"), " ", link(stepHash(id), ".link", h("span.it", B().topicOf(id).it + " · " + B().TITLE[id]))) : null;
+  };
+  // Mixed practice: offered once two steps are passed (it says so before)
+  const basicsMixCard = () => {
+    const n = B().passedSteps().length, open = n >= B().MIXMIN;
+    return h("section.bmix", h("h2", { dir: "auto" }, t("Mixed practice")),
+      h("p.muted", { dir: "auto" }, open ? t("Ten questions from the steps you have passed. It brings back what you missed; it does not change a step's result.") : t("Mixed practice opens when you have passed two steps.")),
+      open ? link("basics-mix", ".btn.primary", t("Start mixed practice"), icon("next")) : null);
+  };
+  // "I can't listen right now": that round's listening questions become reading ones and nothing is spoken. Not stored.
+  // In a step with listening questions such a round is practice (it passes nothing; practice: true says so beside the
+  // switch). Without any voice on the device the round does this by itself, says so, and counts. Redrawn in place when
+  // the voice arrives or goes (Speech.voiceSlot), which also unticks it.
+  const quietSwitch = (state, practice) => Speech.voiceSlot(
+    () => (state.quiet = false, h("div.bquiet", h("label", { dir: "auto" }, h("input", { type: "checkbox", id: "basics-quiet", onchange: (e) => { state.quiet = e.target.checked; } }), " ", t("I can't listen right now: show listening questions as reading")),
+      practice ? h("p.muted.bpractice", { dir: "auto" }, t("Practice round: this step is passed with listening on.")) : null)),
+    () => (state.quiet = false, h("p.muted.bquiet", { dir: "auto" }, t("This device has no voice, so listening questions are shown as reading."))));
+  function basicsMix() {
+    const host = h("div.block-body"), state = { quiet: false };
+    const intro = () => { live = null; state.quiet = false; clear(host).append(B().passedSteps().length < B().MIXMIN
+      ? h("p.lead", { dir: "auto" }, t("Mixed practice opens when you have passed two steps."))
+      : h("div.intro", h("p.lead", { dir: "auto" }, t("Ten questions from the steps you have passed. It brings back what you missed; it does not change a step's result.")), quietSwitch(state),
+        h("button.btn.primary.big", { type: "button", onclick: start }, t("Start"), icon("next")))); };
+    const result = (res) => {
+      live = null;
+      clear(host).append(h("div.result", h("div.eyebrow", t("Mixed practice")),
+        h("div.score", { dir: "ltr" }, h("span.it", res.pct == null ? "–" : String(res.pct)), res.pct == null ? null : h("small", "%")),
+        h("p.muted", t("{r} of {n} right on the first try", { r: res.right, n: res.total }), " · ", h("span", { dir: "ltr" }, "+" + res.xp + " XP")),
+        h("div.row.wrap.after", h("button.btn.primary", { type: "button", onclick: start }, t("Another mixed round")), link("basics", ".btn.ghost", t("All topics")))));
+    };
+    const start = () => { live = I.run(host, B().mixed(10, { quiet: state.quiet }), { quiet: true, retry: true, onExit: intro, onFinish: result }); };
+    intro();
+    return h("div.block-page", link("basics", ".back", icon("back"), h("span.it", "Le basi")),
+      h("header.block-head", h("div.eyebrow", t("Basics")), h("h1", { dir: "auto" }, t("Mixed practice"))), host);
+  }
+  function basicsView(topic, n) {
+    if (topic === "mix") return basicsMix();
+    const tp = B().topics().find((x) => x.id === topic);
+    if (!tp) return h("div.block-page", link("path", ".back", icon("back"), t("Course")),
+      h("header.block-head", h("div.eyebrow", t("Basics")), h("h1.it", "Le basi"),
+        h("p.lead", { dir: "auto" }, t("Each step is a round of ten questions, from recognising to writing. You pass a step at 80%; what you miss comes back next time."))), basicsCards(), basicsMixCard());
+    const id = n && tp.steps[Number(n) - 1];
+    if (!id) {
+      const next = tp.steps.find((x) => !B().passed(x));
+      return h("div.block-page", link("basics", ".back", icon("back"), h("span.it", "Le basi")),
+        h("header.block-head", h("div.eyebrow", t("Basics")), h("h1.it", tp.it), h("p.lead", { dir: "auto" }, tp.sub ? tp.sub() : "")),
+        h("ol.units.steps", tp.steps.map((s, k) => {
+          const b = B().best(s), ok = B().passed(s);
+          return h("li", link(stepHash(s), ".unit" + (ok ? ".done" : b != null ? ".going" : "") + (s === next ? ".current" : ""),
+            h("span.wk", B().DECKS[s].level + " · " + t("Step {n}", { n: k + 1 }) + (s === next ? " · " + t("Up next") : "")),
+            h("span.it.ut", B().TITLE[s]), h("span.us", { dir: "auto" }, B().name(s)),
+            h("span.us", { dir: "auto" }, ok ? t("Passed. Best: {p}%", { p: b }) : b != null ? t("Best: {p}%", { p: b }) : ""), ok ? h("span.tick", { title: t("Passed") }, icon("check")) : null));
+        })));
+    }
+    const host = h("div.block-body"), k = tp.steps.indexOf(id), nx = tp.steps[k + 1], state = { quiet: false };
+    const card = () => { live = null; clear(host).append(
+      h("section.gram.bcard", h("h3", { dir: "auto" }, t("How it works")), I.md(B().rules(id).join("\n\n")),
+        h("ul.bex", B().examples(id).map((x) => h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: x.show && x.kind !== "month" ? "ltr" : "auto" }, B().label(x)), h("span.it", x.text), sayBtn(x.text, { name: x.text }))))),
+      h("div.intro", h("p.lead", { dir: "auto" }, t("Score 80% or more to pass this step. What you missed comes back next time.")), quietSwitch(state, B().listens(id)),
+        h("button.btn.primary.big", { type: "button", onclick: start }, t("Start"), icon("next")))); };
+    const result = (res, practice) => {
+      live = null;
+      // ok: this round passed; kept: passed before (a weak replay does not undo it); practice: played without listening
+      const ok = !practice && res.pct != null && res.pct >= B().PASS, b = B().best(id), kept = !practice && !ok && B().passed(id), on = ok || kept || (practice && B().passed(id));
+      clear(host).append(h("div.result", h("div.eyebrow", h("span.it", { dir: "ltr" }, B().TITLE[id])),
+        h("div.score", { dir: "ltr" }, h("span.it", res.pct == null ? "–" : String(res.pct)), res.pct == null ? null : h("small", "%")),
+        h("p.lead", { dir: "auto" }, practice ? t("Practice round: this step is passed with listening on.") : ok ? t("Step passed.") : kept ? t("This step stays passed. Your best: {p}%", { p: b }) : t("Not passed yet. You need 80% on the first try.")),
+        h("p.muted", t("{r} of {n} right on the first try", { r: res.right, n: res.total }), " · ", h("span", { dir: "ltr" }, "+" + res.xp + " XP"), b != null && !kept ? " · " + t("Best: {p}%", { p: b }) : null),
+        h("div.row.wrap.after", on ? link(nx ? stepHash(nx) : "basics", ".btn.primary", nx ? t("Next step") : t("All topics"), icon("next")) : null,
+          h("button.btn" + (on ? ".ghost" : ".primary"), { type: "button", onclick: start }, t("Try this round again")),
+          link("basics-" + tp.id, ".btn.ghost", t("All steps")))));
+    };
+    // a round without listening in a step that has listening questions, on a device that can speak, is practice only
+    const start = () => {
+      const practice = state.quiet && Speech.canSpeak() && B().listens(id);
+      live = I.run(host, B().round(id, { quiet: state.quiet }), { quiet: true, retry: true, onExit: card, onFinish: (res) => { if (!practice) B().finish(id, res.pct); result(res, practice); } });
+    };
+    card();
+    return h("div.block-page", link("basics-" + tp.id, ".back", icon("back"), h("span.it", tp.it)),
+      h("header.block-head", h("div.eyebrow", t("Basics") + " · " + B().DECKS[id].level + " · " + t("Step {n}", { n: k + 1 })), h("h1.it", B().TITLE[id]), h("p.lead", { dir: "auto" }, B().name(id))), host);
+  }
+
   /* ---------- router ---------- */
   function render() {
     stopLive(); calm(); render.lang = I.lang(); // before building: building may save, which must not re-enter
@@ -576,6 +710,7 @@
       const u = I.unitById(m[1] + "-" + m[2]);
       view = m[3] && BLOCKS[m[3]] && has(u, m[3]) ? blockView(u, m[3]) : unitView(u);
     } else if ((m = hash.match(/^esame-(a1|a2|b1|b2)$/)) && I.levels[m[1].toUpperCase()]) view = examView(m[1].toUpperCase());
+    else if ((m = hash.match(/^basics(?:-(numbers|days|dates|time|mix)(?:-(\d))?)?$/))) view = basicsView(m[1] === "mix" && m[2] ? null : m[1], m[2]); // #basics-mix-1: the Basics home
     else if (hash === "review") { view = reviewView(); active = hash; }
     else if (hash === "tutor") { view = tutorView(); active = hash; }
     else if (hash === "listen") { view = listenView(); active = hash; }
@@ -588,13 +723,25 @@
     clear(main()).append(view);
     main().dataset.view = active;
     if (render.last !== hash) window.scrollTo(0, 0);
-    render.last = hash;
+    render.last = hash; render.n = (render.n || 0) + 1;
+  }
+  // A move between screens: the moment a pending version of the course is taken (the screen is replaced anyway).
+  // If the reload does not happen (offline, mid-deploy, session ended), the new screen is drawn as usual.
+  async function onHash() {
+    if (Account.me && !leaving && Refresh.due()) {
+      const n = render.n;
+      stopLive(); clear(main()).append(h("p.muted", t("Updating the course…")));
+      if (await Refresh.go("move", () => render.n === n)) return; // the address already names the new screen
+      if (render.n !== n) return; // something else drew the screen meanwhile
+    }
+    render(); Refresh.check();
   }
   let lastCloud = "", lastWho = "";
   function start() {
     I.applyLanguage();
     I.boot();
-    window.addEventListener("hashchange", render);
+    Refresh.safe = idle;
+    window.addEventListener("hashchange", onHash);
     Store.onChange(() => {
       const hash = (location.hash || "").replace(/^#/, "");
       header(document.getElementById("main").dataset.view || "path");
@@ -605,6 +752,7 @@
       if (who !== lastWho) { lastWho = who; if (hash === "options" || hash === "people" || hash === "access") render(); }
     });
     render();
+    const y = Refresh.back(); if (y) window.scrollTo(0, y); // reloaded while hidden: back where the learner was
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

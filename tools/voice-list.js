@@ -52,7 +52,10 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         // every Listen button on the unit's pages
         for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
       }
-      for (const r of ["", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
+      // Basics (js/basics.js): everything it can hand to a voice is a closed list, and its pages' Listen buttons
+      for (const x of I.Basics.sayable()) say(x);
+      for (const tp of I.Basics.topics()) { await press("basics-" + tp.id); for (let k = 1; k <= tp.steps.length; k++) await press("basics-" + tp.id + "-" + k); }
+      for (const r of ["", "basics", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
       await pause(100);
       return [...seen.values()];
     });
