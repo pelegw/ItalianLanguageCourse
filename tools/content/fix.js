@@ -708,7 +708,9 @@ function solveItems(G) {
   G.changes.forEach((g) => {
     if (g.action === "keep" || g.action === "sync") return;
     if (g.action === "drop") { (g.deps || []).forEach((d) => out.push({ id: depId(d), kind: d.kind, text: d.text, item: d.item })); return; }
-    const n = "c" + pad(g.seq, 3), k = g.kind, key = g.path && holderPath(g.path) ? keyOfHolder(holderPath(g.path)) : null;
+    // an exercise added to a text has no path, only `to` ("dialogue.order"): its text is the holder of either
+    const at = g.path || g.to, key = at && holderPath(at) ? keyOfHolder(holderPath(at)) : null;
+    const n = "c" + pad(g.seq, 3), k = g.kind;
     if (k === "drill") out.push({ id: n, kind: "drill", item: g.new });
     else if (k === "tf" || k === "question" || k === "order") out.push({ id: n, kind: k, text: key, item: g.new });
     else if (k === "task") out.push({ id: n, kind: "task", item: g.new });
@@ -903,4 +905,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
   if (sub === "rejudge") return rejudgeStep(one());
   stop("fix build | prepare | import | read-prepare | read-import | merge | rejudge <unit> [--round N] | revert <unit> <item>");
 };
-module.exports._internals = { parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems };
+module.exports._internals = { parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

@@ -1854,6 +1854,8 @@ function solveViews(S, u, items) {
   // every item as the solvers see it: { kind (view), real id or plant, open: bool, ... }
   const X = texts(u), views = [];
   items.forEach((x) => {
+    // an exercise about a text is never shown without it (a question would lose its text, an order run would crash)
+    if (["tf", "question", "order", "form"].indexOf(x.kind) >= 0 && !X[x.text]) stop(x.id + " (" + x.kind + ") points at text " + JSON.stringify(x.text) + ", which unit " + (u.id || "") + " does not have");
     if (x.kind === "drill") { views.push({ view: "drill", ref: x.id, item: x.item }); if (x.item.base) views.push({ view: "open", ref: x.id, item: x.item }); }
     else if (x.kind === "tf") views.push({ view: "tf", ref: x.id, item: x.item, text: x.text, tx: X[x.text] });
     else if (x.kind === "question") views.push({ view: "question", ref: x.id, item: x.item, text: x.text, tx: X[x.text] });
@@ -1978,7 +1980,7 @@ function solvePackets(S, u, items, name) {
       list.forEach((x) => {
         const alias = s + "-" + pad(++k, 3), v = x.v;
         aliases[s][alias] = x.plant !== undefined ? { plant: x.plant } : { ref: v.ref, view: v.view };
-        md += "### " + alias + " (" + v.view + ")\n\n" + (label.has(v.tx) ? "On text " + label.get(v.tx) + ".\n\n" : "") + showView(v, s, alias) + "\n\n";
+        md += "### " + alias + " (" + v.view + ")\n\n" + ((v.view === "tf" || v.view === "question") && label.has(v.tx) ? "On text " + label.get(v.tx) + ".\n\n" : "") + showView(v, s, alias) + "\n\n";
       });
       packet(me, md + "End: " + list.length + " items.\n");
     }

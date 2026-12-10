@@ -698,7 +698,12 @@ ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].phrases[1][0] === 
   const j = FX.applyAll(u, [{ action: "join", path: "dialogue.lines[1]", kind: "line", new: ["B", "b1 b2", ""] }]);
   ok(j.dialogue.lines.length === 4 && j.dialogue.lines[1][1] === "b1 b2" && JSON.stringify(j.dialogue.tf.map((t) => t[3])) === "[2,1,3]" && JSON.stringify(j.dialogue.order) === "[[1,3]]", "join: two lines of one speaker become one, later proofs and order runs move up: " + JSON.stringify(j.dialogue));
   const g = FX.groupsOf([{ id: "w1", path: "dialogue.lines[1]", action: "replace" }, { id: "w2", path: "dialogue.tf[0]", action: "replace" }, { id: "w3", action: "add", kind: "drill", to: "drills" }, { id: "w3", action: "add", kind: "drill", to: "drills" }, { id: "w4", path: "phrases[0]", action: "replace" }, { id: "w4", path: "phrases[1]", action: "replace" }]);
-  ok(g.length === 4 && g.some((x) => x.length === 2 && x[0].id === "w1" && x[1].id === "w2") && g.some((x) => x.length === 2 && x[0].id === "w4"), "groups: one text with its exercises, one item, each added drill alone: " + JSON.stringify(g.map((x) => x.map((y) => y.id)))); }
+  ok(g.length === 4 && g.some((x) => x.length === 2 && x[0].id === "w1" && x[1].id === "w2") && g.some((x) => x.length === 2 && x[0].id === "w4"), "groups: one text with its exercises, one item, each added drill alone: " + JSON.stringify(g.map((x) => x.map((y) => y.id))));
+  // an order run or question ADDED to a text (no path, only `to`) goes to the solvers with its text
+  const SI = FX.solveItems({ changes: [{ seq: 1, kind: "question", action: "add", to: "dialogue.questions", new: { q: "Who?", options: ["A", "B", "C"], a: 0 } }, { seq: 2, kind: "order", action: "add", to: "dialogue.order", new: [1, 3] }, { seq: 3, kind: "tf", action: "add", to: "realia[0].tf", new: ["x", true, "x", 0] }] });
+  ok(JSON.stringify(SI.map((x) => [x.id, x.text])) === '[["c001","dialogue"],["c002","dialogue"],["c003","realia 0"]]', "added exercises on a text carry the text they are about: " + JSON.stringify(SI));
+  const u1 = L.loadFile(path.join(root, "content/next/a1.js")).units[0], X1 = N._internals.texts(u1);
+  ok(SI.slice(0, 2).every((x) => X1[x.text] && X1[x.text].lines), "and that text is one the solvers can be shown"); }
 ok(N.stageProblems(staged).length === 0, "the staged level is valid after the fix rounds: " + N.stageProblems(staged).join("; "));
 must(run("fix", "merge", "a1-01"), "fix merge again (nothing new)");
 // the cast check: candidates with the rule that fired, on the real staged level and cast sheet

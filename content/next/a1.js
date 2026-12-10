@@ -44,8 +44,8 @@ ITALIANO.register({
         ["bene", "well, fine", "Sto bene, grazie.", "I'm fine, thanks."],
         ["molto", "very", "Sto molto bene, grazie.", "I'm very well, thanks."],
         ["il signore", "gentleman, Mr", "Lei è il signor Rossi?", "Are you Mr Rossi?"],
-        ["la signora", "lady, Mrs", "Buonasera, signora Bianchi!", "Good evening, Mrs Bianchi!"],
-        ["l'amico", "friend (male)", "Paolo è l'amico di Anna.", "Paolo is Anna's friend."],
+        ["la signora", "lady, Mrs", "Buonasera, signora Rossi!", "Good evening, Mrs Rossi!"],
+        ["l'amico", "friend (male)", "Marco è l'amico di Sara.", "Marco is Sara's friend."],
         ["l'amica", "friend (female)", "Sara è l'amica di Marco.", "Sara is Marco's friend."],
         ["benissimo", "very well", "Sto benissimo, grazie!", "I'm very well, thanks!"],
         ["così così", "so-so", "Luca sta così così.", "Luca is so-so."],
@@ -112,7 +112,8 @@ ITALIANO.register({
         ["Ciao, Marco! Come va?", "Hi, Marco! How's it going?"],
         ["Come, scusa? Puoi ripetere?", "Sorry, what? Can you repeat?"],
         ["Grazie mille, Sara! A presto!", "Thanks a lot, Sara! See you soon!"],
-        ["Ciao, Luca! A dopo!", "Bye, Luca! See you later!"]
+        ["Ciao, Luca! A dopo!", "Bye, Luca! See you later!"],
+        ["Ciao, io sono Elena, e tu come ti chiami?", "Hi, I'm Elena, and what's your name?"]
       ],
       dialogue: {
         title: "Piacere!",
@@ -801,6 +802,26 @@ ITALIANO.register({
           options: ["in", "di", "nella"],
           en: "Hi, Roberto! Do you live in piazza Garibaldi? (informal)",
           g: 2
+        },
+        { q: "Elena è ___.", a: "svizzera", options: ["Svizzera", "svizzero", "svizzera"], en: "Elena is Swiss.", g: 1, typed: false },
+        { q: "Parlo ___ e inglese.", a: "portoghese", options: ["Portogallo", "Portoghese", "portoghese"], en: "I speak Portuguese and English.", g: 1, typed: false },
+        { q: "Luigi è di Madrid, in ___.", a: "Spagna", options: ["spagna", "Spagna", "spagnolo"], en: "Luigi is from Madrid, in Spain.", g: 1, typed: false },
+        {
+          q: "Silvia e Laura sono ___, di Napoli.",
+          a: "italiane",
+          options: ["Italia", "Italiane", "italiane"],
+          en: "Silvia and Laura are Italian, from Naples.",
+          g: 1,
+          typed: false
+        },
+        { q: "Sono ___, ma abito in Italia.", a: "cinese", options: ["Cinese", "cinese", "Cina"], en: "I'm Chinese, but I live in Italy.", g: 1, typed: false },
+        {
+          q: "Franco è austriaco, ma abita in ___.",
+          a: "Svizzera",
+          options: ["svizzero", "svizzera", "Svizzera"],
+          en: "Franco is Austrian, but he lives in Switzerland.",
+          g: 1,
+          typed: false
         }
       ],
       pratica: {
@@ -837,7 +858,7 @@ ITALIANO.register({
           ["Pablo è di Bologna.", false, "Pablo is from Bologna.", 5],
           ["Pablo abita qui a Bologna.", true, "Pablo lives here in Bologna.", 5],
           ["Pablo è qui per la classe di inglese.", false, "Pablo is here for the English class.", 1],
-          ["Pablo abita a Bologna.", true, "Pablo lives in Bologna.", 5],
+          ["Pablo non abita a Madrid.", true, "Pablo doesn't live in Madrid.", 5],
           ["Pablo è nella classe B1.", false, "Pablo is in the B1 class.", 8]
         ],
         order: [[0, 4]]
@@ -863,7 +884,8 @@ ITALIANO.register({
             ["Cognome", "García", ["Garcia"]],
             ["Nazionalità", "spagnolo", ["spagnola"]],
             ["Città", "Madrid"],
-            ["Paese", "Spagna"]
+            ["Paese", "Spagna"],
+            ["Corso", "italiano A1", ["classe di italiano A1"]]
           ]
         }
       ],
@@ -1325,7 +1347,8 @@ ITALIANO.register({
           en: "Hello. I'd like a sandwich and a juice, please.",
           g: 2
         },
-        { q: "___ il conto, per favore.", a: "Vorrei", options: ["Vorrei", "Voglio", "Volere"], en: "I'd like the bill, please.", g: 2 }
+        { q: "___ il conto, per favore.", a: "Vorrei", options: ["Vorrei", "Voglio", "Volere"], en: "I'd like the bill, please.", g: 2 },
+        { q: "La lezione di italiano è molto ___.", a: "bella", options: ["bello", "bella", "belli"], en: "The Italian lesson is very nice.", g: 0 }
       ],
       pratica: {
         title: "Alla cassa",
@@ -1557,7 +1580,7 @@ ITALIANO.register({
         ["lavorare", "to work", "Lavoro in un bar.", "I work in a café."],
         ["studiare", "to study", "Studiamo italiano a scuola.", "We study Italian at school."],
         ["abitare", "to live (reside)", "Abito a Londra.", "I live in London."],
-        ["il lavoro", "work, job", "Il lavoro comincia alle nove.", "Work starts at nine."],
+        ["il lavoro", "work, job", "Paola cerca un lavoro in un negozio.", "Paola is looking for a job in a shop."],
         ["la casa", "home, house", "Sono a casa.", "I'm at home."],
         ["fare", "to do, to make", "Che cosa fate qui?", "What are you doing here?"],
         ["cercare", "to look for", "Cerco un lavoro in un bar.", "I'm looking for a job in a café."],
@@ -2296,7 +2319,7 @@ ITALIANO.register({
         lines: [
           ["Emma", "Giulia, hai una penna? Ho una matita e un quaderno, ma non ho una penna.", "Giulia, do you have a pen? I have a pencil and an exercise book, but I don't have a pen."],
           ["Giulia", "Sì, ecco una penna. Il cognome: come si scrive Walker?", "Yes, here's a pen. The surname: how do you spell Walker?"],
-          ["Emma", "W, A, L, K, E, R.", "W, A, L, K, E, R."],
+          ["Emma", "Walker si scrive doppia vu, a, elle, cappa, e, erre.", "Walker is spelt W, A, L, K, E, R."],
           ["Giulia", "Giusto. Nazionalità: di dove sei?", "Right. Nationality: where are you from?"],
           ["Emma", "Sono inglese, di Londra.", "I'm English, from London."],
           ["Giulia", "Professione: che lavoro fai?", "Profession: what job do you do?"],
@@ -2309,7 +2332,13 @@ ITALIANO.register({
         ],
         questions: [
           { q: "What doesn't Emma have?", options: ["An exercise book", "A pen", "A pencil"], a: 1 },
-          { q: "How is Emma's surname spelt?", options: ["W, A, L, L, E, R", "W, A, L, K, E, R", "W, A, L, T, E, R"], a: 1 },
+          {
+            q: "How is Emma's surname spelt?",
+            options: ["W, A, L, T, E, R", "W, A, L, L, E, R", "W, A, L, K, E, R"],
+            a: 2,
+            evidence: "doppia vu, a, elle, cappa, e, erre",
+            why: { "W, A, L, L, E, R": "Emma says cappa (K), not a second elle.", "W, A, L, T, E, R": "Emma says cappa (K), not ti." }
+          },
           { q: "What nationality is Emma?", options: ["English", "American", "Italian"], a: 0 },
           { q: "What is Emma's job?", options: ["A teacher", "A secretary", "A waitress"], a: 0 },
           { q: "Does Emma work in Italy?", options: ["Yes, at a school", "No, she doesn't", "Yes, in an office"], a: 1 },
@@ -2560,7 +2589,18 @@ ITALIANO.register({
           en: "What is your nationality? - I'm Spanish. (formal)",
           g: 2
         },
-        { q: "Qual è la ___ e-mail, signora?", a: "Sua", options: ["Sua", "tua", "Suo"], en: "What is your e-mail, madam? (formal)", g: 2 }
+        { q: "Qual è la ___ e-mail, signora?", a: "Sua", options: ["Sua", "tua", "Suo"], en: "What is your e-mail, madam? (formal)", g: 2 },
+        { q: "Signora, qual è la ___ nazionalità?", a: "Sua", options: ["Suo", "Sua", "tua"], en: "Madam, what is your nationality? (formal)", g: 2 },
+        { q: "Scusi, qual è il ___ luogo di nascita?", a: "Suo", options: ["tuo", "Sua", "Suo"], en: "Excuse me, what is your place of birth? (formal)", g: 2 },
+        { q: "Professore, qual è la ___ e-mail?", a: "Sua", options: ["tuo", "Sua", "tua"], en: "Professor, what is your e-mail? (formal)", g: 2 },
+        {
+          q: "Signora, che lavoro ___? Qual è la Sua professione?",
+          a: "fa",
+          options: ["fai", "fate", "fa"],
+          en: "Madam, what job do you do? What is your profession? (formal)",
+          g: 2
+        },
+        { q: "Scusi, qual è il ___ CAP?", a: "Suo", options: ["Sua", "tuo", "Suo"], en: "Excuse me, what is your postcode? (formal)", g: 2 }
       ],
       pratica: {
         title: "La tessera della biblioteca",
@@ -2796,7 +2836,7 @@ ITALIANO.register({
         ["la nonna", "grandmother", "Mia nonna è di Napoli.", "My grandmother is from Naples."],
         ["lo zio", "uncle", "Mio zio ha un bar.", "My uncle has a café."],
         ["la zia", "aunt", "Mia zia è americana.", "My aunt is American."],
-        ["il ragazzo", "boy; boyfriend", "Il ragazzo di Sara è spagnolo.", "Sara's boyfriend is Spanish."],
+        ["il ragazzo", "boy; boyfriend", "Il mio ragazzo si chiama Franco e lavora a Roma.", "My boyfriend is called Franco and he works in Rome."],
         ["il cane", "dog", "Abbiamo un cane.", "We have a dog."],
         ["il gatto", "cat", "Ho due gatti.", "I have two cats."],
         ["il papà", "dad", "Il mio papà fa il cuoco.", "My dad is a cook."],
@@ -3319,7 +3359,7 @@ ITALIANO.register({
         ["la carne", "meat", "Non mangio carne.", "I don't eat meat."],
         ["il pesce", "fish", "Il pesce è molto buono qui.", "The fish is very good here."],
         ["la verdura", "vegetables", "Preferisco la verdura.", "I prefer vegetables."],
-        ["il formaggio", "cheese", "Mi piace il formaggio.", "I like cheese."],
+        ["il formaggio", "cheese", "Paola prende il pane con il formaggio.", "Paola has bread with cheese."],
         ["l'insalata", "salad", "Prendo un'insalata.", "I'll have a salad."],
         ["il vino", "wine", "Un bicchiere di vino, per favore.", "A glass of wine, please."],
         ["la frutta", "fruit", "Per dolce prendo la frutta fresca.", "For dessert I'll have fresh fruit."],
@@ -3467,8 +3507,16 @@ ITALIANO.register({
             a: 0
           },
           { q: "What does the waiter offer Tom to drink?", options: ["Wine or beer", "Water or juice", "Coffee or tea"], a: 0 },
-          { q: "What does Tom have at the end instead of a dessert?", options: ["A coffee", "A glass of milk", "A tea"], a: 0 }
-        ]
+          { q: "What does Tom have at the end instead of a dessert?", options: ["A coffee", "A glass of milk", "A tea"], a: 0 },
+          {
+            q: "What does the waiter give Tom after he sits down?",
+            options: ["The bill", "A glass of wine", "The menu"],
+            a: 2,
+            evidence: "Prego. Ecco il menù.",
+            why: { "The bill": "Nobody asks for the bill in the dialogue.", "A glass of wine": "Tom orders the wine later; the waiter first gives him the menu." }
+          }
+        ],
+        order: [[6, 10]]
       },
       drills: [
         {
@@ -4199,15 +4247,25 @@ ITALIANO.register({
           ["Tom", "Io invece non vado in palestra. Mi piace leggere e guardare la televisione.", "I, on the other hand, don't go to the gym. I like reading and watching television."],
           ["Giulia", "Guardare la televisione? A me no. Preferisco uscire.", "Watching television? Not me. I prefer going out."],
           ["Tom", "Io domenica non esco: leggo un libro a casa. E tu?", "On Sunday I'm not going out: I'm reading a book at home. And you?"],
-          ["Giulia", "Io esco con Pablo e Ana: andiamo al cinema. Mi piace tanto il cinema!", "I'm going out with Pablo and Ana: we're going to the cinema. I like the cinema so much!"],
+          [
+            "Giulia",
+            "Io domenica esco con gli amici. E sabato vado al cinema con Ana: mi piace tanto il cinema!",
+            "On Sunday I'm going out with friends. And on Saturday I'm going to the cinema with Ana: I like the cinema so much!"
+          ],
           ["Tom", "Anche a me! E mi piacciono molto i film italiani.", "Me too! And I really like Italian films."],
-          ["Giulia", "Domenica c'è un film italiano. Vieni con noi?", "On Sunday there's an Italian film. Are you coming with us?"],
+          ["Giulia", "Sabato c'è un film italiano. Vieni con noi, Tom?", "On Saturday there's an Italian film. Are you coming with us, Tom?"],
           ["Tom", "Sì, certo! Grazie, Giulia.", "Yes, of course! Thanks, Giulia."]
         ],
         questions: [
           { q: "What is Tom doing on Saturday?", options: ["He's going to the gym", "He's playing football with friends", "He's reading a book"], a: 1 },
           { q: "Does Giulia like football?", options: ["Yes, a lot", "No, not at all", "Only on TV"], a: 1 },
-          { q: "Where is Giulia going on Saturday?", options: ["To the gym", "To the cinema", "To the seaside"], a: 0 },
+          {
+            q: "Who is Giulia going to the cinema with?",
+            options: ["Marco", "Pablo", "Ana"],
+            a: 2,
+            evidence: "sabato vado al cinema con Ana",
+            why: { Pablo: "Giulia names only Ana; Pablo is not mentioned in the dialogue.", Marco: "Marco is not mentioned in the dialogue; she goes with Ana." }
+          },
           { q: "What does Tom like doing?", options: ["Dancing", "Going to the gym", "Reading and watching television"], a: 2 },
           { q: "What does Giulia prefer to watching television?", options: ["Reading", "Going out", "Playing football"], a: 1 },
           { q: "What does Tom say he is doing on Sunday?", options: ["Reading a book at home", "Playing football", "Going to the gym"], a: 0 }
@@ -4424,7 +4482,17 @@ ITALIANO.register({
         { q: "Ragazzi, ___ piace ballare?", a: "vi", options: ["vi", "ci", "ti"], en: "Guys, do you (plural) like dancing?", g: 0 },
         { q: "Io e Sara facciamo sport: ___ piace molto nuotare.", a: "ci", options: ["ci", "vi", "gli"], en: "Sara and I do sport: we like swimming a lot.", g: 0 },
         { q: "A Giulia piace il cinema, e ___ a me.", a: "anche", options: ["anche", "neanche", "non"], en: "Giulia likes the cinema, and so do I.", g: 1 },
-        { q: "A Tom non piace la discoteca, e ___ a me.", a: "neanche", options: ["neanche", "anche", "non"], en: "Tom doesn't like discos, and neither do I.", g: 1 }
+        { q: "A Tom non piace la discoteca, e ___ a me.", a: "neanche", options: ["neanche", "anche", "non"], en: "Tom doesn't like discos, and neither do I.", g: 1 },
+        { q: "Mi piacciono i concerti. - Anche ___!", a: "a me", options: ["io", "mi", "a me"], en: "I like concerts. - Me too!", g: 1 },
+        { q: "Non mi piace cucinare. - Neanche ___.", a: "a me", options: ["mi", "me", "a me"], en: "I don't like cooking. - Me neither.", g: 1 },
+        {
+          q: "A me non piace lo yoga. - ___ a me: preferisco la corsa.",
+          a: "Neanche",
+          options: ["Anche", "Neanche", "A"],
+          en: "I don't like yoga. - Me neither: I prefer running.",
+          g: 1
+        },
+        { q: "Mi piace molto ballare. - Anche ___!", a: "a me", options: ["me", "a me", "mi"], en: "I really like dancing. - Me too!", g: 1 }
       ],
       pratica: {
         title: "L'iscrizione in palestra",
@@ -4653,8 +4721,8 @@ ITALIANO.register({
         ["cenare", "to have dinner", "Ceniamo alle otto.", "We have dinner at eight."],
         ["aprire", "to open", "Il ristorante apre alle sette.", "The restaurant opens at seven."],
         ["svegliarsi", "to wake up", "Mi sveglio alle sette ogni giorno.", "I wake up at seven every day."],
-        ["alzarsi", "to get up", "Ti alzi subito o resti a letto?", "Do you get up straight away or stay in bed?"],
-        ["lavarsi", "to wash (oneself)", "Mi lavo le mani prima di mangiare.", "I wash my hands before eating."],
+        ["alzarsi", "to get up", "La domenica mi alzo tardi.", "On Sundays I get up late."],
+        ["lavarsi", "to wash (oneself)", "La mattina mi lavo e poi faccio colazione.", "In the morning I wash and then have breakfast."],
         ["vestirsi", "to get dressed", "I bambini si vestono da soli.", "The children get dressed by themselves."],
         ["farsi la doccia", "to take a shower", "Mi faccio la doccia la sera.", "I take a shower in the evening."],
         ["addormentarsi", "to fall asleep", "I bambini si addormentano alle nove.", "The children fall asleep at nine."],
@@ -5054,14 +5122,14 @@ ITALIANO.register({
         lines: [
           ["Segretaria", "Studio Neri, buongiorno.", "Neri surgery, good morning."],
           ["Emma", "Buongiorno. Vorrei un appuntamento, per favore.", "Good morning. I'd like an appointment, please."],
-          ["Segretaria", "Certo. Martedì alle 15:00?", "Of course. Tuesday at 15:00?"],
-          ["Emma", "Martedì alle 15:00 non va bene, ho lezione. Avete qualcosa più tardi?", "Tuesday at 15:00 doesn't suit me, I have class. Do you have anything later?"],
-          ["Segretaria", "Martedì alle 17:30 va bene?", "Is Tuesday at 17:30 all right?"],
-          ["Emma", "Sì, alle 17:30 va bene.", "Yes, 17:30 is fine."],
+          ["Segretaria", "Certo. Martedì alle tre?", "Of course. Tuesday at three?"],
+          ["Emma", "Martedì alle tre non va bene, ho lezione. Avete qualcosa più tardi?", "Tuesday at three doesn't suit me, I have class. Do you have anything later?"],
+          ["Segretaria", "Giovedì alle quattro e mezza va bene?", "Is Thursday at half past four all right?"],
+          ["Emma", "Sì, giovedì alle quattro e mezza va bene.", "Yes, Thursday at half past four is fine."],
           ["Segretaria", "Mi dà il Suo nome e un numero di telefono?", "Can you give me your name and a telephone number?"],
           ["Emma", "Emma Walker. Il mio cellulare è 333 555 0147.", "Emma Walker. My mobile is 333 555 0147."],
-          ["Segretaria", "Grazie, signora Walker. Ci vediamo martedì alle 17:30.", "Thank you, Mrs Walker. See you on Tuesday at 17:30."],
-          ["Emma", "Sì, martedì alle 17:30. Arrivederci!", "Yes, Tuesday at 17:30. Goodbye!"]
+          ["Segretaria", "Grazie, signora Walker. Ci vediamo giovedì alle quattro e mezza.", "Thank you, Mrs Walker. See you on Thursday at half past four."],
+          ["Emma", "Sì, giovedì alle quattro e mezza. Arrivederci!", "Yes, Thursday at half past four. Goodbye!"]
         ],
         phrases: [
           ["Asking for an appointment", "Vorrei un appuntamento con la dentista.", "I'd like an appointment with the dentist."],
@@ -5075,12 +5143,12 @@ ITALIANO.register({
         ],
         order: [[0, 5]],
         tf: [
-          ["Emma ha un appuntamento martedì.", true, "Emma has an appointment on Tuesday.", 8],
-          ["Martedì alle 15:00 Emma ha lezione.", true, "On Tuesday at 15:00 Emma has class.", 3],
+          ["Emma ha un appuntamento giovedì.", true, "Emma has an appointment on Thursday.", 8],
+          ["Martedì alle tre Emma ha lezione.", true, "On Tuesday at three Emma has class.", 3],
           ["Lo studio si chiama Studio Neri.", true, "The surgery is called Studio Neri.", 0],
-          ["Emma dà il suo cellulare alla segretaria.", true, "Emma gives her mobile number to the secretary.", 7],
+          ["Emma dà il suo numero di cellulare alla segretaria.", true, "Emma gives the secretary her mobile number.", 7],
           ["Il cellulare di Emma è 333 555 0158.", false, "Emma's mobile is 333 555 0158.", 7],
-          ["Martedì alle 15:00 va bene per Emma.", false, "Tuesday at 15:00 suits Emma.", 3]
+          ["Martedì alle tre va bene per Emma.", false, "Tuesday at three suits Emma.", 3]
         ]
       },
       realia: [
@@ -5421,8 +5489,26 @@ ITALIANO.register({
           { q: "When is Giulia's birthday?", options: ["14 June", "15 July", "15 June"], a: 2 },
           { q: "Where is the party?", options: ["In a restaurant", "In Giulia's garden", "At Tom's apartment"], a: 1 },
           { q: "What does Tom want to do for the party?", options: ["Make a dessert", "Buy a present", "Cook dinner"], a: 0 },
-          { q: "What time can Tom come to the party?", options: ["At seven", "At eight", "At nine"], a: 1 }
-        ]
+          { q: "What time can Tom come to the party?", options: ["At seven", "At eight", "At nine"], a: 1 },
+          {
+            q: "What does Tom want to make for the party?",
+            options: ["A pizza", "Pasta", "A dessert"],
+            a: 2,
+            evidence: "ma voglio fare un dolce",
+            why: { "A pizza": "Tom says nothing about a pizza; he wants to make a dessert.", Pasta: "Tom says nothing about pasta; he wants to make a dessert." }
+          },
+          {
+            q: "What does Tom ask if he can bring?",
+            options: ["A present", "His sister", "A bottle of wine"],
+            a: 2,
+            evidence: "Posso portare anche una bottiglia di vino?",
+            why: {
+              "A present": "Giulia says he does not have to buy a present; he asks about wine.",
+              "His sister": "Nobody speaks of a sister; Giulia offers that he bring a friend, and he asks about wine."
+            }
+          }
+        ],
+        order: [[5, 9]]
       },
       drills: [
         {
@@ -5772,6 +5858,20 @@ ITALIANO.register({
           a: "sabato",
           options: ["sabato", "il sabato", "la sabato"],
           en: "Pablo, are you free this Saturday evening? (informal)",
+          g: 2
+        },
+        {
+          q: "Emma, ___ vieni al mare con me e Tom?",
+          a: "domenica",
+          options: ["la domenica", "il domenica", "domenica"],
+          en: "Emma, are you coming to the seaside with Tom and me this Sunday?",
+          g: 2
+        },
+        {
+          q: "Sara va sempre in palestra ___.",
+          a: "la domenica",
+          options: ["domenica", "la domenica", "il domenica"],
+          en: "Sara always goes to the gym on Sundays.",
           g: 2
         }
       ],
@@ -6348,12 +6448,12 @@ ITALIANO.register({
           en: "Museo civico\nAddress | via Dante 4\nTuesday to Sunday | 10:00-18:00\nMonday | closed\nPrice | 8 euros\nStudents and senior citizens | 5 euros\nChildren and teenagers | do not pay",
           tf: [
             ["Il lunedì il museo è chiuso.", true, "On Mondays the museum is closed.", "Lunedì chiuso"],
-            ["Il museo apre anche il lunedì.", false, "The museum opens on Mondays too.", "Lunedì chiuso"],
+            ["Gli anziani pagano 5 euro.", true, "Senior citizens pay 5 euros.", "Studenti e anziani 5 euro"],
             ["Il museo apre anche la domenica.", true, "The museum opens on Sundays too.", "Da martedì a domenica 10:00-18:00"],
-            ["Il museo apre alle nove.", false, "The museum opens at nine.", "Da martedì a domenica 10:00-18:00"],
-            ["Il museo chiude alle sei di sera.", true, "The museum closes at six in the evening.", "Da martedì a domenica 10:00-18:00"],
+            ["Il martedì il museo è chiuso.", false, "On Tuesdays the museum is closed.", "Da martedì a domenica 10:00-18:00"],
+            ["I ragazzi pagano 8 euro.", false, "Teenagers pay 8 euros.", "Bambini e ragazzi non pagano"],
             ["Per gli studenti il biglietto costa 8 euro.", false, "For students the ticket costs 8 euros.", "Studenti e anziani 5 euro"],
-            ["Il biglietto costa 8 euro.", true, "The ticket costs 8 euros.", "Prezzo 8 euro"],
+            ["Il museo apre alle dieci.", true, "The museum opens at ten.", "Da martedì a domenica 10:00-18:00"],
             ["I bambini pagano 5 euro.", false, "Children pay 5 euros.", "Bambini e ragazzi non pagano"]
           ]
         }
@@ -7254,7 +7354,7 @@ ITALIANO.register({
         ["il ritardo", "delay", "Il treno da Milano è in ritardo.", "The train from Milan is late."],
         ["il posto", "seat", "Il mio posto è accanto al tuo.", "My seat is next to yours."],
         ["partire", "to leave, to depart", "Il pullman parte alle sette.", "The coach leaves at seven."],
-        ["arrivare", "to arrive", "Siamo arrivati ieri.", "We arrived yesterday."],
+        ["arrivare", "to arrive", "Il pullman arriva a Firenze alle dieci.", "The coach arrives in Florence at ten."],
         ["dire", "to say, tell", "Scusa, che cosa dici? Non capisco.", "Sorry, what are you saying? I don't understand."],
         ["sapere", "to know", "Sara sa nuotare molto bene.", "Sara can swim very well."],
         ["chiedere", "to ask", "Chiedo l'orario all'ufficio informazioni.", "I ask for the timetable at the information office."],
@@ -7560,7 +7660,15 @@ ITALIANO.register({
         { q: "Roberto lavora ___ Stati Uniti.", a: "negli", options: ["negli", "in", "nei"], en: "Roberto works in the United States.", g: 0 },
         { q: "Elena abita ___ Paesi Bassi.", a: "nei", options: ["nei", "negli", "in"], en: "Elena lives in the Netherlands.", g: 0 },
         { q: "Laura studia inglese ___ Stati Uniti.", a: "negli", options: ["negli", "agli", "in"], en: "Laura studies English in the United States.", g: 0 },
-        { q: "Carla lavora ___ Paesi Bassi, ad Amsterdam.", a: "nei", options: ["nei", "in", "a"], en: "Carla works in the Netherlands, in Amsterdam.", g: 0 }
+        { q: "Carla lavora ___ Paesi Bassi, ad Amsterdam.", a: "nei", options: ["nei", "in", "a"], en: "Carla works in the Netherlands, in Amsterdam.", g: 0 },
+        { q: "Laura lavora ___ Paesi Bassi.", a: "nei", options: ["in", "nel", "nei"], en: "Laura works in the Netherlands.", g: 0 },
+        {
+          q: "Chiara e Roberto vanno ___ Paesi Bassi in aereo.",
+          a: "nei",
+          options: ["nel", "a", "nei"],
+          en: "Chiara and Roberto are going to the Netherlands by plane.",
+          g: 0
+        }
       ],
       pratica: {
         title: "Alla biglietteria",
@@ -7570,13 +7678,16 @@ ITALIANO.register({
         lines: [
           ["Pablo", "Buongiorno. Sabato vado a Firenze con mia sorella: vorrei due biglietti.", "Good morning. On Saturday I'm going to Florence with my sister: I'd like two tickets."],
           ["Bigliettaio", "Andata o andata e ritorno?", "Single or return?"],
-          ["Pablo", "Andata e ritorno. Torniamo con il treno delle 19:20.", "Return. We're coming back on the 19:20 train."],
+          ["Pablo", "Torniamo a Bologna sabato sera, con il treno delle diciannove e venti.", "We're coming back to Bologna on Saturday evening, on the 19:20 train."],
           ["Bigliettaio", "Bene. E a che ora vuole partire sabato mattina?", "Fine. And what time do you want to leave on Saturday morning?"],
           ["Pablo", "Con il treno delle otto e dieci. Quanto costa in seconda classe?", "On the 8:10 train. How much is it in second class?"],
-          ["Bigliettaio", "Costa 15 euro a persona per l'andata e 15 per il ritorno.", "It costs 15 euros per person for the outward journey and 15 for the return."],
+          ["Bigliettaio", "Costa quindici euro a persona per andare e quindici euro per tornare.", "It costs fifteen euros per person to go and fifteen euros to come back."],
           ["Pablo", "E da quale binario parte? Quanto tempo ci vuole?", "And which platform does it leave from? How long does it take?"],
-          ["Bigliettaio", "Dal binario 5. Arriva a Firenze alle 8:48: ci vogliono trentotto minuti.", "From platform 5. It arrives in Florence at 8:48: it takes thirty-eight minutes."],
-          ["Bigliettaio", "Per due persone, andata e ritorno, il totale è 60 euro.", "For two people, return, the total is 60 euros."],
+          [
+            "Bigliettaio",
+            "Dal binario cinque. Arriva a Firenze alle otto e quarantotto: ci vogliono trentotto minuti. Per due persone, il totale è sessanta euro.",
+            "From platform five. It arrives in Florence at eight forty-eight: it takes thirty-eight minutes. For two people, the total is sixty euros."
+          ],
           ["Pablo", "Pago in contanti: ecco sessanta euro. Grazie e arrivederci!", "I'm paying cash: here are 60 euros. Thank you and goodbye!"]
         ],
         phrases: [
@@ -7592,12 +7703,12 @@ ITALIANO.register({
         tf: [
           ["Pablo va a Firenze con sua sorella.", true, "Pablo is going to Florence with his sister.", 0],
           ["Pablo vuole tre biglietti.", false, "Pablo wants three tickets.", 0],
-          ["Pablo compra biglietti di andata e ritorno.", true, "Pablo buys return tickets.", 2],
+          ["Pablo e sua sorella tornano a Bologna domenica.", false, "Pablo and his sister come back to Bologna on Sunday.", 2],
           ["Pablo e sua sorella tornano con il treno delle 19:20.", true, "Pablo and his sister come back on the 19:20 train.", 2],
-          ["Pablo vuole partire sabato sera.", false, "Pablo wants to leave on Saturday evening.", 3],
+          ["Pablo vuole partire con il treno delle 8:10.", true, "Pablo wants to leave on the 8:10 train.", 4],
           ["Pablo chiede il prezzo in prima classe.", false, "Pablo asks the price in first class.", 4],
           ["Il treno parte dal binario 8.", false, "The train leaves from platform 8.", 7],
-          ["Il totale è 30 euro.", false, "The total is 30 euros.", 8]
+          ["Il totale è 30 euro.", false, "The total is 30 euros.", 7]
         ],
         order: [[0, 4]]
       },
@@ -7895,7 +8006,7 @@ ITALIANO.register({
         ["il limone", "lemon", "Vorrei un tè con il limone.", "I'd like a tea with lemon."],
         ["il chilo", "kilo", "Vorrei un chilo di mele.", "I'd like a kilo of apples."],
         ["l'etto", "100 grams", "Un etto di olive, per favore.", "A hundred grams of olives, please."],
-        ["la fetta", "slice", "Ne prendo quattro fette.", "I'll take four slices (of it)."],
+        ["la fetta", "slice", "Mi dà una fetta di torta?", "Can you give me a slice of cake?"],
         ["l'uovo", "egg", "A colazione mangio un uovo.", "At breakfast I eat an egg."],
         ["il salame", "salami", "Il salame è troppo salato per me.", "The salami is too salty for me."],
         ["il grammo", "gram", "Un etto è cento grammi.", "One etto is a hundred grams."],
@@ -8118,7 +8229,7 @@ ITALIANO.register({
           ["Emma", "Sì, sono io. Vorrei due etti di prosciutto, per favore.", "Yes, that's me. I'd like 200 grams of ham, please."],
           ["Commessa", "Ecco. Così va bene o un po' di più?", "There. Is this all right, or a bit more?"],
           ["Emma", "Un po' di più. Vorrei anche del formaggio: quanto costa al chilo?", "A bit more. I'd also like some cheese: how much is it per kilo?"],
-          ["Commessa", "Costa 18 euro al chilo. Quanto formaggio vuole?", "It's 18 euros a kilo. How much cheese would you like?"],
+          ["Commessa", "Costa diciotto euro al chilo. Quanto formaggio vuole?", "It's eighteen euros a kilo. How much cheese would you like?"],
           ["Emma", "Due etti, per favore.", "200 grams, please."],
           ["Commessa", "Ecco a Lei. Altro?", "Here you are. Anything else?"],
           ["Emma", "No, grazie, basta così. Posso pagare con il bancomat?", "No, thank you, that's all. Can I pay by debit card?"],
@@ -8140,10 +8251,10 @@ ITALIANO.register({
           ["Emma ha il numero trentasei.", true, "Emma has number thirty-six.", 1],
           ["La commessa chiede se va bene così.", true, "The shop assistant asks if this is all right.", 2],
           ["Emma vuole anche del formaggio.", true, "Emma also wants some cheese.", 3],
-          ["Il formaggio costa 18 euro al chilo.", true, "The cheese costs 18 euros a kilo.", 4],
+          ["Il formaggio costa diciotto euro al chilo.", true, "The cheese costs eighteen euros a kilo.", 4],
           ["Emma vuole tre etti di formaggio.", false, "Emma wants three hundred grams of cheese.", 5],
           ["La commessa chiede a Emma se vuole altro.", true, "The shop assistant asks Emma if she wants anything else.", 6],
-          ["Emma compra anche del salame.", false, "Emma also buys some salami.", 7],
+          ["Emma vuole pagare in contanti.", false, "Emma wants to pay in cash.", 7],
           ["La commessa dice che Emma non può pagare con il bancomat.", false, "The shop assistant says that Emma can't pay by debit card.", 8]
         ],
         order: [[4, 9]]
@@ -8234,32 +8345,36 @@ ITALIANO.register({
           kind: "announcement",
           voice: "m",
           title: "Annuncio al supermercato",
-          text: "Gentili clienti, buongiorno! Oggi in salumeria c'è un'offerta: il prosciutto costa diciotto euro al chilo, invece di ventidue. Anche la mozzarella è in offerta. Il supermercato oggi chiude alle venti. Grazie e buona spesa!",
-          en: "Dear customers, good morning! Today at the deli counter there is an offer: ham costs eighteen euros a kilo, instead of twenty-two. The mozzarella is on offer too. Today the supermarket closes at 20:00. Thank you and happy shopping!",
-          questions: [
-            { q: "Dove c'è un'offerta oggi?", options: ["In salumeria", "In macelleria", "In pescheria"], a: 0, en: "Where is there an offer today?" },
-            {
-              q: "Quanto costa oggi il prosciutto?",
-              options: ["Diciotto euro al chilo", "Ventidue euro al chilo", "Venti euro al chilo"],
-              a: 0,
-              en: "How much does the ham cost today?"
-            },
-            {
-              q: "Quanto costa il prosciutto senza l'offerta?",
-              options: ["Venti euro al chilo", "Diciotto euro al chilo", "Ventidue euro al chilo"],
-              a: 2,
-              en: "How much does the ham cost without the offer?"
-            }
-          ],
+          text: "Gentili clienti, buongiorno! Oggi in salumeria c'è un'offerta: il salame costa quindici euro al chilo, invece di diciotto. Anche la mozzarella è in offerta. Il supermercato oggi chiude alle venti. Grazie e buona spesa!",
+          en: "Dear customers, good morning! Today at the deli counter there is an offer: salami costs fifteen euros a kilo, instead of eighteen. The mozzarella is on offer too. Today the supermarket closes at 20:00. Thank you and happy shopping!",
           tf: [
             ["Oggi c'è un'offerta in salumeria.", true, "Today there is an offer at the deli counter.", "Oggi in salumeria c'è un'offerta"],
-            ["Oggi il prosciutto costa diciotto euro al chilo.", true, "Today ham costs eighteen euros a kilo.", "il prosciutto costa diciotto euro al chilo"],
-            ["Oggi il prosciutto costa ventidue euro al chilo.", false, "Today ham costs twenty-two euros a kilo.", "costa diciotto euro al chilo, invece di ventidue"],
-            ["Senza l'offerta il prosciutto costa ventidue euro al chilo.", true, "Without the offer ham costs twenty-two euros a kilo.", "diciotto euro al chilo, invece di ventidue"],
-            ["Il prosciutto costa diciotto euro all'etto.", false, "Ham costs eighteen euros per 100 grams.", "il prosciutto costa diciotto euro al chilo"],
+            ["Oggi il salame costa quindici euro al chilo.", true, "Today salami costs fifteen euros a kilo.", "il salame costa quindici euro al chilo"],
+            ["Oggi il salame costa diciotto euro al chilo.", false, "Today salami costs eighteen euros a kilo.", "costa quindici euro al chilo, invece di diciotto"],
+            ["Senza l'offerta il salame costa diciotto euro al chilo.", true, "Without the offer salami costs eighteen euros a kilo.", "quindici euro al chilo, invece di diciotto"],
+            ["Il salame costa quindici euro all'etto.", false, "Salami costs fifteen euros per 100 grams.", "il salame costa quindici euro al chilo"],
             ["La mozzarella non è in offerta.", false, "The mozzarella isn't on offer.", "Anche la mozzarella è in offerta."],
             ["Oggi il supermercato chiude alle diciotto.", false, "Today the supermarket closes at 18:00.", "Il supermercato oggi chiude alle venti."],
             ["Oggi il supermercato chiude alle ventidue.", false, "Today the supermarket closes at 22:00.", "Il supermercato oggi chiude alle venti."]
+          ],
+          questions: [
+            { q: "Dove c'è un'offerta oggi?", options: ["In salumeria", "In macelleria", "In pescheria"], a: 0, en: "Where is there an offer today?" },
+            {
+              q: "Quanto costa oggi il salame?",
+              options: ["Diciotto euro al chilo", "Quindici euro al chilo", "Dodici euro al chilo"],
+              a: 1,
+              evidence: "il salame costa quindici euro al chilo",
+              why: { "Diciotto euro al chilo": "Eighteen euros is the price without the offer.", "Dodici euro al chilo": "The announcement does not say twelve euros." },
+              en: "How much does the salami cost today?"
+            },
+            {
+              q: "Quanto costa il salame senza l'offerta?",
+              options: ["Dodici euro al chilo", "Quindici euro al chilo", "Diciotto euro al chilo"],
+              a: 2,
+              evidence: "quindici euro al chilo, invece di diciotto",
+              why: { "Quindici euro al chilo": "Fifteen euros is today's offer price.", "Dodici euro al chilo": "The announcement does not say twelve euros." },
+              en: "How much does the salami cost without the offer?"
+            }
           ]
         }
       ],
@@ -8511,7 +8626,8 @@ ITALIANO.register({
         ["Quei jeans sono troppo cari.", "Those jeans are too expensive."],
         ["Durante i saldi spendo sempre troppo.", "During the sales I always spend too much."],
         ["Questa borsa è economica e bella.", "This bag is cheap and nice."],
-        ["Che taglia porta, signore?", "What size do you take, sir?"]
+        ["Che taglia porta, signore?", "What size do you take, sir?"],
+        ["Queste scarpe? Che numero ha?", "These shoes? What size do you take?"]
       ],
       dialogue: {
         title: "Un regalo per Ana",
@@ -8880,16 +8996,16 @@ ITALIANO.register({
         {
           type: "signs",
           title: "Saldi in vetrina",
-          lines: ["SALDI! SCONTO DEL 30% SU TUTTO", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO", "SALDI FINO AL 31 AGOSTO", "DURANTE I SALDI NON SI CAMBIANO I VESTITI"],
-          en: "Sales in the window\nSALES! 30% DISCOUNT ON EVERYTHING\nJACKETS AND COATS: FROM 90 TO 60 EUROS\nSALES UNTIL 31 AUGUST\nDURING THE SALES CLOTHES CANNOT BE EXCHANGED",
+          lines: ["SALDI! SCONTO DEL 30% SU TUTTO", "GIACCHE E CAPPOTTI: DA 100 A 70 EURO", "SALDI FINO AL 31 AGOSTO", "I VESTITI IN SALDO NON SI CAMBIANO"],
+          en: "Sales in the window\nSALES! 30% DISCOUNT ON EVERYTHING\nJACKETS AND COATS: FROM 100 TO 70 EUROS\nSALES UNTIL 31 AUGUST\nSALE CLOTHES CANNOT BE EXCHANGED",
           tf: [
             ["Lo sconto è del 30%.", true, "The discount is 30%.", "SALDI! SCONTO DEL 30% SU TUTTO"],
             ["Lo sconto è solo sulle giacche.", false, "The discount is only on jackets.", "SALDI! SCONTO DEL 30% SU TUTTO"],
             ["C'è uno sconto del 50%.", false, "There is a 50% discount.", "SALDI! SCONTO DEL 30% SU TUTTO"],
-            ["Con i saldi un cappotto costa 60 euro.", true, "In the sales a coat costs 60 euros.", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO"],
-            ["Senza saldi le giacche costano 90 euro.", true, "Without the sales the jackets cost 90 euros.", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO"],
-            ["Con i saldi le giacche costano 30 euro.", false, "In the sales the jackets cost 30 euros.", "GIACCHE E CAPPOTTI: DA 90 A 60 EURO"],
-            ["I saldi cominciano il 31 agosto.", false, "The sales start on 31 August.", "SALDI FINO AL 31 AGOSTO"],
+            ["Con i saldi un cappotto costa 70 euro.", true, "In the sales a coat costs 70 euros.", "GIACCHE E CAPPOTTI: DA 100 A 70 EURO"],
+            ["Senza saldi le giacche costano 100 euro.", true, "Without the sales the jackets cost 100 euros.", "GIACCHE E CAPPOTTI: DA 100 A 70 EURO"],
+            ["Con i saldi le giacche costano 30 euro.", false, "In the sales the jackets cost 30 euros.", "GIACCHE E CAPPOTTI: DA 100 A 70 EURO"],
+            ["I saldi finiscono il 31 agosto.", true, "The sales end on 31 August.", "SALDI FINO AL 31 AGOSTO"],
             ["I saldi finiscono a luglio.", false, "The sales end in July.", "SALDI FINO AL 31 AGOSTO"]
           ]
         },
@@ -9490,10 +9606,30 @@ ITALIANO.register({
       ],
       reading: {
         title: "Il Suo nuovo appartamento",
-        text: "Gentile signor Harris,\n\nbenvenuto in via Cavour! Le chiavi sono dalla signora Carla, al primo piano: può andare da lei dopo le 17:00. L'appartamento è chiuso da maggio.\n\nLa lavatrice è in bagno, accanto alla doccia, e il frigorifero è in cucina, vicino alla finestra. La carta e le bottiglie vanno in garage: ci sono due scatole grandi accanto alla porta.\n\nDeve pagare l'affitto il primo del mese. Per parlare con me, può chiamare il 051 555 0188.\n\nA presto,\nPaola Ferri",
-        en: "Dear Mr Harris,\n\nwelcome to via Cavour! The keys are with Signora Carla, on the first floor: you can go to her after 17:00. The flat has been closed since May.\n\nThe washing machine is in the bathroom, next to the shower, and the fridge is in the kitchen, near the window. Paper and bottles go in the garage: there are two big boxes next to the door.\n\nYou must pay the rent on the first of the month. To speak to me, you can call 051 555 0188.\n\nSee you soon,\nPaola Ferri",
+        text: "Gentile signor Harris,\n\nbenvenuto in via Cavour! La signora Carla abita al primo piano e ha le chiavi. È sempre a casa dopo le 17:00. L'appartamento è chiuso da maggio.\n\nLa lavatrice è in bagno, accanto alla doccia, e il frigorifero è in cucina, vicino alla finestra. La carta e le bottiglie vanno in garage: ci sono due scatole grandi accanto alla porta.\n\nDeve pagare l'affitto il primo del mese. Per parlare con me, può chiamare il 051 555 0188.\n\nA presto,\nPaola Ferri",
+        en: "Dear Mr Harris,\n\nwelcome to via Cavour! Signora Carla lives on the first floor and has the keys. She is always at home after 17:00. The flat has been closed since May.\n\nThe washing machine is in the bathroom, next to the shower, and the fridge is in the kitchen, near the window. Paper and bottles go in the garage: there are two big boxes next to the door.\n\nYou must pay the rent on the first of the month. To speak to me, you can call 051 555 0188.\n\nSee you soon,\nPaola Ferri",
+        tf: [
+          ["La signora Carla ha le chiavi.", true, "Signora Carla has the keys.", "abita al primo piano e ha le chiavi"],
+          ["La signora Carla abita al secondo piano.", false, "Signora Carla lives on the second floor.", "La signora Carla abita al primo piano"],
+          ["La signora Carla è a casa dopo le 17:00.", true, "Signora Carla is at home after 17:00.", "sempre a casa dopo le 17:00"],
+          ["L'appartamento è chiuso da maggio.", true, "The flat has been closed since May.", "L'appartamento è chiuso da maggio"],
+          ["La lavatrice è in cucina.", false, "The washing machine is in the kitchen.", "La lavatrice è in bagno"],
+          ["La carta e le bottiglie vanno in cucina.", false, "Paper and bottles go in the kitchen.", "La carta e le bottiglie vanno in garage"],
+          ["In garage ci sono tre scatole.", false, "There are three boxes in the garage.", "ci sono due scatole grandi accanto alla porta"],
+          ["Il signor Harris deve pagare l'affitto il dieci del mese.", false, "Mr Harris must pay the rent on the tenth of the month.", "Deve pagare l'affitto il primo del mese"]
+        ],
         questions: [
-          { q: "Dove sono le chiavi?", options: ["Dalla signora Ferri", "Dalla signora Carla", "In garage"], a: 1, en: "Where are the keys?" },
+          {
+            q: "Chi ha le chiavi?",
+            options: ["La signora Ferri", "Il signor Harris", "La signora Carla"],
+            a: 2,
+            evidence: "La signora Carla abita al primo piano e ha le chiavi",
+            why: {
+              "La signora Ferri": "She writes the e-mail; Signora Carla has the keys.",
+              "Il signor Harris": "He gets the keys from Signora Carla; he does not have them yet."
+            },
+            en: "Who has the keys?"
+          },
           {
             q: "A che piano abita la signora Carla?",
             options: ["Al terzo piano", "Al secondo piano", "Al primo piano"],
@@ -9501,10 +9637,12 @@ ITALIANO.register({
             en: "Which floor does Signora Carla live on?"
           },
           {
-            q: "Quando può andare dalla signora Carla il signor Harris?",
-            options: ["La mattina", "Prima delle 17:00", "Dopo le 17:00"],
+            q: "Quando è a casa la signora Carla?",
+            options: ["Prima delle 17:00", "La mattina", "Dopo le 17:00"],
             a: 2,
-            en: "When can Mr Harris go to Signora Carla?"
+            evidence: "È sempre a casa dopo le 17:00",
+            why: { "La mattina": "The e-mail says after 17:00, not in the morning.", "Prima delle 17:00": "The e-mail says after 17:00, not before." },
+            en: "When is Signora Carla at home?"
           },
           { q: "Da quando è chiuso l'appartamento?", options: ["Da maggio", "Da agosto", "Da marzo"], a: 0, en: "Since when has the flat been closed?" },
           { q: "Dov'è la lavatrice?", options: ["In cucina", "In garage", "In bagno"], a: 2, en: "Where is the washing machine?" },
@@ -9514,16 +9652,6 @@ ITALIANO.register({
             a: 0,
             en: "Where is the fridge?"
           }
-        ],
-        tf: [
-          ["Le chiavi sono dalla signora Carla.", true, "The keys are with Signora Carla.", "Le chiavi sono dalla signora Carla"],
-          ["La signora Carla abita al secondo piano.", false, "Signora Carla lives on the second floor.", "dalla signora Carla, al primo piano"],
-          ["Il signor Harris può andare dalla signora Carla dopo le 17:00.", true, "Mr Harris can go to Signora Carla after 17:00.", "può andare da lei dopo le 17:00"],
-          ["L'appartamento è chiuso da maggio.", true, "The flat has been closed since May.", "L'appartamento è chiuso da maggio"],
-          ["La lavatrice è in cucina.", false, "The washing machine is in the kitchen.", "La lavatrice è in bagno"],
-          ["La carta e le bottiglie vanno in cucina.", false, "Paper and bottles go in the kitchen.", "La carta e le bottiglie vanno in garage"],
-          ["In garage ci sono tre scatole.", false, "There are three boxes in the garage.", "ci sono due scatole grandi accanto alla porta"],
-          ["Il signor Harris deve pagare l'affitto il dieci del mese.", false, "Mr Harris must pay the rent on the tenth of the month.", "Deve pagare l'affitto il primo del mese"]
         ]
       },
       writing: {
@@ -9757,7 +9885,8 @@ ITALIANO.register({
         ["Non c'è niente nel frigorifero.", "There's nothing in the fridge."],
         ["Nessuno sa la password del wi-fi.", "Nobody knows the wi-fi password."],
         ["Scusi, ho un problema con la camera.", "Excuse me, I have a problem with the room."],
-        ["Non c'è problema, signora.", "No problem, madam."]
+        ["Non c'è problema, signora.", "No problem, madam."],
+        ["In che anno siamo?", "What year is it?"]
       ],
       dialogue: {
         title: "Una camera a Verona",
@@ -9964,7 +10093,16 @@ ITALIANO.register({
         { q: "Il nuovo museo apre ___ 2027.", a: "nel", options: ["nel", "il", "a"], en: "The new museum opens in 2027.", g: 0 },
         { q: "Franco e Carla vanno in Giappone ___ 2028.", a: "nel", options: ["a", "nel", "al"], en: "Franco and Carla are going to Japan in 2028.", g: 0 },
         { q: "Laura comincia a lavorare in ospedale ___ 2027.", a: "nel", options: ["il", "a", "nel"], en: "Laura starts working at the hospital in 2027.", g: 0 },
-        { q: "Roberto compra una casa al mare ___ 2029.", a: "nel", options: ["nel", "al", "il"], en: "Roberto is buying a house by the sea in 2029.", g: 0 }
+        { q: "Roberto compra una casa al mare ___ 2029.", a: "nel", options: ["nel", "al", "il"], en: "Roberto is buying a house by the sea in 2029.", g: 0 },
+        { q: "Lucy viene a Bologna ___ giugno.", a: "a", options: ["il", "a", "nel"], en: "Lucy is coming to Bologna in June.", g: 0, also: ["in"] },
+        {
+          q: "Tom e Pablo vanno a Firenze ___ agosto.",
+          a: "in",
+          options: ["il", "in", "dal"],
+          en: "Tom and Pablo are going to Florence in August.",
+          g: 0,
+          also: ["ad"]
+        }
       ],
       pratica: {
         title: "Alla reception",
@@ -10088,8 +10226,8 @@ ITALIANO.register({
       ],
       reading: {
         title: "Hotel Aurora: gli ospiti scrivono",
-        text: "Chiara, Milano - Un albergo bello e tranquillo, a dieci minuti a piedi dal centro storico. Le camere sono grandi e pulite e il wi-fi funziona bene. La colazione è buona, con dolci freschi e frutta. Alla reception c'è sempre qualcuno, giorno e notte. E il prezzo, 95 euro a notte, è giusto.\n\nRoberto, Torino - L'hotel è in una zona comoda, ma la mia camera è piccola e rumorosa. L'aria condizionata non funziona e ad agosto la camera è molto calda. A colazione non c'è niente di salato, e io non mangio dolci. E 95 euro a notte sono troppi.",
-        en: "Chiara, Milan - A nice, quiet hotel, ten minutes on foot from the old town. The rooms are big and clean and the wi-fi works well. Breakfast is good, with fresh pastries and fruit. There is always someone at reception, day and night. And the price, 95 euros a night, is right.\n\nRoberto, Turin - The hotel is in a convenient area, but my room is small and noisy. The air conditioning doesn't work and in August the room is very hot. At breakfast there is nothing savoury, and I don't eat sweet things. And 95 euros a night is too much.",
+        text: "Chiara, Milano - Un albergo bello e tranquillo, a dieci minuti a piedi dal centro storico. Le camere sono grandi e pulite e il wi-fi funziona bene. La colazione è buona, con dolci freschi e frutta. Alla reception c'è sempre qualcuno, giorno e notte. Il prezzo, 95 euro a notte, è giusto.\n\nRoberto, Torino - L'hotel è in una zona comoda, ma la mia camera è piccola e rumorosa. L'aria condizionata non funziona e ad agosto la camera è calda. A colazione non c'è niente di salato, e io non mangio dolci. E 95 euro a notte sono troppi.",
+        en: "Chiara, Milan - A nice, quiet hotel, ten minutes on foot from the old town. The rooms are big and clean and the wi-fi works well. Breakfast is good, with fresh pastries and fruit. There is always someone at reception, day and night. The price, 95 euros a night, is right.\n\nRoberto, Turin - The hotel is in a convenient area, but my room is small and noisy. The air conditioning doesn't work and in August the room is hot. At breakfast there is nothing savoury, and I don't eat sweet things. And 95 euros a night is too much.",
         tf: [
           ["Per Chiara l'albergo è bello e tranquillo.", true, "For Chiara the hotel is nice and quiet.", "Un albergo bello e tranquillo"],
           ["L'hotel è a dieci minuti a piedi dal centro storico.", true, "The hotel is ten minutes on foot from the old town.", "a dieci minuti a piedi dal centro storico"],
@@ -11439,6 +11577,13 @@ ITALIANO.register({
           options: ["ci torniamo", "torniamo ci", "ci tornate"],
           en: "We were in Trentino last year and we're going back there this year too.",
           g: 1
+        },
+        {
+          q: "Conosci Ferrara? Sì, ___ sono stata a giugno.",
+          a: "ci",
+          options: ["la", "di", "ci"],
+          en: "Do you (informal) know Ferrara? Yes, I was there in June.",
+          g: 1
         }
       ],
       pratica: {
@@ -11536,8 +11681,18 @@ ITALIANO.register({
           kind: "forecast",
           voice: "m",
           title: "Il tempo di domani",
-          text: "Buonasera. Ecco il tempo di domani. Al nord ci sono molte nuvole e in montagna piove. Al centro c'è il sole e fa molto caldo. Al sud c'è vento sul mare. A Bologna la temperatura va da ventidue a trentaquattro gradi.",
-          en: "Good evening. Here is tomorrow's weather. In the north there are a lot of clouds and it's raining in the mountains. In the centre the sun is out and it's very hot. In the south it's windy on the sea. In Bologna the temperature goes from twenty-two to thirty-four degrees.",
+          text: "Buonasera. Ecco il tempo di domani. Al nord ci sono molte nuvole e in montagna piove. Al centro c'è il sole e fa molto caldo. Al sud fa bel tempo, ma c'è vento. A Bologna la temperatura va da ventidue a trentaquattro gradi.",
+          en: "Good evening. Here is tomorrow's weather. In the north there are a lot of clouds and it's raining in the mountains. In the centre the sun is out and it's very hot. In the south the weather is fine, but it's windy. In Bologna the temperature goes from twenty-two to thirty-four degrees.",
+          tf: [
+            ["Domani al nord ci sono molte nuvole.", true, "Tomorrow in the north there are a lot of clouds.", "Al nord ci sono molte nuvole"],
+            ["Domani in montagna nevica.", false, "Tomorrow it's snowing in the mountains.", "in montagna piove"],
+            ["Al centro fa freddo.", false, "In the centre it's cold.", "Al centro c'è il sole e fa molto caldo"],
+            ["Al centro c'è il sole.", true, "In the centre the sun is out.", "Al centro c'è il sole"],
+            ["Al sud c'è vento.", true, "In the south it's windy.", "Al sud fa bel tempo, ma c'è vento"],
+            ["Al nord c'è il sole.", false, "In the north the sun is out.", "Al nord ci sono molte nuvole"],
+            ["A Bologna la temperatura va da venti a trenta gradi.", false, "In Bologna the temperature goes from twenty to thirty degrees.", "da ventidue a trentaquattro gradi"],
+            ["A Bologna la temperatura arriva a trenta gradi.", false, "In Bologna the temperature reaches thirty degrees.", "da ventidue a trentaquattro gradi"]
+          ],
           questions: [
             { q: "Che tempo fa domani in montagna?", options: ["C'è il sole", "Nevica", "Piove"], a: 2, en: "What will the weather be like in the mountains tomorrow?" },
             {
@@ -11547,16 +11702,6 @@ ITALIANO.register({
               en: "What is the weather like in the centre?"
             },
             { q: "Dove c'è vento?", options: ["Al nord", "Al centro", "Al sud"], a: 2, en: "Where is it windy?" }
-          ],
-          tf: [
-            ["Domani al nord ci sono molte nuvole.", true, "Tomorrow in the north there are a lot of clouds.", "Al nord ci sono molte nuvole"],
-            ["Domani in montagna nevica.", false, "Tomorrow it's snowing in the mountains.", "in montagna piove"],
-            ["Al centro fa freddo.", false, "In the centre it's cold.", "Al centro c'è il sole e fa molto caldo"],
-            ["Al centro c'è il sole.", true, "In the centre the sun is out.", "Al centro c'è il sole"],
-            ["Al sud c'è vento.", true, "In the south it's windy.", "Al sud c'è vento sul mare"],
-            ["Al nord c'è il sole.", false, "In the north the sun is out.", "Al nord ci sono molte nuvole"],
-            ["A Bologna la temperatura va da venti a trenta gradi.", false, "In Bologna the temperature goes from twenty to thirty degrees.", "da ventidue a trentaquattro gradi"],
-            ["A Bologna la temperatura arriva a trenta gradi.", false, "In Bologna the temperature reaches thirty degrees.", "da ventidue a trentaquattro gradi"]
           ]
         }
       ],
