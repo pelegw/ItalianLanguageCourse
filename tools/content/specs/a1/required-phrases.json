@@ -25,6 +25,14 @@
     "formula": [
      "dopo"
     ]
+   },
+   {
+    "it": "va bene",
+    "match": "\\bva bene\\b",
+    "formula": [
+     "va"
+    ],
+    "why": "parity (2026-12-11): taught from a1-01 as a phrase; va is known only inside it (andare is a1-08)"
    }
   ],
   "a1-03": [
@@ -45,10 +53,6 @@
   ],
   "a1-04": [
    {
-    "it": "Prendiamo un caffè?",
-    "moved": "from a1-03: its words are known only here"
-   },
-   {
     "it": "Dove lavori?"
    }
   ],
@@ -68,8 +72,16 @@
   ],
   "a1-07": [
    {
+    "it": "Prendiamo un caffè?",
+    "moved": "from a1-04 (decision (p), 2026-12-11): prendere is conjugated in a1-07"
+   },
+   {
     "it": "il piatto del giorno",
-    "match": "\\bpiatt[oi] del giorno\\b"
+    "match": "\\bpiatt[oi] del giorno\\b",
+    "formula": [
+     "giorno"
+    ],
+    "why": "decision (p): giorno is a headword of a1-09; here it is a formula word of this phrase"
    },
    {
     "it": "A che nome?"
@@ -211,7 +223,11 @@
   ],
   "a1-12": [
    {
-    "it": "Senta, scusi"
+    "it": "Senta, scusi",
+    "formula": [
+     "senta"
+    ],
+    "why": "decision (p): senta is a listed fixed formula (README section 2), like mi dica"
    }
   ],
   "a1-13": [
@@ -264,6 +280,11 @@
    {
     "it": "fare il bagno",
     "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) il bagno\\b"
+   },
+   {
+    "it": "Da quanto tempo ...?",
+    "match": "\\bda quanto( tempo)?\\b",
+    "why": "parity (2026-12-11): the question of da + time, taught where da + time is (s2)"
    }
   ],
   "a1-17": [

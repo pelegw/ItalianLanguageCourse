@@ -399,7 +399,7 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
     if (!isS(u.culture)) p("culture");
     if (FULL) {
       const lo = mod.level[0] === "A";
-      if (u.drills.length < 20 || u.drills.length > 72) p("drills count (want 20-72) " + u.drills.length);
+      if (u.drills.length < 20 || u.drills.length > 84) p("drills count (want 20-84) " + u.drills.length);
       if (u.drills.length > GROWN && u.drills.some((x) => x.g !== undefined)) (u.grammar || []).forEach((g, gi) => {
         const n = u.drills.filter((x) => x.g === gi).length; if (n < FLOOR) p("grammar section " + gi + " (" + g.h + ") has " + n + " drills, want at least " + FLOOR);
       });

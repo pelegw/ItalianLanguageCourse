@@ -1601,7 +1601,7 @@
    ]
   },
   "a1-13": {
-   "headwords": 34,
+   "headwords": 35,
    "fields": [
     {
      "name": "transport",
@@ -1681,11 +1681,15 @@
     },
     {
      "name": "travel verbs and the verbs of the unit",
-     "headwords": 8,
+     "headwords": 9,
      "required": [
       [
        "scendere",
        "to get off"
+      ],
+      [
+       "se",
+       "if"
       ]
      ]
     }
@@ -2423,5 +2427,5 @@
    ]
   }
  },
- "levelHeadwords": 938
+ "levelHeadwords": 939
 }

@@ -360,7 +360,7 @@
   "phrases": 20,
   "drills": {
    "min": 36,
-   "max": 72,
+   "max": 84,
    "plan": 40,
    "perSection": 12
   },
@@ -4318,7 +4318,7 @@
    "title": "Un biglietto per Firenze",
    "part": 3,
    "qlang": "it",
-   "headwords": 34,
+   "headwords": 35,
    "fields": [
     {
      "name": "transport",
@@ -4361,7 +4361,7 @@
     },
     {
      "name": "travel verbs and the verbs of the unit",
-     "headwords": 8,
+     "headwords": 9,
      "kept": [
       "partire",
       "arrivare"
@@ -4371,9 +4371,10 @@
       "dire",
       "sapere",
       "chiedere",
-      "scendere"
+      "scendere",
+      "se"
      ],
-     "toChoose": 6
+     "toChoose": 7
     }
    ],
    "sections": [
@@ -5700,7 +5701,7 @@
      "beyond": false
     },
     {
-     "h": "Four irregular participles and past time words",
+     "h": "Irregular participles, avuto, and past time words",
      "tcols": "iii",
      "table": [
       [
@@ -6310,7 +6311,7 @@
   }
  ],
  "points": {
-  "note": "Parity floor (2026-12-10): each grammar point the parity audit found thin gets at least `min` drills in its unit. A drill counts for a point when it meets every criterion given: `match` (a regular expression, case-insensitive unless `flags` says otherwise, on the completed sentence), `answer` (the same on the drill's answer), `contrast` (the answer is one of the words and another option is another of them), `caseContrast` (two options differ only by capital letters), `orderContrast` (two options hold the same words in another order). tools/coverage.js counts them; a fix round asks for drills on a point with its section (1-based).",
+  "note": "Parity floor (2026-12-10; rules made strict and points added 2026-12-11): each grammar point the parity audit found thin gets at least `min` drills in its unit that really exercise it: the form or contrast is the answer or among the options. A drill counts when it meets every criterion given: `match` (a regular expression, case-insensitive unless `flags` says otherwise, on the completed sentence), `answer` (on the drill's answer), `answerNot`, `anyOption` (the answer or another option), `otherOption` (another option), `near` (a word within `nearWords`, default 3, of the gap), `contrast` (the answer is one of the words and another option is another of them), `caseContrast`, `orderContrast`; and no blind solver said its gap does not test the point (points.json in the flow folder). `cover`: patterns each matched by the answer of at least one counted drill. tools/coverage.js counts them; a fix round asks for drills on a point with its section (1-based).",
   "list": [
    {
     "id": "a1-02.p01",
@@ -6326,7 +6327,8 @@
     "section": 3,
     "label": "in + via / piazza",
     "min": 6,
-    "match": "\\bin (via|piazza|viale|corso)\\b"
+    "match": "\\bin (via|piazza|viale|corso)\\b",
+    "anyOption": "^in$"
    },
    {
     "id": "a1-03.p03",
@@ -6334,7 +6336,8 @@
     "section": 1,
     "label": "nouns in -zione and -tà are feminine",
     "min": 6,
-    "match": "\\w(zione|zioni|tà)\\b"
+    "near": "\\p{L}+(zione|zioni|tà)",
+    "answerNot": "(zione|zioni|tà)$"
    },
    {
     "id": "a1-03.p04",
@@ -6370,7 +6373,8 @@
     "label": "tu / tuo against Lei / Suo",
     "min": 6,
     "match": "\\b(Suo|Sua|Suoi|Sue)\\b",
-    "flags": "u"
+    "flags": "u",
+    "anyOption": "^(Suo|Sua|Suoi|Sue)$"
    },
    {
     "id": "a1-06.p08",
@@ -6386,7 +6390,8 @@
     "section": 1,
     "label": "ci, vi, gli (to them) with piacere",
     "min": 6,
-    "match": "\\b(ci|vi|gli) piac(e|ciono)\\b"
+    "match": "\\b(ci|vi|gli) piac(e|ciono)\\b",
+    "anyOption": "^(ci|vi|gli)( piac\\p{L}+)?$"
    },
    {
     "id": "a1-08.p10",
@@ -6394,7 +6399,8 @@
     "section": 2,
     "label": "anche a me, neanche a me",
     "min": 6,
-    "match": "\\b(anche|neanche) (a me|a te|a lui|a lei|a noi|a voi|a loro|io|tu|noi)\\b"
+    "match": "\\b(anche|neanche) (a me|a te|a lui|a lei|a noi|a voi|a loro|io|tu|noi)\\b",
+    "anyOption": "^(anche|neanche)\\b"
    },
    {
     "id": "a1-09.p11",
@@ -6410,7 +6416,8 @@
     "section": 3,
     "label": "prima di / dopo + noun",
     "min": 6,
-    "match": "\\bprima (di|del|dello|della|dell'|dei|degli|delle)\\b|\\bdopo (il|lo|la|l'|i|gli|le|cena|pranzo|colazione)\\b"
+    "match": "\\bprima (di|del|dello|della|dell'|dei|degli|delle)\\b|\\bdopo (il|lo|la|l'|i|gli|le|cena|pranzo|colazione)\\b",
+    "anyOption": "^(prima|dopo)\\b|^(di|del|dello|della|dell'|dei|degli|delle)$"
    },
    {
     "id": "a1-09.p13",
@@ -6418,7 +6425,8 @@
     "section": 3,
     "label": "una volta al mese, due volte alla settimana",
     "min": 6,
-    "match": "\\bvolt[ae] (al|alla|all'|l')"
+    "match": "\\bvolt[ae] (al|alla|all'|l')",
+    "anyOption": "\\bvolt[ae]\\b|^(al|alla|all')$"
    },
    {
     "id": "a1-09.p14",
@@ -6426,7 +6434,8 @@
     "section": 3,
     "label": "raramente in the frequency scale",
     "min": 6,
-    "match": "\\braramente\\b"
+    "match": "\\braramente\\b",
+    "anyOption": "^raramente$"
    },
    {
     "id": "a1-10.p15",
@@ -6434,7 +6443,8 @@
     "section": 1,
     "label": "volere + noun",
     "min": 6,
-    "match": "\\b(voglio|vuoi|vuole|vogliamo|volete|vogliono) (un|uno|una|un'|il|lo|la|l'|i|gli|le|del|della|dei|delle|questo|questa|qualcosa|un po')\\b"
+    "match": "\\b(voglio|vuoi|vuole|vogliamo|volete|vogliono) (un|uno|una|un'|il|lo|la|l'|i|gli|le|del|della|dei|delle|questo|questa|qualcosa|un po')\\b",
+    "anyOption": "^(voglio|vuoi|vuole|vogliamo|volete|vogliono)$"
    },
    {
     "id": "a1-10.p16",
@@ -6451,7 +6461,8 @@
     "section": 3,
     "label": "qui and lì",
     "min": 6,
-    "match": "\\b(qui|lì|qua|là)\\b"
+    "match": "\\b(qui|lì|qua|là)\\b",
+    "anyOption": "^(qui|lì|qua|là)$"
    },
    {
     "id": "a1-13.p18",
@@ -6459,7 +6470,8 @@
     "section": 1,
     "label": "in + article with plural countries (negli Stati Uniti)",
     "min": 6,
-    "match": "\\b(negli|nei|nelle) (Stati Uniti|Paesi Bassi|Filippine|Emirati)"
+    "match": "\\b(negli|nei|nelle) (Stati Uniti|Paesi Bassi|Filippine|Emirati)",
+    "anyOption": "^(negli|nei|nelle|in)$"
    },
    {
     "id": "a1-14.p19",
@@ -6467,7 +6479,8 @@
     "section": 3,
     "label": "molto, poco as adverbs",
     "min": 6,
-    "answer": "^(molto|poco|tanto|troppo)$"
+    "answer": "^(molto|poco|tanto|troppo)$",
+    "otherOption": "^(molt|poc|tant|tropp)[aieo]$"
    },
    {
     "id": "a1-15.p20",
@@ -6483,7 +6496,8 @@
     "section": 1,
     "label": "volevo as a polite phrase",
     "min": 6,
-    "match": "\\bvolevo\\b"
+    "match": "\\bvolevo\\b",
+    "anyOption": "^volevo$"
    },
    {
     "id": "a1-15.p22",
@@ -6491,7 +6505,8 @@
     "section": 3,
     "label": "pronouns with a modal (le può cambiare, può cambiarle)",
     "min": 6,
-    "match": "\\b(lo|la|li|le|l') ?(posso|puoi|può|possiamo|potete|possono|devo|devi|deve|dobbiamo|dovete|devono|voglio|vuoi|vuole|vogliamo|volete|vogliono) \\w+(are|ere|ire)\\b|\\b\\w+(ar|er|ir)(lo|la|li|le)\\b"
+    "match": "\\b(lo|la|li|le|l') ?(posso|puoi|può|possiamo|potete|possono|devo|devi|deve|dobbiamo|dovete|devono|voglio|vuoi|vuole|vogliamo|volete|vogliono) \\w+(are|ere|ire)\\b|\\b\\w+(ar|er|ir)(lo|la|li|le)\\b",
+    "anyOption": "^(lo|la|li|le|l')$|\\p{L}(lo|la|li|le)$"
    },
    {
     "id": "a1-15.p23",
@@ -6508,7 +6523,8 @@
     "section": 2,
     "label": "dentro",
     "min": 6,
-    "match": "\\bdentro\\b"
+    "match": "\\bdentro\\b",
+    "anyOption": "^dentro$"
    },
    {
     "id": "a1-17.p25",
@@ -6516,7 +6532,8 @@
     "section": 1,
     "label": "a / in + months",
     "min": 6,
-    "match": "\\b(a|in) (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\\b"
+    "match": "\\b(a|in) (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\\b",
+    "anyOption": "^(a|in)$"
    },
    {
     "id": "a1-17.p26",
@@ -6524,7 +6541,8 @@
     "section": 1,
     "label": "nel + year",
     "min": 6,
-    "match": "\\bnel (\\d{4}|mille|duemila)"
+    "match": "\\bnel (\\d{4}|mille|duemila)",
+    "anyOption": "^(nel|in|nell')$"
    },
    {
     "id": "a1-18.p27",
@@ -6541,7 +6559,209 @@
     "section": 2,
     "label": "ci for a place",
     "min": 6,
-    "match": "\\bci (vado|vai|va|andiamo|andate|vanno|torno|torni|torna|torniamo|tornate|tornano|resto|rimango|abito|sono stat\\w*|siamo stat\\w*|sei stat\\w*|è stat\\w*|siete stat\\w*)\\b"
+    "match": "\\bci (vado|vai|va|andiamo|andate|vanno|torno|torni|torna|torniamo|tornate|tornano|resto|rimango|abito|sono stat\\w*|siamo stat\\w*|sei stat\\w*|è stat\\w*|siete stat\\w*)\\b",
+    "anyOption": "^ci\\b"
+   },
+   {
+    "id": "a1-01.p29",
+    "unit": "a1-01",
+    "section": 3,
+    "label": "bene and male (Come stai? Bene.)",
+    "min": 6,
+    "answer": "^(bene|male|benissimo|abbastanza bene|non c'è male)$"
+   },
+   {
+    "id": "a1-01.p30",
+    "unit": "a1-01",
+    "section": 3,
+    "label": "signor + surname against signore",
+    "min": 6,
+    "contrast": [
+     "signor",
+     "signore"
+    ]
+   },
+   {
+    "id": "a1-03.p31",
+    "unit": "a1-03",
+    "section": 1,
+    "label": "nouns in -zione are feminine",
+    "min": 6,
+    "near": "\\p{L}+zion[ei]",
+    "answerNot": "zion[ei]$"
+   },
+   {
+    "id": "a1-04.p32",
+    "unit": "a1-04",
+    "section": 2,
+    "label": "studentessa, dottoressa, medico",
+    "min": 6,
+    "anyOption": "^(studentessa|studentesse|dottoressa|dottoresse|medico|medici)$"
+   },
+   {
+    "id": "a1-08.p33",
+    "unit": "a1-08",
+    "section": 2,
+    "label": "anche against invece",
+    "min": 6,
+    "contrast": [
+     "anche",
+     "invece"
+    ]
+   },
+   {
+    "id": "a1-08.p34",
+    "unit": "a1-08",
+    "section": 3,
+    "label": "uscire (esco, esci, esce ...)",
+    "min": 6,
+    "answer": "^(esco|esci|esce|usciamo|uscite|escono|uscire)$"
+   },
+   {
+    "id": "a1-09.p35",
+    "unit": "a1-09",
+    "section": 1,
+    "label": "the listed reflexive verbs (svegliarsi, alzarsi, lavarsi, vestirsi, chiamarsi)",
+    "min": 6,
+    "answer": "^(mi|ti|si|ci|vi)( \\p{L}+)?$",
+    "match": "\\b(mi|ti|si|ci|vi) (svegli|alz|lav|vest|chiam)\\p{L}*",
+    "cover": [
+     "svegli",
+     "alz",
+     "lav",
+     "vest"
+    ]
+   },
+   {
+    "id": "a1-09.p36",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "prima, dopo, poi, durante",
+    "min": 6,
+    "answer": "^(prima|dopo|poi|durante)$",
+    "otherOption": "^(prima|dopo|poi|durante)$"
+   },
+   {
+    "id": "a1-09.p37",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "frequency expressions (sempre, spesso, qualche volta, di solito, mai, ogni giorno)",
+    "min": 6,
+    "answer": "^(sempre|spesso|qualche volta|a volte|di solito|mai|raramente|ogni giorno|ogni settimana|una volta|due volte)$",
+    "otherOption": "^(sempre|spesso|qualche volta|a volte|di solito|mai|raramente|ogni giorno|ogni settimana|una volta|due volte)$"
+   },
+   {
+    "id": "a1-10.p38",
+    "unit": "a1-10",
+    "section": 1,
+    "label": "dovere in all persons",
+    "min": 6,
+    "answer": "^(devo|devi|deve|dobbiamo|dovete|devono)$",
+    "cover": [
+     "^devo$",
+     "^devi$",
+     "^deve$",
+     "^dobbiamo$",
+     "^dovete$",
+     "^devono$"
+    ]
+   },
+   {
+    "id": "a1-12.p39",
+    "unit": "a1-12",
+    "section": 1,
+    "label": "irregular and two-form imperatives (va'/vai, fa'/fai, da'/dai, sta'/stai, di', sii, abbi)",
+    "min": 6,
+    "answer": "^(va'|vai|fa'|fai|da'|dai|sta'|stai|di'|sii|abbi|siate|abbiate)!?$"
+   },
+   {
+    "id": "a1-12.p40",
+    "unit": "a1-12",
+    "section": 1,
+    "label": "leggi! and rimani!",
+    "min": 6,
+    "answer": "^(leggi|rimani|leggete|rimanete)!?$",
+    "cover": [
+     "^legg",
+     "^riman"
+    ]
+   },
+   {
+    "id": "a1-13.p41",
+    "unit": "a1-13",
+    "section": 3,
+    "label": "in / con + transport, and a piedi",
+    "min": 6,
+    "match": "\\b(in|con (il|la|l'|lo)|col) (treno|autobus|pullman|macchina|aereo|nave|metropolitana|metro|tram|bicicletta|bici|motorino|taxi)\\b|\\ba piedi\\b",
+    "anyOption": "^(in|con|con il|con la|a|a piedi|piedi)$",
+    "cover": [
+     "^in$",
+     "^(a|a piedi|piedi)$"
+    ]
+   },
+   {
+    "id": "a1-15.p42",
+    "unit": "a1-15",
+    "section": 2,
+    "label": "colours that do not change (blu, rosa, viola, beige)",
+    "min": 6,
+    "answer": "^(blu|rosa|viola|beige)$"
+   },
+   {
+    "id": "a1-16.p43",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "sotto and sopra",
+    "min": 6,
+    "answer": "^(sotto|sopra)$",
+    "cover": [
+     "^sotto$",
+     "^sopra$"
+    ]
+   },
+   {
+    "id": "a1-16.p44",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "Da quanto (tempo)? and da + time",
+    "min": 6,
+    "match": "\\bda (quanto|un|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|venti|molto|poco|\\d+)\\b",
+    "anyOption": "^(da|da quanto|da quanto tempo|quanto|per|fa)$",
+    "cover": [
+     "quanto"
+    ]
+   },
+   {
+    "id": "a1-19.p45",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "aperto",
+    "min": 3,
+    "answer": "\\bapert[oaie]$"
+   },
+   {
+    "id": "a1-19.p46",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "detto",
+    "min": 3,
+    "answer": "\\bdett[oaie]$"
+   },
+   {
+    "id": "a1-19.p47",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "perso",
+    "min": 3,
+    "answer": "\\bpers[oaie]$"
+   },
+   {
+    "id": "a1-19.p48",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "scritto",
+    "min": 3,
+    "answer": "\\bscritt[oaie]$"
    }
   ]
  }

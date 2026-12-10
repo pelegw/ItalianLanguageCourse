@@ -379,6 +379,7 @@ ITALIANO.addLanguage({
   "A number that ends in **-tré** has an accent: **ventitré**. On its own, **tre** has none.": "מספר שמסתיים ב־**-tré** נכתב עם סימן טעם: **ventitré**. המילה **tre** לבדה נכתבת בלעדיו.",
   "The word **euro** never changes: **un euro**, **due euro**.": "המילה **euro** לא משתנה: **un euro**, **due euro**.",
   "Cents follow with **e**: **due euro e cinquanta** is **2,50 €**. Italian writes prices with a comma.": "הסנטים באים אחרי **e**: **due euro e cinquanta** הוא **2,50 €**. באיטלקית כותבים מחירים עם פסיק.",
+  "One cent is **un centesimo**, more are **centesimi**: **cinquanta centesimi** is **0,50 €**.": "סנט אחד הוא **un centesimo**, וכמה הם **centesimi**: **cinquanta centesimi** הוא **0,50 €**.",
   "**cento** never changes: **duecento**, **trecento**, **novecento**.": "**cento** לא משתנה: **duecento**, **trecento**, **novecento**.",
   "The rest follows in the same word: **centoventi**, **duecentocinquanta**.": "השאר נכתב באותה מילה: **centoventi**, **duecentocinquanta**.",
   "Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.": "לפני **ottanta** בדרך כלל נופלת ה־**o** של **cento**: **centottanta**. לפני **uno** ו־**otto** היא נשארת: **centouno**, **centootto**.",

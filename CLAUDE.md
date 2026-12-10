@@ -77,7 +77,7 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   appear in place when the speaking check or dictation arrives after the first paint; the exception is a round's own
   speaking question (`js/exercises.js`), which reads `Speech.canListen()` when each question is drawn.
 - `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling
-  (make-pack keeps the translations of a list that grew at the end; drills may number 20-72; `--level a1` limits it to one level).
+  (make-pack keeps the translations of a list that grew at the end; drills may number 20-84; `--level a1` limits it to one level).
 - `content/next/a1.js` — the rebuilt A1 (20 units, `next: true`), staged until it replaces `content/a1.js` with `epoch: 2`.
   A level's content number (`epoch`, tools/SCHEMA.md): saved progress keeps the number per level (`ep`), and a higher one
   drops that level's unit marks, deal records, misses, mock-exam result and flashcards (`epochs` in `js/core.js`, also in

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* What a staged level still lacks against its targets (tools/content/specs/<level>/targets.json).
 
-     node tools/coverage.js a1 [--file content/next/a1.js] [--targets tools/content/specs/a1/targets.json]
+     node tools/coverage.js a1 [--file content/next/a1.js] [--targets tools/content/specs/a1/targets.json] [--flow tests/out/content/a1next]
 
    Checks the headwords per field and in all, the required words, the grammar sections and their tables (every cell),
    the forms the targets list (present tables, participles), the per-unit counts (phrases, drills per section,
@@ -38,7 +38,7 @@ function tfBalanced(t, f, max, fixT, fixF) {
 function practiceTargets(u, t, T) {
   const pu = T.perUnit || {}, c = (t && t.counts) || {}, d = pu.drills || {}, nsec = (u.grammar || []).length, mono = (u.listen || []).length;
   const tk = Object.assign({ match: 2, sort: 2, passage: 1, transform: [6, 8], max: 14 }, pu.tasks || {}), lqAll = val(c.listenQuestions, 3 * mono);
-  return { perSection: Math.max(val(d.perSection, 12), nsec ? Math.ceil(val(d.min, 0) / nsec) : 0), drillsMin: val(d.min, 0), drillsMax: val(d.max, 72),
+  return { perSection: Math.max(val(d.perSection, 12), nsec ? Math.ceil(val(d.min, 0) / nsec) : 0), drillsMin: val(d.min, 0), drillsMax: val(d.max, 84),
     dq: val(c.dialogueQuestions, val((pu.dialogue || {}).questions, 6)), rq: val(c.readingQuestions, val((pu.reading || {}).questions, 6)), lq: mono ? Math.ceil(lqAll / mono) : 0,
     tf: tfRange(T), tfTexts: val(c.tfTexts, 0), tfMin: val(c.tfMin, val((pu.tf || {}).min, 0)),
     tasks: tk, tasksMin: c.tasks ? Math.min(c.tasks, tk.min || c.tasks) : val(tk.min, 0), orderRuns: val(c.orderRuns, 0) };
@@ -93,23 +93,42 @@ function needLine(n) {
   if (n.kind === "form") return n.name + ": no fields yet";
   return JSON.stringify(n);
 }
-// The parity floor's grammar points (targets.json `points`): a drill counts for a point when it meets every criterion
-// given (the note in targets.json). One rule for this script and the fix step (tools/content/fix.js).
+// The parity floor's grammar points (targets.json `points`): a drill counts for a point when it really exercises it: it
+// meets every criterion given (the note in targets.json), and no solver has said it does not test the point (the points
+// ledger, <flow>/points.json: { "<completed sentence>": { "<point id>": "yes" | "no" } }; a drill added for a point is
+// accepted only when both solvers say yes). Criteria: `match` (on the completed sentence), `answer` (on the answer),
+// `answerNot`, `anyOption` (the answer or another option matches: the form is in the gap or among its options), `near`
+// (a word within `nearWords` (default 3) of the gap matches), `contrast`, `caseContrast`, `orderContrast`, `otherOption`
+// (another option matches); `cover`: patterns each matched by the answer of at least one counted drill (the point's
+// parts: every person of dovere). One rule for this script and the fix step (tools/content/fix.js).
 const fillQ = (d) => String(d.q || "").replace("___", d.a);
 const pnormC = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
-function onPoint(d, p) {
+const drillSig = (d) => pnormC(fillQ(d));
+function onPoint(d, p, ledger) {
   if (!d || typeof d.q !== "string" || typeof d.a !== "string") return false;
-  const fl = p.flags !== undefined ? p.flags : "iu", opts = (d.options || []).filter((o) => o !== d.a);
-  if (p.match && !new RegExp(p.match, fl).test(fillQ(d))) return false;
-  if (p.answer && !new RegExp(p.answer, fl).test(d.a)) return false;
+  const fl = p.flags !== undefined ? p.flags : "iu", opts = (d.options || []).filter((o) => o !== d.a), re = (x) => new RegExp(x, fl);
+  if (p.match && !re(p.match).test(fillQ(d))) return false;
+  if (p.answer && !re(p.answer).test(d.a)) return false;
+  if (p.answerNot && re(p.answerNot).test(d.a)) return false;
+  if (p.anyOption && ![d.a].concat(opts).some((o) => re(p.anyOption).test(o))) return false;
+  if (p.otherOption && !opts.some((o) => re(p.otherOption).test(o))) return false;
+  if (p.near) { const [before, after] = String(d.q).split("___"), w = (x) => pnormC(x).split(" ").filter(Boolean), n = p.nearWords || 3, around = w(before).slice(-n).concat(w(after || "").slice(0, n)); if (!around.some((x) => re("^(?:" + p.near + ")$").test(x))) return false; }
   if (p.contrast) { const c = p.contrast.map(pnormC); if (c.indexOf(pnormC(d.a)) < 0 || !opts.some((o) => c.indexOf(pnormC(o)) >= 0 && pnormC(o) !== pnormC(d.a))) return false; }
   if (p.caseContrast && !opts.some((o) => o !== d.a && o.toLowerCase() === d.a.toLowerCase())) return false;
   if (p.orderContrast) { const w = (x) => pnormC(x).split(" ").sort().join(" "); if (!opts.some((o) => pnormC(o) !== pnormC(d.a) && w(o) === w(d.a) && pnormC(o).includes(" "))) return false; }
+  if (ledger && ((ledger[drillSig(d)] || {})[p.id] === "no")) return false;
   return true;
 }
 const pointsOf = (T) => ((T.points || {}).list || []);
-// the points of a unit still under their minimum: [{ point, have, want }]
-function pointGaps(u, T) { return pointsOf(T).filter((p) => p.unit === u.id).map((p) => ({ point: p, have: (u.drills || []).filter((d) => onPoint(d, p)).length, want: p.min || 6 })).filter((g) => g.have < g.want); }
+// the points of a unit still under their minimum, or with a part (`cover`) no counted drill has: [{ point, have, want, parts }]
+function pointGaps(u, T, ledger) {
+  return pointsOf(T).filter((p) => p.unit === u.id).map((p) => {
+    const ds = (u.drills || []).filter((d) => onPoint(d, p, ledger)), parts = (p.cover || []).filter((c) => !ds.some((d) => new RegExp(c, p.flags !== undefined ? p.flags : "iu").test(d.a)));
+    return { point: p, have: ds.length, want: Math.max(p.min || 6, ds.length + (ds.length >= (p.min || 6) && parts.length ? parts.length : 0)), parts };
+  }).filter((g) => g.have < g.want || g.parts.length);
+}
+// the points ledger of a level's flow (solvers' "tests this point" answers), {} when there is none
+function pointsLedger(file) { try { return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : {}; } catch (e) { return {}; } }
 // Required phrases (specs/<level>/required-phrases.json: { units: { id: [{ it, match? }] } }): taught when a phrase of the
 // unit or a useful phrase of its transaction matches (`match`, a regular expression, or the expression's own words in
 // order, punctuation and case ignored, "..." standing for any words)
@@ -134,7 +153,7 @@ function evidenceProblems(u) {
   });
   return out;
 }
-module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, phraseRe, phraseTaught, evidenceProblems };
+module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems };
 if (require.main === module) main();
 
 function main() {
@@ -142,6 +161,8 @@ const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(k);
 const lv = String(argv.find((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))) || "").toLowerCase();
 if (!/^(a1|a2|b1|b2)$/.test(lv)) { console.error("usage: node tools/coverage.js a1 [--file content/next/a1.js] [--targets FILE]"); process.exit(2); }
 const file = path.resolve(opt("--file", path.join(ROOT, "content", "next", lv + ".js"))), tfile = path.resolve(opt("--targets", path.join(ROOT, "tools", "content", "specs", lv, "targets.json")));
+// the pipeline's working folder (the points ledger, the level-read files and the fix worklists), if there is one
+const flow = path.resolve(opt("--flow", path.join(ROOT, "tests", "out", "content", lv + "next"))), PL = pointsLedger(path.join(flow, "points.json"));
 const fail = (m) => { console.error(m); process.exit(2); };
 if (!fs.existsSync(tfile)) fail("no targets file " + tfile);
 const T = JSON.parse(fs.readFileSync(tfile, "utf8"));
@@ -218,7 +239,7 @@ for (const t of T.unitList || []) {
   practiceNeeds(u, t, T).forEach((n) => (n.soft ? warn.push(at + ": " + needLine(n)) : miss(at, needLine(n))));
   // the parity floor: grammar points and required phrases
   evidenceProblems(u).forEach((m) => miss(at, m));
-  pointGaps(u, T).forEach((g) => miss(at, "point \"" + g.point.label + "\" (s" + g.point.section + "): " + g.have + " drills, want " + g.want));
+  pointGaps(u, T, PL).forEach((g) => miss(at, "point \"" + g.point.label + "\" (s" + g.point.section + "): " + g.have + " drills, want " + g.want + (g.parts.length ? "; no drill yet on " + g.parts.join(", ") : "")));
   ((RP.units || {})[at] || []).forEach((r) => { if (!phraseTaught(u, r)) miss(at, "required phrase \"" + r.it + "\" is not a phrase or useful phrase of the unit"); });
   tfOf(u).forEach(([w, l]) => { if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
 }
@@ -250,6 +271,13 @@ for (const [verb, ref] of Object.entries((tot.irregularParticiples || {}).verbs 
 // so they are counted here, not as missing
 const castFile = path.join(path.dirname(tfile), "cast.json");
 if (fs.existsSync(castFile) && mod.units.length) { try { const C = require("./content/cast.js"), n = C.castCheck(mod, C.loadCast(castFile)).length; console.log("cast check: " + n + " candidate" + (n === 1 ? "" : "s") + " (node tools/content/run.js cast --level " + lv + " --file ...)"); } catch (e) { warn.push("cast check failed: " + e.message); } }
+// the level read (<flow>/levelread: part*, fixcheck*): every finding whose quoted text is still in the staged file; one
+// that no live fix item answers for and no decision closes is missing (tools/content/fix.js sweep)
+if (fs.existsSync(path.join(flow, "levelread")) && mod.units.length) {
+  try { const FX = require("./content/fix.js"), sw = FX.sweepOf(mod, path.join(flow, "levelread"), path.join(flow, "fix")), pr = sw.filter((x) => x.present), un = sw.filter(FX.unanswered);
+    console.log("level read: " + sw.length + " findings, " + pr.length + " still quoted in the staged file (" + pr.filter((x) => x.closed).length + " closed by a decision, " + (pr.length - pr.filter((x) => x.closed).length - un.length) + " with a live fix item, " + un.length + " with none)");
+    un.forEach((x) => miss(x.unit, "level-read finding " + x.key + " (" + x.severity + ") is still quoted in the file and no fix item answers for it: " + x.where.map((w) => w.at.join(",")).join("; ")));
+  } catch (e) { warn.push("level-read sweep failed: " + e.message); } }
 // the grammar checklist: every line's section is there
 (T.checklist || []).forEach((c) => { const u = unitOf(c.unit); if (!u || !(u.grammar || [])[c.section - 1]) miss("checklist", c.area + " / " + c.item + ": " + c.unit + " s" + c.section + " missing"); });
 

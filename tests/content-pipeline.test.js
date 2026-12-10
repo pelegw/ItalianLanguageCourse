@@ -15,7 +15,7 @@ const BASE = ["--root", root, "--flow", flow, "--level", "a1", "--file", "conten
 const run = (...args) => { const r = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...args, ...BASE], { encoding: "utf8" }); return { code: r.status, out: (r.stdout || "") + (r.stderr || "") }; };
 const must = (r, what) => { ok(r.code === 0, what + " should pass: " + r.out.slice(0, 1500)); return r; };
 const refused = (r, re, what) => { ok(r.code === 1 && re.test(r.out), what + " should be refused (" + re + "): " + r.code + " " + r.out.slice(0, 600)); return r; };
-const coverage = () => spawnSync(process.execPath, [path.join(REPO, "tools/coverage.js"), "a1", "--file", path.join(root, "content/next/a1.js"), "--targets", path.join(root, "tools/content/specs/a1/targets.json")], { encoding: "utf8" });
+const coverage = () => spawnSync(process.execPath, [path.join(REPO, "tools/coverage.js"), "a1", "--file", path.join(root, "content/next/a1.js"), "--targets", path.join(root, "tools/content/specs/a1/targets.json"), "--flow", flow], { encoding: "utf8" });
 
 /* ---------------------------------------------------------------- the fake course and specification */
 put(path.join(root, "content/a1.js"), "ITALIANO.register(" + JSON.stringify({ level: "A1", title: "Primi passi", blurb: "Old A1.", units: [{
@@ -110,7 +110,7 @@ function answer(v, s, alias, honest) {
     const opts = L.solverOptions(Object.assign({ id: alias, kind: v.view === "drill" ? "drills" : "dialogueQuestions" }, it), s), key = v.view === "drill" ? it.a : it.options[it.a];
     const o = { pick: opts.find((x) => x.text === key).letter, others: {}, natural: "yes", note: "" };
     opts.filter((x) => x.text !== key).forEach((x) => { o.others[x.letter] = { v: "wrong", because: v.view === "drill" ? "grammar" : "text" }; });
-    if (v.view === "drill") o.faithful = "yes";
+    if (v.view === "drill") { o.faithful = "yes"; o.point = "yes"; }
     return o;
   }
   if (v.view === "tf") return { answer: it[1], proof: it[3], natural: "yes" };
@@ -647,7 +647,7 @@ put(F("raw/fix/a1-01.r1.json"), { unit: "a1-01", changes: [
   { id: iDr, action: "drop", path: "drills[0]" },
   { id: iPt, action: "add", to: "drills", new: { g: 0, q: "Tu ___ in casa con il gatto?", a: "sei", options: ["sono", "sei", "è"], en: "Are you at home with the cat? (informal)", why: wy(["sono", "sei", "è"], "sei") } },
   { id: iPt, action: "add", to: "drills", new: { g: 0, q: "Lui ___ a Bologna con il gatto.", a: "è", options: ["sono", "sei", "è"], en: "He is in Bologna with the cat.", why: wy(["sono", "sei", "è"], "è") } },
-  { id: iRp, action: "add", to: "phrases", new: ["Tom, il cane è in giardino.", "Tom, the dog is in the garden."] }] });
+  { id: iRp, action: "add", to: "phrases", new: ["Tom, il cane è in giardino con Marco.", "Tom, the dog is in the garden with Marco."] }] });
 must(run("fix", "import", "a1-01"), "fix import a1-01");
 { const lg = J(F("log/fix-a1-01.r1.json")), gt = J(F("fix/a1-01.r1.gated.json"));
   ok(lg.some((d) => d.change.path === "phrases[2]" && /not one of this item's pieces/.test(d.why.join())) && lg.some((d) => d.change.path === "phrases[1]" && /goes with a refused change/.test(d.why.join())) && lg.some((d) => /not on the point "tu sei"/.test(d.why.join())) && gt.changes.length === 4,
@@ -669,7 +669,7 @@ must(run("fix", "read-import", "a1-01"), "fix read-import a1-01");
 must(run("fix", "merge", "a1-01"), "fix merge a1-01");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
 { const u = staged.units[0], nd = u.drills.find((d) => /in casa con il gatto\?$/.test(d.q));
-  ok(u.phrases[1][0] === "Il gatto è in giardino." && u.phrases.some((p) => p[0] === "Tom, il cane è in giardino.") && u.drills.length === 6 && u.drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && nd && !nd.why && nd.options[0] !== nd.a && u.dialogue.lines[5][1] === "Marco è in giardino.",
+  ok(u.phrases[1][0] === "Il gatto è in giardino." && u.phrases.some((p) => p[0] === "Tom, il cane è in giardino con Marco.") && u.drills.length === 6 && u.drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && nd && !nd.why && nd.options[0] !== nd.a && u.dialogue.lines[5][1] === "Marco è in giardino.",
     "merge: the additions land (options placed, the right one not first), the drop whose piece changed underneath is left alone: " + JSON.stringify(u.drills.map((d) => d.q)));
   ok(WL().items.find((x) => x.id === iDr).status === "open" && /no longer what the change was made against/.test(JSON.stringify(WL().items.find((x) => x.id === iDr).history)) && WL().items.find((x) => x.id === iRp).status === "done", "the refused merge goes back to the list, the merged items are done"); }
 cov = coverage();
@@ -689,8 +689,10 @@ must(run("fix", "read-import", "a1-01", "--round", "2"), "fix read-import a1-01,
 must(run("fix", "merge", "a1-01"), "fix merge a1-01, round 2");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
 { const q1 = staged.units[0].dialogue.questions[1];
-  ok(staged.units[0].dialogue.lines[5][1] === "Marco è in casa con il cane." && q1.q === "Where is Marco?" && q1.options[q1.a] === "In the house" && staged.units[0].phrases[1][0] === "Il gatto è qui, in casa." && !staged.units[0].drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && WL().items.filter((x) => x.status === "open").length === 0,
-    "round 2: the line and its question merged together in place, the phrase and the drop too; nothing open: " + JSON.stringify(WL().items.map((x) => [x.id, x.status]))); }
+  ok(staged.units[0].dialogue.lines[5][1] === "Marco è in casa con il cane." && q1.q === "Where is Marco?" && q1.options[q1.a] === "In the house" && staged.units[0].phrases[1][0] === "Il gatto è qui, in casa." && !staged.units[0].drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && WL().items.filter((x) => x.status === "open").map((x) => x.id).join() === iPh,
+    "round 2: the line and its question merged together in place, the phrase and the drop too: " + JSON.stringify(WL().items.map((x) => [x.id, x.status])));
+  // done means fixed: the phrase merged, but the faulty text it quotes is still in a task, so the item stays open and says so
+  ok(/merged, but not done[\s\S]*tasks\[0\]\): Il gatto è in giardino\./.test(JSON.stringify(WL().items.find((x) => x.id === iPh).history)), "a merged item whose quoted text is still elsewhere in the unit stays open with what remains"); }
 // fix revert: an item's merged replacement goes back to its old value and the item is open again
 must(run("fix", "revert", "a1-01", iPh), "fix revert");
 ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].phrases[1][0] === "Il gatto è in giardino." && WL().items.find((x) => x.id === iPh).status === "open", "a reverted item's piece is back and the item open");
@@ -706,10 +708,62 @@ ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].phrases[1][0] === 
   ok(SI.slice(0, 2).every((x) => X1[x.text] && X1[x.text].lines), "and that text is one the solvers can be shown"); }
 ok(N.stageProblems(staged).length === 0, "the staged level is valid after the fix rounds: " + N.stageProblems(staged).join("; "));
 must(run("fix", "merge", "a1-01"), "fix merge again (nothing new)");
+// A1 at import: a change lands only on the piece its finding named (its old value and the text it quotes), never on
+// whatever is at that index now
+must(run("fix", "prepare", "a1-01", "--round", "3"), "fix prepare a1-01, round 3");
+{ const W = WL(); W.items.find((x) => x.id === iPh).targets[0].old = ["Un'altra frase.", "Another sentence."]; put(F("fix/a1-01.work.json"), W); }
+put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto dorme in casa.", "The cat sleeps in the house."] }] });
+run("fix", "import", "a1-01", "--round", "3");
+ok(J(F("log/fix-a1-01.r3.json")).some((d) => /is not the one the finding names/.test(d.why.join())), "import refuses a change whose piece is not the one the finding named: " + JSON.stringify(J(F("log/fix-a1-01.r3.json"))).slice(0, 400));
 // the cast check: candidates with the rule that fired, on the real staged level and cast sheet
 { const C = require(path.join(REPO, "tools/content/cast.js")), cf = path.join(REPO, "tools/content/specs/a1/cast.json"), sf = path.join(REPO, "content/next/a1.js");
   if (fs.existsSync(cf) && fs.existsSync(sf)) { const l = C.castCheck(L.loadFile(sf), C.loadCast(cf)); ok(Array.isArray(l) && l.every((c) => c.unit && c.path && c.rule && c.detail), "the cast check lists candidates with unit, path, rule and detail"); }
   refused(run("cast"), /no .*cast\.json/, "the cast check without a cast sheet"); }
+
+/* ---------------------------------------------------------------- fix-step rules of 2026-12-11 */
+{ const FX = require(path.join(REPO, "tools/content/fix.js")), X = FX._internals, COV = require(path.join(REPO, "tools/coverage.js"));
+  const u = { id: "a1-01", drills: [{ q: "Io ___ a Roma.", a: "sono", options: ["sono", "sei", "è"], en: "I am in Rome.", g: 0 }, { q: "Lui ___ a Roma.", a: "è", options: ["sono", "sei", "è"], en: "He is in Rome.", g: 0 }],
+    phrases: [["Il gatto è in giardino.", "x"], ["Ciao, il cane è qui.", "y"]], dialogue: { lines: [["A", "Ci vediamo giovedì alle sei.", "See you Thursday at six."]], questions: [], tf: [["Ci vediamo giovedì.", true, "x", 0]] },
+    tasks: [{ prompt: "x", model: "Giovedì vado da Anna." }], grammar: [], vocab: [] };
+  // A1: a target is found by its exact old text (or the text the finding quotes), never by its index alone
+  ok(X.relocate(u, { path: "phrases[0]", kind: "phrase", old: ["Ciao, il cane è qui.", "y"] }).path === "phrases[1]", "a target whose piece moved is found by its old value");
+  ok(X.relocate(u, { path: "phrases[1]", kind: "phrase", old: ["Il gatto è nel giardino.", "x"], anchor: "Il gatto è in giardino." }).path === "phrases[0]", "a target whose piece changed is found by the text its finding quotes");
+  ok(X.relocate(u, { path: "phrases[1]", kind: "phrase", old: ["zzz", "x"] }).gone === true, "a target that is neither there nor quoted is not placed by its index");
+  // A2: done means the quoted faulty text is gone from every field and the accepted changes are in the file
+  const it = { id: "a1-01.w09", kind: "replace", finding: [{ kind: "italian", quote: "Il gatto è in giardino.", problem: "x" }], targets: [{ path: "phrases[0]", kind: "phrase", old: ["Il gatto è in giardino.", "x"] }], history: [{ round: 1, result: "accepted" }], accepted: { round: 1 } };
+  const ctx = { list: [{ uid: "a1-01.r1.c000", round: 1, seq: 0, id: "a1-01.w09", action: "replace", path: "phrases[0]", kind: "phrase", old: ["Il gatto è in giardino.", "x"], new: ["Il gatto dorme.", "The cat sleeps."], merged: true }] };
+  const rem = X.remainsOf(u, it, ctx);
+  ok(rem.some((r) => /quoted text is still in the unit \(phrases\[0\]\)/.test(r)) && rem.some((r) => /accepted change is not in the file/.test(r)), "an item with its quoted text left and its change missing is not done: " + JSON.stringify(rem));
+  // A3: a decision closes a finding only when every quoted text of it is what the decision names
+  ok(X.decisionFor("a1-12", { kind: "progression", quote: "nella piazza", problem: "preposition + article before a1-13" }, false) && !X.decisionFor("a1-12", { kind: "progression", quote: "nella piazza / W, A, L, K, E, R", problem: "preposition + article before a1-13" }, false) && !X.decisionFor("a1-12", { kind: "cast", quote: "nella piazza", problem: "Giulia's house" }, false),
+    "a decision does not close a finding of another kind or with a quoted text it does not name");
+  // A5: near copies and the facts a change takes away
+  ok(/^drills\[0\]/.test(X.nearCopyOf(u, "drill", { q: "Tu ___ a Roma.", a: "sono", options: ["sono", "sei", "è"], en: "x" }, null, "drills", []) || "") && !X.nearCopyOf(u, "drill", { q: "Tu ___ a Roma con Marco?", a: "sei", options: ["sono", "sei", "è"], en: "x" }, null, "drills", []), "a drill one word from another with the same answer is a near copy; another sentence is not");
+  ok(/^dialogue\.tf\[0\]/.test(X.nearCopyOf(u, "tf", ["Non ci vediamo giovedì.", false, "x", 0], null, "dialogue.tf", []) || ""), "a statement that is another's negation is a near copy");
+  const fx = X.factsOf(u.dialogue.lines[0][1]), dep = X.dependentsOf(u, "dialogue.lines[0]", fx);
+  ok(fx.some((f) => f.it === "giovedì") && fx.some((f) => f.it === "alle sei") && dep.map((d) => d.path).join() === "tasks[0]", "a changed line's facts (a day, a time) and the pieces elsewhere that quote them: " + JSON.stringify(dep));
+  // A6: a transaction's formula words are known in the unit's everyday texts
+  { const known = new Set("posta euro x".split(" ")), lex = { isKnown: (w) => known.has(w) }, v = { type: "ticket", title: "x", lines: ["Posta ordinaria: 2 euro"] };
+    ok(N._internals.openWords(lex, "realia", v).join() === "ordinaria" && N._internals.openWords(lex, "realia", v, { phrases: [["", "Ordinaria, per favore."]] }).length === 0, "a formula word of the transaction is known in the everyday text"); }
+  // A7: a drill counts for a point only when the form is its answer or among its options, and no solver said no
+  const P = { id: "x.p1", anyOption: "^sei$" }, d1 = { q: "Io ___ a Roma.", a: "sono", options: ["sono", "sei", "è"] };
+  ok(COV.onPoint(d1, P) && !COV.onPoint({ q: "Io ___ a Roma.", a: "sono", options: ["sono", "ho", "è"] }, P) && !COV.onPoint(d1, P, { [COV.drillSig(d1)]: { "x.p1": "no" } }), "point rules: in the options counts, only in the sentence does not, a solver's no does not");
+  ok(COV.onPoint({ q: "La ___ è lunga.", a: "lezione", options: ["lezione", "lezioni"] }, { near: "\\p{L}+zion[ei]", answerNot: "zion[ei]$" }) === false && COV.onPoint({ q: "___ lezione è lunga.", a: "La", options: ["La", "Il"] }, { near: "\\p{L}+zion[ei]", answerNot: "zion[ei]$" }), "near: the gap beside the noun, the noun itself not the answer");
+  { const g = COV.pointGaps({ id: "a1-10", drills: ["devo", "devi", "deve", "dobbiamo", "devo", "devi"].map((a) => ({ q: "Io ___ andare.", a, options: [a, "posso"] })) }, { points: { list: [{ id: "a1-10.p9", unit: "a1-10", section: 1, label: "dovere", min: 6, answer: "^dev|^dobb|^dov", cover: ["^dovete$", "^devono$"] }] } });
+    ok(g.length === 1 && g[0].parts.join() === "^dovete$,^devono$", "cover: every person of the point needs a drill: " + JSON.stringify(g)); }
+  // A4: the sweep finds the level-read findings whose quoted text is still in the staged file
+  { const sw = FX.sweepOf(L.loadFile(path.join(root, "content/next/a1.js")), F("levelread"), F("fix")), x = sw.find((y) => /part1:a1-01:0$/.test(y.key));
+    ok(x && x.present && x.where.some((w) => w.at.includes("tasks[0]")) && x.item && x.item.status === "open", "the sweep: a finding still quoted in the file, with where and the item that answers for it: " + JSON.stringify(x)); }
+  must(run("fix", "sweep"), "fix sweep");
+  ok(/level read: \d+ findings, \d+ still quoted/.test(coverage().stdout), "coverage prints the sweep's count");
+  // B8: the spare names keep the facts of their first use
+  { const C = require(path.join(REPO, "tools/content/cast.js")), mod = { units: [{ id: "a1-02", drills: [{ q: "Roberto è ___, di Boston.", a: "americano", options: ["americano"], en: "Roberto is American, from Boston." }, { q: "Roberto è ___, di Roma.", a: "italiano", options: ["italiano"], en: "Roberto is Italian, from Rome." }] }] };
+    const cast = { people: {}, free: ["Roberto"], cities: ["Boston", "Roma"], citiesEn: { Rome: "Roma" } }, t = C.spareTable(mod, cast);
+    ok(t.Roberto && t.Roberto.facts.from[0] === "Boston", "cast spare: a spare name's city from its first use: " + JSON.stringify(t));
+    const l = C.castCheck(mod, C.withSpare(Object.assign({}, cast, { spare: t })));
+    ok(l.some((c) => c.path === "drills[1]" && /Roberto/.test(c.detail)), "the cast check holds a spare name to its first use: " + JSON.stringify(l)); }
+  // B6: an exam task near a unit's task
+  ok(N._internals.examNear("Write an e-mail to a friend inviting them to your birthday party: the day, the place, the time.", "Write an e-mail to a friend: invite them to your birthday party, with the day, the place and the time.") && !N._internals.examNear("Write an e-mail to a friend inviting them to your birthday party.", "Talk about your family."), "an exam task that repeats a unit's task is found"); }
 
 /* ---------------------------------------------------------------- isolation */
 refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");
@@ -718,6 +772,6 @@ ok(rd.status === 1 && /dieci refused/.test(rd.stderr), "a flow folder under test
 const allPackets = []; const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : /\.md$/.test(e.name) && allPackets.push(path.join(d, e.name)))); walk(F("packets"));
 ok(allPackets.length > 10 && allPackets.every((p) => !/dieci|Zorro|Hotel Fantasia|Il libro proibito/.test(fs.readFileSync(p, "utf8").replace(/Zorro, Zelda (e|and) Ziggy/g, ""))), "no packet names the surveys or carries the originality list");
 
-if (!process.env.KEEP) fs.rmSync(tmp, { recursive: true, force: true }); else console.log("kept " + tmp);
+if (!process.env.KEEP && !errs.length) fs.rmSync(tmp, { recursive: true, force: true }); else console.log("kept " + tmp);
 console.log(errs.length ? errs.map((e) => "✗ " + e).join("\n") : "content pipeline (whole units): every step end to end");
 console.log("ERRORS " + JSON.stringify(errs));

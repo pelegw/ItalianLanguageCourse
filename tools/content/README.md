@@ -4,7 +4,7 @@ New items are written by model agents and kept only when two other models, solvi
 Every check accepts or drops; nothing ever rewrites an item. A bad item therefore costs yield, not correctness, and
 the writer makes about a third more than is needed.
 
-Targets per unit: 12 drills per grammar section (each tagged `g`), at most 72 drills in all, 16 phrases, 6 dialogue
+Targets per unit: 12 drills per grammar section (each tagged `g`), at most 84 drills in all, 16 phrases, 6 dialogue
 questions (English at every level), 6 reading questions at A1/A2 (English) and 8 at B1/B2 (Italian); the app shows 3
 and 4 per visit and deals the rest. Format: `tools/SCHEMA.md`.
 
@@ -49,7 +49,7 @@ After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`to
   reading), the grammar headings of every earlier unit, the existing drills by section, every vocab word taught before
   the unit, the counts to write, the rules and trap list, and the output format: a one-line `why` per wrong option,
   `evidence` for each question, `newWords`. The counts: what brings each section to 12, given the content and what
-  earlier rounds accepted and merge has not appended yet, with the unit at most 72 drills in all (tagged, untagged and
+  earlier rounds accepted and merge has not appended yet, with the unit at most 84 drills in all (tagged, untagged and
   new; the thinnest sections first); then about a third more as spares, but never more drills in all than the cap
   leaves room for (each section's line says how many it has room for, and the packet says how many drills the unit
   has, how many are in no section, and that those fill the cap too; b1-01, with 19 of 22 untagged, was asked for 36
@@ -160,7 +160,7 @@ After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`to
   packets were made is listed under `to prepare again`. A batch already imported from the same packets and verdict
   files (`log/import-<batch>.json`) is not redone, so replacing one refused file and running `import` again takes
   only that batch.
-- **merge** appends accepted items not merged before, up to the targets and the cap of 72 drills (the thinnest sections
+- **merge** appends accepted items not merged before, up to the targets and the cap of 84 drills (the thinnest sections
   first; the rest are logged as spare), and skips any sentence or question already in the level. Reviewers' decisions
   go in `hold.json` in the flow folder (optional): `{"hold": [{"id": "a1-05.r1.d12", "why": "..."}], "prefer":
   ["a1-06.r1.d11"], "fix": [{"id": "a1-05.r1.d03", "field": "en", "to": "...", "why": "..."}]}`. A held item is never
@@ -398,7 +398,10 @@ node tools/content/run.js fix read-prepare <unit>
 #   solvers s1, s2: packets/solve/sK/fix-<unit>.rN[.open].md -> raw/solve/sK/fix-<unit>.rN[.open].json
 node tools/content/run.js fix read-import <unit>
 node tools/content/run.js fix merge <unit>
+node tools/content/run.js fix sweep               (every level-read finding: is its quoted text still in the file?)
 node tools/content/run.js cast                    (the cast check alone: candidates per unit)
+node tools/content/run.js cast spare              (the spare names' facts from their first use, into cast.json)
+node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a packet of exam pieces to replace)
 ```
 
 - **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key) gathers: the
@@ -448,3 +451,26 @@ node tools/content/run.js cast                    (the cast check alone: candida
 - **cast** (tools/content/cast.js, specs/<level>/cast.json): a heuristic check of every sentence against each person's
   facts (origin, home, job or studies, age, relations, nationality, dates, reserved names); its candidates go into the
   worklists, and coverage.js prints their count.
+- **Rules of 2026-12-11.** (1) A target is found by its exact old value, else by the text its finding quotes (its
+  `anchor`), never by its index alone; prepare re-finds every open item's pieces (a piece found twice stops it), import
+  refuses a change on a piece that is not the one the finding named or no longer holds its quoted text, and merge lands a
+  change only on a piece that still holds that text. (2) An item is `done` only when every quoted faulty text of its
+  findings is gone from the unit (exact string, any field) and every accepted change of it is in the file; merge leaves
+  it `open` with what remains, and build checks every done item again (`fix/reopened.json`). (3) A decision closes a
+  finding only when its kind and every quoted text match what the decision names; build reopens the rest. (4) `fix
+  sweep` writes `fix/sweep.json`: every finding of `levelread/part*` and `fixcheck*` with its quoted text still in the
+  staged file and the item that answers for it; build reopens a done item the sweep finds (kept a second time by the
+  writer, it goes to the owner), and coverage.js prints the count. (5) Import refuses a near copy of a piece of the same
+  unit (a drill one word from another with the same answer, or two with the same options; a phrase or example one or
+  two words apart; a question on the same evidence; a statement that is another's negation). The packet lists every
+  piece that quotes a fact of a changed text (a day, a time, a price or percentage, a place); a change that takes such a
+  fact away is refused unless those pieces change in the same round or are kept with their path and why. (6) A
+  transaction's formula words are known in its unit's everyday texts and form. (7) A drill counts for a grammar point
+  only when its rule holds (the form is the answer or among the options: targets.json `points`) and no blind solver
+  said its gap does not test the point (`<flow>/points.json`); a drill added for a point needs both solvers' yes.
+- **Owner's decisions** that name a piece become items by themselves (`decision:*`; specs/<level>/README.md section 7),
+  added to the item already on that piece when there is one; a heading corrected in targets.json goes in by itself
+  (`sync-h`). A vocabulary addition (`add.list: "vocab"`) is placed at the end of its field. The mock exam has its own
+  worklist (`fix/exam.work.json`, from level-read findings on `exam.<part>[n]`): `exam prepare` asks for `{ "replace":
+  { "<key>": piece } }`, `exam import` gates each piece as before and refuses one that repeats a unit's task or uses a
+  unit's telephone number, and `exam merge` keeps the replaced key in its slot.

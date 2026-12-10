@@ -60,7 +60,7 @@ const copyCourse = (dir) => copyFrom(FIX, dir);
   ];
   for (const [name, f] of good) { const r = run(variant(f)); ok(r.ok, 'validator should accept: ' + name + '\n' + r.out); }
   const bad = [
-    ['73 drills', (u) => { u.drills.push(...fake(73 - u.drills.length, undefined, 'n')); }, /drills count \(want 20-72\) 73/],
+    ['85 drills', (u) => { u.drills.push(...fake(85 - u.drills.length, undefined, 'n')); }, /drills count \(want 20-84\) 85/],
     ['g out of range', (u) => { u.drills[0].g = 7; }, /drill g must be the index/],
     ['g not an integer', (u) => { u.drills[0].g = '1'; }, /drill g must be the index/],
     ['a section with 5 drills once the unit has grown', (u) => { u.drills.forEach((d, i) => { d.g = i < 17 ? i % 2 : 2; }); u.drills.push(...fake(1, 0, 'n')); }, /grammar section 2 .* has 5 drills, want at least 6/],

@@ -13,9 +13,16 @@
 const fs = require("node:fs"), path = require("node:path");
 const L = require("./lib.js");
 
+// The cast sheet. Its `spare` table (the spare names, `free`, with the one nationality and city each keeps through the level,
+// taken from each name's first use by `spareTable`; owner's decision (o), 2026-12-11) joins `people` for the check: a spare
+// name said to be from elsewhere is a clash.
 function loadCast(file) {
   const c = JSON.parse(fs.readFileSync(file, "utf8"));
   if (!c || typeof c.people !== "object") throw new Error(file + ": no people");
+  return withSpare(c);
+}
+function withSpare(c) {
+  Object.entries(c.spare || {}).forEach(([who, f]) => { if (!c.people[who]) Object.defineProperty(c.people, who, { value: Object.assign({ spare: true }, f.facts || {}), enumerable: false }); });
   return c;
 }
 
@@ -59,7 +66,8 @@ function numWord(w) {
 function prepare(cast) {
   if (cast._p) return cast._p;
   const people = cast.people, names = []; // [{ re, who }] longest alias first
-  for (const [who, p] of Object.entries(people)) for (const a of uniq([who].concat(p.aliases || []))) names.push({ a, who });
+  for (const who of Object.getOwnPropertyNames(people)) for (const a of uniq([who].concat(people[who].aliases || []))) names.push({ a, who });
+  if (false) for (const [who, p] of Object.entries(people)) for (const a of uniq([who].concat(p.aliases || []))) names.push({ a, who });
   names.sort((x, y) => y.a.length - x.a.length);
   const cities = (cast.cities || []).concat(cast.countries || []), citiesEn = cast.citiesEn || {};
   const relOf = (who) => { const out = {}; for (const [k, list] of Object.entries((people[who] || {}).relations || {})) { const g = REL[k] || REL_EN[k]; if (g) (out[g] = out[g] || new Set()); if (g) list.forEach((x) => out[g].add(x)); } return out; };
@@ -218,7 +226,7 @@ function unitTexts(u) {
 
 /* ------------------------------------------------------------ the check */
 const FIRST_IT = /\b(sono|abito|vivo|vengo|ho|faccio|lavoro|mi chiamo)\b/i;
-function checkSentence(P, s, lang, speaker, cast) {
+function checkSentence(P, s, lang, speaker, cast, collect) {
   const found = [], N = namesIn(P, s), isQ = /\?\s*$/.test(s);
   let subj = null;
   for (const c of clauses(s)) {
@@ -239,7 +247,7 @@ function checkSentence(P, s, lang, speaker, cast) {
     // first person in a dialogue line: the speaker (unless the clause names someone)
     if (!inC.length && speaker && P.people[speaker] && (lang === "it" ? FIRST_IT.test(c.t) && !/\b(?:è|ha|abita|vive|viene|lavora|fa)\b/.test(c.t) : /\b(I|I'm|my)\b/.test(c.t))) { if (isQ) continue; who = [speaker]; }
     if (!who) continue;
-    for (const w of uniq(who)) for (const x of facts) { const why = conflict(P, w, x); if (why) found.push({ person: w, rule: RULE[x.kind] + " (heuristic)", detail: why }); }
+    for (const w of uniq(who)) for (const x of facts) { if (collect) collect(w, x); const why = conflict(P, w, x); if (why) found.push({ person: w, rule: RULE[x.kind] + " (heuristic)", detail: why }); }
   }
   if (lang === "it") for (const m of s.matchAll(/\b(?:il|la|suo|sua)\s+(ragazz[oa]|fidanzat[oa]|marito|moglie)\s+di\s+(\p{Lu}[\p{L}]+)/gu)) { const y = (namesIn(P, m[2])[0] || {}).who; if (y && P.people[y] && P.people[y].partner === false && !/\bnon\b/.test(s)) found.push({ person: y, rule: "d: relation (" + m[1] + " di " + y + ") (heuristic)", detail: y + " has no " + m[1] + " in the story" }); }
   if (lang === "en") for (const m of s.matchAll(/(\p{Lu}[\p{L}]+)'s\s+(boyfriend|girlfriend|husband|wife|fiancée?)\b/gu)) { const y = (namesIn(P, m[1])[0] || {}).who; if (y && P.people[y] && P.people[y].partner === false && !NEG_EN.test(s)) found.push({ person: y, rule: "g/d: relation (" + y + "'s " + m[2] + ") (heuristic)", detail: y + " has no " + m[2] + " in the story" }); }
@@ -280,11 +288,31 @@ function castCheck(mod, cast, opts) {
   }
   return out;
 }
+// the spare names' facts from their first use, unit by unit in order: { name: { facts: { from, lives, nationality,
+// nationalityEn }, first: { kind: "a1-03 drills[4]" } } }. A name the sheet already lists among `people` is left out.
+const SPARE_KIND = { from: "from", lives: "lives", nat: "nationality", natEn: "nationalityEn" };
+function spareTable(mod, cast) {
+  const names = (cast.free || []).filter((n) => !Object.prototype.hasOwnProperty.call(cast.people, n));
+  const c2 = JSON.parse(JSON.stringify(Object.assign({}, cast, { spare: {} }))); names.forEach((n) => { c2.people[n] = {}; });
+  const P = prepare(c2), out = {};
+  for (const u of mod.units || []) for (const x of unitTexts(u)) {
+    const speaker0 = x.speaker && P.people[x.speaker] ? x.speaker : null;
+    for (const [lang, text] of [["it", x.it], ["en", x.en]]) {
+      if (!text) continue;
+      for (const s of L.sentencesOf(text)) checkSentence(P, s, lang, speaker0, c2, (w, f) => {
+        const k = SPARE_KIND[f.kind]; if (!k || names.indexOf(w) < 0) return;
+        const e = (out[w] = out[w] || { facts: {}, first: {} }); if (e.facts[k]) return;
+        e.facts[k] = [f.value]; e.first[k] = u.id + " " + x.path + ": " + s;
+      });
+    }
+  }
+  return out;
+}
 function castCandidatesByUnit(mod, cast, opts) {
   const by = {}; castCheck(mod, cast, opts).forEach((c) => { (by[c.unit] = by[c.unit] || []).push(c); });
   return by;
 }
-module.exports = { loadCast, castCheck, castCandidatesByUnit, _internals: { namesIn, factsIt, factsEn, clauses, numWord, relationsIn, conflict, unitTexts } };
+module.exports = { loadCast, withSpare, spareTable, castCheck, castCandidatesByUnit, _internals: { namesIn, factsIt, factsEn, clauses, numWord, relationsIn, conflict, unitTexts } };
 
 if (require.main === module) {
   const ROOT = path.join(__dirname, "..", "..");
