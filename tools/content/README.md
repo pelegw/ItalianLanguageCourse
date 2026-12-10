@@ -239,7 +239,7 @@ For each unit, in order (a unit's known words are the earlier units' staged text
     node tools/content/run.js core read-prepare a1-05 ...     # packets/read/{r1,r2}/core-a1-05.r1.md
       # r1 (Sonnet) and r2 (Opus) -> raw/read/{r1,r2}/core-a1-05.r1.json
     node tools/content/run.js core read-import a1-05 ...      # -> core/a1-05.state.json (accepted, still needed)
-    # still needed? core prepare/import/read-prepare/read-import a1-05 --round 2 (asks only for what is missing: what
+    # still needed? core prepare/import/read-prepare/read-import a1-05 --round 2, 3, ... (asks only for what is missing: what
     # is through the gate of a round not read yet counts as there, and the packet quotes it so it is not repeated)
     # words reported as unknown and accepted by the orchestrator: allow/a1-05.json {"words": [...], "why": "..."}
     node tools/content/run.js core merge a1-05 ...            # into content/next/a1.js, reloaded and compared
@@ -281,11 +281,32 @@ What each gate does:
   progression, a "must not" line, or after "not", "no", "without"; not the old wording of an edit), function words with
   their elided forms (dell', nell', un', and quest', com', dov' as their full words), the cast's names, Le basi words from
   the unit that links them, c'è / ci sono from a1-04, numerals also cut short (trentun).
+- **What has English** (one rule per shape, in the writer's packet under "Texts: what has English", checked at import,
+  and shown to readers part by part): a dialogue's or transaction's title has none (the setting is English), each line
+  and useful phrase its own; a reading's or monologue's title has none, `en` translates the text paragraph for paragraph
+  (as many paragraphs); a table, card, ticket, notice, sign, signs, ad, poster or steps has `en` with one line per line
+  shown (title first; a table's column names, then rows with ` | `; a card's rows as `label: value`); a form's `en` is the
+  English of its source (its printed labels have none); a map's `en` describes it (no translation) and each route has
+  its own English (the title, streets and places have none); models and the role-play's opening line have none. The
+  reader packet shows each Italian part beside its own English and marks the parts with none "(no English by design)".
 - **core read-import**: both readers must judge every line (`natural` / `unnatural` / `wrong`) and translation
   (`faithful` / `not`); each packet has three plants (a sentence with another's English, a wrong sentence and a wrong
-  rule from `traps/read-a1.json`), and a reader who passes one is refused. Anything not natural and faithful for either
-  reader is faulted: a list item is dropped, a text is dropped whole and the other candidate is used (A before B),
-  both faulted puts it on the next round's list, as does a faulted grammar body (rewrite) or model.
+  rule from `traps/read-a1.json`), and a reader who passes one is refused. An Italian fault (a line not natural, a rule
+  wrong) drops the piece: a list item is dropped, a text is dropped whole and the other candidate is used (A before B),
+  every candidate faulted puts it on the next round's list (two new candidates, with the readers' notes on the earlier
+  ones quoted), as does a faulted grammar body (rewrite; the faulted bodies and notes are quoted) or model. A text or
+  list item (vocabulary example, grammar example, phrase) whose Italian both readers accept and whose English one
+  faults is held (`english` in the state), not dropped: the next round lists it under "English only", the writer sends
+  back the piece with only the English changed (`english: [{ id, piece }]`), the gate refuses any change to the Italian
+  or the shape, and both readers read it again. A fault on an item's one English text whose notes all name a part that
+  has no English by design (title, heading, labels, routes, directions) holds it "to be re-read": the next round carries
+  it to the readers unchanged (no writer reply needed for that), once. read-import rebuilds the state from every round
+  read so far, in order, so importing a round again gives the same state. There is no limit on rounds; `status` shows
+  the rounds used and read, and how many pieces are held for their English.
+- **merges** (`core merge`, `practice merge`, `exam merge`) take `<flow>/.merge.lock` (created exclusively, removed on
+  exit; older than two minutes it is stale and taken over by one process only) around the whole read-modify-write of
+  the staged file, which they read again inside the lock; a merge waits for a held lock (`NEXT_LOCK_WAIT_MS`, default
+  150 s) and then stops. Units are merged in any order; the file keeps them sorted by id.
 - **practice import**: drills through the gate of the other levels (lib.js `gate`, this level's known words: options,
   English hints, near copies, reasons); true or false needs its proof (a line index, or 3+ words of the text);
   questions need verbatim evidence and a reason per wrong option, in Italian with `en` where the unit has `qlang: "it"`;
