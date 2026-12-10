@@ -118,6 +118,11 @@
     document.documentElement.style.setProperty("--note-h", box.firstChild.offsetHeight + 16 + "px");
   }
 
+  // An old result (before v: 2, see examView) is never shown as passed.
+  const examNew = (r) => !!(r && r.v === 2);
+  const examLabel = (r) => (!r ? t("Mock exam") : !examNew(r) || !r.pass ? t("Retake the mock exam")
+    : r.un && Object.keys(r.un).length ? t("Mock exam passed ({n} of {m} sections marked)", { n: Object.keys(r.s).length, m: 5 }) : t("Mock exam passed"));
+
   /* ---------- home: the whole course ---------- */
   function home() {
     const hour = new Date().getHours();
@@ -145,7 +150,7 @@
             h("div.level-info", h("h2.it", m.title), h("p", { dir: "auto" }, I.levelBlurb(Lv)),
               h("div.meter", { role: "img", "aria-label": t("{d} of {n} weeks done", { d: p.done, n: p.total }) }, h("i", { style: "width:" + (p.total ? (p.done / p.total) * 100 : 0) + "%" })),
               h("small.muted", t("{d} of {n} weeks done", { d: p.done, n: p.total }) + " · " + t("about {n} weeks at 2-3 sessions a week", { n: p.total + 1 }))),
-            link("esame-" + Lv.toLowerCase(), ".btn.ghost", test ? (test.pass ? t("Mock exam passed") : t("Retake the mock exam")) : t("Mock exam"))),
+            link("esame-" + Lv.toLowerCase(), ".btn.ghost", examLabel(test))),
           h("ol.units", m.units.map((raw) => {
             const u = I.loc(raw), pct = unitPct(u), done = Store.isDone(u.id);
             return h("li", link(u.id, ".unit" + (done ? ".done" : pct ? ".going" : "") + (u.id === nu.id ? ".current" : ""),
@@ -265,50 +270,79 @@
   }
 
   /* ---------- mock exam: the five CILS sections ---------- */
+  // A result is saved as { v: 2, t, max, s: { section: mark out of max }, un: { section: why not marked }, pass, u }.
+  // un[k] is { by: "self", label } (the learner rated themselves), { by: "skip" } (left without a mark: no tutor, no
+  // microphone, or skipped) or { by: "none" } (nothing at this level to mark). An unmarked section takes no part in the
+  // pass rule. A result without v: 2 was saved before (every section out of 20, and an unmarked writing or speaking
+  // section counted as 12, a pass): it is shown as it was, out of 20, marked as old, and never counts as passed.
   function examView(Lv) {
-    const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv];
+    const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv], sc = I.examScale(Lv);
     /* i18n:start */
     const SECT = [["a", "Ascolto", "Listening"], ["l", "Comprensione della lettura", "Reading"], ["s", "Analisi delle strutture", "Grammar and vocabulary"], ["w", "Produzione scritta", "Writing"], ["o", "Produzione orale", "Speaking"]];
     /* i18n:end */
-    const scores = {}, used = {}, was = prev && prev.u && typeof prev.u === "object" ? prev.u : {};
+    const scores = {}, un = {}, used = {}, was = prev && prev.u && typeof prev.u === "object" ? prev.u : {};
     // two units for listening or reading, not those of the last attempt
     const fresh = (list, k) => { const avoid = Array.isArray(was[k]) ? was[k] : [], left = list.filter((u) => avoid.indexOf(u.id) < 0), got = pick(left.length >= 2 ? left : list, 2); used[k] = got.map((u) => u.id); return got; };
     let inner = null; // the running section's round; the exam itself is what counts as in progress, so a switch cannot discard earlier scores
     const exam = { get busy() { return true; }, stop() { inner && inner.stop(); } };
-    const table = (sc) => h("table.gt.exam-table", SECT.filter(([k]) => sc[k] != null).map(([k, it, en]) => h("tr" + (sc[k] >= 11 ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", sc[k] + " / 20"))));
+    const unNote = (x) => (x.by === "self" ? t("not marked · your own rating: {x}", { x: t(x.label) }) : t("not marked"));
+    const unList = (u) => SECT.filter(([k]) => u[k]).map(([, , en]) => t(en)).join(", ");
+    // r: a saved or new result. An old one (out of 20, before v: 2) is drawn on its own scale.
+    const table = (r) => {
+      const max = examNew(r) ? r.max : 20, pass = examNew(r) ? (r.max === 12 ? 7 : 11) : 11, s = r.s || {}, u = (examNew(r) && r.un) || {};
+      const marked = SECT.filter(([k]) => s[k] != null), sum = marked.reduce((a, [k]) => a + s[k], 0);
+      return h("table.gt.exam-table",
+        SECT.filter(([k]) => s[k] != null || u[k]).map(([k, it, en]) => s[k] != null
+          ? h("tr" + (s[k] >= pass ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", s[k] + " / " + max))
+          : h("tr.nm", h("td.it", it), h("td", t(en)), h("td.num", { dir: "auto" }, unNote(u[k])))),
+        examNew(r) && marked.length ? h("tr.total", h("td.it", "Totale"), h("td", marked.length < SECT.length ? t("{n} of {m} sections marked", { n: marked.length, m: SECT.length }) : ""), h("td.num", sum + " / " + max * marked.length)) : null);
+    };
     function stage(i) {
       if (i >= SECT.length) return finish();
       live = exam;
       const [k, it, en] = SECT[i];
-      const next = (score) => { if (score != null) scores[k] = score; stage(i + 1); };
+      // next(mark): a mark out of sc.max; next(null, why): the section is not marked
+      const next = (mark, why) => { if (mark != null) { scores[k] = mark; delete un[k]; } else { un[k] = why || { by: "skip" }; delete scores[k]; } stage(i + 1); };
+      // A quiz section: right answers out of those scored, on the level's scale (Math.round: to the nearest mark).
       // exam: "Why?" is not given the reading or transcript, which could help with the section's other questions
-      const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
+      const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => (r.total ? next(Math.round((r.right / r.total) * sc.max)) : next(null, { by: "none" })) }); };
       const start = () => {
         if (k === "a") quiz(fresh(units, "a").flatMap((u) => I.Rounds.listening(u, { free: true })));
         else if (k === "l") quiz(fresh(units.filter((u) => u.reading), "l").flatMap((u) => I.Rounds.reading(u, { free: true })));
         else if (k === "s") quiz(I.shuffle(pick(units.flatMap((u) => u.drills.map((d) => I.Q.drill(u, d))), 16).concat(pick(units, 4).map((u) => I.Q.vocab(u, pick(u.vocab, 1)[0], "en-it")))));
         else {
           const pool = units.filter((u) => (k === "w" ? u.writing : u.speaking)), u = pick(pool, 1)[0], th = h("div"), done = h("div");
+          // Until the tutor marks the answer, the section can be left unmarked; a self-rating is kept but is not a mark.
+          const skip = () => h("div.row.after", h("button.btn.ghost", { type: "button", onclick: () => next(null, { by: "skip" }) }, t("Leave this section unmarked"), icon("next")));
           clear(host).append(th, done);
-          I.productionTask(th, k === "w" ? "write" : "speak", u, k === "w" ? u.writing : u.speaking, (score) => clear(done).append(h("div.row.after", h("button.btn.primary", { type: "button", onclick: () => next(score == null ? 12 : score) }, t("Next section"), icon("next")))));
+          I.productionTask(th, k === "w" ? "write" : "speak", u, k === "w" ? u.writing : u.speaking, (mark, how) => clear(done).append(how && how.by === "tutor"
+            ? h("div.row.after", h("button.btn.primary", { type: "button", onclick: () => next(mark) }, t("Next section"), icon("next")))
+            : h("div.row.after", h("p.muted", { dir: "auto" }, t("Your own rating is not a mark: this section will be shown as not marked.")), h("button.btn.primary", { type: "button", onclick: () => next(null, how) }, t("Next section"), icon("next")))), { exam: true });
+          done.append(skip());
         }
       };
       const missing = (k === "l" && !units.some((u) => u.reading)) || (k === "w" && !units.some((u) => u.writing)) || (k === "o" && !units.some((u) => u.speaking));
-      if (missing) return stage(i + 1);
+      if (missing) { un[k] = { by: "none" }; return stage(i + 1); }
       clear(host).append(h("div.intro", h("div.eyebrow", t("Section {n} of 5", { n: i + 1 })), h("h2.it", it), h("p.lead", t(en)),
         h("button.btn.primary.big", { type: "button", onclick: start }, t("Start section"), icon("next"))));
     }
     function finish() {
       live = null;
-      const pass = Object.values(scores).every((s) => s >= 11);
-      Store.s.tests[Lv] = { t: Date.now(), s: scores, pass, u: used }; Store.addXP(100);
-      clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? "Esame superato!" : "Non ancora."), table(scores),
-        h("p.muted", { dir: "auto" }, pass ? t("You reached the pass mark in every section. You are ready for the next level.") : t("In CILS you need 11 out of 20 in every section. Rework the sections below 11, then retake the exam: the questions change each time.")),
+      const marked = Object.keys(scores), some = Object.keys(un).length > 0;
+      const pass = marked.length > 0 && marked.every((k) => scores[k] >= sc.pass);
+      const r = Store.s.tests[Lv] = { v: 2, t: Date.now(), max: sc.max, s: scores, un, pass, u: used }; Store.addXP(100);
+      clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? (some ? "Superate le parti valutate." : "Esame superato!") : "Non ancora."), table(r),
+        some ? h("p.note", { dir: "auto" }, (pass ? t("Passed on the marked sections only. Not marked: {list}.", { list: unList(un) }) : t("Not passed, on the marked sections only. Not marked: {list}.", { list: unList(un) }))) : null,
+        h("p.muted", { dir: "auto" }, pass ? (some ? t("You reached the pass mark in every section that was marked. In the real exam every section is marked, so sit the others with the tutor when you can.") : t("You reached the pass mark in every section. You are ready for the next level."))
+          : t("In CILS at this level you need {p} out of {m} in every section. Rework the sections below {p}, then retake the exam: the questions change each time.", { p: sc.pass, m: sc.max })),
         h("div.row.center", link("path", ".btn.primary", t("Back to the course")))));
     }
     clear(host).append(h("div.intro",
-      h("p.lead", { dir: "auto" }, t("A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes. You pass with 11 out of 20 in every section.")),
-      prev ? h("div", h("div.eyebrow", t("Your last result") + " · " + new Date(prev.t).toLocaleDateString()), table(prev.s)) : null,
+      h("p.lead", { dir: "auto" }, t("A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes.") + " " +
+        t("At this level each section is out of {m} and you pass with {p} or more in every section (so at least {n} out of {t} in all).", { m: sc.max, p: sc.pass, n: sc.pass * 5, t: sc.max * 5 })),
+      h("p.muted", { dir: "auto" }, t("The tutor marks writing and speaking. Without it, a section you rate yourself or leave is shown as not marked, and the result is decided on the marked sections only.")),
+      prev ? h("div", h("div.eyebrow", t("Your last result") + " · " + new Date(prev.t).toLocaleDateString()), table(prev),
+        examNew(prev) ? null : h("p.note.old-result", { dir: "auto" }, t("This result was saved before the exam used the CILS scale for each level, when a writing or speaking section could count as passed without a mark. It no longer counts: retake the exam."))) : null,
       Store.levelProgress(Lv).done < I.levels[Lv].units.length ? h("p.note", { dir: "auto" }, t("You have not finished every week of this level yet. You can still sit the exam to see where you stand.")) : null,
       h("button.btn.primary.big", { type: "button", onclick: () => stage(0) }, t("Start the exam"), icon("next"))));
     return h("div.block-page", link("path", ".back", icon("back"), t("Course")),

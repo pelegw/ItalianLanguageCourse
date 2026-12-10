@@ -175,7 +175,7 @@ html.has-note body { padding-bottom: var(--note-h, 64px); } html.has-note #toast
 .table-wrap { overflow-x: auto; max-width: 100%; }
 .gt { border-collapse: collapse; } .gt td { padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); vertical-align: middle; } .gt td.it { font-size: 1.2rem; font-weight: 600; } .gt td.key { white-space: nowrap; } .gt td.num { font-variant-numeric: tabular-nums; font-weight: 700; text-align: end; }
 .gt .ex { display: flex; flex-wrap: wrap; gap: 6px; } .tsay .say { min-width: 30px; height: 30px; }
-.exam-table tr.ok .num { color: var(--good); } .exam-table tr.ko .num { color: var(--bad); }
+.exam-table tr.ok .num { color: var(--good); } .exam-table tr.ko .num { color: var(--bad); } .exam-table tr.nm .num { color: var(--muted); font-size: .9em; } .exam-table tr.total td { font-weight: 700; }
 .examples { display: flex; flex-direction: column; gap: 8px; } .examples li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; } .examples .it { font-size: 1.2rem; } .examples small { flex-basis: 100%; color: var(--muted); }
 
 /* dialogue and reading */

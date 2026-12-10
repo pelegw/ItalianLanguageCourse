@@ -52,10 +52,27 @@
     show();
   }
 
+  /* ---------- the mock exam's scale ---------- */
+  // CILS: at A1 and A2 each of the five sections is out of 12 and passed at 7 (60 in all); at B1 and B2 out of 20,
+  // passed at 11 (100 in all).
+  const examScale = (L) => (L === "A1" || L === "A2" ? { max: 12, pass: 7 } : { max: 20, pass: 11 });
+  // The tutor marks out of 20 at every level (the server checks 0-20); this puts that mark on the level's scale.
+  // Math.round(s * 12 / 20) rounds to the nearest, halves up: 10 -> 6.0 -> 6 and 11 -> 6.6 -> 7, and since it never
+  // decreases, every mark of 11 or more out of 20 becomes 7 or more out of 12 (a pass) and every mark of 10 or less
+  // becomes 6 or less (a fail).
+  const fromTwenty = (L, s) => Math.round((s * examScale(L).max) / 20);
+
+  /* i18n:start */
+  const SELF = ["Far off", "Partly", "Close", "As good"]; // self-rating buttons, worst to best
+  /* i18n:end */
+
   /* ---------- writing and speaking tasks (exam skills) ---------- */
-  // kind "write" | "speak". task = unit.writing | unit.speaking. onDone(score 0-20 | null)
-  function productionTask(host, kind, unit, task, onDone) {
-    const L = I.levelOf(unit), speak = kind === "speak";
+  // kind "write" | "speak". task = unit.writing | unit.speaking.
+  // onDone(mark, how): mark is the tutor's mark on the level's scale (examScale), how = { by: "tutor" }; after a
+  // self-rating mark is null and how = { by: "self", label } (label: the English key of the button, e.g. "Partly").
+  // A self-rating is the learner's own and is never a mark.
+  function productionTask(host, kind, unit, task, onDone, opts) {
+    const L = I.levelOf(unit), speak = kind === "speak", sc = examScale(L);
     const box = h("textarea.answer.it", { id: kind + "-answer", rows: speak ? 5 : 8, lang: "it", spellcheck: false, placeholder: speak ? (Speech.canListen() ? t("Press Speak and talk. Your words appear here.") : t("Say it aloud. You can also type what you said to get feedback.")) : t("Write your answer in Italian") });
     const counter = h("span.muted"), out = h("div.feedback"), model = h("div.model", { hidden: true });
     const upd = () => { counter.textContent = t("{n} words", { n: wc(box.value) }) + (task.words ? " · " + t("target {a}-{b}", { a: task.words[0], b: task.words[1] }) : ""); };
@@ -70,9 +87,10 @@
     }, () => { box.placeholder = t("Say it aloud. You can also type what you said to get feedback."); }, box) : null;
     add(model, h("div.eyebrow", t("Model answer")), h("p.it", task.model), sayBtn(task.model, { label: t("Listen") }));
     let finished = false;
-    const finish = (score) => { if (!finished) { finished = true; Store.addXP(25); } onDone && onDone(score); };
+    const finish = (mark, how) => { if (!finished) { finished = true; Store.addXP(25); } onDone && onDone(mark, how); };
     const self = h("div.selfrate", { hidden: true }, h("span.muted", t("Compare your answer with the model. How close were you?")),
-      h("div.row.wrap", [[t("Far off"), 8], [t("Partly"), 12], [t("Close"), 16], [t("As good"), 20]].map(([label, s]) => h("button.btn.ghost", { type: "button", onclick: () => { self.hidden = true; finish(s); } }, label))));
+      opts && opts.exam ? h("small.muted", { dir: "auto" }, t("This is your own rating: it is shown with your result, but it is not a mark and does not count towards passing.")) : null,
+      h("div.row.wrap", SELF.map((label) => h("button.btn.ghost", { type: "button", onclick: () => { self.hidden = true; finish(null, { by: "self", label }); } }, t(label)))));
     const showModel = h("button.btn.ghost", { type: "button", onclick: () => { model.hidden = false; showModel.hidden = true; if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
     const ask = h("button.btn.primary", { type: "button", onclick: async () => {
       if (wc(box.value) < 3) { I.toast(t("Write or say a few words first.")); return; }
@@ -90,13 +108,13 @@
         // A reply without a usable mark is not read at all (a guessed 0 or a clamped 25 would count in the mock exam).
         const raw = r && (typeof r.score === "number" || (typeof r.score === "string" && /^\s*\d+(\.\d+)?\s*$/.test(r.score))) ? Number(r.score) : NaN;
         if (!(raw >= 0 && raw <= 20) || typeof r.corrected !== "string" || (r.fixes != null && !Array.isArray(r.fixes))) throw { code: "invalid_json" };
-        const score = Math.round(raw);
+        const mark = fromTwenty(L, Math.round(raw)), ok = mark >= sc.pass;
         out.dataset.scored = "1"; self.hidden = true;
-        clear(out).append(h("div.fb-score" + (score >= 11 ? ".good" : ".bad"), h("span.it", String(score)), h("small", " / 20"), h("span.muted", score >= 11 ? " · " + t("exam pass mark is 11") : " · " + t("below the exam pass mark of 11"))),
+        clear(out).append(h("div.fb-score" + (ok ? ".good" : ".bad"), h("span.it", String(mark)), h("small", " / " + sc.max), h("span.muted", " · " + (ok ? t("exam pass mark is {n}", { n: sc.pass }) : t("below the exam pass mark of {n}", { n: sc.pass })))),
           h("p", { dir: "auto" }, String((r && r.strengths) || "")),
           h("div.eyebrow", t("Your answer, corrected")), h("p.it", String((r && r.corrected) || "")), r && r.corrected ? sayBtn(String(r.corrected), { label: t("Listen"), tutor: true }) : null,
           Array.isArray(r && r.fixes) && r.fixes.length ? h("ul.fixes", r.fixes.slice(0, 4).map((f) => h("li", { dir: "auto" }, String(f)))) : null);
-        finish(score);
+        finish(mark, { by: "tutor" });
       } catch (e) { if (e.code === "cancelled") return; clear(out).append(h("p.bad-text", AI.say(e.code))); }
       ask.disabled = false;
     } }, t("Get feedback from the tutor"));
@@ -239,5 +257,5 @@
     } catch (e) { if (e.code !== "cancelled") clear(host).append(h("p.bad-text", AI.say(e.code))); }
   }
 
-  Object.assign(I, { dialoguePlayer, review, productionTask, chat, ask, story, toggle });
+  Object.assign(I, { examScale, fromTwenty, dialoguePlayer, review, productionTask, chat, ask, story, toggle });
 })();

@@ -63,7 +63,7 @@ const { chromium } = require('playwright');
   await p.goto(base + '#a1-01-wr'); await p.waitForSelector('#write-answer');
   await p.fill('#write-answer', 'Ieri sono andato al mare.'); await p.click('.task button:has-text("Get feedback from the tutor")');
   await p.waitForSelector('.fb-score');
-  ok((await p.textContent('.fb-score')).includes('14') && /Correct only real mistakes/.test((await last()).prompt), 'feedback: the mark is shown, from the prompt that corrects only real mistakes');
+  ok(/^\s*8\s*\/ 12/.test(await p.textContent('.fb-score')) && /Correct only real mistakes/.test((await last()).prompt), 'feedback: the mark is shown (14 of 20 is 8 of 12 at A1), from the prompt that corrects only real mistakes');
   ok(await p.$eval('.fb-score', (x) => x.closest('.task').textContent.indexOf('Your answer, corrected') > -1), 'feedback: the corrected answer is shown');
   // a reply whose mark is not a number from 0 to 20 is not read (nothing is marked)
   for (const [fb, what] of [[{ score: 25 }, '25'], [{ score: 'tanto' }, 'text'], [{ score: undefined }, 'missing'], [{ score: -2 }, '-2']]) {

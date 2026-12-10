@@ -70,7 +70,12 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 ## Course structure
 One unit = one week = three sessions of short blocks (keys in `BLOCKS` in `js/app.js`): Learn (w, g, p1),
 Listen and speak (d, dt, sh, p2), Exam skills (r, wr, or, c, q). A week is complete at 70%+ in `q`.
-Each level ends with a mock exam in the five CILS sections; pass = 11/20 in every section.
+Each level ends with a mock exam in the five CILS sections (`examView` in `js/app.js`, scale in `I.examScale` in
+`js/tasks.js`): at A1 and A2 each section is out of 12 and passed at 7 (60 in all), at B1 and B2 out of 20 and passed
+at 11; every marked section must pass. The tutor marks writing and speaking out of 20 and the browser converts
+(`I.fromTwenty`: 11 → 7, 10 → 6). A writing or speaking section without a tutor mark (rated by the learner, left,
+or no tutor) is shown as not marked, takes no part in the pass rule, and the result says so. Results saved before
+this rule (no `v: 2`) are shown out of 20 as old and never count as passed.
 Beside the units, "Le basi" (js/basics.js) has four topics of short steps (numbers, days, months and dates, the time);
 a step passes at 80% on the first try, a topic is mastered when all its steps pass, and nothing in it changes a week's
 completion or the weekly check.

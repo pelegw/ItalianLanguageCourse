@@ -953,7 +953,7 @@ function client(ua) {
   ok(!/check yourself against the model answer/.test(await p.textContent('.task')), 'the writing task does not say the tutor is missing');
   await p.fill('#write-answer', 'Ieri sono andato al mare con la mia amica.'); await p.click('.task button:has-text("Get feedback from the tutor")');
   await p.waitForSelector('.fb-score');
-  ok((await p.textContent('.fb-score')).includes('14') && (await p.$$('ul.fixes li')).length === 1, 'feedback: the mark and one fix are shown');
+  ok(/^\s*8\s*\/ 12/.test(await p.textContent('.fb-score')) && (await p.$$('ul.fixes li')).length === 1, 'feedback: the mark (14 of 20, 8 of 12 at A1) and one fix are shown');
   // explain: "Why?" after a wrong answer to a comprehension question, with the passage and level in the prompt
   await p.evaluate(() => { const host = document.createElement('div'); host.id = 'why-test'; document.querySelector('main').append(host);
     ITALIANO.run(host, [ITALIANO.Q.comp({ q: 'Dove va Marta il sabato?', options: ['Al mercato', 'A scuola', 'Al cinema'], a: 0 }, { kind: 'text', title: 'Il sabato', text: 'Il sabato Marta va al mercato.' }, { level: 'A2' })], {}); });
