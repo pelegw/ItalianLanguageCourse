@@ -6,7 +6,7 @@ const warn = (m) => console.log("  ! " + m); // reported, not a failure
 const FULL = process.argv.includes("--full");
 const wc = (t) => t.trim().split(/\s+/).length;
 // the same comparison as ITALIANO.norm in js/core.js: case, punctuation and spacing do not make two sentences different
-const norm = (s) => String(s || "").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()\[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
+const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()\[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
 // Units that have had drills added since the course was first written (it had at most 22 per unit): only these must have
 // FLOOR tagged drills per grammar section, so tagging the existing drills can land before the new ones (tools/content/README.md).
 // The target is 12 per section; a narrow one-rule section may honestly stop short of it, but not under FLOOR.
@@ -32,6 +32,10 @@ function checkFormats(u, p) {
     else u.tasks.forEach((k, i) => {
       const q = (m) => p("task " + i + " (" + (k && k.t) + "): " + m);
       if (!k || typeof k !== "object") return p("task " + i + " is not an object");
+      // only the keys its kind has (a misspelt key would be ignored by the app without a word)
+      const KEYS = { match: ["t", "kind", "pairs"], sort: ["t", "ask", "bins", "binsIt", "items"], passage: ["t", "title", "text", "gaps", "en"], transform: ["t", "how", "from", "a", "also", "en"] }[k.t];
+      if (KEYS) Object.keys(k).forEach((key) => { if (!KEYS.includes(key)) q("unknown key \"" + key + "\""); });
+      if (u.tasks.slice(0, i).some((o) => JSON.stringify(o) === JSON.stringify(k))) q("the same task twice");
       if (k.t === "match") {
         if (!MATCH.includes(k.kind)) q("kind must be one of " + MATCH.join(", "));
         if (!Array.isArray(k.pairs) || k.pairs.length < 4 || k.pairs.length > 6 || !k.pairs.every((x) => Array.isArray(x) && x.length === 2 && x.every(isS))) return q("pairs must be 4-6 pairs of two texts");
@@ -50,7 +54,10 @@ function checkFormats(u, p) {
         if (!isS(k.text) || !isS(k.en)) return q("text and en (its English translation) are required");
         if (k.title !== undefined && !isS(k.title)) q("title must be a text");
         const n = (k.text.match(/___/g) || []).length;
-        if (!Array.isArray(k.gaps) || k.gaps.length < 4 || k.gaps.length > 10) return q("gaps must be 4-10");
+        // a gap is exactly three underscores: "__" or "____" would be shown as text, or split wrongly
+        if ((k.text.match(/_+/g) || []).some((x) => x !== "___")) q("a gap marker must be exactly three underscores (___)");
+        // 4-6 gaps: a text is one task in a round; it scores each gap but earns XP as at most three answers
+        if (!Array.isArray(k.gaps) || k.gaps.length < 4 || k.gaps.length > 6) return q("gaps must be 4-6");
         if (n !== k.gaps.length) q("the text has " + n + " gaps (___) and gaps lists " + k.gaps.length);
         k.gaps.forEach((g, j) => {
           if (!g || !isS(g.a)) return q("gap " + j + " has no answer");
@@ -77,7 +84,7 @@ function checkFormats(u, p) {
     if (!Array.isArray(list) || list.length < 4 || list.length > 8) return p(where + " tf must have 4-8 statements");
     list.forEach((x, i) => {
       if (!Array.isArray(x) || x.length !== 4 || !isS(x[0]) || typeof x[1] !== "boolean" || !isS(x[2])) return p(where + " tf " + i + " must be [Italian statement, true/false, English, proof]");
-      if (!proof(x[3])) p(where + " tf " + i + ": the proof " + JSON.stringify(x[3]) + " is not " + (where === "dialogue" ? "a line index" : "words of the text"));
+      if (!proof(x[3])) p(where + " tf " + i + ": the proof " + JSON.stringify(x[3]) + " is not " + (where === "dialogue" ? "a line index" : "three or more words of the text"));
     });
     const yes = list.filter((x) => x && x[1] === true).length;
     if (!yes || yes === list.length) p(where + " tf needs both true and false statements");
@@ -85,7 +92,8 @@ function checkFormats(u, p) {
     if (!distinct(list.filter(Array.isArray).map((x) => String(x[0])))) p(where + " tf: a statement twice");
   };
   tf(d.tf, "dialogue", (x) => Number.isInteger(x) && x >= 0 && x < (d.lines || []).length);
-  tf(rd.tf, "reading", (x) => isS(x) && isS(rd.text) && rd.text.includes(x));
+  // a reading's proof: at least three words quoted exactly (one word proves nothing)
+  tf(rd.tf, "reading", (x) => isS(x) && isS(rd.text) && rd.text.includes(x) && wc(x) >= 3);
   // order: runs [from, to] (inclusive) of 4-6 lines or sentences, not overlapping, at most 8
   const order = (list, where, n, items) => {
     if (list === undefined) return;
@@ -100,7 +108,140 @@ function checkFormats(u, p) {
   order(d.order, "dialogue", (d.lines || []).length, (d.lines || []).map((l) => String(l[1])));
   if (rd.order !== undefined) { const S = textSentences(rd.text || ""); order(rd.order, "reading", S.length, S); }
 }
-if (require.main !== module) { module.exports = { checkFormats, textSentences }; return; }
+// In pratica (tools/SCHEMA.md): `qlang`, `cast` on the dialogue and the transaction, `beyond` on a grammar section,
+// `pratica` (the transaction), `realia` (everyday texts), `listen` (monologues). p(message) reports a problem.
+// Exported for tests/formats.test.js. Also the level's `exam` (checkExam).
+const REALIA = { form: "form", table: "grid", card: "rows", ticket: "rows", notice: "text", sign: "text", ad: "text", steps: "text", poster: "text" };
+const LISTEN = ["announcement", "machine", "voicemail", "forecast", "message", "guide", "radio"];
+const realiaText = (x) => [x.title].concat(x.head || [], (x.rows || []).map((r) => (Array.isArray(r) ? r.join(" ") : "")), x.lines || [], (x.fields || []).map((f) => (Array.isArray(f) ? f[0] + (f[1] != null ? ": " + f[1] : "") : "")), x.source ? [x.source] : []).filter(Boolean).join("\n");
+function checkPractice(u, p) {
+  const isS = (x) => typeof x === "string" && x.trim().length > 0, d = u.dialogue || {}, it = u.qlang === "it";
+  const distinct = (list) => new Set(list.map(norm)).size === list.length;
+  const only = (o, keys, where) => Object.keys(o).forEach((k) => { if (!keys.includes(k)) p(where + ": unknown key \"" + k + "\""); });
+  if (u.qlang !== undefined && u.qlang !== "it") p("qlang must be \"it\" or absent");
+  (u.grammar || []).forEach((g) => { if (g.beyond !== undefined && g.beyond !== true) p("grammar beyond must be true or absent: " + g.h); });
+  if ((u.grammar || []).length && (u.grammar || []).every((g) => g.beyond)) p("every grammar section is beyond: the mock exam would have nothing of this unit");
+  // questions: 3 options and a; in a unit with qlang "it" Italian with `en` (the gloss), otherwise no `en`
+  const questions = (list, where, min, max) => {
+    if (list === undefined) return;
+    if (!Array.isArray(list) || list.length < min || list.length > max) return p(where + " questions must be " + min + "-" + max);
+    list.forEach((q, i) => {
+      if (!q || !isS(q.q) || !Array.isArray(q.options) || q.options.length !== 3 || !q.options.every(isS) || !distinct(q.options) || !(Number.isInteger(q.a) && q.a >= 0 && q.a < 3)) return p(where + " question " + i + " must be { q, options: 3 different, a }");
+      if (it && !isS(q.en)) p(where + " question " + i + ": a unit with qlang \"it\" gives each question its English (en)");
+      if (!it && q.en !== undefined) p(where + " question " + i + ": en is only for a unit with qlang \"it\"");
+    });
+  };
+  questions(d.questions, "dialogue", 0, 99);
+  if (u.reading) questions(u.reading.questions, "reading", 0, 99);
+  // tf: [Italian statement, true/false, English, proof]; 4-8, 30-70% true
+  const tf = (list, where, proof, what) => {
+    if (list === undefined) return;
+    if (!Array.isArray(list) || list.length < 4 || list.length > 8) return p(where + " tf must have 4-8 statements");
+    list.forEach((x, i) => {
+      if (!Array.isArray(x) || x.length !== 4 || !isS(x[0]) || typeof x[1] !== "boolean" || !isS(x[2])) return p(where + " tf " + i + " must be [Italian statement, true/false, English, proof]");
+      if (!proof(x[3])) p(where + " tf " + i + ": the proof " + JSON.stringify(x[3]) + " is not " + what);
+    });
+    const yes = list.filter((x) => x && x[1] === true).length;
+    if (!yes || yes === list.length) p(where + " tf needs both true and false statements");
+    else if (yes / list.length < 0.3 || yes / list.length > 0.7) p(where + " tf: " + yes + " of " + list.length + " true, want 30-70%");
+    if (!distinct(list.filter(Array.isArray).map((x) => String(x[0])))) p(where + " tf: a statement twice");
+  };
+  const castOk = (c, names, where) => {
+    if (c === undefined) return;
+    if (!c || typeof c !== "object" || Array.isArray(c)) return p(where + " cast must be { speaker: \"m\" | \"f\" }");
+    Object.keys(c).forEach((k) => { if (c[k] !== "m" && c[k] !== "f") p(where + " cast: the voice of " + k + " must be \"m\" or \"f\""); if (!names.includes(k)) p(where + " cast names " + k + ", who does not speak"); });
+    names.forEach((n) => { if (!c[n]) p(where + " cast: no voice for " + n); });
+  };
+  castOk(d.cast, [...new Set((d.lines || []).map((l) => l[0]))], "dialogue");
+  const pr = u.pratica;
+  if (pr !== undefined) {
+    const w = "pratica";
+    if (!pr || typeof pr !== "object") return p("pratica must be an object");
+    only(pr, ["title", "setting", "cast", "learner", "lines", "phrases", "tf", "order"], w);
+    if (!isS(pr.title) || !isS(pr.setting)) p(w + ": title (Italian) and setting (English) are required");
+    const L = Array.isArray(pr.lines) ? pr.lines : [];
+    if (!Array.isArray(pr.lines) || L.length < 6 || L.length > 10 || !L.every((l) => Array.isArray(l) && l.length === 3 && l.every(isS))) p(w + ": lines must be 6-10 of [speaker, Italian, English]");
+    const names = [...new Set(L.map((l) => l[0]))];
+    if (names.length !== 2) p(w + ": exactly two speakers, not " + names.join(", "));
+    if (!names.includes(pr.learner)) p(w + ": learner must be one of the two speakers (the part the learner plays)");
+    else if (L.filter((l) => l[0] === pr.learner).length < 3) p(w + ": the learner needs at least 3 lines");
+    if (pr.cast === undefined) p(w + ": cast (the voice of each speaker) is required"); else castOk(pr.cast, names, w);
+    if (!Array.isArray(pr.phrases) || pr.phrases.length < 4 || pr.phrases.length > 10 || !pr.phrases.every((x) => Array.isArray(x) && x.length === 3 && x.every(isS))) p(w + ": phrases must be 4-10 of [function (English), Italian, English]");
+    else if (!distinct(pr.phrases.map((x) => x[1]))) p(w + ": a useful phrase twice");
+    tf(pr.tf, w, (x) => Number.isInteger(x) && x >= 0 && x < L.length, "a line index");
+    if (pr.order !== undefined) {
+      if (!Array.isArray(pr.order) || !pr.order.length || pr.order.length > 4) p(w + " order must be a list of 1-4 runs");
+      else { const used = new Set(); pr.order.forEach((x) => {
+        if (!Array.isArray(x) || x.length !== 2 || !x.every(Number.isInteger) || x[0] < 0 || x[1] >= L.length || x[1] - x[0] < 3 || x[1] - x[0] > 5) return p(w + " order run " + JSON.stringify(x) + " must be [from, to] of 4-6 lines within " + L.length);
+        for (let i = x[0]; i <= x[1]; i++) { if (used.has(i)) p(w + " order runs overlap at " + i); used.add(i); }
+        if (!distinct(L.slice(x[0], x[1] + 1).map((l) => l[1]))) p(w + " order run " + JSON.stringify(x) + " has the same line twice");
+      }); }
+    }
+    if (!(u.realia || []).length) p("a unit with a pratica needs at least one realia");
+  }
+  if (u.realia !== undefined) {
+    if (!Array.isArray(u.realia) || !u.realia.length || u.realia.length > 4) p("realia must be a list of 1-4");
+    else u.realia.forEach((x, k) => {
+      const w = "realia " + k + " (" + (x && x.type) + ")", shape = x && REALIA[x.type];
+      if (!shape) return p(w + ": type must be one of " + Object.keys(REALIA).join(", "));
+      only(x, ["type", "title", "en", "tf", "questions"].concat({ rows: ["rows"], grid: ["head", "rows"], text: ["lines"], form: ["fields", "source", "voice"] }[shape]), w);
+      if (!isS(x.title)) p(w + ": title (Italian) is required");
+      if (x.en !== undefined && !isS(x.en)) p(w + ": en must be a text");
+      if (shape === "rows" && (!Array.isArray(x.rows) || x.rows.length < 3 || x.rows.length > 12 || !x.rows.every((r) => Array.isArray(r) && r.length === 2 && r.every(isS)))) p(w + ": rows must be 3-12 of [label, value]");
+      if (shape === "grid") {
+        if (!Array.isArray(x.head) || x.head.length < 2 || x.head.length > 6 || !x.head.every(isS)) p(w + ": head must be 2-6 column names");
+        else if (!Array.isArray(x.rows) || x.rows.length < 2 || x.rows.length > 12 || !x.rows.every((r) => Array.isArray(r) && r.length === x.head.length && r.every((c) => typeof c === "string") && isS(r[0]))) p(w + ": rows must be 2-12 rows of " + x.head.length + " cells (the first not empty)");
+      }
+      if (shape === "text" && (!Array.isArray(x.lines) || !x.lines.length || x.lines.length > 12 || !x.lines.every(isS))) p(w + ": lines must be 1-12 texts");
+      if (shape === "form") {
+        if (!Array.isArray(x.fields) || x.fields.length < 3 || x.fields.length > 12 || !x.fields.every((f) => Array.isArray(f) && f.length >= 2 && f.length <= 3 && isS(f[0]) && (f[1] === null || isS(f[1])))) p(w + ": fields must be 3-12 of [label, answer or null, also?]");
+        else {
+          x.fields.forEach((f) => { if (f[2] !== undefined && (f[1] === null || !Array.isArray(f[2]) || !f[2].length || !f[2].every(isS) || f[2].some((y) => norm(y) === norm(f[1])))) p(w + ": the also of \"" + f[0] + "\" must be other answers"); });
+          const filled = x.fields.some((f) => f[1] !== null);
+          if (filled && !isS(x.source)) p(w + ": a form with answers needs its source (the text the answers come from)");
+          if (filled && x.fields.some((f) => f[1] === null)) p(w + ": a form is filled from a text (every field has its answer) or with the learner's own data (every answer null), not both");
+          if (filled && isS(x.source)) x.fields.forEach((f) => { if (!norm(x.source).includes(norm(f[1])) && !(f[2] || []).some((y) => norm(x.source).includes(norm(y)))) p(w + ": the answer \"" + f[1] + "\" (or one of its also) is not in the source"); });
+        }
+        if (x.voice !== undefined && x.voice !== "m" && x.voice !== "f") p(w + ": voice must be \"m\" or \"f\" (the source is heard)");
+      }
+      const text = realiaText(x);
+      tf(x.tf, w, (y) => isS(y) && text.includes(y), "words of the realia");
+      questions(x.questions, w, 1, 8);
+      if (shape !== "form" && !x.tf && !x.questions) p(w + ": needs tf or questions");
+    });
+  }
+  if (u.listen !== undefined) {
+    if (!Array.isArray(u.listen) || !u.listen.length || u.listen.length > 4) p("listen must be a list of 1-4");
+    else u.listen.forEach((x, k) => {
+      const w = "listen " + k;
+      if (!x || typeof x !== "object") return p(w + " is not an object");
+      only(x, ["kind", "voice", "title", "text", "en", "tf", "questions"], w);
+      if (!LISTEN.includes(x.kind)) p(w + ": kind must be one of " + LISTEN.join(", "));
+      if (x.voice !== "m" && x.voice !== "f") p(w + ": voice must be \"m\" or \"f\"");
+      if (!isS(x.title) || !isS(x.text) || !isS(x.en)) return p(w + ": title (Italian), text and en are required");
+      const n = wc(x.text); if (n < 20 || n > 120) p(w + ": " + n + " words, want 20-120 (A1: 25-50)");
+      tf(x.tf, w, (y) => isS(y) && x.text.includes(y), "words of the text");
+      questions(x.questions, w, 1, 8);
+      if (!x.tf && !x.questions) p(w + ": needs tf or questions");
+    });
+  }
+}
+// The level's own mock-exam tasks: writing (a description, marked by the tutor), forms (filled from a text, marked by
+// rule), speaking (a monologue, marked by the tutor), questions (the examiner's, [Italian, English, model answer]).
+function checkExam(ex, p) {
+  if (ex === undefined) return;
+  const isS = (x) => typeof x === "string" && x.trim().length > 0;
+  if (!ex || typeof ex !== "object") return p("exam must be an object");
+  Object.keys(ex).forEach((k) => { if (!["writing", "forms", "speaking", "questions"].includes(k)) p("exam: unknown key \"" + k + "\""); });
+  if (!Array.isArray(ex.writing) || !ex.writing.length || !ex.writing.every((w) => w && isS(w.prompt) && isS(w.model) && Array.isArray(w.words) && w.words.length === 2)) p("exam writing must be 1+ of { prompt, words: [min, max], model }");
+  if (ex.forms !== undefined) {
+    if (!Array.isArray(ex.forms) || !ex.forms.length) p("exam forms must be a list");
+    else ex.forms.forEach((f, i) => checkPractice({ realia: [Object.assign({ type: "form" }, f)] }, (m) => p("exam form " + i + ": " + m)));
+  }
+  if (!Array.isArray(ex.speaking) || !ex.speaking.length || !ex.speaking.every((s) => s && isS(s.prompt) && isS(s.model) && Array.isArray(s.points) && s.points.length >= 2 && s.points.every(isS))) p("exam speaking must be 1+ of { prompt, points (2+), model }");
+  if (ex.questions !== undefined && (!Array.isArray(ex.questions) || ex.questions.length < 3 || !ex.questions.every((q) => Array.isArray(q) && q.length === 3 && q.every(isS)))) p("exam questions must be 3+ of [Italian question, English, model answer]");
+}
+if (require.main !== module) { module.exports = { checkFormats, checkPractice, checkExam, textSentences }; return; }
 for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   let mod = null;
   global.ITALIANO = { register: (m) => { if (mod) err("register called twice"); mod = m; } };
@@ -110,6 +251,8 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   const isS = (x) => typeof x === "string" && x.trim().length > 0;
   if (!/^(A1|A2|B1|B2)$/.test(mod.level)) err("level");
   if (!isS(mod.title) || !isS(mod.blurb)) err("title/blurb");
+  checkExam(mod.exam, (m) => err(mod.level + ": " + m));
+  if (mod.exam && !mod.units.some((u) => u.pratica || u.realia || u.listen)) err(mod.level + ": exam (the level's own tasks) needs units with In pratica material");
   const filled = new Map(); // a completed drill sentence -> where it first appears in the level
   mod.units.forEach((u, i) => {
     const p = (m) => err(u.id + ": " + m);
@@ -211,6 +354,7 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
     });
     if (u.drills && first > u.drills.length * 0.5) p("correct option is first too often");
     checkFormats(u, p);
+    checkPractice(u, p);
     const r = u.roleplay || {}; if (!isS(r.scenario) || !isS(r.role) || !isS(r.starter)) p("roleplay");
     if (!isS(u.culture)) p("culture");
     if (FULL) {

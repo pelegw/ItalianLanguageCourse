@@ -11,7 +11,7 @@
   function dialoguePlayer(d, opts) {
     opts = opts || {};
     const names = [...new Set(d.lines.map((l) => l[0]))];
-    const read = I.cast(d.lines);
+    const read = I.cast(d.lines, d.cast); // d.cast: the voice of each speaker, where the text names it
     const rows = d.lines.map((l, i) => h("li.dl", h("span.who", l[0]),
       h("div.dl-text", h("div.it.dl-it", l[1]), h("div.dl-en", { dir: "auto" }, l[2])), sayBtn([read[i]], { tutor: opts.tutor })));
     const list = h("ol.dlg.hide-it.hide-en", rows);

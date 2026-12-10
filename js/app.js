@@ -8,20 +8,24 @@
   // Also stops the tutor calls of the part being left: every switch inside a screen comes through here, as does render().
   const stopLive = () => { if (live && live.stop) live.stop(); live = null; Speech.stop(); AI.leave(); };
 
-  /* ---------- course structure: one unit = one week = three sessions of short blocks ---------- */
+  /* ---------- course structure: one unit = one week = three sessions of short blocks, four where the unit has In pratica ---------- */
   /* i18n:start */
   const SESSIONS = [
     { it: "Impara", en: "Learn", blocks: ["w", "g", "p1"] },
     { it: "Ascolta e parla", en: "Listen and speak", blocks: ["d", "dt", "sh", "p2"] },
+    { it: "In pratica", en: "In real life", blocks: ["tx", "pt", "p3"] },
     { it: "Verso l'esame", en: "Exam skills", blocks: ["r", "wr", "or", "c", "q"] },
   ];
   const BLOCKS = {
     w: ["Parole", "Words", 10], g: ["Grammatica", "Grammar", 10], p1: ["Pratica 1", "Practice: words and forms", 10],
     d: ["Dialogo", "Listening: dialogue", 10], dt: ["Dettato", "Dictation", 8], sh: ["Ripeti", "Speaking: repeat aloud", 8], p2: ["Pratica 2", "Practice: sentences", 12],
+    tx: ["Situazione", "The situation: listen, then play a part", 12], pt: ["Testi", "Everyday texts and announcements", 12], p3: ["Pratica 3", "Practice: in real life", 10],
     r: ["Lettura", "Reading", 10], wr: ["Scrittura", "Writing task", 15], or: ["Orale", "Speaking task", 10], c: ["Conversazione", "Conversation with the tutor", 15], q: ["Verifica", "Weekly check", 10],
   };
   /* i18n:end */
-  const has = (u, b) => (b === "r" ? !!u.reading : b === "wr" ? !!u.writing : b === "or" ? !!u.speaking : true);
+  // a block a unit has: the session In pratica only where the unit has its material (tools/SCHEMA.md)
+  const has = (u, b) => (b === "r" ? !!u.reading : b === "wr" ? !!u.writing : b === "or" ? !!u.speaking : b === "tx" ? !!u.pratica
+    : b === "pt" ? !!((u.realia && u.realia.length) || (u.listen && u.listen.length)) : b === "p3" ? I.Pool.practical(u) : true);
   const blocksOf = (u) => SESSIONS.flatMap((s) => s.blocks).filter((b) => has(u, b));
   const nextBlock = (u) => blocksOf(u).find((b) => !Store.unit(u.id)[b]);
   const unitPct = (u) => { const bs = blocksOf(u); return Math.round((bs.filter((b) => Store.unit(u.id)[b]).length / bs.length) * 100); };
@@ -168,7 +172,7 @@
       link("path", ".back", icon("back"), t("Course")),
       h("header.unit-head", h("div.eyebrow", L + " · " + t("Week {n}", { n: weekOf(u) })), h("h1.it", u.title), h("p.lead", { dir: "auto" }, u.subtitle),
         h("ul.goals", u.goals.map((g) => h("li", { dir: "auto" }, g))), basicsLink(u.id)),
-      h("div.sessions", SESSIONS.map((s, i) => {
+      h("div.sessions", SESSIONS.filter((s) => s.blocks.some((b) => has(u, b))).map((s, i) => {
         const bs = s.blocks.filter((b) => has(u, b));
         return h("section.session", h("div.eyebrow", t("Session {n}", { n: i + 1 }) + " · " + t("about {n} min", { n: bs.reduce((a, b) => a + BLOCKS[b][2], 0) })),
           h("h2.it", s.it), h("p.muted", t(s.en)),
@@ -182,6 +186,12 @@
       Store.isDone(u.id) ? h("p.note.good", t("Week complete. Repeat any block whenever you like: practice rounds change every time.")) : h("p.note", { dir: "auto" }, t("The week counts as complete when you score 70% or more in the weekly check.")),
       h("aside.culture", h("div.eyebrow", t("Good to know")), h("p", { dir: "auto" }, u.culture)));
   }
+
+  // "I can't listen right now" in In pratica: that round leaves out its questions on what is heard (monologues, gap
+  // dictation). Not stored. Without a voice on the device they are left out anyway, and it says so.
+  const listenSwitch = (state) => Speech.voiceSlot(
+    () => (state.quiet = false, h("div.bquiet", h("label", { dir: "auto" }, h("input", { type: "checkbox", id: "pratica-quiet", onchange: (e) => { state.quiet = e.target.checked; } }), " ", t("I can't listen right now: leave out the questions on what is heard")))),
+    () => (state.quiet = false, h("p.muted.bquiet", { dir: "auto" }, t("This device has no voice, so questions on what is heard are left out."))));
 
   /* ---------- one block ---------- */
   function blockView(raw, b) {
@@ -228,7 +238,7 @@
           tbl.querySelectorAll(".tsay").forEach((x) => { x.style.visibility = on ? "hidden" : ""; }); // the voice would give them away
           cells.forEach(([td, c]) => { clear(td); if (!on) { td.classList.remove("hid"); td.append(c); return; } td.classList.add("hid"); const b = h("button.peek", { type: "button", "aria-label": t("Show this form") }, "?"); b.onclick = () => { clear(td); td.classList.remove("hid"); td.append(c); }; td.append(b); });
         };
-        host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), add(I.md(g.body), []),
+        host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), g.beyond ? h("p.pill.beyond", { dir: "auto" }, t("Beyond this level's exam: practised here, never asked in the mock exam")) : null, add(I.md(g.body), []),
           tbl ? h("div.table-wrap", tbl) : null,
           tbl && cells.length ? h("div.row.wrap", I.toggle(t("Hide the forms"), false, hideForms, "hide-forms-" + gi)) : null,
           h("ul.examples", g.examples.map((e) => h("li", h("span.it", e[0]), sayBtn(e[0]), h("small", { dir: "auto" }, e[1])))),
@@ -245,12 +255,45 @@
       add(host, basicsLink(u.id), after()); first(10);
     } else if (b === "p1" || b === "p2") {
       intro(b === "p1" ? t("A round on this week's words and forms: matching, listening, meaning and gap fills. Anything you miss comes back once at the end.") : t("Sentence building, gap fills and translation, with a few questions from earlier weeks mixed in."), t("Start"), () => round(I.Rounds[b](u)));
+    } else if (b === "tx") {
+      // the transaction: hear and read it, its useful phrases, its questions, then the learner's part line by line (the
+      // speaking check where there is one, otherwise the learner rates each line: never a faked check)
+      const pr = u.pratica, qh = h("div.inline-runner");
+      const runIt = (e, items) => {
+        const btns = [...host.querySelectorAll(".tx-start")]; btns.forEach((x) => { x.hidden = true; });
+        live = I.run(qh, items, { quiet: true, onExit: () => { clear(qh); btns.forEach((x) => { x.hidden = false; }); }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); btns.forEach((x) => { x.hidden = false; }); } });
+      };
+      add(host, I.dialoguePlayer(pr, { id: u.id + "-tx" }),
+        pr.phrases && pr.phrases.length ? h("section.useful", h("h3", { dir: "auto" }, t("Useful phrases")), h("ul.useful-list", pr.phrases.map((x) => h("li", h("small.useful-fn", { dir: "auto" }, x[0]),
+          h("span.useful-it", h("span.it", { dir: "ltr" }, x[1]), sayBtn(x[1], { name: x[1] })), h("small", { dir: "auto" }, x[2]))))) : null,
+        h("p.muted", { dir: "auto" }, t("Your part:"), " ", h("bdi.it", { dir: "ltr" }, pr.learner), ". ", Speech.slot(() => t("Say each of your lines after the other person's: the app checks which words it heard."), () => t("Say each of your lines after the other person's, then rate yourself."))),
+        h("div.row.wrap", (pr.tf || []).length || (pr.order || []).length ? h("button.btn.ghost.tx-start", { type: "button", onclick: (e) => runIt(e, I.Rounds.pratica(u)) }, t("Answer the questions")) : null,
+          h("button.btn.primary.tx-start", { type: "button", id: "tx-role", onclick: (e) => runIt(e, I.Rounds.role(u)) }, t("Play your part"))), qh);
+    } else if (b === "pt") {
+      // the everyday texts and the monologues; "I can't listen right now" leaves the monologues' questions out
+      const state = { quiet: false }, qh = h("div.inline-runner");
+      const realia = (u.realia || []).map((x) => { const tr = x.en ? h("p.reading-en", { hidden: true, dir: "auto" }, x.en) : null;
+        return h("article.reading-card.realia-card", I.realia(x), tr ? h("div.row", h("button.btn.ghost.small", { type: "button", onclick: () => { tr.hidden = !tr.hidden; } }, t("Show translation"))) : null, tr); });
+      const mono = (u.listen || []).map((x) => {
+        const text = h("div.mono-text", { hidden: true }, h("p.reading.it", { dir: "ltr" }, x.text), h("p.reading-en", { dir: "auto" }, x.en));
+        return h("article.reading-card.mono-card", h("div.eyebrow", { dir: "auto" }, t(I.LISTEN_KIND[x.kind] || "Message")), h("h3.it", { dir: "ltr" }, x.title),
+          Speech.voiceSlot(() => sayBtn([{ text: x.text, g: x.voice }], { big: true, label: t("Listen"), name: x.title }), () => h("p.muted", { dir: "auto" }, t("This device has no voice: read the text instead. Questions on what is heard are left out."))),
+          h("div.row", h("button.btn.ghost.small", { type: "button", onclick: () => { text.hidden = !text.hidden; } }, t("Show the text"))), text);
+      });
+      add(host, realia, mono, mono.length ? listenSwitch(state) : null, h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
+        e.target.hidden = true;
+        live = I.run(qh, I.Rounds.texts(u, { quiet: state.quiet }), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
+      } }, t("Answer the questions"))), qh);
+    } else if (b === "p3") {
+      const state = { quiet: false };
+      clear(host).append(h("div.intro", h("p.lead", { dir: "auto" }, t("This week's situation and texts in practice: replies, everyday texts, a form to fill in and, with sound, announcements and gap dictation.")),
+        listenSwitch(state), h("button.btn.primary.big", { type: "button", onclick: () => round(I.Rounds.p3(u, { quiet: state.quiet })) }, t("Start"), icon("next"))));
     } else if (b === "dt") {
       intro(t("You hear six sentences. Type each one exactly. Use the slow button as often as you need."), t("Start"), () => round(I.Rounds.dictation(u)));
     } else if (b === "sh") {
       intro(Speech.slot(() => t("You hear six sentences. Repeat each one aloud and the app checks which words it heard."), () => t("You hear six sentences. Repeat each one aloud and rate yourself. (Automatic checking needs Chrome on a computer or the Claude desktop app.)")), t("Start"), () => round(I.Rounds.shadow(u)));
     } else if (b === "q") {
-      intro(t("Sixteen questions, no second tries. Score 70% or more to complete the week."), t("Start the check"), () => round(I.Rounds.quiz(u), { retry: false, note: (r) => (r.pct >= 70 ? "Settimana completata!" : t("Not there yet. Review the grammar and practice rounds, then try again.")) }));
+      intro(I.Pool.practical(u) ? t("Twenty questions, no second tries. Score 70% or more to complete the week.") : t("Sixteen questions, no second tries. Score 70% or more to complete the week."), t("Start the check"), () => round(I.Rounds.quiz(u), { retry: false, note: (r) => (r.pct >= 70 ? "Settimana completata!" : t("Not there yet. Review the grammar and practice rounds, then try again.")) }));
     } else if (b === "d") {
       const qh = h("div.inline-runner");
       add(host, I.dialoguePlayer(u.dialogue, { id: u.id }), h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
@@ -286,7 +329,9 @@
   // pass rule. A result without v: 2 was saved before (every section out of 20, and an unmarked writing or speaking
   // section counted as 12, a pass): it is shown as it was, out of 20, marked as old, and never counts as passed.
   function examView(Lv) {
-    const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv], sc = I.examScale(Lv);
+    // ex: the level's own exam tasks (`exam` on the level): then the sections are built in the CILS shape from the units'
+    // In pratica material, every question in Italian (Rounds.exam), and writing and speaking use the exam's own tasks
+    const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv], sc = I.examScale(Lv), ex = I.levelExam(Lv);
     /* i18n:start */
     const SECT = [["a", "Ascolto", "Listening"], ["l", "Comprensione della lettura", "Reading"], ["s", "Analisi delle strutture", "Grammar and vocabulary"], ["w", "Produzione scritta", "Writing"], ["o", "Produzione orale", "Speaking"]];
     /* i18n:end */
@@ -295,7 +340,7 @@
     const fresh = (list, k) => { const avoid = Array.isArray(was[k]) ? was[k] : [], left = list.filter((u) => avoid.indexOf(u.id) < 0), got = pick(left.length >= 2 ? left : list, 2); used[k] = got.map((u) => u.id); return got; };
     let inner = null; // the running section's round; the exam itself is what counts as in progress, so a switch cannot discard earlier scores
     const exam = { get busy() { return true; }, stop() { inner && inner.stop(); } };
-    const unNote = (x) => (x.by === "self" ? t("not marked · your own rating: {x}", { x: t(x.label) }) : t("not marked"));
+    const unNote = (x) => (x.by === "self" ? t("not marked · your own rating: {x}", { x: t(x.label) }) : x.by === "quiet" ? t("not marked · no sound") : t("not marked"));
     const unList = (u) => SECT.filter(([k]) => u[k]).map(([, , en]) => t(en)).join(", ");
     // r: a saved or new result. An old one (out of 20, before v: 2) is drawn on its own scale.
     const table = (r) => {
@@ -318,6 +363,7 @@
       // exam: "Why?" is not given the reading or transcript, which could help with the section's other questions
       const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => (r.total ? next(Math.floor((r.right * sc.max) / r.total)) : next(null, { by: "none" })) }); };
       const start = () => {
+        if (ex) return newStart();
         if (k === "a") quiz(fresh(units, "a").flatMap((u) => I.Rounds.listening(u, { free: true })));
         else if (k === "l") quiz(fresh(units.filter((u) => u.reading), "l").flatMap((u) => I.Rounds.reading(u, { free: true })));
         else if (k === "s") quiz(I.shuffle(pick(units.flatMap((u) => u.drills.map((d) => I.Q.drill(u, d))), 16).concat(pick(units, 4).map((u) => I.Q.vocab(u, pick(u.vocab, 1)[0], "en-it")))));
@@ -332,7 +378,54 @@
           done.append(skip());
         }
       };
-      const missing = (k === "l" && !units.some((u) => u.reading)) || (k === "w" && !units.some((u) => u.writing)) || (k === "o" && !units.some((u) => u.speaking));
+      // The CILS-shaped sections. Writing: the exam's description (marked by the tutor) and a form filled in from a text
+      // (marked by rule); the section's mark is the mean of the two, rounded down, and without the tutor's mark for the
+      // first the section is not marked. Speaking: the examiner's questions (practised, never marked), then the exam's
+      // monologue, marked by the tutor.
+      const newStart = () => {
+        if (k === "a" || k === "l" || k === "s") return quiz(I.Rounds.exam(units, k));
+        const th = h("div"), done = h("div"), skip = () => h("div.row.after", h("button.btn.ghost", { type: "button", onclick: () => next(null, { by: "skip" }) }, t("Leave this section unmarked"), icon("next")));
+        const nextBtn = (label, fn) => h("button.btn.primary", { type: "button", onclick: fn }, label, icon("next"));
+        if (k === "w") {
+          const task = pick(ex.writing, 1)[0], form = pick(ex.forms || [], 1)[0];
+          clear(host).append(h("div.eyebrow", t("Part {n} of {m}", { n: 1, m: form ? 2 : 1 })), th, done);
+          I.productionTask(th, "write", units[0], task, (m1, how) => {
+            const end = (m2) => (how && how.by === "tutor" ? next(m2 == null ? m1 : Math.floor((m1 + m2) / 2)) : next(null, how));
+            clear(done).append(h("div.row.after", how && how.by === "tutor" ? null : h("p.muted", { dir: "auto" }, t("Your own rating is not a mark: this section will be shown as not marked.")),
+              // without the tutor's mark the section is not marked, so the form is not asked for
+              nextBtn(form && how && how.by === "tutor" ? t("Part {n} of {m}", { n: 2, m: 2 }) : t("Next section"), () => {
+                if (!form || !(how && how.by === "tutor")) return end(null);
+                const fh = h("div");
+                clear(host).append(h("div.eyebrow", t("Part {n} of {m}", { n: 2, m: 2 })), fh);
+                inner = I.run(fh, [I.Q.fill(form, form.en, { itAsk: true })], { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => end(r.total ? Math.floor((r.right * sc.max) / r.total) : null) });
+              })));
+          }, { exam: true });
+          done.append(skip());
+        } else {
+          const task = pick(ex.speaking, 1)[0];
+          clear(host).append(h("section.examiner", h("div.eyebrow", t("Part {n} of {m}", { n: 1, m: 2 })), h("h3", { dir: "auto" }, t("The examiner's questions")),
+            h("p.muted", { dir: "auto" }, t("Answer each question aloud. This part is practice and is not marked.")),
+            h("ol.examiner-list", (ex.questions || []).map((q) => { const m = h("p.it.examiner-model", { hidden: true, dir: "ltr" }, q[2]);
+              return h("li", h("span.it", { dir: "ltr" }, q[0]), sayBtn(q[0], { name: q[0] }), h("small", { dir: "auto" }, q[1]), h("button.btn.ghost.small", { type: "button", onclick: () => { m.hidden = !m.hidden; } }, t("Show a model answer")), m); })),
+            h("div.row.after", nextBtn(t("Part {n} of {m}", { n: 2, m: 2 }), () => {
+              clear(host).append(h("div.eyebrow", t("Part {n} of {m}", { n: 2, m: 2 })), th, done);
+              I.productionTask(th, "speak", units[0], task, (mark, how) => clear(done).append(how && how.by === "tutor"
+                ? h("div.row.after", nextBtn(t("Next section"), () => next(mark)))
+                : h("div.row.after", h("p.muted", { dir: "auto" }, t("Your own rating is not a mark: this section will be shown as not marked.")), nextBtn(t("Next section"), () => next(null, how)))), { exam: true });
+              done.append(skip());
+            }))));
+        }
+      };
+      // listening needs a voice: without one, or when the learner cannot listen now, the section is not marked
+      if (ex && k === "a") {
+        const quietAway = h("button.btn.ghost", { type: "button", id: "exam-quiet", onclick: () => next(null, { by: "quiet" }) }, t("I can't listen right now: leave this section unmarked"));
+        clear(host).append(h("div.intro", h("div.eyebrow", t("Section {n} of 5", { n: i + 1 })), h("h2.it", it), h("p.lead", t(en)),
+          h("p.muted", { dir: "auto" }, t("Each recording can be played twice.")),
+          Speech.voiceSlot(() => h("div.row.wrap", h("button.btn.primary.big", { type: "button", onclick: start }, t("Start section"), icon("next")), quietAway),
+            () => h("div", h("p.note", { dir: "auto" }, t("This device has no voice, so the listening section cannot be done here: it is not marked.")), h("button.btn.primary", { type: "button", onclick: () => next(null, { by: "quiet" }) }, t("Next section"), icon("next"))))));
+        return;
+      }
+      const missing = ex ? (k === "w" && !(ex.writing || []).length) || (k === "o" && !(ex.speaking || []).length) : (k === "l" && !units.some((u) => u.reading)) || (k === "w" && !units.some((u) => u.writing)) || (k === "o" && !units.some((u) => u.speaking));
       if (missing) { un[k] = { by: "none" }; return stage(i + 1); }
       clear(host).append(h("div.intro", h("div.eyebrow", t("Section {n} of 5", { n: i + 1 })), h("h2.it", it), h("p.lead", t(en)),
         h("button.btn.primary.big", { type: "button", onclick: start }, t("Start section"), icon("next"))));
@@ -349,6 +442,7 @@
         h("div.row.center", link("path", ".btn.primary", t("Back to the course")))));
     }
     clear(host).append(h("div.intro",
+      ex ? h("p.lead", { dir: "auto" }, t("The questions are in Italian, as in the exam. Writing and speaking use tasks you have not seen in the units.")) : null,
       h("p.lead", { dir: "auto" }, t("A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes.") + " " +
         t("At this level each section is out of {m} and you pass with {p} or more in every section (so at least {n} out of {t} in all).", { m: sc.max, p: sc.pass, n: sc.pass * 5, t: sc.max * 5 })),
       h("p.muted", { dir: "auto" }, t("The tutor marks writing and speaking. Without it, a section you rate yourself or leave is shown as not marked, and the result is decided on the marked sections only.")),

@@ -22,10 +22,16 @@ const blank = (x) => (Array.isArray(x) ? x.map(blank) : "");
 const en = (s) => "EN: " + s; // shown to the translator as a comment-like hint; replaced by the translation
 // Which cells of a table row are English (e) or mixed (m): the same rule as ITALIANO.cellKinds in js/core.js.
 const kinds = (g, ri) => { const n = g.table[ri].length, k = Array.isArray(g.tcols) ? g.tcols[ri] : g.tcols; return g.thead && ri === 0 && !(Array.isArray(g.tcols) && k && k.length === n) ? "e".repeat(n) : (typeof k === "string" && k.length === n ? k : "-".repeat(n)); };
-const qs = (list) => (list || []).map((q) => ({ q: en(q.q), options: q.options.map(en) }));
+// a question in Italian (a unit with qlang "it") carries `en`, its gloss: only that is translated
+const qs = (list) => (list || []).map((q) => (q.en != null ? { en: en(q.en) } : { q: en(q.q), options: q.options.map(en) }));
+const tfs = (list) => (list || []).map((x) => en(x[2]));
 const units = {}, lv = {};
 for (const L in levels) {
-  lv[L] = { blurb: en(levels[L].blurb) };
+  // the level's own mock-exam tasks: the writing prompts, the forms' source translations, the speaking prompts and points,
+  // the examiner's questions' English
+  const ex = levels[L].exam;
+  lv[L] = Object.assign({ blurb: en(levels[L].blurb) }, ex ? { exam: { writing: (ex.writing || []).map((w) => ({ prompt: en(w.prompt) })), forms: (ex.forms || []).map((f) => (f.en ? { en: en(f.en) } : {})),
+    speaking: (ex.speaking || []).map((x) => ({ prompt: en(x.prompt), points: x.points.map(en) })), questions: (ex.questions || []).map((q) => en(q[1])) } } : {});
   for (const u of levels[L].units) {
     units[u.id] = {
       subtitle: en(u.subtitle), goals: u.goals.map(en),
@@ -40,6 +46,11 @@ for (const L in levels) {
       // bins marked binsIt, which are Italian), a passage's or a transformation's en, a "signs" match's meanings (right)
       tasks: u.tasks ? u.tasks.map((k) => (k.t === "sort" ? Object.assign({ ask: en(k.ask) }, k.binsIt ? {} : { bins: k.bins.map(en) }) : k.t === "passage" || k.t === "transform" ? { en: en(k.en) }
         : k.t === "match" && k.kind === "signs" ? { right: k.pairs.map((x) => en(x[1])) } : {})) : undefined,
+      // In pratica: the transaction (setting, line translations, useful phrases' function and translation, true/false), and
+      // each realia and monologue (its translation, true/false, questions), one entry each by position
+      pratica: u.pratica ? { setting: en(u.pratica.setting), lines: u.pratica.lines.map((l) => en(l[2])), phrases: (u.pratica.phrases || []).map((x) => [en(x[0]), en(x[2])]), tf: tfs(u.pratica.tf) } : undefined,
+      realia: u.realia ? u.realia.map((x) => Object.assign(x.en ? { en: en(x.en) } : {}, x.tf ? { tf: tfs(x.tf) } : {}, x.questions ? { questions: qs(x.questions) } : {})) : undefined,
+      listen: u.listen ? u.listen.map((x) => Object.assign({ en: en(x.en) }, x.tf ? { tf: tfs(x.tf) } : {}, x.questions ? { questions: qs(x.questions) } : {})) : undefined,
       writing: u.writing ? { prompt: en(u.writing.prompt) } : undefined,
       speaking: u.speaking ? { prompt: en(u.speaking.prompt), points: u.speaking.points.map(en) } : undefined,
     };

@@ -831,7 +831,7 @@ ITALIANO.register({
           { q: "What was in the wallet?", options: ["His documents and a hundred euros", "His keys and fifty euros", "Only his bus ticket"], a: 0 }
         ],
         tf: [
-          ["Quella mattina c'era il sole.", false, "That morning it was sunny.", "pioveva forte"],
+          ["Quella mattina c'era il sole.", false, "That morning it was sunny.", "Erano le otto di mattina, pioveva forte"],
           ["L'uomo era in ritardo.", true, "The man was late.", "io ero in ritardo"],
           ["Quando è caduto, si è fatto molto male.", false, "When he fell, he hurt himself badly.", "Per fortuna non mi sono fatto male"],
           ["Sull'autobus c'erano poche persone.", false, "There were few people on the bus.", "Sull'autobus c'era molta gente."],
@@ -879,23 +879,22 @@ ITALIANO.register({
           ["cadere", 0], ["rompere", 1], ["scivolare", 0], ["gridare", 1], ["succedere", 0], ["rubare", 1], ["arrivare", 0], ["ridere", 1]
         ] },
         { t: "passage", title: "Una domenica al lago",
-          text: "Domenica scorsa faceva caldo e io e Carla ___ di andare al lago. Mentre ___ il sole sulla spiaggia, il cielo è diventato nero. All'improvviso ___ un temporale fortissimo. Siamo corse verso la macchina, ma Carla ___ sull'erba bagnata. Per fortuna non si è fatta male, ma ___ tutte e due bagnate. Alla fine ___ un caffè caldo al bar del paese e ___ tanto.",
+          text: "Domenica scorsa faceva caldo e io e Carla ___ di andare al lago. Mentre ___ il sole sulla spiaggia, il cielo è diventato nero. All'improvviso ___ un temporale fortissimo. Siamo corse verso la macchina, ma Carla ___ sull'erba bagnata. Per fortuna non si è fatta male, ma ___ tutte e due bagnate. Alla fine ___ un caffè caldo al bar del paese e abbiamo riso tanto.",
           gaps: [
             { a: "abbiamo deciso", options: ["decidevamo", "abbiamo deciso"] },
-            { a: "prendevamo", base: "prendere" },
+            { a: "prendevamo", base: "prendere", also: ["stavamo prendendo"] },
             { a: "è arrivato", options: ["arrivava", "è arrivato", "ha arrivato"] },
             { a: "è scivolata", options: ["scivolava", "ha scivolato", "è scivolata"] },
-            { a: "eravamo", options: ["eravamo", "avevamo", "siamo"] },
-            { a: "abbiamo bevuto", base: "bere" },
-            { a: "abbiamo riso", options: ["ridevamo", "abbiamo riso", "ridiamo"] }
+            { a: "eravamo", options: ["eravamo", "avevamo", "saremo"] },
+            { a: "abbiamo bevuto", base: "bere" }
           ],
           en: "Last Sunday it was hot and Carla and I decided to go to the lake. While we were sunbathing on the beach, the sky turned black. Suddenly a very strong thunderstorm arrived. We ran to the car, but Carla slipped on the wet grass. Luckily she didn't hurt herself, but we were both wet. In the end we drank a hot coffee at the village café and laughed a lot." },
         { t: "transform", how: "past", from: "Marta cade dalla bicicletta.", a: "Marta è caduta dalla bicicletta.", en: "Marta fell off her bike." },
-        { t: "transform", how: "past", from: "Rompo il bicchiere.", a: "Ho rotto il bicchiere.", en: "I broke the glass." },
+        { t: "transform", how: "past", from: "Rompo il bicchiere.", a: "Ho rotto il bicchiere.", also: ["Io ho rotto il bicchiere."], en: "I broke the glass." },
         { t: "transform", how: "past", from: "I ladri rubano la macchina.", a: "I ladri hanno rubato la macchina.", en: "The thieves stole the car." },
-        { t: "transform", how: "past", from: "Ci spaventiamo per il rumore.", a: "Ci siamo spaventati per il rumore.", also: ["Ci siamo spaventate per il rumore."], en: "We got scared because of the noise." },
+        { t: "transform", how: "past", from: "Ci spaventiamo per il rumore.", a: "Ci siamo spaventati per il rumore.", also: ["Ci siamo spaventate per il rumore.", "Noi ci siamo spaventati per il rumore.", "Noi ci siamo spaventate per il rumore."], en: "We got scared because of the noise." },
         { t: "transform", how: "past", from: "Luca si accorge che non ha le chiavi.", a: "Luca si è accorto che non aveva le chiavi.", en: "Luca realised that he didn't have his keys." },
-        { t: "transform", how: "imperfect", from: "Ogni estate andiamo al mare.", a: "Ogni estate andavamo al mare.", en: "Every summer we used to go to the seaside." },
+        { t: "transform", how: "imperfect", from: "Ogni estate andiamo al mare.", a: "Ogni estate andavamo al mare.", also: ["Ogni estate noi andavamo al mare."], en: "Every summer we used to go to the seaside." },
         { t: "transform", how: "imperfect", from: "Mia nonna racconta sempre storie strane.", a: "Mia nonna raccontava sempre storie strane.", en: "My grandmother always used to tell strange stories." }
       ],
       culture: "When listening to a story Italians react out loud: Davvero? (Really?), Oddio! (Oh no!), Meno male! (Thank goodness!). In everyday speech the passato prossimo is the normal narrative past; the passato remoto you will see in novels is rare in conversation in most of northern and central Italy."

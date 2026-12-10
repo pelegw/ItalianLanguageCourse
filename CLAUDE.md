@@ -79,8 +79,18 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 ## Course structure
 One unit = one week = three sessions of short blocks (keys in `BLOCKS` in `js/app.js`): Learn (w, g, p1),
 Listen and speak (d, dt, sh, p2), Exam skills (r, wr, or, c, q). A week is complete at 70%+ in `q`.
+A unit with In pratica material (`pratica`, `realia`, `listen`; tools/SCHEMA.md) has a fourth session, In pratica, before
+Exam skills: `tx` (the transaction heard and read, its useful phrases and questions, then the learner's part line by line:
+speaking check or self-rating), `pt` (everyday texts and monologues with their questions) and `p3` (a mixed round, deck
+`pq`); its weekly check is 20 questions (16 otherwise). Listening items there go through Speech in the named voice and
+are left out without a voice or with "I can't listen right now". `qlang: "it"` shows questions and instructions in
+Italian; a grammar section with `beyond: true` is labelled and never in the mock exam. No real unit has this material
+yet: the test fixture `tests/fixtures/pratica-unit.js` (appended to A1 by `tests/pratica.test.js` only) has all of it.
 Each level ends with a mock exam in the five CILS sections (`examView` in `js/app.js`, scale in `I.examScale` in
-`js/tasks.js`): at A1 and A2 each section is out of 12 and passed at 7 (60 in all), at B1 and B2 out of 20 and passed
+`js/tasks.js`). A level with its own `exam` tasks (tools/SCHEMA.md) builds the sections from the units' In pratica
+material in Italian (`Rounds.exam`): listening is not marked without sound (`un: { by: "quiet" }`), writing is the mean
+(rounded down) of the tutor-marked `exam.writing` task and a rule-marked form, speaking starts with the examiner's
+questions (unmarked); other levels keep the exam as it was. at A1 and A2 each section is out of 12 and passed at 7 (60 in all), at B1 and B2 out of 20 and passed
 at 11; every marked section must pass. The tutor marks writing and speaking out of 20 and the browser converts
 (`I.fromTwenty`: 11 → 7, 10 → 6). A writing or speaking section without a tutor mark (rated by the learner, left,
 or no tutor) is shown as not marked, takes no part in the pass rule, and the result says so. Results saved before

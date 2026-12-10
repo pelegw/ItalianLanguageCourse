@@ -27,6 +27,11 @@ The written formats (tools/SCHEMA.md) carry English too, matched by position lik
 `reading.tf` (one translation per statement), and `tasks` (one entry per task: `{ ask, bins }` for a sort, `{ ask }` when
 its bins are Italian (`binsIt`), `{ en }` for a text with gaps or a transformation, `{ right }` for a "signs" match, `{}`
 for any other match).
+In pratica (tools/SCHEMA.md) adds, per unit: `pratica: { setting, lines: [English of each line], phrases: [[function,
+English], ...], tf: [...] }`, `realia: [{ en, tf, questions }, ...]` and `listen: [{ en, tf, questions }, ...]` (one entry
+per realia or monologue, each part only where the unit has it). In a unit with `qlang: "it"` a question is Italian and only
+its English gloss is translated: its entry is `{ en }` instead of `{ q, options }`. Per level, the mock exam's own tasks:
+`levels.<L>.exam: { writing: [{ prompt }], forms: [{ en }], speaking: [{ prompt, points }], questions: [English, ...] }`.
 
 Adding course content: each level is one file in `content/` (format in `tools/SCHEMA.md`,
 checked by `node tools/validate.js --full content/<level>.js`).

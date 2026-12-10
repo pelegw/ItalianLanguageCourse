@@ -227,7 +227,10 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       if (order.length !== 2 * n || new Set(order.slice(0, n)).size !== n || new Set(order.slice(n)).size !== n) bad.push('a2-04 ' + p + ': not every eligible item once before any came back: ' + order);
     };
     deckRun('tk', (i) => ['passage', 'transform', 'match'].includes(T[i].t));
+    // "who says it" is eligible once the dialogue block has been opened (Store), so open it first
+    S.s.units['a2-04'] = { d: 100 };
     deckRun('x', (i) => !!M[i] && (M[i].src === 'd' || M[i].rule === 'speaker'));
+    S.s.units = {};
     // misses come back first, labelled
     for (const p of ['tk', 'x']) {
       delete S.s.deal;

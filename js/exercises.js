@@ -62,9 +62,12 @@
     } }, icon("mic"), label);
     return b;
   }
-  function accentBar(input) {
+  // input: the text field, or a function giving the one in use (a form of several fields)
+  function accentBar(field) {
     return h("div.accents", { "aria-label": t("Accented letters") }, ["à", "è", "é", "ì", "ò", "ù"].map((c) =>
       h("button", { type: "button", tabIndex: -1, onclick: () => {
+        const input = typeof field === "function" ? field() : field;
+        if (!input || input.disabled) return;
         const s = input.selectionStart ?? input.value.length, e = input.selectionEnd ?? s;
         input.value = input.value.slice(0, s) + c + input.value.slice(e);
         input.focus(); input.setSelectionRange(s + 1, s + 1); input.dispatchEvent(new Event("input"));
@@ -97,12 +100,12 @@
       const whole = d.q.replace("___", d.a);
       if (typed && typedDrill(d)) {
         const prompt = d.base ? d.q.replace("___", "___ (" + d.base + ")") : d.q;
-        return { type: "type", form: true, unit: unit.id, ask: t("Type the missing word"), prompt, promptIt: true, sub: d.en, answer: d.a, after: whole, sayAfter: whole, grammar,
+        return { type: "type", form: true, unit: unit.id, ik: "typed", ask: t("Type the missing word"), prompt, promptIt: true, sub: d.en, answer: d.a, after: whole, sayAfter: whole, grammar,
           grade: (g) => I.gradeForm(g, d.a, d.also),
           about: "Fill the gap, typed (no options): \"" + prompt + "\" (meaning: \"" + String(d.en).slice(0, 300) + "\"). Correct answer: \"" + d.a + "\"" + (d.also && d.also.length ? ", also accepted: \"" + d.also.join("\", \"") + "\"" : "") + "." };
       }
       const opts = shuffle(d.options);
-      return { type: "choice", unit: unit.id, ask: t("Fill the gap"), prompt: d.q, promptIt: true, sub: d.en, options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(d.a), after: whole, sayAfter: whole, grammar };
+      return { type: "choice", unit: unit.id, ik: "drill", ask: t("Fill the gap"), prompt: d.q, promptIt: true, sub: d.en, options: opts.map((o) => ({ label: o, it: true })), answer: opts.indexOf(d.a), after: whole, sayAfter: whole, grammar };
     },
     build(unit, ph) {
       const clean = ph[0].replace(/[.!?]+$/, "");
@@ -115,7 +118,13 @@
     match(unit, vs) { return { type: "match", unit: unit.id, pairs: vs.map((v) => [v[0], v[1]]) }; },
     // from: where the question comes from, for the tutor's "Why?": { unit } (a unit's id) or { level }, and { text } when
     // the passage is not shown as the context.
-    comp(q, context, from) { from = from || {}; return { type: "choice", ask: t("Choose the right answer"), prompt: q.q, options: q.options.map((o) => ({ label: o })), answer: q.a, context, unit: from.unit, level: from.level, source: from.text }; },
+    // A question in Italian (a unit with qlang "it": it carries `en`, its gloss in the interface language) is shown in
+    // Italian, its instruction too, and the gloss comes after the answer.
+    comp(q, context, from) {
+      from = from || {};
+      const it = q.en != null;
+      return { type: "choice", ik: "comp", itAsk: it, ask: t("Choose the right answer"), prompt: q.q, promptIt: it, options: q.options.map((o) => ({ label: o, it })), answer: q.a, context, unit: from.unit, level: from.level, source: from.text, note: it ? q.en : undefined };
+    },
   };
   /* ---------- typed answers: which drills may be typed ---------- */
   // A drill is typed (in p2 and the weekly check) when it says so (`typed`, set after two blind solvers typed its answer),
@@ -234,9 +243,9 @@
       list.forEach((s, i) => { s.i = i; const k = I.norm(s.it); if (best[k] == null || PRI[s.src] < PRI[list[best[k]].src]) best[k] = i; });
       list.forEach((s) => {
         // a dialogue line on its own is read in the voice picked for the sentence: only where that is the speaker's ("Sono italiana")
-        const voice = s.src !== "d" || !s.who || I.genderOf(s.who) === voiceOf(s.it);
+        const voice = s.src !== "d" || !s.who || ((r.dialogue.cast || {})[s.who] || I.genderOf(s.who)) === voiceOf(s.it); // the dialogue's cast names it
         const first = best[I.norm(s.it)] === s.i, ok = first && voice && !ODD.test(s.it), n = s.it.trim().split(/\s+/).length;
-        s.n = n; s.ens = words(s.en); s.itw = words(s.it); s.enn = String(s.en).split(/\s+/).length;
+        s.ok = ok; s.n = n; s.ens = words(s.en); s.itw = words(s.it); s.enn = String(s.en).split(/\s+/).length;
         s.dict = ok && n >= 3 && n <= 9 && s.it.length <= 60;
         s.build = ok && n >= 3 && n <= 8 && s.it.length <= 48 && !/[.!?:;]/.test(s.it.replace(/[.!?]+$/, ""));
         s.mean = ok && n >= 2 && n <= 12; s.could = s.mean;
@@ -357,6 +366,147 @@
   // a sentence's English in the interface language
   const enOf = (u, s) => (s.src === "v" ? u.vocab[s.j][3] : s.src === "g" ? u.grammar[s.gi].examples[s.j][1] : s.src === "d" ? u.dialogue.lines[s.j][2] : u.phrases[s.j][1]);
 
+  /* ---------- In pratica (tools/SCHEMA.md): the transaction (`pratica`), everyday texts (`realia`), monologues (`listen`) ---------- */
+  // Does the unit have any of it? Only such a unit gets the session "In pratica" (tx, pt, p3) and the 20-question weekly
+  // check; every other unit plays exactly as before.
+  const practical = (r) => !!(r && (r.pratica || (r.realia && r.realia.length) || (r.listen && r.listen.length)));
+  // A realia's render shape, by its type: labelled rows, a grid, lines of text, a form with fields.
+  const SHAPE = { form: "form", table: "grid", card: "rows", ticket: "rows", notice: "text", sign: "text", ad: "text", steps: "text", poster: "text" };
+  // Every word a realia shows (its proofs are quoted from it; the tutor's "Why?" gets it).
+  const realiaText = (x) => [x.title].concat(x.head || [], (x.rows || []).map((r) => r.join(" ")), x.lines || [], (x.fields || []).map((f) => f[0] + (f[1] != null ? ": " + f[1] : "")), x.source ? [x.source] : []).filter(Boolean).join("\n");
+  // Deck "pq" in fixed slots, so each list may grow at its end without moving another (saved progress points at a slot):
+  // the transaction's true/false 0-15, its ordering runs 16-19, "what do you answer?" 20-31 (its learner's lines that
+  // answer the other speaker, in order); each of up to 4 realia 24 slots from 32 (true/false 0-15, questions 16-23); each
+  // of up to 4 monologues 24 slots from 128 (the same); a form to fill in 224-227 (by the realia's index). Dealt with their
+  // text, never noted as missed (like dq and rq).
+  const PS = { ptf: 0, pord: 16, prep: 20, real: 32, lis: 128, form: 224, per: 24, n: 228 };
+  // Italian instructions, shown (with the interface language under them) on items asked in Italian: a unit with
+  // `qlang: "it"` (its comprehension items) and the mock exam of a level with its own exam tasks.
+  const IT_ASK = { tf: "Vero o falso?", comp: "Scegli la risposta giusta.", reply: "Che cosa rispondi?", gap: "Ascolta e scrivi la parola che manca.", form: "Completa il modulo.",
+    order: "Metti in ordine.", drill: "Completa la frase.", typed: "Scrivi la parola che manca.", passage: "Completa il testo.", transform: "Trasforma la frase.", match: "Abbina le due parti.", sort: "Metti ogni elemento nel gruppo giusto." };
+  Object.assign(Pool, {
+    practical, realiaText, SHAPE, PS,
+    // "What do you answer?": the learner's lines that answer the other speaker's line before them, when the learner has
+    // at least three different lines (the right one and two others are the options).
+    replies(r) {
+      const pr = r.pratica;
+      if (!pr || !pr.learner) return [];
+      if (new Set(pr.lines.filter((l) => l[0] === pr.learner).map((l) => I.norm(l[1]))).size < 3) return [];
+      return pr.lines.map((l, j) => j).filter((j) => j > 0 && pr.lines[j][0] === pr.learner && pr.lines[j - 1][0] !== pr.learner);
+    },
+    practice(r) {
+      if (POOL["pq" + r.id]) return POOL["pq" + r.id];
+      const out = new Array(PS.n).fill(null), pr = r.pratica;
+      if (pr) {
+        (pr.tf || []).slice(0, 16).forEach((x, j) => { out[PS.ptf + j] = { kind: "tf", src: "p", j }; });
+        (pr.order || []).slice(0, 4).forEach((x, j) => { out[PS.pord + j] = { kind: "order", src: "p", j }; });
+        Pool.replies(r).slice(0, 12).forEach((j, k) => { out[PS.prep + k] = { kind: "reply", src: "p", j }; });
+      }
+      (r.realia || []).slice(0, 4).forEach((x, k) => {
+        (x.tf || []).slice(0, 16).forEach((y, j) => { out[PS.real + k * PS.per + j] = { kind: "tf", src: "r", k, j }; });
+        (x.questions || []).slice(0, 8).forEach((y, j) => { out[PS.real + k * PS.per + 16 + j] = { kind: "q", src: "r", k, j }; });
+        if (x.type === "form" && x.source && (x.fields || []).some((f) => f[1] != null)) out[PS.form + k] = { kind: "form", src: "r", k, audio: !!x.voice };
+      });
+      (r.listen || []).slice(0, 4).forEach((x, k) => {
+        (x.tf || []).slice(0, 16).forEach((y, j) => { out[PS.lis + k * PS.per + j] = { kind: "tf", src: "l", k, j, audio: true }; });
+        (x.questions || []).slice(0, 8).forEach((y, j) => { out[PS.lis + k * PS.per + 16 + j] = { kind: "q", src: "l", k, j, audio: true }; });
+      });
+      return (POOL["pq" + r.id] = out);
+    },
+    // F9 gap dictation: a sentence of the unit (Pool.sentences, by its index) that holds exactly one of the unit's
+    // single-word headwords (4 letters or more), once; the word is the gap. { [index]: { word, at, len } }.
+    gaps(r) {
+      if (POOL["g" + r.id]) return POOL["g" + r.id];
+      const heads = [...new Set(r.vocab.map(headOf).filter((w) => /^\p{Ll}{4,}$/u.test(w)))], out = {};
+      Pool.sentences(r).forEach((s) => {
+        if (!s.ok || s.n < 4 || s.n > 14) return;
+        const hits = heads.map((w) => findWord(s.it, w)).filter((x) => x.length);
+        if (hits.length !== 1 || hits[0].length !== 1) return;
+        const m = hits[0][0], at = m.index + m[1].length;
+        out[s.i] = { word: m[2], at, len: m[2].length };
+      });
+      return (POOL["g" + r.id] = out);
+    },
+  });
+  // The kinds of monologue, named for the learner.
+  /* i18n:start */
+  const LISTEN_KIND = { announcement: "Announcement", machine: "Answering machine", voicemail: "Voicemail", forecast: "Weather forecast", message: "Message", guide: "Guide", radio: "Radio" };
+  const REALIA_KIND = { form: "Form", table: "Table", card: "Card", ticket: "Ticket", notice: "Notice", sign: "Sign", ad: "Advert", steps: "Instructions", poster: "Poster" };
+  /* i18n:end */
+  // A realia as a figure: Italian, left to right also in Hebrew; tables are real tables (th scope); a grid scrolls inside
+  // its own box on a phone. o.filled: a form shows its answers.
+  function realiaNode(x, o) {
+    const shape = SHAPE[x.type];
+    let body;
+    if (shape === "rows") body = h("table.realia-rows", h("tbody", x.rows.map((r) => h("tr", h("th", { scope: "row" }, r[0]), h("td", r[1])))));
+    else if (shape === "grid") body = h("div.realia-scroll", { tabindex: "0", role: "region", "aria-label": x.title }, h("table.realia-grid", h("thead", h("tr", x.head.map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", x.rows.map((r) => h("tr", r.map((c, j) => (j === 0 ? h("th", { scope: "row" }, c) : h("td", c))))))));
+    else if (shape === "text") body = x.type === "steps" ? h("ol.realia-lines", x.lines.map((l) => h("li", l))) : h("div.realia-lines", x.lines.map((l, j) => h(j === 0 ? "p.realia-head" : "p", l)));
+    else body = h("div.realia-fields", x.fields.map((f) => h("div.realia-field", h("span.realia-label", f[0]), h("span.realia-value", o && o.filled && f[1] != null ? f[1] : ""))));
+    return h("figure.realia.realia-" + shape + ".it", { dir: "ltr", lang: "it" },
+      h("figcaption", h("span.realia-kind", { dir: "auto", lang: I.lang() }, t(REALIA_KIND[x.type] || "Notice")), h("span.realia-title", x.title)), body);
+  }
+  const tfItem = (unit, x, context, proof, itAsk, about) => ({ type: "choice", unit: unit.id, ik: "tf", itAsk, ask: t("True or false?"), prompt: x[0], promptIt: true, long: true,
+    options: [{ label: "Vero", it: true }, { label: "Falso", it: true }], answer: x[1] ? 0 : 1, context, after: proof, note: x[2],
+    about: "True or false: \"" + x[0] + "\" Correct answer: " + (x[1] ? "true (Vero)" : "false (Falso)") + ". " + (about || "The text says: \"" + proof + "\".") });
+  const CTX = {}; // the contexts of a unit's practice items, one object per text, so a run of its questions shares one panel
+  Object.assign(Q, {
+    // One slot of deck "pq". o: { memo (contexts made for this round, the mock exam's own), limit (plays of a listening
+    // text, the exam: 2), listen (the transaction's true/false heard, not read), exam (every instruction in Italian) }
+    pq(unit, i, o) {
+      o = o || {};
+      const r = raw(unit), m = Pool.practice(r)[i];
+      if (!m) return null;
+      const itAsk = r.qlang === "it" || !!o.exam, key = I.lang() + "|" + r.id, memo = o.memo || CTX[key] || (CTX[key] = {});
+      const ctx = (k, make) => memo[k] || (memo[k] = Object.assign(make(), o.limit ? { limit: o.limit } : {}));
+      const lineOf = (l) => l[0] + ": " + l[1];
+      if (m.src === "p") {
+        const pr = r.pratica, lp = unit.pratica;
+        const c = ctx(o.listen ? "pa" : "p", () => (o.listen ? { kind: "audio", title: pr.title, note: lp.setting, lines: I.cast(pr.lines, pr.cast) } : { kind: "text", title: pr.title, text: pr.lines.map(lineOf).join("\n\n") }));
+        if (m.kind === "tf") { const x = pr.tf[m.j]; return tfItem(unit, lp.tf[m.j], c, lineOf(pr.lines[x[3]]), itAsk); }
+        if (m.kind === "order") {
+          const [from, to] = pr.order[m.j], lines = pr.lines.slice(from, to + 1).map((l) => ({ who: l[0], text: l[1] }));
+          let order = shuffle(lines.map((l, n) => n));
+          if (order.every((k, n) => k === n)) order = order.slice(1).concat(order[0]);
+          return { type: "order", unit: unit.id, ik: "order", itAsk, ask: t("Put the lines of the conversation in order"), title: pr.title, lines, order, about: "Put in order: " + lines.map((l) => l.who + ": " + l.text).join(" / ") + " (this is the right order)." };
+        }
+        // what do you answer: the other speaker's line, the learner's reply among two other lines of the learner's
+        const right = pr.lines[m.j][1], others = pick([...new Set(pr.lines.filter((l) => l[0] === pr.learner && I.norm(l[1]) !== I.norm(right)).map((l) => l[1]))], 2), opts = shuffle([right].concat(others));
+        return { type: "choice", unit: unit.id, ik: "reply", itAsk, ask: t("What do you answer?"), prompt: lineOf(pr.lines[m.j - 1]), promptIt: true, long: true, options: opts.map((x) => ({ label: x, it: true })),
+          answer: opts.indexOf(right), after: pr.learner + ": " + right, note: lp.lines[m.j][2], about: "In the conversation \"" + pr.title + "\" the other person says \"" + pr.lines[m.j - 1][1] + "\". The right reply is \"" + right + "\"." };
+      }
+      const x = (m.src === "r" ? r.realia : r.listen)[m.k], lx = (m.src === "r" ? unit.realia : unit.listen)[m.k];
+      if (m.kind === "form") return Q.fill(x, lx.en, { unit: unit.id, itAsk });
+      const c = m.src === "r" ? ctx("r" + m.k, () => ({ kind: "realia", title: x.title, realia: x }))
+        : ctx("l" + m.k, () => ({ kind: "audio", title: x.title, note: t(LISTEN_KIND[x.kind] || "Message"), lines: [{ text: x.text, g: x.voice }] }));
+      const text = m.src === "r" ? realiaText(x) : x.text;
+      if (m.kind === "tf") return tfItem(unit, lx.tf[m.j], c, x.tf[m.j][3], itAsk, "The text: \"" + text.slice(0, 1200) + "\". The words that decide it: \"" + x.tf[m.j][3] + "\".");
+      return Object.assign(Q.comp(lx.questions[m.j], c, { unit: unit.id, text }), itAsk ? { itAsk } : {});
+    },
+    // F11: a form filled in from a short text (or from its recording, `voice`): each field with an answer one typed
+    // answer, strict (ITALIANO.gradeForm with the field's `also`); the item scores one per field. o: { unit, itAsk }.
+    fill(x, en, o) {
+      o = o || {};
+      const fields = x.fields.filter((f) => f[1] != null).map((f) => ({ label: f[0], answer: f[1], also: f[2] || [] }));
+      return { type: "form", unit: o.unit, ik: "form", itAsk: !!o.itAsk, ask: t("Fill in the form"), title: x.title, fields, source: x.voice ? null : x.source, audio: x.voice ? [{ text: x.source, g: x.voice }] : null,
+        listens: !!x.voice, note: en || null, about: "Fill in the form \"" + x.title + "\" from this text: \"" + x.source + "\". The answers: " + fields.map((f) => f.label + ": " + f.answer).join("; ") + "." };
+    },
+    // F9: hear a sentence, type the word that is missing from it (strict). Needs a voice: never offered without one.
+    gap(unit, i) {
+      const r = raw(unit), s = Pool.sentences(r)[i], g = Pool.gaps(r)[i];
+      if (!s || !g) return null;
+      const prompt = s.it.slice(0, g.at) + "___" + s.it.slice(g.at + g.len);
+      return { type: "type", form: true, unit: unit.id, ik: "gap", itAsk: r.qlang === "it", ask: t("Listen and type the missing word"), prompt, promptIt: true, audio: s.it, answer: g.word, after: s.it, note: enOf(unit, s),
+        grade: (x) => I.gradeForm(x, g.word), about: "Gap dictation: the learner heard \"" + s.it + "\" and saw \"" + prompt + "\". Correct answer: \"" + g.word + "\"." };
+    },
+    // The transaction's role play: each of the learner's lines, said after the other speaker's line before it (cue).
+    role(unit) {
+      const pr = raw(unit).pratica, lp = unit.pratica, cast = I.cast(pr.lines, pr.cast);
+      return pr.lines.map((l, j) => j).filter((j) => pr.lines[j][0] === pr.learner).map((j) => ({ type: "speak", unit: unit.id, it: pr.lines[j][1], en: lp.lines[j][2], g: cast[j].g,
+        cue: j > 0 && pr.lines[j - 1][0] !== pr.learner ? { who: pr.lines[j - 1][0], text: pr.lines[j - 1][1], g: cast[j - 1].g } : null }));
+    },
+  });
+
   Object.assign(Q, {
     // Hear a sentence (or read it where there is no voice), choose what it means.
     meaning(unit, s) {
@@ -427,15 +577,15 @@
       if (k.t === "match") {
         const ASK = { qa: t("Match each question with its answer"), halves: t("Join the two halves of each sentence"), colloc: t("Match each verb with the words that go with it"),
           opposites: t("Match each word with its opposite"), signs: t("Match each sign with its meaning") };
-        return { type: "match", unit: unit.id, task: true, quiet: true, ask: ASK[k.kind], bothIt: k.kind !== "signs", pairs: k.pairs.map((p) => [p[0], p[1]]) };
+        return { type: "match", unit: unit.id, task: true, quiet: true, ik: "match", ask: ASK[k.kind], bothIt: k.kind !== "signs", pairs: k.pairs.map((p) => [p[0], p[1]]) };
       }
       if (k.t === "sort") {
         const items = shuffle(rk.items.map((x) => ({ text: x[0], bin: x[1] })));
-        return { type: "sort", unit: unit.id, ask: k.ask, bins: (rk.binsIt ? rk.bins : k.bins).slice(), binsIt: !!rk.binsIt, items,
+        return { type: "sort", unit: unit.id, ik: "sort", ask: k.ask, bins: (rk.binsIt ? rk.bins : k.bins).slice(), binsIt: !!rk.binsIt, items,
           about: "Sort into groups (" + rk.bins.join(" / ") + "): " + rk.items.map((x) => x[0] + " → " + rk.bins[x[1]]).join("; ") + "." };
       }
       if (k.t === "passage") {
-        return { type: "passage", unit: unit.id, ask: t("Complete the text"), title: rk.title || null, text: rk.text, en: k.en,
+        return { type: "passage", unit: unit.id, ik: "passage", ask: t("Complete the text"), title: rk.title || null, text: rk.text, en: k.en,
           gaps: rk.gaps.map((g) => (g.options ? { a: g.a, options: shuffle(g.options) } : { a: g.a, base: g.base, also: g.also || [] })),
           about: "A text with gaps: \"" + rk.text.slice(0, 600) + "\". The answers in order: " + rk.gaps.map((g) => "\"" + g.a + "\"").join(", ") + "." };
       }
@@ -443,7 +593,7 @@
         const HOW = { formal: t("Say it formally, with Lei"), informal: t("Say it informally, with tu"), plural: t("Put it in the plural"), singular: t("Put it in the singular"),
           negative: t("Make it negative"), past: t("Put it in the passato prossimo"), imperfect: t("Put it in the imperfetto"), pronoun: t("Rewrite it with a pronoun"), question: t("Make it a question") };
         const after = rk.from + " → " + rk.a;
-        return { type: "type", form: true, unit: unit.id, ask: HOW[k.how], prompt: rk.from, promptIt: true, long: true, sub: k.en, answer: rk.a, after, sayAfter: rk.a,
+        return { type: "type", form: true, unit: unit.id, ik: "transform", ask: HOW[k.how], prompt: rk.from, promptIt: true, long: true, sub: k.en, answer: rk.a, after, sayAfter: rk.a,
           grade: (x) => I.gradeForm(x, rk.a, rk.also),
           about: "Rewrite the sentence (" + rk.how + "): \"" + rk.from + "\" (meaning of the answer: \"" + String(k.en).slice(0, 300) + "\"). Correct answer: \"" + rk.a + "\"" + (rk.also && rk.also.length ? ", also accepted: \"" + rk.also.join("\", \"") + "\"" : "") + "." };
       }
@@ -459,7 +609,7 @@
         const src = m.src === "d" ? r.dialogue : r.reading, x = src.tf[m.j], en = (m.src === "d" ? unit.dialogue : unit.reading).tf[m.j][2];
         const context = m.src === "d" ? { kind: "text", title: r.dialogue.title, text: r.dialogue.lines.map(lineOf).join("\n\n") } : { kind: "text", title: r.reading.title, text: r.reading.text };
         const proof = m.src === "d" ? lineOf(r.dialogue.lines[x[3]]) : x[3];
-        return { type: "choice", unit: unit.id, ask: t("True or false?"), prompt: x[0], promptIt: true, long: true, options: [{ label: "Vero", it: true }, { label: "Falso", it: true }], answer: x[1] ? 0 : 1,
+        return { type: "choice", unit: unit.id, ik: "tf", itAsk: r.qlang === "it", ask: t("True or false?"), prompt: x[0], promptIt: true, long: true, options: [{ label: "Vero", it: true }, { label: "Falso", it: true }], answer: x[1] ? 0 : 1,
           context, after: proof, note: en, about: "True or false: \"" + x[0] + "\" Correct answer: " + (x[1] ? "true (Vero)" : "false (Falso)") + ". The text says: \"" + proof + "\"." };
       }
       if (m.kind === "order") {
@@ -467,7 +617,7 @@
         const lines = m.src === "d" ? r.dialogue.lines.slice(from, to + 1).map((l) => ({ who: l[0], text: l[1] })) : Pool.textSentences(r.reading.text).slice(from, to + 1).map((s) => ({ who: "", text: s }));
         let order = shuffle(lines.map((l, n) => n));
         if (order.every((k, n) => k === n)) order = order.slice(1).concat(order[0]); // never already in order
-        return { type: "order", unit: unit.id, ask: m.src === "d" ? t("Put the lines of the conversation in order") : t("Put the sentences in order"), title: m.src === "d" ? r.dialogue.title : r.reading.title, lines, order,
+        return { type: "order", unit: unit.id, ik: "order", itAsk: r.qlang === "it", ask: m.src === "d" ? t("Put the lines of the conversation in order") : t("Put the sentences in order"), title: m.src === "d" ? r.dialogue.title : r.reading.title, lines, order,
           about: "Put in order: " + lines.map((l) => (l.who ? l.who + ": " : "") + l.text).join(" / ") + " (this is the right order)." };
       }
       if (m.rule === "gender") return { type: "sort", unit: unit.id, ask: t("Masculine or feminine? Sort each noun."), bins: [t("Masculine"), t("Feminine")], items: shuffle(m.items.map((x) => ({ text: x[0], bin: x[1] }))),
@@ -483,7 +633,7 @@
   // missing or malformed, and the worst that can happen is a few repeats. Pools: d drills, v vocab, s Pool.sentences, f Pool.forms,
   // fp Pool.pairs,
   // tk the unit's written tasks (not "t": that is the record's day), x the slots of Pool.marks (true or false, ordering, the generated sorts),
-  // dq the dialogue's questions, rq the reading's (dealt, never noted as missed: they make sense only beside their text).
+  // dq the dialogue's questions, rq the reading's, pq the slots of Pool.practice (dealt, never noted as missed: they make sense only beside their text).
   const fnv = (str) => { let x = 2166136261; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
   const seeded = (n, seed) => { // mulberry32 + Fisher-Yates
     const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let x = seed; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
@@ -491,7 +641,7 @@
     for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   };
-  const POOLS = ["d", "v", "s", "f", "fp", "tk", "x"], DECKS = POOLS.concat(["dq", "rq"]), KEEP = 12, ints = (a) => Array.isArray(a) && a.every((x) => Number.isInteger(x) && x >= 0);
+  const POOLS = ["d", "v", "s", "f", "fp", "tk", "x"], DECKS = POOLS.concat(["dq", "rq", "pq"]), KEEP = 12, ints = (a) => Array.isArray(a) && a.every((x) => Number.isInteger(x) && x >= 0);
   const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
   const has = (a, i) => ((a[1 + (i >> 5)] || 0) >>> (i & 31)) & 1;
   const mark = (a, i, on) => { const w = 1 + (i >> 5); while (a.length <= w) a.push(0); a[w] = (on ? a[w] | (1 << (i & 31)) : a[w] & ~(1 << (i & 31))) >>> 0; };
@@ -568,7 +718,7 @@
 
   /* ---------- rounds ---------- */
   const keyed = (item, u, p, i, again) => (item ? Object.assign(item, { key: { u: u.id, p, i }, again: !!again }) : null);
-  const sizeOf = (u, p) => { const r = raw(u); return p === "d" ? r.drills.length : p === "v" ? r.vocab.length : p === "s" ? Pool.sentences(r).length : p === "dq" ? r.dialogue.questions.length : p === "rq" ? r.reading.questions.length : p === "tk" ? (r.tasks || []).length : p === "x" ? XS.n : p === "fp" ? Pool.pairs(r).length : Pool.forms(r).length; };
+  const sizeOf = (u, p) => { const r = raw(u); return p === "d" ? r.drills.length : p === "v" ? r.vocab.length : p === "s" ? Pool.sentences(r).length : p === "dq" ? r.dialogue.questions.length : p === "rq" ? r.reading.questions.length : p === "tk" ? (r.tasks || []).length : p === "x" ? XS.n : p === "pq" ? PS.n : p === "fp" ? Pool.pairs(r).length : Pool.forms(r).length; };
   // which sentences a mode may use; dialogue lines only once the unit's dialogue has been met
   const fits = (s, mode, dlg) => (s.src !== "d" || dlg) && (mode === "cloze" ? !!s.cloze : mode === "speak" ? s.dict : s[mode]);
   const MAKE = {
@@ -663,7 +813,9 @@
     if (!Pool.formats(r)) return out;
     const T = r.tasks || [], M = Pool.marks(r), missed = round === "p1" ? 0 : 1;
     if (T.some((x) => KINDS[round].includes(x.t))) deal(u, "tk", 1, { pred: (i) => KINDS[round].includes(T[i].t), missed, group: (i) => T[i].t }).forEach(({ i, again }) => out.push(keyed(Q.task(u, i), u, "tk", i, again)));
-    if (M.some((m) => m && FIT[round](m))) deal(u, "x", 1, { pred: (i) => !!M[i] && FIT[round](M[i]), missed, group: (i) => M[i].kind }).forEach(({ i, again }) => out.push(keyed(Q.mark(u, i), u, "x", i, again)));
+    // "who says it" only once the unit's dialogue block has been opened (Store): before, the lines mean nothing yet
+    const met = !!Store.unit(u.id).d, fit = (m) => !!m && FIT[round](m) && (m.rule !== "speaker" || met);
+    if (M.some(fit)) deal(u, "x", 1, { pred: (i) => fit(M[i]), missed, group: (i) => M[i].kind }).forEach(({ i, again }) => out.push(keyed(Q.mark(u, i), u, "x", i, again)));
     return out.filter(Boolean);
   };
 
@@ -691,6 +843,7 @@
     // typed: the dictation, two gaps, a form, a word from its letters.
     // With the formats, two of the drills give way to them, and a transformation (typed) takes the place of a typed drill.
     quiz(u) {
+      if (practical(raw(u))) return quiz20(u);
       const ex = extras(u, "q"), typedTask = ex.some((it) => it.type === "type");
       const vs = deal(u, "v", 4).map(({ i }, k) => (k === 2 ? lettersOr(u, i, () => Q.vocab(u, u.vocab[i], "en-it")) : keyed(Q.vocab(u, u.vocab[i], k < 3 ? "en-it" : "listen"), u, "v", i)));
       return dealt(shuffle(fill(u, [].concat(drills(u, 7 - ex.length, Store.unit(u.id).q != null ? 3 : 0, typedTask ? 1 : 2), formsOr(u, 1, ["type"]), vs, sent(u, "mean", 1), sent(u, "build", 2), sent(u, "dict", 1), ex), 16)));
@@ -717,20 +870,123 @@
       return pick(all, n).map(([u, s]) => keyed(MAKE[kind === "shadow" ? "speak" : "dict"](u, s), u, "s", s.i));
     },
   };
+  /* ---------- In pratica: the rounds ---------- */
+  // items of deck "pq" whose slot passes pred(slot)
+  const pqDeal = (u, n, pred, o) => { const P = Pool.practice(raw(u)); return n > 0 ? deal(u, "pq", n, Object.assign({ pred: (i) => !!P[i] && pred(P[i]) }, o || {})).map(({ i }) => keyed(Q.pq(u, i), u, "pq", i)).filter(Boolean) : []; };
+  // a listening item only with a voice, and not when the learner said "I can't listen right now" (o.quiet): never faked
+  const hears = (o) => Speech.canSpeak() && !(o && o.quiet);
+  const gapsFor = (u, n, dlg) => { const r = raw(u), G = Pool.gaps(r), S = Pool.sentences(r); return deal(u, "s", n, { pred: (i) => !!G[i] && (S[i].src !== "d" || dlg) }).map(({ i }) => keyed(Q.gap(u, i), u, "s", i)).filter(Boolean); };
+  // The weekly check of a unit with In pratica: twenty questions (tools/SCHEMA.md): 6 gaps with options, 3 typed (2 gaps,
+  // 1 form), 3 words (2 chosen, 1 from its missing letters), 2 sentences (word order, meaning), 1 gap dictation (or a
+  // dictation; without a voice a sentence's meaning, read), 2 true or false on one realia (else the transaction's, else the
+  // dialogue's), 1 match, 1 sort, 1 transformation (the unit's tasks; else a word match, the generated sort, and what is
+  // missing is made up with sentences and drills, as in the other rounds). A retake brings back up to three missed drills.
+  function quiz20(u) {
+    const r = raw(u), ear = Speech.canSpeak(), T = r.tasks || [], dlg = !!Store.unit(u.id).d;
+    const tk = (kind) => (T.some((x) => x.t === kind) ? deal(u, "tk", 1, { pred: (i) => T[i].t === kind, missed: 1 }).map(({ i, again }) => keyed(Q.task(u, i), u, "tk", i, again)) : []);
+    const R = (r.realia || []).slice(0, 4).map((x, k) => k).filter((k) => (r.realia[k].tf || []).length >= 2);
+    let tf = [];
+    if (R.length) { const k = R[Math.floor(Math.random() * R.length)]; tf = pqDeal(u, 2, (m) => m.src === "r" && m.k === k && m.kind === "tf"); }
+    else if (r.pratica && (r.pratica.tf || []).length >= 2) tf = pqDeal(u, 2, (m) => m.src === "p" && m.kind === "tf");
+    else { const M = Pool.marks(r); tf = deal(u, "x", 2, { pred: (i) => !!M[i] && M[i].kind === "tf" && M[i].src === "d" }).map(({ i }) => keyed(Q.mark(u, i), u, "x", i)); }
+    const match = tk("match");
+    if (!match.length) { const vs = deal(u, "v", 5).map(({ i }) => u.vocab[i]); if (vs.length >= 4) match.push(Q.match(u, vs)); }
+    const sort = tk("sort");
+    if (!sort.length) { const M = Pool.marks(r), at = [XS.gender].concat(dlg ? [XS.speaker] : []).find((i) => M[i]); if (at != null) sort.push(keyed(Q.mark(u, at), u, "x", at)); }
+    const words = deal(u, "v", 3).map(({ i }, k) => (k === 2 ? lettersOr(u, i, () => Q.vocab(u, u.vocab[i], "en-it")) : keyed(Q.vocab(u, u.vocab[i], "en-it"), u, "v", i)));
+    const heard = ear ? gapsFor(u, 1, true) : [];
+    const items = [].concat(drills(u, 8, Store.unit(u.id).q != null ? 3 : 0, 2), formsOr(u, 1, ["type"]), words, sent(u, "build", 1), sent(u, "mean", 1),
+      heard.length ? heard : sent(u, ear ? "dict" : "mean", 1), tf, match, sort, tk("transform")).filter(Boolean);
+    return dealt(shuffle(fill(u, items, 20)).slice(0, 20));
+  }
+  Object.assign(Rounds, {
+    // p3: the transaction's lines ("what do you answer?", true/false or ordering), the realia's questions, a form to fill in,
+    // the monologues' questions and two gap dictations (these two only with a voice and without "I can't listen"),
+    // made up to twelve with typed drills. In this order, so the questions on one text come together.
+    p3(u, o) {
+      const ear = hears(o), out = [].concat(pqDeal(u, 2, (m) => m.kind === "reply"), pqDeal(u, 1, (m) => m.src === "p" && (m.kind === "tf" || m.kind === "order")),
+        pqDeal(u, 4, (m) => m.src === "r" && m.kind !== "form"), pqDeal(u, 1, (m) => m.kind === "form" && (ear || !m.audio)),
+        ear ? pqDeal(u, 2, (m) => m.src === "l") : [], ear ? gapsFor(u, 2, !!Store.unit(u.id).d) : []);
+      return dealt(out.length < 12 ? out.concat(drills(u, 12 - out.length, 1, 12 - out.length)) : out);
+    },
+    // pt: the everyday texts, up to three questions on each and the form; the monologues' questions only with a voice
+    texts(u, o) {
+      const r = raw(u), ear = hears(o), out = [];
+      (r.realia || []).slice(0, 4).forEach((x, k) => { out.push(...pqDeal(u, 3, (m) => m.src === "r" && m.k === k && m.kind !== "form"), ...pqDeal(u, 1, (m) => m.kind === "form" && m.k === k && (ear || !m.audio))); });
+      if (ear) (r.listen || []).slice(0, 4).forEach((x, k) => out.push(...pqDeal(u, 3, (m) => m.src === "l" && m.k === k)));
+      return dealt(out);
+    },
+    // tx: the transaction's own questions (up to four true/false and one ordering), read beside its text
+    pratica(u) { return dealt(pqDeal(u, 4, (m) => m.src === "p" && m.kind === "tf").concat(pqDeal(u, 1, (m) => m.src === "p" && m.kind === "order"))); },
+    role(u) { return Q.role(u); },
+    // The mock exam of a level with its own exam tasks: a section's items, in Italian, drawn at random from the level's
+    // units (never from their decks). k: "a" listening, "l" reading, "s" grammar.
+    exam(units, k) {
+      const R = raw, idx = (P, f) => P.map((m, i) => (m && f(m) ? i : -1)).filter((i) => i >= 0), num = (a, b) => a - b, out = [], memo = {};
+      const lineOf = (l) => l[0] + ": " + l[1];
+      if (k === "a") {
+        const o = { memo, limit: 2, listen: true, exam: true };
+        // 1: a transaction (else a dialogue), four true/false statements, heard
+        const tp = units.filter((u) => R(u).pratica && (R(u).pratica.tf || []).length >= 4), td = units.filter((u) => (R(u).dialogue.tf || []).length >= 4);
+        if (tp.length) { const u = pick(tp, 1)[0]; out.push(...pick(idx(Pool.practice(R(u)), (m) => m.src === "p" && m.kind === "tf"), 4).sort(num).map((i) => Q.pq(u, i, o))); }
+        else if (td.length) {
+          const u = pick(td, 1)[0], d = R(u).dialogue, c = { kind: "audio", title: d.title, note: u.dialogue.setting, lines: I.cast(d.lines, d.cast), limit: 2 };
+          out.push(...pick([...d.tf.keys()], 4).sort(num).map((j) => tfItem(u, u.dialogue.tf[j], c, lineOf(d.lines[d.tf[j][3]]), true)));
+        }
+        // 2: two monologues, two questions each (questions in Italian; else true/false)
+        pick(units.flatMap((u) => (R(u).listen || []).slice(0, 4).map((x, n) => [u, n])), 2).forEach(([u, n]) => {
+          out.push(...pick(idx(Pool.practice(R(u)), (m) => m.src === "l" && m.k === n && (m.kind === "tf" || R(u).qlang === "it")), 2).sort(num).map((i) => Q.pq(u, i, o)));
+        });
+        // 3: gap dictation, four sentences
+        pick(units.flatMap((u) => Object.keys(Pool.gaps(R(u))).map((i) => [u, Number(i)])), 4).forEach(([u, i]) => out.push(Q.gap(u, i)));
+      } else if (k === "l") {
+        // 1: a reading, four questions in Italian (a unit with qlang "it"), else four of its true/false statements
+        const rq = units.filter((u) => u.reading && R(u).qlang === "it" && R(u).reading.questions.length >= 4), rt = units.filter((u) => u.reading && (R(u).reading.tf || []).length >= 4);
+        if (rq.length) out.push(...Rounds.reading(pick(rq, 1)[0], { free: true }));
+        else if (rt.length) { const u = pick(rt, 1)[0], rd = R(u).reading, c = { kind: "text", title: rd.title, text: rd.text }; out.push(...pick([...rd.tf.keys()], 4).sort(num).map((j) => tfItem(u, u.reading.tf[j], c, rd.tf[j][3], true))); }
+        // 2: two realia, two true/false statements each
+        pick(units.flatMap((u) => (R(u).realia || []).slice(0, 4).map((x, n) => [u, n]).filter(([v, n]) => (R(v).realia[n].tf || []).length >= 2)), 2).forEach(([u, n]) => {
+          out.push(...pick(idx(Pool.practice(R(u)), (m) => m.src === "r" && m.k === n && m.kind === "tf"), 2).sort(num).map((i) => Q.pq(u, i, { memo, exam: true })));
+        });
+        // 3: a match (question and answer, or two halves: both sides Italian), else putting lines in order
+        const ma = units.flatMap((u) => (R(u).tasks || []).map((x, i) => [u, i]).filter(([v, i]) => R(v).tasks[i].t === "match" && ["qa", "halves"].includes(R(v).tasks[i].kind)));
+        if (ma.length) { const [u, i] = pick(ma, 1)[0]; out.push(Q.task(u, i)); }
+        else {
+          const ru = units.flatMap((u) => idx(Pool.practice(R(u)), (m) => m.kind === "order").map((i) => [u, i]));
+          if (ru.length) { const [u, i] = pick(ru, 1)[0]; out.push(Q.pq(u, i, { memo, exam: true })); }
+        }
+      } else {
+        // never from a section marked `beyond`
+        const beyond = (u, d) => Number.isInteger(d.g) && !!(R(u).grammar[d.g] || {}).beyond;
+        const D = units.flatMap((u) => R(u).drills.map((d, i) => [u, i]).filter(([v, i]) => !beyond(v, R(v).drills[i])));
+        const tasks = (kind) => units.flatMap((u) => (R(u).tasks || []).map((x, i) => [u, i]).filter(([v, i]) => R(v).tasks[i].t === kind));
+        // 1: a text with gaps; 2: six typed gaps; 3: four transformations, else six drills with options
+        const pa = tasks("passage");
+        if (pa.length) { const [u, i] = pick(pa, 1)[0]; out.push(Q.task(u, i)); }
+        const typed = pick(D.filter(([u, i]) => typedDrill(R(u).drills[i])), 6);
+        out.push(...typed.map(([u, i]) => Q.drill(u, u.drills[i], true)));
+        const tr = tasks("transform");
+        if (tr.length >= 4) out.push(...pick(tr, 4).map(([u, i]) => Q.task(u, i)));
+        else out.push(...pick(D.filter((x) => !typed.includes(x)), 6).map(([u, i]) => Q.drill(u, u.drills[i])));
+      }
+      return out.filter(Boolean).map((x) => Object.assign(x, { itAsk: true }));
+    },
+  });
   const ASK = { dq: 3, rq: 4 };
   const asked = (u, p, list, o) => (o && o.free ? pick([...list.keys()], ASK[p]) : dealt(deal(u, p, ASK[p]).map(({ i }) => i))).sort((a, b) => a - b).map((i) => list[i]);
   function audioContext(u) {
     const names = [...new Set(u.dialogue.lines.map((l) => l[0]))];
-    return { kind: "audio", title: u.dialogue.title, note: u.dialogue.setting, lines: I.cast(u.dialogue.lines) };
+    return { kind: "audio", title: u.dialogue.title, note: u.dialogue.setting, lines: I.cast(u.dialogue.lines, u.dialogue.cast) };
   }
 
   /* ---------- the runner ---------- */
+  const XPMAX = 3;
   // opts: {title, retry, onFinish({pct, right, total}), onExit, quiet (no result screen)}
   function run(host, items, opts) {
     opts = opts || {};
     const queue = items.map((it) => ({ it, first: true }));
     const total = items.length;
-    let pos = 0, right = 0, counted = 0, current = null, answered = false, keyHandler = null;
+    let pos = 0, right = 0, counted = 0, current = null, answered = false, keyHandler = null, xpRight = 0;
     const bar = h("div.rbar-fill"), count = h("span.rcount", { dir: "ltr" }); // "1 / 10", also in Hebrew
     const stage = h("div.stage"), foot = h("div.rfoot", { "aria-live": "polite" }); // the result is read out when it appears
     const root = h("div.runner",
@@ -751,7 +1007,8 @@
         if (answered) return; answered = true; info = info || {};
         // extra: shown and kept by its owner, never scored here (Basics items in a unit's round). score: an item of several
         // answers (a text with gaps) counts each one: { right, of }
-        if (current.first && !current.it.extra) { const sc = info.score; counted += sc ? sc.of : 1; right += sc ? sc.right : ok ? 1 : 0; }
+        // XP: an item of several answers earns as at most XPMAX answers (a text with gaps is one task, not six questions)
+        if (current.first && !current.it.extra) { const sc = info.score; counted += sc ? sc.of : 1; right += sc ? sc.right : ok ? 1 : 0; xpRight += sc ? Math.round((sc.right * Math.min(XPMAX, sc.of)) / sc.of) : ok ? 1 : 0; }
         if (current.first && current.it.key && current.it.type !== "speak") Deal.note(current.it.key, ok);
         if (current.first && current.it.onFirst) current.it.onFirst(ok); // items without a key keep their own record (js/basics.js)
         if (!ok && opts.retry && current.first) queue.push({ it: current.it, first: false });
@@ -809,7 +1066,7 @@
       done();
       // nothing scored (every answer shown, skipped or passed): no mark (pct null) and no XP
       const pct = counted ? Math.round((right / counted) * 100) : total ? null : 100;
-      const xp = pct == null ? 0 : right * 10 + (pct >= 90 ? 20 : 0);
+      const xp = pct == null ? 0 : xpRight * 10 + (pct >= 90 ? 20 : 0);
       if (xp) Store.addXP(xp);
       const res = { pct, right, total: counted, xp };
       if (opts.quiet) return opts.onFinish && opts.onFinish(res);
@@ -828,9 +1085,16 @@
 
   function contextPanel(c, fresh) {
     if (c.kind === "text") return h("details.ctx", { open: true }, h("summary", c.title), h("div.reading.it", c.text.split(/\n{2,}/).map((p) => h("p", p))));
-    const p = h("div.ctx.audio", h("div", h("div.eyebrow", t("Listening")), h("strong.it", c.title), c.note ? h("div.muted", { dir: "auto" }, c.note) : null),
-      sayBtn(c.lines, { big: true, label: fresh ? t("Play") : t("Play again"), tutor: c.tutor }));
-    return p;
+    if (c.kind === "realia") return h("div.ctx.ctx-realia", realiaNode(c.realia));
+    // c.limit: the text can be played that many times in all (the mock exam: twice), counted across its questions
+    let play;
+    if (c.limit) {
+      c.plays = c.plays || 0;
+      const lbl = h("span"), draw = () => { const left = c.limit - c.plays; lbl.textContent = left > 0 ? t("Play ({n} left)", { n: left }) : t("No more plays"); play.disabled = left <= 0; };
+      play = h("button.say.big", { type: "button", onclick: () => { if (c.plays >= c.limit) return; c.plays++; draw(); play.classList.add("on"); Speech.say(c.lines).finally(() => play.classList.remove("on")); } }, icon("play"), lbl);
+      draw();
+    } else play = sayBtn(c.lines, { big: true, label: fresh ? t("Play") : t("Play again"), tutor: c.tutor });
+    return h("div.ctx.audio", h("div", h("div.eyebrow", t("Listening")), h("strong.it", c.title), c.note ? h("div.muted", { dir: "auto" }, c.note) : null), play);
   }
 
   // The text a comprehension question is about: the reading, or the listening text's lines (at most PASSAGE characters).
@@ -867,8 +1131,50 @@
   // the first control takes the focus only for someone using the keyboard
   const firstFocus = (b) => { if (byKeys && b) setTimeout(() => { if (b.isConnected && !b.disabled && !b.hidden) b.focus({ preventScroll: true }); }, 30); };
 
+  // The instruction: in Italian with the interface language under it when the item is asked in Italian (itAsk: a unit
+  // with qlang "it", the mock exam of a level with its own tasks), otherwise in the interface language.
+  const askNode = (it, id, fallback) => {
+    const itk = it.itAsk && IT_ASK[it.ik];
+    return h("div.ask", id ? { id, dir: "auto" } : { dir: "auto" }, itk ? [h("span.it.ask-it", { dir: "ltr", lang: "it" }, itk), " ", h("small.ask-tr", { dir: "auto" }, it.ask || fallback)] : it.ask || fallback);
+  };
+
   /* ---------- renderers ---------- */
   const RENDER = {
+    // F11: a form with a field per answer, filled from a text (shown) or its recording (heard). Tab or Enter moves to the
+    // next field; Enter on the last checks. Each field is checked strictly and marked right or wrong in words and an
+    // icon, with the course's answer beside it; the item scores one per field.
+    form(it, api) {
+      const id = "ask-" + Date.now() + "-" + Math.floor(Math.random() * 1e6);
+      let cur = null;
+      const inputs = it.fields.map((f, j) => h("input.answer.it.form-in", { type: "text", id: id + "-f" + j, dir: "ltr", lang: "it", autocomplete: "off", autocorrect: "off", autocapitalize: "off", spellcheck: "false",
+        "aria-describedby": it.source ? id + "-src" : null, onfocus: (e) => { cur = e.target; } }));
+      const marks = it.fields.map(() => h("span.form-mark"));
+      const rows = it.fields.map((f, j) => h("div.form-row", h("label.form-label", { for: inputs[j].id }, f.label), inputs[j], marks[j]));
+      const check = h("button.btn.primary", { type: "button", onclick: submit }, t("Check"));
+      function submit() {
+        if (check.disabled || inputs.every((x) => !x.value.trim())) return;
+        check.disabled = true;
+        let right = 0;
+        it.fields.forEach((f, j) => {
+          const g = I.gradeForm(inputs[j].value, f.answer, f.also), ok = g !== "wrong";
+          if (ok) right++;
+          inputs[j].disabled = true; rows[j].classList.add(ok ? "right" : "wrong");
+          marks[j].append(icon(ok ? "check" : "x"), h("span.sr", ok ? t("Right") : t("Wrong")), g === "ok" ? null : h("span.it.form-key", { dir: "ltr" }, f.answer));
+        });
+        const n = it.fields.length;
+        api.answer(right === n, { score: { right, of: n }, title: right === n ? "Giusto!" : "Non proprio", detail: t("{r} of {n} fields right", { r: right, n }), note: it.note });
+      }
+      inputs.forEach((x, j) => x.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || x.disabled) return;
+        e.preventDefault(); e.stopPropagation();
+        if (e.repeat) return;
+        if (j < inputs.length - 1) inputs[j + 1].focus(); else submit();
+      }));
+      if (it.audio) Speech.say(it.audio);
+      setTimeout(() => inputs[0].focus({ preventScroll: true }), 30);
+      return h("div.q", askNode(it, id), it.source ? h("div.form-src.it", { id: id + "-src", dir: "ltr", lang: "it" }, it.source) : null, it.audio ? listenRow(it.audio, true) : null,
+        h("div.realia.realia-form.form-fill.it", { dir: "ltr", lang: "it" }, h("div.realia-title", it.title), rows), accentBar(() => cur || inputs[0]), h("div.row", check));
+    },
     choice(it, api) {
       // an option may carry node() (a picture shown instead of its label; the label stays the text for feedback and the tutor)
       // it.nokeys: no number badges or keys (on digit options, pressing 3 for "tre" would choose option 3). Its first option
@@ -885,7 +1191,7 @@
       if (!it.nokeys) api.keys((e) => { const n = Number(e.key); if (n >= 1 && n <= btns.length) choose(n - 1); });
       else if (byKeys) setTimeout(() => { if (btns[0].isConnected && !btns[0].disabled) btns[0].focus({ preventScroll: true }); }, 30); // no number keys: Tab and Enter instead
       if (it.audio && it.hidden) Speech.say(it.audio);
-      return h("div.q", h("div.ask", { id: askId }, it.ask), it.pic ? it.pic() : null,
+      return h("div.q", askNode(it, askId), it.pic ? it.pic() : null,
         it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : "") + (it.long ? ".long" : ""), { dir: it.promptIt ? "ltr" : "auto" }, it.prompt, it.audio && !it.hidden ? sayBtn(it.audio) : null) : null,
         it.audio && it.hidden ? listenRow(it.audio, true) : null,
         it.sub ? h("div.sub", { dir: "auto" }, it.sub) : null, h("div.opts" + (it.options.some((o) => o.node) ? ".pics" : ""), { role: "group", "aria-labelledby": askId }, btns));
@@ -919,7 +1225,7 @@
       setTimeout(() => input.focus({ preventScroll: true }), 30);
       // promptLabel: what a screen reader says for a prompt that is not words (a pattern of letters and blanks)
       const prompt = it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : "") + (it.letters ? ".pattern" : "") + (it.long ? ".long" : ""), { id: askId + "-p", dir: it.promptIt ? "ltr" : "auto" }, it.promptLabel ? h("span", { role: "img", "aria-label": it.promptLabel }, it.prompt) : it.prompt) : null;
-      return h("div.q", h("div.ask", { id: askId }, it.ask), it.pic ? it.pic() : null, prompt, it.audio ? listenRow(it.audio, true) : null,
+      return h("div.q", askNode(it, askId), it.pic ? it.pic() : null, prompt, it.audio ? listenRow(it.audio, true) : null,
         it.sub ? h("div.sub", { id: askId + "-s", dir: "auto" }, it.sub) : null, input, it.digits ? null : accentBar(input), h("div.row", check));
     },
     build(it, api) {
@@ -966,8 +1272,13 @@
           h("div.row.wrap", h("button.btn.ghost", { type: "button", onclick: () => api.answer(false, { title: "Ci riproviamo dopo", detail: it.it }) }, t("Not yet")),
             h("button.btn.primary", { type: "button", onclick: () => api.answer(true, { title: "Bene!", detail: it.it + " = " + it.en }) }, t("I said it well")))));
       }
-      Speech.say(it.it);
-      return h("div.q", h("div.ask", t("Listen, then say it aloud")), target, h("div.sub", { dir: "auto" }, it.en), listenRow(it.it, true), heard, actions);
+      // a line of a role play: the other speaker's line (cue) is heard in its voice and shown, then the learner says theirs;
+      // the model is there to hear (in the line's own voice, it.g)
+      const model = it.g ? [{ text: it.it, g: it.g }] : it.it;
+      if (it.cue) Speech.say([{ text: it.cue.text, g: it.cue.g }]); else Speech.say(model);
+      return h("div.q", h("div.ask", { dir: "auto" }, it.cue || it.g ? t("Your turn: say your line aloud") : t("Listen, then say it aloud")),
+        it.cue ? h("div.cue.it", { dir: "ltr" }, h("span.who", it.cue.who + ": "), h("span", it.cue.text), sayBtn([{ text: it.cue.text, g: it.cue.g }], { name: it.cue.who })) : null,
+        target, h("div.sub", { dir: "auto" }, it.en), listenRow(model, true), heard, actions);
     },
     match(it, api) {
       // it.bothIt: both columns Italian (a written matching task); it.ltr: the right column is digits. Each tile says whether it
@@ -979,14 +1290,22 @@
       const pick1 = (x, on) => { x.classList.toggle("sel", on); x.setAttribute("aria-pressed", on ? "true" : "false"); };
       function tap(b, i, side) {
         if (b.disabled) return;
+        // a tile picked while it still shows a wrong pair: its pending reset is cancelled, so it stays picked
+        if (b._reset) { clearTimeout(b._reset); b._reset = null; b.classList.remove("wrong"); }
         if (!side && !it.quiet) Speech.say(it.pairs[i][0]);
         if (!sel || sel.side === side) { sel && pick1(sel.b, false); sel = { b, i, side }; pick1(b, true); return; }
-        if (sel.i === i) { [b, sel.b].forEach((x) => { x.disabled = true; pick1(x, false); x.classList.add("right"); }); left--; said.textContent = t("Right") + ": " + it.pairs[i][0] + " – " + it.pairs[i][1]; }
-        else { slips++; const o = sel.b; [b, o].forEach((x) => x.classList.add("wrong")); said.textContent = t("Not a pair. Try again."); setTimeout(() => [b, o].forEach((x) => { x.classList.remove("wrong"); pick1(x, false); }), 500); }
+        if (sel.i === i) {
+          [b, sel.b].forEach((x) => { x.disabled = true; pick1(x, false); x.classList.add("right"); }); left--; said.textContent = t("Right") + ": " + it.pairs[i][0] + " – " + it.pairs[i][1];
+          // the focus leaves the tile that is now disabled: to the first left tile still to pair
+          const nx = A.find((x) => !x.disabled); if (nx) nx.focus({ preventScroll: true });
+        } else {
+          slips++; const o = sel.b; [b, o].forEach((x) => { x.classList.add("wrong"); pick1(x, false); x._reset = setTimeout(() => { x._reset = null; x.classList.remove("wrong"); }, 500); });
+          said.textContent = t("Not a pair. Try again.");
+        }
         sel = null;
         if (!left) api.answer(slips <= 1, { title: slips <= 1 ? "Giusto!" : "Fatto", detail: slips ? t("{n} slips", { n: slips }) : "" });
       }
-      return h("div.q", h("div.ask", { dir: "auto" }, it.ask || t("Match each Italian word with its meaning")), h("div.match", h("div.col", A), h("div.col", B)), said);
+      return h("div.q", askNode(it, null, t("Match each Italian word with its meaning")), h("div.match", h("div.col", A), h("div.col", B)), said);
     },
     // F5: one card at a time, a button per group (keys 1-3). Each card goes into its right group at once, marked right or
     // wrong in words and an icon. One scored answer for the set: right with at most one slip.
@@ -1001,7 +1320,8 @@
         const x = it.items[k], ok = x.bin === j;
         if (!ok) slips++;
         placed[x.bin].append(h("li." + (ok ? "right" : "wrong"), icon(ok ? "check" : "x"), h("span.sr", ok ? t("Right") : t("Wrong")), h("span.it", { dir: "ltr" }, x.text)));
-        said.textContent = (ok ? t("Right") : t("Wrong")) + ": " + x.text + " → " + it.bins[x.bin];
+        // the live region says what happened and then the next card (the card itself is not a live region: one message)
+        said.textContent = (ok ? t("Right") : t("Wrong")) + ": " + x.text + " → " + it.bins[x.bin] + (k + 1 < n ? ". " + t("Next: {x}", { x: it.items[k + 1].text }) : "");
         if (++k < n) return draw();
         btns.forEach((b) => { b.disabled = true; }); card.textContent = ""; count.textContent = "";
         api.answer(slips <= 1, { title: slips <= 1 ? "Giusto!" : "Non proprio", detail: slips ? t("{n} slips", { n: slips }) : t("No slips") });
@@ -1009,7 +1329,7 @@
       api.keys((e) => { const m = Number(e.key); if (m >= 1 && m <= btns.length) put(m - 1); });
       firstFocus(btns[0]);
       draw();
-      return h("div.q", h("div.ask", { dir: "auto", id: "ask-" + shownAt }, it.ask), h("div.sort-now", card, count),
+      return h("div.q", askNode(it, "ask-" + shownAt), h("div.sort-now", card, count),
         h("div.opts.sort-bins", { role: "group", "aria-labelledby": "ask-" + shownAt }, btns),
         h("div.sort-out", it.bins.map((b, j) => h("div.sort-col", h("div.sort-head" + (it.binsIt ? ".it" : ""), { dir: it.binsIt ? "ltr" : "auto" }, b), placed[j]))), said);
     },
@@ -1042,7 +1362,7 @@
       }
       api.keys((e) => { if (e.key === "Backspace") { e.preventDefault(); undo(); } });
       firstFocus(tiles[0]);
-      return h("div.q", h("div.ask", { dir: "auto" }, it.ask), it.title ? h("div.muted.it", { dir: "ltr" }, it.title) : null, list, h("div.order-bank", tiles), h("div.row.wrap", back, check), said);
+      return h("div.q", askNode(it), it.title ? h("div.muted.it", { dir: "ltr" }, it.title) : null, list, h("div.order-bank", tiles), h("div.row.wrap", back, check), said);
     },
     // F7: the text with its gaps numbered; one gap at a time, with options (keys 1-4) or typed (strict, with its base form).
     // Each gap is one answer, filled in the text as soon as it is answered; the item scores one per gap, and comes back
@@ -1085,9 +1405,9 @@
       }
       api.keys((e) => { if (keyed1) keyed1(e); });
       draw();
-      return h("div.q", h("div.ask", { dir: "auto" }, it.ask), it.title ? h("div.muted.it", { dir: "ltr" }, it.title) : null, text, last, area);
+      return h("div.q", askNode(it), it.title ? h("div.muted.it", { dir: "ltr" }, it.title) : null, text, last, area);
     },
   };
 
-  Object.assign(I, { icon, sayBtn, listenRow, micBtn, accentBar, Rounds, Q, Pool, Deal, run, audioContext });
+  Object.assign(I, { icon, sayBtn, listenRow, micBtn, accentBar, Rounds, Q, Pool, Deal, run, audioContext, realia: realiaNode, IT_ASK, LISTEN_KIND, REALIA_KIND });
 })();

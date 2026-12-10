@@ -214,11 +214,12 @@
   const MALE = /^(andrea|luca|nicola|mattia|elia|guida|barista|cameriere|venditore|fruttivendolo|signore|reed|tom)\b/i;
   const FEMALE = /^(irene|conti|beatrice|alice|rachele|adele|ester|carmen|signora|dottoressa|commessa|impiegata)\b/i;
   const genderOf = (name) => (MALE.test(name) ? "m" : FEMALE.test(name) ? "f" : /a$/i.test(name.trim()) ? "f" : "m");
-  // Dialogue lines [[speaker, italian, ...]] -> lines to read, each with its speaker's voice.
-  function cast(lines) {
-    const names = [...new Set(lines.map((l) => l[0]))];
-    const same = names.length > 1 && genderOf(names[0]) === genderOf(names[1]);
-    return lines.map((l) => ({ text: l[1], g: l[0] ? genderOf(l[0]) : undefined, alt: same && l[0] === names[1] }));
+  // Dialogue lines [[speaker, italian, ...]] -> lines to read, each with its speaker's voice. who: the text's `cast`
+  // ({ speaker: "m" | "f" }, tools/SCHEMA.md), which names the voice instead of guessing it from the name.
+  function cast(lines, who) {
+    const names = [...new Set(lines.map((l) => l[0]))], g = (n) => (who && (who[n] === "m" || who[n] === "f") ? who[n] : genderOf(n));
+    const same = names.length > 1 && g(names[0]) === g(names[1]);
+    return lines.map((l) => ({ text: l[1], g: l[0] ? g(l[0]) : undefined, alt: same && l[0] === names[1] }));
   }
 
   /* ---------- curriculum lookups ---------- */

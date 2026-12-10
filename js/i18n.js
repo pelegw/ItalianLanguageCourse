@@ -46,7 +46,10 @@
       g.examples.forEach((e, j) => { e[1] = or((t.examples || [])[j], e[1]); });
     });
     u.phrases.forEach((ph, i) => { ph[1] = or((p.phrases || [])[i], ph[1]); });
-    const qs = (list, tl) => (list || []).forEach((q, i) => { const t = (tl || [])[i] || {}; q.q = or(t.q, q.q); if (t.options) q.options = q.options.map((o, j) => or(t.options[j], o)); });
+    // questions: in the interface language (q and options translated), or in Italian (`qlang: "it"`), when only the
+    // English gloss shown after the answer (en) is translated
+    const qs = (list, tl) => (list || []).forEach((q, i) => { const t = (tl || [])[i] || {}; if (q.en != null) { q.en = or(t.en, q.en); return; } q.q = or(t.q, q.q); if (t.options) q.options = q.options.map((o, j) => or(t.options[j], o)); });
+    const tfs = (list, tl) => (list || []).forEach((x, i) => { x[2] = or((tl || [])[i], x[2]); });
     const pd = p.dialogue || {};
     u.dialogue.setting = or(pd.setting, u.dialogue.setting);
     u.dialogue.lines.forEach((l, i) => { l[2] = or((pd.lines || [])[i], l[2]); });
@@ -67,7 +70,31 @@
     if (u.reading && u.reading.tf) u.reading.tf.forEach((x, i) => { x[2] = or(((p.reading || {}).tf || [])[i], x[2]); });
     if (u.writing) u.writing.prompt = or((p.writing || {}).prompt, u.writing.prompt);
     if (u.speaking) { const t = p.speaking || {}; u.speaking.prompt = or(t.prompt, u.speaking.prompt); u.speaking.points = u.speaking.points.map((x, i) => or((t.points || [])[i], x)); }
+    // In pratica (tools/SCHEMA.md): the transaction's setting, line translations, useful phrases' functions and
+    // translations, true/false; each realia's and monologue's translation, true/false and questions
+    if (u.pratica) {
+      const t = p.pratica || {};
+      u.pratica.setting = or(t.setting, u.pratica.setting);
+      u.pratica.lines.forEach((l, i) => { l[2] = or((t.lines || [])[i], l[2]); });
+      (u.pratica.phrases || []).forEach((x, i) => { const y = (t.phrases || [])[i] || []; x[0] = or(y[0], x[0]); x[2] = or(y[1], x[2]); });
+      tfs(u.pratica.tf, t.tf);
+    }
+    ["realia", "listen"].forEach((k) => (u[k] || []).forEach((x, i) => { const t = (p[k] || [])[i] || {}; if (x.en != null) x.en = or(t.en, x.en); tfs(x.tf, t.tf); qs(x.questions, t.questions); }));
     return (cache[key] = u);
+  };
+  // A level's own mock-exam tasks (`exam` on the level, tools/SCHEMA.md) in the interface language, or null.
+  I.levelExam = function (L) {
+    const ex = I.levels[L] && I.levels[L].exam;
+    if (!ex) return null;
+    const code = I.lang(), key = code + ":exam:" + L;
+    if (code === "en") return ex;
+    if (cache[key]) return cache[key];
+    const t = ((packs[code].levels || {})[L] || {}).exam || {}, x = JSON.parse(JSON.stringify(ex));
+    (x.writing || []).forEach((w, i) => { w.prompt = or(((t.writing || [])[i] || {}).prompt, w.prompt); });
+    (x.forms || []).forEach((f, i) => { if (f.en != null) f.en = or(((t.forms || [])[i] || {}).en, f.en); });
+    (x.speaking || []).forEach((s, i) => { const y = (t.speaking || [])[i] || {}; s.prompt = or(y.prompt, s.prompt); s.points = (s.points || []).map((pt, j) => or((y.points || [])[j], pt)); });
+    (x.questions || []).forEach((q, i) => { q[1] = or((t.questions || [])[i], q[1]); });
+    return (cache[key] = x);
   };
   I.levelBlurb = (L) => or((I.pack().levels[L] || {}).blurb, I.levels[L].blurb);
   I.applyLanguage = function () {

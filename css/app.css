@@ -319,3 +319,32 @@ html.has-note body { padding-bottom: var(--note-h, 64px); } html.has-note #toast
 .gap s { color: var(--muted); font-size: .85em; }
 .passage-ask { display: grid; gap: 10px; width: 100%; } .passage-last { color: var(--muted); }
 .sort-list .ic { width: 1em; height: 1em; flex: none; }
+/* In pratica (js/exercises.js: realiaNode, the form; js/app.js: tx, pt, the exam's examiner questions) */
+.realia { margin: 0; width: 100%; max-width: 100%; min-width: 0; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); text-align: left; }
+.realia figcaption, .realia-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 10px; font-weight: 700; font-size: 1.15rem; }
+.realia-kind { font-family: var(--body); font-weight: 600; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.realia table { border-collapse: collapse; width: 100%; font-size: 1.05rem; }
+.realia th, .realia td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.realia-rows th { width: 40%; color: var(--muted); font-weight: 600; }
+.realia-scroll { overflow-x: auto; max-width: 100%; } table.realia-grid { min-width: 420px; } table.realia-grid thead th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.realia-lines { display: grid; gap: 6px; margin: 0; font-size: 1.1rem; } .realia-lines p { margin: 0; overflow-wrap: anywhere; } .realia-head { font-weight: 700; letter-spacing: .03em; }
+.realia-fields { display: grid; gap: 6px; } .realia-field { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 8px; border-bottom: 1px dashed var(--line); padding: 4px 0; min-height: 2em; }
+.realia-label { color: var(--muted); font-weight: 600; } .realia-value { overflow-wrap: anywhere; }
+.ctx-realia { padding: 0; background: none; }
+.form-src { padding: 12px 14px; border-radius: var(--r); background: var(--soft); font-size: 1.1rem; width: 100%; }
+.form-fill { display: grid; gap: 8px; }
+.form-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 4px 10px; padding: 4px 6px; border-radius: 10px; border: 1px solid transparent; }
+.form-row .answer { font-size: 1.1rem; min-height: 44px; padding: 8px 10px; min-width: 0; width: 100%; }
+.form-label { font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+.form-mark { grid-column: 2; display: flex; align-items: center; gap: 6px; } .form-mark:empty { display: none; } .form-mark .ic { width: 1em; height: 1em; flex: none; }
+.form-row.right { border-color: var(--good); background: var(--good-soft); } .form-row.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.ask .ask-it { font-weight: 600; } .ask .ask-tr { display: block; color: var(--muted); font-weight: 400; font-size: .85rem; }
+.cue { padding: 10px 14px; border-radius: var(--r); background: var(--soft); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 1.15rem; width: 100%; }
+.useful { display: grid; gap: 10px; padding: 18px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); }
+.useful-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.useful-list li { display: grid; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid var(--line); } .useful-fn { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: .72rem; letter-spacing: .04em; }
+.useful-it { display: flex; align-items: center; gap: 6px; font-size: 1.15rem; }
+.pill.beyond { background: var(--soft); color: var(--ink); white-space: normal; }
+.examiner { display: grid; gap: 10px; } .examiner-list { display: grid; gap: 12px; padding-inline-start: 1.4em; } .examiner-list li > * { margin-inline-end: 6px; } .examiner-model { margin: 4px 0 0; }
+.mono-card .say.big { align-self: flex-start; }
+table.realia-grid th, table.realia-grid td { white-space: nowrap; overflow-wrap: normal; }

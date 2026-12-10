@@ -35,7 +35,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       if (!S.useRemote()) throw new Error("the app would not use the course voice; is the voice set to this device only?");
       const say = (x) => { if (x && (typeof x === "string" || x.length)) S.say(x); };
       const pause = (ms) => new Promise((go) => setTimeout(go, ms));
-      const blocks = ["", "w", "g", "p1", "d", "dt", "sh", "p2", "r", "wr", "or", "c", "q"];
+      const blocks = ["", "w", "g", "p1", "d", "dt", "sh", "p2", "tx", "pt", "p3", "r", "wr", "or", "c", "q"];
       const press = async (hash) => {
         location.hash = hash; await pause(40);
         document.querySelectorAll("#main button.say:not(.slow), #main .vcard, #main .hello").forEach((b) => b.click());
@@ -51,6 +51,12 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         for (const f of I.Pool.forms(u).concat(I.Pool.pairs(u))) say(I.Q.form(u, f).sayAfter);
         // the written formats: only a transformation says something (its answer, after it)
         (u.tasks || []).forEach((k, i) => { const q = I.Q.task(u, i); if (q && q.sayAfter) say(q.sayAfter); });
+        // In pratica: the transaction's lines in their cast's voices, its useful phrases, each monologue and a form's
+        // recorded source in its named voice, the gap-dictation sentences
+        if (u.pratica) { say(I.cast(u.pratica.lines, u.pratica.cast)); for (const l of I.cast(u.pratica.lines, u.pratica.cast)) say([l]); (u.pratica.phrases || []).forEach((x) => say(x[1])); }
+        for (const x of u.listen || []) say([{ text: x.text, g: x.voice }]);
+        for (const x of u.realia || []) if (x.type === "form" && x.voice && x.source) say([{ text: x.source, g: x.voice }]);
+        for (const i of Object.keys(I.Pool.gaps(u))) say(I.Pool.sentences(u)[i].it);
         // every Listen button on the unit's pages
         for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
       }
@@ -58,6 +64,9 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       for (const x of I.Basics.sayable()) say(x);
       for (const tp of I.Basics.topics()) { await press("basics-" + tp.id); for (let k = 1; k <= tp.steps.length; k++) await press("basics-" + tp.id + "-" + k); }
       for (const r of ["", "basics", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
+      // a level's own exam tasks: the examiner's questions and model answers, the model answers of writing and speaking
+      for (const L of I.order) { const ex = I.levels[L] && I.levels[L].exam; if (!ex) continue;
+        (ex.questions || []).forEach((q) => { say(q[0]); say(q[2]); }); (ex.writing || []).concat(ex.speaking || []).forEach((w) => say(w.model)); (ex.forms || []).forEach((f) => { if (f.voice) say([{ text: f.source, g: f.voice }]); }); }
       await pause(100);
       return [...seen.values()];
     });

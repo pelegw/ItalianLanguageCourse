@@ -251,15 +251,71 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       ['tf unbalanced', (u) => { u.dialogue.tf.forEach((x, i) => { x[1] = i === 0; }); }, /want 30-70%/],
       ['tf shape', (u) => { u.dialogue.tf[0] = ['Vero.', 'yes', 'True.', 0]; }, /must be \[Italian statement/],
       ['tf dialogue proof', (u) => { u.dialogue.tf[0][3] = 99; }, /not a line index/],
-      ['tf reading proof', (u) => { u.reading.tf[0][3] = 'parole che non ci sono'; }, /not words of the text/],
+      ['tf reading proof', (u) => { u.reading.tf[0][3] = 'parole che non ci sono'; }, /not three or more words of the text/],
       ['tf too few', (u) => { u.reading.tf.length = 3; }, /4-8 statements/],
       ['order too short', (u) => { u.dialogue.order[0] = [0, 2]; }, /4-6 lines/],
       ['order overlap', (u) => { u.dialogue.order = [[0, 4], [3, 7]]; }, /overlap/],
       ['order past the end', (u) => { u.reading.order = [[8, 12]]; }, /4-6 sentences/],
+      // the review of bc50f59
+      ['the same task twice', (u) => { u.tasks.push(JSON.parse(JSON.stringify(u.tasks[0]))); }, /the same task twice/],
+      ['an unknown key on a task', (u) => { task(u, 'match').extra = 1; }, /unknown key "extra"/],
+      ['a reading tf proof of one word', (u) => { u.reading.tf[0][3] = u.reading.text.split(/\s+/)[0]; }, /three or more words of the text/],
+      ['a gap marker of four underscores', (u) => { const x = task(u, 'passage'); x.text = x.text.replace('___', '____'); }, /exactly three underscores/],
+      ['a passage of seven gaps', (u) => { const x = task(u, 'passage'); x.text += ' Poi ___.'; x.gaps.push({ a: 'via', options: ['via', 'qui', 'su'] }); }, /gaps must be 4-6/],
+      ['the same item twice, written in two Unicode forms (NFC)', (u) => { const x = task(u, 'sort'); x.items[0][0] = 'Così è.'; x.items[1][0] = 'Così è.'.normalize('NFD'); }, /listed twice/],
     ];
     for (const [name, f, re] of BAD) {
       const u = JSON.parse(JSON.stringify(good)); f(u);
       const got = run(u);
+      if (!got.some((m) => re.test(m))) errs.push('validate does not refuse: ' + name + ' (got ' + JSON.stringify(got) + ')');
+    }
+  }
+  // In pratica: the fixture passes; a bad example of each new field is refused (tools/validate.js checkPractice, checkExam)
+  {
+    const V = require('../tools/validate.js'), F = require('./fixtures/pratica-unit.js');
+    const run = (u, ex) => { const got = []; V.checkFormats(u, (m) => got.push(m)); V.checkPractice(u, (m) => got.push(m)); V.checkExam(ex, (m) => got.push(m)); return got; };
+    const clean = run(F.unit, F.exam);
+    if (clean.length) errs.push('validate: the fixture has problems: ' + clean);
+    const BAD = [
+      ['qlang other than it', (u) => { u.qlang = 'en'; }, /qlang must be "it"/],
+      ['an Italian question without its English', (u) => { delete u.reading.questions[0].en; }, /gives each question its English/],
+      ['beyond not true', (u) => { u.grammar[1].beyond = 'yes'; }, /beyond must be true/],
+      ['every section beyond', (u) => { u.grammar[0].beyond = true; }, /every grammar section is beyond/],
+      ['a dialogue cast without a speaker', (u) => { delete u.dialogue.cast.Franco; }, /no voice for Franco/],
+      ['pratica: an unknown key', (u) => { u.pratica.questions = []; }, /unknown key "questions"/],
+      ['pratica: the learner not a speaker', (u) => { u.pratica.learner = 'Marco'; }, /learner must be one of the two speakers/],
+      ['pratica: a voice not m or f', (u) => { u.pratica.cast.Laura = 'x'; }, /voice of Laura must be/],
+      ['pratica: a tf proof not a line', (u) => { u.pratica.tf[0][3] = 40; }, /not a line index/],
+      ['pratica: phrases without English', (u) => { u.pratica.phrases[0].length = 2; }, /phrases must be 4-10/],
+      ['pratica without realia', (u) => { delete u.realia; }, /needs at least one realia/],
+      ['realia: an unknown type', (u) => { u.realia[0].type = 'map'; }, /type must be one of/],
+      ['realia: a grid row too short', (u) => { u.realia[0].rows[0].length = 2; }, /rows must be 2-12 rows of 5 cells/],
+      ['realia: rows of three', (u) => { u.realia[1].rows[0].push('x'); }, /rows must be 3-12 of \[label, value\]/],
+      ['realia: a tf proof not in it', (u) => { u.realia[2].tf[0][3] = 'aperta tutti i giorni'; }, /not words of the realia/],
+      ['realia: an unknown key', (u) => { u.realia[2].rows = []; }, /unknown key "rows"/],
+      ['form: an answer not in the source', (u) => { u.realia[3].fields[0][1] = 'Smith'; }, /is not in the source/],
+      ['form: also repeats the answer', (u) => { u.realia[3].fields[2][2] = ['12/03/1995']; }, /must be other answers/],
+      ['form: answers and blanks mixed', (u) => { u.realia[3].fields[0][1] = null; }, /not both/],
+      ['listen: a voice not m or f', (u) => { u.listen[0].voice = 'x'; }, /voice must be "m" or "f"/],
+      ['listen: too short', (u) => { u.listen[1].text = 'Ciao Laura, sono Franco.'; }, /words, want 20-120/],
+      ['listen: an unknown kind', (u) => { u.listen[0].kind = 'song'; }, /kind must be one of/],
+      ['listen: a tf proof not in it', (u) => { u.listen[0].tf[0][3] = 'il treno per Roma'; }, /not words of the text/],
+    ];
+    for (const [name, f, re] of BAD) {
+      const u = JSON.parse(JSON.stringify(F.unit)); f(u);
+      const got = run(u, F.exam);
+      if (!got.some((m) => re.test(m))) errs.push('validate does not refuse: ' + name + ' (got ' + JSON.stringify(got) + ')');
+    }
+    const EXBAD = [
+      ['exam: an unknown key', (x) => { x.reading = []; }, /exam: unknown key "reading"/],
+      ['exam: no writing', (x) => { x.writing = []; }, /exam writing must be/],
+      ['exam: speaking without points', (x) => { delete x.speaking[0].points; }, /exam speaking must be/],
+      ['exam: a form answer not in its source', (x) => { x.forms[0].fields[3][1] = 'Torino'; }, /exam form 0: .*not in the source/],
+      ['exam: questions without a model answer', (x) => { x.questions[0].length = 2; }, /exam questions must be/],
+    ];
+    for (const [name, f, re] of EXBAD) {
+      const x = JSON.parse(JSON.stringify(F.exam)); f(x);
+      const got = run(F.unit, x);
       if (!got.some((m) => re.test(m))) errs.push('validate does not refuse: ' + name + ' (got ' + JSON.stringify(got) + ')');
     }
   }
