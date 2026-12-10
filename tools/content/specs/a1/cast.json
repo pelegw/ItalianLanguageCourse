@@ -1,0 +1,1157 @@
+{
+  "note": "Machine-readable cast facts of the rebuilt A1, from README.md section 3 (cast sheet, minor people, places, calendar) and the 'Cast facts' of each a1-NN.md. Read by tools/content/cast.js (run.js cast). Keep in step with README.md: when a fact changes there, change it here. Italian word lists are matching vocabulary, not course content. A person whose 'job' is absent is never checked for jobs; 'ages' lists every age the person has in the story. 'partner': false means the story gives the person no boyfriend, girlfriend or spouse; 'surnames' are the cast's surnames, which nobody else carries.",
+  "people": {
+    "Emma": {
+      "full": "Emma Walker",
+      "aliases": [
+        "Emma",
+        "Emma Walker",
+        "signora Walker"
+      ],
+      "sex": "f",
+      "ages": [
+        31
+      ],
+      "nationality": [
+        "ingles"
+      ],
+      "nationalityEn": [
+        "English",
+        "British"
+      ],
+      "from": [
+        "Londra",
+        "London",
+        "Inghilterra"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "address": "via Marconi 24, 40122 Bologna",
+      "phone": [
+        "333 555 0147"
+      ],
+      "email": [
+        "emma.walker@example.com"
+      ],
+      "born": "12/03/1995",
+      "job": [
+        "insegnante",
+        "maestra",
+        "studentessa",
+        "studente"
+      ],
+      "jobEn": [
+        "teacher",
+        "primary-school teacher",
+        "student"
+      ],
+      "relations": {
+        "marito": [
+          "Daniel"
+        ],
+        "sorella": [
+          "Lucy"
+        ],
+        "cognato": [],
+        "amica": [
+          "Giulia",
+          "Tom",
+          "Marco",
+          "Sara",
+          "Pablo",
+          "Ana",
+          "Alice",
+          "Marie"
+        ]
+      },
+      "class": "A1",
+      "notes": "A primary-school teacher on a year's leave; does not work in Italy; in Bologna since March. Short brown hair. 'work': [] means she does not work in Italy; 'studies' lists what each studies at the school or university.",
+      "studies": [
+        "italiano"
+      ],
+      "work": []
+    },
+    "Daniel": {
+      "full": "Daniel Walker",
+      "aliases": [
+        "Daniel",
+        "Daniel Walker",
+        "signor Walker"
+      ],
+      "sex": "m",
+      "ages": [
+        33
+      ],
+      "nationality": [
+        "ingles"
+      ],
+      "nationalityEn": [
+        "English",
+        "British"
+      ],
+      "from": [
+        "Londra",
+        "London",
+        "Inghilterra"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "phone": [
+        "051 555 0162"
+      ],
+      "email": [
+        "d.walker@example.com"
+      ],
+      "job": [
+        "ingegnere"
+      ],
+      "jobEn": [
+        "engineer"
+      ],
+      "relations": {
+        "moglie": [
+          "Emma"
+        ],
+        "cognata": [
+          "Lucy"
+        ]
+      },
+      "silent": true,
+      "notes": "Engineer at Meccanica Reno S.r.l.; eats no meat; never speaks in a text.",
+      "work": [
+        "ufficio",
+        "azienda",
+        "Meccanica Reno"
+      ]
+    },
+    "Lucy": {
+      "full": "Lucy Smith",
+      "aliases": [
+        "Lucy",
+        "Lucy Smith",
+        "signora Smith"
+      ],
+      "sex": "f",
+      "ages": [
+        27
+      ],
+      "nationality": [
+        "ingles"
+      ],
+      "nationalityEn": [
+        "English",
+        "British"
+      ],
+      "from": [
+        "Londra",
+        "London",
+        "Inghilterra"
+      ],
+      "lives": [
+        "Londra",
+        "London"
+      ],
+      "relations": {
+        "sorella": [
+          "Emma"
+        ],
+        "cognato": [
+          "Daniel"
+        ]
+      },
+      "silent": true,
+      "notes": "Visits Bologna 14-28 June, stays at the albergo Verdi; speaks no Italian."
+    },
+    "Tom": {
+      "full": "Tom Harris",
+      "aliases": [
+        "Tom",
+        "Tom Harris"
+      ],
+      "sex": "m",
+      "ages": [
+        25
+      ],
+      "nationality": [
+        "american"
+      ],
+      "nationalityEn": [
+        "American"
+      ],
+      "from": [
+        "Boston",
+        "Stati Uniti",
+        "America"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "address": "via Irnerio 15, 40126 Bologna (to July); via Cavour 8, 40124 Bologna (from 1 August)",
+      "phone": [
+        "347 555 0119"
+      ],
+      "email": [
+        "tom.harris@example.com"
+      ],
+      "born": "23/09/2000",
+      "job": [
+        "barista",
+        "cameriere",
+        "studente"
+      ],
+      "jobEn": [
+        "barista",
+        "waiter",
+        "student",
+        "barman"
+      ],
+      "relations": {
+        "sorella": [
+          "Kate"
+        ],
+        "amico": [
+          "Giulia",
+          "Pablo",
+          "Emma",
+          "Marco",
+          "Sara",
+          "Ana",
+          "Federica"
+        ],
+        "nipote": []
+      },
+      "class": "A1",
+      "notes": "Works in an unnamed café in the centre 7:00-13:00 (not the Bar Roma), studies Italian in the afternoon; plays football on Saturdays; has a cat. Father American, mother English.",
+      "studies": [
+        "italiano"
+      ],
+      "work": [
+        "bar",
+        "caffè",
+        "caffetteria"
+      ],
+      "partner": false
+    },
+    "Giulia": {
+      "full": "Giulia Esposito",
+      "aliases": [
+        "Giulia",
+        "Giulia Esposito"
+      ],
+      "sex": "f",
+      "ages": [
+        28,
+        29
+      ],
+      "nationality": [
+        "italian"
+      ],
+      "nationalityEn": [
+        "Italian"
+      ],
+      "from": [
+        "Napoli",
+        "Naples",
+        "Italia"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "address": "via Saragozza 31, 40123 Bologna",
+      "phone": [
+        "339 555 0173"
+      ],
+      "email": [
+        "giulia.esposito@example.com"
+      ],
+      "born": "15/06/1997",
+      "job": [
+        "impiegata",
+        "studentessa"
+      ],
+      "jobEn": [
+        "office worker",
+        "clerk",
+        "student"
+      ],
+      "relations": {
+        "padre": [
+          "Paolo"
+        ],
+        "madre": [
+          "Anna"
+        ],
+        "fratello": [
+          "Luca",
+          "Davide"
+        ],
+        "sorella": [
+          "Marta"
+        ],
+        "nonna": [],
+        "amica": [
+          "Tom",
+          "Emma",
+          "Marco",
+          "Sara",
+          "Pablo",
+          "Ana"
+        ]
+      },
+      "married": false,
+      "notes": "Office worker in the centre 9:00-18:00; studies English at the school two evenings a week; Palestra Energia. Family in Napoli; three cats, no dog. Not tall, long dark hair, glasses.",
+      "studies": [
+        "inglese"
+      ],
+      "work": [
+        "ufficio"
+      ],
+      "partner": false
+    },
+    "Marco": {
+      "full": "Marco Colombo",
+      "aliases": [
+        "Marco",
+        "Marco Colombo"
+      ],
+      "sex": "m",
+      "ages": [
+        24
+      ],
+      "nationality": [
+        "italian"
+      ],
+      "nationalityEn": [
+        "Italian"
+      ],
+      "from": [
+        "Milano",
+        "Milan",
+        "Italia"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "born": "09/11/2001",
+      "job": [
+        "studente"
+      ],
+      "jobEn": [
+        "student",
+        "medical student"
+      ],
+      "relations": {
+        "amica": [
+          "Sara",
+          "Emma",
+          "Giulia"
+        ],
+        "amico": [
+          "Luca",
+          "Tom",
+          "Pablo"
+        ]
+      },
+      "notes": "Studies medicine at the University of Bologna and English at the school. Tall and thin, dark hair; likes music.",
+      "studies": [
+        "inglese",
+        "medicina"
+      ],
+      "work": [],
+      "partner": false
+    },
+    "Sara": {
+      "full": "Sara Fabbri",
+      "aliases": [
+        "Sara",
+        "Sara Fabbri"
+      ],
+      "sex": "f",
+      "ages": [
+        26
+      ],
+      "nationality": [
+        "italian"
+      ],
+      "nationalityEn": [
+        "Italian"
+      ],
+      "from": [
+        "Bologna",
+        "Italia"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "born": "04/02/2000",
+      "job": [
+        "infermiera",
+        "studentessa"
+      ],
+      "jobEn": [
+        "nurse",
+        "student"
+      ],
+      "relations": {
+        "amico": [
+          "Marco",
+          "Tom",
+          "Pablo"
+        ],
+        "amica": [
+          "Emma",
+          "Giulia",
+          "Ana"
+        ]
+      },
+      "notRelated": [
+        "Giulia"
+      ],
+      "notes": "A nurse at the hospital; studies Spanish at the school; likes swimming; not related to Giulia; no boyfriend named.",
+      "studies": [
+        "spagnolo"
+      ],
+      "work": [
+        "ospedale"
+      ],
+      "partner": false
+    },
+    "Pablo": {
+      "full": "Pablo García",
+      "aliases": [
+        "Pablo",
+        "Pablo García",
+        "Pablo Garcia"
+      ],
+      "sex": "m",
+      "ages": [
+        24
+      ],
+      "nationality": [
+        "spagnol"
+      ],
+      "nationalityEn": [
+        "Spanish"
+      ],
+      "from": [
+        "Madrid",
+        "Spagna"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "address": "via Zamboni 22, 40126 Bologna",
+      "phone": [
+        "320 555 0164"
+      ],
+      "born": "30/01/2002",
+      "job": [
+        "studente"
+      ],
+      "jobEn": [
+        "student",
+        "exchange student"
+      ],
+      "relations": {
+        "sorella": [
+          "Ana"
+        ],
+        "amico": [
+          "Tom",
+          "Marco",
+          "Giulia"
+        ],
+        "amica": [
+          "Sara",
+          "Emma",
+          "Giulia"
+        ]
+      },
+      "class": "A1",
+      "notes": "University exchange student for a year, with his sister Ana. Speaks Spanish, English and a little Italian.",
+      "work": [],
+      "partner": false
+    },
+    "Ana": {
+      "full": "Ana García",
+      "aliases": [
+        "Ana",
+        "Ana García",
+        "Ana Garcia"
+      ],
+      "sex": "f",
+      "ages": [
+        21,
+        22
+      ],
+      "nationality": [
+        "spagnol"
+      ],
+      "nationalityEn": [
+        "Spanish"
+      ],
+      "from": [
+        "Madrid",
+        "Spagna"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "born": "18/07/2004",
+      "job": [
+        "studentessa"
+      ],
+      "jobEn": [
+        "student",
+        "exchange student"
+      ],
+      "relations": {
+        "fratello": [
+          "Pablo"
+        ],
+        "amica": [
+          "Giulia",
+          "Emma",
+          "Sara"
+        ],
+        "amico": [
+          "Tom",
+          "Marco"
+        ]
+      },
+      "class": "A1",
+      "notes": "22 on 18 July. Likes green and blue; never wears skirts.",
+      "work": [],
+      "partner": false
+    },
+    "Paolo": {
+      "full": "Paolo Bianchi",
+      "aliases": [
+        "Paolo",
+        "Paolo Bianchi",
+        "professor Bianchi",
+        "professore Bianchi"
+      ],
+      "sex": "m",
+      "nationality": [
+        "italian"
+      ],
+      "nationalityEn": [
+        "Italian"
+      ],
+      "lives": [
+        "Bologna",
+        "Napoli"
+      ],
+      "job": [
+        "professore",
+        "insegnante",
+        "direttore"
+      ],
+      "jobEn": [
+        "teacher",
+        "director",
+        "director of studies",
+        "professor"
+      ],
+      "relations": {
+        "figlia": [
+          "Giulia",
+          "Marta"
+        ],
+        "figlio": [
+          "Luca",
+          "Davide"
+        ],
+        "moglie": [
+          "Anna"
+        ]
+      },
+      "notes": "Two people share the name: Paolo Bianchi, the A1 teacher (students say Lei and call him professore), and Paolo, Giulia's father, 62, in Napoli. Facts of either pass.",
+      "work": [
+        "scuola"
+      ]
+    },
+    "Anna": {
+      "full": "Anna (Giulia's mother)",
+      "aliases": [
+        "Anna"
+      ],
+      "sex": "f",
+      "ages": [
+        59
+      ],
+      "nationality": [
+        "italian"
+      ],
+      "nationalityEn": [
+        "Italian"
+      ],
+      "from": [
+        "Napoli",
+        "Naples",
+        "Italia"
+      ],
+      "lives": [
+        "Napoli",
+        "Naples"
+      ],
+      "relations": {
+        "figlia": [
+          "Giulia",
+          "Marta"
+        ],
+        "figlio": [
+          "Luca",
+          "Davide"
+        ],
+        "marito": [
+          "Paolo"
+        ]
+      },
+      "reserved": true,
+      "notes": "Giulia's mother, 59, in Napoli; also the name of the Trattoria Da Anna."
+    },
+    "Luca": {
+      "full": "Luca",
+      "aliases": [
+        "Luca"
+      ],
+      "sex": "m",
+      "nationality": [
+        "italian"
+      ],
+      "nationalityEn": [
+        "Italian"
+      ],
+      "lives": [
+        "Napoli",
+        "Bologna"
+      ],
+      "job": [
+        "studente"
+      ],
+      "jobEn": [
+        "student"
+      ],
+      "relations": {
+        "sorella": [
+          "Giulia",
+          "Marta"
+        ],
+        "fratello": [
+          "Davide"
+        ],
+        "padre": [
+          "Paolo"
+        ],
+        "madre": [
+          "Anna"
+        ],
+        "amico": [
+          "Marco"
+        ]
+      },
+      "reserved": true,
+      "notes": "Two people: Giulia's brother (Napoli, married, two children) and signora Rossi's student, a friend of Marco."
+    },
+    "Davide": {
+      "full": "Davide",
+      "aliases": [
+        "Davide"
+      ],
+      "sex": "m",
+      "nationality": [
+        "italian"
+      ],
+      "from": [
+        "Napoli",
+        "Italia"
+      ],
+      "lives": [
+        "Napoli"
+      ],
+      "relations": {
+        "sorella": [
+          "Giulia",
+          "Marta"
+        ],
+        "fratello": [
+          "Luca"
+        ],
+        "padre": [
+          "Paolo"
+        ],
+        "madre": [
+          "Anna"
+        ]
+      },
+      "reserved": true,
+      "notes": "Giulia's brother."
+    },
+    "Marta": {
+      "full": "Marta",
+      "aliases": [
+        "Marta"
+      ],
+      "sex": "f",
+      "ages": [
+        22
+      ],
+      "nationality": [
+        "italian"
+      ],
+      "from": [
+        "Napoli",
+        "Italia"
+      ],
+      "lives": [
+        "Napoli"
+      ],
+      "relations": {
+        "sorella": [
+          "Giulia"
+        ],
+        "fratello": [
+          "Luca",
+          "Davide"
+        ],
+        "padre": [
+          "Paolo"
+        ],
+        "madre": [
+          "Anna"
+        ]
+      },
+      "reserved": true,
+      "notes": "Giulia's sister, 22."
+    },
+    "Kate": {
+      "full": "Kate Miller",
+      "aliases": [
+        "Kate",
+        "Kate Miller"
+      ],
+      "sex": "f",
+      "ages": [
+        26
+      ],
+      "nationality": [
+        "american"
+      ],
+      "nationalityEn": [
+        "American"
+      ],
+      "from": [
+        "Boston",
+        "Stati Uniti",
+        "America"
+      ],
+      "lives": [
+        "Boston",
+        "Stati Uniti"
+      ],
+      "relations": {
+        "fratello": [
+          "Tom"
+        ]
+      },
+      "married": true,
+      "reserved": true,
+      "notes": "Tom's sister, 26, married, one son, lives in Boston. Not in the class."
+    },
+    "Alice": {
+      "full": "Alice",
+      "aliases": [
+        "Alice"
+      ],
+      "sex": "f",
+      "nationality": [
+        "ingles"
+      ],
+      "nationalityEn": [
+        "English",
+        "British"
+      ],
+      "from": [
+        "Londra",
+        "London",
+        "Inghilterra"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "job": [
+        "studentessa"
+      ],
+      "jobEn": [
+        "student"
+      ],
+      "class": "A1",
+      "reserved": true,
+      "notes": "English, from London, in the A1 class.",
+      "studies": [
+        "italiano"
+      ]
+    },
+    "Marie": {
+      "full": "Marie",
+      "aliases": [
+        "Marie"
+      ],
+      "sex": "f",
+      "nationality": [
+        "frances"
+      ],
+      "nationalityEn": [
+        "French"
+      ],
+      "from": [
+        "Parigi",
+        "Paris",
+        "Francia"
+      ],
+      "lives": [
+        "Bologna"
+      ],
+      "job": [
+        "studentessa"
+      ],
+      "jobEn": [
+        "student"
+      ],
+      "class": "A1",
+      "reserved": true,
+      "notes": "French, from Paris, in the A1 class.",
+      "studies": [
+        "italiano"
+      ]
+    },
+    "Giorgio": {
+      "full": "Giorgio",
+      "aliases": [
+        "Giorgio"
+      ],
+      "sex": "m",
+      "job": [
+        "studente"
+      ],
+      "jobEn": [
+        "student"
+      ],
+      "class": "Rossi",
+      "reserved": true,
+      "notes": "Another of signora Rossi's students (a1-01 dialogue)."
+    },
+    "Federica": {
+      "full": "Federica",
+      "aliases": [
+        "Federica"
+      ],
+      "sex": "f",
+      "nationality": [
+        "italian"
+      ],
+      "job": [
+        "studentessa"
+      ],
+      "jobEn": [
+        "student",
+        "university student"
+      ],
+      "relations": {
+        "amico": [
+          "Tom"
+        ]
+      },
+      "reserved": true,
+      "notes": "Tom's conversation partner in a1-06; a university student; tall, long fair hair, glasses."
+    },
+    "Stefano": {
+      "full": "Stefano",
+      "aliases": [
+        "Stefano"
+      ],
+      "sex": "m",
+      "lives": [
+        "Bologna"
+      ],
+      "job": [
+        "receptionist",
+        "impiegato",
+        "portiere"
+      ],
+      "jobEn": [
+        "receptionist",
+        "clerk"
+      ],
+      "reserved": true,
+      "notes": "Works at the albergo Verdi; signs its message to Lucy (a1-11)."
+    },
+    "Ferri": {
+      "full": "signora Ferri",
+      "aliases": [
+        "signora Ferri",
+        "Ferri"
+      ],
+      "sex": "f",
+      "lives": [
+        "Bologna"
+      ],
+      "job": [
+        "proprietaria"
+      ],
+      "jobEn": [
+        "owner",
+        "landlady"
+      ],
+      "reserved": true,
+      "notes": "Owns Tom's flat in via Cavour; telephone 051 555 0188."
+    },
+    "Rossi": {
+      "full": "signora Rossi",
+      "aliases": [
+        "signora Rossi",
+        "professoressa Rossi"
+      ],
+      "sex": "f",
+      "job": [
+        "professoressa",
+        "insegnante"
+      ],
+      "jobEn": [
+        "teacher"
+      ],
+      "reserved": true,
+      "notes": "Teaches another class at the school."
+    },
+    "Neri": {
+      "full": "dott.ssa Neri",
+      "aliases": [
+        "dott.ssa Neri",
+        "dottoressa Neri"
+      ],
+      "sex": "f",
+      "job": [
+        "dentista",
+        "dottoressa"
+      ],
+      "jobEn": [
+        "dentist"
+      ],
+      "reserved": true,
+      "notes": "The dentist (a1-09), via Dante 10."
+    },
+    "Riva": {
+      "full": "dott. Riva",
+      "aliases": [
+        "dott. Riva",
+        "dottor Riva"
+      ],
+      "sex": "m",
+      "job": [
+        "dottore",
+        "medico"
+      ],
+      "jobEn": [
+        "doctor"
+      ],
+      "reserved": true,
+      "notes": "The doctor (a1-20), via Mazzini 40."
+    }
+  },
+  "reserved": {
+    "Anna": "Giulia's mother (59, Napoli) and the Trattoria Da Anna",
+    "Paolo": "Paolo Bianchi, the A1 teacher; also Giulia's father (62, Napoli)",
+    "Luca": "Giulia's brother (Napoli, married); signora Rossi's student, Marco's friend",
+    "Davide": "Giulia's brother",
+    "Marta": "Giulia's sister, 22",
+    "Kate": "Kate Miller, Tom's sister in Boston",
+    "Alice": "English classmate from London (A1 class)",
+    "Marie": "French classmate from Paris (A1 class)",
+    "Giorgio": "signora Rossi's student (a1-01)",
+    "Federica": "Tom's conversation partner (a1-06)",
+    "Stefano": "the albergo Verdi's clerk (a1-11)"
+  },
+  "free": [
+    "Paola",
+    "Luigi",
+    "Carla",
+    "Franco",
+    "Elena",
+    "Roberto",
+    "Chiara",
+    "Laura",
+    "Silvia"
+  ],
+  "staff": [
+    "Barista",
+    "Cassiera",
+    "Segretaria",
+    "Bibliotecario",
+    "Cameriere",
+    "Cameriera",
+    "Impiegato",
+    "Impiegata",
+    "Signore",
+    "Bigliettaio",
+    "Venditore",
+    "Commessa",
+    "Commesso",
+    "Proprietaria",
+    "Receptionist",
+    "Farmacista"
+  ],
+  "places": {
+    "school": "Scuola di lingue Due Torri, via dei Mille 12, 40121 Bologna, 051 555 0130",
+    "Bar Roma": "the café near the school; caffè 1,10, cappuccino 1,50, tè 2,00, cornetto 1,20, panino 4,00, panino con birra 7,00, acqua minerale (bicchiere) 1,00",
+    "A1 class": "Monday to Thursday, 14:30-16:00, with Paolo Bianchi; twelve students from four countries",
+    "Trattoria Da Anna": "in the centre",
+    "Albergo Verdi": "via Roma, Bologna, in the centre",
+    "Museo civico": "via Dante 4, Bologna; open Tuesday-Sunday 10:00-18:00; 8 euros, reduced 5, free under 18",
+    "Hotel Aurora": "via Roma 18, Verona, 045 555 0121; room 12, first floor; 95 euros a night with breakfast",
+    "Palestra Energia": "via Mazzini, Bologna",
+    "Biblioteca comunale": "no other name",
+    "Bar Sole": "opposite Giulia's house, via Saragozza",
+    "piazza della Pace": "stop of bus 25 and a pharmacy",
+    "Studio dentistico dott.ssa Neri": "via Dante 10",
+    "doctor": "dott. Riva, via Mazzini 40"
+  },
+  "cities": [
+    "Bologna",
+    "Napoli",
+    "Milano",
+    "Roma",
+    "Firenze",
+    "Madrid",
+    "Londra",
+    "Boston",
+    "Parigi",
+    "Ravenna",
+    "Verona",
+    "Modena",
+    "Venezia",
+    "Ferrara",
+    "Trento",
+    "Rimini",
+    "Torino",
+    "Genova",
+    "Palermo",
+    "Bari",
+    "Pisa",
+    "Siena",
+    "Padova",
+    "Lisbona",
+    "Berlino",
+    "Barcellona",
+    "Valencia",
+    "Bristol",
+    "Vienna",
+    "Atene",
+    "Dublino",
+    "Amsterdam",
+    "Bruxelles",
+    "New York",
+    "Sirmione"
+  ],
+  "citiesEn": {
+    "London": "Londra",
+    "Naples": "Napoli",
+    "Milan": "Milano",
+    "Rome": "Roma",
+    "Florence": "Firenze",
+    "Venice": "Venezia",
+    "Turin": "Torino",
+    "Paris": "Parigi",
+    "Lisbon": "Lisbona",
+    "Berlin": "Berlino",
+    "Barcelona": "Barcellona"
+  },
+  "calendar": {
+    "weekdays": "1 June Saturday, 1 July Monday, 1 August Thursday, 1 September Sunday; the year is never named",
+    "events": {
+      "8 April (Monday)": "the course begins",
+      "14 June (Friday)": "Lucy arrives (stays to 28 June, albergo Verdi)",
+      "15 June (Saturday)": "Giulia's birthday party at 20:00, via Saragozza 31, in the garden (she turns 29)",
+      "22 June (Saturday)": "Emma and Lucy in Ferrara",
+      "6 July (Saturday)": "Pablo and Ana in Florence",
+      "18 July (Thursday)": "Ana's birthday (22)",
+      "22-28 July": "Emma and Daniel in Rome",
+      "1 August": "Tom moves to via Cavour 8",
+      "2-4 August (Friday-Sunday)": "Emma and Daniel in Verona, Hotel Aurora",
+      "3-4 August (Saturday-Sunday)": "Tom and Pablo in Florence",
+      "5 August (Monday)": "everybody tells their weekend; Tom's parcel to Kate",
+      "12-25 August": "the school is closed",
+      "26 August (Monday)": "classes start again",
+      "2-6 September": "the last week; Tom has a cold"
+    }
+  },
+  "countries": [
+    "Italia",
+    "Spagna",
+    "Francia",
+    "Germania",
+    "Inghilterra",
+    "Stati Uniti",
+    "America",
+    "Brasile",
+    "Portogallo",
+    "Messico",
+    "Svizzera",
+    "Grecia",
+    "Cina",
+    "Giappone",
+    "Irlanda",
+    "Scozia",
+    "Olanda",
+    "Austria",
+    "Russia",
+    "Argentina",
+    "Canada",
+    "Australia",
+    "Polonia",
+    "Belgio",
+    "Svezia",
+    "Egitto",
+    "Marocco",
+    "India",
+    "Regno Unito"
+  ],
+  "surnames": {
+    "Walker": [
+      "Emma",
+      "Daniel"
+    ],
+    "Harris": [
+      "Tom"
+    ],
+    "Esposito": [
+      "Giulia"
+    ],
+    "Colombo": [
+      "Marco"
+    ],
+    "Fabbri": [
+      "Sara"
+    ],
+    "García": [
+      "Pablo",
+      "Ana"
+    ],
+    "Garcia": [
+      "Pablo",
+      "Ana"
+    ],
+    "Bianchi": [
+      "Paolo"
+    ],
+    "Smith": [
+      "Lucy"
+    ],
+    "Miller": [
+      "Kate"
+    ]
+  }
+}

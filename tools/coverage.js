@@ -93,7 +93,29 @@ function needLine(n) {
   if (n.kind === "form") return n.name + ": no fields yet";
   return JSON.stringify(n);
 }
-module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf };
+// The parity floor's grammar points (targets.json `points`): a drill counts for a point when it meets every criterion
+// given (the note in targets.json). One rule for this script and the fix step (tools/content/fix.js).
+const fillQ = (d) => String(d.q || "").replace("___", d.a);
+const pnormC = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
+function onPoint(d, p) {
+  if (!d || typeof d.q !== "string" || typeof d.a !== "string") return false;
+  const fl = p.flags !== undefined ? p.flags : "iu", opts = (d.options || []).filter((o) => o !== d.a);
+  if (p.match && !new RegExp(p.match, fl).test(fillQ(d))) return false;
+  if (p.answer && !new RegExp(p.answer, fl).test(d.a)) return false;
+  if (p.contrast) { const c = p.contrast.map(pnormC); if (c.indexOf(pnormC(d.a)) < 0 || !opts.some((o) => c.indexOf(pnormC(o)) >= 0 && pnormC(o) !== pnormC(d.a))) return false; }
+  if (p.caseContrast && !opts.some((o) => o !== d.a && o.toLowerCase() === d.a.toLowerCase())) return false;
+  if (p.orderContrast) { const w = (x) => pnormC(x).split(" ").sort().join(" "); if (!opts.some((o) => pnormC(o) !== pnormC(d.a) && w(o) === w(d.a) && pnormC(o).includes(" "))) return false; }
+  return true;
+}
+const pointsOf = (T) => ((T.points || {}).list || []);
+// the points of a unit still under their minimum: [{ point, have, want }]
+function pointGaps(u, T) { return pointsOf(T).filter((p) => p.unit === u.id).map((p) => ({ point: p, have: (u.drills || []).filter((d) => onPoint(d, p)).length, want: p.min || 6 })).filter((g) => g.have < g.want); }
+// Required phrases (specs/<level>/required-phrases.json: { units: { id: [{ it, match? }] } }): taught when a phrase of the
+// unit or a useful phrase of its transaction matches (`match`, a regular expression, or the expression's own words in
+// order, punctuation and case ignored, "..." standing for any words)
+function phraseRe(r) { return r.match ? new RegExp(r.match, r.flags !== undefined ? r.flags : "iu") : new RegExp("(^| )" + pnormC(r.it).split(/ ?\.\.\.? ?| … /).map((x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean).join("( .*)? ") + "( |$)", "u"); }
+function phraseTaught(u, r) { const re = phraseRe(r); return (u.phrases || []).map((p) => p[0]).concat(((u.pratica || {}).phrases || []).map((p) => p[1])).some((t) => re.test(r.match ? t : pnormC(t))); }
+module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, phraseRe, phraseTaught };
 if (require.main === module) main();
 
 function main() {
@@ -118,6 +140,7 @@ const unitOf = (id) => mod.units.find((u) => u.id === id);
 const sectionOf = (ref) => { const m = /^(\S+) s(\d+)$/.exec(ref || ""); const u = m && unitOf(m[1]); return u ? (u.grammar || [])[Number(m[2]) - 1] : null; };
 const cells = (g) => (g && g.table ? g.table.flat().flatMap((c) => String(c).split(/\s*\/\s*/)).map((c) => c.replace(/[!?]+$/, "").trim()) : []);
 const heads = new Map();
+const rpFile = path.join(path.dirname(tfile), "required-phrases.json"), RP = fs.existsSync(rpFile) ? JSON.parse(fs.readFileSync(rpFile, "utf8")) : {};
 
 for (const t of T.unitList || []) {
   const u = unitOf(t.id), at = t.id;
@@ -174,6 +197,9 @@ for (const t of T.unitList || []) {
   const drills = u.drills || [];
   if (d.max && drills.length > d.max) miss(at, drills.length + " drills, at most " + d.max);
   practiceNeeds(u, t, T).forEach((n) => (n.soft ? warn.push(at + ": " + needLine(n)) : miss(at, needLine(n))));
+  // the parity floor: grammar points and required phrases
+  pointGaps(u, T).forEach((g) => miss(at, "point \"" + g.point.label + "\" (s" + g.point.section + "): " + g.have + " drills, want " + g.want));
+  ((RP.units || {})[at] || []).forEach((r) => { if (!phraseTaught(u, r)) miss(at, "required phrase \"" + r.it + "\" is not a phrase or useful phrase of the unit"); });
   tfOf(u).forEach(([w, l]) => { if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
 }
 // the level's totals
@@ -198,6 +224,12 @@ for (const [verb, ref] of Object.entries((tot.irregularParticiples || {}).verbs 
   if (!g) { miss(ref, "no section for the participle of " + verb); continue; }
   if (want && !cells(g).some((c) => c === want || c.split(/\s+/).indexOf(want) >= 0)) miss(ref, "the participle " + want + " (" + verb + ") is not in its table");
 }
+// the parity floor's forms: each in a cell of the table of the section named
+(forms.parity || []).forEach((x) => { const g = sectionOf(x.ref); if (!g) return miss(x.ref, "no section for " + x.forms.join(", ")); x.forms.forEach((f) => { if (!cells(g).some((c) => c === f || c.split(/\s+/).indexOf(f) >= 0)) miss(x.ref, f + " is not in the table (" + x.what + ")"); }); });
+// the cast check (tools/content/cast.js on specs/<level>/cast.json): candidates are listed for the fix rounds to judge,
+// so they are counted here, not as missing
+const castFile = path.join(path.dirname(tfile), "cast.json");
+if (fs.existsSync(castFile) && mod.units.length) { try { const C = require("./content/cast.js"), n = C.castCheck(mod, C.loadCast(castFile)).length; console.log("cast check: " + n + " candidate" + (n === 1 ? "" : "s") + " (node tools/content/run.js cast --level " + lv + " --file ...)"); } catch (e) { warn.push("cast check failed: " + e.message); } }
 // the grammar checklist: every line's section is there
 (T.checklist || []).forEach((c) => { const u = unitOf(c.unit); if (!u || !(u.grammar || [])[c.section - 1]) miss("checklist", c.area + " / " + c.item + ": " + c.unit + " s" + c.section + " missing"); });
 

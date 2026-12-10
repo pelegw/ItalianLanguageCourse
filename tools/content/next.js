@@ -49,7 +49,7 @@ const VERDICT_N = ["natural", "unnatural", "wrong"], VERDICT_F = ["faithful", "n
 // the level's exam: how many of each a writer is asked for, and how many are kept
 const ASK = { exam: { writing: 4, forms: 3, speaking: 4, questions: 12 }, examKeep: { writing: 3, forms: 2, speaking: 3, questions: 10 } };
 // how a clock time is written (readers fault "3:00" for three in the afternoon: Italians write 15:00, or say "le tre")
-const CLOCK_RULE = "Clock times: in digits the 24-hour way Italians write them (`8:10`, `15:00`, `16:30`), never `3:00` or `4:30` for the afternoon; in words (where the unit may say times: see the rules) `alle tre`, `alle quattro e mezza`.";
+const CLOCK_RULE = "Clock times: on an everyday text, in digits the 24-hour way Italians write them (`8:10`, `15:00`, `16:30`), never `3:00` or `4:30` for the afternoon; in a spoken line, in words (`alle tre`, `alle quattro e mezza`), never a 24-hour time before a1-13.";
 const ORIGINALITY_RULE = "Write from the unit specification and this course's own people and places, and from nothing else. Do not try to recall or imitate any published course, and do not reproduce or closely paraphrase any published course's dialogues, texts, characters, exercise sentences, titles or page design. Everyday formulas of the language (\"Il conto, per favore\") belong to nobody and may be used.";
 
 /* ------------------------------------------------------------ helpers */
@@ -647,11 +647,51 @@ function stageWarnings(mod) {
     .concat((u.realia || []).map((r, i) => (r.type !== "form" && !r.tf && !r.questions ? u.id + ": realia " + i + " (" + r.type + " \"" + r.title + "\") has no true or false or questions yet: practice prepare " + u.id + " asks for them" : null)).filter(Boolean),
       (u.listen || []).map((m, i) => (!m.tf && !m.questions ? u.id + ": listen " + i + " (\"" + m.title + "\") has no true or false or questions yet: practice prepare " + u.id + " asks for them" : null)).filter(Boolean)));
 }
+// validate.js --full on a staged module: its problems ("<unit>: <message>"), less the counts (headwords, phrases,
+// drills, questions: tools/coverage.js reports them against targets.json, which differs from today's levels on purpose:
+// up to 62 headwords and 20 phrases plus the required ones a unit, and a unit fills its practice over several rounds),
+// what stageProblems takes as a warning, and where the rebuilt level's specification deliberately differs (reading and
+// model lengths, no writing task 1 in some units). One list for every merge: a merge may not add a problem (writeStaged).
+const COUNTS = /^(vocab count \d+|phrases count.*|drills count.*|dialogue questions( \(want.*)?|reading questions.*|reading answers all same index|grammar section \d+ .* drills, want at least \d+)$/;
+const SPEC_OVERRIDES = /^(writing|reading length \d+ words, want [\d,]+|writing model length \d+ vs [\d,]+)$/;
+function requiredPhrases(S) { const f = path.join(S.specs, "required-phrases.json"); return exists(f) ? readJ(f) : {}; }
+function validateStaged(S, mod) {
+  const tmpF = S.P(".validate-" + process.pid + ".js");
+  fs.mkdirSync(path.dirname(tmpF), { recursive: true });
+  fs.writeFileSync(tmpF, "ITALIANO.register(" + JSON.stringify(mod) + ");\n");
+  const r = require("node:child_process").spawnSync(process.execPath, [path.join(E.REPO, "tools", "validate.js"), "--full", tmpF], { encoding: "utf8" });
+  fs.rmSync(tmpF, { force: true });
+  const out = [];
+  for (const line of String(r.stdout || "").split("\n")) {
+    const m = /^\s*✗ ([a-z]\d-\d\d): (.*)$/.exec(line); if (!m) continue;
+    const u = mod.units.find((y) => y.id === m[1]), T = S.T(m[1]) || {}, msg = m[2].trim();
+    if (COUNTS.test(msg)) continue;
+    // what stageProblems takes as warnings (a form without its fields, a text without true or false yet) and the order of
+    // units (a unit merged before an earlier one)
+    if (/needs tf or questions|^id should be /.test(msg)) continue;
+    if (u && (!(u.drills || []).length || fieldlessForms(u).length) && /fields must be 3-12|form with answers needs its source|is not in the source/.test(msg)) continue;
+    if (SPEC_OVERRIDES.test(msg)) {
+      const nm = /^(?:reading length|writing model length) (\d+)/.exec(msg), n = nm ? Number(nm[1]) : NaN, c = countsOf(S, m[1]);
+      if (msg === "writing" && !T.writing1) continue;
+      if (/^reading length/.test(msg) && n >= c.readingWords[0] && n <= c.readingWords[1]) continue;
+      if (/^writing model length/.test(msg) && u) { const w = u.writing || {}; if (w.words && n >= w.words[0] && n <= w.words[1]) continue; }
+    }
+    out.push(m[1] + ": " + msg);
+  }
+  return out;
+}
+// what `after` adds to validate.js's problems (as validateStaged counts them), compared with `before` (one each)
+function newProblems(S, before, after) {
+  const was = new Map(); (before ? validateStaged(S, before) : []).forEach((m) => was.set(m, (was.get(m) || 0) + 1));
+  return validateStaged(S, after).filter((m) => { const n = was.get(m) || 0; if (n) { was.set(m, n - 1); return false; } return true; });
+}
 function writeStaged(S, mod, what) {
   const src = HEAD + "ITALIANO.register(" + js(mod) + ");\n";
   L.sameAs(src, mod, E.rel(S.file)); // reload and compare
   const bad = stageProblems(mod);
   if (bad.length) stop("the staged level would not be valid, nothing written:\n  " + bad.slice(0, 30).join("\n  "));
+  const added = newProblems(S, S.staged, mod);
+  if (added.length) stop("validate.js --full would report new problems, nothing written:\n  " + added.slice(0, 30).join("\n  "));
   fs.mkdirSync(path.dirname(S.file), { recursive: true });
   const before = exists(S.file) ? read(S.file) : null;
   fs.writeFileSync(S.file, src);
@@ -762,6 +802,9 @@ function readItemsOf(key, v) {
   if (k === "roleplay") return [{ key, context: "the opening line of a role-play: " + v.role + " (Italian only, " + NO_EN + ")", lines: [{ it: v.starter }] }];
   if (k === "examform") return [{ key, context: "a form and the short text it is filled in from", lines: [title(v.title, NO_EN + ": a printed label of the form"), { who: "Source", it: v.source, en: v.en }] }];
   if (k === "examq") return [{ key, context: "an examiner's question and a model answer", lines: [{ it: v[0], en: v[1] }, { it: v[2], noEn: NO_EN }] }];
+  // a fix round's line of a text, shown with its context; and rows added to a grammar table
+  if (k === "fixline") return [{ key, context: v.context, lines: [{ who: v.who, it: v.it, en: v.en }] }];
+  if (k === "fixtable") return [{ key, context: v.context, lines: v.rows.map((r) => (r.en ? { it: r.it, en: r.en } : { it: r.it, noEn: NO_EN + ": a table's Italian cells" })) }];
   return [];
 }
 // planted items for readers: a sentence of today's course with the English of another (must be "not faithful"), and
@@ -1029,7 +1072,7 @@ function corePrepare(S, id) {
     "- Every sentence is new: never one already in the course (except the kept material quoted below, which you keep word for word where the specification says kept, with only the named edits), never the same sentence twice in your answer.\n" +
     "- Tables: copy `h`, `table`, `tcols` and `verb` / `pairs` / `beyond` exactly as given (the gate compares every cell). Write the `body` (2-5 short paragraphs in English, Italian forms in `**bold**`, no HTML) and 2-4 `examples` of your own.\n" +
     "- Straight apostrophes and quotes only. Phrases: 3-9 words, end with . ! or ?, no digits, slashes, brackets, quotation marks or `...`.\n" +
-    "- Digits: in the everyday texts and in the lines of the dialogue and the transaction, telephone numbers, house numbers, postcodes, prices, times and dates of birth are written in digits (`333 555 0147`, `via Marconi 24`, `8:10`), never in words. A phrase has no digits, so no phrase carries a full telephone number, an address with its number or a word spelled letter by letter: the phrase says what one does (`Le do il mio numero.`, `Come si scrive il Suo cognome?`) and the number or the spelling goes in a transaction line. " + CLOCK_RULE + "\n" +
+    "- Digits: in the everyday texts and in the lines of the dialogue and the transaction, telephone numbers, house numbers, postcodes and dates of birth are written in digits (`333 555 0147`, `via Marconi 24`), never in words. Prices and clock times are written in digits only on the everyday texts (menus, receipts, timetables); in a spoken line (the dialogue, the transaction, a monologue) they are written as said, in words (`due euro e settanta`, `alle otto e mezza`), and never as a 24-hour time before a1-13 (decision of 2026-12-10). A phrase has no digits, so no phrase carries a full telephone number, an address with its number or a word spelled letter by letter: the phrase says what one does (`Le do il mio numero.`, `Come si scrive il Suo cognome?`) and the number or the spelling goes in a transaction line. " + CLOCK_RULE + "\n" +
     "- Not yet: `tf`, `order`, `questions` and a form's `fields` are written in the practice step, from the texts kept now, even where the specification below mentions them (\"`order`\", \"`tf` asks about ...\"). Leave them out everywhere: if you send them they are taken off.\n" +
     "- Lengths: dialogue " + KC.dlines.join("-") + " lines; transaction " + KC.plines.join("-") + " lines and " + KC.useful.join("-") + " useful phrases; reading " + KC.readingWords.join("-") + " words; monologue " + KC.listenWords.join("-") + " words.\n" +
     "- Never copy from any textbook or published course.\n\n" +
@@ -1482,7 +1525,11 @@ function coreMerge(S, id) {
   u.fields = fields;
   u.vocab = words.map((w) => A.vocab[w.it]);
   u.grammar = sectionsOf(S, id).map((s, i) => Object.assign(fixedSection(s), { body: A.grammar[i].body, examples: A.grammar[i].examples.slice(0, 4) }));
-  u.phrases = A.phrases.slice(0, countsOf(S, id).phrases);
+  // a phrase that is already a vocabulary example or a dialogue line is left out (validate.js counts it as a fault)
+  const saidHere = new Set(u.vocab.map((v) => norm(v[2])).concat(((A.dialogue || {}).lines || []).map((l) => norm(l[1]))));
+  const dupP = A.phrases.filter((p) => saidHere.has(norm(p[0])));
+  if (dupP.length) NOTE(id + ": left out, already a vocabulary example or dialogue line: " + dupP.map((p) => p[0]).join(" | "));
+  u.phrases = A.phrases.filter((p) => !saidHere.has(norm(p[0]))).slice(0, countsOf(S, id).phrases);
   u.dialogue = Object.assign({}, A.dialogue, { questions: [] });
   u.drills = [];
   u.pratica = Object.assign({}, A.pratica, roles ? { cast: roles.cast, learner: roles.learner } : {});
@@ -1585,8 +1632,8 @@ function hintNext(en) {
 }
 const HINT_RULE = "The English must decide tu / Lei / voi: add (informal), (formal) or (plural) where it reads naturally: after \"you\" (\"Are you (plural) ready?\"), at the end (\"Where do you live? (formal)\"), or on an imperative with no \"you\" (\"Come in (plural).\", \"Sit down, please. (formal)\"); each tag at most once, never (formal) with (informal).";
 // the drill gate of this pipeline: lib.js gate with this level's known words, the near-copy rule and the tag rule above
-function drillGate(S, id, drills, R, others) {
-  const u = stagedUnit(S, id), Lg = ledgerOf(S), lex = lexFor(S, Lg, id, { whole: true });
+function drillGate(S, id, drills, R, others, u0) {
+  const u = u0 || stagedUnit(S, id), Lg = ledgerOf(S), lex = lexFor(S, Lg, id, { whole: true });
   const old = asOld(u), level = { level: S.Lv, units: (S.staged.units || []).map(asOld) }, nextU = S.staged.units[S.staged.units.findIndex((y) => y.id === id) + 1];
   return L.gate({ unit: id, drills: drills.map((d) => { const y = Object.assign({}, d); delete y.base; delete y.also; delete y.kept; delete y.about; return y; }) },
     { unit: old, level, course: Object.assign({}, S.old, { [S.lv]: level }), others, next: nextU ? asOld(nextU) : null, lexicon: lex, near: drillCopy, hint: hintNext, nearPool: (x) => L.nearSources(x).filter(([, w]) => !/ table$/.test(w)) }, R);
@@ -1670,10 +1717,21 @@ function practiceImport(S, id) {
   // a round already given to the solvers is not gated again: that would change what they saw (solve import refuses)
   const pfF = S.P("plants", "solve-" + id + ".r" + R + ".json");
   if (exists(pfF) && exists(practiceFile(S, id, R)) && readJ(pfF).sig === L.hash(JSON.stringify(readJ(practiceFile(S, id, R))))) stop(id + ".r" + R + ": its solve packets are made; importing it again would change what the solvers saw. What it would now let through is asked for again by the next round (practice prepare " + id + " --round " + (R + 1) + ")");
+  const { passed, dropped } = practiceGate(S, id, x, R, u, { others: otherDrills(S, id, R) });
+  E.write(practiceFile(S, id, R), passed); E.write(S.P("log", "practice-" + id + ".r" + R + ".json"), dropped);
+  const by = (l) => KINDS_NEXT.map((k) => l.filter((y) => y.kind === k).length).join("/");
+  NOTE(id + " round " + R + ": passed " + by(passed) + ", dropped " + by(dropped) + " (" + KINDS_NEXT.join("/") + "); " + E.rel(practiceFile(S, id, R)) + ", reasons in " + E.rel(S.P("log", "practice-" + id + ".r" + R + ".json")));
+}
+// The practice gate on a writer-shaped answer { drills, tf, questions, order, tasks, forms } for unit `u` (the staged unit,
+// or the unit as a fix round would leave it): { passed, dropped }. Ids: <unit>.r<R>.<kind><n>, or opts.prefix + <kind><n>.
+function practiceGate(S, id, x, R, u, opts) {
+  opts = opts || {};
+  const Lg = ledgerOf(S), it = qlangIt(S, id), X = texts(u);
   const lex = lexFor(S, Lg, id, { whole: true }), passed = [], dropped = [], seen = new Set();
   // drills: the gate of the other levels (lib.js), with this level's known words, near-copy rule and tag rule
-  const res = drillGate(S, id, x.drills || [], R, otherDrills(S, id, R)), FW = formulaWords(S, Lg, id);
-  res.dropped.forEach((d) => dropped.push({ id: d.id, kind: "drill", item: d.item, why: d.why }));
+  const res = drillGate(S, id, x.drills || [], R, opts.others || new Map(), u), FW = formulaWords(S, Lg, id);
+  const did = (d) => (opts.prefix ? opts.prefix + "d" + d.id.slice(-2) : d.id);
+  res.dropped.forEach((d) => dropped.push({ id: did(d), kind: "drill", item: d.item, why: d.why }));
   res.passed.forEach((d) => {
     // a drill marked `about: "pratica"` (about the transaction) may use its formula words
     const n = Number(d.id.slice(-2)) - 1, src = x.drills[n], why = [], fw = src.about === "pratica" ? [] : FW.filter((w) => words0(L.fill(d.q, d.a) + " " + d.options.join(" ")).includes(w));
@@ -1682,9 +1740,9 @@ function practiceImport(S, id) {
     if (src.also !== undefined && (!Array.isArray(src.also) || !src.also.every(isS) || src.also.some((y) => norm(y) === norm(d.a) || d.options.some((o) => norm(o) === norm(y))))) why.push("also: other answers, never the answer or an option");
     const item = { q: d.q, a: d.a, options: d.options, en: d.en, g: d.g, why: d.why };
     if (isS(src.base)) item.base = src.base; if (Array.isArray(src.also) && src.also.length) item.also = src.also;
-    (why.length ? dropped : passed).push(Object.assign({ id: d.id, kind: "drill", item }, why.length ? { why } : {}));
+    (why.length ? dropped : passed).push(Object.assign({ id: did(d), kind: "drill", item }, why.length ? { why } : {}));
   });
-  const idOf = (k, n) => id + ".r" + R + "." + k + pad(n);
+  const idOf = (k, n) => (opts.prefix || id + ".r" + R + ".") + k + pad(n);
   const drop = (i, kind, item, why) => dropped.push({ id: i, kind, item, why: [].concat(why) });
   // the transaction's formula words are known only in items about the transaction
   const italianOk = (s, k) => { const un = unknownIn(lex, s).concat(k === "pratica" ? [] : FW.filter((w) => words0(s).includes(w))); return un.length ? "words not known by this unit: " + un.join(", ") + (un.some((w) => FW.includes(w)) ? " (formula words of the transaction: only in items about it)" : "") : null; };
@@ -1760,9 +1818,7 @@ function practiceImport(S, id) {
     if (why.length) { drop(i, "form", fields, why); continue; }
     passed.push({ id: i, kind: "form", text: k, item: fields });
   }
-  E.write(practiceFile(S, id, R), passed); E.write(S.P("log", "practice-" + id + ".r" + R + ".json"), dropped);
-  const by = (l) => KINDS_NEXT.map((k) => l.filter((y) => y.kind === k).length).join("/");
-  NOTE(id + " round " + R + ": passed " + by(passed) + ", dropped " + by(dropped) + " (" + KINDS_NEXT.join("/") + "); " + E.rel(practiceFile(S, id, R)) + ", reasons in " + E.rel(S.P("log", "practice-" + id + ".r" + R + ".json")));
+  return { passed, dropped };
 }
 
 /* ------------------------------------------------------------ solve: two blind solvers */
@@ -1863,8 +1919,12 @@ function solveFields(s, kinds) {
 }
 function solvePrepare(S, id) {
   const R = S.round, u = stagedUnit(S, id); if (!u) stop(id + " is not merged yet");
-  const items = readJ(practiceFile(S, id, R), "the gated practice items (run practice import)"), views = solveViews(S, u, items), plants = trapViews(S, views, id + ".r" + R);
-  const name = id + ".r" + R, aliases = {};
+  const items = readJ(practiceFile(S, id, R), "the gated practice items (run practice import)");
+  solvePackets(S, u, items, id + ".r" + R);
+}
+// the two solvers' packets for `items` (gated practice items { id, kind, text?, item }) on unit `u`, under `name`
+function solvePackets(S, u, items, name) {
+  const views = solveViews(S, u, items), plants = trapViews(S, views, name), aliases = {};
   for (const s of SOLVERS) {
     aliases[s] = {};
     const all = L.shuffled(views.map((v) => ({ v })).concat(plants.map((p, n) => ({ v: p, plant: n }))), "solve|" + s + "|" + name);
@@ -2009,7 +2069,17 @@ function shapeProblems(v, x, s, alias) {
   return [];
 }
 function solveImport(S, id) {
-  const R = S.round, u = stagedUnit(S, id), name = id + ".r" + R, items = readJ(practiceFile(S, id, R)), pf = readJ(S.P("plants", "solve-" + name + ".json"), "the solve packets (run solve prepare)");
+  const R = S.round, u = stagedUnit(S, id), name = id + ".r" + R, items = readJ(practiceFile(S, id, R));
+  const res = solveJudge(S, u, items, name); if (!res) return;
+  const { acc, dropped } = res;
+  E.write(S.P("practice", id + ".acc.r" + R + ".json"), acc); E.write(S.P("log", "solve-" + name + ".json"), dropped);
+  const by = (l) => KINDS_NEXT.map((k) => l.filter((y) => y.kind === k).length).join("/");
+  NOTE(name + ": accepted " + by(acc) + ", dropped " + by(dropped) + " (" + KINDS_NEXT.join("/") + "); typed " + acc.filter((y) => y.item.typed).length + "; variants added to also " + acc.filter((y) => y.variants).length + "; " + E.rel(S.P("practice", id + ".acc.r" + R + ".json")));
+}
+// both solvers' replies on the packets `name` made for `items` on unit `u`: { acc, dropped }, or null (refusals printed,
+// exit code 1)
+function solveJudge(S, u, items, name) {
+  const pf = readJ(S.P("plants", "solve-" + name + ".json"), "the solve packets (run solve prepare)");
   if (pf.sig !== L.hash(JSON.stringify(items))) stop(name + ": the gated items changed after the solve packets were made: run solve prepare again");
   const views = solveViews(S, u, items), refused = [], verdicts = {}, variants = {}, cur = currentPlants(S), plog = { withdrawn: [], malformed: {} };
   // the variants both solvers' answers brought (the variant rule), added to the item's also when it is kept
@@ -2044,7 +2114,7 @@ function solveImport(S, id) {
     verdicts[s] = {};
     for (const [a, to] of Object.entries(pf.aliases[s])) if (to.plant === undefined) { const k = to.ref + "|" + to.view; verdicts[s][k] = bad.has(a) ? [s + ": malformed answer (" + bad.get(a) + ")"] : judgeView(viewOf(to), got.get(a), s, a, (variants[k] = variants[k] || [])); }
   }
-  if (refused.length) { console.log("not imported (" + refused.length + "):\n  " + refused.join("\n  ")); process.exitCode = 1; return; }
+  if (refused.length) { console.log("not imported (" + refused.length + "):\n  " + refused.join("\n  ")); process.exitCode = 1; return null; }
   const acc = [], dropped = [];
   items.forEach((x) => {
     const vs = views.filter((v) => v.ref === x.id), main = vs.find((v) => v.view !== "open"), open = vs.find((v) => v.view === "open");
@@ -2067,10 +2137,8 @@ function solveImport(S, id) {
     }
     acc.push(y);
   });
-  E.write(S.P("practice", id + ".acc.r" + R + ".json"), acc); E.write(S.P("log", "solve-" + name + ".json"), dropped);
   if (plog.withdrawn.length || Object.keys(plog.malformed).length) { E.write(S.P("log", "solve-" + name + ".plants.json"), plog); NOTE("note: " + (plog.withdrawn.length ? plog.withdrawn.length + " plant(s) withdrawn from the traps since the packets were made (" + plog.withdrawn.map((w) => w.view).join(", ") + "): not counted; " : "") + (Object.keys(plog.malformed).length ? "malformed answers counted as not solved: " + Object.entries(plog.malformed).map(([s, m]) => s + " " + Object.keys(m).length).join(", ") + "; " : "") + "see " + E.rel(S.P("log", "solve-" + name + ".plants.json"))); }
-  const by = (l) => KINDS_NEXT.map((k) => l.filter((y) => y.kind === k).length).join("/");
-  NOTE(name + ": accepted " + by(acc) + ", dropped " + by(dropped) + " (" + KINDS_NEXT.join("/") + "); typed " + acc.filter((y) => y.item.typed).length + "; variants added to also " + acc.filter((y) => y.variants).length + "; " + E.rel(S.P("practice", id + ".acc.r" + R + ".json")));
+  return { acc, dropped };
 }
 function practiceMerge(S, id) {
   const u0 = stagedUnit(S, id); if (!u0) stop(id + " is not merged yet");
@@ -2209,6 +2277,7 @@ function statusStep(S) {
     (needL || []).filter((n) => n.held).forEach((n) => NOTE("  " + id + ": English to fix: " + n.key + " (" + n.held.notes.join("; ") + "): asked as English only in the next round" + (u ? " (merged: core merge then puts the English in place)" : "")));
     if (u) stageWarnings({ units: [Object.assign({}, u, { drills: [1] })] }).forEach((w) => NOTE("  still needed: " + w));
     if (Lg && (st || u)) { const fw = formulaWords(S, Lg, id); if (fw.length) NOTE("  " + id + ": formula words (the transaction's useful phrases): " + fw.join(", ")); }
+    { const wf = S.P("fix", id + ".work.json"); if (exists(wf)) { const W = readJ(wf), c = (k) => W.items.filter((x) => x.status === k).length; NOTE("  " + id + ": fix worklist: " + c("open") + " open, " + c("accepted") + " accepted and not merged, " + c("done") + " done, " + c("closed") + " closed, " + c("decide") + " waiting for a decision (" + E.rel(wf) + ")"); } }
     if (Lg && (rounds.length || st)) { const nm = keptNames(S, id); if (nm.length) NOTE("  note: " + id + ": kept material names " + nm.join(", ") + ", not on the cast sheet or its list of free names (kept as it is; not an unknown word)"); }
   }
   const ex = E.listFiles(S.P("exam"), /^accepted\.r\d+\.json$/).length;
@@ -2222,6 +2291,7 @@ module.exports = function next(env) {
   const [step, sub, unit] = env.pos, S = setup();
   if (step === "ledger") return ledgerStep(S, sub);
   if (step === "status") return statusStep(S);
+  if (step === "fix" || step === "cast") return require("./fix.js")(S, step, sub, unit, module.exports._internals, E);
   if (step === "exam") return sub === "merge" ? withMergeLock(S, () => examStep(S, sub)) : examStep(S, sub);
   if (step === "core") {
     const id = unitArg(S, unit);
@@ -2246,7 +2316,7 @@ module.exports = function next(env) {
   }
   stop("unknown step " + step);
 };
-module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status"];
+module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

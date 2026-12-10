@@ -57,7 +57,11 @@
     "venire": "a1-10 s2",
     "stare": "a1-10 s2",
     "dire": "a1-13 s2",
-    "sapere": "a1-13 s2"
+    "sapere": "a1-13 s2",
+    "abitare": "a1-04 s2",
+    "aprire": "a1-07 s1",
+    "partire": "a1-13 s2",
+    "sentire": "a1-10 s2"
    }
   },
   "irregularParticiples": {
@@ -613,6 +617,38 @@
     "sappiamo",
     "sapete",
     "sanno"
+   ],
+   "abitare": [
+    "abito",
+    "abiti",
+    "abita",
+    "abitiamo",
+    "abitate",
+    "abitano"
+   ],
+   "aprire": [
+    "apro",
+    "apri",
+    "apre",
+    "apriamo",
+    "aprite",
+    "aprono"
+   ],
+   "partire": [
+    "parto",
+    "parti",
+    "parte",
+    "partiamo",
+    "partite",
+    "partono"
+   ],
+   "sentire": [
+    "sento",
+    "senti",
+    "sente",
+    "sentiamo",
+    "sentite",
+    "sentono"
    ]
   },
   "participles": {
@@ -697,7 +733,24 @@
    "il dito": "le dita",
    "l'orecchio": "le orecchie",
    "il ginocchio": "le ginocchia"
-  }
+  },
+  "parity": [
+   {
+    "ref": "a1-12 s1",
+    "forms": [
+     "rimani",
+     "leggi"
+    ],
+    "what": "the tu imperative of rimanere and leggere, as rows of the table (infinitive, tu, voi)"
+   },
+   {
+    "ref": "a1-18 s3",
+    "forms": [
+     "avuto"
+    ],
+    "what": "the participle of avere, as a row of the table (infinitive, participle, example)"
+   }
+  ]
  },
  "checklist": [
   {
@@ -4371,15 +4424,24 @@
     },
     {
      "h": "Ci vuole, ci vogliono; da ... a; partire per",
-     "tcols": "iei",
+     "tcols": [
+      "mei",
+      "mei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei"
+     ],
      "table": [
       [
-       "ci vuole + singular",
+       "ci vuole (+ singular)",
        "it takes",
        "Ci vuole un'ora."
       ],
       [
-       "ci vogliono + plural",
+       "ci vogliono (+ plural)",
        "it takes",
        "Ci vogliono quaranta minuti."
       ],
@@ -6014,20 +6076,31 @@
    "sections": [
     {
      "h": "Ho mal di ..., mi fa male; expressions with avere",
-     "tcols": "iei",
+     "tcols": [
+      "mei",
+      "mei",
+      "mei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei"
+     ],
      "table": [
       [
-       "ho mal di + part",
+       "ho mal di (+ part)",
        "I have a ...ache",
        "Ho mal di testa."
       ],
       [
-       "mi fa male + singular",
+       "mi fa male (+ singular)",
        "my ... hurts",
        "Mi fa male la gola."
       ],
       [
-       "mi fanno male + plural",
+       "mi fanno male (+ plural)",
        "my ... hurt",
        "Mi fanno male le gambe."
       ],
@@ -6192,5 +6265,241 @@
     "orderRuns": 2
    }
   }
- ]
+ ],
+ "points": {
+  "note": "Parity floor (2026-12-10): each grammar point the parity audit found thin gets at least `min` drills in its unit. A drill counts for a point when it meets every criterion given: `match` (a regular expression, case-insensitive unless `flags` says otherwise, on the completed sentence), `answer` (the same on the drill's answer), `contrast` (the answer is one of the words and another option is another of them), `caseContrast` (two options differ only by capital letters), `orderContrast` (two options hold the same words in another order). tools/coverage.js counts them; a fix round asks for drills on a point with its section (1-based).",
+  "list": [
+   {
+    "id": "a1-02.p01",
+    "unit": "a1-02",
+    "section": 2,
+    "label": "capital letters: a country with a capital, a nationality or language in small letters",
+    "min": 6,
+    "caseContrast": true
+   },
+   {
+    "id": "a1-02.p02",
+    "unit": "a1-02",
+    "section": 3,
+    "label": "in + via / piazza",
+    "min": 6,
+    "match": "\\bin (via|piazza|viale|corso)\\b"
+   },
+   {
+    "id": "a1-03.p03",
+    "unit": "a1-03",
+    "section": 1,
+    "label": "nouns in -zione and -tà are feminine",
+    "min": 6,
+    "match": "\\w(zione|zioni|tà)\\b"
+   },
+   {
+    "id": "a1-03.p04",
+    "unit": "a1-03",
+    "section": 3,
+    "label": "vorrei against voglio",
+    "min": 6,
+    "contrast": [
+     "vorrei",
+     "voglio"
+    ]
+   },
+   {
+    "id": "a1-04.p05",
+    "unit": "a1-04",
+    "section": 2,
+    "label": "job nouns, masculine and feminine by ending",
+    "min": 6,
+    "answer": "(tore|trice|tori|trici|ista|isti|iste|iere|iera|ieri|iere|essa|esse|ante|ente|aio|aia)$"
+   },
+   {
+    "id": "a1-05.p06",
+    "unit": "a1-05",
+    "section": 3,
+    "label": "quale / quali",
+    "min": 6,
+    "answer": "^(quale|quali|qual)$"
+   },
+   {
+    "id": "a1-05.p07",
+    "unit": "a1-05",
+    "section": 3,
+    "label": "tu / tuo against Lei / Suo",
+    "min": 6,
+    "match": "\\b(Suo|Sua|Suoi|Sue)\\b",
+    "flags": "u"
+   },
+   {
+    "id": "a1-06.p08",
+    "unit": "a1-06",
+    "section": 3,
+    "label": "adjective position: after the noun",
+    "min": 6,
+    "orderContrast": true
+   },
+   {
+    "id": "a1-08.p09",
+    "unit": "a1-08",
+    "section": 1,
+    "label": "ci, vi, gli (to them) with piacere",
+    "min": 6,
+    "match": "\\b(ci|vi|gli) piac(e|ciono)\\b"
+   },
+   {
+    "id": "a1-08.p10",
+    "unit": "a1-08",
+    "section": 2,
+    "label": "anche a me, neanche a me",
+    "min": 6,
+    "match": "\\b(anche|neanche) (a me|a te|a lui|a lei|a noi|a voi|a loro|io|tu|noi)\\b"
+   },
+   {
+    "id": "a1-09.p11",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "ogni against tutti i / tutte le",
+    "min": 6,
+    "answer": "^(ogni|tutti i|tutte le|tutti|tutte)$"
+   },
+   {
+    "id": "a1-09.p12",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "prima di / dopo + noun",
+    "min": 6,
+    "match": "\\bprima (di|del|dello|della|dell'|dei|degli|delle)\\b|\\bdopo (il|lo|la|l'|i|gli|le|cena|pranzo|colazione)\\b"
+   },
+   {
+    "id": "a1-09.p13",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "una volta al mese, due volte alla settimana",
+    "min": 6,
+    "match": "\\bvolt[ae] (al|alla|all'|l')"
+   },
+   {
+    "id": "a1-09.p14",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "raramente in the frequency scale",
+    "min": 6,
+    "match": "\\braramente\\b"
+   },
+   {
+    "id": "a1-10.p15",
+    "unit": "a1-10",
+    "section": 1,
+    "label": "volere + noun",
+    "min": 6,
+    "match": "\\b(voglio|vuoi|vuole|vogliamo|volete|vogliono) (un|uno|una|un'|il|lo|la|l'|i|gli|le|del|della|dei|delle|questo|questa|qualcosa|un po')\\b"
+   },
+   {
+    "id": "a1-10.p16",
+    "unit": "a1-10",
+    "section": 3,
+    "label": "sabato against il sabato",
+    "min": 6,
+    "match": "\\b(lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)\\b",
+    "answer": "^(il|la|il lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|la domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)$"
+   },
+   {
+    "id": "a1-11.p17",
+    "unit": "a1-11",
+    "section": 3,
+    "label": "qui and lì",
+    "min": 6,
+    "match": "\\b(qui|lì|qua|là)\\b"
+   },
+   {
+    "id": "a1-13.p18",
+    "unit": "a1-13",
+    "section": 1,
+    "label": "in + article with plural countries (negli Stati Uniti)",
+    "min": 6,
+    "match": "\\b(negli|nei|nelle) (Stati Uniti|Paesi Bassi|Filippine|Emirati)"
+   },
+   {
+    "id": "a1-14.p19",
+    "unit": "a1-14",
+    "section": 3,
+    "label": "molto, poco as adverbs",
+    "min": 6,
+    "answer": "^(molto|poco|tanto|troppo)$"
+   },
+   {
+    "id": "a1-15.p20",
+    "unit": "a1-15",
+    "section": 1,
+    "label": "questo, questa, questi, queste",
+    "min": 6,
+    "answer": "^(questo|questa|questi|queste|quest')$"
+   },
+   {
+    "id": "a1-15.p21",
+    "unit": "a1-15",
+    "section": 1,
+    "label": "volevo as a polite phrase",
+    "min": 6,
+    "match": "\\bvolevo\\b"
+   },
+   {
+    "id": "a1-15.p22",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "pronouns with a modal (le può cambiare, può cambiarle)",
+    "min": 6,
+    "match": "\\b(lo|la|li|le|l') ?(posso|puoi|può|possiamo|potete|possono|devo|devi|deve|dobbiamo|dovete|devono|voglio|vuoi|vuole|vogliamo|volete|vogliono) \\w+(are|ere|ire)\\b|\\b\\w+(ar|er|ir)(lo|la|li|le)\\b"
+   },
+   {
+    "id": "a1-15.p23",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "formal La",
+    "min": 6,
+    "answer": "^La$",
+    "flags": "u"
+   },
+   {
+    "id": "a1-16.p24",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "dentro",
+    "min": 6,
+    "match": "\\bdentro\\b"
+   },
+   {
+    "id": "a1-17.p25",
+    "unit": "a1-17",
+    "section": 1,
+    "label": "a / in + months",
+    "min": 6,
+    "match": "\\b(a|in) (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\\b"
+   },
+   {
+    "id": "a1-17.p26",
+    "unit": "a1-17",
+    "section": 1,
+    "label": "nel + year",
+    "min": 6,
+    "match": "\\bnel (\\d{4}|mille|duemila)"
+   },
+   {
+    "id": "a1-18.p27",
+    "unit": "a1-18",
+    "section": 1,
+    "label": "avere with a direct object in the passato prossimo",
+    "min": 6,
+    "match": "\\b(ho|hai|ha|abbiamo|avete|hanno) (\\w+ )?\\w+(ato|uto|ito)\\b",
+    "answer": "^(ho|hai|ha|abbiamo|avete|hanno)\\b"
+   },
+   {
+    "id": "a1-19.p28",
+    "unit": "a1-19",
+    "section": 2,
+    "label": "ci for a place",
+    "min": 6,
+    "match": "\\bci (vado|vai|va|andiamo|andate|vanno|torno|torni|torna|torniamo|tornate|tornano|resto|rimango|abito|sono stat\\w*|siamo stat\\w*|sei stat\\w*|è stat\\w*|siete stat\\w*)\\b"
+   }
+  ]
+ }
 }

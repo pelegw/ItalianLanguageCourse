@@ -585,6 +585,8 @@ function replaceStep(lv, file) {
   }).filter(Boolean);
   replaceChecked(c.file, old, src);
   packs.forEach(([f, text]) => fs.writeFileSync(f, text));
+  // the slot back to EN: is stamped with what it says now (tools/pack-sums.js); every translated entry keeps its stamp
+  packs.forEach(([, , l]) => require("../pack-sums.js").stamp(ROOT, l, false));
   console.log("replaced " + u.id + " " + where + "[" + r.index + "] in " + rel(c.file) + " (reloaded and compared, validate.js --full OK); its translations in " + packs.map((p) => p[2]).join(", ") + " are back to EN: for pack-todo");
 }
 
@@ -790,7 +792,7 @@ try {
   else if (step === "replace") replaceStep(levelArg(a), b);
   else if (step === "pack-todo") packTodo(String(a || ""));
   else if (step === "pack-apply") packApply(String(a || ""));
-  else stop("steps: tag prepare|import|apply <level>, write <level>, check <level>, blind prepare|import <level>, merge <level>, sheet <level> [--all], replace <level> <file.json>, pack-todo <lang>, pack-apply <lang>; whole new units (--level <level> --file content/next/<level>.js): ledger, core, practice, solve, exam, status (see tools/content/README.md)");
+  else stop("steps: tag prepare|import|apply <level>, write <level>, check <level>, blind prepare|import <level>, merge <level>, sheet <level> [--all], replace <level> <file.json>, pack-todo <lang>, pack-apply <lang>; whole new units (--level <level> --file content/next/<level>.js): ledger, core, practice, solve, exam, status, fix, cast (see tools/content/README.md)");
 } catch (e) {
   if (e instanceof L.Stop) { console.error("refused: " + e.message); process.exit(1); }
   throw e;

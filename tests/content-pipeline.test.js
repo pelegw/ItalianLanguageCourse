@@ -615,6 +615,85 @@ const src = fs.readFileSync(path.join(root, "content/next/a1.js"), "utf8");
 ok(src.startsWith("/* The rebuilt level, staged") && JSON.stringify(L.loadSource(src, "x")) === JSON.stringify(staged), "the staged file reloads as written");
 ok(spawnSync(process.execPath, [path.join(REPO, "tools/validate.js"), path.join(root, "content/a1.js")], { encoding: "utf8" }).status !== undefined, "validate.js still loads");
 
+/* ---------------------------------------------------------------- fix rounds (tools/content/fix.js) */
+// the parity floor: a grammar point with too few drills and an expression not taught; coverage lists both
+{ const tf = path.join(SPECS, "targets.json"), tg = J(tf); tg.points = { list: [{ id: "a1-01.p01", unit: "a1-01", section: 1, label: "tu sei", match: "\\btu sei\\b", min: 3 }] }; put(tf, tg); }
+put(path.join(SPECS, "required-phrases.json"), { units: { "a1-01": [{ it: "il cane è in giardino" }] } });
+cov = coverage();
+ok(cov.status === 1 && /a1-01: point "tu sei" \(s1\): 2 drills, want 3/.test(cov.stdout) && /a1-01: required phrase "il cane è in giardino"/.test(cov.stdout), "coverage lists a thin grammar point and an expression not taught: " + cov.stdout);
+put(F("levelread/part1.json"), { units: { "a1-01": [
+  { where: "phrases[1]", quote: "Il gatto è in giardino.", kind: "italian", severity: "must", problem: "Too close to a line of the dialogue.", fix: "Il gatto è qui, in casa." },
+  { where: "dialogue.lines[5]", quote: "Marco è in giardino.", kind: "cast", severity: "should", problem: "Marco is at home in this story.", fix: "rewrite" },
+  { where: "drills[0]", quote: "Lui ___ in giardino con il cane.", kind: "drill", severity: "should", problem: "The same sentence as drill 4.", fix: "drop drills[0]" },
+  { where: "reading", quote: "", kind: "other", severity: "note", problem: "Could be longer.", fix: "rewrite it longer" }] },
+  level: [{ where: "a1-01 to a1-02 (passim)", quote: "x", kind: "progression", severity: "should", problem: "A level-wide pattern no decision covers." }] });
+must(run("fix", "build"), "fix build");
+const WL = () => J(F("fix/a1-01.work.json")), itemBy = (re) => WL().items.find((x) => re.test(x.key));
+{ const W = WL(), k = (re) => W.items.find((x) => re.test(x.key));
+  ok(k(/part1:a1-01:0$/).kind === "replace" && k(/part1:a1-01:0$/).suggestion === "Il gatto è qui, in casa." && k(/part1:a1-01:2$/).targets[0].path === "drills[0]" && !k(/part1:a1-01:3$/) && k(/part1:level:0/).status === "decide" &&
+    k(/^point:a1-01\.p01$/).add.count === 1 && k(/^phrase:il cane/).add.list === "phrases" && J(F("fix/a1-02.work.json")).items.some((x) => /part1:level:0/.test(x.key)),
+  "the worklist: findings with their pieces and a reader's text as a suggestion, a costly note left out, a level-wide finding to decide, the parity gaps as additions: " + JSON.stringify(W.items.map((x) => [x.key, x.kind, x.status]))); }
+ok(/a1-01: fix worklist: 5 open/.test(run("status").out), "status counts the worklist");
+must(run("fix", "prepare", "a1-01"), "fix prepare a1-01");
+{ const p = fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8");
+  ok(/A reader gave this exact text[^\n]*Il gatto è qui, in casa\./.test(p) && /   4\. Tom: E Marco è qui\?  \(And is Marco here\?\)\n>> 5\. Emma: Marco è in giardino\./.test(p) && /Exercises on this text, checked again[^\n]*`dialogue\.questions\[1\]`/.test(p) && /Add 1 new drills[^\n]*\*\*tu sei\*\*/.test(p) && /il cane è in giardino/.test(p) && !/level-wide pattern/.test(p),
+    "the fix packet quotes each piece in its context, the suggestion, the exercises on a changed text and what to add; a finding to decide is not in it"); }
+const iPh = itemBy(/part1:a1-01:0$/).id, iLn = itemBy(/part1:a1-01:1$/).id, iDr = itemBy(/part1:a1-01:2$/).id, iPt = itemBy(/^point:/).id, iRp = itemBy(/^phrase:/).id;
+const wy = (o, a) => Object.fromEntries(o.filter((x) => x !== a).map((x) => [x, "another person"]));
+put(F("raw/fix/a1-01.r1.json"), { unit: "a1-01", changes: [
+  { id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto è qui, in casa.", "The cat is here, in the house."] },
+  { id: iPh, action: "replace", path: "phrases[2]", new: ["Ciao, il gatto è qui.", "Hi, the cat is here."] },
+  { id: iLn, action: "replace", path: "dialogue.lines[5]", new: ["Emma", "Marco è in casa con il cane.", "Marco is in the house with the dog."] },
+  { id: iDr, action: "drop", path: "drills[0]" },
+  { id: iPt, action: "add", to: "drills", new: { g: 0, q: "Tu ___ in casa con il gatto?", a: "sei", options: ["sono", "sei", "è"], en: "Are you at home with the cat? (informal)", why: wy(["sono", "sei", "è"], "sei") } },
+  { id: iPt, action: "add", to: "drills", new: { g: 0, q: "Lui ___ a Bologna con il gatto.", a: "è", options: ["sono", "sei", "è"], en: "He is in Bologna with the cat.", why: wy(["sono", "sei", "è"], "è") } },
+  { id: iRp, action: "add", to: "phrases", new: ["Tom, il cane è in giardino.", "Tom, the dog is in the garden."] }] });
+must(run("fix", "import", "a1-01"), "fix import a1-01");
+{ const lg = J(F("log/fix-a1-01.r1.json")), gt = J(F("fix/a1-01.r1.gated.json"));
+  ok(lg.some((d) => d.change.path === "phrases[2]" && /not one of this item's pieces/.test(d.why.join())) && lg.some((d) => /not on the point "tu sei"/.test(d.why.join())) && gt.changes.length === 5,
+    "the gate refuses a piece the item does not name and a drill that is not on its point: " + JSON.stringify(lg).slice(0, 600));
+  ok(gt.changes.find((g) => g.path === "dialogue.lines[5]").deps.map((d) => d.path).join() === "dialogue.questions[0],dialogue.questions[1],dialogue.order[0]", "a changed line carries the exercises on its text"); }
+must(run("fix", "read-prepare", "a1-01"), "fix read-prepare a1-01");
+readers("fix-a1-01.r1");
+// the question about the garden no longer holds against the new line: a solver finds no right option
+solvers("fix-a1-01", { tweak: (s, v, a) => (v.view === "question" && /garden/.test(v.item.q) ? { pick: null, natural: "yes", note: "no option is right" } : a) });
+ok(J(F("practice/fix-a1-01.r1.json")).some((x) => /d\d\d$/.test(x.id) && x.kind === "question"), "the exercises on the changed text go to the solvers");
+must(run("fix", "read-import", "a1-01"), "fix read-import a1-01");
+{ const W = WL(), st = (i) => W.items.find((x) => x.id === i).status;
+  ok(st(iPh) === "accepted" && st(iDr) === "accepted" && st(iPt) === "accepted" && st(iRp) === "accepted" && st(iLn) === "open" && /no longer hold/.test(JSON.stringify(W.items.find((x) => x.id === iLn).history)),
+    "a line whose exercises no longer hold is refused with the reason; the rest accepted: " + JSON.stringify(W.items.map((x) => [x.id, x.status]))); }
+// an accepted change whose piece is no longer what it was made against is not merged, and its item is asked again
+{ const rf = F("fix/a1-01.r1.result.json"), res = J(rf); res.accepted.find((g) => g.path === "phrases[1]").old = ["Il cane è altrove.", "x"]; put(rf, res); }
+must(run("fix", "merge", "a1-01"), "fix merge a1-01");
+staged = L.loadFile(path.join(root, "content/next/a1.js"));
+{ const u = staged.units[0];
+  ok(u.phrases[1][0] === "Il gatto è in giardino." && u.phrases.some((p) => p[0] === "Tom, il cane è in giardino.") && u.drills.length === 5 && !u.drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && u.drills.some((d) => /in casa con il gatto\?$/.test(d.q) && !d.why) && u.dialogue.lines[5][1] === "Marco è in giardino.",
+    "merge: the drop and the additions land, the piece that changed underneath is left alone: " + JSON.stringify(u.phrases));
+  ok(WL().items.find((x) => x.id === iPh).status === "open" && /no longer what the change was made against/.test(JSON.stringify(WL().items.find((x) => x.id === iPh).history)) && WL().items.find((x) => x.id === iDr).status === "done", "the refused merge goes back to the list, the merged items are done"); }
+cov = coverage();
+ok(!/point "tu sei"/.test(cov.stdout) && !/required phrase/.test(cov.stdout), "coverage: the point and the expression are covered now: " + cov.stdout);
+// round 2: the line with the question that depends on it, under the same item; the phrase again
+must(run("fix", "prepare", "a1-01", "--round", "2"), "fix prepare a1-01, round 2");
+ok(/Round 1: refused by the readers or solvers/.test(fs.readFileSync(F("packets/fix/a1-01.r2.md"), "utf8")), "round 2's packet says why round 1 was refused");
+put(F("raw/fix/a1-01.r2.json"), { unit: "a1-01", changes: [
+  { id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto è qui, in casa.", "The cat is here, in the house."] },
+  { id: iLn, action: "replace", path: "dialogue.lines[5]", new: ["Emma", "Marco è in casa con il cane.", "Marco is in the house with the dog."] },
+  { id: iLn, action: "replace", path: "dialogue.questions[1]", new: { q: "Where is Marco?", options: ["In the house", "In the garden", "At the café"], a: 0, evidence: "Marco è in casa con il cane.", why: { "In the garden": "the cat", "At the café": "not said" } } }] });
+must(run("fix", "import", "a1-01", "--round", "2"), "fix import a1-01, round 2");
+must(run("fix", "read-prepare", "a1-01", "--round", "2"), "fix read-prepare a1-01, round 2");
+readers("fix-a1-01.r2"); solvers("fix-a1-01", { round: 2 });
+must(run("fix", "read-import", "a1-01", "--round", "2"), "fix read-import a1-01, round 2");
+must(run("fix", "merge", "a1-01"), "fix merge a1-01, round 2");
+staged = L.loadFile(path.join(root, "content/next/a1.js"));
+ok(staged.units[0].dialogue.lines[5][1] === "Marco è in casa con il cane." && staged.units[0].dialogue.questions[1].q === "Where is Marco?" && staged.units[0].phrases[1][0] === "Il gatto è qui, in casa." && WL().items.filter((x) => x.status === "open").length === 0,
+  "round 2: the line and its question merged in place, the phrase too; nothing open: " + JSON.stringify(WL().items.map((x) => [x.id, x.status])));
+ok(N.stageProblems(staged).length === 0, "the staged level is valid after the fix rounds: " + N.stageProblems(staged).join("; "));
+must(run("fix", "merge", "a1-01"), "fix merge again (nothing new)");
+// the cast check: candidates with the rule that fired, on the real staged level and cast sheet
+{ const C = require(path.join(REPO, "tools/content/cast.js")), cf = path.join(REPO, "tools/content/specs/a1/cast.json"), sf = path.join(REPO, "content/next/a1.js");
+  if (fs.existsSync(cf) && fs.existsSync(sf)) { const l = C.castCheck(L.loadFile(sf), C.loadCast(cf)); ok(Array.isArray(l) && l.every((c) => c.unit && c.path && c.rule && c.detail), "the cast check lists candidates with unit, path, rule and detail"); }
+  refused(run("cast"), /no .*cast\.json/, "the cast check without a cast sheet"); }
+
 /* ---------------------------------------------------------------- isolation */
 refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");
 const rd = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "status", "--root", root, "--level", "a1", "--file", "content/next/a1.js", "--flow", path.join(REPO, "tests/out/dieci/x")], { encoding: "utf8" });

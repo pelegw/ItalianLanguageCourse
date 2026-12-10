@@ -383,3 +383,54 @@ What each gate does:
   statements dropped), does not block it: the staged file's check takes them as warnings, the rest is merged, and
   they (with the writing task 2 that uses the form) are listed as still needed by `practice merge`, `status` and
   `coverage.js` until a round brings them.
+
+### Fix rounds (`fix`, tools/content/fix.js) and the cast check (`cast`)
+
+A staged level is fixed by rounds, one unit at a time, from one worklist per unit (`<flow>/fix/<unit>.work.json`):
+
+```
+node tools/content/run.js fix build --level a1 --file content/next/a1.js [--units a1-03,a1-04]
+node tools/content/run.js fix prepare <unit>      (same options; --round N from round 2)
+#   a writer agent reads packets/fix/<unit>.rN.md and writes raw/fix/<unit>.rN.json
+node tools/content/run.js fix import <unit>
+node tools/content/run.js fix read-prepare <unit>
+#   readers r1, r2: packets/read/rK/fix-<unit>.rN.md -> raw/read/rK/fix-<unit>.rN.json
+#   solvers s1, s2: packets/solve/sK/fix-<unit>.rN[.open].md -> raw/solve/sK/fix-<unit>.rN[.open].json
+node tools/content/run.js fix read-import <unit>
+node tools/content/run.js fix merge <unit>
+node tools/content/run.js cast                    (the cast check alone: candidates per unit)
+```
+
+- **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key) gathers: the
+  whole-level read (`<flow>/levelread/part*.json`: every `must` and `should`, a `note` only when it touches cheap pieces
+  such as drills, phrases, lines or statements; a reader's own text kept as `suggestion`; `where` parsed into piece paths,
+  the quote found when it names none); `validate.js --full` (content faults open; the rules where the rebuilt level
+  differs from today's on purpose, the counts of vocabulary and phrases and the writing task, closed with that reason);
+  the cast check; the decisions of specs/<level>/README.md section 7 (closed findings, kept texts to restore, spoken
+  prices and times, spelling aloud); the parity floor (targets.json `points`, `forms.present`/`presentTables`,
+  `forms.parity`, specs/<level>/required-phrases.json: the same rules as coverage.js). Status: `open`, `accepted` (waits
+  for merge), `done`, `closed` (by a decision, said why), `decide` (a level-wide finding no decision covers, or one
+  whose piece cannot be found: the owner's). Cast-check items are `candidate`: the writer may `keep` them.
+- **prepare** writes one packet per unit and round with every open item that needs a writer: the finding, the piece as
+  it stands with its context (a line within its text, a drill with its section's table), the exercises on a text that
+  will be solved again, what to add (drills on a named point, a phrase with an expression, a table column or rows,
+  grammar examples), a kept text quoted word for word to restore, and the history of earlier rounds. Automatic items
+  (a table taken from targets.json, today's drills restored word for word) need no writer and go in at import.
+- **import** gates each change like a new piece: the item's own paths (or the exercises on its text), the shape, the
+  known words of the unit (a required phrase's own formula words allowed), repeats of the course and of the unit,
+  originality, lengths, the phone, spelling and spoken-number rules; drills, statements, questions, order runs, tasks and
+  form fields through the practice gate on the unit as changed; a drill for a point must match the point's rule;
+  a restored text must be the source's word for word but the lines it names with a reason. A change may not add a
+  `validate.js --full` problem. A restored drill that clashes with a new piece of its unit is kept, and the new piece
+  becomes an item to replace (decision c).
+- **read-prepare / read-import**: changed texts to two blind readers (with plants), changed or added exercises to two
+  blind solvers (with plants); every exercise on a changed line or text is solved again against the new text, and if
+  one no longer holds the text change is refused (send the exercise's replacement or drop with the same item). An item
+  is accepted when all its changes of the round are.
+- **merge** (under the merge lock, reload-and-compare, validate.js) applies the accepted changes of the round that
+  accepted each item: in place by path and exact old value (found once elsewhere in its list after an earlier drop, or
+  refused), additions appended, drops last. A refused change reopens its item with the reason. A table changed in place
+  is written back to targets.json. `status` shows each worklist's counts.
+- **cast** (tools/content/cast.js, specs/<level>/cast.json): a heuristic check of every sentence against each person's
+  facts (origin, home, job or studies, age, relations, nationality, dates, reserved names); its candidates go into the
+  worklists, and coverage.js prints their count.
