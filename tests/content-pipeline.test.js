@@ -120,7 +120,7 @@ function answer(v, s, alias, honest) {
 }
 function solvers(id, opts) {
   opts = opts || {};
-  const name = id + ".r1", pf = J(F("plants", "solve-" + name + ".json")), items = J(F("practice", name + ".json"));
+  const name = id + ".r" + (opts.round || 1), pf = J(F("plants", "solve-" + name + ".json")), items = J(F("practice", name + ".json"));
   for (const s of ["s1", "s2"]) {
     const files = { open: [], main: [] };
     for (const [alias, to] of Object.entries(pf.aliases[s])) {
@@ -128,6 +128,7 @@ function solvers(id, opts) {
       let a = answer(v, s, alias, !plant || opts.passPlants === s || (opts.passView === v.view && s === "s1"));
       if (!plant && opts.badValue && s === "s1" && v.view === "tf" && !files.bad) { a = Object.assign({}, a, { natural: "maybe" }); files.bad = true; }
       if (!plant && v.view === "open" && opts.openWrong && opts.openWrong(s, v.item)) a = { typed: "sei", others: [] };
+      if (!plant && opts.tweak) a = opts.tweak(s, v, a) || a;
       files[["open", "transform", "form"].indexOf(v.view) >= 0 ? "open" : "main"].push(Object.assign({ id: alias }, a));
     }
     put(F("raw", "solve", s, name + ".open.json"), files.open); put(F("raw", "solve", s, name + ".json"), files.main);
@@ -280,9 +281,13 @@ ok(st.accepted.phrases.length === 5 && !st.accepted.phrases.some((p) => p[0] ===
 ok(st.second.some((n) => n.what === "reading" && n.unknown && n.unknown.join() === "bella") && st.second.some((n) => n.what === "realia" && n.i === 0 && n.unknown) && /still needed[^\n]*reading \(uses words the unit does not know: bella\)/.test(ri.out), "a1-01's chosen texts with unknown words are still needed: " + JSON.stringify(st.second));
 ok(/a1-01: reading \(uses words the unit does not know: bella\)/.test(run("status").out), "status shows a text still needed for its unknown words");
 refused(run("core", "merge", "a1-01"), /not complete: reading \(uses words the unit does not know: bella\)/, "a chosen text with unknown words, not allowed yet");
+// (6) an accepted everyday text of another type than the specification now asks for is needed again
+{ const tf = path.join(SPECS, "targets.json"), keep = fs.readFileSync(tf, "utf8"), tg = JSON.parse(keep); tg.unitList.find((u) => u.id === "a1-01").pratica.realia[0].type = "form"; put(tf, tg);
+  refused(run("core", "merge", "a1-01"), /realia:0 \(form; index 1 in the packet\) \(the specification now asks for a `form`; the version kept is a `card`\)/, "a kept card where the specification now asks for a form");
+  fs.writeFileSync(tf, keep); }
 must(run("core", "prepare", "a1-01", "--round", "2"), "core prepare a1-01, round 2 (texts with unknown words)");
 { const p2 = (fs.existsSync(F("packets/core/a1-01.r2.md")) ? fs.readFileSync(F("packets/core/a1-01.r2.md"), "utf8") : "").split("## What to write in this round").concat([""])[1].split("\n### ")[0];
-  ok(/`reading`: two new candidates[^\n]*\n  The version kept so far uses words this unit does not know[^\n]*Do not use: bella\./.test(p2) && /`realia`: `"index": 1` \(realia:0 in the logs\)[^\n]*\n  [^\n]*Do not use: tessera/.test(p2), "round 2 asks for the texts again, quoting the words not to use: " + p2); }
+  ok(/`reading`: two new candidates[^\n]*\n  The version kept so far uses words this unit does not know[^\n]*Do not use: bella\./.test(p2) && /`realia`: the everyday text number 1 of the list above, type `card` \(`"index": 1`, counted from 1; realia:0 in the logs\)[^\n]*\n  [^\n]*Do not use: tessera/.test(p2), "round 2 asks for the texts again, quoting the words not to use: " + p2); }
 put(F("allow/a1-01.json"), { words: ["bella", "tessera", "nome", "città", "animali", "centro"], why: "names on a card; bella is taught by the next unit" });
 must(run("core", "read-import", "a1-01"), "core read-import a1-01 after the allow list");
 ok(J(F("core/a1-01.state.json")).second.length === 0 && /nothing more needed/.test(run("core", "prepare", "a1-01", "--round", "2").out), "an allow-list change is picked up by read-import and prepare");
@@ -417,7 +422,7 @@ const P1 = { unit: "a1-01",
     { g: 1, q: "___, Emma! Io sono in casa con il gatto.", a: "Buongiorno", options: ["Buongiorno", "Arrivederci", "Qui"], en: "Good morning, Emma! I am at home with the cat.", why: why3(["Buongiorno", "Arrivederci", "Qui"], "Buongiorno") },
     { g: 1, q: "Ciao, ___ sono Paola.", a: "io", options: ["io", "tu", "lui"], en: "Hi, I am Paola." }],
   tf: { pratica: [["Tom è in casa.", true, "Tom is at home.", 3], ["Il cane è in casa.", false, "The dog is in the house.", 5], ["Emma è con Tom.", false, "Emma is with Tom.", 3], ["Il cane è in giardino.", true, "The dog is in the garden.", 5], ["Emma è a Roma.", false, "Emma is in Rome.", 9]],
-    "realia 0": [["Emma è a Bologna.", true, "Emma is in Bologna.", "Città Bologna, in centro"], ["Emma è a Roma.", false, "Emma is in Rome.", "Città Bologna, in centro"], ["Il gatto è di Emma.", true, "The cat is Emma's.", "Animali il cane e il gatto"], ["Il cane è di Paola.", false, "The dog is Paola's.", "Animali il cane e il gatto"], ["La tessera è di Emma.", true, "The card is Emma's.", "Tessera"]] },
+    "realia 0": [["Emma è a Bologna.", true, "Emma is in Bologna.", "Città Bologna, in centro"], ["Emma è a Roma.", false, "Emma is in Rome.", "Città: Bologna, in centro"], ["Il gatto è di Emma.", true, "The cat is Emma's.", "Animali il cane e il gatto"], ["Il cane è di Paola.", false, "The dog is Paola's.", "Animali il cane e il gatto"], ["La tessera è di Emma.", true, "The card is Emma's.", "Tessera"]] },
   questions: { dialogue: [{ q: "Where is the dog?", options: ["In the house", "In the garden", "At the café"], a: 0, evidence: "Il cane è in casa con il gatto.", why: { "In the garden": "Marco is there", "At the café": "not said" } },
     { q: "Who is in the garden?", options: ["Marco", "Tom", "The cat"], a: 0, evidence: "Marco è in giardino.", why: { Tom: "he asks", "The cat": "in the house" } }],
     reading: [{ q: "Where is the cat?", options: ["In the house", "In the garden", "In Rome"], a: 0, evidence: "Il cane è in giardino e il gatto è in casa.", why: { "In the garden": "the dog", "In Rome": "not said" } },
@@ -430,10 +435,13 @@ must(run("practice", "import", "a1-01"), "practice import a1-01");
 const pl = J(F("log/practice-a1-01.r1.json"));
 ok(pl.some((d) => d.kind === "drill" && /why must give one reason/.test(d.why.join())) && pl.some((d) => d.kind === "tf" && /proof/.test(d.why.join())), "the practice gate drops a drill without reasons and a statement without its proof: " + JSON.stringify(pl).slice(0, 400));
 ok(J(F("practice/a1-01.r1.json")).some((x) => x.kind === "tf" && x.item[3] === "Tessera"), "a true-or-false proof on an everyday text may be one of its lines quoted whole");
+ok(J(F("practice/a1-01.r1.json")).some((x) => x.kind === "tf" && x.item[0] === "Emma è a Roma." && x.item[3] === "Città Bologna, in centro"), "a row quoted as \"label: value\" is that row (stored as the text writes it)");
+ok(/on a card or ticket or `Caffè \| 1,10` on a table/.test(pp) && /### realia 0: Tessera\n\n```text\nTessera\nNome: Emma Walker\nCittà: Bologna, in centro/.test(pp), "the practice packet shows a card's rows as \"label: value\", as its rule says");
 must(run("solve", "prepare", "a1-01"), "solve prepare a1-01");
 const sp = fs.readFileSync(F("packets/solve/s1/a1-01.r1.open.md"), "utf8"), sm = fs.readFileSync(F("packets/solve/s1/a1-01.r1.md"), "utf8");
 ok(/___ \(essere\)/.test(sp) && !/options/.test(sp.split("## Items")[1]) && /Rewrite \(negative\)/.test(sp), "the open packet shows typed gaps and transformations without options");
 ok(/### Text T1/.test(sm) && /On text T1/.test(sm) && /Left:/.test(sm) && /Put these in their order/.test(sm), "the main packet shows texts once, then the items");
+refused(run("practice", "import", "a1-01"), /its solve packets are made/, "a round given to the solvers is not gated again");
 solvers("a1-01", { passPlants: "s1" });
 refused(run("solve", "import", "a1-01"), /s1: passed \d+ planted known-bad item/, "a solver who passes a trap");
 // a plant withdrawn from the traps since the packets were made: s1 passing it does not refuse s1; a malformed value drops
@@ -446,6 +454,12 @@ refused(run("solve", "import", "a1-01"), /s1: passed \d+ planted known-bad item/
   const plg = J(F("log/solve-a1-01.r1.plants.json"));
   ok(plg.withdrawn.length === 1 && plg.withdrawn[0].view === "order" && Object.keys(plg.malformed.s1 || {}).length === 1 && J(F("log/solve-a1-01.r1.json")).some((d) => d.kind === "tf" && /malformed answer/.test(d.why.join())), "the withdrawn plant is logged, the malformed answer drops its item only: " + JSON.stringify(plg).slice(0, 300));
   fs.writeFileSync(tf, keep); }
+// (4) an English fault by either solver drops a drill; (5) a solver citing the key's row in another rendering agrees
+solvers("a1-01", { tweak: (s, v, a) => (v.view === "drill" && v.item.a === "sei" && s === "s2" ? Object.assign({}, a, { faithful: "no", note: "wrong English" }) : v.view === "tf" && v.item[3] === "Città Bologna, in centro" ? Object.assign({}, a, { proof: s === "s1" ? "città: Bologna, in centro" : "Città | Bologna, in centro." }) : a) });
+must(run("solve", "import", "a1-01"), "solve import a1-01 with an English fault and rows cited otherwise");
+{ const lg = J(F("log/solve-a1-01.r1.json")), ac = J(F("practice/a1-01.acc.r1.json"));
+  ok(lg.some((d) => d.kind === "drill" && d.item.a === "sei" && /s2: faithful no/.test(d.why.join())) && !ac.some((x) => x.kind === "drill" && x.item.a === "sei"), "a drill one solver calls unfaithful is dropped, not accepted");
+  ok(ac.filter((x) => x.kind === "tf" && x.item[3] === "Città Bologna, in centro").length === 2, "solvers citing the key's row as \"label: value\" or with | agree: " + JSON.stringify(lg.filter((d) => d.kind === "tf"))); }
 const sm1 = fs.readFileSync(F("packets/solve/s1/a1-01.r1.md"), "utf8");
 ok(/`absent` \(the text does not say it at all/.test(sm1) && /- order: Put these in their order/.test(sm1) && /"because":"text"/.test(sm1), "the solve packet explains each value and shows a worked answer of each kind");
 solvers("a1-01", { openWrong: (s, it) => s === "s2" && it.a === "è" });
@@ -459,6 +473,8 @@ staged = L.loadFile(path.join(root, "content/next/a1.js"));
 const u1 = staged.units[0];
 ok(u1.drills.length === 5 && u1.drills.filter((d) => d.typed).length === 1 && u1.pratica.tf.length === 4 && u1.realia[0].tf.length === 5 && u1.dialogue.order.length === 1 && u1.tasks.length === 2 && u1.dialogue.questions.length === 2, "practice merged into the unit: " + JSON.stringify({ d: u1.drills.length, tf: (u1.pratica.tf || []).length, tasks: (u1.tasks || []).length }));
 ok(N.stageProblems(staged).length === 0, "the staged level is valid: " + N.stageProblems(staged).join("; "));
+{ const m2 = JSON.parse(JSON.stringify(staged)); delete m2.units[0].realia[0].tf; ok(N.stageProblems(m2).length === 0, "an everyday text without true or false yet does not block the staged file: " + N.stageProblems(m2).join("; "));
+  ok(N._internals.stageWarnings(m2).some((w) => /realia 0 \(card "Tessera"\) has no true or false or questions yet/.test(w)), "and it is listed as still needed"); }
 must(run("practice", "merge", "a1-01"), "practice merge again (nothing new)");
 ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].drills.length === 5, "merging again adds nothing");
 
@@ -476,18 +492,51 @@ const P2 = { unit: "a1-02",
       { q: "Dove abita Tom?", en: "Where does Tom live?", options: ["A Roma", "A Bologna", "A Milano"], a: 1, evidence: "Tom abita a Bologna.", why: { "A Roma": "no", "A Milano": "no" } }],
     "listen 0": [{ q: "Dove abita Tom?", en: "Where does Tom live?", options: ["In centro", "In giardino", "A Roma"], a: 0, evidence: "Io abito in centro, a Bologna.", why: { "In giardino": "no", "A Roma": "no" } }] },
   order: { dialogue: [[0, 3]], pratica: [[0, 3]] },
-  tasks: [{ t: "match", kind: "qa", pairs: [["Tu abiti a Roma?", "Io abito a Bologna."], ["Il giardino è grande?", "Il giardino non è grande."], ["Dove è il cane?", "Il cane è qui."], ["Tom è in casa?", "Tom è in centro."]] }],
-  forms: { "realia 0": [["Nome", "Tom"], ["Cognome", "Harris"], ["Città", "Bologna", ["Bologna."]]] } };
+  tasks: [{ t: "match", kind: "qa", pairs: [["Tu abiti a Roma?", "Io abito a Bologna."], ["Il giardino è grande?", "Il giardino non è grande."], ["Dove è il cane?", "Il cane è qui."], ["Tom è in casa?", "Tom è in centro."]] },
+    { t: "transform", how: "formal", from: "Tu abiti a Bologna?", a: "Abita a Bologna?", en: "Do you live in Bologna? (formal)" },
+    { t: "transform", how: "formal", from: "Tu sei in giardino?", a: "È in giardino?", en: "Are you in the garden? (formal)" }] };
+// the form's fields come only in round 2: round 1's practice must merge without them
 P2.tf.pratica.push(["Tom è con l'impiegato.", true, "Tom is with the clerk.", 1]);
 put(F("raw/practice/a1-02.r1.json"), P2);
 must(run("practice", "import", "a1-02"), "practice import a1-02");
 ok(J(F("log/practice-a1-02.r1.json")).some((d) => d.kind === "question" && /must be in Italian/.test(d.why.join())), "a question in English is dropped in a unit with questions in Italian");
-ok(J(F("practice/a1-02.r1.json")).some((x) => x.kind === "form") && J(F("log/practice-a1-02.r1.json")).some((d) => d.kind === "note" && /also of "Città"/.test(d.why.join())), "an also equal to the key is left out, the form kept");
 ok(J(F("practice/a1-02.r1.json")).some((x) => x.kind === "tf" && /impiegato/.test(x.item[0])), "a speaker label of the unit's texts is a known word");
 must(run("solve", "prepare", "a1-02"), "solve prepare a1-02");
-solvers("a1-02");
+// (3) the variant rule: a subject pronoun added at the start, case and final punctuation count as the key and go to
+// `also`; a pronoun anywhere else drops the item
+solvers("a1-02", { tweak: (s, v, a) => (v.view !== "transform" ? a : v.item.a === "Abita a Bologna?" ? (s === "s1" ? { typed: "Lei abita a Bologna?", others: ["Abita a Bologna?"] } : { typed: "abita a Bologna", others: ["lei abita a Bologna"] }) : s === "s2" ? { typed: v.item.a, others: ["È Lei in giardino?"] } : a) });
 must(run("solve", "import", "a1-02"), "solve import a1-02");
-must(run("practice", "merge", "a1-02"), "practice merge a1-02");
+{ const ac = J(F("practice/a1-02.acc.r1.json")), tr = ac.find((x) => x.kind === "task" && x.item.a === "Abita a Bologna?");
+  ok(tr && JSON.stringify(tr.item.also) === JSON.stringify(["Lei abita a Bologna?"]) && !ac.some((x) => x.kind === "task" && x.item.a === "È in giardino?") && J(F("log/solve-a1-02.r1.json")).some((d) => /also accepts "È Lei in giardino\?"/.test(d.why.join())),
+    "a transformation with the subject pronoun added is kept, the variant in also (once); a pronoun elsewhere drops it: " + JSON.stringify(tr)); }
+const IV = N._internals.isVariant;
+ok(IV("Lei quanti anni ha?", "Quanti anni ha?", true) && IV("Come ti chiami?", "Come tu ti chiami?", true) && IV("Qual è la tua email", "Qual è la tua e-mail?", false) &&
+  !IV("Quanti anni ha Lei?", "Quanti anni ha?", true) && !IV("Lei abita a Bologna?", "Abita a Bologna?", false) && !IV("Noi lei abitiamo?", "Abitiamo?", true), "the variant rule: one subject pronoun at the start or after a question word (transformations only), e-mail/email, case and punctuation");
+// (2) a form without fields does not block merging the rest; status and coverage say it is still needed
+must(run("practice", "merge", "a1-02"), "practice merge a1-02 (the form has no fields yet)");
+staged = L.loadFile(path.join(root, "content/next/a1.js"));
+ok(staged.units[1].drills.length > 0 && staged.units[1].realia[0].fields === undefined, "round 1's practice merged, the form still without fields");
+ok(/a1-02: realia 0 \(form "Modulo"\) has no fields yet, so writing task 2 cannot be done yet/.test(run("status").out), "status says the form's fields are still needed");
+ok(/a1-02: everyday text 1 \(form\): no fields yet/.test(coverage().stdout), "coverage says the form's fields are still needed");
+// (1) round 2 asks for the form's fields by name, never as a bare "forms: realia 0"
+must(run("practice", "prepare", "a1-02", "--round", "2"), "practice prepare a1-02, round 2");
+{ const p2 = fs.readFileSync(F("packets/practice/a1-02.r2.md"), "utf8"), c2 = p2.split("## Counts to write")[1].split("\n## ")[0];
+  ok(/- forms: REQUIRED in this round: the fields of the form titled "Modulo" \(everyday text `realia 0`/.test(c2) && /"forms": \{"realia 0": \[\["Cognome"/.test(c2) && !/forms: realia 0/.test(p2) && /a part marked REQUIRED must be in it/.test(c2) && /Drills for section 0 \(Abitare\): 0\n/.test(c2) && /one natural answer/.test(p2),
+    "round 2 names the form's fields as REQUIRED, with their shape, and asks for nothing already merged: " + c2); }
+put(F("raw/practice/a1-02.r2.json"), { unit: "a1-02", forms: { "realia 0": [["Nome", "Tom"], ["Cognome", "Harris"], ["Città", "Bologna", ["Bologna."]], ["Zona", "in centro"]] } });
+must(run("practice", "import", "a1-02", "--round", "2"), "practice import a1-02, round 2");
+ok(J(F("practice/a1-02.r2.json")).some((x) => x.kind === "form") && J(F("log/practice-a1-02.r2.json")).some((d) => d.kind === "note" && /also of "Città"/.test(d.why.join())), "an also equal to the key is left out, the form kept");
+must(run("solve", "prepare", "a1-02", "--round", "2"), "solve prepare a1-02, round 2");
+// (8) a solver writing a shorter run of the same words leaves that field out (3 fields remain), the form kept
+solvers("a1-02", { round: 2, tweak: (s, v, a) => (v.view === "form" && s === "s1" ? { fields: Object.assign({}, a.fields, { 4: "centro" }) } : a) });
+must(run("solve", "import", "a1-02", "--round", "2"), "solve import a1-02, round 2");
+{ const f = J(F("practice/a1-02.acc.r2.json")).find((x) => x.kind === "form"); ok(f && f.item.length === 3 && !f.item.some((y) => y[0] === "Zona") && /ambiguous/.test(f.note), "an ambiguous field is left out of the form, the form kept: " + JSON.stringify(f)); }
+{ const I = N._internals;
+  ok(I.softField("spagnola", ["spagnolo"]) && I.softField("A1", ["italiano A1"]) && I.softField("italiano A1", ["A1"]) && !I.softField("Roma", ["Bologna"]) && !I.softField("italiano", ["inglese"]), "a field answer with another ending or more or fewer of the same words is ambiguous, another answer is wrong");
+  const ln = [["Paola", "Ciao, sono Paola."], ["Tom", "Sì, sono spagnolo, di Madrid. Ma abito qui a Bologna."]];
+  ok(JSON.stringify(I.lineProof(ln, "Ma abito qui a Bologna")) === "[1]" && JSON.stringify(I.lineProof(ln, "Tom: Sì, sono spagnolo, di Madrid. Ma abito qui a Bologna.")) === "[1]" && JSON.stringify(I.lineProof(ln, "1")) === "[1]" && JSON.stringify(I.lineProof(ln, 0)) === "[0]" && JSON.stringify(I.lineProof(ln, "sono")) === "[]",
+    "a dialogue proof may be the line's number or its words, matched to the line after normalising"); }
+must(run("practice", "merge", "a1-02"), "practice merge a1-02 (the form's fields)");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
 ok(staged.units[1].dialogue.questions.every((q) => q.en) && staged.units[1].realia[0].fields.length === 3 && staged.units[1].listen[0].questions.length === 1, "a1-02's questions carry their English, the form its fields");
 

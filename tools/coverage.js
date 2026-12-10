@@ -72,6 +72,7 @@ for (const t of T.unitList || []) {
     }
     const want = (t.pratica.realia || []).map((r) => r.type), got = (u.realia || []).map((r) => r.type);
     if (!same(got, want)) miss(at, "everyday texts " + JSON.stringify(got) + ", want " + JSON.stringify(want));
+    (u.realia || []).forEach((r, i) => { if (r && r.type === "form" && !(r.fields || []).length) miss(at, "everyday text " + (i + 1) + " (form): no fields yet"); else if (r && r.type !== "form" && !r.tf && !r.questions) miss(at, "everyday text " + (i + 1) + " (" + r.type + "): no true or false or questions yet"); });
   }
   const mono = ((tot.monologues || {}).list || []).filter((m) => m.unit === t.id);
   if (!same((u.listen || []).map((m) => m.kind + "/" + m.voice), mono.map((m) => m.kind + "/" + m.voice))) miss(at, "monologues " + JSON.stringify((u.listen || []).map((m) => m.kind)) + ", want " + JSON.stringify(mono.map((m) => m.kind)));

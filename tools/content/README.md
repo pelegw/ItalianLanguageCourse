@@ -281,6 +281,23 @@ What each gate does:
   progression, a "must not" line, or after "not", "no", "without"; not the old wording of an edit), function words with
   their elided forms (dell', nell', un', and quest', com', dov' as their full words), the cast's names, Le basi words from
   the unit that links them, c'è / ci sono from a1-04, numerals also cut short (trentun).
+  **Formula words**: a transaction's useful phrases may bring up to 4 words the unit does not otherwise know (fixed
+  counter formulas: "Basta così."), each in one of those phrases and none a headword of a later unit; they are known in
+  that transaction's lines and in practice items about the transaction, nowhere else (a drill, statement or question
+  on another text that uses one is dropped at practice import, "formula words of the transaction"). More than 4 and
+  none counts as known. `status` lists each unit's formula words.
+- **Type changed in the specification**: an accepted everyday text whose type is not the one the specification now
+  asks for (a1-01's name badge, a `card` until writing task 2 needed it as a `form`) is needed again: the next core
+  round asks for it with the reason, and `core merge` waits for it.
+- **Unknown words in chosen texts**: `core merge` reads every chosen text (and model) again with today's lexicon and
+  today's `allow/<unit>.json`, and refuses the merge while any uses a word the unit does not know, naming the piece and
+  the words; `status` lists them. Either allow the words or write another round, which asks for the text again and
+  quotes the words not to use.
+- **English-only rounds and short packets**: a round that asks only for English fixes and at most two pieces gets a short
+  packet (the job, the rules, what has English, what to write with the pieces quoted, the output format; when new
+  Italian is asked, also the exact parts, the specification's parts for it and the known words; never the whole
+  specification). A piece held for its English in a unit already merged is put in place by `core merge` once both
+  readers accept the new English (nothing else of a merged unit can change by a core round).
 - **What has English** (one rule per shape, in the writer's packet under "Texts: what has English", checked at import,
   and shown to readers part by part): a dialogue's or transaction's title has none (the setting is English), each line
   and useful phrase its own; a reading's or monologue's title has none, `en` translates the text paragraph for paragraph
@@ -307,8 +324,24 @@ What each gate does:
   exit; older than two minutes it is stale and taken over by one process only) around the whole read-modify-write of
   the staged file, which they read again inside the lock; a merge waits for a held lock (`NEXT_LOCK_WAIT_MS`, default
   150 s) and then stops. Units are merged in any order; the file keeps them sorted by id.
+- **practice prepare**: the packet names every part by its key and what it is (`realia 1` (the everyday text of type
+  card titled "...")), never a bare "<kind> <index>", which writers read as a count; from round 2 it says that a part
+  marked 0 or "none" is left out and a part marked REQUIRED must be in the answer. A form with no fields yet is asked
+  as "REQUIRED: the fields of the form titled ..." with the shape and an example. Counts are what the staged unit has
+  plus what was accepted and not merged yet (never both). Writers are told to choose transformations with one natural
+  answer and to list foreseeable variants (with or without the subject pronoun) in `also`.
+- **Rows of everyday texts**: a card's or ticket's row is shown in every packet as `label: value` (`Caffè: 1,10`), a
+  table's as `cell | cell`; a true-or-false proof that is a whole row or line, compared normalised (case,
+  punctuation, the `:` or `|` between label and value, spaces), names that row, and is stored as the app and
+  validate.js read the text (`Caffè 1,10`; `practice merge` converts older ones too). A table's head is not a row.
+  Two solvers citing the key's row agree whatever its rendering. On a dialogue or transaction a solver may give the
+  proving line's number or quote it (the whole line, with or without the speaker, or two or more of its words, compared
+  normalised); it agrees when the key's line is the one quoted.
+- A round whose solve packets are made is not imported again (`practice import` refuses: it would change what the
+  solvers saw); what a changed rule would now let through is asked for by the next round.
 - **practice import**: drills through the gate of the other levels (lib.js `gate`, this level's known words: options,
-  English hints, near copies, reasons); true or false needs its proof (a line index, or 3+ words of the text);
+  English hints, near copies, reasons); true or false needs its proof (a line index, a whole row or line of an
+  everyday text, or 3+ words of the text);
   questions need verbatim evidence and a reason per wrong option, in Italian with `en` where the unit has `qlang: "it"`;
   order runs 4-6 lines; tasks through validate.js `checkFormats` and the word check; form fields through `checkPractice`.
 - **solve import**: per solver, every item answered and every plant caught (`traps/next-a1.json`, plus the drill traps
@@ -316,6 +349,23 @@ What each gate does:
   false the same answer and the same line; order the same order and not ambiguous; match every pair; sort every bin
   with nothing unsure; transform and form the key or an `also`. A drill with `base` is also solved open (typed, no
   options): `typed: true` only if both type the key or an `also` and offer no other answer; otherwise it stays a choice
-  drill without `base`.
+  drill without `base`. Form fields: a solver's answer that is the key's word with another ending (`spagnola` for
+  `spagnolo`) or a longer or shorter run of the same words (`A1` for `italiano A1`) shows the field is ambiguous: the field
+  is left out of the form (noted on the accepted entry) when 3 or more fields to fill remain, else the form is dropped
+  and the next practice round asks for it again, quoting why; any other difference drops the form. (A printed,
+  pre-filled field would need a schema change: validate.js does not let a form filled from a text mix answers and
+  blanks.) A drill or phrase whose English either solver does not call faithful is dropped (the plant
+  "one euro fifteen" for "un euro e cinquanta" in a1-05 round 2 was caught by both).
+  **The variant rule** (typed answers and `others`): an answer that equals the key or an `also` after (a) adding or
+  removing one subject pronoun (io, tu, lui, lei, Lei, noi, voi, loro) at the start or directly after an initial
+  question word (transformations only: `Lei quanti anni ha?` for `Quanti anni ha?`), (b) `e-mail` written `email`, (c)
+  final punctuation and case, counts as the key, and the variant is added to the item's `also` (both solvers'
+  variants, each once; `variants` on the accepted entry). A typed drill's open solve takes only (b) and (c), and never
+  a variant that is one of the drill's options. Any other differing answer still drops the item (`Quanti anni ha Lei?`,
+  the pronoun at the end, does). Re-running `solve import` on recorded replies applies the rule to them.
 - **practice merge**: at most perSection + 4 drills a section and the unit's maximum, true or false 4-8 a text with
   30-70% true, the targets' numbers of questions and tasks; options shuffled; nothing merged twice (`practice/merged.json`).
+  A form with no fields yet, or an everyday text or monologue with no true or false or questions yet (all its
+  statements dropped), does not block it: the staged file's check takes them as warnings, the rest is merged, and
+  they (with the writing task 2 that uses the form) are listed as still needed by `practice merge`, `status` and
+  `coverage.js` until a round brings them.
