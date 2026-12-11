@@ -147,8 +147,10 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   clock" options, about 100 px), and on 320 px screens the reference card's rows wrap.
 - Italian content was written by Claude and has not had a native-speaker review. That includes the whole rebuilt A1
   (written by model agents from specifications, each item read or solved blind by two other models, then fix rounds;
-  tools/content/specs/a1/README.md): no person has read it. Still open there: the spare personal names (identities
-  deferred, `tests/out/content/a1next/fix/deferred-names.json`, outside the repo), pronunciation (no unit teaches it), and
+  tools/content/specs/a1/README.md): no person has read it. The spare personal names (people outside the story who
+  carry grammar in drills and examples) have one identity each, chosen by Claude in the names task (2026-12-11,
+  `identities` in tools/content/specs/a1/cast.json, hand-edited; about 35 sentences renamed or changed to fit); no person
+  has checked that each reads as one plausible person. Still open: pronunciation (no unit teaches it), and
   more variety of exercise formats. Its Russian and Hebrew are not made yet: 1,054 of 6,978 slots per language were carried
   from the old A1 (same Italian and English), the rest is `EN:` (the lang test fails until it is translated).
 - Written formats: a2-04 (12 tasks, 12 true/false, 4 ordering runs, written by Claude in one pass and not solved blind)

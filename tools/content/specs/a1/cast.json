@@ -1305,68 +1305,88 @@
   }
  },
  "identities": {
-  "made": "2026-12-10",
-  "note": "One identity per spare first name, chosen once by script (the facts needing the fewest edits: majority across the level, first use breaking ties); authoritative: never rebuilt from the text. A name of `unused` is taken for a second person or a new nationality, city or job, and enters `names` at its first use. `aliasOf`: a spare first name with a cast surname is that cast person. A name with `secondOf` replaces that name in the `units` listed (the writers rename it there).",
+  "made": "2026-12-11",
+  "note": "One identity per spare first name, chosen by hand in the names task (2026-12-11; tests/out/content/a1next/fix/names-proposal.md): a natural person each, with the fewest sentence edits and no clash with the cast; authoritative and hand-edited, never rebuilt from the text. `family` is a note for writers (not checked). A name of `unused` is taken for a new person (a new nationality, city or job) and enters `names` at its first use. `aliasOf`: a spare first name with a cast surname is that cast person.",
   "names": {
    "Paola": {
     "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
     "lives": "Napoli",
     "job": [
-     "cuoco",
-     "cuoca"
+     "cuoca",
+     "cuoco"
     ],
     "jobEn": [
      "cook"
-    ]
+    ],
+    "studies": "spagnolo",
+    "family": "Luigi's sister; husband a German engineer; a son of two and two daughters (one turns ten)"
    },
    "Luigi": {
     "sex": "m",
     "nationalityEn": "Italian",
     "nationality": "italian",
-    "lives": "Stati Uniti",
+    "lives": "Bologna",
     "job": [
-     "studente",
-     "studentessa"
+     "impiegato",
+     "impiegata"
     ],
     "jobEn": [
-     "student"
-    ]
+     "office worker"
+    ],
+    "family": "Paola's brother; married to Carla; one son, two years old"
    },
    "Carla": {
     "sex": "f",
+    "nationalityEn": "Portuguese",
+    "nationality": "portoghes",
+    "lives": "Bologna",
     "job": [
      "dentista"
     ],
     "jobEn": [
      "dentist"
-    ]
+    ],
+    "family": "Luigi's wife; one son, two years old; signora Carla on the first floor of via Cavour 8 (a1-16)"
    },
    "Franco": {
     "sex": "m",
+    "nationalityEn": "Swiss",
+    "nationality": "svizzer",
     "lives": "Firenze",
     "job": [
-     "gelataio"
-    ]
+     "gelataio",
+     "gelataia"
+    ],
+    "jobEn": [
+     "ice-cream maker"
+    ],
+    "family": "Roberto's twin; a son of nine"
    },
    "Elena": {
     "sex": "f",
     "nationalityEn": "French",
     "nationality": "frances",
     "from": "Parigi",
-    "lives": "Cina",
+    "lives": [
+     "Bologna",
+     "Italia"
+    ],
     "job": [
-     "attrice",
-     "attore"
+     "impiegata",
+     "impiegato"
     ],
     "jobEn": [
-     "actress",
-     "actor"
-    ]
+     "office worker",
+     "bank clerk"
+    ],
+    "family": "a German boyfriend"
    },
    "Roberto": {
     "sex": "m",
-    "nationalityEn": "Brazilian",
-    "nationality": "brasilian",
+    "nationalityEn": "Swiss",
+    "nationality": "svizzer",
     "lives": "Germania",
     "job": [
      "operaio",
@@ -1374,22 +1394,25 @@
     ],
     "jobEn": [
      "factory worker"
-    ]
+    ],
+    "family": "Franco's twin"
    },
    "Chiara": {
     "sex": "f",
     "nationalityEn": "Italian",
     "nationality": "italian",
     "from": "Roma",
-    "lives": "Cina",
+    "lives": "Roma",
     "job": [
-     "modella",
-     "modello"
+     "medico",
+     "dottoressa",
+     "dottore"
     ],
     "jobEn": [
-     "model"
+     "doctor"
     ],
-    "studies": "spagnolo"
+    "studies": "spagnolo",
+    "family": "32; married to Alessandro; a daughter of three"
    },
    "Laura": {
     "sex": "f",
@@ -1402,8 +1425,7 @@
     ],
     "jobEn": [
      "journalist"
-    ],
-    "studies": "inglese"
+    ]
    },
    "Silvia": {
     "sex": "f",
@@ -1412,33 +1434,149 @@
     "lives": "Svizzera",
     "job": [
      "insegnante",
-     "maestro",
-     "maestra",
+     "professoressa",
      "professore",
-     "professoressa"
+     "maestra",
+     "maestro"
     ],
     "jobEn": [
      "teacher"
-    ]
+    ],
+    "family": "34; married to Lorenzo; two children (five and three)"
    },
    "Lorenzo": {
     "sex": "m",
-    "nationalityEn": "German",
-    "nationality": "tedesc",
-    "added": "first use in the staged level"
+    "lives": "Svizzera",
+    "job": [
+     "giardiniere",
+     "giardiniera"
+    ],
+    "jobEn": [
+     "gardener"
+    ],
+    "family": "Silvia's husband; German father and grandparents"
+   },
+   "Matteo": {
+    "sex": "m",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Bologna",
+    "lives": "Stati Uniti",
+    "job": [
+     "studente",
+     "studentessa"
+    ],
+    "jobEn": [
+     "student"
+    ]
+   },
+   "Valentina": {
+    "sex": "f",
+    "lives": "Milano",
+    "job": [
+     "modella",
+     "modello"
+    ],
+    "jobEn": [
+     "model"
+    ]
+   },
+   "Ilaria": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "lives": "Cina"
+   },
+   "Tommaso": {
+    "sex": "m",
+    "nationalityEn": "Swiss",
+    "nationality": "svizzer",
+    "job": [
+     "studente",
+     "studentessa"
+    ],
+    "jobEn": [
+     "student"
+    ]
+   },
+   "Alessandro": {
+    "sex": "m",
+    "lives": "Roma",
+    "family": "Chiara's husband"
+   },
+   "Beatrice": {
+    "sex": "f",
+    "job": [
+     "attrice",
+     "attore"
+    ],
+    "jobEn": [
+     "actress",
+     "actor"
+    ]
+   },
+   "Martina": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Napoli",
+    "lives": "Bologna",
+    "job": [
+     "commessa",
+     "commesso"
+    ],
+    "jobEn": [
+     "shop assistant"
+    ],
+    "studies": [
+     "inglese",
+     "spagnolo"
+    ]
+   },
+   "Stefania": {
+    "sex": "f",
+    "job": [
+     "barista"
+    ],
+    "jobEn": [
+     "barista"
+    ]
+   },
+   "Simone": {
+    "sex": "m",
+    "job": [
+     "giornalista"
+    ],
+    "jobEn": [
+     "journalist"
+    ],
+    "family": "Laura's colleague"
+   },
+   "Riccardo": {
+    "sex": "m",
+    "job": [
+     "giardiniere",
+     "giardiniera"
+    ],
+    "jobEn": [
+     "gardener"
+    ],
+    "family": "Lorenzo's colleague"
+   },
+   "Francesca": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Firenze"
    }
   },
   "unused": [
-   "Matteo",
-   "Valentina",
-   "Simone",
-   "Martina",
-   "Riccardo",
-   "Ilaria",
-   "Alessandro",
-   "Beatrice",
-   "Stefania",
-   "Tommaso"
+   "Giacomo",
+   "Federico",
+   "Claudia",
+   "Giovanna",
+   "Andrea",
+   "Teresa"
   ],
   "aliasOf": {
    "Paola Ferri": "Ferri",

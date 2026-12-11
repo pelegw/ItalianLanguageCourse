@@ -199,7 +199,10 @@ const RULINGS = [
 // finding is stable across builds): `close` closes the item with the ruling's words; `open` sends it to the writer with the
 // ruling as a decision finding (and `paths` as its pieces when it has none); `done` closes it the same way where the unit
 // already does what the ruling asks. Applied at every build; an item done since stays done.
-const DEFERRED_NAMES = "deferred by the user (2026-12-11: \"For the name table, after we finish A1, you can deal with it separately\"): the spare names' jobs in a1-04 and its cast-check candidates go to the names task after A1; their findings, quotes and the identity table are kept in fix/deferred-names.json. The gate still refuses new clashes";
+// The names task (2026-12-11) emptied fix/deferred-names.json: the identity table in cast.json was rewritten by hand
+// (tests/out/content/a1next/fix/names-proposal.md) and the deferred clashes are live items again
+const NAMES_TASK = "owner, 2026-12-11 (the names task): the spare names' identity table was rewritten by hand (cast.json `identities`, shown in this packet, with a `family` note per name); follow it and the names task's finding on each piece (levelread fixcheck11): the person named keeps that identity, or the sentence moves to the name the finding gives";
+const NAMES_SUPERSEDED = "owner, 2026-12-11 (the names task): superseded: the identity table was rewritten by hand (cast.json `identities`), under which some of this finding's sentences are right as they are (Paola the cook); every clash it named is a live item of its own (spare:<unit> and the names task's findings, levelread fixcheck11)";
 const SPARE_RULING ="owner, 2026-12-11: the spare names keep ONE identity each (the table `identities` in cast.json, shown in this packet); change the sentences so that each person keeps it, or use a name whose identity fits, or a name of the unused list";
 const OWNER = {
   "a1-08|read:part2:a1-08:11": { open: "owner, 2026-12-11: the writer kept this twice while its quoted text is still in the unit: fix it, or, if the text is no longer the fault given the unit as it stands, answer `resolved` with why (two readers judge it)" },
@@ -246,9 +249,8 @@ const OWNER = {
   "a1-20|read:part6:a1-20:4": { open: "owner, 2026-12-11: no \"dire di\" + infinitive, in the text and in its true-or-false statements" },
   // rulings on the last four items (README section 7, 2026-12-11, last items)
   "a1-02|read:part1:a1-02:11": { close: "owner, 2026-12-11: closed: Pablo is in class from the first week and completes his enrolment at the office in week 2; it is the specification's choice" },
-  "a1-04|read:fixcheck1:a1-04:1": { close: DEFERRED_NAMES },
-  "a1-04|read:fixcheck4:a1-04:0": { close: DEFERRED_NAMES },
-  "a1-04|spare:a1-04": { close: DEFERRED_NAMES },
+  "a1-04|read:fixcheck1:a1-04:1": { close: NAMES_SUPERSEDED },
+  "a1-04|read:fixcheck4:a1-04:0": { noSuggestion: true, open: NAMES_TASK },
   "a1-07|restore:a1-07:dialogue": { open: "owner, 2026-12-11: line 4 of the restored kept dialogue goes back to its original word for word: [\"Cameriere\", \"Oggi abbiamo la pasta al pomodoro e il pesce con le verdure.\", \"Today we have pasta with tomato sauce and fish with vegetables.\"] (so that its translations carry over); `pomodoro` is allowed in a1-07 as a dish name on the menu (allow/a1-07.json, a1-07 specification). Every question on the dialogue that names the dish follows the line (question 0's option \"Pasta with tomato sauce\")" },
   // rulings on the third check of the fixes (fixcheck7-9; README section 7, owner's rulings of the fifth pass a-f)
   // the older finding (the class list shows no room) came back when ruling d took `aula` out of the title: it stays to be
@@ -260,7 +262,7 @@ const OWNER = {
   "a1-04|read:fixcheck7:a1-04:0": { open: "owner, 2026-12-11 (ruling d): `E-mail` stays in the adverts as a printed label (allowed in a1-04: allow/a1-04.json), and the adverts do not change; the true-or-false statements realia[0].tf[1] and realia[0].tf[6] are rewritten without `e-mail`, each still true or false by its line, with faithful English", paths: ["realia[0].tf[1]"] },
   "a1-04|read:fixcheck7:a1-04:1": { open: "owner, 2026-12-11 (ruling f): rewrite drills[64] so that it is no near copy of drills[57] (another frame, not the same answer with the same cue); it stays a drill of its section, replaced in place (the unit keeps its number of drills)" },
   "a1-06|read:fixcheck7:a1-06:0": { open: "owner, 2026-12-11 (ruling f): rewrite drills[10] so that it no longer restates the lost-cat notice (realia[0]) nor gives away the answer of any of its statements; the point (il loro, one answer) stays, and the spare names keep their identities" },
-  "a1-06|read:fixcheck7:a1-06:1": { close: "deferred by the user (2026-12-11: the name table after A1; ruling a): Chiara's hospital job in writing.model goes to the names task (fix/deferred-names.json)" },
+  "a1-06|read:fixcheck7:a1-06:1": { close: "owner, 2026-12-11 (the names task): Chiara is a doctor at a hospital in the rewritten identity table (cast.json `identities`), so writing.model (32, married, works in a hospital) fits her as it stands" },
   // ruling d, then (sixth pass) the line's content: refused three rounds as a verbless list or with `prende`, so the line
   // no longer says what Tom brings; the earlier ruling and the reader's suggestion (the bottle of water) are dropped
   "a1-08|read:fixcheck8:a1-08:0": { supersedes: /^owner, 2026-12-11 \(ruling d\): `serve/, noSuggestion: true, open: "owner, 2026-12-11 (sixth pass; replaces ruling d's wording and the reader's suggestion): the clerk's line pratica.lines[8] need NOT say what Tom needs or brings for the lesson. It keeps \"Grazie. Ecco la Sua tessera.\" and then says something natural within a1-08's known words, without serve / servono, without a Lei imperative (porti, prenda ...) and without a verbless list: for example when the first lesson is, or that the lesson is in the swimming pool on Thursday. pratica.tf[7] is rewritten to be decided by the new line (true or false as fits; its proof is that line). Every other piece of the unit that mentions the bottle of water (or the card) for the lesson changes with it, in this one answer (search the whole unit; the English follows)" },
@@ -272,8 +274,8 @@ const OWNER = {
   "a1-13|read:fixcheck8:a1-13:1": { open: "owner, 2026-12-11 (all findings of the check are fixed): rewrite drills[52] so that the negli drills no longer share one frame (an Italian who works or studies in the United States); its answer stays negli" },
   "a1-14|read:fixcheck8:a1-14:0": { open: "owner, 2026-12-11 (ruling d): no date with il + day + month (`il 16 luglio`) before a1-17: rewrite realia[0].tf[7] without it (for example with the day of the week), still false and proved by the flyer" },
   "a1-15|read:fixcheck9:a1-15:0": { open: "owner, 2026-12-11 (ruling f): rewrite drills[75] so that it no longer repeats the object of drills[49] (quel cappello grigio); its answer questo stays" },
-  "a1-16|read:fixcheck9:a1-16:0": { close: "deferred by the user (2026-12-11: the name table after A1; ruling a): Chiara in a bar (drills[24]) and in a bank (drills[60]) go to the names task (fix/deferred-names.json); the cast check now sees `lavora in` + a workplace, so the gates refuse new ones" },
-  "a1-17|read:fixcheck9:a1-17:0": { close: "deferred by the user (2026-12-11: the name table after A1; ruling a): Laura's hospital job (drills[51]) goes to the names task (fix/deferred-names.json); the cast check now sees `lavorare in` + a workplace, so the gates refuse new ones" },
+  "a1-16|read:fixcheck9:a1-16:0": { open: NAMES_TASK },
+  "a1-17|read:fixcheck9:a1-17:0": { open: NAMES_TASK },
   // the drill cap stays 84 (owner, 2026-12-11, ruling k): a1-15 has 78 drills and its three new points want 10 more, so this
   // point's four drills replace four near copies among the formal-La drills (thirteen, each "<title>, La + verb"; nine stay)
   "a1-15|point:a1-15.p53": { open: "owner, 2026-12-11 (ruling k): the unit has 78 drills and the cap is 84, which the other two points of this round fill (2 + 4 appended): this item adds nothing; its four drills (mi, ti, ci, vi as direct objects, each the answer once) REPLACE drills[57], drills[60], drills[63] and drills[64], four near copies among the thirteen formal-La drills (\"Professore, La chiamo ...\"), one each, in place", paths: ["drills[57]", "drills[60]", "drills[63]", "drills[64]"] },
@@ -1524,7 +1526,8 @@ function gateOne(id, u0, kind, p, v, old, lex, said, KC, it, c) {
 }
 const progressionItem = (it) => (it.finding || []).some((f) => /progression|cast/i.test(f.kind || "") || /cast sheet|contradicts the cast/i.test(f.problem || "") || /progression|before a1-\d\d|only (from|in) a1-\d\d|taught (only )?in a1-\d\d|not (yet )?taught/i.test(f.problem || ""));
 // a vocabulary entry kept word for word from today's course
-const keptEntry = (e) => Array.isArray(e) && Object.values(S.old || {}).some((m) => m.units.some((u) => (u.vocab || []).some((x) => same(x, e))));
+// (a level switched in, with an `epoch`, and staged again for fix rounds is its own copy: its entries are not kept material)
+const keptEntry = (e) => Array.isArray(e) && Object.entries(S.old || {}).some(([l, m]) => !(l === S.lv && S.staged && m.epoch !== undefined) && m.units.some((u) => (u.vocab || []).some((x) => same(x, e))));
 // a restored text: every line (or sentence) of the source exactly, but the lines named in `changed`, each with its reason
 function restoreProblems(it, p, v, c) {
   const src = it.restore && it.restore.piece, why = [], ch = new Map((Array.isArray(c.changed) ? c.changed : []).map((y) => [Number(y && y.line), y && y.why]));

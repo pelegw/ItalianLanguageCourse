@@ -1,3 +1,5 @@
+/* The rebuilt level, staged: written by tools/content/run.js (README.md there, "Whole units"). Never loaded by
+   index.html; the units go into content/<level>.js only at the switch. */
 ITALIANO.register({
   level: "A1",
   epoch: 2,
@@ -534,8 +536,8 @@ ITALIANO.register({
         ["il paese", "country", "Di che paese sei?", "What country are you from?"],
         ["l'Austria", "Austria", "L'Austria è piccola, la Germania è grande.", "Austria is small, Germany is big."],
         ["il Brasile", "Brazil", "Il Brasile è grande e molto bello.", "Brazil is big and very beautiful."],
-        ["la Cina", "China", "Chiara è italiana, ma abita in Cina.", "Chiara is Italian, but she lives in China."],
-        ["la Germania", "Germany", "Roberto è brasiliano, ma abita in Germania.", "Roberto is Brazilian, but he lives in Germany."],
+        ["la Cina", "China", "Ilaria è italiana, ma abita in Cina.", "Ilaria is Italian, but she lives in China."],
+        ["la Germania", "Germany", "Roberto è svizzero, ma abita in Germania.", "Roberto is Swiss, but he lives in Germany."],
         ["il Giappone", "Japan", "Sono di Bologna, ma abito in Giappone.", "I'm from Bologna, but I live in Japan."],
         ["il Portogallo", "Portugal", "Il Portogallo è piccolo, ma molto bello.", "Portugal is small, but very beautiful."],
         ["la Spagna", "Spain", "La Spagna è un paese molto bello.", "Spain is a very beautiful country."],
@@ -703,7 +705,7 @@ ITALIANO.register({
         { q: "Di dove ___, Tom?", a: "sei", options: ["è", "siete", "sei"], en: "Where are you from, Tom? (informal)", g: 0, base: "essere", typed: true },
         { q: "Noi ___ di Napoli, in Italia.", a: "siamo", options: ["siamo", "sono", "siete"], en: "We are from Naples, in Italy.", g: 0, base: "essere", typed: true },
         { q: "Voi ___ studenti?", a: "siete", options: ["sono", "siete", "sei"], en: "Are you (plural) students?", g: 0, base: "essere", typed: true },
-        { q: "Io ___ Elena e abito in Cina.", a: "sono", options: ["è", "sei", "sono"], en: "I'm Elena and I live in China.", g: 0, base: "essere", typed: true },
+        { q: "Io ___ Elena e abito in Italia.", a: "sono", options: ["sei", "è", "sono"], en: "I'm Elena and I live in Italy.", g: 0, base: "essere", typed: true },
         {
           q: "Signor Bianchi, Lei ___ italiano?",
           a: "è",
@@ -841,7 +843,7 @@ ITALIANO.register({
         { q: "Pablo non è di Roma: è ___ Madrid.", a: "di", options: ["in", "a", "di"], en: "Pablo isn't from Rome: he's from Madrid.", g: 2 },
         { q: "Ana e Pablo ___ sono italiani.", a: "non", options: ["di", "no", "non"], en: "Ana and Pablo aren't Italian.", g: 2 },
         { q: "Scusi, Lei abita ___ Milano?", a: "a", options: ["a", "in", "di"], en: "Excuse me, do you live in Milan? (formal)", g: 2 },
-        { q: "Elena non abita a Parigi: abita ___ Cina.", a: "in", options: ["a", "di", "in"], en: "Elena doesn't live in Paris: she lives in China.", g: 2 },
+        { q: "Elena non abita a Parigi: abita ___ Italia.", a: "in", options: ["di", "a", "in"], en: "Elena doesn't live in Paris: she lives in Italy.", g: 2 },
         { q: "Io ___ abito a Roma, abito a Napoli.", a: "non", options: ["non", "in", "no"], en: "I don't live in Rome, I live in Naples.", g: 2 },
         { q: "Laura abita ___ via Dante 8.", a: "in", options: ["non", "di", "in"], en: "Laura lives on Via Dante 8.", g: 2 },
         { q: "Piacere, sono Chiara, ___ Roma.", a: "di", options: ["a", "in", "di"], en: "Nice to meet you, I'm Chiara, from Rome.", g: 2 },
@@ -1138,7 +1140,7 @@ ITALIANO.register({
           examples: [
             ["Un caffè e una spremuta d'arancia, per favore.", "A coffee and a fresh orange juice, please."],
             ["Per me un'acqua frizzante.", "A sparkling water for me."],
-            ["Roberto è uno studente svizzero.", "Roberto is a Swiss student."]
+            ["Tommaso è uno studente svizzero.", "Tommaso is a Swiss student."]
           ]
         },
         {
@@ -1344,7 +1346,7 @@ ITALIANO.register({
         { q: "Scusi, ___ costa il cappuccino?", a: "quanto", options: ["quanto", "quant'è", "prendo"], en: "Excuse me, how much is the cappuccino?", g: 2 },
         { q: "Buongiorno! ___ me un tè caldo, per favore.", a: "Per", options: ["Con", "Senza", "Per"], en: "Good morning! A hot tea for me, please.", g: 2 },
         { q: "Due cappuccini? ___!", a: "Subito", options: ["Quanto", "Senza", "Subito"], en: "Two cappuccinos? Straight away!", g: 2 },
-        { q: "Luigi è ___ studente di Bologna.", a: "uno", options: ["una", "un", "uno"], en: "Luigi is a student from Bologna.", g: 1 },
+        { q: "Matteo è ___ studente di Bologna.", a: "uno", options: ["una", "un", "uno"], en: "Matteo is a student from Bologna.", g: 1 },
         { q: "Emma è ___ amica di Paola.", a: "un'", options: ["uno", "un", "un'"], en: "Emma is a friend of Paola's.", g: 1 },
         { q: "Vorrei ___ acqua naturale e un toast.", a: "un'", options: ["un'", "un", "uno"], en: "I'd like a still water and a toasted sandwich.", g: 1 },
         { q: "Per Paola ___ cappuccino grande, per favore.", a: "un", options: ["una", "un", "uno"], en: "A large cappuccino for Paola, please.", g: 1 },
@@ -1629,7 +1631,7 @@ ITALIANO.register({
         { en: "work and study", from: 37, to: 57 }
       ],
       vocab: [
-        ["l'operaio", "factory worker (f. l'operaia)", "Roberto è operaio in una fabbrica di Bologna.", "Roberto is a factory worker in a factory in Bologna."],
+        ["l'operaio", "factory worker (f. l'operaia)", "Roberto è operaio in una fabbrica in Germania.", "Roberto is a factory worker in a factory in Germany."],
         ["il commesso", "shop assistant (f. la commessa)", "La commessa parla inglese e francese.", "The shop assistant speaks English and French."],
         ["l'impiegato", "office worker (f. l'impiegata)", "Gli impiegati lavorano molto.", "The office workers work a lot."],
         ["il dottore", "doctor (f. la dottoressa)", "Il dottore è in ospedale.", "The doctor is at the hospital."],
@@ -1639,11 +1641,11 @@ ITALIANO.register({
         ["il cuoco", "cook (f. la cuoca)", "Il cuoco lavora in un ristorante.", "The cook works in a restaurant."],
         ["l'infermiere", "nurse (f. l'infermiera)", "L'infermiere parla con il dottore.", "The nurse is talking to the doctor."],
         ["il segretario", "secretary (f. la segretaria)", "La segretaria è in ufficio.", "The secretary is in the office."],
-        ["il modello", "model (f. la modella)", "Chiara fa la modella a Milano.", "Chiara is a model in Milan."],
+        ["il modello", "model (f. la modella)", "Valentina fa la modella a Milano.", "Valentina is a model in Milan."],
         ["il cantante", "singer", "La cantante è famosa in Italia.", "The singer is famous in Italy."],
         ["il professore", "teacher, professor (f. la professoressa)", "Il professore insegna italiano a Bologna.", "The teacher teaches Italian in Bologna."],
         ["il direttore", "director, manager", "Il direttore parla inglese e tedesco.", "The manager speaks English and German."],
-        ["il gelataio", "ice-cream maker (f. la gelataia)", "Franco fa il gelataio a Bologna.", "Franco is an ice-cream maker in Bologna."],
+        ["il gelataio", "ice-cream maker (f. la gelataia)", "Franco fa il gelataio a Firenze.", "Franco is an ice-cream maker in Florence."],
         ["il barista", "barista, barman", "Il barista del Bar Roma è molto bravo.", "The barista at the Bar Roma is very good."],
         ["lo scrittore", "writer (f. la scrittrice)", "Lo scrittore abita in una casa piccola.", "The writer lives in a small house."],
         ["l'attore", "actor (f. l'attrice)", "L'attrice è americana, ma parla italiano.", "The actress is American, but she speaks Italian."],
@@ -1651,7 +1653,7 @@ ITALIANO.register({
         ["il musicista", "musician", "I musicisti aspettano al bar.", "The musicians are waiting at the café."],
         ["il giardiniere", "gardener (f. la giardiniera)", "Il giardiniere è qui, signora.", "The gardener is here, madam."],
         ["il programmatore", "programmer", "Il programmatore lavora in un'azienda di Milano.", "The programmer works at a company in Milan."],
-        ["il dentista", "dentist", "Carla fa la dentista a Londra.", "Carla is a dentist in London."],
+        ["il dentista", "dentist", "Carla fa la dentista a Bologna.", "Carla is a dentist in Bologna."],
         ["l'ingegnere", "engineer", "Daniel fa l'ingegnere in un'azienda di Bologna.", "Daniel is an engineer at a company in Bologna."],
         ["il poliziotto", "police officer (f. la poliziotta)", "Il poliziotto parla con lo straniero.", "The police officer is talking to the foreigner."],
         ["l'ufficio", "office", "Lavoro in un ufficio.", "I work in an office."],
@@ -1660,7 +1662,7 @@ ITALIANO.register({
         ["la fabbrica", "factory", "La fabbrica cerca operai con esperienza.", "The factory is looking for factory workers with experience."],
         ["l'ospedale", "hospital", "L'ospedale cerca due infermieri.", "The hospital is looking for two nurses."],
         ["la scuola", "school", "La scuola di lingue è grande e bella.", "The language school is big and beautiful."],
-        ["la gelateria", "ice-cream shop", "Paola lavora in una gelateria.", "Paola works in an ice-cream shop."],
+        ["la gelateria", "ice-cream shop", "Franco lavora in una gelateria a Firenze.", "Franco works in an ice-cream shop in Florence."],
         ["l'azienda", "company", "L'azienda di Luigi è piccola.", "Luigi's company is small."],
         ["l'università", "university", "L'università di Bologna è molto famosa.", "The University of Bologna is very famous."],
         ["la segreteria", "school office", "Scusi, dov'è la segreteria?", "Excuse me, where's the school office?"],
@@ -1724,7 +1726,7 @@ ITALIANO.register({
           body: "**Fare** (to do, to make) is irregular, so learn its forms by heart: **faccio, fai, fa, facciamo, fate, fanno**.\n\nTo ask someone's job, say **Che lavoro fai?** (tu) or **Che lavoro fa?** (Lei). To answer, use **faccio** + the article + the job (**Faccio l'infermiera**) or **sono** + the job with no article (**Sono infermiera**). To ask about studies, say **Che cosa studi?**\n\nVerbs whose stem ends in **-i**, like **studiare**, **mangiare** and **cominciare**, keep only one **i**: **tu studi**, **noi studiamo**.\n\nJob nouns follow patterns: **-o / -a** (**impiegato, impiegata**; **commesso, commessa**); **-iere / -iera** (**cameriere, cameriera**; **infermiere, infermiera**); **-tore / -trice** (**attore, attrice**); one form for both in **-ista** and **-ante** (**il barista, la barista**; **l'insegnante**); **-essa** (**studente, studentessa**; **dottore, dottoressa**). **Medico** is used for both men and women.",
           examples: [
             ["Che lavoro fai? - Faccio il cuoco.", "What do you do? - I'm a cook."],
-            ["Luigi è cuoco in un ristorante.", "Luigi is a cook in a restaurant."],
+            ["Luigi è impiegato in un'azienda piccola.", "Luigi is an office worker at a small company."],
             ["Ana studia inglese e italiano.", "Ana studies English and Italian."],
             ["Signora, che lavoro fa?", "Madam, what do you do?"]
           ]
@@ -1952,15 +1954,15 @@ ITALIANO.register({
         },
         { q: "Voi, che lavoro ___?", a: "fate", options: ["fanno", "fate", "fa"], en: "What do you (plural) do?", g: 1, base: "fare", typed: true },
         {
-          q: "Roberto e Franco ___ gli operai.",
+          q: "Gli amici di Roberto ___ gli operai.",
           a: "fanno",
           options: ["facciamo", "fa", "fanno"],
-          en: "Roberto and Franco are factory workers.",
+          en: "Roberto's friends are factory workers.",
           g: 1,
           base: "fare",
           typed: true
         },
-        { q: "Chiara ___ la dentista a Bologna.", a: "fa", options: ["faccio", "fai", "fa"], en: "Chiara is a dentist in Bologna.", g: 1, base: "fare", typed: true },
+        { q: "Chiara ___ il medico a Roma.", a: "fa", options: ["faccio", "fa", "fai"], en: "Chiara is a doctor in Rome.", g: 1, base: "fare", typed: true },
         {
           q: "Tu ___ inglese o francese?",
           a: "studi",
@@ -2039,9 +2041,21 @@ ITALIANO.register({
           en: "In the hospital the women nurses work a lot.",
           g: 1
         },
-        { q: "Laura fa la ___ in un ristorante.", a: "cameriera", options: ["cameriere", "cameriera", "camerieri"], en: "Laura is a waitress in a restaurant.", g: 1 },
-        { q: "Roberto e Franco fanno i ___.", a: "giardinieri", options: ["giardiniere", "giardinieri", "giardiniera"], en: "Roberto and Franco are gardeners.", g: 1 },
-        { q: "Elena fa l'___: è molto famosa.", a: "attrice", options: ["attore", "attrice", "attori"], en: "Elena is an actress: she's very famous.", g: 1 },
+        {
+          q: "L'amica di Paola fa la ___ in un ristorante.",
+          a: "cameriera",
+          options: ["cameriere", "camerieri", "cameriera"],
+          en: "Paola's friend is a waitress in a restaurant.",
+          g: 1
+        },
+        {
+          q: "Lorenzo e Riccardo fanno i ___.",
+          a: "giardinieri",
+          options: ["giardiniera", "giardinieri", "giardiniere"],
+          en: "Lorenzo and Riccardo are gardeners.",
+          g: 1
+        },
+        { q: "Beatrice fa l'___: è molto famosa.", a: "attrice", options: ["attori", "attore", "attrice"], en: "Beatrice is an actress: she's very famous.", g: 1 },
         {
           q: "Silvia è ___ e insegna inglese.",
           a: "professoressa",
@@ -2049,8 +2063,8 @@ ITALIANO.register({
           en: "Silvia is a teacher and teaches English.",
           g: 1
         },
-        { q: "Luigi e Paola fanno i ___.", a: "giornalisti", options: ["giornalista", "giornalisti", "giornaliste"], en: "Luigi and Paola are journalists.", g: 1 },
-        { q: "Chiara e Silvia fanno le ___.", a: "musiciste", options: ["musicista", "musicisti", "musiciste"], en: "Chiara and Silvia are musicians.", g: 1 },
+        { q: "Laura e Simone fanno i ___.", a: "giornalisti", options: ["giornalista", "giornaliste", "giornalisti"], en: "Laura and Simone are journalists.", g: 1 },
+        { q: "Le amiche di Silvia fanno le ___.", a: "musiciste", options: ["musicisti", "musiciste", "musicista"], en: "Silvia's friends are musicians.", g: 1 },
         { q: "Ana è una ___ spagnola.", a: "studentessa", options: ["studente", "studentessa", "studentesse"], en: "Ana is a Spanish student.", g: 1 },
         {
           q: "Ana e Marie sono ___ a Bologna.",
@@ -2060,7 +2074,7 @@ ITALIANO.register({
           g: 1
         },
         { q: "La ___ Neri fa la dentista.", a: "dottoressa", options: ["dottore", "dottoressa", "dottoresse"], en: "Dr Neri is a dentist.", g: 1 },
-        { q: "Carla è ___ e lavora in un ospedale.", a: "medico", options: ["dottore", "medici", "medico"], en: "Carla is a doctor and works in a hospital.", g: 1 },
+        { q: "Chiara è ___ e lavora in un ospedale.", a: "medico", options: ["medici", "dottore", "medico"], en: "Chiara is a doctor and works in a hospital.", g: 1 },
         { q: "Due ___ lavorano in una clinica.", a: "medici", options: ["medico", "medici", "dottoressa"], en: "Two doctors work in a clinic.", g: 1 },
         {
           q: "Sara parla con due ___ in ospedale.",
@@ -2203,7 +2217,7 @@ ITALIANO.register({
       speaking: {
         prompt: "Talk about your work or your studies.",
         points: ["what you do", "where you work or study", "what you study", "which languages you speak"],
-        model: "Mi chiamo Laura e sono di Napoli, ma abito a Bologna. Faccio la commessa in un negozio qui in città. A scuola studio inglese e spagnolo. Parlo italiano e un po' di inglese. Il lavoro è facile, ma lo spagnolo è difficile!"
+        model: "Mi chiamo Martina e sono di Napoli, ma abito a Bologna. Faccio la commessa in un negozio qui in città. A scuola studio inglese e spagnolo. Parlo italiano e un po' di inglese. Il lavoro è facile, ma lo spagnolo è difficile!"
       },
       roleplay: {
         scenario: "You are at a party. An Italian guest asks what you do. Say your job and where you work, ask about theirs, and say what you study.",
@@ -2969,7 +2983,7 @@ ITALIANO.register({
         ["la nonna", "grandmother", "Mia nonna è di Napoli.", "My grandmother is from Naples."],
         ["lo zio", "uncle", "Mio zio ha un bar.", "My uncle has a café."],
         ["la zia", "aunt", "Mia zia è americana.", "My aunt is American."],
-        ["il ragazzo", "boy; boyfriend", "Il mio ragazzo si chiama Franco e lavora a Roma.", "My boyfriend is called Franco and he works in Rome."],
+        ["il ragazzo", "boy; boyfriend", "Il mio ragazzo si chiama Franco e lavora a Firenze.", "My boyfriend is called Franco and he works in Florence."],
         ["il cane", "dog", "Abbiamo un cane.", "We have a dog."],
         ["il gatto", "cat", "Ho due gatti.", "I have two cats."],
         ["il papà", "dad", "Il mio papà fa il cuoco.", "My dad is a cook."],
@@ -3005,7 +3019,7 @@ ITALIANO.register({
         ["socievole", "sociable", "Ana è una ragazza socievole.", "Ana is a sociable girl."],
         ["antipatico", "unpleasant", "Il cameriere è antipatico.", "The waiter is unpleasant."],
         ["felice", "happy", "Elena è molto felice a Bologna.", "Elena is very happy in Bologna."],
-        ["allegro", "cheerful", "I bambini di Luigi sono allegri.", "Luigi's children are cheerful."],
+        ["allegro", "cheerful", "I bambini di Paola sono allegri.", "Paola's children are cheerful."],
         ["gentile", "kind", "La segretaria della scuola è molto gentile.", "The school secretary is very kind."]
       ],
       grammar: [
@@ -3161,13 +3175,13 @@ ITALIANO.register({
         { q: "Elena cerca ___ penne.", a: "le sue", options: ["le sue", "sue", "i suoi"], en: "Elena is looking for her pens.", g: 0 },
         { q: "___ genitori abitano a Bologna.", a: "I miei", options: ["Miei", "I miei", "Le mie"], en: "My parents live in Bologna.", g: 1 },
         { q: "Giulia, ___ fratelli lavorano?", a: "i tuoi", options: ["le tue", "tuoi", "i tuoi"], en: "Giulia, do your brothers work?", g: 1 },
-        { q: "Chiara, come si chiama ___ fidanzato?", a: "il tuo", options: ["il tuo", "la tua", "tuo"], en: "Chiara, what's your boyfriend's name?", g: 1 },
+        { q: "Elena, come si chiama ___ fidanzato?", a: "il tuo", options: ["la tua", "tuo", "il tuo"], en: "Elena, what's your boyfriend's name? (informal)", g: 1 },
         { q: "___ zii abitano in Spagna.", a: "I nostri", options: ["I nostri", "Nostri", "Le nostre"], en: "Our uncles live in Spain.", g: 1 },
         {
-          q: "Chiara e Roberto hanno una figlia. ___ figlia ha tre anni.",
+          q: "Chiara e Alessandro hanno una figlia. ___ figlia ha tre anni.",
           a: "La loro",
-          options: ["La loro", "Sua", "Loro"],
-          en: "Chiara and Roberto have a daughter. Their daughter is three.",
+          options: ["Loro", "La loro", "Sua"],
+          en: "Chiara and Alessandro have a daughter. Their daughter is three.",
           g: 1
         },
         { q: "Sara è con ___ ragazzo.", a: "il suo", options: ["la sua", "suo", "il suo"], en: "Sara is with her boyfriend.", g: 1 },
@@ -3354,8 +3368,8 @@ ITALIANO.register({
         {
           type: "notice",
           title: "Avviso",
-          lines: ["CERCHIAMO IL NOSTRO GATTO!", "Si chiama Romeo e ha tre anni.", "È bianco e nero.", "È molto socievole e simpatico.", "È il gatto di Chiara e Roberto.", "Cellulare: 348 555 0126", "Grazie!"],
-          en: "Notice\nWE ARE LOOKING FOR OUR CAT!\nHis name is Romeo and he is three.\nHe is white and black.\nHe is very sociable and friendly.\nHe is Chiara and Roberto's cat.\nMobile: 348 555 0126\nThank you!",
+          lines: ["CERCHIAMO IL NOSTRO GATTO!", "Si chiama Romeo e ha tre anni.", "È bianco e nero.", "È molto socievole e simpatico.", "È il gatto di Chiara e Alessandro.", "Cellulare: 348 555 0126", "Grazie!"],
+          en: "Notice\nWE ARE LOOKING FOR OUR CAT!\nHis name is Romeo and he is three.\nHe is white and black.\nHe is very sociable and friendly.\nHe is Chiara and Alessandro's cat.\nMobile: 348 555 0126\nThank you!",
           tf: [
             ["Il gatto si chiama Romeo.", true, "The cat's name is Romeo.", "Si chiama Romeo e ha tre anni."],
             ["Il gatto ha cinque anni.", false, "The cat is five.", "Si chiama Romeo e ha tre anni."],
@@ -3363,8 +3377,8 @@ ITALIANO.register({
             ["Il gatto si chiama Roberto.", false, "The cat's name is Roberto.", "Si chiama Romeo e ha tre anni."],
             ["Il gatto è simpatico.", true, "The cat is friendly.", "È molto socievole e simpatico."],
             ["Il gatto è timido.", false, "The cat is shy.", "È molto socievole e simpatico."],
-            ["Il gatto è di Chiara e Roberto.", true, "The cat is Chiara and Roberto's.", "È il gatto di Chiara e Roberto."],
-            ["Il gatto è di Federica.", false, "The cat is Federica's.", "È il gatto di Chiara e Roberto."]
+            ["Il gatto è di Chiara e Alessandro.", true, "The cat is Chiara and Alessandro's.", "È il gatto di Chiara e Alessandro."],
+            ["Il gatto è di Federica.", false, "The cat is Federica's.", "È il gatto di Chiara e Alessandro."]
           ]
         }
       ],
@@ -6865,7 +6879,7 @@ ITALIANO.register({
         kind: "request",
         prompt: "Write an e-mail to the tourist office: ask what there is to see in the town, when the Museo civico is open and how much it costs (15-30 words).",
         words: [15, 30],
-        model: "Buongiorno, sabato vengo a Bologna con mia sorella. Che cosa possiamo fare in centro? Quando apre il Museo civico e quanto costa? Grazie, Laura"
+        model: "Buongiorno, sabato vengo a Bologna con mia sorella. Che cosa possiamo fare in centro? Quando apre il Museo civico e quanto costa? Grazie, Francesca"
       },
       speaking: {
         prompt: "Describe the town or city where you live.",
@@ -8171,10 +8185,10 @@ ITALIANO.register({
         { q: "È vietato fumare ___ treni.", a: "sui", options: ["sul", "sugli", "sui"], en: "Smoking is forbidden on trains.", g: 0 },
         { q: "La stazione è ___ centro della città.", a: "nel", options: ["nei", "nel", "nello"], en: "The station is in the centre of the city.", g: 0 },
         {
-          q: "Chiara e Roberto vanno ___ Paesi Bassi in aereo.",
+          q: "Chiara e Alessandro vanno ___ Paesi Bassi in aereo.",
           a: "nei",
-          options: ["nel", "a", "nei"],
-          en: "Chiara and Roberto are going to the Netherlands by plane.",
+          options: ["a", "nel", "nei"],
+          en: "Chiara and Alessandro are going to the Netherlands by plane.",
           g: 0
         },
         { q: "Ci sono molti treni ___ Stati Uniti?", a: "negli", options: ["nello", "in", "negli"], en: "Are there many trains in the United States?", g: 0 },
@@ -8187,10 +8201,10 @@ ITALIANO.register({
         },
         { q: "Che lingua parlano ___ Paesi Bassi?", a: "nei", options: ["negli", "nei", "in"], en: "What language do they speak in the Netherlands?", g: 0 },
         {
-          q: "Luigi è italiano, ma studia ___ Stati Uniti.",
+          q: "Matteo è italiano, ma studia ___ Stati Uniti.",
           a: "negli",
-          options: ["nelle", "in", "negli"],
-          en: "Luigi is Italian, but he studies in the United States.",
+          options: ["in", "nelle", "negli"],
+          en: "Matteo is Italian, but he studies in the United States.",
           g: 0
         },
         {
@@ -9006,7 +9020,7 @@ ITALIANO.register({
       writing: {
         prompt: "Your flatmate is going to the supermarket. Write a short note saying what you would like, with quantities, and ask the price of one thing.",
         words: [20, 40],
-        model: "Ciao Carla! Oggi vai al supermercato? Vorrei del pane, un chilo di mele, dei pomodori e un po' di formaggio. Compri anche una bottiglia d'acqua, per favore? Ti do i soldi stasera. Quanto costa il prosciutto? Grazie!"
+        model: "Ciao Elena! Oggi vai al supermercato? Vorrei del pane, un chilo di mele, dei pomodori e un po' di formaggio. Compri anche una bottiglia d'acqua, per favore? Ti do i soldi stasera. Quanto costa il prosciutto? Grazie!"
       },
       writing2: {
         kind: "request",
@@ -10075,7 +10089,7 @@ ITALIANO.register({
         { q: "Il cellulare è ___ letto.", a: "sul", options: ["del", "sul", "dal"], en: "The mobile phone is on the bed.", g: 1 },
         { q: "Il bagno è ___ la camera e la cucina.", a: "tra", options: ["tra", "su", "con"], en: "The bathroom is between the bedroom and the kitchen.", g: 1 },
         { q: "Il treno parte ___ dieci minuti.", a: "tra", options: ["da", "tra", "di"], en: "The train leaves in ten minutes.", g: 1 },
-        { q: "Chiara lavora in questo bar ___ maggio.", a: "da", options: ["su", "da", "con"], en: "Chiara has worked in this bar since May.", g: 1 },
+        { q: "Stefania lavora in questo bar ___ maggio.", a: "da", options: ["con", "su", "da"], en: "Stefania has worked in this bar since May.", g: 1 },
         { q: "Sono qui ___ imparare l'italiano.", a: "per", options: ["per", "da", "su"], en: "I'm here to learn Italian.", g: 1 },
         { q: "Sono ___ Milano, ma abito a Roma.", a: "di", options: ["su", "con", "di"], en: "I'm from Milan, but I live in Rome.", g: 1 },
         { q: "Le chiavi sono ___ divano.", a: "sul", options: ["del", "sul", "dal"], en: "The keys are on the sofa.", g: 1 },
@@ -10251,7 +10265,7 @@ ITALIANO.register({
           en: "Elena has been living in this neighbourhood for two years.",
           g: 1
         },
-        { q: "Chiara lavora in banca ___ dieci anni.", a: "da", options: ["di", "da", "a"], en: "Chiara has been working at the bank for ten years.", g: 1 },
+        { q: "Elena lavora in banca ___ dieci anni.", a: "da", options: ["di", "a", "da"], en: "Elena has been working at the bank for ten years.", g: 1 },
         { q: "Luigi aspetta l'autobus ___ venti minuti.", a: "da", options: ["per", "da", "tra"], en: "Luigi has been waiting for the bus for twenty minutes.", g: 1 },
         { q: "Da ___ tempo è chiuso l'appartamento?", a: "quanto", options: ["che", "quanto", "quando"], en: "How long has the flat been closed?", g: 1 },
         { q: "___ quanto tempo vai in palestra?", a: "Da", options: ["Di", "Da", "Con"], en: "How long have you been going to the gym? (informal)", g: 1 },
@@ -10728,7 +10742,13 @@ ITALIANO.register({
         { q: "Il corso è dal tre ___ otto ottobre.", a: "all'", options: ["all'", "al", "a"], en: "The course is from the third to the eighth of October.", g: 0 },
         { q: "___ agosto molti negozi sono chiusi.", a: "Ad", options: ["Al", "Ad", "Nel"], en: "In August many shops are closed.", g: 0 },
         { q: "Chiara comincia il nuovo lavoro ___ settembre.", a: "a", options: ["ad", "a", "al"], en: "Chiara starts the new job in September.", g: 0, also: ["in"] },
-        { q: "Elena finisce l'università ___ 2028.", a: "nel", options: ["il", "nel", "a"], en: "Elena finishes university in 2028.", g: 0 },
+        {
+          q: "Matteo studia all'università negli Stati Uniti e torna in Italia ___ 2028.",
+          a: "nel",
+          options: ["il", "a", "nel"],
+          en: "Matteo studies at university in the United States and comes back to Italy in 2028.",
+          g: 0
+        },
         {
           q: "Il bed and breakfast è aperto ___ aprile a ottobre.",
           a: "da",
@@ -10866,7 +10886,13 @@ ITALIANO.register({
         { q: "Il nuovo supermercato apre ___ maggio.", a: "a", options: ["a", "ad", "il"], en: "The new supermarket opens in May.", g: 0, also: ["in"] },
         { q: "Il nuovo museo apre ___ 2027.", a: "nel", options: ["nel", "il", "a"], en: "The new museum opens in 2027.", g: 0 },
         { q: "Franco e Carla vanno in Giappone ___ 2028.", a: "nel", options: ["a", "nel", "al"], en: "Franco and Carla are going to Japan in 2028.", g: 0 },
-        { q: "Laura comincia a lavorare in ospedale ___ 2027.", a: "nel", options: ["il", "a", "nel"], en: "Laura starts working at the hospital in 2027.", g: 0 },
+        {
+          q: "Laura comincia un nuovo lavoro da giornalista ___ 2027.",
+          a: "nel",
+          options: ["il", "nel", "a"],
+          en: "Laura starts a new job as a journalist in 2027.",
+          g: 0
+        },
         { q: "Roberto compra una casa al mare ___ 2029.", a: "nel", options: ["nel", "al", "il"], en: "Roberto is buying a house by the sea in 2029.", g: 0 },
         { q: "Silvia viene a Bologna ___ settembre.", a: "a", options: ["nel", "il", "a"], en: "Silvia is coming to Bologna in September.", g: 0, also: ["in"] },
         {
@@ -12239,10 +12265,10 @@ ITALIANO.register({
         },
         { q: "Verona? ___ vado ogni anno.", a: "Ci", options: ["La", "Ci", "Lo"], en: "Verona? I go there every year.", g: 1 },
         {
-          q: "La Sicilia? Roberto ci ___ l'anno scorso.",
+          q: "La Sicilia? Franco ci ___ l'anno scorso.",
           a: "è andato",
-          options: ["ha andato", "è andato", "è andata"],
-          en: "Sicily? Roberto went there last year.",
+          options: ["è andata", "ha andato", "è andato"],
+          en: "Sicily? Franco went there last year.",
           g: 1,
           base: "andare",
           typed: true

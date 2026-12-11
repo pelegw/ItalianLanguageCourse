@@ -211,7 +211,8 @@ a level module like `content/<level>.js` (`level: "A1"`, `next: true`, units a1-
 index.html** (and ignored by `ITALIANO.register` if it were). The rebuilt A1 was switched in on 2026-12-11: the staging
 file became `content/a1.js` (`next: true` dropped, `epoch: 2`) and `content/next/` is gone. The steps below refuse
 `content/<level>.js` (a published level only grows at the end); to run them on A1 again, copy it back to
-`content/next/a1.js` with `next: true`, and switch it in again the same way (with the next `epoch`) when done. Every step takes `--level a1 --file content/next/a1.js`; others: `--round N` (default 1), `--flow DIR`
+`content/next/a1.js` with `next: true`, and switch it in again the same way when done: with the next `epoch` when saved progress of the level must be dropped,
+with the same one when only pieces were replaced in place (the names task, 2026-12-11, kept `epoch: 2`). Every step takes `--level a1 --file content/next/a1.js`; others: `--round N` (default 1), `--flow DIR`
 (default `tests/out/content/a1next`), `--specs DIR`, `--originality FILE` (default
 `tests/out/content/originality/a1.json`, read only if present, never put in a packet), `--root DIR`. Any input path
 under `tests/out/dieci` is refused, and a packet that would name a textbook or the surveys is not written.
@@ -529,6 +530,9 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   `lavorare in ospedale`) and, for a spare name whose identity has a job, a workplace that goes with another job is a
   clash (`JOB_PLACES` in cast.js), so the gates refuse it. Clashes the user deferred to the names task
   (`fix/deferred-names.json` `castCandidates`) are matched by unit and quoted sentence, in build and in coverage.js.
+  Since the names task (2026-12-11) that file is empty: its items are live (`NAMES_TASK` in fix.js) and a published
+  level has none. A level switched in and staged again (`next: true` over a published level with an `epoch`) is its own
+  copy: its published sentences are not "already in the course" and its vocabulary entries are not kept material.
   (35) Points (targets.json): `next` (a pattern on the text right after the gap), `nextNotNoun` (the word after the gap is
   no noun of the unit: `molto buoni`, not `poco sale`), and `alternatives` (the forms the point names, each the answer of
   two counted drills: words, or `{ name, answer }`); an alternative is the answer's own word (`un` is not `un'`).

@@ -588,7 +588,9 @@ function sentencesOfUnit(u) {
 const SAID_MIN = 5;
 function saidBefore(S, id, keptSet, exempt) {
   const m = new Map(), put = (t, w) => { const k = norm(t); if (k.split(" ").length >= SAID_MIN && !m.has(k) && !(keptSet && keptSet.has(k)) && !(exempt && exempt.has(k))) m.set(k, w); };
-  for (const l of Object.keys(S.old)) for (const u of S.old[l].units) sentencesOfUnit(u).forEach((t) => put(t, "today's " + u.id));
+  // a level that was switched in (it has an `epoch`) and is staged again for fix rounds (README, "Whole units") is its own
+  // copy: its published units are the staged ones, not "the course" a sentence would repeat
+  for (const l of Object.keys(S.old)) if (!(l === S.lv && S.staged && S.old[l].epoch !== undefined)) for (const u of S.old[l].units) sentencesOfUnit(u).forEach((t) => put(t, "today's " + u.id));
   if (S.staged) for (const u of S.staged.units) if (u.id !== id) sentencesOfUnit(u).forEach((t) => put(t, "staged " + u.id));
   if (S.staged && S.staged.exam) examSentences(S.staged.exam).forEach((t) => put(t, "staged exam"));
   return m;
