@@ -728,6 +728,86 @@ function client(ua) {
       const logs = dcx('logs', 'app');
       ok(/recorded audio: S3 answered HTTP 500.*using Azure meanwhile/.test(logs) && /recorded audio: a recording listed in the manifest was refused or is missing \(HTTP 404\)/.test(logs) && /recorded audio: 5 recordings listed in s3:\/\/mock-audio\/elevenlabs\//.test(logs), 'and each is logged on one line');
     }
+    // ---- ElevenLabs on the server (src/eleven.js), against the stand-in: the app restarted with a key, then without ----
+    {
+      const cp = require('child_process'), root = require('path').join(__dirname, '..');
+      const appWith = (extra) => cp.execFileSync('docker', ['compose', '--env-file', '/dev/null', '-f', 'compose.yml', '-f', 'tests/compose.mock.yml', 'up', '-d', '--wait', 'app'],
+        { cwd: root, env: Object.assign({}, process.env, extra), stdio: 'ignore' });
+      const psql = (text) => dcx('exec', '-T', 'db', 'psql', '-tA', '-F', ' ', '-U', 'italiano', '-d', 'italiano', '-c', text).trim();
+      const elNext = (x) => fetch(MOCK + '/eleven/next', { method: 'POST', body: JSON.stringify(x || {}) });
+      const elCalls = async () => (await (await fetch(MOCK + '/eleven/seen')).json()).calls;
+      const bucket = await (await fetch(MOCK + '/s3/seen')).json(), R = bucket.recorded;
+      const ELEVEN_BYTES = (await (await fetch(MOCK + '/eleven/seen')).json()).bytes;
+      const boss = client(); await boss.dev('boss@example.com');
+      const ready = async () => { for (let i = 0; i < 40; i++) { const x = await boss('GET', '/api/speech/config').catch(() => null); if (x && x.status === 200 && x.data.recorded) return x.data; await sleep(250); } return null; };
+      const timed = async (fn) => { const t0 = Date.now(), res = await fn(); return Object.assign(res, { ms: Date.now() - t0 }); };
+      const got = async (res) => ({ status: res.status, cache: res.headers.get('cache-control'), bytes: (await res.arrayBuffer()).byteLength, ms: res.ms });
+      await elNext({});
+      appWith({ MOCK_ELEVEN_KEY: 'mock-eleven-key' });
+      let cfg = await ready();
+      ok(cfg && cfg.eleven && cfg.eleven.on === true && cfg.eleven.ceiling === 20000 && cfg.eleven.credits === 0 && cfg.voice === true, 'an admin is told the month\'s ElevenLabs credits and the ceiling: ' + JSON.stringify(cfg));
+      ok(/elevenlabs: live making on, 0 of 20000 credits used this month/.test(dcx('logs', 'app')), 'and the start-up log says the same');
+      const e1 = client(); await e1.dev('eleven1@example.com'); await e1.join(CODE);
+      ok(!('eleven' in (await e1('GET', '/api/speech/config')).data), 'a learner is not told the credits');
+      const azBefore = (await azSeen()).tts.length, NEW = 'Una frase nuova, fatta da ElevenLabs al primo ascolto.';
+      let g1 = await got(await say(e1, NEW, { g: 'f' }));
+      let calls = await elCalls();
+      ok(g1.status === 200 && g1.bytes === ELEVEN_BYTES && g1.cache === 'private, max-age=31536000, immutable' && calls.length === 1 && calls[0].status === 200 && (await azSeen()).tts.length === azBefore,
+        'an unrecorded course sentence is made by ElevenLabs, not Azure, and kept by the browser: ' + JSON.stringify(g1) + ' ' + JSON.stringify(calls));
+      ok(charsOf('eleven1@example.com') === NEW.length, 'its characters count against the learner\'s daily allowance: ' + charsOf('eleven1@example.com'));
+      const e2 = client(); await e2.dev('eleven2@example.com'); await e2.join(CODE);
+      const again = await Promise.all([say(e2, NEW, { g: 'f' }), say(e1, NEW, { g: 'f' })].map(async (x) => got(await x)));
+      const kept = dcx('exec', '-T', 'app', 'sh', '-c', 'ls -R "${MEDIA_DIR:-/data/media}/live/"');
+      ok(again.every((x) => x.status === 200 && x.bytes === ELEVEN_BYTES) && (await elCalls()).length === 1 && charsOf('eleven2@example.com') === 0 && /manifest\.jsonl/.test(kept) && /[0-9a-f]{64}\.mp3/.test(kept),
+        'then served from the server\'s disk (live/), at no further cost: ' + JSON.stringify(again) + ' ' + kept.replace(/\s+/g, ' '));
+      ok(psql('SELECT calls, chars, credits FROM eleven_usage WHERE day = CURRENT_DATE') === `1 ${NEW.length} ${NEW.length}`, 'the month\'s total is recorded from the character-cost header: ' + psql('SELECT calls, chars, credits FROM eleven_usage'));
+      g1 = await got(await say(e1, 'Ciao ragazzi', { g: 'm', alt: '1' }));
+      calls = await elCalls();
+      ok(g1.status === 200 && g1.bytes === ELEVEN_BYTES && calls.length === 2 && calls[1].body.text === 'Ciao ragazzi.' && calls[1].body.previous_text === 'In italiano si dice così:' && calls[1].voice === 'YWXroL1TL4NDznxN5Cy4',
+        'two words go with the hint and a full stop, in the second man\'s voice: ' + JSON.stringify(calls[1]));
+      g1 = await got(await say(e1, R[0].t, { g: 'f' }));
+      ok(g1.status === 200 && g1.bytes === bucket.bytes && (await elCalls()).length === 2, 'a recording in the bucket still wins: ' + JSON.stringify(g1));
+      // the say route (text the tutor wrote) never reaches ElevenLabs
+      const azMid = (await azSeen()).tts.length;
+      const t1 = await got(await sayTutor(e2, 'Una risposta del tutor, che non va mai a ElevenLabs.'));
+      const t2 = await got(await sayTutor(e2, NEW, 'f'));
+      ok(t1.status === 200 && t1.bytes !== ELEVEN_BYTES && t1.cache === 'private, no-store' && (await azSeen()).tts.length === azMid + 1 && (await elCalls()).length === 2,
+        'tutor text is made by Azure, never sent to ElevenLabs: ' + JSON.stringify(t1));
+      ok(t2.status === 200 && t2.bytes === ELEVEN_BYTES && (await elCalls()).length === 2 && (await azSeen()).tts.length === azMid + 1, 'tutor text identical to a course sentence made earlier plays that file: ' + JSON.stringify(t2));
+      // slow: the learner gets Azure after 8 seconds, not kept by the browser; the call finishes and is kept for next time
+      const e3 = client(); await e3.dev('eleven3@example.com'); await e3.join(CODE);
+      await elNext({ delayMs: 9500 });
+      const SLOW = 'Questa frase arriva troppo tardi da ElevenLabs.';
+      g1 = await got(await timed(() => say(e3, SLOW, { g: 'f' })));
+      await elNext({});
+      ok(g1.status === 200 && g1.bytes !== ELEVEN_BYTES && g1.cache === 'private, no-cache' && g1.ms >= 7500 && g1.ms < 9400 && charsOf('eleven3@example.com') === SLOW.length,
+        'a slow answer: Azure after about 8 seconds, sent no-cache, charged once: ' + JSON.stringify(g1) + ' ' + charsOf('eleven3@example.com'));
+      await sleep(2500);
+      g1 = await got(await say(e3, SLOW, { g: 'f' }));
+      ok(g1.status === 200 && g1.bytes === ELEVEN_BYTES && (await elCalls()).length === 3, 'and the slow call\'s sentence is served next time: ' + JSON.stringify(g1));
+      // the month's ceiling reached: Azure, no call
+      psql("UPDATE eleven_usage SET credits = credits + 20000 WHERE day = CURRENT_DATE");
+      g1 = await got(await say(e3, 'Oltre il tetto mensile di crediti.', { g: 'm' }));
+      ok(g1.status === 200 && g1.bytes !== ELEVEN_BYTES && g1.cache === 'private, no-cache' && (await elCalls()).length === 3, 'past the monthly ceiling: Azure, no-cache, no call: ' + JSON.stringify(g1));
+      cfg = (await boss('GET', '/api/speech/config')).data;
+      ok(cfg.eleven && cfg.eleven.credits >= 20000, 'the admin sees the credits past the ceiling: ' + JSON.stringify(cfg.eleven));
+      psql("UPDATE eleven_usage SET credits = credits - 20000 WHERE day = CURRENT_DATE");
+      // quota_exceeded: Azure, and no further call (for an hour)
+      const e4 = client(); await e4.dev('eleven4@example.com'); await e4.join(CODE);
+      await elNext({ status: 401, detail: 'quota_exceeded' });
+      g1 = await got(await say(e4, 'Il conto di ElevenLabs è finito.', { g: 'f' }));
+      await elNext({});
+      const g2 = await got(await say(e4, 'Dopo la fine del conto, solo Azure.', { g: 'f' }));
+      cfg = (await boss('GET', '/api/speech/config')).data;
+      ok(g1.status === 200 && g1.bytes !== ELEVEN_BYTES && g1.cache === 'private, no-cache' && g2.status === 200 && g2.bytes !== ELEVEN_BYTES && (await elCalls()).length === 4 && cfg.eleven.paused_s > 3500,
+        'quota_exceeded: Azure, and no further call for an hour: ' + JSON.stringify([g1, g2, cfg.eleven]));
+      const log = dcx('logs', 'app');
+      ok(/elevenlabs: HTTP 401 quota_exceeded/.test(log) && /elevenlabs: no sentence within 8 s/.test(log) && /elevenlabs: \d+ of 20000 credits used this month/.test(log), 'each kind of trouble is logged: ' + log.split('\n').filter((l) => /elevenlabs/.test(l)).join(' | '));
+      ok(!/mock-eleven-key|frase nuova|ElevenLabs al primo|troppo tardi|conto di ElevenLabs|risposta del tutor/.test(log), 'and neither the key nor any sentence is in the log');
+      appWith({});
+      cfg = await ready();
+      ok(cfg && cfg.eleven === null, 'without the key the server never calls ElevenLabs: ' + JSON.stringify(cfg));
+    }
   }
 
   await azNext({ bad: ['tutti'] });

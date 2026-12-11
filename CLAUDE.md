@@ -59,7 +59,17 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   learner gets Azure (logged once per kind per ten minutes; that Azure copy is sent `no-cache`). `server/src/s3.js` is
   its S3 reader (SigV4 by hand, keys from the instance role through IMDSv2, which needs metadata hop limit 2 in
   Docker, or from `AWS_*` in the environment; `AUDIO_ENDPOINT` only for the tests' stand-in); `server/src/voice-id.js`
-  is the one recording id rule, shared with `tools/record.js`. `speech/config` gives `synth` (Azure on) and `recorded`
+  is the one recording id rule and ElevenLabs request (`elevenRequest`, with its hint and full stop for texts of one or
+  two words), shared with `tools/record.js`. `server/src/eleven.js` makes an unrecorded course sentence with ElevenLabs
+  on its first `tts` request when `ELEVENLABS_API_KEY` is set (`ELEVENLABS_LIVE=0` turns it off): `tts` goes bucket
+  recording, then a file it made before (`MEDIA_DIR/live/<2 hex>/<id>.mp3`, same id rule, with `live/manifest.jsonl`),
+  then ElevenLabs now, then Azure (sent `no-cache` when standing in). Limits: `ELEVENLABS_MONTHLY_CREDITS` (default
+  20000 per calendar month, from the `character-cost` header or 0.4 a character, table `eleven_usage`, totals only),
+  the learner's daily allowance (reserve/refund as for Azure), `ELEVENLABS_CONCURRENCY` (default 2, queue of four per
+  call slot), 8 s per sentence for the learner (the call goes on up to 30 s and is kept), and an hour without calls
+  after quota_exceeded or a refused key (15 s after a 429, a 5xx or no answer). `say` (tutor text) never reaches it.
+  Admins get the month's credits and the ceiling in `speech/config` (`eleven`) and the start-up log; no screen shows
+  them (the tutor's usage is shown nowhere either). `speech/config` gives `synth` (Azure on) and `recorded`
   (a tag of the list, put in audio addresses as `r`); with recordings and no Azure key, `voice` is true and the browser
   reads an unrecorded line with the device's voice, then goes back to the server for the next. `server/src/events.js` records sign-in
   attempts (table `signin_events`, 30 days, a coarse device label, never an address, raw user-agent or token) for
@@ -205,6 +215,14 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   Serving them from S3 (`server/src/recorded.js`) was tried against the tests' stand-in only, not against real S3, an
   instance role or the metadata hop limit. A dialogue whose lines are partly recorded switches between the ElevenLabs
   and Azure voices line by line (with Azure off, between ElevenLabs and the device's voice).
+- The server's live ElevenLabs path (`server/src/eleven.js`) was tried only against the stand-in in
+  `tests/mock-services.js`, not the real service: the `quota_exceeded` answer, the `character-cost` header and what a
+  402 means are as ElevenLabs documents them, unchecked. Sentences it makes are on the server's disk only (`media`
+  volume, `live/` and its manifest), not in the bucket, and are lost with the volume until a tool uploads them. Short
+  texts (one or two words) get the `previous_text` hint and a full stop, as the bulk recordings did; nobody has
+  listened to live-made ones. A learner who waited 8 seconds hears Azure while the call goes on (up to 30 s) and is
+  kept, so a slow call is still paid for. The monthly ceiling counts calendar months, which need not match the
+  ElevenLabs billing cycle.
 - The recorded course audio (Azure) was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
   transcribed back by Azure and compared (that is how the spoken "barra", "punto" and English table cells were found;
   `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.

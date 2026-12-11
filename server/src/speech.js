@@ -9,6 +9,11 @@
    With AUDIO_BUCKET set, a sentence recorded ahead of time in an ElevenLabs voice (src/recorded.js) is served in
    place of Azure's by both tts and say; it costs nothing from the learner's allowance, and it plays even with no
    Azure key (unrecorded sentences then answer not_configured, as with no voice at all).
+   With ELEVENLABS_API_KEY set, a course sentence with no recording is made with ElevenLabs on its first tts request
+   and kept (src/eleven.js), counted against the learner's allowance like a new Azure sentence. The order for tts:
+   bucket recording, a sentence made that way before, ElevenLabs now, Azure (kept copy or new). An Azure answer given
+   in place of an ElevenLabs one is sent no-cache, so the browser asks again later. The say route never reaches
+   ElevenLabs: tutor text stays on Azure (a recording or ElevenLabs-made file of identical course text is used).
    Contract checked against Microsoft Learn (rest-text-to-speech, rest-speech-to-text-short), December 2026. */
 "use strict";
 const crypto = require("node:crypto");
@@ -43,6 +48,7 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
   const DOUBLE = env.SPEECH_DOUBLE_CHECK === "1";
   const MAX_TEXT = 1500, MAX_REF = 300, MAX_AUDIO = 60, MAX_AUDIO_SCORED = 30;
   const rec = require("./recorded")({ env, LOCAL, media: MEDIA });
+  const live = require("./eleven")({ env, LOCAL, q, media: MEDIA });
 
   // At most N calls to Azure at once (the free tier allows one recognition at a time); the rest wait their turn.
   function gate(limit, maxWaiting) {
@@ -114,41 +120,59 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
     const id = rec.on ? rec.find(raw, g, alt) : null;
     return { id, file: id ? await rec.file(id) : null };
   }
+  const sendFile = async (res, file, cache) => {
+    const stat = await fs.promises.stat(file);
+    res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": stat.size, "Cache-Control": cache });
+    fs.createReadStream(file).pipe(res);
+  };
+  const KEEP = "private, max-age=31536000, immutable", AGAIN = "private, no-cache";
+  // Course text only (it comes in the address): bucket recording, ElevenLabs file made before, ElevenLabs now, Azure.
   async function tts(req, res, url) {
     const u = await need(req);
-    if (!ON && !rec.on) throw new Fail(404, "not_configured");
+    if (!ON && !rec.on && !live.on) throw new Fail(404, "not_configured");
     const g = url.searchParams.get("g"), alt = url.searchParams.get("alt") === "1";
     const at = place(url.searchParams.get("t"), g, alt);
     if (!at.text || at.text.length > MAX_TEXT) throw new Fail(400, "bad_text");
     const r = await recording(at.text, g, alt);
-    if (r.file) {
-      const stat = await fs.promises.stat(r.file);
-      res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": stat.size, "Cache-Control": "private, max-age=31536000, immutable" });
-      return fs.createReadStream(r.file).pipe(res);
+    if (r.file) return sendFile(res, r.file, KEEP);
+    const lv = live.on ? live.find(at.text, g, alt) : null;
+    if (lv && lv.exists) return sendFile(res, lv.file, KEEP);
+    // (a sentence the bucket lists but could not give just now is not made again: Azure stands in until S3 answers)
+    if (lv && !r.id) {
+      // New characters for this learner, as Azure's are; given back when ElevenLabs cannot make it now (and taken
+      // again below only if Azure has to make it new). Past the allowance, a kept Azure copy is still free.
+      let reserved = true;
+      try { await reserve(u.id, at.text.length); } catch (e) { if (!(e instanceof Fail)) throw e; reserved = false; }
+      if (reserved) {
+        const made = await live.make(lv);
+        if (made.file) return sendFile(res, made.file, KEEP);
+        await refund(u.id, at.text.length);
+      }
     }
     if (!ON) throw new Fail(404, "not_configured");
     if (!at.exists) {
       await reserve(u.id, at.text.length);
       try { await make(at); } catch (e) { await refund(u.id, at.text.length); throw e; }
     }
-    const stat = await fs.promises.stat(at.file);
-    // Azure standing in for a recording that could not be had just now: the browser must not keep it for a year.
-    res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": stat.size, "Cache-Control": r.id ? "private, no-cache" : "private, max-age=31536000, immutable" });
-    fs.createReadStream(at.file).pipe(res);
+    // Azure standing in for a recording or an ElevenLabs sentence that could not be had just now: the browser must
+    // not keep it for a year.
+    return sendFile(res, at.file, r.id || live.on ? AGAIN : KEEP);
   }
 
   // Text the tutor wrote: nothing about it is kept, logged or put in a URL. Counted against the learner's daily voice
   // allowance like any new sentence; never stored by a browser or a proxy as a shared copy.
   async function sayPrivate(req, res) {
     const u = await need(req);
-    if (!ON && !rec.on) throw new Fail(404, "not_configured");
+    if (!ON && !rec.on && !live.on) throw new Fail(404, "not_configured");
     const b = await readJson(req, 16 * 1024);
     if (!b || typeof b !== "object" || typeof b.t !== "string") throw new Fail(400, "bad_text");
     const alt = b.alt === true || b.alt === "1", at = place(b.t, b.g, alt);
     if (!at.text || at.text.length > MAX_TEXT) throw new Fail(400, "bad_text");
     const head = { "Content-Type": "audio/mpeg", "Cache-Control": "private, no-store" };
     // the same words as a recorded or stored course sentence: that recording, at no cost
-    const kept = (await recording(at.text, b.g, alt)).file || (ON && at.exists ? at.file : null);
+    // (an ElevenLabs file made earlier for the same course words is used too; tutor text is never sent to ElevenLabs)
+    const lv = live.on ? live.find(at.text, b.g, alt) : null;
+    const kept = (await recording(at.text, b.g, alt)).file || (lv && lv.exists ? lv.file : null) || (ON && at.exists ? at.file : null);
     if (kept) {
       const stat = await fs.promises.stat(kept);
       res.writeHead(200, Object.assign(head, { "Content-Length": stat.size }));
@@ -217,16 +241,22 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
     });
   }
 
-  route.on = ON; route.place = place; route.make = make; route.maxText = MAX_TEXT; route.recorded = rec; // for src/prerecord.js
+  route.on = ON; route.place = place; route.make = make; route.maxText = MAX_TEXT; route.recorded = rec; route.live = live; // for src/prerecord.js and index.js
   return route;
   async function route(req, res, url) {
     const p = url.pathname, m = req.method;
     // voice: some course audio can be had (Azure, or recordings alone); synth: any sentence can (Azure); recorded: a
     // tag for the list of recordings, which the browser adds to audio addresses (or null when there are none).
+    // Admins also get the month's ElevenLabs credits and the ceiling (`eleven`; null when it is off).
     if (m === "GET" && p === "/api/speech/config") {
-      await need(req);
+      const u = await need(req);
       const has = rec.on && rec.count() > 0;
-      send(res, 200, { voice: ON || has, listen: ON, doubleCheck: ON && DOUBLE, synth: ON, recorded: has ? rec.tag() : null });
+      const out = { voice: ON || has || live.on, listen: ON, doubleCheck: ON && DOUBLE, synth: ON, recorded: has ? rec.tag() : null };
+      if (u.role === "admin") {
+        let used = null; try { used = live.on ? await live.usage() : null; } catch (e) { /* shown as unknown */ }
+        out.eleven = live.on ? { on: true, credits: used ? used.credits : null, sentences: used ? used.calls : null, ceiling: live.ceiling, paused_s: live.paused() } : null;
+      }
+      send(res, 200, out);
       return true;
     }
     if (m === "GET" && p === "/api/speech/tts") { await tts(req, res, url); return true; }

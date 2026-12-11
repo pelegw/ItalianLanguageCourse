@@ -34,4 +34,17 @@ function recordingId(settings, voice, text) {
   return crypto.createHash("sha256").update(["elevenlabs", voice, settings.model, settings.format, String(settings.speed), text].join("\n")).digest("hex");
 }
 
-module.exports = { tidy, slotOf, elevenSettings, recordingId, ELEVEN_DEFAULTS, ELEVEN_FORMAT };
+// What is sent to ElevenLabs for one (already tidied) text, by tools/record.js and by the server's live path
+// (src/eleven.js) alike: the address under the API's base and the JSON body. A word or two on its own can be taken for
+// English ("male", "base"): the model is told what came before (not spoken, not charged) and the text is sent with a
+// full stop, which keeps it Italian and ends it cleanly. Telling it what comes after as well left a stray sound at the
+// end of about one short recording in eight. The recording's id is always computed from the text as given, not as sent.
+const SHORT_HINT = "In italiano si dice così:";
+const isShort = (text) => text.split(" ").length <= 2;
+function elevenRequest(settings, voice, text) {
+  const sent = isShort(text) && !/[.!?…]$/.test(text) ? text + "." : text;
+  const body = Object.assign({ text: sent, model_id: settings.model, voice_settings: { speed: settings.speed } }, isShort(text) ? { previous_text: SHORT_HINT } : {});
+  return { path: `/v1/text-to-speech/${voice}?output_format=${settings.format}`, body };
+}
+
+module.exports = { tidy, slotOf, elevenSettings, recordingId, elevenRequest, isShort, SHORT_HINT, ELEVEN_DEFAULTS, ELEVEN_FORMAT };

@@ -1,6 +1,7 @@
 // Stand-ins for the outside services, used only by tests/stack.sh: a pretend Google (sign-in page, token
 // exchange, signing keys), a pretend Azure Speech (voice and speaking check), a pretend Claude API (the tutor) and a
-// pretend S3 bucket of ElevenLabs recordings (its own SigV4 check, written apart from server/src/s3.js).
+// pretend S3 bucket of ElevenLabs recordings (its own SigV4 check, written apart from server/src/s3.js) and a pretend
+// ElevenLabs text-to-speech API (the server's live path for sentences with no recording).
 // The test says who the "next" person is or how Azure or Claude should answer, then drives the app normally.
 const http = require("node:http"), crypto = require("node:crypto");
 const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -60,8 +61,41 @@ async function s3get(req, res, url) {
   res.writeHead(200, { "Content-Type": key.endsWith(".mp3") ? "audio/mpeg" : "application/octet-stream", "Content-Length": b.length, ETag: etag }); res.end(b);
 }
 
+// ---- ElevenLabs (POST /eleven/v1/text-to-speech/<voice>?output_format=...), for the server's live path ----
+// Checks the key header and the body shape tools/record.js sends (the course's voices, model and speed; a text of one
+// or two words sent with a full stop and the previous_text hint, a longer one without). Answers 40 silent frames (Azure
+// 20, a bucket recording 30) with a character-cost header. What the test wants next: { delayMs, status, detail
+// (e.g. "quota_exceeded"), cost (the header's value), noCost (no header) }; it holds until the next.
+let eleven = {}; const elevenSeen = [];
+const ELEVEN_MP3 = Buffer.concat(Array.from({ length: 40 }, () => frame));
+async function elevenTts(req, res, url) {
+  const text = (await raw(req)).toString("utf8"); let b = null; try { b = JSON.parse(text); } catch (e) { /* checked below */ }
+  const voice = decodeURIComponent(url.pathname.split("/").pop()), call = { voice, body: b, at: Date.now(), status: 0, why: "" };
+  elevenSeen.push(call);
+  const fail = (status, why, detail) => { call.status = status; call.why = why; json(res, status, { detail: detail || { status: "invalid_request", message: why } }); };
+  if (req.headers["xi-api-key"] !== "mock-eleven-key") return fail(401, "key", { status: "invalid_api_key", message: "Invalid API key" });
+  const words = b && typeof b.text === "string" ? b.text.split(" ").length : 0, short = words > 0 && words <= 2;
+  const why = !b ? "not JSON" : req.headers["content-type"] !== "application/json" ? "content type"
+    : url.searchParams.get("output_format") !== ID.ELEVEN_FORMAT ? "output_format"
+    : !Object.values(ELEVEN.voices).includes(voice) ? "voice " + voice
+    : b.model_id !== ELEVEN.model || !b.voice_settings || b.voice_settings.speed !== ELEVEN.speed ? "model or speed"
+    : Object.keys(b).some((k) => !["text", "model_id", "voice_settings", "previous_text"].includes(k)) || "next_text" in b ? "unexpected key"
+    : short && (b.previous_text !== ID.SHORT_HINT || !/[.!?…]$/.test(b.text)) ? "a short text needs previous_text and a full stop"
+    : !short && "previous_text" in b ? "previous_text on a longer text" : "";
+  if (why) return fail(400, why);
+  const c = eleven;
+  if (c.delayMs) { await new Promise((go) => setTimeout(go, c.delayMs)); if (res.destroyed) { call.why = "hung up"; return; } }
+  if (c.status) return fail(c.status, "asked", c.detail ? { status: c.detail, message: "the test asked for this" } : null);
+  call.status = 200;
+  res.writeHead(200, Object.assign({ "Content-Type": "audio/mpeg", "Content-Length": ELEVEN_MP3.length }, c.noCost ? {} : { "character-cost": String(c.cost != null ? c.cost : b.text.length) }));
+  res.end(ELEVEN_MP3);
+}
+
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://mock");
+  if (url.pathname === "/eleven/next") { eleven = JSON.parse((await raw(req)).toString() || "{}"); return json(res, 200, { ok: true }); }
+  if (url.pathname === "/eleven/seen") return json(res, 200, { calls: elevenSeen, bytes: ELEVEN_MP3.length });
+  if (url.pathname.startsWith("/eleven/v1/text-to-speech/") && req.method === "POST") return elevenTts(req, res, url);
   seen.push(req.method + " " + url.pathname);
   // test control: who signs in next, and what is wrong with their token (if anything)
   if (url.pathname === "/google/next") { next = JSON.parse((await body(req)) || "{}"); return json(res, 200, { ok: true }); }

@@ -141,12 +141,12 @@ sudo docker compose exec db psql -U italiano -d italiano -c "SELECT u.email, t.d
 ## 7. Recorded audio: ElevenLabs voices from a private S3 bucket
 
 The course's sentences can be recorded once with ElevenLabs (better voices than Azure's) and served by the server
-wherever a recording exists; Azure stays the voice for everything else, for tutor text and for the speaking check.
-The server never calls ElevenLabs: it reads the recordings from S3 with the instance role (no AWS keys in `.env`),
-keeps each one in the `media` volume after its first fetch, and falls back to Azure silently if S3 cannot be read.
+wherever a recording exists; Azure stays the voice for tutor text and for the speaking check. The server reads the
+recordings from S3 with the instance role (no AWS keys in `.env`), keeps each one in the `media` volume after its
+first fetch, and falls back to Azure silently if S3 cannot be read. With the ElevenLabs key on the server too (step 7),
+a course sentence with no recording yet is made with ElevenLabs the first time a learner asks for it.
 
-1. **Record** on your own computer (the ElevenLabs key goes in your local `.env` as `ELEVENLABS_API_KEY` and never
-   travels to the server):
+1. **Record** on your own computer (the ElevenLabs key goes in your local `.env` as `ELEVENLABS_API_KEY`):
 
        node tools/voice-list.js --level a1 | node tools/record.js --dry    # counts characters and credits
        node tools/voice-list.js --level a1 | node tools/record.js
@@ -189,6 +189,19 @@ keeps each one in the `media` volume after its first fetch, and falls back to Az
    `tools/deploy.sh` copies these lines from your local `.env` and adds any that a server `.env` lacks.
    Then `sudo docker compose up -d`; `sudo docker compose logs app | grep "recorded audio"` should say
    `recorded audio: N recordings listed in s3://BUCKET/elevenlabs/`.
+7. **Sentences not yet recorded** (optional): with `ELEVENLABS_API_KEY` in the server's `.env` (`tools/deploy.sh`
+   copies it from your local `.env` when the server's lacks it, without printing it), a course sentence with no
+   recording is made with ElevenLabs on its first request, in the same voice, model and speed and by the same request
+   as `tools/record.js`, and kept in the `media` volume under `live/` (with `live/manifest.jsonl`): only on the
+   server's disk, not in the bucket. Text the tutor wrote is never sent to ElevenLabs. Limits: `ELEVENLABS_MONTHLY_CREDITS`
+   (default 20000 per calendar month, counted from what ElevenLabs reports, or 0.4 a character), the learner's daily
+   allowance (`SPEECH_DAILY_CHARS`, shared with Azure), `ELEVENLABS_CONCURRENCY` (default 2 calls at once, a short
+   queue) and 8 seconds per sentence. Past any of them, or when ElevenLabs refuses or fails, the learner hears Azure
+   for that sentence (sent so the browser asks again later); after `quota_exceeded` or a refused key the server stops
+   calling ElevenLabs for an hour. `ELEVENLABS_LIVE=0` turns it off with the key kept. The start-up log has a line
+   `elevenlabs: live making on, N of 20000 credits used this month`, and `GET /api/speech/config` shows an admin the
+   same (`eleven`). Set a credit limit on the key in the ElevenLabs dashboard as well; its billing month need not be
+   the calendar month counted here.
 
 The recordings are ElevenLabs output, used under ElevenLabs' terms; they are not part of the repository and not
 under the course's Creative Commons licence.
@@ -201,6 +214,7 @@ under the course's Creative Commons licence.
 | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Azure portal > your Speech resource > Keys and Endpoint |
 | `ANTHROPIC_API_KEY` | Claude Console > Settings > API keys (section 6) |
 | `AUDIO_BUCKET` (`AUDIO_REGION`, `AUDIO_PREFIX`) | The S3 bucket holding the recordings (section 7) |
+| `ELEVENLABS_API_KEY` (`ELEVENLABS_MONTHLY_CREDITS`, `ELEVENLABS_CONCURRENCY`, `ELEVENLABS_LIVE`) | ElevenLabs > Developers > API keys (section 7) |
 | `PUBLIC_URL` | The https address set up in Cloudflare |
 | `INVITE_CODE_SHA512` | `node tools/invite-hash.js` |
 | `ADMIN_EMAILS` | Your own Google address(es) |

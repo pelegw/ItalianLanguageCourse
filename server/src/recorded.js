@@ -1,5 +1,6 @@
 /* Recorded course audio (ElevenLabs voices, made ahead of time by tools/record.js and uploaded to a private S3 bucket),
-   served in place of Azure's voice wherever a sentence has a recording. The server never calls ElevenLabs.
+   served in place of Azure's voice wherever a sentence has a recording. (Sentences with no recording may be made by
+   ElevenLabs on the server, src/eleven.js, when it has a key; this file never calls ElevenLabs.)
    - What exists is known from the bucket's manifest.jsonl (one line per recording, its id first), read at start and
      then at most every ten minutes when a sentence is asked for; the last good copy is kept on disk, so a restart
      with S3 out of reach still knows what was recorded.

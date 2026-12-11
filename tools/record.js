@@ -38,22 +38,18 @@ const place = (l) => {
   const id = ID.recordingId(SETTINGS, voice, text);
   return { id, text, slot, voice, file: path.join(OUT, id.slice(0, 2), id + ".mp3") };
 };
-// A word or two on its own can be taken for English ("male", "base"): the model is told what came before (not
-// spoken, not charged) and the text is sent with a full stop, which keeps it Italian and ends it cleanly. Telling it
-// what comes after as well left a stray sound at the end of about one short recording in eight.
-const short = (text) => text.split(" ").length <= 2;
-const around = (text) => (short(text) ? { previous_text: "In italiano si dice così:" } : {});
-const sent = (text) => (short(text) && !/[.!?…]$/.test(text) ? text + "." : text);
+// The request (and its rule for texts of one or two words) is shared with the server's live path: ID.elevenRequest.
 const sleep = (ms) => new Promise((go) => setTimeout(go, ms));
 
 async function one(at) {
   for (let attempt = 1; ; attempt++) {
     let r;
+    const ask = ID.elevenRequest(SETTINGS, at.voice, at.text);
     try {
-      r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${at.voice}?output_format=${FORMAT}`, {
+      r = await fetch("https://api.elevenlabs.io" + ask.path, {
         method: "POST", signal: AbortSignal.timeout(120000),
         headers: { "xi-api-key": KEY, "Content-Type": "application/json", "Accept": "audio/mpeg" },
-        body: JSON.stringify(Object.assign({ text: sent(at.text), model_id: MODEL, voice_settings: { speed: SPEED } }, around(at.text))),
+        body: JSON.stringify(ask.body),
       });
     } catch (e) { if (attempt <= 4) { await sleep(5000 * attempt); continue; } throw new Error("network: " + e.message); }
     if (r.status === 429 || r.status >= 500) { if (attempt <= 5) { await sleep(8000 * attempt); continue; } }

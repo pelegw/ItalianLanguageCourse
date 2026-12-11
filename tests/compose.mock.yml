@@ -1,4 +1,4 @@
-# Added to compose.yml by tests/stack.sh only: stand-ins for Google, Azure Speech, the Claude API and S3, and small limits.
+# Added to compose.yml by tests/stack.sh only: stand-ins for Google, Azure Speech, the Claude API, S3 and ElevenLabs, and small limits.
 services:
   mock:
     image: node:22-alpine
@@ -30,6 +30,10 @@ services:
       AWS_ACCESS_KEY_ID: AKIAMOCKEXAMPLE00001
       AWS_SECRET_ACCESS_KEY: mock/secret+key
       AWS_SESSION_TOKEN: mock-session-token
+      # ElevenLabs on the stand-in: off unless MOCK_ELEVEN_KEY is set (tests/stack.e2e.js restarts the app with it once).
+      ELEVENLABS_API_KEY: ${MOCK_ELEVEN_KEY-}
+      ELEVENLABS_BASE_URL: http://mock:9000/eleven
+      ELEVENLABS_MONTHLY_CREDITS: ${MOCK_ELEVEN_CREDITS-}
       SPEECH_DAILY_CHARS: "400"
       SPEECH_DAILY_SECONDS: "25"
       SPEECH_DOUBLE_CHECK: "1"
