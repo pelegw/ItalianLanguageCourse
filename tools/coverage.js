@@ -212,7 +212,7 @@ const missing = [], warn = [];
 const miss = (where, m) => missing.push(where + ": " + m);
 const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-const wc = (t) => String(t || "").trim().split(/\s+/).filter(Boolean).length;
+const wc = (t) => String(t || "").trim().split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length; // a lone dash is no word
 const pu = T.perUnit || {}, tot = T.totals || {};
 const between = (n, r) => !Array.isArray(r) || (n >= r[0] && n <= r[1]);
 const unitOf = (id) => mod.units.find((u) => u.id === id);

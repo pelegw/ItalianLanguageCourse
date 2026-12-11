@@ -59,7 +59,7 @@
     "dire": "a1-13 s2",
     "sapere": "a1-13 s2",
     "abitare": "a1-04 s2",
-    "aprire": "a1-07 s1",
+    "aprire": "a1-09 s1",
     "partire": "a1-13 s2",
     "sentire": "a1-10 s2"
    }
@@ -3334,42 +3334,49 @@
    "sections": [
     {
      "h": "Reflexive verbs: svegliarsi, alzarsi",
-     "tcols": "sii",
+     "tcols": "siii",
      "table": [
       [
        "io",
        "mi sveglio",
-       "mi alzo"
+       "mi alzo",
+       "apro"
       ],
       [
        "tu",
        "ti svegli",
-       "ti alzi"
+       "ti alzi",
+       "apri"
       ],
       [
        "lui / lei / Lei",
        "si sveglia",
-       "si alza"
+       "si alza",
+       "apre"
       ],
       [
        "noi",
        "ci svegliamo",
-       "ci alziamo"
+       "ci alziamo",
+       "apriamo"
       ],
       [
        "voi",
        "vi svegliate",
-       "vi alzate"
+       "vi alzate",
+       "aprite"
       ],
       [
        "loro",
        "si svegliano",
-       "si alzano"
+       "si alzano",
+       "aprono"
       ]
      ],
      "verb": [
       "svegliarsi",
-      "alzarsi"
+      "alzarsi",
+      "aprire"
      ],
      "pairs": null,
      "beyond": false
@@ -4475,7 +4482,7 @@
       [
        "ci vogliono (+ plural)",
        "it takes",
-       "Ci vogliono quaranta minuti."
+       "Ci vogliono trentotto minuti."
       ],
       [
        "Quanto tempo ci vuole?",
@@ -4571,7 +4578,7 @@
    "title": "La spesa della settimana",
    "part": 3,
    "qlang": "it",
-   "headwords": 62,
+   "headwords": 63,
    "fields": [
     {
      "name": "shops",
@@ -4647,7 +4654,7 @@
     },
     {
      "name": "supermarket and cooking",
-     "headwords": 15,
+     "headwords": 16,
      "kept": [
       "la carta"
      ],
@@ -4667,7 +4674,7 @@
       "la lista della spesa",
       "cuocere"
      ],
-     "toChoose": 14
+     "toChoose": 15
     }
    ],
    "sections": [

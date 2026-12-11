@@ -4,7 +4,8 @@ let bad = 0;
 const err = (m) => { bad++; console.log("  ✗ " + m); };
 const warn = (m) => console.log("  ! " + m); // reported, not a failure
 const FULL = process.argv.includes("--full");
-const wc = (t) => t.trim().split(/\s+/).length;
+// a word holds a letter or a digit (a lone dash between a signature and its text is no word)
+const wc = (t) => t.trim().split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
 // the same comparison as ITALIANO.norm in js/core.js: case, punctuation and spacing do not make two sentences different
 const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()\[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
 // Units that have had drills added since the course was first written (it had at most 22 per unit): only these must have

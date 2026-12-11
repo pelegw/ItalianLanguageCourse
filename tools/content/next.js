@@ -57,7 +57,7 @@ let E; // the environment from run.js: { argv, pos, opt, ROOT, REPO, readJson, w
 const read = (p) => fs.readFileSync(p, "utf8");
 const exists = (p) => fs.existsSync(p);
 const isS = L.isS, norm = L.norm, clone = L.clone;
-const wc = (t) => String(t || "").trim().split(/\s+/).filter(Boolean).length;
+const wc = (t) => String(t || "").trim().split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length; // a lone dash is no word
 const pad = (n, w = 2) => String(n).padStart(w, "0");
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const uniq = (a) => [...new Set(a)];
@@ -156,6 +156,12 @@ function castNames(S) {
   for (const l of Object.keys(S.old)) for (const u of S.old[l].units) for (const m of JSON.stringify(u).matchAll(/\p{L}+/gu)) if (/^\p{Ll}/u.test(m[0])) lower.add(m[0]);
   const out = new Set();
   for (const m of body.matchAll(/\p{Lu}[\p{L}]+/gu)) if (!lower.has(m[0].toLowerCase())) out.add(m[0]);
+  // the spare names of the cast sheet (cast.json): every identity's name and surname, the unused names and the free list are
+  // proper names in every unit (owner, 2026-12-11)
+  const cf = path.join(S.specs, "cast.json");
+  if (exists(cf)) { const c = readJ(cf), id = c.identities || {};
+    [].concat(Object.keys(id.names || {}), id.unused || [], c.free || [], Object.values(id.names || {}).map((e) => e && e.surname).filter(isS))
+      .forEach((n) => String(n).split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).forEach((w) => out.add(w))); }
   return out;
 }
 // The lower-case words of the course's own places as the README names them in bold (`Biblioteca comunale`, `Scuola di
@@ -486,6 +492,19 @@ function synthetic(S, Lg, id, extraLines, noSpec) {
       .concat(named.length ? [{ h: "(named in the specification)", body: named.map((w) => "**" + w + "**").join(" "), table: [], tcols: "", examples: [] }] : []),
     dialogue: { lines: (extraLines || []).map((t) => ["", t, ""]), questions: [] }, phrases: [], drills: [], roleplay: { starter: "" } };
 }
+// The fixed chunks and formulas the owner allowed in a unit (README section 7, and the unit specification's lines on fixed
+// formulas and chunks): their words are known words of that unit, mechanically ("al mese" in a1-08 makes `mese` known
+// there). A clause counts when it says chunk or formula and names the unit (or a range of units holding it).
+function chunkWords(S, id) {
+  const out = [], n = Number(id.slice(3)), lv = id.slice(0, 2);
+  const names = (cl) => new RegExp("\\b" + id + "\\b").test(cl) || [...cl.matchAll(new RegExp("\\b" + lv + "-(\\d\\d) to " + lv + "-(\\d\\d)\\b", "g"))].some((m) => n >= Number(m[1]) && n <= Number(m[2]));
+  const take = (cl) => { if (/\b(not|never|no longer)\b/i.test(cl.replace(/`[^`]*`/g, ""))) return; for (const m of cl.matchAll(/`([^`]+)`/g)) out.push(m[1]); };
+  const t = S.readme || "", a = t.search(/^## 7\./m), sec = a < 0 ? "" : t.slice(a);
+  sec.split("\n").forEach((line) => line.split(/;\s|\.\s+(?=[A-Z`(])/).forEach((cl) => { if (/\b(chunks?|formulas?)\b/i.test(cl) && names(cl)) take(cl); }));
+  let md = ""; try { md = S.md(id); } catch (e) { md = ""; }
+  md.split(/^## /m).filter((p) => /^Progression/.test(p)).forEach((p) => p.split("\n").forEach((line) => { if (/\bfixed (formulas?|chunks?)\b|\bchunks?\b/i.test(line)) line.split(/;\s/).forEach(take); }));
+  return uniq(out.flatMap((x) => L.tokens(norm(x))).filter((w) => /\p{L}/u.test(w)));
+}
 function allowOf(S, id) { const f = S.P("allow", id + ".json"); if (!exists(f)) return new Set(); const a = readJ(f); return new Set((a.words || []).map((w) => String(w).toLowerCase())); }
 function lexFor(S, Lg, id, opts) {
   opts = opts || {};
@@ -497,13 +516,13 @@ function lexFor(S, Lg, id, opts) {
   }
   const lex = L.lexicon({ [S.lv]: { units } }, id, { taught: TAUGHT_NEXT[S.lv] || {} });
   const rank = S.ids.indexOf(id), basi = new Set(basiKnown(S).filter((b) => S.ids.indexOf(b.from) >= 0 && S.ids.indexOf(b.from) <= rank).flatMap((b) => b.words));
-  const allow = allowOf(S, id), names = new Set([...S.names].map((n) => n.toLowerCase()).concat(placeWords(S, Lg)));
+  const allow = allowOf(S, id), chunks = new Set(chunkWords(S, id)), names = new Set([...S.names].map((n) => n.toLowerCase()).concat(placeWords(S, Lg)));
   // the speaker labels of the unit's own texts (Bibliotecario, Barista) are known for its practice items
   const su = opts.whole ? stagedUnit(S, id) : null;
   if (su) [].concat((su.dialogue || {}).lines || [], (su.pratica || {}).lines || []).forEach((l) => words0(l[0]).forEach((w) => names.add(w)));
   // a single letter is a letter of the alphabet (spelling a name: "W, A, L, K, E, R"; Le basi, L'alfabeto, from the first
   // unit); `example` is the domain every e-mail address of the course ends in, also when it is said aloud
-  const isKnown = (w) => w.length === 1 || w === "example" || FUNCTION.has(w) || basi.has(w) || allow.has(w) || names.has(w) || lex.isKnown(w);
+  const isKnown = (w) => w.length === 1 || w === "example" || FUNCTION.has(w) || basi.has(w) || allow.has(w) || chunks.has(w) || names.has(w) || lex.isKnown(w);
   return { known: lex.known, isKnown };
 }
 // the unknown words of a text: e-mail addresses and web addresses left out, names (a capital inside a sentence) skipped
@@ -810,6 +829,9 @@ function readItemsOf(key, v) {
   if (k === "fixtable") return [{ key, context: v.context, lines: v.rows.map((r) => (r.en ? { it: r.it, en: r.en } : { it: r.it, noEn: NO_EN + ": a table's Italian cells" })) }];
   // a finding the writer says is resolved: is the quoted text, given the unit as it stands, still the fault described?
   if (k === "fixresolved") return [{ key, context: v.context, shown: v.shown, still: true }];
+  // a task's English instructions (a role-play's scenario, a task's prompt): judged as a whole, `body`: right if it is
+  // clear English and asks only for what a learner of the level can say in Italian (no tense or form the level lacks)
+  if (k === "fixtask") return [{ key, context: v.context + ". Judge it as `body`: `right` if it is clear, natural English and asks only for what a learner at this level can say in Italian (no conditional, no tense the level has not taught), and agrees with the rest of the task; `wrong` otherwise", body: v.body, shown: v.shown }];
   return [];
 }
 // planted items for readers: a sentence of today's course with the English of another (must be "not faithful"), and
@@ -942,7 +964,8 @@ function withPending(A, P) {
 // wanted: key -> entry, without those whose slot is filled since or whose fix is through the gate and not read yet.
 // A held text stays wanted beside an accepted one that uses words the unit does not know (or breaks a gate rule) when the
 // held one does not: it is the replacement, asked as English only, not as new candidates.
-const textFaults = (lex, kind, v) => openWords(lex, kind, v).length + (kind === "dialogue" || kind === "pratica" ? phoneLines(v).length : 0);
+// a telephone number said aloud in a transaction line stays in words (owner, 2026-12-11): only a dialogue line is held to digits
+const textFaults = (lex, kind, v) => openWords(lex, kind, v).length + (kind === "dialogue" ? phoneLines(v).length : 0);
 function heldOf(S, id, st, A, P) {
   const out = {}, K = countsOf(S, id);
   let lex = null; const faults = (kind, v) => textFaults(lex = lex || textLex(S, ledgerOf(S), id), kind, v);
@@ -971,7 +994,7 @@ function secondOf(S, Lg, id, st, pending) {
   // again with those words quoted, unless a new version is through the gate and not read yet
   const Acc = st.accepted, lex = textLex(S, Lg, id), open = (kind, v, pend) => (v && !pend ? openWords(lex, kind, v, Acc.pratica) : []);
   const or = (o, kind, v, pend) => {
-    const un = open(kind, v, pend), ph = v && !pend && (kind === "dialogue" || kind === "pratica") ? phoneLines(v) : [];
+    const un = open(kind, v, pend), ph = v && !pend && kind === "dialogue" ? phoneLines(v) : [];
     return un.length || ph.length ? Object.assign(o, un.length ? { unknown: un } : {}, ph.length ? { reason: ph.map((j) => "line " + j + ": " + PHONE_RULE).join("; ") } : {}) : null;
   };
   // a text held for its English (H keeps one beside an accepted text only when it replaces it: heldOf) is not asked again
@@ -1331,7 +1354,6 @@ function coreImport(S, id) {
     if (roles && p.learner !== roles.learner) bad.push("learner must be " + roles.learner);
     if (!Array.isArray(p.lines) || p.lines.length < KC.plines[0] || p.lines.length > KC.plines[1]) bad.push(KC.plines.join("-") + " lines");
     if (!Array.isArray(p.phrases) || p.phrases.length < KC.useful[0] || p.phrases.length > KC.useful[1]) bad.push(KC.useful.join("-") + " useful phrases");
-    phoneLines(p).forEach((j) => bad.push("line " + j + ": " + PHONE_RULE));
     if (bad.length) return drop(key, bad.join("; "));
     const w = textCheck(key, p.lines.flatMap((l) => L.sentencesOf(l[1])).concat(p.phrases.map((y) => y[1])), [p.title], formulaOf(lex, p)); if (w) return drop(key, w);
     pieces[key] = { title: p.title, setting: p.setting, cast: p.cast, learner: p.learner, lines: p.lines, phrases: p.phrases };
@@ -2430,4 +2452,4 @@ module.exports = function next(env) {
 module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

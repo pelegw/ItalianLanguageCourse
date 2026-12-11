@@ -501,3 +501,16 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   unit's, and a telephone number used twice; the exam packet lists the units' topics. The piece a replacement replaces
   is not "the course" for the repeat check. (20) The owner's rulings on single items (`OWNER` in fix.js, by unit and
   item key) close an item or send it to the writer with the ruling.
+- **Rules of the fourth 2026-12-11 pass.** (21) A `resolved` verdict is kept by every build and holds per quote while
+  the pieces holding the quote are what the readers saw (`resolved.at`); a change of one of them brings the quote back. A
+  writer may resolve some quotes of an item (`"quotes": [...]`) beside the item's other changes. (22) prepare finds every
+  quoted text of an open item over the whole unit and makes each piece holding one an item piece, and a group's pieces are
+  the union of its aliases'; an owner's ruling may add pieces by path (`paths`, once). (23) An item whose quoted texts are
+  all gone is done (a piece still as found is no reason on its own, unless an addition's context quote is still there).
+  (24) A role-play's scenario and role and a task's prompt are English pieces (`scenario`, `prompt`): no Italian word
+  check; readers judge them whole (`fixtask`). (25) A telephone number counts once per exam piece. (26) The spare names of
+  cast.json (identities, unused, free) are known proper names in every unit, and the chunks and formulas the owner allows
+  (specs README section 7, a unit specification's progression) are known words of their unit. (27) A wrong option that
+  makes a short course sentence refuses a drill only when the drill has no context sentence of three or more words and no
+  hint in its English. (28) The pieces one answer replaces are not "already in this unit" for its other changes (a line
+  moved within a text). (29) A telephone number said in a transaction line may stay in words.

@@ -526,10 +526,14 @@ function gate(batch, ctx, round) {
       if (!why.length) {
         const right = fill(it.q, it.a);
         dup(right, "the completed sentence"); unknown(right); if (!ctx.replacing) reasons(it.options, it.options.indexOf(it.a));
-        // a wrong option that makes a sentence the course says somewhere is proved right
+        // a wrong option that makes a sentence the course says somewhere is proved right. The gap's own sentence counts only
+        // when the drill gives no context that decides the answer: no sentence of three words or more beside it (a greeting
+        // such as "Ciao!" decides nothing), no hint in the English (a short formula such as "E tu?" or "Anche a me." is said
+        // in the course, and the context makes it wrong here)
         const gapSentence = sentencesOf(it.q).find((s) => s.includes("___"));
+        const context = sentencesOf(it.q).filter((s) => !s.includes("___") && (s.match(/\p{L}+/gu) || []).length >= 3).length > 0 || /\((?:in)?formal\)|\(plural\)/.test(String(it.en || ""));
         it.options.filter((o) => o !== it.a).forEach((o) => {
-          for (const s of [fill(it.q, o), gapSentence ? fill(gapSentence, o) : null]) if (s && all.has(norm(s))) { drop("the wrong option " + JSON.stringify(o) + " makes a sentence the course uses (" + all.get(norm(s)) + "): " + s); break; }
+          for (const s of [fill(it.q, o), gapSentence && !context ? fill(gapSentence, o) : null]) if (s && all.has(norm(s))) { drop("the wrong option " + JSON.stringify(o) + " makes a sentence the course uses (" + all.get(norm(s)) + "): " + s); break; }
         });
         sig = norm(right);
         if (!why.length && !ctx.replacing) nearCheck(right, drop, it);

@@ -709,13 +709,22 @@ ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].phrases[1][0] === 
   ok(SI.slice(0, 2).every((x) => X1[x.text] && X1[x.text].lines), "and that text is one the solvers can be shown"); }
 ok(N.stageProblems(staged).length === 0, "the staged level is valid after the fix rounds: " + N.stageProblems(staged).join("; "));
 must(run("fix", "merge", "a1-01"), "fix merge again (nothing new)");
+// a `resolved` verdict survives a build (fourth pass, 1: build kept only status and history)
+{ const W = WL(), y = W.items.find((x) => x.id === iPh); y.resolved = { round: 9, why: "x", quotes: ["Il gatto è in giardino."], at: { "Il gatto è in giardino.": [] } }; put(F("fix/a1-01.work.json"), W);
+  must(run("fix", "build", "--units", "a1-01"), "fix build again");
+  ok(JSON.stringify((WL().items.find((x) => x.id === iPh) || {}).resolved || null) === JSON.stringify(y.resolved), "fix build keeps an item's resolved verdict: " + JSON.stringify(WL().items.find((x) => x.id === iPh)));
+  const W2 = WL(); delete W2.items.find((x) => x.id === iPh).resolved; put(F("fix/a1-01.work.json"), W2); }
 // A1 at import: a change lands only on the piece its finding named (its old value and the text it quotes), never on
 // whatever is at that index now
 must(run("fix", "prepare", "a1-01", "--round", "3"), "fix prepare a1-01, round 3");
-{ const W = WL(); W.items.find((x) => x.id === iPh).targets[0].old = ["Un'altra frase.", "Another sentence."]; put(F("fix/a1-01.work.json"), W); }
-put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto dorme in casa.", "The cat sleeps in the house."] }] });
-run("fix", "import", "a1-01", "--round", "3");
-ok(J(F("log/fix-a1-01.r3.json")).some((d) => /is not the one the finding names/.test(d.why.join())), "import refuses a change whose piece is not the one the finding named: " + JSON.stringify(J(F("log/fix-a1-01.r3.json"))).slice(0, 400));
+{ const W = WL(), y = W.items.find((x) => x.id === iPh); y.targets[0].old = ["Un'altra frase.", "Another sentence."]; y.finding.forEach((f) => { if (f.quote) f.quote = "Questa frase non c'è più."; }); put(F("fix/a1-01.work.json"), W); }
+put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto dorme in casa.", "The cat sleeps in the house."] },
+  { id: iPh, action: "resolved", quotes: ["Il gatto è in giardino."], why: "the other piece is right as it stands" }] });
+{ const r3 = run("fix", "import", "a1-01", "--round", "3"), lg3 = J(F("log/fix-a1-01.r3.json"));
+  ok(lg3.some((d) => /is not the one the finding names/.test(d.why.join())), "import refuses a change whose piece is not the one the finding named: " + JSON.stringify(lg3).slice(0, 400));
+  // a1-11.w22 r10: a resolved claim with none of the item's quotes left, beside the item's own changes, is set aside and
+  // does not refuse those changes
+  ok(!lg3.some((d) => d.change.action === "resolved") && !lg3.some((d) => /nothing to resolve/.test(d.why.join())) && /set aside .*resolved/.test(r3.out), "a resolved with nothing left to resolve beside the item's other changes is set aside, not a refusal: " + JSON.stringify(lg3).slice(0, 400)); }
 // the cast check: candidates with the rule that fired, on the real staged level and cast sheet
 { const C = require(path.join(REPO, "tools/content/cast.js")), cf = path.join(REPO, "tools/content/specs/a1/cast.json"), sf = path.join(REPO, "content/next/a1.js");
   if (fs.existsSync(cf) && fs.existsSync(sf)) { const l = C.castCheck(L.loadFile(sf), C.loadCast(cf)); ok(Array.isArray(l) && l.every((c) => c.unit && c.path && c.rule && c.detail), "the cast check lists candidates with unit, path, rule and detail"); }
@@ -822,6 +831,64 @@ ok(J(F("log/fix-a1-01.r3.json")).some((d) => /is not the one the finding names/.
   const ut = [{ at: "a1-06 writing", prompt: "Describe one relative or friend: who they are, what they look like.", model: "La mia amica si chiama Chiara. È molto allegra e gentile." }];
   ok(N._internals.examRepeat({ prompt: "Talk about a good friend.", model: "Il mio amico si chiama Luca. È bassa e mora, ed è molto allegra e gentile." }, ut) && !N._internals.examRepeat({ prompt: "Talk about your town.", model: "La mia città è piccola e bella." }, ut), "an exam task on a unit's topic with a near model sentence is a repeat");
 }
+
+/* ---------------------------------------------------------------- tool repairs of the fourth fix pass (2026-12-11) */
+{ const FX = require(path.join(REPO, "tools/content/fix.js"))._internals;
+  // 1. a `resolved` quote stays resolved while the pieces holding it are what they were; a change of one brings it back
+  const uR = { drills: [], phrases: [["Il gatto è in giardino oggi.", "x"], ["Ciao, il cane è qui.", "y"]], realia: [{ type: "notice", title: "Classe A1 - Aula 3", lines: ["Lezione"], tf: [["La classe A1 è nell'aula 3.", true, "x", "Classe A1 - Aula 3"]] }] };
+  const itR = { id: "a1-01.w04", kind: "replace", finding: [{ kind: "spec", quote: "Il gatto è in giardino oggi.", problem: "x" }], targets: [{ path: "phrases[0]", kind: "phrase", old: ["Il gatto è in giardino oggi.", "x"] }], history: [] };
+  itR.resolved = FX.resolvedRecord(uR, ["Il gatto è in giardino oggi."]);
+  ok(FX.resolvedHolds(uR, itR, "Il gatto è in giardino oggi.") && !FX.remainsOf(uR, itR, { list: [] }).length, "a resolved quote holds while its piece is unchanged, and the item is done: " + JSON.stringify(FX.remainsOf(uR, itR, { list: [] })));
+  const uR2 = JSON.parse(JSON.stringify(uR)); uR2.phrases[0][1] = "changed";
+  ok(!FX.resolvedHolds(uR2, itR, "Il gatto è in giardino oggi.") && FX.remainsOf(uR2, itR, { list: [] }).length === 1, "the piece holding a resolved quote changed: the quote counts again");
+  // 5. per quote: only the quotes resolved are left out
+  const itQ = { id: "a1-02.w06", kind: "replace", finding: [{ kind: "spec", quote: "Il gatto è in giardino oggi. / Ciao, il cane è qui.", problem: "x" }], targets: [], history: [], resolved: FX.resolvedRecord(uR, ["Ciao, il cane è qui."]) };
+  ok(JSON.stringify(FX.quotePieces(uR, itQ)) === JSON.stringify([{ path: "phrases[0]", q: "Il gatto è in giardino oggi." }]), "a quote resolved alone leaves the item's other quote: " + JSON.stringify(FX.quotePieces(uR, itQ)));
+  // 2. every piece holding a quoted text is one of the item's pieces, wherever it is
+  const itP = { finding: [{ quote: "Classe A1 - Aula 3", problem: "x" }] };
+  ok(JSON.stringify(FX.quotePieces(uR, itP).map((x) => x.path)) === JSON.stringify(["realia[0]", "realia[0].tf[0]"]), "a quote is found over the whole unit: " + JSON.stringify(FX.quotePieces(uR, itP)));
+  // 4. an item whose quotes are all gone is done, though a piece it names is still as found; a quote that is context for an
+  // addition still there keeps the piece to change
+  const uA = { grammar: [{ h: "x", body: "Prendere gives prendo, prendi, prende today.", examples: [] }] };
+  const itA = { id: "w23", kind: "replace", finding: [{ kind: "unresolved", quote: "Dormire gives dormo, dormi, dorme today.", problem: "x", fix: "Add a sentence" }], targets: [{ path: "grammar[0].body", kind: "gbody", old: uA.grammar[0].body }], history: [] };
+  ok(!FX.remainsOf(uA, itA, { list: [] }).length, "all quotes gone: done, whatever piece is still as found");
+  itA.finding[0].quote = "Prendere gives prendo, prendi, prende today.";
+  ok(/still as the finding found it/.test(FX.remainsOf(uA, itA, { list: [] }).join()), "an addition's context quote still there with its piece unchanged: not done");
+  // 3. English instructions are pieces of their own (no Italian word check)
+  ok(FX.piecePath("roleplay.scenario") === "roleplay.scenario" && FX.kindOf("roleplay.scenario") === "scenario" && FX.piecePath("writing2.prompt") === "writing2.prompt" && FX.kindOf("writing2.prompt") === "prompt" && FX.piecePath("roleplay.starter") === "roleplay.starter", "a role-play's scenario and a task's prompt are English pieces");
+  // 6. a phone number shown in a form's source and its field is one use
+  const units6 = [{ id: "a1-05", pratica: { lines: [["Emma", "Il mio numero è 333 555 0147."]] } }];
+  ok(!FX.phoneClashes(units6, { forms: [{ source: "Il mio numero è 348 555 0191.", fields: [["Telefono", "348 555 0191"]] }] }).length && FX.phoneClashes(units6, { forms: [{ source: "333 555 0147" }] }).length === 1, "a number in a form's source and field counts once; a unit's number is a clash");
+  // 10. a line moved within a text in one answer is no repeat of the copy it replaces
+  const u10 = { vocab: [], grammar: [], phrases: [], drills: [], pratica: { lines: [["B", "Grazie. Ecco il passaporto e la Sua tessera.", "x"], ["E", "Sì, ecco il passaporto.", "y"], ["B", "Prego, arrivederci.", "z"]] } };
+  const h10 = FX.hereSentences(u10, "pratica.lines[1]", new Set(["pratica.lines[0]", "pratica.lines[1]"]), N._internals.sentencesOfUnit), h10b = FX.hereSentences(u10, "pratica.lines[1]", new Set(), N._internals.sentencesOfUnit);
+  ok(!h10.has(L.norm("Ecco il passaporto e la Sua tessera.")) && h10b.has(L.norm("Ecco il passaporto e la Sua tessera.")), "the pieces replaced in the same answer are not 'already in this unit'");
+  // rulings: aprire's present is a1-09's; owner items close or carry paths
+  const yA = { key: "present:aprire", status: "open", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-07", yA, {});
+  const yD = { key: "read:part6:a1-20:2", status: "open", finding: [{ problem: "p" }], targets: [{ path: "writing2.model", old: "x" }], history: [] }; FX.ownerRule("a1-20", yD, { writing2: { prompt: "p", model: "m" } });
+  ok(yA.status === "closed" && yD.targets.map((t) => t.path).join() === "writing2.model,writing2.prompt" && yD.ownerPaths, "the owner's rulings: a1-07's aprire item closed; a ruling's paths join the item's pieces once: " + JSON.stringify([yA.status, yD.targets]));
+  ok(FX.OWNER_ITEMS["a1-17"] && FX.OWNER_ITEMS["a1-13"][0].also.length, "new owner items with their quotes");
+  // a quoted line ["Speaker", "Italian"]: the speaker's name is no quoted text
+  ok(JSON.stringify(FX.quoteFrags({ quote: JSON.stringify(["Bibliotecario", "Grazie. Ecco il passaporto e la Sua tessera."]) })) === JSON.stringify(["Grazie. Ecco il passaporto e la Sua tessera."]), "a speaker's name in a quoted line is not a quoted text");
+  // a line moved up in the same answer as the drop of its old place is in the file
+  const uM = { pratica: { lines: [["B", "Grazie. Ecco la Sua tessera.", "x"], ["E", "Grazie, arrivederci!", "y"]] } }, itM = { id: "m1", history: [{ round: 3, result: "accepted" }] };
+  const ctxM = { list: [{ id: "m1", round: 3, seq: 0, action: "replace", path: "pratica.lines[0]", kind: "line", new: ["B", "Grazie. Ecco la Sua tessera.", "x"] }, { id: "m1", round: 3, seq: 1, action: "drop", path: "pratica.lines[2]", kind: "line", old: ["B", "Grazie. Ecco la Sua tessera.", "x"] }] };
+  ok(!FX.missingChanges(uM, itM, ctxM).length, "a drop whose line moved within the same answer is not 'still there': " + JSON.stringify(FX.missingChanges(uM, itM, ctxM)));
+  // a bare bracket after a named list takes its name: "drills[51] (and [47]-[50])"
+  ok(FX.parseWhere("drills[51] (and [47]-[50])").join() === "drills[51],drills[47],drills[48],drills[49],drills[50]", "a bare bracket range after a named list: " + FX.parseWhere("drills[51] (and [47]-[50])"));
+  // an item on the spare names' identities (its own finding, or a grouped one's)
+  ok(FX.spareItem({ id: "a", key: "read:x", finding: [{ kind: "consistency" }] }, { items: [{ groupedInto: "a", finding: [{ kind: "cast (identity)" }] }] }) && !FX.spareItem({ id: "b", key: "read:y", finding: [{ kind: "italian" }] }, { items: [] }), "an item is on the spare names when it or a grouped item has an identity finding"); }
+// a word holds a letter or a digit: a dash between a signature and its text is no word (validate.js and the tools agree)
+{ const t = "Chiara, Roma - Un albergo bello. Roberto, Germania - Una camera piccola.";
+  ok(require(path.join(REPO, "tools/content/fix.js"))._internals.wc(t) === 10, "a lone dash is no word"); }
+// 7, 8. the spare names of cast.json are proper names everywhere; the chunks the owner allows are known in their unit
+{ const cdir = fs.mkdtempSync(path.join(os.tmpdir(), "cast-")); put(path.join(cdir, "cast.json"), { free: ["Paola"], identities: { names: { Lorenzo: { surname: "Neri" } }, unused: ["Matteo", "Valentina"] } });
+  const S7 = { readme: "## 2. x\n\nPaola.\n\n## 4. y\n\n## 7. Decisions\n\n- Allowed: `al mese` is a fixed chunk of a1-08 (prices per month); `cuocere` is a headword of a1-14.\n- Preposition + article in a1-01 to a1-05: the forms (`al bar`) are fixed chunks there.\n- `zzz` is not a chunk of a1-08.\n", old: {}, specs: cdir,
+    md: (id) => (id === "a1-12" ? "## Progression\n\n- Fixed formulas and chunks: `Senta, scusi` and `al semaforo`.\n" : "## Progression\n\n- nothing.\n") };
+  const nm = N._internals.castNames(S7), cw = (id) => N._internals.chunkWords(S7, id);
+  ok(["Matteo", "Valentina", "Lorenzo", "Neri", "Paola"].every((n) => nm.has(n)), "cast.json's spare names (identities, unused, free) are known proper names: " + [...nm].join(","));
+  ok(cw("a1-08").includes("mese") && !cw("a1-08").includes("cuocere") && !cw("a1-08").includes("zzz") && cw("a1-03").includes("bar") && !cw("a1-07").includes("bar") && cw("a1-12").includes("semaforo"), "the owner's chunks are known words of their unit only: " + JSON.stringify([cw("a1-08"), cw("a1-03"), cw("a1-12")]));
+  fs.rmSync(cdir, { recursive: true, force: true }); }
 
 /* ---------------------------------------------------------------- isolation */
 refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");

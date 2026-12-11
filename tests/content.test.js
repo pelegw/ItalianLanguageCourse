@@ -173,6 +173,11 @@ const copyCourse = (dir) => copyFrom(FIX, dir);
   const others = new Map([[L.norm('Vorrei un cappuccino con zucchero.'), 'a1-02.r1.d03'], ['dq:' + L.norm('What does Emma order first in the bar?'), 'a1-03.r1.dq04, rejected by the solvers']]);
   const r2 = L.gate({ unit: 'a1-03', drills: [D({})], dialogueQuestions: [Q({ q: 'What does Emma order first in the bar?', evidence: u.dialogue.lines[1][1].slice(0, 20) })] }, Object.assign({}, ctx, { others }), 2);
   ok(r2.passed.length === 0 && r2.dropped.every((d) => /already in another batch or round/.test(d.why.join())), 'gate: items of another batch or round are dropped: ' + JSON.stringify(r2.dropped.map((d) => d.why)));
+  // a short course sentence made by a wrong option refuses a drill only without context (a sentence of three words or more
+  // beside the gap's own, or a hint in the English): fourth fix pass, 2026-12-11
+  const rCx = L.gate({ unit: 'a1-03', drills: [D({ q: 'Io sono di Roma e tu? Mi ___ Anna, piacere.', a: 'chiami', options: ['chiami', 'chiamo', 'chiama'], en: 'x', why: { chiamo: 'x', chiama: 'x' } }),
+    D({ q: 'Buongiorno. Mi ___ Anna, piacere.', a: 'chiami', options: ['chiami', 'chiamo', 'chiama'], en: 'My name is Anna, nice to meet you (formal)', why: { chiamo: 'x', chiama: 'x' } })] }, ctx, 3);
+  ok(rCx.dropped.every((d) => !/makes a sentence the course uses/.test(d.why.join())), 'gate: with context, a wrong option that makes a short course sentence does not refuse the drill: ' + JSON.stringify(rCx.dropped.map((d) => d.why)));
   for (const [name, b] of [['another unit', { unit: 'a1-04' }], ['an unknown list', { unit: 'a1-03', drill: [] }], ['a list that is not a list', { unit: 'a1-03', phrases: {} }]]) {
     let threw = false; try { L.gate(b, ctx, 1); } catch (e) { threw = e instanceof L.Stop; } ok(threw, 'gate: a malformed batch (' + name + ') must be refused');
   }
