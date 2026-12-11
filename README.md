@@ -43,6 +43,7 @@ There the app uses the browser voice, self-rating and progress saved in the brow
 | Cloudflare, plus a domain name | DNS, TLS and protection in front of the server | Yes, to go live |
 | Azure AI Speech | Italian male and female neural voices, speech-to-text and pronunciation scoring | For the course voice and the speaking check |
 | Anthropic API (Claude Console) | The tutor: conversation, corrections, written stories | For the tutor |
+| ElevenLabs and AWS S3 | Recorded course audio in better voices (made once on your computer, read by the server from a private bucket) | Optional; Azure covers the rest |
 
 Step-by-step console instructions for each service are in `SETUP-CLOUD.md`.
 
@@ -57,4 +58,5 @@ with daily and monthly dollar limits; models default to Claude Sonnet 5.5.
 ## Licence
 
 Free for non-commercial use. Code: PolyForm Noncommercial 1.0.0 (`LICENSE`). Course content in
-`content/`: CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`). Commercial use needs written permission.
+`content/`: CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`). Commercial use needs written permission. The recorded ElevenLabs audio is not in the
+repository and not under that licence (ElevenLabs output, under their terms).

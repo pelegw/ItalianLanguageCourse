@@ -693,7 +693,10 @@
     useRemote() { return !!(Speech.remote && Speech.remote.voice) && Speech.voiceMode() !== "device"; },
     // The course server's voices: one stored recording per sentence, played in order. Speed is set on playback,
     // so the server keeps a single copy of each sentence. Text the tutor wrote (opts.tutor) goes in a request body
-    // instead of the address, and the server makes it without keeping it (POST speech/say).
+    // instead of the address, and the server makes it without keeping it (POST speech/say). remote.recorded names the
+    // server's list of ElevenLabs recordings (it goes in the address, so a copy this browser kept from before a
+    // recording existed is not reused); remote.synth false means only recorded sentences can be had, so a line
+    // without one is read by the device and the next line tries the server again.
     async sayRemote(lines, rate, opts) {
       const mine = ++Speech.turn, a = Speech.audio || (Speech.audio = new Audio());
       if (Speech.settle) Speech.settle(null);
@@ -704,7 +707,7 @@
           if (mine !== Speech.turn) { if (src) URL.revokeObjectURL(src); return false; }
           if (Speech.blob) URL.revokeObjectURL(Speech.blob);
           Speech.blob = src; a.src = src || "";
-        } else a.src = backend + "speech/tts?" + new URLSearchParams({ t: l.text, g: l.g, alt: l.alt ? "1" : "0" });
+        } else a.src = backend + "speech/tts?" + new URLSearchParams(Object.assign({ t: l.text, g: l.g, alt: l.alt ? "1" : "0" }, Speech.remote && Speech.remote.recorded ? { r: Speech.remote.recorded } : {}));
         a.defaultPlaybackRate = rate; a.playbackRate = rate;
         opts.onLine && opts.onLine(i);
         const how = await new Promise((res) => {
@@ -714,6 +717,11 @@
         });
         Speech.settle = null;
         if (how === null || mine !== Speech.turn) return false; // stopped, or something else started speaking
+        if (!how && Speech.remote && Speech.remote.synth === false && window.speechSynthesis) { // not recorded: this line only
+          const said = await Speech.device([l], rate, { onLine: () => {} });
+          if (mine !== Speech.turn) return false;
+          if (said) continue;
+        }
         if (!how) { // could not get or play it: let the device read the rest
           if (!window.speechSynthesis) return false;
           if (!Speech.warned) { Speech.warned = true; toast(I.t("The course voice is not available right now. Using your device's Italian voice for now.")); }

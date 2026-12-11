@@ -1,5 +1,6 @@
 // Stand-ins for the outside services, used only by tests/stack.sh: a pretend Google (sign-in page, token
-// exchange, signing keys), a pretend Azure Speech (voice and speaking check) and a pretend Claude API (the tutor).
+// exchange, signing keys), a pretend Azure Speech (voice and speaking check), a pretend Claude API (the tutor) and a
+// pretend S3 bucket of ElevenLabs recordings (its own SigV4 check, written apart from server/src/s3.js).
 // The test says who the "next" person is or how Azure or Claude should answer, then drives the app normally.
 const http = require("node:http"), crypto = require("node:crypto");
 const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -14,6 +15,50 @@ const frame = Buffer.alloc(417); frame.set([0xff, 0xfb, 0x90, 0x64]);
 const SILENT_MP3 = Buffer.concat(Array.from({ length: 20 }, () => frame));
 const body = (req) => new Promise((ok) => { let s = ""; req.on("data", (c) => { s += c; }); req.on("end", () => ok(s)); });
 const json = (res, code, obj) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); };
+
+// ---- the S3 bucket "mock-audio" (path-style: /s3/mock-audio/<key>) ----
+// The recordings it holds, named by the course's one id rule (server/src/voice-id.js, mounted beside this file) with
+// the default voices. A recording is 30 silent frames, so it is told apart from Azure's 20 by its length.
+const ID = require("./voice-id.js"), ELEVEN = ID.elevenSettings(() => "");
+const RECORDED_MP3 = Buffer.concat(Array.from({ length: 30 }, () => frame));
+const recIdOf = (t, g, alt) => ID.recordingId(ELEVEN, ELEVEN.voices[ID.slotOf(g, alt)], ID.tidy(t));
+const RECORDED = [ // [text, g, alt, in the bucket]
+  ["Registrazione di prova numero uno.", "f", false, true], ["Registrazione di prova numero due.", "m", true, true],
+  ["Registrazione di prova numero tre.", "f", false, true], ["Registrazione di prova numero quattro.", "m", false, true],
+  ["Registrazione che manca nel secchio.", "f", false, false], // listed in the manifest, but the object is not there
+];
+const objects = new Map();
+for (const [t, g, alt, there] of RECORDED) if (there) { const id = recIdOf(t, g, alt); objects.set("elevenlabs/" + id.slice(0, 2) + "/" + id + ".mp3", RECORDED_MP3); }
+objects.set("elevenlabs/manifest.jsonl", Buffer.from(RECORDED.map(([t, g, alt]) => JSON.stringify({ id: recIdOf(t, g, alt), slot: ID.slotOf(g, alt), text: t })).join("\n") + "\nnot json\n"));
+let s3 = {}; const s3seen = [];
+const S3_KEY = { id: "AKIAMOCKEXAMPLE00001", secret: "mock/secret+key", token: "mock-session-token", region: "eu-central-1" };
+const hmac = (k, d) => crypto.createHmac("sha256", k).update(d).digest();
+// The request's signature, checked the way S3 does: the canonical request rebuilt from what arrived.
+function s3signed(req, url) {
+  const m = /^AWS4-HMAC-SHA256 Credential=([^/]+)\/(\d{8})\/([^/]+)\/s3\/aws4_request, SignedHeaders=([a-z0-9;-]+), Signature=([0-9a-f]{64})$/.exec(req.headers.authorization || "");
+  if (!m || m[1] !== S3_KEY.id || m[3] !== S3_KEY.region) return "no or wrong credential scope";
+  const names = m[4].split(";"), date = req.headers["x-amz-date"] || "";
+  for (const h of ["host", "x-amz-date", "x-amz-content-sha256", "x-amz-security-token"]) if (!names.includes(h)) return h + " not signed";
+  if (req.headers["x-amz-security-token"] !== S3_KEY.token || !date.startsWith(m[2])) return "token or date";
+  const when = Date.parse(date.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, "$1-$2-$3T$4:$5:$6Z"));
+  if (!(Math.abs(Date.now() - when) < 15 * 60 * 1000)) return "x-amz-date too far from now";
+  if (req.headers["x-amz-content-sha256"] !== crypto.createHash("sha256").update("").digest("hex")) return "payload hash";
+  const canonical = [req.method, url.pathname, url.search.slice(1), names.map((n) => n + ":" + String(req.headers[n]).trim() + "\n").join(""), m[4], req.headers["x-amz-content-sha256"]].join("\n");
+  const toSign = ["AWS4-HMAC-SHA256", date, `${m[2]}/${m[3]}/s3/aws4_request`, crypto.createHash("sha256").update(canonical).digest("hex")].join("\n");
+  const key = hmac(hmac(hmac(hmac("AWS4" + S3_KEY.secret, m[2]), m[3]), "s3"), "aws4_request");
+  return crypto.createHmac("sha256", key).update(toSign).digest("hex") === m[5] ? "" : "signature does not match";
+}
+async function s3get(req, res, url) {
+  const key = decodeURIComponent(url.pathname.slice("/s3/mock-audio/".length)), why = s3signed(req, url);
+  s3seen.push({ key, signed: !why, why });
+  if (s3.fail === "drop") return req.socket.destroy();
+  if (s3.fail) return json(res, s3.fail, {});
+  if (why) { res.writeHead(403, { "Content-Type": "application/xml" }); return res.end("<Error><Code>SignatureDoesNotMatch</Code></Error>"); }
+  if (req.method !== "GET" || !objects.has(key)) { res.writeHead(404, { "Content-Type": "application/xml" }); return res.end("<Error><Code>NoSuchKey</Code></Error>"); }
+  const b = objects.get(key), etag = '"' + crypto.createHash("md5").update(b).digest("hex") + '"';
+  if (req.headers["if-none-match"] === etag) { res.writeHead(304, { ETag: etag }); return res.end(); }
+  res.writeHead(200, { "Content-Type": key.endsWith(".mp3") ? "audio/mpeg" : "application/octet-stream", "Content-Length": b.length, ETag: etag }); res.end(b);
+}
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://mock");
@@ -44,6 +89,10 @@ http.createServer(async (req, res) => {
   }
   if (url.pathname === "/google/jwks") return json(res, 200, { keys: [jwk] });
 
+  // ---- S3: test control (fail: an HTTP status or "drop"; {} to recover), what was asked, and the bucket ----
+  if (url.pathname === "/s3/next") { s3 = JSON.parse((await raw(req)).toString() || "{}"); return json(res, 200, { ok: true }); }
+  if (url.pathname === "/s3/seen") return json(res, 200, { seen: s3seen, recorded: RECORDED.map(([t, g, alt]) => ({ t, g, alt, id: recIdOf(t, g, alt) })), bytes: RECORDED_MP3.length });
+  if (url.pathname.startsWith("/s3/mock-audio/")) return s3get(req, res, url);
   // ---- Azure Speech ----
   if (url.pathname === "/azure/next") { azure = JSON.parse((await raw(req)).toString() || "{}"); return json(res, 200, { ok: true }); }
   if (url.pathname === "/azure/seen") return json(res, 200, heard);

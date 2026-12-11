@@ -11,5 +11,8 @@ permitted without written permission from the copyright holder.
 
 Full text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
+The recorded course audio (ElevenLabs voices, made by `tools/record.js` and served by the self-hosted copy) is
+not in this repository and not under this licence: it is ElevenLabs output, used under ElevenLabs' terms.
+
 Everything else in this repository (the application code, tools and tests) is under the
 PolyForm Noncommercial License 1.0.0 in `LICENSE`.

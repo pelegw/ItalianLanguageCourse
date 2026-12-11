@@ -67,6 +67,18 @@ services:
       SPEECH_DAILY_CHARS: ${SPEECH_DAILY_CHARS:-}
       SPEECH_DAILY_SECONDS: ${SPEECH_DAILY_SECONDS:-}
       SPEECH_DOUBLE_CHECK: ${SPEECH_DOUBLE_CHECK:-}
+      # Recorded audio (ElevenLabs voices) read from a private S3 bucket with the instance role; the ElevenLabs key
+      # is never passed: the server only serves recordings, it never makes them.
+      AUDIO_BUCKET: ${AUDIO_BUCKET:-}
+      AUDIO_PREFIX: ${AUDIO_PREFIX:-elevenlabs/}
+      AUDIO_REGION: ${AUDIO_REGION:-}
+      AUDIO_ENDPOINT: ${AUDIO_ENDPOINT:-}
+      ELEVENLABS_VOICE_M: ${ELEVENLABS_VOICE_M:-}
+      ELEVENLABS_VOICE_M2: ${ELEVENLABS_VOICE_M2:-}
+      ELEVENLABS_VOICE_F: ${ELEVENLABS_VOICE_F:-}
+      ELEVENLABS_VOICE_F2: ${ELEVENLABS_VOICE_F2:-}
+      ELEVENLABS_MODEL: ${ELEVENLABS_MODEL:-}
+      ELEVENLABS_SPEED: ${ELEVENLABS_SPEED:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       TUTOR_MODEL: ${TUTOR_MODEL:-}
       TUTOR_MODEL_QUICK: ${TUTOR_MODEL_QUICK:-}

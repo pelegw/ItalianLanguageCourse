@@ -49,7 +49,17 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   stack: Google sign-in, invite code (only its SHA-512 is kept), per-learner progress. `Account` in `js/core.js` is
   its client side and is inert on the artifact (nginx marks its page with `<meta name="italiano-backend">`).
   `server/src/speech.js` is the Azure Speech side (voice with an on-disk cache, speaking check, daily limits per
-  learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `server/src/events.js` records sign-in
+  learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `server/src/recorded.js` serves the
+  ElevenLabs recordings (made by `tools/record.js`, uploaded to a private S3 bucket, `AUDIO_BUCKET`) in place of Azure
+  wherever a sentence has one, for `tts` and `say` alike: it knows what exists from the bucket's `manifest.jsonl` (read
+  at start, then at most every ten minutes; last good copy kept in `MEDIA_DIR/recorded/`), fetches each recording once
+  into `MEDIA_DIR/recorded/<2 hex>/<id>.mp3`, costs nothing from the allowance, and on any failure answers null so the
+  learner gets Azure (logged once per kind per ten minutes; that Azure copy is sent `no-cache`). `server/src/s3.js` is
+  its S3 reader (SigV4 by hand, keys from the instance role through IMDSv2, which needs metadata hop limit 2 in
+  Docker, or from `AWS_*` in the environment; `AUDIO_ENDPOINT` only for the tests' stand-in); `server/src/voice-id.js`
+  is the one recording id rule, shared with `tools/record.js`. `speech/config` gives `synth` (Azure on) and `recorded`
+  (a tag of the list, put in audio addresses as `r`); with recordings and no Azure key, `voice` is true and the browser
+  reads an unrecorded line with the device's voice, then goes back to the server for the next. `server/src/events.js` records sign-in
   attempts (table `signin_events`, 30 days, a coarse device label, never an address, raw user-agent or token) for
   `GET /api/admin/access`, which feeds `#access`; recording never blocks a sign-in. `SETUP-CLOUD.md` lists the outside
   services. `server/src/tutor.js` is the tutor's proxy to the Claude API (`@anthropic-ai/sdk`, the server's one
@@ -187,7 +197,13 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   can save old-level progress under the new number until Refresh reloads it (at its next move); not tried by hand. A1's
   switch (epoch 2) is the first real use of the epoch and pack-carry tools; it has been tried only in the automated tests,
   not by hand on a device that holds old A1 progress.
-- The recorded course audio was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
+- The ElevenLabs recordings (all of A1, 5,187 files; not in git; ElevenLabs output under ElevenLabs' terms, not under
+  the course's Creative Commons licence) were checked by machine only: every tenth was transcribed back and compared;
+  one- and two-word items were sent with a preceding-context hint and a full stop. Nobody has listened to them all.
+  Serving them from S3 (`server/src/recorded.js`) was tried against the tests' stand-in only, not against real S3, an
+  instance role or the metadata hop limit. A dialogue whose lines are partly recorded switches between the ElevenLabs
+  and Azure voices line by line (with Azure off, between ElevenLabs and the device's voice).
+- The recorded course audio (Azure) was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
   transcribed back by Azure and compared (that is how the spoken "barra", "punto" and English table cells were found;
   `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.
 - The Russian and Hebrew packs were translated by Claude without native-speaker review (the pipeline's new items by one

@@ -6,11 +6,15 @@
      recording of identical course text is used when there is one.
    - POST /api/speech/assess[?ref=<expected sentence>]  body: WAV, 16 kHz mono 16-bit. Returns what was heard and,
      when a reference sentence is given, pronunciation scores per word.
+   With AUDIO_BUCKET set, a sentence recorded ahead of time in an ElevenLabs voice (src/recorded.js) is served in
+   place of Azure's by both tts and say; it costs nothing from the learner's allowance, and it plays even with no
+   Azure key (unrecorded sentences then answer not_configured, as with no voice at all).
    Contract checked against Microsoft Learn (rest-text-to-speech, rest-speech-to-text-short), December 2026. */
 "use strict";
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const path = require("node:path");
+const { tidy } = require("./voice-id");
 
 module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) {
   const KEY = env.AZURE_SPEECH_KEY || "", REGION = (env.AZURE_SPEECH_REGION || "").trim().toLowerCase();
@@ -38,6 +42,7 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
   // what the learner's words are judged by. It doubles the speech-check usage.
   const DOUBLE = env.SPEECH_DOUBLE_CHECK === "1";
   const MAX_TEXT = 1500, MAX_REF = 300, MAX_AUDIO = 60, MAX_AUDIO_SCORED = 30;
+  const rec = require("./recorded")({ env, LOCAL, media: MEDIA });
 
   // At most N calls to Azure at once (the free tier allows one recognition at a time); the rest wait their turn.
   function gate(limit, maxWaiting) {
@@ -71,7 +76,6 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
   /* ---------- text to speech ---------- */
   const xml = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
   const making = new Map(); // sentences being synthesised right now, so two learners asking together cost one call
-  const tidy = (text) => String(text || "").normalize("NFC").replace(/\s+/g, " ").trim();
   // Where one sentence in one voice is kept. { file, text, exists }
   function place(raw, g, alt) {
     const text = tidy(raw), voice = VOICES[(g === "m" ? "m" : "f") + (alt ? "2" : "")];
@@ -104,17 +108,32 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
     }
     return making.get(at.id);
   }
+  // A sentence's ElevenLabs recording on disk (fetched from the bucket the first time), or null: none, or not now.
+  // id says whether it has one at all, so an answer from Azure in its place can be marked as not for keeping.
+  async function recording(raw, g, alt) {
+    const id = rec.on ? rec.find(raw, g, alt) : null;
+    return { id, file: id ? await rec.file(id) : null };
+  }
   async function tts(req, res, url) {
     const u = await need(req);
-    if (!ON) throw new Fail(404, "not_configured");
-    const at = place(url.searchParams.get("t"), url.searchParams.get("g"), url.searchParams.get("alt") === "1");
+    if (!ON && !rec.on) throw new Fail(404, "not_configured");
+    const g = url.searchParams.get("g"), alt = url.searchParams.get("alt") === "1";
+    const at = place(url.searchParams.get("t"), g, alt);
     if (!at.text || at.text.length > MAX_TEXT) throw new Fail(400, "bad_text");
+    const r = await recording(at.text, g, alt);
+    if (r.file) {
+      const stat = await fs.promises.stat(r.file);
+      res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": stat.size, "Cache-Control": "private, max-age=31536000, immutable" });
+      return fs.createReadStream(r.file).pipe(res);
+    }
+    if (!ON) throw new Fail(404, "not_configured");
     if (!at.exists) {
       await reserve(u.id, at.text.length);
       try { await make(at); } catch (e) { await refund(u.id, at.text.length); throw e; }
     }
     const stat = await fs.promises.stat(at.file);
-    res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": stat.size, "Cache-Control": "private, max-age=31536000, immutable" });
+    // Azure standing in for a recording that could not be had just now: the browser must not keep it for a year.
+    res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": stat.size, "Cache-Control": r.id ? "private, no-cache" : "private, max-age=31536000, immutable" });
     fs.createReadStream(at.file).pipe(res);
   }
 
@@ -122,17 +141,20 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
   // allowance like any new sentence; never stored by a browser or a proxy as a shared copy.
   async function sayPrivate(req, res) {
     const u = await need(req);
-    if (!ON) throw new Fail(404, "not_configured");
+    if (!ON && !rec.on) throw new Fail(404, "not_configured");
     const b = await readJson(req, 16 * 1024);
     if (!b || typeof b !== "object" || typeof b.t !== "string") throw new Fail(400, "bad_text");
-    const at = place(b.t, b.g, b.alt === true || b.alt === "1");
+    const alt = b.alt === true || b.alt === "1", at = place(b.t, b.g, alt);
     if (!at.text || at.text.length > MAX_TEXT) throw new Fail(400, "bad_text");
     const head = { "Content-Type": "audio/mpeg", "Cache-Control": "private, no-store" };
-    if (at.exists) { // the same words as a stored course sentence: that recording, at no cost
-      const stat = await fs.promises.stat(at.file);
+    // the same words as a recorded or stored course sentence: that recording, at no cost
+    const kept = (await recording(at.text, b.g, alt)).file || (ON && at.exists ? at.file : null);
+    if (kept) {
+      const stat = await fs.promises.stat(kept);
       res.writeHead(200, Object.assign(head, { "Content-Length": stat.size }));
-      return fs.createReadStream(at.file).pipe(res);
+      return fs.createReadStream(kept).pipe(res);
     }
+    if (!ON) throw new Fail(404, "not_configured");
     await reserve(u.id, at.text.length);
     let audio;
     try { audio = await ttsGate(() => synth(at)); } catch (e) { await refund(u.id, at.text.length); throw e; }
@@ -195,11 +217,18 @@ module.exports = function speech({ env, LOCAL, q, need, send, Fail, readJson }) 
     });
   }
 
-  route.on = ON; route.place = place; route.make = make; route.maxText = MAX_TEXT; // for src/prerecord.js
+  route.on = ON; route.place = place; route.make = make; route.maxText = MAX_TEXT; route.recorded = rec; // for src/prerecord.js
   return route;
   async function route(req, res, url) {
     const p = url.pathname, m = req.method;
-    if (m === "GET" && p === "/api/speech/config") { await need(req); send(res, 200, { voice: ON, listen: ON, doubleCheck: ON && DOUBLE }); return true; }
+    // voice: some course audio can be had (Azure, or recordings alone); synth: any sentence can (Azure); recorded: a
+    // tag for the list of recordings, which the browser adds to audio addresses (or null when there are none).
+    if (m === "GET" && p === "/api/speech/config") {
+      await need(req);
+      const has = rec.on && rec.count() > 0;
+      send(res, 200, { voice: ON || has, listen: ON, doubleCheck: ON && DOUBLE, synth: ON, recorded: has ? rec.tag() : null });
+      return true;
+    }
     if (m === "GET" && p === "/api/speech/tts") { await tts(req, res, url); return true; }
     if (m === "POST" && p === "/api/speech/say") { await sayPrivate(req, res); return true; }
     if (m === "POST" && p === "/api/speech/assess") { await assess(req, res, url); return true; }

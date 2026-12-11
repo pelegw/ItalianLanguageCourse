@@ -26,18 +26,16 @@ const fileEnv = {};
 if (fs.existsSync(envFile)) for (const line of fs.readFileSync(envFile, "utf8").split("\n")) { const m = /^([A-Z0-9_]+)=(.*)$/.exec(line.trim()); if (m) fileEnv[m[1]] = m[2].replace(/\s+#.*$/, "").replace(/^["']|["']$/g, ""); }
 const env = (k, d) => process.env[k] || fileEnv[k] || d;
 const KEY = env("ELEVENLABS_API_KEY", "");
-const MODEL = env("ELEVENLABS_MODEL", "eleven_multilingual_v2"), SPEED = Number(env("ELEVENLABS_SPEED", "0.9")) || 0.9;
-const FORMAT = "mp3_44100_128";
-const VOICES = {
-  m: env("ELEVENLABS_VOICE_M", "HuK8QKF35exsCh2e7fLT"), m2: env("ELEVENLABS_VOICE_M2", "YWXroL1TL4NDznxN5Cy4"),
-  f: env("ELEVENLABS_VOICE_F", "RXoaSpLaWTEckJgPUBG3"), f2: env("ELEVENLABS_VOICE_F2", "gfKKsLN1k0oYYN9n2dXX"),
-};
-for (const k in VOICES) if (!/^[A-Za-z0-9]{10,40}$/.test(VOICES[k])) { console.error("Voice id for " + k + " is not valid."); process.exit(1); }
+// The naming rule and the defaults are shared with the server, which serves these files (server/src/voice-id.js).
+const ID = require("../server/src/voice-id.js");
+const SETTINGS = ID.elevenSettings((k) => env(k, ""));
+if (SETTINGS.bad.length) { console.error("Not valid: " + SETTINGS.bad.join(", ") + "."); process.exit(1); }
+const MODEL = SETTINGS.model, SPEED = SETTINGS.speed, FORMAT = SETTINGS.format, VOICES = SETTINGS.voices;
 const RATE = 0.4; // credits per character, as measured on the account's plan (the service reports the real cost per call)
-const tidy = (t) => String(t || "").normalize("NFC").replace(/\s+/g, " ").trim();
+const tidy = ID.tidy;
 const place = (l) => {
-  const text = tidy(l.t), slot = (l.g === "m" ? "m" : "f") + (l.alt ? "2" : ""), voice = VOICES[slot];
-  const id = crypto.createHash("sha256").update(["elevenlabs", voice, MODEL, FORMAT, String(SPEED), text].join("\n")).digest("hex");
+  const text = tidy(l.t), slot = ID.slotOf(l.g, l.alt), voice = VOICES[slot];
+  const id = ID.recordingId(SETTINGS, voice, text);
   return { id, text, slot, voice, file: path.join(OUT, id.slice(0, 2), id + ".mp3") };
 };
 // A word or two on its own can be taken for English ("male", "base"): the model is told what came before (not

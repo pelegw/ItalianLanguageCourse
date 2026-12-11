@@ -174,7 +174,8 @@ function client(ua) {
   p.setDefaultTimeout(15000);
   const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; require('fs').mkdirSync(OUT, { recursive: true });
   p.on('console', (m) => { // ERR_NETWORK_CHANGED is this machine's network (Docker creating or removing interfaces), not the app.
-    if (m.type() === 'error' && !/40[13]|409|ERR_NETWORK_CHANGED|ERR_FAILED/.test(m.text())) errs.push('console: ' + m.text() + ' @ ' + (m.location().url || '')); });
+    // (a 404 for "non registrata" is the not-recorded line answered on purpose, in the recordings-only check)
+    if (m.type() === 'error' && !/40[13]|409|ERR_NETWORK_CHANGED|ERR_FAILED/.test(m.text()) && !(/404/.test(m.text()) && /non\+registrata/.test(m.location().url || ''))) errs.push('console: ' + m.text() + ' @ ' + (m.location().url || '')); });
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
   await p.goto(BASE + '/');
   ok(/\/login$/.test(p.url()), 'browser is sent to the sign-in page: ' + p.url());
@@ -694,6 +695,39 @@ function client(ua) {
       await azNext({});
       ok(lg.status === 200 && body.length === 30000000, 'a 30 MB recording, read slowly, comes through nginx whole: ' + lg.status + ' ' + body.length);
     }
+    // ---- recorded audio (ElevenLabs voices) from the stand-in S3 bucket, in place of Azure's ----
+    {
+      const s3Next = (x) => fetch(MOCK + '/s3/next', { method: 'POST', body: JSON.stringify(x || {}) });
+      const s3Seen = async () => (await fetch(MOCK + '/s3/seen')).json();
+      const bucket = await s3Seen(), R = bucket.recorded; // uno (f), due (m, second voice), tre (f), quattro (m), and one listed but missing
+      const hitsOf = async (id) => (await s3Seen()).seen.filter((x) => x.key.endsWith(id + '.mp3')).length;
+      const azBytes = async (res) => { const n = (await res.arrayBuffer()).byteLength; return n; };
+      ok(bucket.seen.some((x) => x.key === 'elevenlabs/manifest.jsonl') && bucket.seen.every((x) => x.signed), 'the app reads the bucket\'s manifest with SigV4-signed requests: ' + JSON.stringify(bucket.seen));
+      const rc = client(); await rc.dev('rec@example.com'); await rc.join(CODE);
+      r = await rc('GET', '/api/speech/config');
+      ok(r.data.voice === true && r.data.synth === true && r.data.listen === true && /^[0-9a-f]{12}$/.test(r.data.recorded || ''), 'the app is told there are recordings: ' + JSON.stringify(r.data));
+      const made0 = (await azSeen()).tts.length;
+      a = await say(rc, R[0].t, { g: 'f', r: r.data.recorded });
+      ok(a.status === 200 && a.headers.get('content-type') === 'audio/mpeg' && (await azBytes(a)) === bucket.bytes && a.headers.get('cache-control') === 'private, max-age=31536000, immutable', 'a recorded sentence comes from the bucket, cached like any course sentence: ' + a.status + ' ' + a.headers.get('cache-control'));
+      const stored = dcx('exec', '-T', 'app', 'sh', '-c', 'ls "${MEDIA_DIR:-/data/media}/recorded/' + R[0].id.slice(0, 2) + '/"').trim();
+      a = await say(sam, R[0].t, { g: 'f' }); // sam is past today's allowance: a recording costs nothing
+      ok(a.status === 200 && (await azBytes(a)) === bucket.bytes && (await hitsOf(R[0].id)) === 1 && stored === R[0].id + '.mp3', 'then from disk, with one S3 request in all, even for a learner past the daily allowance: ' + (await hitsOf(R[0].id)) + ' ' + stored);
+      a = await say(rc, R[1].t, { g: 'm', alt: '1' });
+      ok(a.status === 200 && (await azBytes(a)) === bucket.bytes, 'a recording in the second man\'s voice');
+      a = await sayTutor(rc, R[2].t, 'f');
+      ok(a.status === 200 && (await azBytes(a)) === bucket.bytes && a.headers.get('cache-control') === 'private, no-store', 'tutor text identical to a recorded sentence plays that recording: ' + a.status);
+      ok((await azSeen()).tts.length === made0 && charsOf('rec@example.com') === 0, 'recorded audio makes nothing at Azure and counts nothing against the allowance: ' + charsOf('rec@example.com'));
+      a = await say(rc, R[1].t, { g: 'm' });
+      ok(a.status === 200 && (await azBytes(a)) !== bucket.bytes && (await azSeen()).tts.length === made0 + 1 && charsOf('rec@example.com') === R[1].t.length, 'the same words in a voice with no recording go to Azure, as usual: ' + charsOf('rec@example.com'));
+      a = await say(rc, R[4].t, { g: 'f' });
+      ok(a.status === 200 && (await azBytes(a)) !== bucket.bytes && a.headers.get('cache-control') === 'private, no-cache' && (await azSeen()).tts.length === made0 + 2, 'a recording missing from the bucket falls back to Azure, not kept by the browser: ' + a.status + ' ' + a.headers.get('cache-control'));
+      await s3Next({ fail: 500 });
+      a = await say(rc, R[3].t, { g: 'm' });
+      await s3Next({});
+      ok(a.status === 200 && (await azBytes(a)) !== bucket.bytes && a.headers.get('cache-control') === 'private, no-cache' && (await azSeen()).tts.length === made0 + 3, 'S3 failing falls back to Azure for the learner: ' + a.status);
+      const logs = dcx('logs', 'app');
+      ok(/recorded audio: S3 answered HTTP 500.*using Azure meanwhile/.test(logs) && /recorded audio: a recording listed in the manifest was refused or is missing \(HTTP 404\)/.test(logs) && /recorded audio: 5 recordings listed in s3:\/\/mock-audio\/elevenlabs\//.test(logs), 'and each is logged on one line');
+    }
   }
 
   await azNext({ bad: ['tutti'] });
@@ -740,6 +774,28 @@ function client(ua) {
   await p.waitForFunction(() => /out of 100/.test((document.querySelector('.heard') || {}).textContent || ''));
   ok(!(await p.$('.speak-target .miss')) && !!(await p.$('.speak-target .hit')), 'every word is marked as said well');
   await p.screenshot({ path: OUT + 'speak-scored.png' });
+
+  // in the browser, with recordings only (synth false): a dialogue line without a recording is read by the device,
+  // and the next line goes back to the course server; audio addresses carry the recordings' tag
+  {
+    const R = (await (await fetch(MOCK + '/s3/seen')).json()).recorded, asked = [];
+    const onReq = (rq) => { if (/\/api\/speech\/tts\?/.test(rq.url())) asked.push(new URL(rq.url()).searchParams.get('r')); };
+    const notRecorded = /\/api\/speech\/tts\?.*non\+registrata/;
+    p.on('request', onReq);
+    await p.route(notRecorded, (rt) => rt.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"not_configured"}' }));
+    const got = await p.evaluate(async (R) => {
+      const S = ITALIANO.Speech, keep = S.remote, said = [], lines = [], real = speechSynthesis.speak;
+      S.remote = Object.assign({}, keep, { synth: false });
+      speechSynthesis.speak = (u) => { said.push(u.text); setTimeout(() => u.onend && u.onend(), 10); };
+      try {
+        const done = await S.say([{ text: R[0].t, g: 'f' }, { text: 'Una frase non registrata.', g: 'f' }, { text: R[1].t, g: 'm', alt: true }], { onLine: (i) => lines.push(i) });
+        return { done, said, lines, tag: keep.recorded };
+      } finally { S.remote = keep; speechSynthesis.speak = real; }
+    }, R);
+    await p.unroute(notRecorded); p.off('request', onReq);
+    ok(got.done === true && got.said.join('|') === 'Una frase non registrata.' && got.lines.join() === '0,1,2' && asked.length === 3 && asked.every((x) => x === got.tag) && /^[0-9a-f]{12}$/.test(got.tag || ''),
+      'with recordings only, the unrecorded line alone is read by the device: ' + JSON.stringify(got) + ' ' + JSON.stringify(asked));
+  }
 
   // ---- the tutor, against the stand-in Claude API ----
   const clNext = (x) => fetch(MOCK + '/anthropic/next', { method: 'POST', body: JSON.stringify(x || {}) });
