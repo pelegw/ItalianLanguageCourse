@@ -8,12 +8,13 @@ const { chromium } = require('playwright');
   const ok = (c, what) => { if (!c) errs.push(what); };
   const base = (process.env.BASE || 'http://localhost:8765') + '/index.html';
   const b = await chromium.launch();
-  // the fixture: today's A1 with `epoch: 2`, served in place of content/a1.js
-  const bump = async (page) => page.route('**/content/a1.js', async (route) => {
+  // the rebuilt A1 carries `epoch: 2` (content/a1.js); `bump` checks that it does, `lower` serves it without the number (1)
+  const serve = (page, edit) => page.route('**/content/a1.js', async (route) => {
     const r = await route.fetch(), text = await r.text();
-    if (!/level: "A1",/.test(text)) errs.push('fixture: content/a1.js has no level: "A1"');
-    route.fulfill({ response: r, body: text.replace('level: "A1",', 'level: "A1", epoch: 2,') });
+    if (!/level: "A1",\s*epoch: 2,/.test(text)) errs.push('content/a1.js should start level: "A1", epoch: 2');
+    route.fulfill({ response: r, body: edit(text) });
   });
+  const bump = (page) => serve(page, (x) => x), lower = (page) => serve(page, (x) => x.replace(/(level: "A1",)\s*epoch: 2,/, '$1'));
   const watch = (p) => { p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message)); };
   const old = {
     v: 1, t: 1000, xp: 77, streak: { last: '2026-12-01', n: 3, best: 5 }, days: { '2026-12-01': 20 }, prefs: { rate: 0.9, voice: 'claude', autoSpeak: true, lang: 'ru' },
@@ -44,11 +45,11 @@ const { chromium } = require('playwright');
     await p.reload(); await p.waitForSelector('.home');
     let again = await p.evaluate(() => ({ u: Object.keys(ITALIANO.Store.s.units), c: Object.keys(ITALIANO.Store.cards), ep: ITALIANO.Store.s.ep }));
     ok(again.u.includes('a1-02') && again.c.includes('a1-02:1') && again.ep.A1 === 2, 'progress on the new level stays at the next start: ' + JSON.stringify(again));
-    await p.unroute('**/content/a1.js'); await p.reload(); await p.waitForSelector('.home');
+    await p.unroute('**/content/a1.js'); await lower(p); await p.reload(); await p.waitForSelector('.home');
     again = await p.evaluate(() => ({ u: Object.keys(ITALIANO.Store.s.units), ep: ITALIANO.Store.s.ep }));
     ok(again.u.includes('a1-02') && again.ep.A1 === 2, 'content with a lower number wipes nothing and keeps the saved number: ' + JSON.stringify(again));
     // Reset progress starts at the content's numbers (nothing to wipe at the next start)
-    await bump(p); await p.reload(); await p.waitForSelector('.home');
+    await p.unroute('**/content/a1.js'); await bump(p); await p.reload(); await p.waitForSelector('.home');
     again = await p.evaluate(() => { ITALIANO.Store.reset(); return ITALIANO.Store.s.ep; });
     ok(again && again.A1 === 2, 'a reset document carries the content\'s number: ' + JSON.stringify(again));
 
@@ -104,14 +105,14 @@ const { chromium } = require('playwright');
     ok((await p.evaluate(() => window.__db.sets)) === sets, 'once in step, nothing more is saved (no loop)');
     await ctx.close();
   }
-  /* ---------- the admins' preview of the next A1 does not exist on the artifact: a flag left in storage does nothing ---------- */
+  /* ---------- the admins' preview of the rebuilt A1 ended at the switch: a flag and progress it left are dropped ---------- */
   {
     const ctx = await b.newContext(), p = await ctx.newPage(); watch(p);
     const asked = []; p.on('request', (r) => { if (/content\/next\//.test(r.url())) asked.push(r.url()); });
-    await p.addInitScript(() => localStorage.setItem('italiano.preview.v1', 'a1'));
+    await p.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('italiano.preview.v1', 'a1'); localStorage.setItem('italiano.preview.state.v1', '{"units":{"a1-15":{"w":1}}}'); localStorage.setItem('italiano.preview.srs.v1', '{"c":{}}'); } });
     await p.goto(base + '#options'); await p.waitForSelector('#opt-lang');
-    const s = await p.evaluate(() => ({ on: ITALIANO.preview, n: ITALIANO.levels.A1.units.length, bar: !!document.getElementById('preview-bar'), sw: !!document.getElementById('opt-preview') }));
-    ok(!s.on && !s.bar && !s.sw && s.n === 12 && !asked.length, 'the artifact has no preview, whatever is stored: ' + JSON.stringify(s) + ' ' + asked.join(' '));
+    const s = await p.evaluate(() => ({ n: ITALIANO.levels.A1.units.length, next: !!ITALIANO.levels.A1.next, left: Object.keys(localStorage).filter((k) => /^italiano\.preview/.test(k)), sw: !!document.getElementById('opt-preview'), bar: !!document.getElementById('preview-bar') }));
+    ok(s.n === 20 && !s.next && !s.left.length && !s.sw && !s.bar && !asked.length, 'no preview after the switch, and what it left in this browser is dropped: ' + JSON.stringify(s) + ' ' + asked.join(' '));
     await ctx.close();
   }
   await b.close();

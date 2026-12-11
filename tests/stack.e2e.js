@@ -37,7 +37,7 @@ function client(ua) {
   // ---- the gate: nothing of the course without a session ----
   let r = await anon('GET', '/');
   ok(r.status === 302 && /\/login$/.test(r.loc || ''), 'signed-out / should redirect to /login, got ' + r.status + ' ' + r.loc);
-  for (const p of ['/js/core.js', '/content/a1.js', '/content/next/a1.js', '/api/me', '/api/progress']) ok((await anon('GET', p)).status === 401, p + ' should be 401 signed out');
+  for (const p of ['/js/core.js', '/content/a1.js', '/content/lang/ru.js', '/api/me', '/api/progress']) ok((await anon('GET', p)).status === 401, p + ' should be 401 signed out');
   for (const p of ['/server/src/index.js', '/.env', '/.git/config', '/compose.yml', '/tests/run.sh', '/api/auth/check']) ok((await anon('GET', p)).status === 404, p + ' should be 404');
   for (const p of ['/login', '/privacy', '/terms', '/public/legal.js', '/css/app.css', '/public/login.js']) ok((await anon('GET', p)).status === 200, p + ' should be open');
   // open static files: revalidated every time (Cloudflare would otherwise cache them for days), security headers kept
@@ -402,7 +402,7 @@ function client(ua) {
   ok(!/\/login$/.test(g.pg.url()) && await g.pg.isEnabled('#top-signout') && (await localXp(g.pg)) >= 5, 'an unanswered save ends in the toast, progress kept');
   await g.c.close();
   // ---- a browser copy that was never in step with the account must not replace its saved history ----
-  const history = () => gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 500, units: { 'a1-01': { done: 1 } }, prefs: { lang: 'en' } });
+  const history = () => gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 500, units: { 'a1-01': { done: 1 } }, prefs: { lang: 'en' }, ep: { A1: 2 } }); // history on today's A1 (content number 2)
   const intact = async (what) => { const s = (await gina2('GET', '/api/progress')).data.state; ok(s.xp === 500 && s.units['a1-01'] && s.units['a1-01'].done, what + ': the account keeps its history, has ' + JSON.stringify({ xp: s.xp, units: Object.keys(s.units) })); };
   const blankGina = async (route) => { // a fresh browser, signed in, with the first load of saved progress held up or failing
     const c = await b.newContext({ viewport: { width: 1200, height: 900 } }), pg = await c.newPage(); pg.setDefaultTimeout(15000);
@@ -1555,61 +1555,24 @@ function client(ua) {
     await e2.c.close();
   }
 
-  // ---- the admins' preview of the next A1: this browser only, its own progress, never synced ----
+  // ---- the admins' preview of the rebuilt A1 ended when it became content/a1.js: no switch, and what a browser kept of
+  // it (the flag, its own progress) is dropped at the next load; the real progress is untouched ----
   {
-    ok((await boss('GET', '/content/next/a1.js')).status === 200, 'preview: content/next/a1.js is served to a signed-in person');
+    ok((await boss('GET', '/content/next/a1.js')).status === 404, 'no preview: content/next/a1.js is gone');
     const admin = client(); await admin.dev('boss@example.com');
-    const eve = client(); await eve.dev('eve@example.com');
-    const open = async (who) => {
-      const c = await b.newContext({ viewport: { width: 1200, height: 900 } });
-      await c.addCookies([{ name: 'sid', value: who.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
-      const pg = await c.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', (e) => errs.push('preview PAGEERR ' + e.message));
-      pg.puts = 0; pg.on('request', (r) => { if (r.method() === 'PUT' && /\/api\/progress\//.test(r.url())) pg.puts++; });
-      pg.nexts = 0; pg.on('response', (r) => { if (/\/content\/next\/a1\.js/.test(r.url())) pg.nexts++; });
-      await pg.goto(BASE + '/#options'); await pg.waitForSelector('.dot.synced');
-      return { c, pg };
-    };
-    const shape = (pg) => pg.evaluate(() => ({ n: ITALIANO.levels.A1.units.length, next: !!ITALIANO.levels.A1.next, on: ITALIANO.preview, bar: !!document.getElementById('preview-bar'), sw: !!document.getElementById('opt-preview') }));
-    // a learner who is not an admin has no switch, and a flag set by hand is dropped
-    const ev = await open(eve);
-    ok(!(await shape(ev.pg)).sw, 'preview: no switch for a learner who is not an admin');
-    await ev.pg.evaluate(() => localStorage.setItem('italiano.preview.v1', 'a1'));
-    await ev.pg.reload(); await ev.pg.waitForFunction(() => !localStorage.getItem('italiano.preview.v1'), null, { timeout: 10000 }).catch(() => {});
-    await ev.pg.waitForSelector('.dot.synced');
-    let s = await shape(ev.pg);
-    ok(!s.on && !s.bar && s.n === 12 && !(await ev.pg.evaluate(() => localStorage.getItem('italiano.preview.v1'))), 'preview: a flag set by a learner who is not an admin is dropped: ' + JSON.stringify(s));
-    await ev.c.close();
-    // the admin: real progress first, then the preview
-    const ad = await open(admin);
-    await ad.pg.evaluate(() => ITALIANO.Store.mark('a2-02', { w: 1 })); await ad.pg.waitForTimeout(3500);
-    const before = JSON.stringify((await admin('GET', '/api/progress')).data.state);
-    s = await shape(ad.pg);
-    ok(s.sw && !s.on && !s.bar && s.n === 12, 'preview: the admin has the switch, off: ' + JSON.stringify(s));
-    await Promise.all([ad.pg.waitForEvent('load'), ad.pg.click('#opt-preview')]);
-    await ad.pg.waitForSelector('#preview-bar');
-    s = await shape(ad.pg);
-    ok(s.on && s.bar && s.next && s.n === 20 && ad.pg.nexts >= 1, 'preview: the next A1 (20 units) is loaded, with the banner: ' + JSON.stringify(s));
-    await ad.pg.screenshot({ path: OUT + 'preview-on.png' });
-    const puts = ad.pg.puts;
-    await ad.pg.evaluate(() => { ITALIANO.Store.mark('a1-15', { w: 1 }); ITALIANO.Store.addXP(5); }); await ad.pg.waitForTimeout(3500);
-    const kept = await ad.pg.evaluate(() => ({ prev: JSON.parse(localStorage.getItem('italiano.preview.state.v1')), real: JSON.parse(localStorage.getItem('italiano.state.v1')), dot: !!document.querySelector('.dot.local') }));
-    ok(ad.pg.puts === puts && JSON.stringify((await admin('GET', '/api/progress')).data.state) === before, 'preview: progress made in the preview never reaches the account');
-    ok(kept.prev && kept.prev.units['a1-15'] && kept.real && !kept.real.units['a1-15'] && kept.dot, 'preview: it is kept apart in this browser, and the header says "this device only": ' + JSON.stringify({ prev: kept.prev && Object.keys(kept.prev.units), real: kept.real && Object.keys(kept.real.units) }));
-    // the way out: today's A1 and the real progress, untouched
-    await Promise.all([ad.pg.waitForEvent('load'), ad.pg.click('#preview-leave')]);
-    await ad.pg.waitForSelector('.dot.synced');
-    s = await shape(ad.pg);
-    const real = await ad.pg.evaluate(() => Object.keys(ITALIANO.Store.s.units));
-    ok(!s.on && !s.bar && s.n === 12 && real.includes('a2-02') && !real.includes('a1-15'), 'preview: leaving it brings back today\'s A1 and the real progress: ' + JSON.stringify({ s, real }));
-    // back in, then signing out leaves nothing of either behind
-    await ad.pg.goto(BASE + '/#options'); await ad.pg.waitForSelector('#opt-preview');
-    await Promise.all([ad.pg.waitForEvent('load'), ad.pg.click('#opt-preview')]); await ad.pg.waitForSelector('#preview-bar');
-    ok((await ad.pg.evaluate(() => Object.keys(ITALIANO.Store.s.units))).includes('a1-15'), 'preview: its own progress is there again when it is switched back on');
-    await ad.pg.click('#top-signout'); await ad.pg.waitForSelector('#top-signout.sure'); await ad.pg.waitForTimeout(500); await ad.pg.click('#top-signout');
-    await ad.pg.waitForURL(/\/login$/, { timeout: 15000 }).catch(() => {});
-    const left = await ad.pg.evaluate(() => Object.keys(localStorage).filter((k) => /^italiano\.(state|srs|preview)/.test(k)));
-    ok(/\/login$/.test(ad.pg.url()) && !left.length, 'preview: signing out from the preview leaves nothing behind: ' + ad.pg.url() + ' ' + JSON.stringify(left));
-    await ad.c.close();
+    const c = await b.newContext({ viewport: { width: 1200, height: 900 } });
+    await c.addCookies([{ name: 'sid', value: admin.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
+    const pg = await c.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', (e) => errs.push('no preview PAGEERR ' + e.message));
+    let nexts = 0; pg.on('request', (r) => { if (/\/content\/next\//.test(r.url())) nexts++; });
+    await pg.goto(BASE + '/#options'); await pg.waitForSelector('.dot.synced');
+    await pg.evaluate(() => ITALIANO.Store.mark('a1-15', { w: 1 })); await pg.waitForTimeout(3500);
+    await pg.evaluate(() => { localStorage.setItem('italiano.preview.v1', 'a1'); localStorage.setItem('italiano.preview.state.v1', JSON.stringify({ v: 1, t: 1, units: { 'a1-03': { w: 1 } } })); localStorage.setItem('italiano.preview.srs.v1', '{}'); });
+    await pg.reload(); await pg.waitForSelector('.dot.synced');
+    const s = await pg.evaluate(() => ({ n: ITALIANO.levels.A1.units.length, next: !!ITALIANO.levels.A1.next, ep: ITALIANO.levels.A1.epoch, sw: !!document.getElementById('opt-preview'), bar: !!document.getElementById('preview-bar'),
+      left: Object.keys(localStorage).filter((k) => /^italiano\.preview/.test(k)), units: Object.keys(ITALIANO.Store.s.units) }));
+    ok(s.n === 20 && !s.next && s.ep === 2 && !s.sw && !s.bar && !s.left.length && !nexts, 'no preview: the admin sees the 20-unit A1 (content number 2), no switch or banner, the preview\'s keys dropped, nothing asked of content/next/: ' + JSON.stringify(s) + ' ' + nexts);
+    ok(s.units.includes('a1-15') && !s.units.includes('a1-03'), 'no preview: the real progress stays, the preview\'s does not come in: ' + JSON.stringify(s.units));
+    await c.close();
   }
 
   // ---- the real thing, last of all (it replaces the nginx container, and with it the log read above): nginx restarted

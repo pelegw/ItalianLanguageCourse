@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-/* What a staged level still lacks against its targets (tools/content/specs/<level>/targets.json).
+/* What a staged (or rebuilt) level still lacks against its targets (tools/content/specs/<level>/targets.json).
 
-     node tools/coverage.js a1 [--file content/next/a1.js] [--targets tools/content/specs/a1/targets.json] [--flow tests/out/content/a1next]
+     node tools/coverage.js a1 [--file content/a1.js] [--targets tools/content/specs/a1/targets.json] [--flow tests/out/content/a1next]
 
    Checks the headwords per field and in all, the required words, the grammar sections and their tables (every cell),
    the forms the targets list (present tables, participles), the per-unit counts (phrases, drills per section,
@@ -221,8 +221,9 @@ if (require.main === module) main();
 function main() {
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
 const lv = String(argv.find((a, i) => !a.startsWith("--") && !(i > 0 && argv[i - 1].startsWith("--"))) || "").toLowerCase();
-if (!/^(a1|a2|b1|b2)$/.test(lv)) { console.error("usage: node tools/coverage.js a1 [--file content/next/a1.js] [--targets FILE]"); process.exit(2); }
-const file = path.resolve(opt("--file", path.join(ROOT, "content", "next", lv + ".js"))), tfile = path.resolve(opt("--targets", path.join(ROOT, "tools", "content", "specs", lv, "targets.json")));
+if (!/^(a1|a2|b1|b2)$/.test(lv)) { console.error("usage: node tools/coverage.js a1 [--file content/a1.js] [--targets FILE]"); process.exit(2); }
+// default: the level's staging file while it is being rebuilt, else the level itself (A1 since the switch)
+const staged = path.join(ROOT, "content", "next", lv + ".js"), file = path.resolve(opt("--file", fs.existsSync(staged) ? staged : path.join(ROOT, "content", lv + ".js"))), tfile = path.resolve(opt("--targets", path.join(ROOT, "tools", "content", "specs", lv, "targets.json")));
 // the pipeline's working folder (the points ledger, the level-read files and the fix worklists), if there is one
 const flow = path.resolve(opt("--flow", path.join(ROOT, "tests", "out", "content", lv + "next"))), PL = pointsLedger(path.join(flow, "points.json"));
 const fail = (m) => { console.error(m); process.exit(2); };

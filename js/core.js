@@ -1,24 +1,18 @@
 /* Italiano core: content registry, saved progress, speech, tutor access, helpers. */
 (function () {
   "use strict";
-  // The admins' preview of a rebuilt level on the self-hosted copy (Options, "Preview the next A1"): this browser only. The
-  // flag is read here, before any content: it makes this script load content/next/a1.js (a module with `next: true`)
-  // straight after itself, and the A1 that registers later (content/a1.js) is then ignored. Progress made in preview lives
-  // under its own keys and is never synced. On the artifact (no backend tag) the flag means nothing.
-  const K_PREVIEW = "italiano.preview.v1";
   const backend = (() => { const m = document.querySelector('meta[name="italiano-backend"]'); return m ? m.content : ""; })();
-  const preview = (() => { try { return !!backend && localStorage.getItem(K_PREVIEW) === "a1"; } catch (e) { return false; } })();
   const I = (window.ITALIANO = {
     levels: {},
     order: ["A1", "A2", "B1", "B2"],
-    preview, // the preview flag is on (I.previewing: and the next A1 did load)
     register(m) {
-      if (m.next) { if (preview) { this.levels[m.level] = m; this.previewing = true; } return; } // a staging file counts only in preview
-      if (this.levels[m.level] && this.levels[m.level].next) return;
+      if (m.next) return; // a staging file of a level being rebuilt (content/next/, tools/content/README.md) is never course content
       this.levels[m.level] = m;
     },
   });
-  if (preview) document.write('<script src="content/next/a1.js"></script>');
+  // The admins' preview of the rebuilt A1 ended when it became content/a1.js: its switch and the progress made in it, if this
+  // browser still holds them, are dropped.
+  try { ["italiano.preview.v1", "italiano.preview.state.v1", "italiano.preview.srs.v1"].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage may be off */ }
 
   /* ---------- DOM helpers ---------- */
   // h("div.card.big#id", {onclick, title, ...}, child, child...) ; strings become text nodes.
@@ -282,8 +276,7 @@
   const behind = (other, doc) => !!other && I.order.some((L) => docEp(other, L) < docEp(doc, L));
 
   /* ---------- saved progress ---------- */
-  const K_STATE = preview ? "italiano.preview.state.v1" : "italiano.state.v1", K_SRS = preview ? "italiano.preview.srs.v1" : "italiano.srs.v1", K_OWNER = "italiano.owner.v1", K_BASED = "italiano.based.v1";
-  const K_REAL = ["italiano.state.v1", "italiano.srs.v1"], K_PREV = ["italiano.preview.state.v1", "italiano.preview.srs.v1"];
+  const K_STATE = "italiano.state.v1", K_SRS = "italiano.srs.v1", K_OWNER = "italiano.owner.v1", K_BASED = "italiano.based.v1";
   const blank = () => ({ v: 1, t: 0, xp: 0, streak: { last: "", n: 0, best: 0 }, units: {}, tests: {}, days: {}, prefs: { rate: 0.9, voice: "claude", autoSpeak: true }, ep: nowEp() });
   const read = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : def; } catch (e) { return def; } };
   let state = Object.assign(blank(), read(K_STATE, {}));
@@ -302,10 +295,10 @@
     try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(obj)); } catch (e) { /* storage may be off */ }
     pushSoon(which);
   }
-  // Nothing of this learner stays in the browser: progress, the preview's progress and its switch included.
+  // Nothing of this learner stays in the browser.
   function wipeLocal() {
     state = blank(); srs = blankSrs();
-    try { K_REAL.concat(K_PREV, [K_OWNER, K_BASED, K_PREVIEW]).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+    try { [K_STATE, K_SRS, K_OWNER, K_BASED].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
   }
   // At start, once the content has registered: this browser's copies brought to the content's numbers. Their time is left
   // as it was, so a copy older than the account's still loses to it (newest wins); a wiped copy that is the newest is sent
@@ -397,14 +390,6 @@
   async function initServer() {
     const me = await Account.init();
     if (!me) return setCloud("local");
-    // In preview nothing is synced; only the admin who switched it on keeps it (anyone else: the switch goes, and the page reloads).
-    if (preview) {
-      let owner = null; try { owner = localStorage.getItem(K_OWNER); } catch (e) { /* storage may be off */ }
-      if (!Account.admin || owner !== me.email) { try { K_PREV.forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ } Store.preview(false); return; }
-      Account.api("GET", "speech/config").then((c) => { Speech.remote = c; changed(); }, () => {});
-      Account.api("GET", "tutor/config").then((c) => { if (c && c.on) { AI.kinds = c.kinds || []; AI.fn = remoteTutor; changed(); } }, () => {});
-      return setCloud("local");
-    }
     // One browser, several learners: what is kept here belongs to whoever signed in last, so start
     // clean for anyone else instead of handing them (and saving to their account) another person's progress.
     let owner = null; try { owner = localStorage.getItem(K_OWNER); } catch (e) { /* storage may be off */ }
@@ -464,7 +449,6 @@
       // (the newer copy wins; a newer local copy is then queued for upload below) instead of being wiped unseen.
       // A request that never answers must not leave the button disabled for ever: after SIGNOUT_WAIT the flush counts as failed.
       const flush = async () => {
-        if (preview) return true; // nothing is synced in preview: what it holds is thrown away
         if (cloud.pull && !loaded()) await cloud.pull();
         let all = loaded();
         for (const which of all ? ["state", "srs"] : []) {
@@ -542,15 +526,6 @@
     },
     card(key) { return srs.c[key]; },
     reset() { state = blank(); srs = blankSrs(); persist("state"); persist("srs"); changed(); },
-    // The admins' preview of the next A1 (top of this file): on, after what is waiting has reached the account, or off.
-    // The page reloads; resolves false when it could not switch (the account out of reach).
-    async preview(on) {
-      if (on && !(Account.backend && Account.admin)) return false;
-      if (on && !(await Store.settle(5000))) return false;
-      try { if (on) localStorage.setItem(K_PREVIEW, "a1"); else { localStorage.removeItem(K_PREVIEW); if (!Account.admin) K_PREV.forEach((k) => localStorage.removeItem(k)); } } catch (e) { return false; }
-      location.reload();
-      return true;
-    },
     // Before Refresh reloads the page: true when a reload cannot lose progress. Either everything waiting has reached the
     // server within ms, or this browser holds the newest copy of both documents (persist() writes it at once, and after the
     // reload initServer's first pull uploads a browser copy that is newer, as the italiano.based.v1 marker survives a reload).

@@ -74,7 +74,7 @@ ITALIANO.register({
         },
         {
           h: "Common irregular participles",
-          body: "Many everyday verbs, especially **-ere** verbs, have an irregular participle. There is no shortcut: learn them in pairs, infinitive plus participle. The auxiliary follows the normal rule, so **rimasto**, **sceso**, **venuto**, **nato** and **stato** go with essere.",
+          body: "You met sixteen irregular participles in A1 (**fatto**, **visto**, **preso**, **detto**, **scritto** ...); many more everyday verbs, especially **-ere** verbs, have one. There is no shortcut: learn them in pairs, infinitive plus participle. The auxiliary follows the normal rule, so **rimasto**, **sceso**, **venuto**, **nato** and **stato** go with essere.",
           table: [
             ["fare", "fatto", "done / made"],
             ["dire", "detto", "said"],
@@ -267,7 +267,7 @@ ITALIANO.register({
       grammar: [
         {
           h: "Reflexive verbs in the present",
-          body: "A reflexive verb describes something you do to yourself; its infinitive ends in **-si** (**alzarsi**, **mettersi**, **vestirsi**). Conjugate the verb as normal and put the matching pronoun **mi, ti, si, ci, vi, si** in front of it. Italian has many more reflexives than English: *I get up* is literally *I raise myself*.\n\nWith parts of the body and clothes, Italian uses the reflexive plus the article, not a possessive: **mi lavo le mani** (*I wash my hands*), **mi metto la giacca** (*I put on my jacket*).",
+          body: "You met reflexive verbs in the present in A1: a reflexive verb describes something you do to yourself, and its infinitive ends in **-si** (**alzarsi**, **mettersi**, **vestirsi**). Conjugate the verb as normal and put the matching pronoun **mi, ti, si, ci, vi, si** in front of it. Italian has many more reflexives than English: *I get up* is literally *I raise myself*.\n\nWith parts of the body and clothes, Italian uses the reflexive plus the article, not a possessive: **mi lavo le mani** (*I wash my hands*), **mi metto la giacca** (*I put on my jacket*).",
           table: [
             ["io", "mi alzo", "I get up"],
             ["tu", "ti alzi", "you get up"],
@@ -489,7 +489,7 @@ ITALIANO.register({
         },
         {
           h: "Irregular imperfetto: essere, fare, bere, dire",
-          body: "Only **essere** is truly irregular. **Fare**, **bere** and **dire** use a longer stem (**face-**, **beve-**, **dice-**) and then take the normal endings. **Avere** is completely regular: **avevo, avevi, aveva...**\n\n**C'era** (*there was*) and **c'erano** (*there were*) are the imperfetto of **c'è** and **ci sono**.",
+          body: "You met the imperfetto of **essere** in A1 (**ero, eri, era**), and only **essere** is truly irregular. **Fare**, **bere** and **dire** use a longer stem (**face-**, **beve-**, **dice-**) and then take the normal endings. **Avere** is completely regular: **avevo, avevi, aveva...**\n\n**C'era** (*there was*) and **c'erano** (*there were*) are the imperfetto of **c'è** and **ci sono**.",
           table: [
             ["io", "ero", "facevo", "bevevo / dicevo"],
             ["tu", "eri", "facevi", "bevevi / dicevi"],
@@ -938,7 +938,7 @@ ITALIANO.register({
       grammar: [
         {
           h: "Direct object pronouns: forms and position",
-          body: "A direct object pronoun replaces a noun that receives the action directly, with no preposition: *I buy the jacket* becomes *I buy it*. Unlike English, the Italian pronoun goes **before** the conjugated verb: **la compro**. In the negative, **non** comes first: **non la compro**.\n\nWith an infinitive the pronoun attaches to its end (the final **-e** drops): **voglio provarla**. With a modal verb you may also put it before the modal: **la voglio provare**. The formal *you* is **La** for both men and women: **La aiuto, signore?**",
+          body: "You met **lo, la, li, le** in A1: a direct object pronoun replaces a noun that receives the action directly, with no preposition, so *I buy the jacket* becomes *I buy it*. Unlike English, the Italian pronoun goes **before** the conjugated verb: **la compro**. In the negative, **non** comes first: **non la compro**.\n\nWith an infinitive the pronoun attaches to its end (the final **-e** drops): **voglio provarla**. With a modal verb you may also put it before the modal: **la voglio provare**. The formal *you* is **La** for both men and women: **La aiuto, signore?**",
           table: [
             ["mi", "me", "Mi aspetti?"],
             ["ti", "you (informal)", "Ti chiamo dopo."],
@@ -1160,7 +1160,7 @@ ITALIANO.register({
         },
         {
           h: "Piacere and verbs like it: servire, mancare, sembrare",
-          body: "These verbs work backwards compared with English. The thing liked, needed or missed is the *subject*, and the person is an indirect object: **mi piace il vino** is literally *wine is pleasing to me*. So the verb is singular or plural according to the thing: **mi piace**, **mi piacciono**.\n\nWith a name or noun use **a**: **a Silvia piacciono i libri**. Do not double up: say **a me piace** or **mi piace**, never both together.",
+          body: "You met **piacere** in A1; it and the verbs like it work backwards compared with English. The thing liked, needed or missed is the *subject*, and the person is an indirect object: **mi piace il vino** is literally *wine is pleasing to me*. So the verb is singular or plural according to the thing: **mi piace**, **mi piacciono**.\n\nWith a name or noun use **a**: **a Silvia piacciono i libri**. Do not double up: say **a me piace** or **mi piace**, never both together.",
           table: [
             ["Mi piace la musica.", "Mi piacciono i fiori.", "I like..."],
             ["Ti serve una penna?", "Ti servono due sedie?", "Do you need...?"],
@@ -1762,7 +1762,7 @@ ITALIANO.register({
       grammar: [
         {
           h: "The informal imperative: tu, noi, voi",
-          body: "Use the imperative to give advice, instructions and orders to people you call **tu** or **voi**. The good news: the forms are the same as the present tense, with one exception. For **-are** verbs the **tu** form ends in **-a**: **parla!**, **aspetta!**, **mangia!**\n\nThe **noi** form means *let's...*: **andiamo!** A few very common verbs have short or irregular **tu** forms.",
+          body: "You met the imperative in A1: it gives advice, instructions and orders to people you call **tu** or **voi**. The good news: the forms are the same as the present tense, with one exception. For **-are** verbs the **tu** form ends in **-a**: **parla!**, **aspetta!**, **mangia!**\n\nThe **noi** form means *let's...*: **andiamo!** A few very common verbs have short or irregular **tu** forms.",
           table: [
             ["parlare", "parla!", "parliamo! / parlate!"],
             ["prendere", "prendi!", "prendiamo! / prendete!"],
@@ -1786,7 +1786,7 @@ ITALIANO.register({
         },
         {
           h: "The negative imperative",
-          body: "To tell one person (**tu**) not to do something, use **non** + the *infinitive*: **non uscire!**, **non mangiare troppo!** This surprises English speakers, but it is the only form used.\n\nFor **noi** and **voi** nothing special happens: just put **non** before the normal imperative.",
+          body: "You met the negative imperative in A1: to tell one person (**tu**) not to do something, use **non** + the *infinitive*: **non uscire!**, **non mangiare troppo!** This surprises English speakers, but it is the only form used.\n\nFor **noi** and **voi** nothing special happens: just put **non** before the normal imperative.",
           table: [
             ["tu", "Parla!", "Non parlare!"],
             ["noi", "Parliamo!", "Non parliamo!"],
@@ -1988,7 +1988,7 @@ ITALIANO.register({
         },
         {
           h: "Ci: there",
-          body: "You already know **ci** in **c'è** and **ci sono**. On its own, **ci** replaces a place you have just mentioned (**a Roma**, **in ufficio**, **al mercato**, **da Maria**) and means *there*. English often leaves *there* out; Italian keeps **ci**: **Vai al mercato? Sì, ci vado adesso.**\n\nIt follows the normal pronoun rules: before the verb, before the auxiliary in the past (**ci sono stato**), or attached to an infinitive (**voglio andarci**). A useful fixed phrase is **ci penso io** (*I'll take care of it*).",
+          body: "You already know **ci** in **c'è** and **ci sono**, and you met it for a place in A1. On its own, **ci** replaces a place you have just mentioned (**a Roma**, **in ufficio**, **al mercato**, **da Maria**) and means *there*. English often leaves *there* out; Italian keeps **ci**: **Vai al mercato? Sì, ci vado adesso.**\n\nIt follows the normal pronoun rules: before the verb, before the auxiliary in the past (**ci sono stato**), or attached to an infinitive (**voglio andarci**). A useful fixed phrase is **ci penso io** (*I'll take care of it*).",
           table: [
             ["Vai spesso al mercato?", "Ci vado ogni sabato.", "I go there every Saturday."],
             ["Sei mai stato a Parigi?", "No, non ci sono mai stato.", "No, I've never been there."],

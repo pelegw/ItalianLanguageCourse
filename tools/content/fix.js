@@ -278,6 +278,8 @@ const OWNER = {
   // point's four drills replace four near copies among the formal-La drills (thirteen, each "<title>, La + verb"; nine stay)
   "a1-15|point:a1-15.p53": { open: "owner, 2026-12-11 (ruling k): the unit has 78 drills and the cap is 84, which the other two points of this round fill (2 + 4 appended): this item adds nothing; its four drills (mi, ti, ci, vi as direct objects, each the answer once) REPLACE drills[57], drills[60], drills[63] and drills[64], four near copies among the thirteen formal-La drills (\"Professore, La chiamo ...\"), one each, in place", paths: ["drills[57]", "drills[60]", "drills[63]", "drills[64]"] },
   "a1-20|read:fixcheck9:a1-20:0": { open: "owner, 2026-12-11 (ruling f): rewrite writing2.model so that it no longer nearly copies the reading (Tom's message to the teacher): other sentences, with ruling (d)'s points (cannot come to the lesson tomorrow, ill, how you feel, asks for the homework), only words a1-20 knows" },
+  // the last two closures before the switch (owner, 2026-12-11; README section 7)
+  "a1-12|read:fixcheck10:a1-12:0": { close: "owner, 2026-12-11 (before the switch): drills[55] stays as it is: its English (an imperative, `always have ...`) decides between abbi and hai" },
   "a1-07|need:question:dialogue": { open: "owner, 2026-12-11: each question's `evidence` is a whole line of the dialogue, or a whole sentence of one, copied exactly (any length; \"Un tavolo per uno?\" is accepted), or 20+ characters copied exactly from one line" },
 };
 function ownerRule(id, y, u) {
@@ -639,7 +641,8 @@ const EXAM_RULINGS = {
   "fixcheck9:exam:3": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-10: `Il Natale è la mia festa preferita.`), nor follow one" },
   // the fourth check of the fixes (fixcheck10, lead 2026-12-11): both notes are fixed
   "fixcheck10:exam:0": { ruling: "lead, 2026-12-11: Chiara's identity (cast.json identities) does not fit a friend Laura invites in Bologna: use a name of the identity table's unused list, or one whose identity fits; keep the rest of the model" },
-  "fixcheck10:exam:1": { ruling: "lead, 2026-12-11: `dare da mangiare a` is not taught at A1 and is not allowed as an exam chunk: reword the request within A1's known words; the task stays the note to a neighbour" },
+  // owner, 2026-12-11 (before the switch): supersedes the lead's ruling ("not allowed as an exam chunk") and closes the item
+  "fixcheck10:exam:1": { close: "owner, 2026-12-11 (before the switch): `dare da mangiare a` is allowed in the exam's model as a fixed everyday chunk (allow/exam.json); the model stays as it is" },
   "fixcheck9:exam:4": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-02: `Il Portogallo è piccolo, ma molto bello.`): another country or another opening" },
 };
 // The owner's items on the exam that no finding names (sixth pass, 2026-12-11; README section 7): `part` and the `quote`
@@ -659,10 +662,11 @@ function examBuild(parts) {
       const part = m[1], i = Number(m[2]), piece = (keys[part] || [])[i] || PART[part] + ":" + i, k = key + (refs.length > 1 ? ":" + n : "");
       // decision (m) asks for every one of these: a note is a "should" here
       const old = (ex[part] || [])[i], o = was.get(k), sev = x.severity === "note" ? "should" : x.severity || "should", first = o && o.first !== undefined ? o.first : old;
-      const it = { id: o ? o.id : "exam.w" + pad(items.length + 1), key: k, piece, path: "exam." + part + "[" + i + "]", severity: sev, finding: [Object.assign({ from: key }, x)].concat(rul ? [{ kind: "decision", problem: rul.ruling }] : []), first, old, status: "open", history: (o && o.history) || [] };
+      const it = { id: o ? o.id : "exam.w" + pad(items.length + 1), key: k, piece, path: "exam." + part + "[" + i + "]", severity: sev, finding: [Object.assign({ from: key }, x)].concat(rul ? [{ kind: "decision", problem: rul.close || rul.ruling }] : []), first, old, status: "open", history: (o && o.history) || [] };
       // done: the piece is no longer the one the finding saw, and (when the quote is about this piece) its quoted text is gone
       const own = refs.length === 1 || n === 0;
-      if (dec) { it.status = "closed"; it.closed = dec.why; }
+      if (rul && rul.close) { it.status = "closed"; it.closed = rul.close; }
+      else if (dec) { it.status = "closed"; it.closed = dec.why; }
       else if (!same(first, old) && !(own && there.length)) it.status = "done";
       items.push(it);
     });

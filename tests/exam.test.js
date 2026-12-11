@@ -117,47 +117,50 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   // the intro says the level's numbers
   for (const [L, re, bad] of [['a1', /each section is out of 12 and you pass with 7 or more in every section \(so at least 35 out of 60 in all\)/, /11|out of 20/], ['a2', /out of 12 and you pass with 7 or more .*35 out of 60/, /out of 20/], ['b1', /out of 20 and you pass with 11 or more .*55 out of 100/, /out of 12/], ['b2', /out of 20 and you pass with 11 or more .*55 out of 100/, /out of 12/]]) {
     await q.goto(base + '#esame-' + L); await q.waitForSelector('.intro .lead');
-    const lead = await text('.intro .lead');
+    const lead = await q.evaluate(() => [...document.querySelectorAll('.intro .lead')].map((e) => e.textContent).join(' ')); // A1 (its own exam tasks) has a lead before
     ok(re.test(lead) && !bad.test(lead), 'intro at ' + L + ' says the right scale: ' + lead);
   }
 
-  // A1: every section marked; quiz sections scaled from right answers, the tutor's marks converted; one below 7 fails
-  await q.goto(base + '#esame-a1'); await q.waitForSelector('.intro .btn.primary.big');
+  // the classic exam (a level without its own exam tasks; A1 has them since the rebuild: tests/pratica.test.js), at A2,
+  // which has A1's scale. Every section marked; quiz sections scaled from right answers, the tutor's marks converted; one below 7 fails
+  await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
   await stubRuns([[12, 12], [7, 12], [11, 20]]); // 12, 7, and 11/20*12 = 6.6 -> 6: rounded down, a fail is never rounded up to a pass
   await q.click('.intro .btn.primary.big');
   for (let i = 0; i < 3; i++) await startSection();
   const w1 = await tutorSection('write', 11), o1 = await tutorSection('speak', 10);
-  ok(/^7 \/ 12 · exam pass mark is 7$/.test(w1), 'a tutor mark of 11/20 at A1 is shown as 7 / 12, a pass: ' + w1);
-  ok(/^6 \/ 12 · below the exam pass mark of 7$/.test(o1), 'a tutor mark of 10/20 at A1 is shown as 6 / 12, a fail: ' + o1);
+  ok(/^7 \/ 12 · exam pass mark is 7$/.test(w1), 'a tutor mark of 11/20 at A2 is shown as 7 / 12, a pass: ' + w1);
+  ok(/^6 \/ 12 · below the exam pass mark of 7$/.test(o1), 'a tutor mark of 10/20 at A2 is shown as 6 / 12, a fail: ' + o1);
   await q.waitForSelector('.result');
-  let r = await q.evaluate(() => ITALIANO.Store.s.tests.A1), res = await text('.result');
-  ok(r.v === 2 && r.max === 12 && JSON.stringify(r.s) === JSON.stringify({ a: 12, l: 7, s: 6, w: 7, o: 6 }) && !Object.keys(r.un).length && r.pass === false, 'A1: marks saved out of 12, speaking at 6 fails: ' + JSON.stringify(r));
-  ok(/Non ancora/.test(res) && /6 \/ 12/.test(res) && /Totale\s+38 \/ 60/.test(res) && /you need 7 out of 12 in every section\. Rework the sections below 7/.test(res) && !/not marked/.test(res), 'A1 result: out of 12, total out of 60, the pass mark of 7: ' + res);
-  ok(await q.evaluate(() => [...document.querySelectorAll('.exam-table tr')].map((x) => x.className).join()) === 'ok,ok,ko,ok,ko,total', 'A1 result: 7 is a pass, 6 is not');
+  let r = await q.evaluate(() => ITALIANO.Store.s.tests.A2), res = await text('.result');
+  ok(r.v === 2 && r.max === 12 && JSON.stringify(r.s) === JSON.stringify({ a: 12, l: 7, s: 6, w: 7, o: 6 }) && !Object.keys(r.un).length && r.pass === false, 'A2: marks saved out of 12, speaking at 6 fails: ' + JSON.stringify(r));
+  ok(/Non ancora/.test(res) && /6 \/ 12/.test(res) && /Totale\s+38 \/ 60/.test(res) && /you need 7 out of 12 in every section\. Rework the sections below 7/.test(res) && !/not marked/.test(res), 'A2 result: out of 12, total out of 60, the pass mark of 7: ' + res);
+  ok(await q.evaluate(() => [...document.querySelectorAll('.exam-table tr')].map((x) => x.className).join()) === 'ok,ok,ko,ok,ko,total', 'A2 result: 7 is a pass, 6 is not');
+  await q.goto(base + '#'); await q.waitForSelector('#level-a2');
+  ok(/Retake the mock exam/.test(await text('#level-a2 .level-head')), 'home: a failed exam asks for a retake');
 
   // quiz sections at the boundary: 7 of 12 passes; 6 of 11 (6.5) and 13 of 24 (6.5) do not. Then nothing else marked.
-  await q.goto(base + '#'); await q.waitForSelector('#level-a1'); await q.goto(base + '#esame-a1'); await q.waitForSelector('.intro .btn.primary.big');
+  await q.goto(base + '#'); await q.waitForSelector('#level-a2'); await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
   await stubRuns([[7, 12], [6, 11], [13, 24]]);
   await q.click('.intro .btn.primary.big');
   for (let i = 0; i < 3; i++) await startSection();
   await startSection(); await q.waitForSelector('#write-answer'); await q.click('button:has-text("Leave this section unmarked")');
   await startSection(); await q.waitForSelector('#speak-answer'); await q.click('button:has-text("Leave this section unmarked")');
-  await q.waitForSelector('.result'); r = await q.evaluate(() => ITALIANO.Store.s.tests.A1);
-  ok(JSON.stringify(r.s) === JSON.stringify({ a: 7, l: 6, s: 6 }) && r.pass === false, 'A1 boundaries: 7/12 -> 7 (pass), 6/11 -> 6 and 13/24 -> 6 (fail): ' + JSON.stringify(r));
+  await q.waitForSelector('.result'); r = await q.evaluate(() => ITALIANO.Store.s.tests.A2);
+  ok(JSON.stringify(r.s) === JSON.stringify({ a: 7, l: 6, s: 6 }) && r.pass === false, 'A2 boundaries: 7/12 -> 7 (pass), 6/11 -> 6 and 13/24 -> 6 (fail): ' + JSON.stringify(r));
 
   // an exam where no section is marked at all (nothing scored in the quizzes, writing and speaking left) does not pass, and says so
-  await q.goto(base + '#'); await q.waitForSelector('#level-a1'); await q.goto(base + '#esame-a1'); await q.waitForSelector('.intro .btn.primary.big');
+  await q.goto(base + '#'); await q.waitForSelector('#level-a2'); await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
   await stubRuns([[0, 0], [0, 0], [0, 0]]);
   await q.click('.intro .btn.primary.big');
   for (let i = 0; i < 3; i++) await startSection();
   await startSection(); await q.waitForSelector('#write-answer'); await q.click('button:has-text("Leave this section unmarked")');
   await startSection(); await q.waitForSelector('#speak-answer'); await q.click('button:has-text("Leave this section unmarked")');
-  await q.waitForSelector('.result'); r = await q.evaluate(() => ITALIANO.Store.s.tests.A1); res = await text('.result');
+  await q.waitForSelector('.result'); r = await q.evaluate(() => ITALIANO.Store.s.tests.A2); res = await text('.result');
   ok(r.pass === false && JSON.stringify(r.s) === '{}' && Object.keys(r.un).length === 5, 'no section marked: not a pass: ' + JSON.stringify(r));
   ok(/Non ancora/.test(res) && /No section was marked, so the exam is not passed\. Not marked: Listening, Reading, Grammar and vocabulary, Writing, Speaking\./.test(res) && !/superat/i.test(res), 'no section marked: the result says so: ' + res);
 
   // A2: quizzes pass; writing rated by the learner as "Far off" (8/20 before, a fail), speaking left: passed on the marked sections only
-  await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
+  await q.goto(base + '#'); await q.waitForSelector('#level-a2'); await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
   await stubRuns([[8, 12], [9, 12], [14, 20]]);
   await q.click('.intro .btn.primary.big');
   for (let i = 0; i < 3; i++) await startSection();
@@ -178,7 +181,6 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   ok(/3 of 5 sections marked\s+25 \/ 36/.test(res), 'A2: the total counts only the marked sections: ' + res);
   await q.goto(base + '#'); await q.waitForSelector('#level-a2');
   ok(/Mock exam passed \(3 of 5 sections marked\)/.test(await text('#level-a2 .level-head')), 'home: a pass with unmarked sections says how many were marked');
-  ok(/Retake the mock exam/.test(await text('#level-a1 .level-head')), 'home: a failed A1 exam asks for a retake');
 
   // a marked section that fails is not saved by an unmarked one
   await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
@@ -203,7 +205,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   // In the exam, with the tutor: the model answer is not available until the tutor's mark has arrived (or the learner
   // chose to rate themselves, unmarked), and there is one tutor mark per section: "Get feedback" stays off after it.
   const modelBtn = '.task button:has-text("Show the model answer")', askBtn = '.task button:has-text("Get feedback from the tutor")';
-  await q.goto(base + '#'); await q.waitForSelector('#level-a1'); await q.goto(base + '#esame-a1'); await q.waitForSelector('.intro .btn.primary.big');
+  await q.goto(base + '#'); await q.waitForSelector('#level-a2'); await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
   await stubRuns([[12, 12], [12, 12], [12, 12]]);
   await q.click('.intro .btn.primary.big');
   for (let i = 0; i < 3; i++) await startSection();
@@ -225,13 +227,13 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   await q.click('.task button:has-text("Rate myself instead (not marked)")');
   ok(!(await q.$eval('.model', (m) => m.hidden)) && (await q.isDisabled(askBtn)), 'exam: choosing to rate oneself opens the model and the tutor is no longer asked');
   await q.click('.selfrate button:has-text("Partly")'); await q.click('.btn.primary:has-text("Next section")');
-  await q.waitForSelector('.result'); r = await q.evaluate(() => ITALIANO.Store.s.tests.A1);
+  await q.waitForSelector('.result'); r = await q.evaluate(() => ITALIANO.Store.s.tests.A2);
   ok(r.s.w === 5 && r.s.o == null && r.un.o.by === 'self', 'exam: the tutor mark (8/20 -> 5) is kept, the self-rated section is not marked: ' + JSON.stringify(r));
   // in the exam the tutor is told the unit's model answer and that a copy of it is no pass (outside the exam it is not)
   const examPrompt = await q.evaluate(() => window.__prompts.filter((x) => /"score"/.test(x)).pop() || '');
   ok(/The course's model answer to this task/.test(examPrompt) && /never give it a pass mark/.test(examPrompt), 'exam: the tutor\'s prompt carries the model answer and the no-copy rule');
   // the model answer shown while there was no tutor: when the tutor arrives later the section can no longer be tutor-marked
-  await q.goto(base + '#'); await q.waitForSelector('#level-a1'); await q.goto(base + '#esame-a1'); await q.waitForSelector('.intro .btn.primary.big');
+  await q.goto(base + '#'); await q.waitForSelector('#level-a2'); await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
   await stubRuns([[12, 12], [12, 12], [12, 12]]);
   await q.click('.intro .btn.primary.big');
   for (let i = 0; i < 3; i++) await startSection();
@@ -257,17 +259,17 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   await q.fill('#write-answer', 'Io sono Marta e abito a Roma con la mia famiglia.'); await q.click('.task .tutor-slot .btn.primary'); await q.waitForSelector('.fb-score');
   const fbDir = await q.evaluate(() => { const s = document.querySelector('.fb-score .it'); return [document.documentElement.dir, getComputedStyle(s.parentNode).direction, s.parentNode.textContent]; });
   ok(fbDir[0] === 'rtl' && fbDir[1] === 'ltr' && /^5 \/ 12$/.test(fbDir[2].trim()), 'he: the feedback score is drawn left to right: ' + fbDir);
-  await q.goto(base + '#esame-a1'); await q.waitForSelector('.exam-table');
+  await q.goto(base + '#esame-a2'); await q.waitForSelector('.exam-table');
   const cells = await q.evaluate(() => [...document.querySelectorAll('.exam-table td.num')].filter((td) => /\d/.test(td.textContent)).map((td) => getComputedStyle(td).direction + ' ' + td.textContent));
   ok(cells.length >= 2 && cells.every((c) => /^ltr \d+ \/ \d+$/.test(c)), 'he: the marks and the total in the exam table are drawn left to right: ' + cells);
   await q.evaluate(() => { ITALIANO.Store.setPref('lang', 'en'); ITALIANO.applyLanguage(); });
 
   // a result saved before the change (out of 20, a self-rating counted as 12): shown as old, never as passed
-  await q.evaluate(() => { const s = JSON.parse(localStorage.getItem('italiano.state.v1')); s.tests = { A1: { t: Date.now(), s: { a: 15, l: 12, s: 14, w: 12, o: 12 }, pass: true, u: {} } }; s.t = Date.now(); localStorage.setItem('italiano.state.v1', JSON.stringify(s)); });
-  await q.goto(base + '#'); await q.reload(); await q.waitForSelector('#level-a1');
-  const homeA1 = await text('#level-a1 .level-head');
-  ok(/Retake the mock exam/.test(homeA1) && !/Mock exam passed/.test(homeA1), 'home: an old saved result is not shown as passed: ' + homeA1);
-  await q.goto(base + '#esame-a1'); await q.waitForSelector('.intro .btn.primary.big');
+  await q.evaluate(() => { const s = JSON.parse(localStorage.getItem('italiano.state.v1')); s.tests = { A2: { t: Date.now(), s: { a: 15, l: 12, s: 14, w: 12, o: 12 }, pass: true, u: {} } }; s.t = Date.now(); localStorage.setItem('italiano.state.v1', JSON.stringify(s)); });
+  await q.goto(base + '#'); await q.reload(); await q.waitForSelector('#level-a2');
+  const homeA2 = await text('#level-a2 .level-head');
+  ok(/Retake the mock exam/.test(homeA2) && !/Mock exam passed/.test(homeA2), 'home: an old saved result is not shown as passed: ' + homeA2);
+  await q.goto(base + '#esame-a2'); await q.waitForSelector('.intro .btn.primary.big');
   const intro = await text('.intro');
   ok(/15 \/ 20/.test(intro) && !/15 \/ 12/.test(intro) && /saved before the exam used the CILS scale.*It no longer counts: retake the exam\./.test(intro), 'an old result is shown out of 20, marked as old: ' + intro);
   await q.close();

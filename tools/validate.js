@@ -12,14 +12,17 @@ const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘
 // FLOOR tagged drills per grammar section, so tagging the existing drills can land before the new ones (tools/content/README.md).
 // The target is 12 per section; a narrow one-rule section may honestly stop short of it, but not under FLOOR.
 const GROWN = 22, FLOOR = 6;
-// Repeats written before these checks existed ("unit|Italian"): a drill whose completed sentence is another drill's, a phrase
+// Repeats written before these checks existed ("unit|Italian"; the rebuilt A1 kept one): a drill whose completed sentence is another drill's, a phrase
 // that is a vocab example or dialogue line. Left as they are (indices must not move); nothing new may join them.
-const KNOWN = new Set(["a1-01|Come ti chiami?", "a1-01|Sto molto bene, grazie.", "a1-02|Parlo un po' di italiano.", "a1-02|Roma è una città molto bella.",
+const KNOWN = new Set(["a1-01|Sto molto bene, grazie.", "a2-01|Siamo partiti venerdì sera.", "a2-01|Ho perso il treno delle otto.",
+  "a2-01|Abbiamo fatto la coda per un'ora.", "a2-01|Abbiamo visto una mostra molto interessante.", "a2-07|Partiremo tra due settimane.",
+  "b2-08|Resto in attesa di un Suo cortese riscontro."]);
+// the same, for the A1 before the rebuild (content number 1; kept as tests/fixtures/a1-before-rebuild.js for the content
+// pipeline's tests): they hold only for that file, never for the rebuilt A1's units of the same ids
+const KNOWN_A1_1 = new Set(["a1-01|Come ti chiami?", "a1-01|Sto molto bene, grazie.", "a1-02|Parlo un po' di italiano.", "a1-02|Roma è una città molto bella.",
   "a1-03|Quanto costa un panino?", "a1-03|Il conto, per favore.", "a1-03|Un bicchiere d'acqua, per favore.", "a1-04|Ho trentadue anni.", "a1-04|Mio fratello è sposato.",
   "a1-06|Scusi, dov'è la stazione?", "a1-06|C'è una farmacia qui vicino?", "a1-07|Un tavolo per due, per favore.", "a1-10|Abito in un appartamento in centro.",
-  "a1-10|Il latte è nel frigorifero.", "a1-10|Il giardino è dietro la casa.", "a1-10|I vestiti sono nell'armadio.", "a1-11|Mi dispiace, non posso.", "a1-11|Che tempo fa oggi?",
-  "a2-01|Siamo partiti venerdì sera.", "a2-01|Ho perso il treno delle otto.", "a2-01|Abbiamo fatto la coda per un'ora.", "a2-01|Abbiamo visto una mostra molto interessante.",
-  "a2-07|Partiremo tra due settimane.", "b2-08|Resto in attesa di un Suo cortese riscontro."]);
+  "a1-10|Il latte è nel frigorifero.", "a1-10|Il giardino è dietro la casa.", "a1-10|I vestiti sono nell'armadio.", "a1-11|Mi dispiace, non posso.", "a1-11|Che tempo fa oggi?"]);
 // The written formats (tools/SCHEMA.md): a unit's `tasks` (F3 match, F5 sort, F7 passage, F10 transform), `tf` (F4) and
 // `order` (F6) on its dialogue and reading. p(message) reports a problem. Exported for tests/formats.test.js.
 const MATCH = ["qa", "halves", "colloc", "opposites", "signs"], HOW = ["formal", "informal", "plural", "singular", "negative", "past", "imperfect", "pronoun", "question"];
@@ -294,6 +297,7 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   if (mod.epoch !== undefined && !(Number.isInteger(mod.epoch) && mod.epoch >= 1)) err("epoch must be a whole number, 1 or more");
   checkExam(mod.exam, (m) => err(mod.level + ": " + m));
   if (mod.exam && !mod.units.some((u) => u.pratica || u.realia || u.listen)) err(mod.level + ": exam (the level's own tasks) needs units with In pratica material");
+  const known = (k) => KNOWN.has(k) || (mod.level === "A1" && !(mod.epoch > 1) && KNOWN_A1_1.has(k));
   const filled = new Map(); // a completed drill sentence -> where it first appears in the level
   mod.units.forEach((u, i) => {
     const p = (m) => err(u.id + ": " + m);
@@ -301,7 +305,17 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
     if (u.id !== want) p("id should be " + want);
     if (!isS(u.title) || !isS(u.subtitle)) p("title/subtitle");
     if (!Array.isArray(u.goals) || u.goals.length < 2) p("goals");
-    if (!Array.isArray(u.vocab) || u.vocab.length < 16 || u.vocab.length > 24) p("vocab count " + (u.vocab || []).length);
+    // A unit with In pratica material (`pratica`, `realia`, `listen`: the shape of the rebuilt A1, tools/SCHEMA.md) has its
+    // own counts: 24-64 headwords in lexical fields, 20-32 phrases, and writing task 1 optional beside writing2.
+    const rebuilt = !!(u.pratica || u.realia || u.listen), VOC = rebuilt ? [24, 64] : [16, 24];
+    if (!Array.isArray(u.vocab) || u.vocab.length < VOC[0] || u.vocab.length > VOC[1]) p("vocab count " + (u.vocab || []).length);
+    // fields: the lexical fields, runs [from, to] (inclusive) of vocab that cover every entry once, in order
+    if (u.fields !== undefined) {
+      const F = u.fields, n = (u.vocab || []).length;
+      if (!Array.isArray(F) || !F.length || !F.every((f) => f && typeof f === "object" && isS(f.en) && Number.isInteger(f.from) && Number.isInteger(f.to) && f.from <= f.to && Object.keys(f).every((k) => ["en", "from", "to", "contrast"].includes(k)))) p("fields must be a list of { en, from, to }");
+      else if (F[0].from !== 0 || F[F.length - 1].to !== n - 1 || F.some((f, i) => i && f.from !== F[i - 1].to + 1)) p("fields must cover the vocabulary once, in order (0-" + (n - 1) + "): " + F.map((f) => f.from + "-" + f.to).join(", "));
+      else if (new Set(F.map((f) => norm(f.en))).size !== F.length) p("fields: a name twice");
+    }
     const seen = new Set();
     (u.vocab || []).forEach((v) => {
       if (!Array.isArray(v) || v.length !== 4 || !v.every(isS)) p("vocab entry " + JSON.stringify(v));
@@ -407,11 +421,12 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
       u.drills.forEach((x, i) => {
         if (!isS(x.q) || !isS(x.a)) return;
         const k = norm(x.q.replace("___", x.a));
-        if (filled.has(k) && !KNOWN.has(u.id + "|" + x.q.replace("___", x.a))) p("drill " + i + " repeats " + filled.get(k) + ": " + x.q.replace("___", x.a)); else filled.set(k, u.id + " drill " + i);
+        if (filled.has(k) && !known(u.id + "|" + x.q.replace("___", x.a))) p("drill " + i + " repeats " + filled.get(k) + ": " + x.q.replace("___", x.a)); else filled.set(k, u.id + " drill " + i);
       });
-      if (u.phrases.length < 10 || u.phrases.length > 18) p("phrases count (want 10-18) " + u.phrases.length);
+      const PH = rebuilt ? [20, 32] : [10, 18];
+      if (u.phrases.length < PH[0] || u.phrases.length > PH[1]) p("phrases count (want " + PH.join("-") + ") " + u.phrases.length);
       const said = new Set((u.vocab || []).map((v) => norm(v[2])).concat((d.lines || []).map((l) => norm(l[1]))));
-      u.phrases.forEach((ph) => { if (said.has(norm(ph[0])) && !KNOWN.has(u.id + "|" + ph[0])) p("phrase is already a vocab example or dialogue line: " + ph[0]); });
+      u.phrases.forEach((ph) => { if (said.has(norm(ph[0])) && !known(u.id + "|" + ph[0])) p("phrase is already a vocab example or dialogue line: " + ph[0]); });
       if ((d.questions || []).length > 6) p("dialogue questions (want 3-6) " + d.questions.length);
       const rd = u.reading || {}, range = { A1: [50, 100], A2: [90, 155], B1: [155, 240], B2: [220, 320] }[mod.level];
       if (!isS(rd.title) || !isS(rd.text)) p("reading title/text");
@@ -420,7 +435,9 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
       if (!Array.isArray(rd.questions) || rd.questions.length < 4 || rd.questions.length > 8) p("reading questions (want 4-8) " + (rd.questions || []).length);
       (rd.questions || []).forEach((q) => { if (!isS(q.q) || !Array.isArray(q.options) || q.options.length !== 3 || !(q.a >= 0 && q.a < 3)) p("reading question " + q.q); });
       if (new Set((rd.questions || []).map((q) => q.a)).size < 2) p("reading answers all same index");
-      const w = u.writing || {}; if (!isS(w.prompt) || !isS(w.model) || !Array.isArray(w.words) || w.words.length !== 2) p("writing");
+      const w = u.writing || {};
+      if (rebuilt && u.writing === undefined) { if (u.writing2 === undefined) p("writing: a unit needs writing or writing2"); }
+      else if (!isS(w.prompt) || !isS(w.model) || !Array.isArray(w.words) || w.words.length !== 2) p("writing");
       else { const n = wc(w.model); if (n < w.words[0] * 0.8 || n > w.words[1] * 1.25) p("writing model length " + n + " vs " + w.words); }
       const sp2 = u.speaking || {}; if (!isS(sp2.prompt) || !isS(sp2.model) || !Array.isArray(sp2.points) || sp2.points.length < 3) p("speaking");
     }

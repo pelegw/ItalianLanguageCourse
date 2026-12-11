@@ -3,8 +3,8 @@
    (tools/content/specs/<level>/cast.json) contradict, and reserved names used for someone else. Heuristic: it lists
    candidates, each with the rule that fired, for a writer or reviewer to judge; it never changes anything.
 
-     node tools/content/cast.js [content/next/a1.js] [tools/content/specs/a1/cast.json]     (a report)
-     run.js cast --level a1 --file content/next/a1.js                                        (the pipeline's step)
+     node tools/content/cast.js [content/a1.js] [tools/content/specs/a1/cast.json]          (a report; A1 since the switch)
+     run.js cast --level a2 --file content/next/a2.js                                        (the pipeline's step, on a staged level)
 
    A fact is read clause by clause (a sentence cut at , ; : and before e / ma / però): a clause belongs to the cast member
    it names, else to the last one named earlier in the sentence; a clause with no name but a first-person verb belongs to
@@ -478,7 +478,7 @@ module.exports = { loadCast, withSpare, spareTable, identityTable, identityClash
 
 if (require.main === module) {
   const ROOT = path.join(__dirname, "..", "..");
-  const file = path.resolve(process.argv[2] || path.join(ROOT, "content", "next", "a1.js")), cf = path.resolve(process.argv[3] || path.join(ROOT, "tools", "content", "specs", "a1", "cast.json"));
+  const file = path.resolve(process.argv[2] || path.join(ROOT, "content", "a1.js")), cf = path.resolve(process.argv[3] || path.join(ROOT, "tools", "content", "specs", "a1", "cast.json"));
   const mod = L.loadFile(file), cast = loadCast(cf), all = castCheck(mod, cast), by = {}, rules = {};
   all.forEach((c) => { by[c.unit] = (by[c.unit] || 0) + 1; const r = c.rule.split(":")[0]; rules[r] = (rules[r] || 0) + 1; });
   console.log("cast candidates: " + all.length);

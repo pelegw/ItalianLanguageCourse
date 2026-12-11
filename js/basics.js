@@ -259,18 +259,18 @@
     return a;
   })();
   const DATES = MONTHS.flatMap((_, m) => Array.from({ length: LEN[m] }, (__, d) => [d + 1, m + 1]));
-  deck("n1", "numbers", "A1", ["a1-02"], 21, (i) => item("num", i));
+  deck("n1", "numbers", "A1", ["a1-02", "a1-05"], 21, (i) => item("num", i));
   deck("n2", "numbers", "A1", ["a1-03"], 80, (i) => item("num", 21 + i));
   deck("n3", "numbers", "A1", ["a1-03"], 500, (i) => item("euro", 1 + Math.floor(i / 10), (i % 10) * 10));
-  deck("n4", "numbers", "A2", [], 899, (i) => item("num", 101 + i));
-  deck("n5", "numbers", "A2", [], N5.length, (i) => item("num", N5[i][0], N5[i][1]));
-  deck("d1", "days", "A1", ["a1-08"], 7, (i) => item("day", i));
-  deck("m1", "dates", "A1", ["a1-11"], 12, (i) => item("month", i));
-  deck("m2", "dates", "A1", ["a1-11"], DATES.length, (i) => item("date", DATES[i][0], DATES[i][1]));
-  deck("t1", "time", "A1", ["a1-05"], 13, (i) => (i < 11 ? item("clock", i + 1, 0) : item(i === 11 ? "noon" : "midnight")));
-  deck("t2", "time", "A1", ["a1-05"], 36, (i) => item("clock", 1 + Math.floor(i / 3), [15, 30, 45][i % 3]));
-  deck("t3", "time", "A1", ["a1-05"], 132, (i) => item("clock", 1 + Math.floor(i / 11), 5 * (1 + (i % 11))));
-  deck("t4", "time", "A2", [], 276, (i) => item("time24", 1 + Math.floor(i / 12), 5 * (i % 12)));
+  deck("n4", "numbers", "A1", ["a1-16", "a1-17"], 899, (i) => item("num", 101 + i));
+  deck("n5", "numbers", "A1", ["a1-17"], N5.length, (i) => item("num", N5[i][0], N5[i][1]));
+  deck("d1", "days", "A1", ["a1-08", "a1-09"], 7, (i) => item("day", i));
+  deck("m1", "dates", "A1", ["a1-10", "a1-17"], 12, (i) => item("month", i));
+  deck("m2", "dates", "A1", ["a1-17"], DATES.length, (i) => item("date", DATES[i][0], DATES[i][1]));
+  deck("t1", "time", "A1", ["a1-09"], 13, (i) => (i < 11 ? item("clock", i + 1, 0) : item(i === 11 ? "noon" : "midnight")));
+  deck("t2", "time", "A1", ["a1-09"], 36, (i) => item("clock", 1 + Math.floor(i / 3), [15, 30, 45][i % 3]));
+  deck("t3", "time", "A1", ["a1-09"], 132, (i) => item("clock", 1 + Math.floor(i / 11), 5 * (1 + (i % 11))));
+  deck("t4", "time", "A1", ["a1-13"], 276, (i) => item("time24", 1 + Math.floor(i / 12), 5 * (i % 12)));
   deck("l1", "alphabet", "A1", ["a1-01"], 26, (i) => item("letter", i));
   deck("l2", "alphabet", "A1", ["a1-01", "a1-05"], SPELL.length, (i) => item("spell", i));
   deck("c1", "countries", "A1", ["a1-02"], COUNTRIES.length, (i) => item("country", i));
@@ -505,10 +505,12 @@
     // by index: l1 every letter; c1 every country; c4 every continent
     l1: null, l2: [10, 0, 22, 25, 28, 29, 32], c1: null, c2: [18, 19, 16, 17, 46, 47, 10, 11], c3: [8, 16, 15, 23, 28, 7, 9], c4: null,
   };
-  // the steps a unit's lessons teach, linked from the unit and drawn into its practice round; n4, n5 and t4 (A2: hundreds,
-  // thousands, the 24-hour clock) are not linked from an A1 unit on purpose
-  // (one table, so that renumbering the A1 units changes only this line; a unit may link to steps of several topics)
-  const UNITS = { "a1-01": ["l1", "l2"], "a1-02": ["n1", "c1", "c2", "c3", "c4"], "a1-03": ["n2", "n3"], "a1-05": ["t1", "t2", "t3", "l2"], "a1-08": ["d1"], "a1-11": ["m1", "m2"] };
+  // the steps a unit's lessons teach, linked from the unit and drawn into its practice round (the rebuilt A1's links,
+  // tools/content/specs/a1/README.md: hundreds, thousands and the 24-hour clock are A1 now, from a1-13, a1-16 and a1-17)
+  // (one table, the one that counts, so that renumbering the A1 units changes only this line and the decks' own lists above;
+  // a unit may link to steps of several topics)
+  const UNITS = { "a1-01": ["l1", "l2"], "a1-02": ["n1", "c1", "c2", "c3", "c4"], "a1-03": ["n2", "n3"], "a1-05": ["l2", "n1"], "a1-08": ["d1"],
+    "a1-09": ["t1", "t2", "t3", "d1"], "a1-10": ["m1"], "a1-13": ["t4"], "a1-16": ["n4"], "a1-17": ["m1", "m2", "n4", "n5"] };
   const playable = (id) => !!PLAN[id];
   const topics = () => TOPICS.filter((tp) => tp.steps.some(playable)).map((tp) => Object.assign({}, tp, { steps: tp.steps.filter(playable) }));
   const topicOf = (id) => topics().find((tp) => tp.steps.includes(id));
@@ -560,7 +562,7 @@
   }
   // the first step not yet passed among those a unit teaches (or its first, once all are passed)
   const forUnit = (unitId) => { const s = (UNITS[unitId] || []).filter(playable); return s.find((id) => !passed(id)) || s[0] || null; };
-  // the same for each topic the unit teaches: one link per topic (a1-05: the time and spelling)
+  // the same for each topic the unit teaches: one link per topic (a1-09: the time and the days)
   const linksFor = (unitId) => { const s = (UNITS[unitId] || []).filter(playable), out = []; for (const id of s) { const tp = topicOf(id).id; if (!out.some((x) => topicOf(x).id === tp)) out.push(s.filter((y) => topicOf(y).id === tp).find((y) => !passed(y)) || id); } return out; };
 
   /* ---------- items ---------- */

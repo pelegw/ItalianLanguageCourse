@@ -16,7 +16,7 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   `ACCENTED`: words an accent turns into another word); `ITALIANO.grade` no longer forgives a slip that makes a word
   the course uses (nor one whose plain spelling is a word the course uses: "parlo" for "parlò"). The grammar page has
   "Hide the forms" on marked tables (unscored). Written formats (only in units that have the data, `tasks`, `tf`, `order`:
-  so far a2-04): match, sort, text with gaps, transformation (deck `tk`), true/false, ordering and the generated sorts
+  a2-04 and every unit of A1): match, sort, text with gaps, transformation (deck `tk`), true/false, ordering and the generated sorts
   (gender, "who says it"; deck `x`, fixed slots: `Pool.marks`); renderers `sort`, `order`, `passage` in `RENDER`, by keys
   only as well; a text with gaps scores one per gap (`score` in `api.answer`). Pairs items have their own deck `fp`.
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
@@ -78,14 +78,14 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   speaking question (`js/exercises.js`), which reads `Speech.canListen()` when each question is drawn.
 - `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling
   (make-pack keeps the translations of a list that grew at the end; drills may number 20-84; `--level a1` limits it to one level).
-- `content/next/a1.js` — the rebuilt A1 (20 units, `next: true`), staged until it replaces `content/a1.js` with `epoch: 2`.
-  A level's content number (`epoch`, tools/SCHEMA.md): saved progress keeps the number per level (`ep`), and a higher one
-  drops that level's unit marks, deal records, misses, mock-exam result and flashcards (`epochs` in `js/core.js`, also in
-  the sync merge: the level's part comes from the copy with the higher number; tests/epoch.test.js, tests/stack.e2e.js).
-  On the self-hosted copy an admin can switch on "Preview the next A1" in Options (`Store.preview`): that browser then loads
-  `content/next/a1.js` instead (core.js writes its script tag), keeps progress under `italiano.preview.*`, never syncs, and
-  shows a banner with the way out; a flag left for anyone else is dropped. nginx serves `content/next/` like the rest
-  of `content/` (signed in only), and its version hash covers it.
+- `content/a1.js` is the rebuilt A1 (20 units, `epoch: 2`, switched in on 2026-12-11 from the staging file
+  `content/next/a1.js`, which is gone; the 12-unit A1 before it is `tests/fixtures/a1-before-rebuild.js`, for the content
+  pipeline's tests only). A level's content number (`epoch`, tools/SCHEMA.md): saved progress keeps the number per level
+  (`ep`), and a higher one drops that level's unit marks, deal records, misses, mock-exam result and flashcards (`epochs` in
+  `js/core.js`, also in the sync merge: the level's part comes from the copy with the higher number; tests/epoch.test.js,
+  tests/stack.e2e.js). The admins' preview of the staged A1 ended with the switch: core.js drops its keys
+  (`italiano.preview.*`) at load, and `ITALIANO.register` ignores a module with `next: true` (a staging file is never
+  course content). nginx's version hash covers every folder under `content/`, so a staging folder would count.
 - `tools/content/` (`run.js`, README.md) — the pipeline for new drills, phrases and comprehension questions written by
   model agents: tag drills with their grammar section (`g`), write, mechanical gate, two blind solvers (accept or drop,
   never rewrite), append by text with reload-and-compare, a review sheet, and pack-todo / pack-apply for translators.
@@ -99,13 +99,16 @@ Exam skills: `tx` (the transaction heard and read, its useful phrases and questi
 speaking check or self-rating), `pt` (everyday texts and monologues with their questions) and `p3` (a mixed round, deck
 `pq`); its weekly check is 20 questions (16 otherwise). Listening items there go through Speech in the named voice and
 are left out without a voice or with "I can't listen right now". `qlang: "it"` shows questions and instructions in
-Italian; a grammar section with `beyond: true` is labelled and never in the mock exam. No real unit has this material
-yet: the test fixture `tests/fixtures/pratica-unit.js` (appended to A1 by `tests/pratica.test.js` only) has all of it.
+Italian; a grammar section with `beyond: true` is labelled and never in the mock exam. Every A1 unit has this material (a
+transaction, 35 realia and 10 monologues in all, `qlang: "it"` from a1-11, `beyond` on the third section of a1-15 and
+a1-19); A2-B2 have none. The test fixture `tests/fixtures/pratica-unit.js` (appended to A1 by `tests/pratica.test.js`
+only) has every field. A1 units also have lexical `fields` over their 28-63 words and 20-31 phrases (validate.js gives
+units with In pratica material their own counts, tools/SCHEMA.md); the screens do not show the fields yet.
 Each level ends with a mock exam in the five CILS sections (`examView` in `js/app.js`, scale in `I.examScale` in
 `js/tasks.js`). A level with its own `exam` tasks (tools/SCHEMA.md) builds the sections from the units' In pratica
 material in Italian (`Rounds.exam`): listening is not marked without sound (`un: { by: "quiet" }`), writing is the mean
 (rounded down) of the tutor-marked `exam.writing` task and a rule-marked form, speaking starts with the examiner's
-questions (unmarked); other levels keep the exam as it was. at A1 and A2 each section is out of 12 and passed at 7 (60 in all), at B1 and B2 out of 20 and passed
+questions (unmarked); A1 has its own (3 writing, 3 speaking, 2 forms, 10 examiner's questions), A2-B2 keep the exam as it was. At A1 and A2 each section is out of 12 and passed at 7 (60 in all), at B1 and B2 out of 20 and passed
 at 11; every marked section must pass. The tutor marks writing and speaking out of 20 and the browser converts
 (`I.fromTwenty`: 11 → 7, 10 → 6). A writing or speaking section without a tutor mark (rated by the learner, left,
 or no tutor) is shown as not marked, takes no part in the pass rule, and the result says so. Results saved before
@@ -142,18 +145,24 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   words, the countries from `tools/content/specs/a1/basics-countries.json` plus i Paesi Bassi); no native speaker has
   checked them, and their audio (letter names said alone, long spellings) has not been recorded or listened to. Clock faces are small on phones (the "pick the
   clock" options, about 100 px), and on 320 px screens the reference card's rows wrap.
-- Italian content was written by Claude and has not had a native-speaker review.
-- Written formats: only a2-04 has data (12 tasks, 12 true/false, 4 ordering runs), written by Claude in one pass and not
-  solved blind; no one has checked that each ordering run has one order or each match pair fits one side only. Deck `pq`
-  (transactions, realia, monologues) waits for those fields. The new screens were tried in headless Chromium only.
-- Exam writing and speaking tasks are the level's own unit tasks (their model answers can have been seen) until the exam
+- Italian content was written by Claude and has not had a native-speaker review. That includes the whole rebuilt A1
+  (written by model agents from specifications, each item read or solved blind by two other models, then fix rounds;
+  tools/content/specs/a1/README.md): no person has read it. Still open there: the spare personal names (identities
+  deferred, `tests/out/content/a1next/fix/deferred-names.json`, outside the repo), pronunciation (no unit teaches it), and
+  more variety of exercise formats. Its Russian and Hebrew are not made yet: 1,054 of 6,978 slots per language were carried
+  from the old A1 (same Italian and English), the rest is `EN:` (the lang test fails until it is translated).
+- Written formats: a2-04 (12 tasks, 12 true/false, 4 ordering runs, written by Claude in one pass and not solved blind)
+  and A1 (237 tasks, 159 true/false, 20 ordering runs, through the rebuild's readers); no person has checked that each
+  ordering run has one order or each match pair fits one side only. The new screens were tried in headless Chromium only.
+- Exam writing and speaking tasks at A2-B2 are the level's own unit tasks (their model answers can have been seen) until the exam
   gets its own (a later slice): the model answer, once shown, ends tutor marking for that section, and the tutor is told the
   model answer and to give no pass to a copy of it.
 - Typed answers (gaps, verb forms, pairs, missing letters) accept only the course's form plus a drill's `also`; no
-  native speaker has checked them. Drills are typed by the closed-set rule only (126 of 1,566; the open blind solve that
-  sets `typed` has not run); their English decides between articles and prepositions, and one known second answer
-  ("Di domenica") is in `also`. Tables marked with `verb`/`pairs` were marked by Claude. That includes the items added through
-  the content pipeline (651 drills, 251 phrases, 126 dialogue questions, 124 reading questions over the four levels): each
+  native speaker has checked them. 716 of 2,340 drills are typed: in A1 681 (452 with `base` and `typed: true` from the
+  rebuild's blind solve, the rest by the closed-set rule); in A2-B2 by the closed-set rule only (the open blind solve that
+  sets `typed` has not run there). Their English decides between articles and prepositions; known second answers are in
+  `also`. Tables marked with `verb`/`pairs` were marked by Claude. That includes the items added through
+  content pipeline in A2-B2 (the old A1's share left with it): each
   was written by one model, passed the mechanical gate, was solved blind by two other models and read once more in a
   whole-level pass, but no person has read them. The review sheets (`tests/out/content/<level>/sheet/`, not in the repo)
   list the items most worth a person's look.
@@ -171,8 +180,9 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   can still replace newer server progress. A change made during sign-out's own requests is kept in the browser
   (with the learner's email) until that learner signs in again or someone else does.
   Content numbers (`epoch`): a tab still running the code from before a level's switch keeps whatever `ep` it received and
-  can save old-level progress under the new number until Refresh reloads it (at its next move); not tried by hand. The
-  pack-carry and epoch tools have not yet been used on a real switch (S13).
+  can save old-level progress under the new number until Refresh reloads it (at its next move); not tried by hand. A1's
+  switch (epoch 2) is the first real use of the epoch and pack-carry tools; it has been tried only in the automated tests,
+  not by hand on a device that holds old A1 progress.
 - The recorded course audio was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
   transcribed back by Azure and compared (that is how the spoken "barra", "punto" and English table cells were found;
   `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.
@@ -186,9 +196,10 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   from the account's creation time; until the invite-code hooks land, attempts carry no wrong-code count or detail.
 - `tools/.packwork/build.js` (local only) also rewrites unit translations from its stale `out/` files: after running it,
   keep the committed units and take only `ui` from its result (done that way for the sign-in problems strings).
-- The content pipeline (`tools/content/`) has run once for each level (one writing round). Seventeen grammar sections
-  are still under its target of 12 tagged drills: a1-01 (two), a1-05, a1-06 (two), a1-07, a1-10, a2-08, b1-01 (two), b1-03,
-  b1-04 (two), b1-05, b1-08, b1-09, b2-08; some existing drills carry no section tag where the two taggers disagreed. The
+- The content pipeline (`tools/content/`) has run once for each level (one writing round). Ten grammar sections
+  are still under its target of 12 tagged drills: a2-08, b1-01 (two), b1-03, b1-04 (two), b1-05, b1-08, b1-09, b2-08 (the
+  rebuilt A1 came from its own steps, `next.js`; run.js's targets are for the classic unit shape, and its tests run on the
+  old A1); some existing drills carry no section tag where the two taggers disagreed. The
   gate's word check drops some good items (irregular passato remoto such as "ruppe", a few ordinary words), and near
   copies of a unit's own sentences were the main reason among the 144 items the whole-level read held back.
   The whole-level read's holds and English fixes (`hold.json`) and the pipeline's other working files live under

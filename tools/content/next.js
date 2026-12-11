@@ -22,8 +22,8 @@ const COV = require("../coverage.js"); // practiceNeeds: what a unit's practice 
 const { stop } = L;
 
 /* ------------------------------------------------------------ constants */
-// Where each kind of ending is taught in the rebuilt A1 (lib.js TAUGHT holds today's units). Keys of lib.js; a unit id
-// the level does not have switches the ending off.
+// Where each kind of ending is taught in a staged level (for A1 the same map as lib.js TAUGHT since the switch). Keys of
+// lib.js; a unit id the level does not have switches the ending off.
 const TAUGHT_NEXT = { a1: { nominal: "a1-02", numerals: "a1-02", presentAre: "a1-04", presentEreIre: "a1-07", isc: "a1-07", reflexive: "a1-09", ordinals: "a1-12", participle: "a1-18" } };
 // Function words every unit may use (articles, prepositions with and without the article, pronouns, conjunctions), and
 // the stubs an apostrophe leaves (dov'è, com'è, cos'è).

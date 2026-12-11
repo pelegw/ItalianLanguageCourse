@@ -197,20 +197,20 @@ const tokens = (t) => String(t || "").split(/[^\p{L}]+/u).filter(Boolean);
 /* ---------- is a word known? ---------- */
 // A word of a new item is known when the course has used it by the end of the unit, or when it is a numeral, or when it
 // is a form of a known word made with an ending the course has taught by then. No other likeness counts (a shared first
-// four letters used to be enough, so "parla" passed at a1-02 though third-person -are is taught in a1-05).
+// four letters used to be enough, so "parla" passed at a1-02 though third-person -are is taught later).
 
 // Where each kind of ending is first taught: the unit whose grammar section heading is quoted (content/<level>.js,
-// read 2026-12). tests/content.test.js checks that each unit still has that heading.
+// read 2026-12; A1 as rebuilt, the same map as TAUGHT_NEXT in next.js). tests/content.test.js checks that each unit still has that heading.
 const TAUGHT = {
   nominal: "a1-02",       // a1-02 "Adjectives agree: -o, -a, -i, -e" (with a1-03 "Nouns: masculine or feminine, singular or plural")
-  numerals: "a1-02",      // a1-02 "Numbers 0-20" (a1-03 "Numbers to 100, prices and ordering", a1-11 "Months and dates")
-  presentAre: "a1-05",    // a1-05 "Regular verbs in -are"
+  numerals: "a1-02",      // no heading: numbers are taught in Le basi, its first deck (0-20) linked from a1-02
+  presentAre: "a1-04",    // a1-04 "Regular verbs in -are; verbs in -care and -gare"
   presentEreIre: "a1-07", // a1-07 "Regular verbs in -ere and -ire"
   isc: "a1-07",           // a1-07 "-ire verbs with -isc-: preferire, capire, finire"
-  ordinals: "a1-11",      // a1-11 "Months and dates" (il primo maggio)
-  participle: "a1-12",    // a1-12 "The passato prossimo with avere"
+  ordinals: "a1-12",      // a1-12 "Ordinal numbers: primo to decimo"
+  participle: "a1-18",    // a1-18 "The passato prossimo with avere"
   mente: "a2-01",         // no heading teaches -mente; allowed from the start of A2
-  reflexive: "a2-02",     // a2-02 "Reflexives with modal verbs and infinitives" (lavarti, alzarmi)
+  reflexive: "a1-09",     // a1-09 "Reflexive verbs: svegliarsi, alzarsi" (lavarti, alzarmi)
   imperfetto: "a2-03",    // a2-03 "The imperfetto: regular forms"
   clitic: "a2-05",        // a2-05 "Direct object pronouns: forms and position" (pronouns joined to an infinitive: farlo)
   futuro: "a2-07",        // a2-07 "Futuro semplice: regular verbs"
@@ -223,8 +223,8 @@ const TAUGHT = {
   congImpf: "b1-09",      // b1-09 "Congiuntivo imperfetto: forms"
   remoto: "b2-03",        // b2-03 "Passato remoto: regular forms"
 };
-const TAUGHT_HEADING = { nominal: /Adjectives agree/, numerals: /Numbers 0-20/, presentAre: /Regular verbs in -are/, presentEreIre: /Regular verbs in -ere and -ire/,
-  isc: /-isc-/, ordinals: /Months and dates/, participle: /passato prossimo with avere/, mente: null, reflexive: /Reflexives with modal verbs and infinitives/, imperfetto: /imperfetto: regular forms/, clitic: /Direct object pronouns/,
+const TAUGHT_HEADING = { nominal: /Adjectives agree/, numerals: null, presentAre: /Regular verbs in -are/, presentEreIre: /Regular verbs in -ere and -ire/,
+  isc: /-isc-/, ordinals: /Ordinal numbers/, participle: /passato prossimo with avere/, mente: null, reflexive: /Reflexive verbs: svegliarsi/, imperfetto: /imperfetto: regular forms/, clitic: /Direct object pronouns/,
   futuro: /Futuro semplice: regular/, issimo: /-issimo/, imperative: /informal imperative/, gerundio: /gerundio/, condizionale: /Condizionale presente: regular/, clitic2: /Combined pronouns/,
   congPres: /Congiuntivo presente: regular/, congImpf: /Congiuntivo imperfetto: forms/, remoto: /Passato remoto: regular/ };
 // verb endings by conjugation, by what teaches them
@@ -305,7 +305,7 @@ const ARTICLE = /^(il|lo|la|i|gli|le|l|un|uno|una|un')$/;
 // how the check treats existing items as if they were new).
 function lexicon(course, unitId, opts) {
   const known = knownWords(course, unitId, opts), rank = unitRank(course), here = rank.get(unitId);
-  // opts.taught: another map of where each ending is taught (the rebuilt A1 teaches them in other units: tools/content/next.js)
+  // opts.taught: another map of where each ending is taught (a staged level, tools/content/next.js; for A1 the same as TAUGHT since the switch)
   const T = (opts && opts.taught) || TAUGHT, on = (k) => rank.has(T[k]) && rank.get(T[k]) <= here;
   // verb lemmas: infinitives of the vocabulary and of the course text (alzarsi counts as alzare)
   const verbs = { are: new Set(), ere: new Set(), ire: new Set() };

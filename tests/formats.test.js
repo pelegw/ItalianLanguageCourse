@@ -22,17 +22,17 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     const plan = await p.evaluate(() => {
       const I = ITALIANO, loc = (id) => I.loc(I.unitById(id)), out = [];
       if (I.Speech.canSpeak()) return 'a voice is on the page';
-      // a typed gap with an "also" (a1-08: "La domenica", "Di domenica" also right), and one typed wrong
-      const u8 = loc('a1-08'), di = I.unitById('a1-08').drills.findIndex((d) => d.also && I.Pool.typedDrill(d));
-      out.push(['gap', I.Q.drill(u8, u8.drills[di], true), 'di', 'good', 'alt']);
+      // a typed gap with an "also" (a1-12: "fai", "fa'" also right), and one typed wrong
+      const u12 = loc('a1-12'), di = I.unitById('a1-12').drills.findIndex((d) => d.also && I.Pool.typedDrill(d));
+      out.push(['gap', I.Q.drill(u12, u12.drills[di], true), I.unitById('a1-12').drills[di].also[0], 'good', 'alt']);
       const u6 = loc('a1-06'), gi = I.unitById('a1-06').drills.findIndex((d) => I.Pool.typedDrill(d));
       out.push(['gap-wrong', I.Q.drill(u6, u6.drills[gi], true), 'zzz', 'bad', null]);
-      // a verb form typed with its accent off: right, with the note (a1-11: può)
-      const F11 = I.Pool.forms(I.unitById('a1-11')), fa = F11.find((f) => f.verb && /[àèéìòù]/.test(f.form));
-      out.push(['form', I.Q.form(loc('a1-11'), fa, 'type'), I.strip(fa.form), 'good', 'accent']);
+      // a verb form typed with its accent off: right, with the note (a1-10: può)
+      const F10 = I.Pool.forms(I.unitById('a1-10')), fa = F10.find((f) => f.verb && /[àèéìòù]/.test(f.form));
+      out.push(['form', I.Q.form(loc('a1-10'), fa, 'type'), I.strip(fa.form), 'good', 'accent']);
       // who? by its number key
       const fw = I.Pool.forms(I.unitById('a1-08')).find((f) => f.who);
-      out.push(['who', I.Q.form(u8, fw, 'who'), null, 'good', null]);
+      out.push(['who', I.Q.form(loc('a1-08'), fw, 'who'), null, 'good', null]);
       // a participle from its infinitive (a2-01)
       const fp = I.Pool.pairs(I.unitById('a2-01')).find((f) => f.pair && f.dir === 0);
       out.push(['pair', I.Q.form(loc('a2-01'), fp, 'type'), fp.form, 'good', null]);
@@ -82,17 +82,17 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     if (over > 0) errs.push(code + ': the page scrolls sideways by ' + over + 'px');
 
     // the grammar page: "hide the forms", by keyboard only; unscored, nothing kept
-    await p.goto(base + '#a1-08-g'); await p.waitForTimeout(200);
-    const before = await p.evaluate(() => JSON.stringify(ITALIANO.Store.s.units['a1-08'] || {}));
+    await p.goto(base + '#a1-07-g'); await p.waitForTimeout(200);
+    const before = await p.evaluate(() => JSON.stringify(ITALIANO.Store.s.units['a1-07'] || {}));
     await p.focus('#hide-forms-0'); await p.keyboard.press('Space'); await p.waitForTimeout(80);
-    const hid = await p.evaluate(() => { const t = document.querySelector('section.gram table.gt'); return { peeks: t.querySelectorAll('.peek').length, shown: [...t.querySelectorAll('td.it')].filter((td) => /^(vado|faccio|andiamo)$/.test(td.textContent)).length, say: [...t.querySelectorAll('.tsay')].every((x) => x.style.visibility === 'hidden') }; });
-    if (hid.peeks !== 12 || hid.shown || !hid.say) errs.push(code + ': hiding the forms of andare and fare should hide 12 cells and the voice buttons: ' + JSON.stringify(hid));
+    const hid = await p.evaluate(() => { const t = document.querySelector('section.gram table.gt'); return { peeks: t.querySelectorAll('.peek').length, shown: [...t.querySelectorAll('td.it')].filter((td) => /^(prendo|dormo|prendiamo)$/.test(td.textContent)).length, say: [...t.querySelectorAll('.tsay')].every((x) => x.style.visibility === 'hidden') }; });
+    if (hid.peeks !== 12 || hid.shown || !hid.say) errs.push(code + ': hiding the forms of prendere and dormire should hide 12 cells and the voice buttons: ' + JSON.stringify(hid));
     await p.screenshot({ path: OUT + 'hide-forms-' + code + '.png', fullPage: true });
     await p.focus('section.gram table.gt .peek'); await p.keyboard.press('Enter'); await p.waitForTimeout(50);
     if ((await p.evaluate(() => document.querySelectorAll('section.gram table.gt .peek').length)) !== 11) errs.push(code + ': Enter on a hidden form should show that one');
     await p.focus('#hide-forms-0'); await p.keyboard.press('Space'); await p.waitForTimeout(50);
     if ((await p.evaluate(() => document.querySelectorAll('section.gram .peek').length)) !== 0) errs.push(code + ': the switch off should show every form');
-    if ((await p.evaluate(() => JSON.stringify(ITALIANO.Store.s.units['a1-08'] || {}))) !== before) errs.push(code + ': hiding the forms changed saved progress');
+    if ((await p.evaluate(() => JSON.stringify(ITALIANO.Store.s.units['a1-07'] || {}))) !== before) errs.push(code + ': hiding the forms changed saved progress');
     const label = await p.evaluate(() => document.querySelector('label.switch:has(#hide-forms-0)').textContent);
     if (code !== 'en' && /Hide the forms/.test(label)) errs.push(code + ': "Hide the forms" is not translated');
   }
@@ -205,19 +205,19 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
   errs.push(...await p.evaluate(() => {
     const I = ITALIANO, bad = [], d = (id, q) => { const u = I.unitById(id); return [u, u.drills.find((x) => x.q === q)]; };
     if (I.Pool.typedDrill({ q: 'x ___', a: 'il', options: ['il', 'la', 'lo'], typed: false })) bad.push('typed: false did not keep a closed-set drill a choice');
-    for (const [id, q, typed, alt] of [['a1-10', 'Il latte è ___ frigorifero.', 'in', 'alt'], ['a1-10', 'La nonna è ___ giardino con il cane.', 'nel', 'alt'], ['b2-04', '«Questo è il mio posto.» → Sosteneva che quello fosse il ___ posto.', 'proprio', 'alt']]) {
+    for (const [id, q, typed, alt] of [['b1-10', 'Questa notizia è stata diffusa ___ tutti i giornali.', 'su', 'alt'], ['b2-04', '«Questo è il mio posto.» → Sosteneva che quello fosse il ___ posto.', 'proprio', 'alt']]) {
       const [u, x] = d(id, q), it = I.Q.drill(I.loc(u), x, true);
       if (it.type !== 'type' || it.grade(typed) !== alt) bad.push(id + ': "' + typed + '" in "' + q + '" should be also right');
     }
-    for (const [id, q] of [['a1-10', 'Faccio colazione ___ balcone.'], ['b2-10', 'Chi è responsabile ___ questo ritardo?'], ['b2-10', 'Mio fratello è sempre stato bravo ___ matematica.']]) {
+    for (const [id, q] of [['b2-10', 'Chi è responsabile ___ questo ritardo?'], ['b2-10', 'Mio fratello è sempre stato bravo ___ matematica.']]) {
       const [u, x] = d(id, q); if (I.Q.drill(I.loc(u), x, true).type !== 'choice') bad.push(id + ': "' + q + '" should stay a choice (typed: false)');
     }
     return bad;
   }));
   // validate.js reports a verb mark that gives no typed form (kept only for "Hide the forms")
   {
-    const out = require('child_process').execFileSync('node', [require('path').join(__dirname, '..', 'tools', 'validate.js'), require('path').join(__dirname, '..', 'content', 'a1.js')]).toString();
-    if (!/! a1-12: verb on "The passato prossimo with essere" gives no typed form/.test(out)) errs.push('validate: no warning for a verb mark that gives no typed form');
+    const out = require('child_process').execFileSync('node', [require('path').join(__dirname, '..', 'tools', 'validate.js'), require('path').join(__dirname, '..', 'content', 'a2.js')]).toString();
+    if (!/! a2-02: verb on "Reflexives in the passato prossimo" gives no typed form/.test(out)) errs.push('validate: no warning for a verb mark that gives no typed form');
   }
   // tools/validate.js refuses a bad example of each new field (and passes the unit they were made from)
   {

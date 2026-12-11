@@ -37,7 +37,8 @@ are both exactly those of a translated slot of the old content (any unit, any li
 speaker's sex) whose stamp is current; everything else is `"EN: ..."`, the other levels and `ui` are untouched, and the
 counts carried and to translate are printed per unit and field. Old files can be given as `REF:path` (e.g.
 `main:content/a1.js`, `main:content/lang/ru.js`). After translating, the same command with `--check` fails if a carried
-translation was altered.
+translation was altered. A1's switch (2026-12-11) was made this way from the old A1 (with A2-B2 as further sources):
+1,054 of 6,978 slots carried in each language.
 The written formats (tools/SCHEMA.md) carry English too, matched by position like everything else: `dialogue.tf` and
 `reading.tf` (one translation per statement), and `tasks` (one entry per task: `{ ask, bins }` for a sort, `{ ask }` when
 its bins are Italian (`binsIt`), `{ en }` for a text with gaps or a transformation, `{ right }` for a "signs" match, `{}`

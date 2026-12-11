@@ -302,6 +302,9 @@ New without a source: a1-02 s3, a1-05 s3, a1-06 s2 and s3, a1-07 s3, a1-08 s2, a
       - (b) Mock exam: the model candidate of the examiner's questions is not a cast person. Marie is a cast classmate, so the candidate is `Sophie` (on no cast list, not in the identity table nor its unused list; allowed for the exam only), still French, from Parigi, infermiera, 32. speaking[0] stays as it is: the speaking models are separate sample answers, not the same candidate.
       - (c) The two drills "flagged by the solvers" (`Che cosa ___ da bere?` with prende / prendi, and `Signora Rossi, Lei ___ un cane?` marked "(informal)") are not course drills: they are hand-written traps of tools/content/traps/a1.json, planted in the a1-06 (r9) and a1-15 (r9, r11) solve packets, and the solvers caught them as intended. No course drill has either fault; nothing to fix.
       - (d) Confirmed: the a1-01 class list's room is `Sala 3`.
+    - Owner's closures before the switch (2026-12-11; `OWNER` and `EXAM_RULINGS` in tools/content/fix.js):
+      - a1-12.w24 closed: drills[55] (`Silvia, ___ sempre un po' di soldi con te!`, abbi) stays as it is; its English (an imperative) decides between `abbi` and `hai`.
+      - exam.w21 closed: `dare da mangiare a` is allowed in the exam's writing[2].model as a fixed everyday chunk (allow/exam.json); this replaces the lead's ruling that it was not.
 
 Known clashes left in kept material, for the reviewer: example sentences and drills of today's a1-01, a1-02 and a1-04 use `Sara`, `Marco`, `Luca`, `Paolo` and `Anna` for nobody in particular (a drill gives Marco a sister called Sara, another puts him in Napoli); the vocabulary example of `il ragazzo` gives Sara a Spanish boyfriend. Under the rule in section 2 such items are dropped when they contradict the cast sheet. Giulia's father and the teacher are both called Paolo (they never meet); a piazza Garibaldi with a pharmacy appears in Bologna (a1-11) and in Ferrara (a1-12).
 

@@ -733,8 +733,8 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   // a1-11.w22 r10: a resolved claim with none of the item's quotes left, beside the item's own changes, is set aside and
   // does not refuse those changes
   ok(!lg3.some((d) => d.change.action === "resolved") && !lg3.some((d) => /nothing to resolve/.test(d.why.join())) && /set aside .*resolved/.test(r3.out), "a resolved with nothing left to resolve beside the item's other changes is set aside, not a refusal: " + JSON.stringify(lg3).slice(0, 400)); }
-// the cast check: candidates with the rule that fired, on the real staged level and cast sheet
-{ const C = require(path.join(REPO, "tools/content/cast.js")), cf = path.join(REPO, "tools/content/specs/a1/cast.json"), sf = path.join(REPO, "content/next/a1.js");
+// the cast check: candidates with the rule that fired, on the real rebuilt A1 and its cast sheet
+{ const C = require(path.join(REPO, "tools/content/cast.js")), cf = path.join(REPO, "tools/content/specs/a1/cast.json"), sf = path.join(REPO, "content/a1.js");
   if (fs.existsSync(cf) && fs.existsSync(sf)) { const l = C.castCheck(L.loadFile(sf), C.loadCast(cf)); ok(Array.isArray(l) && l.every((c) => c.unit && c.path && c.rule && c.detail), "the cast check lists candidates with unit, path, rule and detail"); }
   refused(run("cast"), /no .*cast\.json/, "the cast check without a cast sheet"); }
 
@@ -955,7 +955,7 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   { const P = [{ id: "p", unit: "a1-12", label: "sii and abbi", answer: "^(sii|abbi)$" }], d = (a, q) => ({ q: q + " ___ qui!", a, options: [a, "x", "y"], en: "e", g: 0 }), U = { id: "a1-12", vocab: [], drills: [d("abbi", "A,"), d("abbi", "B,"), d("sii", "C,"), d("sii", "D,"), d("sii", "E,")] };
     ok(/keeps the answer `abbi`/.test(FX.altLost(U, "drills[1]", d("abbiate", "F,"), P) || "") && FX.altLost(U, "drills[1]", d("abbi", "F,"), P) === null && FX.altLost(U, "drills[2]", d("abbi", "F,"), P) === null,
       "a drill replaced in place keeps an alternative its point needs twice (and may change one the point has to spare)"); }
-  ok(FX.OWN_ITEM_CHECKS.test("fixcheck10:a1-14:0") && !FX.OWN_ITEM_CHECKS.test("fixcheck1:a1-14:0") && /dare da mangiare/.test(FX.EXAM_RULINGS["fixcheck10:exam:1"].ruling), "fixcheck10 findings are items of their own, with the exam's rulings");
+  ok(FX.OWN_ITEM_CHECKS.test("fixcheck10:a1-14:0") && !FX.OWN_ITEM_CHECKS.test("fixcheck1:a1-14:0") && /dare da mangiare.*allowed/.test(FX.EXAM_RULINGS["fixcheck10:exam:1"].close) && FX.OWNER["a1-12|read:fixcheck10:a1-12:0"].close, "fixcheck10 findings are items of their own, with the exam's rulings (the owner's closures before the switch)");
   const yV = { key: "read:fixcheck7:a1-03:0", status: "open", finding: [{ problem: "p" }], targets: [{ path: "drills[59]", old: "x" }], history: [] }; FX.ownerRule("a1-03", yV, { grammar: [{}, {}, { body: "b" }], drills: [] });
   const yN = { key: "read:fixcheck9:a1-16:0", status: "open", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-16", yN, {});
   ok(yV.targets.map((t) => t.path).join() === "drills[59],grammar[2].body" && /voglio/.test(yV.finding.slice(-1)[0].problem) && yN.status === "closed" && /names task/.test(yN.closed), "the fifth pass's rulings: voglio's body sentence joins its item; the deferred names close");

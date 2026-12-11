@@ -444,11 +444,11 @@ TYPED.push(
     ['n3', 'n4', 'n5'].forEach((id) => B.finish(id, 100));
     if (JSON.stringify(B.topicState('numbers')) !== '{"done":5,"total":5}') bad.push('the topic should be mastered');
     S.s.basics.zz9 = { b: 5, q: 'kept' }; S.save();
-    const links = ['a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-08', 'a1-11'].map(B.forUnit).join();
+    const links = ['a1-02', 'a1-03', 'a1-04', 'a1-09', 'a1-08', 'a1-10'].map(B.forUnit).join();
     if (links !== 'c1,n2,,t1,d1,m1') bad.push('unit links: ' + links);
     // one link per topic a unit teaches
-    const per = ['a1-01', 'a1-02', 'a1-04', 'a1-05'].map((u) => B.linksFor(u).join('+')).join();
-    if (per !== 'l1,n1+c1,,t1+l2') bad.push('unit links per topic: ' + per);
+    const per = ['a1-01', 'a1-02', 'a1-04', 'a1-05', 'a1-09'].map((u) => B.linksFor(u).join('+')).join();
+    if (per !== 'l1,n1+c1,,l2+n1,t1+d1') bad.push('unit links per topic: ' + per);
     return bad;
   }, LETTER_N)));
   await sec('E screens', async () => {
@@ -456,7 +456,7 @@ TYPED.push(
   if (!(await p.$('#basics-home .unit.done .tick'))) errs.push('the home card should show the topic as mastered');
   await p.reload(); await p.waitForTimeout(400);
   if (!(await p.evaluate(() => ITALIANO.Store.s.basics.zz9 && ITALIANO.Store.s.basics.zz9.q === 'kept' && (ITALIANO.Basics.round('n1'), ITALIANO.Store.s.basics.zz9)))) errs.push('an unknown step id should survive a save and a round');
-  for (const [unit, step] of [['a1-01', 'basics-alphabet-1'], ['a1-02', 'basics-numbers-1'], ['a1-02', 'basics-countries-1'], ['a1-03', 'basics-numbers-2'], ['a1-05', 'basics-time-1'], ['a1-05', 'basics-alphabet-2'], ['a1-08', 'basics-days-1'], ['a1-11', 'basics-dates-1']]) {
+  for (const [unit, step] of [['a1-01', 'basics-alphabet-1'], ['a1-02', 'basics-numbers-1'], ['a1-02', 'basics-countries-1'], ['a1-03', 'basics-numbers-2'], ['a1-09', 'basics-time-1'], ['a1-05', 'basics-alphabet-2'], ['a1-08', 'basics-days-1'], ['a1-10', 'basics-dates-1'], ['a1-13', 'basics-time-4'], ['a1-17', 'basics-dates-1']]) {
     await p.goto(base + '#' + unit); await p.waitForTimeout(150);
     if (!(await p.$('.unit-head .basics-link a[href="#' + step + '"]'))) errs.push(unit + ': no link to ' + step + ' under the goals');
     await p.goto(base + '#' + unit + '-g'); await p.waitForTimeout(150);
@@ -484,7 +484,7 @@ TYPED.push(
   /* F and G. play every step in en, ru and he at phone width, with the voice recorded (as tools/voice-list.js does) */
   // a saved learner from before Basics: no basics and no deal record
   await p.setViewportSize({ width: 380, height: 800 });
-  await p.evaluate(() => { localStorage.setItem('italiano.state.v1', JSON.stringify({ v: 1, t: 1, xp: 120, streak: { last: '', n: 0, best: 0 }, units: { 'a1-01': { w: 1, g: 1 } }, tests: {}, days: {}, prefs: { rate: 0.9, voice: 'claude', autoSpeak: true } })); });
+  await p.evaluate(() => { localStorage.setItem('italiano.state.v1', JSON.stringify({ v: 1, t: 1, xp: 120, streak: { last: '', n: 0, best: 0 }, units: { 'a1-01': { w: 1, g: 1 } }, tests: {}, days: {}, prefs: { rate: 0.9, voice: 'claude', autoSpeak: true }, ep: { A1: 2 } })); });
   await p.reload(); await p.waitForTimeout(500);
   if (await p.evaluate(() => 'basics' in ITALIANO.Store.s || 'deal' in ITALIANO.Store.s || ITALIANO.Store.s.xp !== 120)) errs.push('test setup: the old saved state did not load');
   await p.evaluate(() => {
@@ -885,7 +885,7 @@ TYPED.push(
     const snap = JSON.stringify([S.s.deal, S.s.basics]);
     ['t1', 't2', 't3'].forEach((id) => B.finish(id, 100));
     const slot = [{}, {}], wrote = {};
-    for (let k = 0; k < 120; k++) B.forRound('a1-05', 2).forEach((it, j) => { slot[j][it.basics.step] = 1; if (it.basics.mode === 'write') wrote[it.basics.step] = 1; });
+    for (let k = 0; k < 120; k++) B.forRound('a1-09', 2).forEach((it, j) => { slot[j][it.basics.step] = 1; if (it.basics.mode === 'write') wrote[it.basics.step] = 1; });
     for (const id of ['t1', 't2', 't3']) { if (!slot[0][id] || !slot[1][id]) bad.push('unit extras: ' + id + ' not in both slots ' + JSON.stringify(slot)); if (!wrote[id]) bad.push('unit extras: ' + id + ' never written'); }
     const [d, b] = JSON.parse(snap); S.s.deal = d; S.s.basics = b; S.save();
     return bad;

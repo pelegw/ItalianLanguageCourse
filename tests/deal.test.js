@@ -107,7 +107,9 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       const u = I.loc(raw), id = raw.id;
       if (S.s.deal) delete S.s.deal[id]; delete S.s.units[id]; // only this unit's record: the others stay, so the size and pruning checks below mean something
       const p1 = R.p1(u), dt = R.dictation(u), sh = R.shadow(u), p2 = R.p2(u), q = R.quiz(u);
-      if (p1.length !== 17 || p2.length !== 20 || q.length !== 16 || dt.length !== 6 || sh.length !== 6) bad.push(id + ': round lengths ' + [p1.length, p2.length, q.length, dt.length, sh.length]);
+      // a unit with In pratica material (the rebuilt A1) has a check of twenty, with at most six typed (tests/pratica.test.js)
+      const pr = !!(raw.pratica || (raw.realia && raw.realia.length) || (raw.listen && raw.listen.length)), QN = pr ? 20 : 16, QT = pr ? 6 : 5;
+      if (p1.length !== 17 || p2.length !== 20 || q.length !== QN || dt.length !== 6 || sh.length !== 6) bad.push(id + ': round lengths ' + [p1.length, p2.length, q.length, dt.length, sh.length]);
       const own = [].concat(p1, dt, sh, p2, q).filter((it) => it.key && it.key.u === id), seen = {};
       p1[0].pairs.forEach((pr) => { const i = raw.vocab.findIndex((v) => v[0] === pr[0]); seen["v" + i] = (seen["v" + i] || 0) + 1; });
       own.forEach((it) => { seen[keyOf(it)] = (seen[keyOf(it)] || 0) + 1; });
@@ -121,7 +123,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       if (p1.filter(isD).some((it) => it.type !== 'choice')) bad.push(id + ': a drill typed in p1');
       if (p2.filter(isD).some((it) => (it.type === 'type') !== canT(it))) bad.push(id + ': p2 did not type a drill that may be typed (or typed one that may not)');
       if (q.filter(isD).filter((it) => it.type === 'type').length > 2 || q.filter(isD).some((it) => it.type === 'type' && !canT(it))) bad.push(id + ': the check typed too many drills, or one that may not be');
-      if (q.filter((it) => it.type === 'type').length > 5) bad.push(id + ': more than five typed questions in the check');
+      if (q.filter((it) => it.type === 'type').length > QT) bad.push(id + ': more than ' + QT + ' typed questions in the check');
       // the check types its two and does not use up in choice mode drills p2 could type while ones that cannot be typed are left
       const dm = (S.s.deal[id] || {}).d || [0], dealtBit = (i) => ((dm[1 + (i >> 5)] || 0) >>> (i & 31)) & 1;
       if (q.filter(isD).some((it) => it.type === 'choice' && canT(it)) && raw.drills.some((d, i) => !I.Pool.typedDrill(d) && !dealtBit(i))) bad.push(id + ': the check chose a drill that can be typed while untypeable ones were left');
@@ -132,7 +134,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       window.__lettersSeen = (window.__lettersSeen || 0) + [p1, p2, q].flat().filter((it) => it.letters).length;
     }
     if (window.__typed < 100 || window.__lettersSeen < 80) bad.push('too few typed items across the course: ' + window.__typed + ' typed, ' + window.__lettersSeen + ' missing letters');
-    // 42 units dealt from: 12 records are kept, and they stay small
+    // every unit of the course dealt from: 12 records are kept, and they stay small
     if (Object.keys(S.s.deal).length !== 12) bad.push('deal record should keep exactly 12 units, has ' + Object.keys(S.s.deal).length);
     if (JSON.stringify(S.s.deal).length > 3072) bad.push('deal record too big: ' + JSON.stringify(S.s.deal).length);
     window.__dealSize = JSON.stringify(S.s.deal).length;
@@ -189,7 +191,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     // damaged or missing records
     for (const junk of [undefined, null, 5, 'x', [], { 'a1-05': 'x' }, { 'a1-05': { k: 'no', d: 'x', m: 4 } }, { 'a1-05': { k: 3, d: [1, -2, 'x'], v: [], s: [0, 1.5], m: { d: 'x', s: [1, 'y'] } } }]) {
       S.s.deal = junk;
-      try { const r = R.p1(u).concat(R.p2(u), R.quiz(u)); if (r.length !== 53) bad.push('damaged record ' + JSON.stringify(junk) + ': rounds of ' + r.length); I.Deal.note({ u: 'a1-05', p: 'd', i: 1 }, false); }
+      try { const r = R.p1(u).concat(R.p2(u), R.quiz(u)); if (r.length !== 57) bad.push('damaged record ' + JSON.stringify(junk) + ': rounds of ' + r.length); I.Deal.note({ u: 'a1-05', p: 'd', i: 1 }, false); }
       catch (e) { bad.push('damaged record ' + JSON.stringify(junk) + ' threw ' + e.message); }
     }
     // the labs and mixed practice never touch a unit's deck, and hold no item twice
@@ -210,7 +212,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     const I = ITALIANO, S = I.Store, R = I.Rounds, bad = [], raw = I.unitById('a2-04'), u = I.loc(raw);
     delete S.s.deal; S.s.units = {};
     for (const r of I.allUnits()) {
-      if (r === raw) continue;
+      if (r === raw || I.Pool.formats(r) && r.id.startsWith('a1-')) continue; // a2-04 and the rebuilt A1's units have formats
       const w = [].concat(R.p1(I.loc(r)), R.p2(I.loc(r)), R.quiz(I.loc(r)));
       if (w.some((it) => it.key && it.key.u === r.id && (it.key.p === 'tk' || it.key.p === 'x'))) bad.push(r.id + ': a unit without formats got one');
       if (I.Pool.formats(r)) bad.push(r.id + ': formats() is true for a unit without them');

@@ -1,6 +1,8 @@
 // In pratica and the level's own exam, on the test-only fixture unit (tests/fixtures/pratica-unit.js, appended to the A1
-// file as its last unit, with A1's `exam`): no real unit has the material yet. Checked:
-// - the unit has four sessions and a unit without the material keeps three; its weekly check is 20 questions, others 16;
+// file as its last unit, its `exam` in place of A1's own): it has every field, while the rebuilt A1's units each have
+// some. Checked:
+// - the unit has four sessions and a unit without the material (A2) keeps three; its weekly check is 20 questions, as
+//   in the rebuilt A1, others 16;
 // - tx (questions, then the learner's part), pt and p3 and the weekly check, each played by keyboard only, in Hebrew, on
 //   a 360 px screen, with no voice, no microphone and no tutor: nothing heard is asked, the Italian stays left to right,
 //   nothing scrolls sideways (a timetable may scroll in its own box);
@@ -86,10 +88,10 @@ const FIX = fs.readFileSync(require('path').join(__dirname, 'fixtures', 'pratica
   ok((await p.evaluate(() => [ITALIANO.Speech.canSpeak(), ITALIANO.Speech.canListen(), ITALIANO.AI.can('feedback')])).every((x) => !x), 'page 1 must have no voice, microphone or tutor');
   await p.goto(base + '#' + ID); await p.waitForTimeout(300);
   ok((await p.$$('.session')).length === 4 && /In pratica/.test(await p.textContent('.sessions')), 'the fixture unit has four sessions with In pratica');
-  await p.goto(base + '#a1-03'); await p.waitForTimeout(300);
+  await p.goto(base + '#a2-03'); await p.waitForTimeout(300);
   ok((await p.$$('.session')).length === 3 && !/In pratica/.test(await p.textContent('.sessions')), 'a unit without the material keeps three sessions');
-  const counts = await p.evaluate((id) => { const I = ITALIANO; return { fx: I.Rounds.quiz(I.loc(I.unitById(id))).length, a103: I.Rounds.quiz(I.loc(I.unitById('a1-03'))).length, b1: I.Rounds.quiz(I.loc(I.unitById('b1-02'))).length }; }, ID);
-  ok(counts.fx === 20 && counts.a103 === 16 && counts.b1 === 16, 'the weekly check: 20 with In pratica, 16 otherwise: ' + JSON.stringify(counts));
+  const counts = await p.evaluate((id) => { const I = ITALIANO; return { fx: I.Rounds.quiz(I.loc(I.unitById(id))).length, a203: I.Rounds.quiz(I.loc(I.unitById('a2-03'))).length, a103: I.Rounds.quiz(I.loc(I.unitById('a1-03'))).length, b1: I.Rounds.quiz(I.loc(I.unitById('b1-02'))).length }; }, ID);
+  ok(counts.fx === 20 && counts.a203 === 16 && counts.a103 === 20 && counts.b1 === 16, 'the weekly check: 20 with In pratica (the fixture, the rebuilt A1), 16 otherwise: ' + JSON.stringify(counts));
   // tx: the transaction's questions, then the learner's part
   await p.goto(base + '#' + ID + '-tx'); await p.waitForTimeout(300);
   ok((await p.evaluate(() => document.documentElement.dir)) === 'rtl' && (await p.$eval('.useful-it .it', (e) => getComputedStyle(e).direction)) === 'ltr', 'tx in Hebrew: the page is right to left, the Italian phrases left to right');

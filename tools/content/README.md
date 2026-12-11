@@ -79,9 +79,9 @@ After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`to
     would prove it right);
   - the completed sentence (or phrase) uses only words met by this unit: a word is known when the course has used it
     by then (everything Italian in the unit, the earlier units and lower levels), when it is a numeral (0-999,
-    thousands, years, ventuno/ventotto, -tré, vent' before a vowel; ordinals primo-decimo from a1-11), or when it is a
+    thousands, years, ventuno/ventotto, -tré, vent' before a vowel; ordinals primo-decimo from a1-12), or when it is a
     form of a known word made with an ending the course has taught by that unit: noun and adjective endings, present
-    tense (-are from a1-05, -ere/-ire and -isc- from a1-07), participle (a1-12), imperfetto, futuro, condizionale,
+    tense (-are from a1-04, -ere/-ire and -isc- from a1-07), reflexive verbs (a1-09), participle (a1-18), imperfetto, futuro, condizionale,
     congiuntivo, gerundio, passato remoto, -issimo, -mente, pronouns joined to an infinitive, and from a2-09 a
     one-syllable imperative doubling its pronoun (dammi, dimmi), each from the unit whose grammar section teaches it
     (`TAUGHT` in lib.js, checked against the headings by the tests). Forms of one tense also share a stem with each
@@ -208,7 +208,10 @@ After 7: `node tests/lang.test.js` (part of `tests/run.sh`), then the audio (`to
 `tools/content/next.js` (called by `run.js`) builds whole new units from the specifications in
 `tools/content/specs/<level>/` (README.md, targets.json, `<unit>.md`) into a staging file, `content/next/<level>.js`:
 a level module like `content/<level>.js` (`level: "A1"`, `next: true`, units a1-01 to a1-20), **never loaded by
-index.html**. Every step takes `--level a1 --file content/next/a1.js`; others: `--round N` (default 1), `--flow DIR`
+index.html** (and ignored by `ITALIANO.register` if it were). The rebuilt A1 was switched in on 2026-12-11: the staging
+file became `content/a1.js` (`next: true` dropped, `epoch: 2`) and `content/next/` is gone. The steps below refuse
+`content/<level>.js` (a published level only grows at the end); to run them on A1 again, copy it back to
+`content/next/a1.js` with `next: true`, and switch it in again the same way (with the next `epoch`) when done. Every step takes `--level a1 --file content/next/a1.js`; others: `--round N` (default 1), `--flow DIR`
 (default `tests/out/content/a1next`), `--specs DIR`, `--originality FILE` (default
 `tests/out/content/originality/a1.json`, read only if present, never put in a packet), `--root DIR`. Any input path
 under `tests/out/dieci` is refused, and a packet that would name a textbook or the surveys is not written.

@@ -601,7 +601,9 @@
       if (!L) return null;
       const shown = (L.article ? L.article + (/'$/.test(L.article) ? "" : " ") : "") + L.pattern;
       const said = [...shown].map((ch) => (ch === "_" ? t("blank") : ch === " " ? "," : ch)).join(" ");
-      const bare = (x) => (L.article ? String(x).replace(new RegExp("^\\s*" + L.article.replace("'", "['’]") + "\\s*", "i"), "") : x);
+      // the article is taken off only as a word of its own ("la lavagna", "l'acqua"), never from a word that starts with its
+      // letters ("lavagna", "lampada")
+      const bare = (x) => (L.article ? String(x).replace(new RegExp("^\\s*" + L.article.replace("'", "['’]") + (/'$/.test(L.article) ? "\\s*" : "\\s+"), "i"), "") : x);
       return { type: "type", form: true, letters: true, unit: unit.id, ask: t("Complete the word: type all of it"), prompt: shown, promptIt: true, promptLabel: said, sub: v[1], answer: L.word,
         after: raw(unit).vocab[i][0] + " = " + v[1], sayAfter: raw(unit).vocab[i][0], grade: (x) => I.gradeForm(bare(x), L.word),
         about: "Missing letters: the learner saw \"" + shown + "\" (meaning: \"" + v[1] + "\") and had to type the whole word. Correct answer: \"" + L.word + "\"." };

@@ -8,12 +8,15 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'content-test-'));
 const node = (args, cwd) => spawnSync(process.execPath, args, { cwd: cwd || ROOT, encoding: 'utf8' });
 const loadPack = (file) => { let p; new Function('ITALIANO', fs.readFileSync(file, 'utf8'))({ addLanguage: (x) => { p = x; } }); return p; };
 const copyFrom = (from, dir) => { fs.mkdirSync(dir, { recursive: true }); for (const d of ['content', 'js', 'tools']) fs.cpSync(path.join(from, d), path.join(dir, d), { recursive: true, filter: (s) => !/\.packwork/.test(s) }); return dir; };
-// The tests' course: the repository's, with every list cut back to its first CUT entries (edited as text, the packs
-// cut to match). Merges only append, so this is the course as it was before any written content went in, and the
-// expectations below hold however full the real levels get. Only A1 keeps the drills' `g` tags.
+// The tests' course: the repository's, with every list cut back to its first CUT entries (edited as text). Merges only
+// append, so this is the course as it was before any written content went in, and the expectations below hold however
+// full the real levels get. Only A1 keeps the drills' `g` tags. Its A1 is the one before the rebuild
+// (tests/fixtures/a1-before-rebuild.js): the pipeline works on the classic unit shape, and the rebuilt A1 is not that
+// shape. Its packs are made for it by make-pack, every slot filled with a stand-in, so only what a test adds is open.
 const CUT = { drills: 22, phrases: 10, 'dialogue.questions': 3, 'reading.questions': 4 };
 const FIX = (() => {
-  const dir = copyFrom(ROOT, path.join(tmp, 'fixture')), lens = {};
+  const dir = copyFrom(ROOT, path.join(tmp, 'fixture'));
+  fs.copyFileSync(path.join(__dirname, 'fixtures', 'a1-before-rebuild.js'), path.join(dir, 'content', 'a1.js'));
   for (const l of L.LEVELS) {
     const f = path.join(dir, 'content', l + '.js'); let src = fs.readFileSync(f, 'utf8');
     if (l !== 'a1') src = src.replace(/, g: (\d+|null) \}/g, ' }'); // only A1's drills carry their grammar section here
@@ -22,15 +25,13 @@ const FIX = (() => {
       if (els.length > n) src = src.slice(0, els[n - 1][1]) + src.slice(els[els.length - 1][1]);
     }
     fs.writeFileSync(f, src);
-    for (const u of L.loadSource(src, l).units) lens[u.id] = { drills: u.drills.length, phrases: u.phrases.length, dq: u.dialogue.questions.length, rq: u.reading.questions.length };
   }
   for (const lang of ['ru', 'he']) {
+    const r = node(['tools/make-pack.js', lang], dir); if (r.status !== 0) throw new Error('make-pack ' + lang + ' on the tests\' course: ' + r.stderr);
     const f = path.join(dir, 'content/lang', lang + '.js'), pk = loadPack(f);
-    for (const [id, n] of Object.entries(lens)) { const x = pk.units[id]; if (!x) continue;
-      if (x.drills) x.drills.length = Math.min(x.drills.length, n.drills); if (x.phrases) x.phrases.length = Math.min(x.phrases.length, n.phrases);
-      if (x.dialogue && x.dialogue.questions) x.dialogue.questions.length = Math.min(x.dialogue.questions.length, n.dq);
-      if (x.reading && x.reading.questions) x.reading.questions.length = Math.min(x.reading.questions.length, n.rq); }
-    fs.writeFileSync(f, '/* the tests\' pack, cut to the tests\' course */\nITALIANO.addLanguage(' + JSON.stringify(pk, null, 1) + ');\n');
+    const fill = (o) => { for (const k of Object.keys(o)) { if (typeof o[k] === 'string') { if (/^EN: /.test(o[k])) o[k] = '[' + lang + '] ' + o[k].slice(4); } else if (o[k] && typeof o[k] === 'object') fill(o[k]); } };
+    fill(pk.levels); fill(pk.units);
+    fs.writeFileSync(f, '/* the tests\' pack, made for the tests\' course */\nITALIANO.addLanguage(' + JSON.stringify(pk, null, 1) + ');\n');
   }
   return dir;
 })();
@@ -205,10 +206,11 @@ const copyCourse = (dir) => copyFrom(FIX, dir);
     ['Sabato abbiamo visitato il centro storico.', 'Sabato abbiamo visitato un museo.', false], ['Eravamo tutti bagnati, ma ridevamo.', 'Eravamo tutti bagnati.', false], ['Il caffè è buono.', 'Il tè è buono.', true], ['Il caffè è buono.', 'Il conto, per favore.', false],
     ['Mi sono vestita in cinque minuti.', 'Oggi mi sono lavato e vestito in cinque minuti. Non mi sono fatto la barba!', true], ['Oggi mi sono lavato e vestito in cinque minuti. Non mi sono fatto la barba!', 'Mi sono vestita in cinque minuti.', false]])
     ok(L.nearCopy(x, y) === want, 'nearCopy(' + x + ', ' + y + ') should be ' + want);
-  // the language test on questions holds for every existing question
+  // the language test on questions holds for every existing question (a unit with qlang "it" asks in Italian)
   for (const l of L.LEVELS) for (const x of course[l].units) {
-    x.dialogue.questions.forEach((q) => ok(L.langOf(q.q) === L.questionLang('dialogueQuestions', course[l].level), x.id + ': dialogue question language misread: ' + q.q));
-    x.reading.questions.forEach((q) => ok(L.langOf(q.q) === L.questionLang('readingQuestions', course[l].level), x.id + ': reading question language misread: ' + q.q));
+    const want = (k) => (x.qlang === 'it' ? 'it' : L.questionLang(k, course[l].level));
+    x.dialogue.questions.forEach((q) => ok(L.langOf(q.q) === want('dialogueQuestions'), x.id + ': dialogue question language misread: ' + q.q));
+    x.reading.questions.forEach((q) => ok(L.langOf(q.q) === want('readingQuestions'), x.id + ': reading question language misread: ' + q.q));
   }
   ok(L.langOf('What does "Quanto costa il cornetto?" mean here?') === 'en' && L.langOf('Che cosa vuol dire "How much"?') === 'it', 'language: words in quotation marks do not count');
   let threw = false; try { L.uniqueIds([{ id: 'x' }, { id: 'x' }], 't'); } catch (e) { threw = e instanceof L.Stop; } ok(threw, 'duplicate ids must be refused');
@@ -216,35 +218,53 @@ const copyCourse = (dir) => copyFrom(FIX, dir);
 
 /* ---------- the word check: numerals, and endings only once the course teaches them ---------- */
 {
-  const course = L.loadCourse(FIX);
+  // the tests' A2-B2 (cut) with the real, rebuilt A1: L.TAUGHT names the rebuilt A1's units
+  const course = L.loadCourse(FIX); course.a1 = L.loadFile(path.join(ROOT, 'content/a1.js'));
   for (const w of ['venticinque', 'ventuno', 'ventotto', 'ventitré', 'novantanove', 'cento', 'centotto', 'trecentoquarantadue', 'mille', 'duemila', 'duemilaventi', 'millenovecentonovantotto', 'zero', 'diciassette', 'sessant', 'vent'])
     ok(L.isNumeral(w), 'numeral: ' + w);
   for (const w of ['ventiuno', 'ventiotto', 'venttre', 'quarantamille', 'dodicimilla', 'novanta' + 'tre' + 'x', 'treno', 'settembre'])
     ok(!L.isNumeral(w), 'not a numeral: ' + w);
   // each ending is known from the unit that teaches it, not one unit before
-  for (const [before, at, w] of [['a1-01', 'a1-02', 'venticinque'], ['a1-04', 'a1-05', 'parla'], ['a1-06', 'a1-07', 'finiscono'], ['a1-11', 'a1-12', 'parlato'], ['a2-02', 'a2-03', 'parlavo'],
+  for (const [before, at, w] of [['a1-01', 'a1-02', 'venticinque'], ['a1-03', 'a1-04', 'parla'], ['a1-06', 'a1-07', 'finiscono'], ['a1-17', 'a1-18', 'pensato'], ['a2-02', 'a2-03', 'parlavo'],
     ['a2-04', 'a2-05', 'comprarlo'], ['a2-06', 'a2-07', 'parlerò'], ['a2-07', 'a2-08', 'velocissimo'], ['a2-09', 'a2-10', 'parlando'], ['a2-10', 'b1-01', 'parlerei'], ['b1-08', 'b1-09', 'parlassi'], ['b2-02', 'b2-03', 'parlò']]) {
     ok(!L.lexicon(course, before).isKnown(w) && L.lexicon(course, at).isKnown(w), 'word check: "' + w + '" should be unknown at ' + before + ' and known at ' + at);
   }
-  // the first real A1 run: words the old check dropped though the course teaches them
-  for (const [u, w] of [['a1-04', 'cani'], ['a1-08', 'ascoltiamo'], ['a1-03', 'novantotto'], ['a2-02', 'divertiamo'], ['a2-02', 'lavarti']]) ok(L.lexicon(course, u).isKnown(w), 'word check: "' + w + '" is known at ' + u);
+  // the first real A1 run: words the old check dropped though the course teaches them (at the rebuilt A1's units)
+  for (const [u, w] of [['a1-06', 'cani'], ['a1-08', 'ascoltiamo'], ['a1-03', 'novantotto'], ['a2-02', 'divertiamo'], ['a2-02', 'lavarti']]) ok(L.lexicon(course, u).isKnown(w), 'word check: "' + w + '" is known at ' + u);
   ok(L.unknownWords('Paolo parla bene.', L.lexicon(course, 'a1-02')).join() === 'parla', 'word check: a shared beginning no longer makes a word known');
   // forms of verbs met only in other tenses (cercavo gives cercato), irregular -iuto, cut-short words, doubled pronouns after
   // a one-syllable imperative, B-level endings; and words the course has not met stay unknown
-  for (const [u, w, want] of [['a2-04', 'cercato', true], ['a1-11', 'cercato', false], ['a2-04', 'aspettato', true], ['a2-04', 'piaciuto', true], ['a2-08', 'qual', true], ['a2-08', 'moltissimo', true], ['a2-06', 'moltissimo', false],
+  for (const [u, w, want] of [['a2-04', 'cercato', true], ['a1-06', 'cercato', false], ['a2-04', 'aspettato', true], ['a2-04', 'piaciuto', true], ['a2-08', 'qual', true], ['a2-08', 'moltissimo', true], ['a2-06', 'moltissimo', false],
     ['a2-09', 'dammi', true], ['a2-08', 'dammi', false], ['a2-09', 'stammi', true], ['a2-09', 'vacci', true], ['a2-08', 'vacci', false], ['a2-09', 'stammo', false], ['b2-05', 'aver', true], ['b1-01', 'cercherebbe', true], ['a2-10', 'cercherebbe', false], ['b1-09', 'cercassero', true], ['b1-08', 'cercassero', false],
-    ['b2-03', 'aspettarono', true], ['b2-02', 'aspettarono', false], ['a2-01', 'lungo', false], ['a2-09', 'attenta', false], ['a2-04', 'zampettato', false], ['b2-10', 'zampettassero', false], ['b2-10', 'quel', true], ['a2-08', 'quartieri', true]])
+    ['b2-03', 'aspettarono', true], ['b2-02', 'aspettarono', false], ['a2-01', 'ripido', false], ['a2-09', 'attenta', false], ['a2-04', 'zampettato', false], ['b2-10', 'zampettassero', false], ['b2-10', 'quel', true], ['a2-08', 'quartieri', true]])
     ok(L.lexicon(course, u).isKnown(w) === want, 'word check: "' + w + '" at ' + u + ' should be ' + (want ? 'known' : 'unknown'));
-  ok(!L.lexicon(course, 'a2-01').isKnown('pettinarti') && L.lexicon(course, 'a2-02').isKnown('pettinarti'), 'word check: a reflexive pronoun joined to an infinitive from a2-02');
+  ok(!L.lexicon(course, 'a1-08').isKnown('pettinarti') && L.lexicon(course, 'a1-09').isKnown('pettinarti'), 'word check: a reflexive pronoun joined to an infinitive from a1-09 (reflexive verbs, since the rebuild)');
   // forms of one tense share a stem, also in irregular verbs: a future known only as zampetterò gives zampetterete from a2-07
   const c3 = L.clone(course); c3.a1.units[0].vocab.push(['zampetterò', 'I will scamper', 'Il gatto è piccolo.']);
   ok(!L.lexicon(c3, 'a2-06').isKnown('zampetterete') && L.lexicon(c3, 'a2-07').isKnown('zampetterete'), 'word check: another form of a known tense');
   // a verb the course shows only as an infinitive: its forms come from the endings alone
   const c2 = L.clone(course); c2.a1.units[0].vocab.push(['zampettare', 'to scamper', 'Il gatto è piccolo.']);
-  ok(!L.lexicon(c2, 'a1-04').isKnown('zampettiamo') && L.lexicon(c2, 'a1-05').isKnown('zampettiamo') && !L.lexicon(c2, 'a1-11').isKnown('zampettato') && L.lexicon(c2, 'a1-12').isKnown('zampettato'), 'word check: endings on a verb known only as an infinitive');
+  ok(!L.lexicon(c2, 'a1-03').isKnown('zampettiamo') && L.lexicon(c2, 'a1-04').isKnown('zampettiamo') && !L.lexicon(c2, 'a1-17').isKnown('zampettato') && L.lexicon(c2, 'a1-18').isKnown('zampettato'), 'word check: endings on a verb known only as an infinitive');
   // the table of where each ending is taught still matches the grammar headings
   const all = L.LEVELS.flatMap((l) => course[l].units);
   for (const [k, id] of Object.entries(L.TAUGHT)) { const u = all.find((x) => x.id === id), re = L.TAUGHT_HEADING[k]; ok(u && (!re || u.grammar.some((g) => re.test(g.h))), 'TAUGHT.' + k + ': ' + id + ' should have a heading like ' + re); }
+}
+
+/* ---------- the rebuilt A1 (the switch): nothing A2-B2 rely on was lost, and A2 says what is revision ---------- */
+{
+  // every word form of the A1 before the rebuild that A2-B2 use is still known by the end of the new A1 (a form the new A1
+  // uses, or one made with an ending it teaches), or is dropped there on purpose
+  const course = L.loadCourse(ROOT), last = (l) => course[l].units[course[l].units.length - 1].id;
+  const before = require('./fixtures/a1-before-rebuild-words.json').words, up = L.knownWords({ a2: course.a2, b1: course.b1, b2: course.b2 }, last('b2')), lex = L.lexicon(course, last('a1'));
+  const DROPPED = { berlino: 'a city named in an old drill; A2 names it as a proper name', ed: 'the form of e before a vowel: no new A1 text needs it', meno: 'clock times (le due meno un quarto) are Le basi t2, t3, linked from a1-09',
+    ete: 'the ending -ete in an old table cell, not a word' };
+  const lost = before.filter((w) => up.has(w) && !lex.isKnown(w) && !DROPPED[w]);
+  ok(before.length > 900 && !lost.length, 'the new A1 keeps every word form of the old A1 that A2-B2 use (or drops it on purpose): ' + lost.join(', '));
+  ok(Object.keys(DROPPED).every((w) => before.includes(w) && !lex.isKnown(w)), 'every word dropped on purpose was in the old A1 and is not in the new one');
+  // A2's sections that the new A1 now teaches are revision: their first sentence says so (plan: only that sentence changed)
+  const A2 = Object.fromEntries(course.a2.units.map((u) => [u.id, u]));
+  for (const [id, g] of [['a2-01', 2], ['a2-02', 0], ['a2-03', 1], ['a2-05', 0], ['a2-06', 1], ['a2-09', 0], ['a2-09', 1], ['a2-10', 1]])
+    ok(/^You (met|already know)\b[^.]*\bin A1\b/.test(A2[id].grammar[g].body), id + ' "' + A2[id].grammar[g].h + '": the first sentence says it was met in A1');
 }
 
 /* ---------- the accept rule ---------- */
