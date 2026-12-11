@@ -6,11 +6,13 @@
    built. Text made on the spot (tutor replies, corrections) cannot be listed and is synthesised when first used.
 
      node tools/voice-list.js > voices.json
+     node tools/voice-list.js --level a1 > a1.json     only that level's units and its exam (no Le basi, no other pages)
      node tools/voice-list.js | docker compose exec -T app node src/prerecord.js */
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "..");
+const LEVEL = (() => { const i = process.argv.indexOf("--level"); return i < 0 ? "" : String(process.argv[i + 1] || "").toLowerCase(); })();
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 
 (async () => {
@@ -27,7 +29,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     const page = await browser.newPage();
     page.on("pageerror", (e) => { throw e; });
     await page.goto(base); await page.waitForFunction(() => window.ITALIANO && ITALIANO.allUnits && ITALIANO.allUnits().length);
-    const list = await page.evaluate(async () => {
+    const list = await page.evaluate(async (LEVEL) => {
       const I = ITALIANO, S = I.Speech, seen = new Map();
       // Pretend the course server's voice is there, and note what would be fetched instead of fetching it.
       S.remote = { voice: true, listen: false }; S.ttsOff = false;
@@ -41,6 +43,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         document.querySelectorAll("#main button.say:not(.slow), #main .vcard, #main .hello").forEach((b) => b.click());
       };
       for (const u of I.allUnits()) {
+        if (LEVEL && !u.id.startsWith(LEVEL + "-")) continue;
         // every exercise the builders can make from this unit
         for (const v of u.vocab) { for (const dir of ["it-en", "listen", "en-it"]) { const q = I.Q.vocab(u, v, dir); say(q.audio); say(q.sayAfter); } say(I.Q.translate(u, v).answer); say(v[0]); say(v[2]); }
         for (const d of u.drills) say(I.Q.drill(u, d).sayAfter);
@@ -61,15 +64,15 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
       }
       // Basics (js/basics.js): everything it can hand to a voice is a closed list, and its pages' Listen buttons
-      for (const x of I.Basics.sayable()) say(x);
-      for (const tp of I.Basics.topics()) { await press("basics-" + tp.id); for (let k = 1; k <= tp.steps.length; k++) await press("basics-" + tp.id + "-" + k); }
-      for (const r of ["", "basics", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
+      if (!LEVEL) for (const x of I.Basics.sayable()) say(x);
+      if (!LEVEL) for (const tp of I.Basics.topics()) { await press("basics-" + tp.id); for (let k = 1; k <= tp.steps.length; k++) await press("basics-" + tp.id + "-" + k); }
+      for (const r of LEVEL ? ["esame-" + LEVEL] : ["", "basics", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
       // a level's own exam tasks: the examiner's questions and model answers, the model answers of writing and speaking
-      for (const L of I.order) { const ex = I.levels[L] && I.levels[L].exam; if (!ex) continue;
+      for (const L of I.order) { const ex = I.levels[L] && I.levels[L].exam; if (!ex || (LEVEL && L.toLowerCase() !== LEVEL)) continue;
         (ex.questions || []).forEach((q) => { say(q[0]); say(q[2]); }); (ex.writing || []).concat(ex.speaking || []).forEach((w) => say(w.model)); (ex.forms || []).forEach((f) => { if (f.voice) say([{ text: f.source, g: f.voice }]); }); }
       await pause(100);
       return [...seen.values()];
-    });
+    }, LEVEL);
     const chars = list.reduce((n, l) => n + l.t.length, 0), by = {};
     for (const l of list) by[l.g + (l.alt ? "2" : "")] = (by[l.g + (l.alt ? "2" : "")] || 0) + 1;
     console.error(`${list.length} sentences, ${chars} characters; by voice: ${JSON.stringify(by)}`);
