@@ -512,8 +512,9 @@
     d1: null, m1: null, m2: ["1/5", "2/6", "8/3", "11/6", "18/8", "3/10", "23/12", "25/12"],
     t1: null, t2: ["1:15", "1:30", "1:45", "6:15", "6:30", "6:45", "12:30", "12:45"], t3: ["3:05", "3:25", "6:20", "6:35", "6:40", "9:50", "11:55"],
     t4: ["01:30", "09:05", "13:00", "18:30", "20:20", "21:15", "23:45"],
-    // by index: l1 every letter; c1 every country; c4 every continent
-    l1: null, l2: [10, 0, 22, 25, 28, 29, 32], c1: null, c2: [18, 19, 16, 17, 46, 47, 10, 11], c3: [8, 16, 15, 23, 28, 7, 9], c4: null,
+    // by index: l1 every letter; c1 every country; c2 every nationality (for him and for her: a sample showed mostly
+    // -ese, which never changes, and hid the -o / -a pairs); c3 every capital; c4 every continent
+    l1: null, l2: [10, 0, 22, 25, 28, 29, 32], c1: null, c2: null, c3: null, c4: null,
   };
   // the steps a unit's lessons teach, linked from the unit and drawn into its practice round (the rebuilt A1's links,
   // tools/content/specs/a1/README.md: hundreds, thousands and the 24-hour clock are A1 now, from a1-13, a1-16 and a1-17)
