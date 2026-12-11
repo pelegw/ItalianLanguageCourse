@@ -33,6 +33,9 @@
     }, icon(opts.slow ? "slow" : "play"), opts.label ? h("span", opts.label) : null);
     return b;
   }
+  // an item's text in the item's own voice: an item with g (Le basi: one voice per topic) says every line in that voice;
+  // without it the text goes as it is (Speech.say's own rule)
+  const voiced = (it, s) => (s && it && it.g && typeof s === "string" ? [{ text: s, g: it.g }] : s);
   const listenRow = (text, big) => h("div.listen-row", sayBtn(text, { big, label: t("Listen") }), sayBtn(text, { slow: true, big, label: t("Slowly") }));
 
   // Microphone toggle. handlers: onText(liveText), onEnd(finalText). autoStop ends after a pause once words arrived.
@@ -1065,7 +1068,7 @@
         const go = h("button.btn.primary", { type: "button", onclick: next }, t("Continue"), icon("next"));
         actions.append(go);
         foot.append(body, actions, why);
-        if (info.say && !current.it.quiet) Speech.say(info.say); // quiet: a round played without listening says nothing
+        if (info.say && !current.it.quiet) Speech.say(voiced(current.it, info.say)); // quiet: a round played without listening says nothing
         go.focus({ preventScroll: true });
       },
       skip() { if (!answered) { answered = true; next(); } },
@@ -1077,7 +1080,7 @@
         clear(foot); foot.className = "rfoot show even";
         foot.append(h("div.rfoot-body", h("strong", h("span", { dir: "ltr" }, info.title || "Anche così?")), info.note ? h("div.rnote", { dir: "auto" }, info.note) : null,
           info.detail ? h("div.rdetail", { dir: "auto" }, info.detail) : null), h("div.rfoot-actions", h("button.btn.primary", { type: "button", onclick: next }, t("Continue"), icon("next"))));
-        if (info.say && !current.it.quiet) Speech.say(info.say); // quiet: a round played without listening says nothing
+        if (info.say && !current.it.quiet) Speech.say(voiced(current.it, info.say)); // quiet: a round played without listening says nothing
         foot.querySelector(".btn.primary").focus({ preventScroll: true });
       },
     };
@@ -1208,9 +1211,9 @@
         if (e.repeat) return;
         if (j < inputs.length - 1) inputs[j + 1].focus(); else submit();
       }));
-      if (it.audio) Speech.say(it.audio);
+      if (it.audio) Speech.say(voiced(it, it.audio));
       setTimeout(() => inputs[0].focus({ preventScroll: true }), 30);
-      return h("div.q", askNode(it, id), it.source ? h("div.form-src.it", { id: id + "-src", dir: "ltr", lang: "it" }, it.source) : null, it.audio ? listenRow(it.audio, true) : null,
+      return h("div.q", askNode(it, id), it.source ? h("div.form-src.it", { id: id + "-src", dir: "ltr", lang: "it" }, it.source) : null, it.audio ? listenRow(voiced(it, it.audio), true) : null,
         h("div.realia.realia-form.form-fill.it", { dir: "ltr", lang: "it" }, h("div.realia-title", it.title), rows), accentBar(() => cur || inputs[0]), h("div.row", check));
     },
     choice(it, api) {
@@ -1228,10 +1231,10 @@
       }
       if (!it.nokeys) api.keys((e) => { const n = Number(e.key); if (n >= 1 && n <= btns.length) choose(n - 1); });
       else if (byKeys) setTimeout(() => { if (btns[0].isConnected && !btns[0].disabled) btns[0].focus({ preventScroll: true }); }, 30); // no number keys: Tab and Enter instead
-      if (it.audio && it.hidden) Speech.say(it.audio);
+      if (it.audio && it.hidden) Speech.say(voiced(it, it.audio));
       return h("div.q", askNode(it, askId), it.pic ? it.pic() : null,
-        it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : "") + (it.long ? ".long" : ""), { dir: it.promptIt ? "ltr" : "auto" }, it.prompt, it.audio && !it.hidden ? sayBtn(it.audio) : null) : null,
-        it.audio && it.hidden ? listenRow(it.audio, true) : null,
+        it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : "") + (it.long ? ".long" : ""), { dir: it.promptIt ? "ltr" : "auto" }, it.prompt, it.audio && !it.hidden ? sayBtn(voiced(it, it.audio)) : null) : null,
+        it.audio && it.hidden ? listenRow(voiced(it, it.audio), true) : null,
         it.sub ? h("div.sub", { dir: "auto" }, it.sub) : null, h("div.opts" + (it.options.some((o) => o.node) ? ".pics" : ""), { role: "group", "aria-labelledby": askId }, btns));
     },
     type(it, api) {
@@ -1259,11 +1262,11 @@
       // Enter held down does not check an answer. (The Enter that pressed Continue cannot reach this input: it is focused
       // 30 ms after the question is drawn, and an empty answer is never checked.)
       input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !input.disabled) { e.preventDefault(); e.stopPropagation(); if (!e.repeat) submit(); } });
-      if (it.audio) Speech.say(it.audio);
+      if (it.audio) Speech.say(voiced(it, it.audio));
       setTimeout(() => input.focus({ preventScroll: true }), 30);
       // promptLabel: what a screen reader says for a prompt that is not words (a pattern of letters and blanks)
       const prompt = it.prompt ? h("div.prompt" + (it.promptIt ? ".it" : "") + (it.letters ? ".pattern" : "") + (it.long ? ".long" : ""), { id: askId + "-p", dir: it.promptIt ? "ltr" : "auto" }, it.promptLabel ? h("span", { role: "img", "aria-label": it.promptLabel }, it.prompt) : it.prompt) : null;
-      return h("div.q", askNode(it, askId), it.pic ? it.pic() : null, prompt, it.audio ? listenRow(it.audio, true) : null,
+      return h("div.q", askNode(it, askId), it.pic ? it.pic() : null, prompt, it.audio ? listenRow(voiced(it, it.audio), true) : null,
         it.sub ? h("div.sub", { id: askId + "-s", dir: "auto" }, it.sub) : null, input, it.digits ? null : accentBar(input), h("div.row", check));
     },
     build(it, api) {
@@ -1330,7 +1333,7 @@
         if (b.disabled) return;
         // a tile picked while it still shows a wrong pair: its pending reset is cancelled, so it stays picked
         if (b._reset) { clearTimeout(b._reset); b._reset = null; b.classList.remove("wrong"); }
-        if (!side && !it.quiet) Speech.say(it.pairs[i][0]);
+        if (!side && !it.quiet) Speech.say(voiced(it, it.pairs[i][0]));
         if (!sel || sel.side === side) { sel && pick1(sel.b, false); sel = { b, i, side }; pick1(b, true); return; }
         if (sel.i === i) {
           [b, sel.b].forEach((x) => { x.disabled = true; pick1(x, false); x.classList.add("right"); }); left--; said.textContent = t("Right") + ": " + it.pairs[i][0] + " – " + it.pairs[i][1];

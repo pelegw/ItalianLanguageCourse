@@ -26,6 +26,8 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   face `face()`), eighteen frozen decks (l1, l2, n1–n5, c1–c4, d1, m1, m2, t1–t4; tools/SCHEMA.md), step rounds of ten (n1: all 21
   numbers once; n1 and n2 dealt as one pool, so n2's rounds go through its 80 numbers before any returns, its card
   counting them; the two cards list every number by tens, `grid()`),
+  one voice per topic for everything it says (`VOICE`, "f" for all six; items carry it as `g`, which the runner passes on,
+  and `sayable()` lists `{ text, g }`; unit content keeps the per-sentence pick),
   `mixed()` (ten items from the passed steps, once two are passed; keeps misses, passes or fails nothing), `forRound()`
   (at most two unscored, labelled items in the `p2` round of the units in `UNITS`, only from passed steps; `UNITS` is the
   one table of unit links, one link per topic: `linksFor()`) and `sayable()` (every text it can say; a letter only by its

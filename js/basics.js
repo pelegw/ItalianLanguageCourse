@@ -389,12 +389,14 @@
   // what an item may have said: its text, but a word to spell only by its spelling (an address is never read as one
   // word), a nationality and a capital only in their sentence
   const sayOf = (x) => (x.kind === "spell" ? [x.spelled].concat(x.come ? [x.come] : []) : x.say ? [x.say] : [x.text]);
+  // every text with its voice ({ text, g }): a step's items in its topic's voice (VOICE), the runs of days and of months
+  // and "Oggi è …" in the voice of days and of dates
   function sayable() {
-    const all = new Set();
-    Object.keys(DECKS).forEach((id) => items(id).forEach((x) => sayOf(x).forEach((s) => all.add(s))));
-    runs().forEach((x) => all.add(x));
-    DAYS.forEach((_, i) => all.add(todayTomorrow(i)));
-    return [...all];
+    const all = new Map(), add = (text, g) => all.set(g + "\n" + text, { text, g });
+    Object.keys(DECKS).forEach((id) => items(id).forEach((x) => sayOf(x).forEach((s) => add(s, voiceOf(id)))));
+    runs().forEach((x) => add(x, MONTHS.some((m) => x.startsWith(m)) ? VOICE.dates : VOICE.days));
+    DAYS.forEach((_, i) => add(todayTomorrow(i), VOICE.days));
+    return [...all.values()];
   }
 
   /* ---------- steps: names, rules, examples ---------- */
@@ -412,6 +414,11 @@
     { id: "dates", it: "I mesi e le date", steps: ["m1", "m2"], sub: () => t("The months and dates") },
     { id: "time", it: "Che ore sono?", steps: ["t1", "t2", "t3", "t4"], sub: () => t("Telling the time, on a clock and in timetables") },
   ];
+  // One voice per topic for everything a topic says (cards, step rounds, the mix, the extras in unit rounds): going down
+  // the letters or the numbers the voice never changes. The same for all six: no Basics text has a speaker of its own
+  // (no dialogue), and "f" is the voice Speech falls back to (Speech.claudeVoice). Unit content keeps Speech.say's rule.
+  const VOICE = { alphabet: "f", numbers: "f", countries: "f", days: "f", dates: "f", time: "f" };
+  const voiceOf = (id) => VOICE[TOPICS.find((tp) => tp.steps.includes(id)).id];
   const TITLE = { n1: "Da 0 a 20", n2: "Da 21 a 100", n3: "I prezzi", n4: "Da 101 a 999", n5: "Migliaia e anni", d1: "I giorni della settimana",
     m1: "I mesi", m2: "Le date", t1: "Le ore", t2: "Quarti e mezze", t3: "Ogni cinque minuti", t4: "L'orario",
     l1: "Le lettere", l2: "Come si scrive?", c1: "I paesi", c2: "Le nazionalità", c3: "Le capitali", c4: "I continenti" };   // Italian, never translated
@@ -610,7 +617,7 @@
   // how an item is shown: digits, a price, a date, a time, or (days and months) what it means
   const label = (x) => (named(x) ? meaning(x) : x.show);
   // a row of a step's card: what is shown first (dir: ltr for digits, letters and Italian), the Italian, what is said
-  const card = (x) => ({ label: x.kind === "nat" ? COUNTRYNAME[x.c]() : label(x), ltr: !named(x) && x.kind !== "nat" && x.kind !== "month" && !!x.show, it: x.kind === "spell" ? x.spelled : x.say || x.text, say: sayOf(x)[0] });
+  const card = (x, id) => ({ g: voiceOf(id),  label: x.kind === "nat" ? COUNTRYNAME[x.c]() : label(x), ltr: !named(x) && x.kind !== "nat" && x.kind !== "month" && !!x.show, it: x.kind === "spell" ? x.spelled : x.say || x.text, say: sayOf(x)[0] });
   const isFace = (x) => x.kind === "clock" || x.kind === "noon" || x.kind === "midnight";
 
   /* the clock face: an inline SVG, never mirrored (it is drawn left to right whatever the page's direction) */
@@ -708,7 +715,8 @@
     const x = items(id)[i], D = DECKS[id], voice = !(o && o.quiet) && I.Speech.canSpeak(), K = kindOf(x), words = x.text;
     // nokeys: no number keys on the options (pressing 3 for "tre" must not choose option 3)
     // quiet: nothing in this item is spoken (the runner skips its sounds)
-    const it = { level: D.level, rules: flat(id), again: !!again, nokeys: true, quiet: !!(o && o.quiet), basics: { step: id, i, mode }, onFirst: (ok) => note(id, i, ok, mode === MISS) };
+    // g: the topic's voice for everything the item says (js/exercises.js, voiced)
+    const it = { level: D.level, rules: flat(id), again: !!again, nokeys: true, quiet: !!(o && o.quiet), g: voiceOf(id), basics: { step: id, i, mode }, onFirst: (ok) => note(id, i, ok, mode === MISS) };
     const pic = isFace(x) ? () => faceOf(x) : null;
     const choose = (list, lab, isIt, node) => { const o = shuffle(list); return { options: o.map((c) => ({ label: lab(c), it: isIt, ref: c, node: node ? () => node(c) : undefined })), answer: o.indexOf(list[0]), labels: o.map(lab) }; };
     const about = (s, c, right) => s + " Options: " + c.labels.join(" | ") + ". Correct answer: " + right + ".";
@@ -904,7 +912,7 @@
   // five items to match: Italian on the left, digits, a time or (days and months) the meaning on the right; one item, no misses
   const matchOf = (id, list, o) => {
     const xs = list.map((i) => items(id)[i]), mean = named(xs[0]);
-    return { type: "match", nokeys: true, quiet: !!(o && o.quiet), ask: mean ? undefined : isFace(xs[0]) ? t("Match each time with its digits") : xs[0].kind === "letter" ? t("Match each letter with its name") : t("Match each number with its digits"), ltr: !mean, level: DECKS[id].level,
+    return { type: "match", nokeys: true, quiet: !!(o && o.quiet), g: voiceOf(id), ask: mean ? undefined : isFace(xs[0]) ? t("Match each time with its digits") : xs[0].kind === "letter" ? t("Match each letter with its name") : t("Match each number with its digits"), ltr: !mean, level: DECKS[id].level,
       basics: { step: id, list, mode: "match" }, pairs: xs.map((x) => [x.text, label(x)]) };
   };
   // the mode misses come back in, and the only one that clears them: writing (every step has it)
@@ -1001,7 +1009,7 @@
 
   I.Basics = {
     DAYS, MONTHS, num, numAlt, euro, euroAlt, clock, clockAlt, NOON, MIDNIGHT, time24, time24Alt, date, dateAlt,
-    item, alts, DECKS, items, check, checkDigits, checkSpelling, runs, todayTomorrow, sayable, sayOf, card, named, LETTERS, SPELL, COUNTRIES, CONTINENTS, CITY, linksFor, UNITS,
+    item, alts, DECKS, items, check, checkDigits, checkSpelling, runs, todayTomorrow, sayable, sayOf, card, VOICE, voiceOf, named, LETTERS, SPELL, COUNTRIES, CONTINENTS, CITY, linksFor, UNITS,
     PASS, TITLE, topics, topicOf, playable, name, rules, rulesEn, examples, grid, practised, roundNote, rec, best, passed, topicState, note, finish, forUnit, make, round,
     meaning, label, isFace, face, faceOf, wrongs, mixed, forRound, passedSteps, MIXMIN, PLAN, listens, twelve,
   };

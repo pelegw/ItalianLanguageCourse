@@ -64,7 +64,8 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
       }
       // Basics (js/basics.js): everything it can hand to a voice is a closed list, and its pages' Listen buttons
-      if (!LEVEL) for (const x of I.Basics.sayable()) say(x);
+      // (each text in its topic's one voice: sayable() gives { text, g })
+      if (!LEVEL) for (const x of I.Basics.sayable()) say([x]);
       if (!LEVEL) for (const tp of I.Basics.topics()) { await press("basics-" + tp.id); for (let k = 1; k <= tp.steps.length; k++) await press("basics-" + tp.id + "-" + k); }
       for (const r of LEVEL ? ["esame-" + LEVEL] : ["", "basics", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
       // a level's own exam tasks: the examiner's questions and model answers, the model answers of writing and speaking

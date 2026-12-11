@@ -276,9 +276,19 @@ TYPED.push(
     eq('n3 show', B.items('n3')[32].show, '4,20 €'); eq('m2 show', B.items('m2')[31 + 29 + 2].show + ' ' + B.items('m2')[31 + 29 + 2].long, '3/3 3 marzo');
     eq('t1 ends', B.items('t1').slice(10).map((x) => x.text + ' ' + x.show).join(' | '), 'Sono le undici. 11:00 | È mezzogiorno. 12:00 | È mezzanotte. 00:00');
     eq('t4 show', B.items('t4')[17 * 12 + 6].show, '18:30');
-    const say = B.sayable();
+    const sayV = B.sayable(), say = sayV.map((x) => x.text);
     eq('sayable count', say.length, 2762);
     if (new Set(say).size !== say.length) bad.push('sayable has duplicates');
+    // one voice per topic (the owner's rule: the letters, the numbers … never alternate voices): every text of a topic's
+    // steps, and the runs and "Oggi è …", in that topic's voice from the one table
+    const voiceSay = new Map(sayV.map((x) => [x.text, x.g]));
+    if (JSON.stringify(Object.keys(B.VOICE)) !== JSON.stringify(B.topics().map((tp) => tp.id)) || Object.values(B.VOICE).some((g) => !['m', 'f'].includes(g))) bad.push('VOICE: ' + JSON.stringify(B.VOICE));
+    for (const tp of B.topics()) {
+      const gs = new Set();
+      for (const id of tp.steps) { if (B.voiceOf(id) !== B.VOICE[tp.id]) bad.push(id + ': voiceOf ' + B.voiceOf(id)); B.items(id).forEach((x) => B.sayOf(x).forEach((t) => gs.add(voiceSay.get(t)))); }
+      if (gs.size !== 1 || !gs.has(B.VOICE[tp.id])) bad.push(tp.id + ': sayable voices ' + [...gs]);
+    }
+    B.runs().concat([0, 1, 2, 3, 4, 5, 6].map(B.todayTomorrow)).forEach((t) => { if (![B.VOICE.days, B.VOICE.dates].includes(voiceSay.get(t))) bad.push('run voice: ' + t); });
     // a spelling is long ("... chiocciola, esempio punto it"); no word to spell is ever said as it is written
     const spells = new Set(B.items('l2').flatMap((x) => [x.spelled, x.come]));
     B.items('l2').forEach((x) => { if (say.includes(x.text)) bad.push('sayable has the word to spell ' + x.text); });
@@ -297,7 +307,7 @@ TYPED.push(
   /* D. rounds (40 per playable step) and the progress record */
   await sec('D-E', async () => errs.push(...await p.evaluate((LN) => {
     const I = ITALIANO, B = I.Basics, S = I.Store, bad = [], R = I.Rounds;
-    window.__sayable = new Set(B.sayable());
+    window.__sayable = new Set(B.sayable().map((x) => x.text));
     S.s.deal = { 'a1-01': { k: 1, t: I.dayNum(), d: [0, 3] } }; // a unit's record: Basics must leave it as it is
     const dealBefore = JSON.stringify(S.s.deal);
     delete S.s.basics;
@@ -324,6 +334,7 @@ TYPED.push(
           if (it.key) bad.push(id + ': an item with a key');
           (it.type === 'match' ? it.basics.list : [it.basics.i]).forEach((i) => { const kk = it.basics.mode + i; if (seen[kk]) bad.push(id + ': item ' + i + ' twice in ' + it.basics.mode); seen[kk] = 1; });
           if (it.type === 'match') {
+            if (it.g !== B.voiceOf(id)) bad.push(id + ' match: not in the topic\'s voice: ' + it.g);
             const ok = it.basics.list.every((i, j) => it.pairs[j][0] === xs[i].text && it.pairs[j][1] === B.label(xs[i]));
             if (it.pairs.length !== 5 || new Set(it.pairs.map((x) => x[1])).size !== 5 || new Set(it.pairs.map((x) => x[0])).size !== 5 || !ok || it.ltr !== !B.named(xs[it.basics.list[0]])) bad.push(id + ': match pairs ' + JSON.stringify(it.pairs));
             continue;
@@ -332,6 +343,7 @@ TYPED.push(
           if (!it.about || !it.rules || it.level !== B.DECKS[id].level || /undefined|\[object|NaN/.test(it.about + it.rules + (it.prompt || '') + (it.after || '') + (it.ask || ''))) bad.push(id + ': tutor fields of ' + mode + ': ' + it.about);
           if (it.sayAfter && !window.__sayable.has(it.sayAfter)) bad.push(id + ' ' + mode + ': says what sayable() does not list: ' + it.sayAfter);
           if (it.audio && !window.__sayable.has(it.audio)) bad.push(id + ' ' + mode + ': plays what sayable() does not list: ' + it.audio);
+          if (it.g !== B.voiceOf(id)) bad.push(id + ' ' + mode + ': not in the topic\'s voice: ' + it.g);
           // a letter is heard by its name ("acca"), never as the bare letter
           if (x.kind === 'letter' && (it.audio || it.sayAfter) && [it.audio, it.sayAfter].some((a) => a && a !== LN[x.i])) bad.push(id + ': the voice is given ' + it.audio + ' / ' + it.sayAfter + ' for ' + x.show);
           if (it.type === 'choice') {
@@ -585,7 +597,8 @@ TYPED.push(
   await p.evaluate(() => {
     const S = ITALIANO.Speech; window.__said = [];
     S.remote = { voice: true, listen: false }; S.ttsOff = false;
-    S.sayRemote = (lines) => { for (const l of lines) window.__said.push(String(l.text || '').normalize('NFC').replace(/\s+/g, ' ').trim()); return Promise.resolve(true); };
+    // each line with its voice: what is said must be in sayable() with that same voice
+    S.sayRemote = (lines) => { for (const l of lines) window.__said.push(l.g + '\n' + String(l.text || '').normalize('NFC').replace(/\s+/g, ' ').trim()); return Promise.resolve(true); };
   });
   const over = async (what) => { const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 2) errs.push(what + ': scrolls sideways by ' + o + 'px'); };
   const shot = (name) => p.screenshot({ path: OUT + name + '.png' });
@@ -715,9 +728,40 @@ TYPED.push(
   await sec('F after', async () => {
   const kept = await p.evaluate(() => { const S = ITALIANO.Store.s; return [S.units['a1-01'] && S.units['a1-01'].w, S.xp >= 120].concat(ITALIANO.Basics.topics().flatMap((tp) => tp.steps).map((id) => S.basics && S.basics[id] && S.basics[id].n)); });
   if (JSON.stringify(kept) !== '[1,true' + ',3'.repeat(18) + ']') errs.push('a learner from before Basics should keep units and XP, and have three rounds per step: ' + JSON.stringify(kept));
-  const unsaid = await p.evaluate(() => { const ok = new Set(ITALIANO.Basics.sayable()); return [window.__said.length, [...new Set(window.__said.filter((x) => !ok.has(x)))]]; });
+  const unsaid = await p.evaluate(() => { const ok = new Set(ITALIANO.Basics.sayable().map((x) => x.g + '\n' + x.text)); return [window.__said.length, [...new Set(window.__said.filter((x) => !ok.has(x)))]]; });
   if (unsaid[0] < 50 || unsaid[1].length) errs.push('the voice was given text outside sayable(): ' + JSON.stringify(unsaid));
   if (!/Basics\.sayable/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'tools', 'voice-list.js'), 'utf8'))) errs.push('tools/voice-list.js does not list Basics.sayable()');
+  });
+  // one voice per topic, as heard: every Listen button on every step's card, and a mix and a unit's extras played
+  // through the runner, give the voice only lines in their topic's voice (VOICE)
+  await sec('one voice per topic', async () => {
+  await p.evaluate(() => { const S = ITALIANO.Speech; S.__sayV = S.sayRemote; S.remote = { voice: true, listen: false }; S.ttsOff = false; window.__heard = []; S.sayRemote = (lines) => { window.__heard.push(...lines.map((l) => l.g)); return Promise.resolve(true); }; });
+  for (const [id, hash] of STEPS) {
+    await p.goto(base + '#basics-' + hash); await p.waitForTimeout(120);
+    const r = await p.evaluate(async (id) => { window.__heard = []; const bs = [...document.querySelectorAll('.bcard .bex button.say')]; bs.forEach((b) => b.click()); await new Promise((go) => setTimeout(go, 60)); return [bs.length, window.__heard.splice(0), ITALIANO.Basics.voiceOf(id)]; }, id);
+    if (!r[0] || r[1].length !== r[0] || r[1].some((g) => g !== r[2])) errs.push('card ' + id + ': ' + r[0] + ' buttons, voices ' + [...new Set(r[1])] + ' (want ' + r[2] + ')');
+  }
+  errs.push(...await p.evaluate(async () => {
+    const I = ITALIANO, B = I.Basics, S = I.Store, bad = [], host = document.getElementById('main'), wait = (ms) => new Promise((go) => setTimeout(go, ms));
+    const snap = JSON.stringify([S.s.deal, S.s.basics]);
+    ['l1', 'n1', 'c1', 'd1', 'm1', 't1', 'n4'].forEach((id) => B.finish(id, 100));
+    const its = [];
+    for (let k = 0; k < 6; k++) its.push(...B.mixed(10));
+    for (const u of Object.keys(B.UNITS)) its.push(...B.forRound(u, 2));
+    for (const it of its) {
+      if (it.g !== B.voiceOf(it.basics.step)) { bad.push('mix/extra ' + it.basics.step + ' ' + it.basics.mode + ': voice ' + it.g); continue; }
+      // played: the question, and a wrong answer's feedback (which says the answer)
+      host.textContent = ''; window.__heard = []; const run = I.run(host, [it], { quiet: true }); await wait(30);
+      const opt = host.querySelector('.opt'), inp = host.querySelector('input.answer'), tile = host.querySelector('.match .col:first-child .tile');
+      if (opt) opt.click(); else if (inp) { inp.value = 'xyz'; host.querySelector('.q .btn.primary').click(); } else if (tile) tile.click();
+      await wait(30); run.stop();
+      if (window.__heard.some((g) => g !== B.voiceOf(it.basics.step))) bad.push('mix/extra ' + it.basics.step + ' ' + it.basics.mode + ' said in ' + [...new Set(window.__heard)]);
+    }
+    if (its.length < 40) bad.push('one voice: only ' + its.length + ' mix and extra items');
+    const [d, b] = JSON.parse(snap); S.s.deal = d; S.s.basics = b; S.save();
+    return bad;
+  }));
+  await p.evaluate(() => { const S = ITALIANO.Speech; S.sayRemote = S.__sayV; });
   });
   // every card at 320 and 1200 px, in English and Hebrew: no word split, nothing sideways
   await sec('card widths', async () => {
