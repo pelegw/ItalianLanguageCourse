@@ -309,7 +309,14 @@ for (const [verb, ref] of Object.entries((tot.irregularParticiples || {}).verbs 
 // the cast check (tools/content/cast.js on specs/<level>/cast.json): candidates are listed for the fix rounds to judge,
 // so they are counted here, not as missing
 const castFile = path.join(path.dirname(tfile), "cast.json");
-if (fs.existsSync(castFile) && mod.units.length) { try { const C = require("./content/cast.js"), n = C.castCheck(mod, C.loadCast(castFile)).length; console.log("cast check: " + n + " candidate" + (n === 1 ? "" : "s") + " (node tools/content/run.js cast --level " + lv + " --file ...)"); } catch (e) { warn.push("cast check failed: " + e.message); } }
+// candidates the user deferred to the names task (<flow>/fix/deferred-names.json, `castCandidates`: unit, path and quote)
+// are printed as deferred, not as open work
+if (fs.existsSync(castFile) && mod.units.length) { try {
+  const C = require("./content/cast.js"), all = C.castCheck(mod, C.loadCast(castFile)), df = path.join(flow, "fix", "deferred-names.json");
+  const key = (c) => [c.unit, c.path, c.quote].join("\u0000"), def = new Set(fs.existsSync(df) ? (JSON.parse(fs.readFileSync(df, "utf8")).castCandidates || []).map(key) : []);
+  const n = all.filter((c) => !def.has(key(c))).length, d = all.length - n;
+  console.log("cast check: " + n + " candidate" + (n === 1 ? "" : "s") + (d ? ", " + d + " deferred (names task: " + path.relative(ROOT, df) + ")" : "") + " (node tools/content/run.js cast --level " + lv + " --file ...)");
+} catch (e) { warn.push("cast check failed: " + e.message); } }
 // the level read (<flow>/levelread: part*, fixcheck*): every finding whose quoted text is still in the staged file; one
 // that no live fix item answers for and no decision closes is missing (tools/content/fix.js sweep)
 if (fs.existsSync(path.join(flow, "levelread")) && mod.units.length) {

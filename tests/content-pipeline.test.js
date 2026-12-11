@@ -197,6 +197,13 @@ ok(["table", "card", "ticket", "notice", "sign", "signs", "ad", "poster", "steps
   ok(un("Buongiorno, mi dica. Senti, Tom.") === "" && un("Magari!") === "magari" && un2("Magari!") === "" && un2("Domani!") === "domani", "fixed phrases of the rules are known from their unit on: " + [un("Buongiorno, mi dica. Senti, Tom."), un("Magari!"), un2("Magari!"), un2("Domani!")]);
   // rule 3: Le basi words from the unit that links the deck: letter names and e-mail signs (a1-01), countries (a1-02)
   ok(un("Elle, emme, erre, cappa, doppia vu, trattino.") === "" && un("Io sono argentino.") === "argentino" && un2("Io sono argentino. Loro sono argentine.") === "", "Le basi: letter names from a1-01, countries and nationalities from a1-02: " + [un("Elle, emme, erre, cappa, doppia vu, trattino."), un("Io sono argentino."), un2("Io sono argentino. Loro sono argentine.")]);
+  // a question's evidence: 20+ characters, or a whole line or a whole sentence of a line of any length
+  { const gu = { id: "a1-01", dialogue: { title: "x", lines: [["Tom", "Ciao! Il cane?", "Hi! The dog?"], ["Marco", "Sì.", "Yes."], ["Tom", "Il cane è in casa con il gatto.", "x"]] } };
+    const q = (ev) => ({ q: "Where is the dog? (" + ev + ")", options: ["In the house", "In the garden", "At the café"], a: 0, evidence: ev, why: { "In the garden": "no", "At the café": "no" } });
+    const was = S.staged; S.staged = { units: [gu] };
+    let g; try { g = I.practiceGate(S, "a1-01", { questions: { dialogue: [q("Il cane?"), q("Sì."), q("cane è in"), q("Il cane è in casa")] } }, 1, gu, { prefix: "ev.", others: new Map() }); } finally { S.staged = was; }
+    const why = (n) => ((g.dropped.find((y) => y.id === "ev.q0" + n) || {}).why || []).join();
+    ok(why(1) === "" && why(2) === "" && /20\+ characters or a whole line/.test(why(3)) && /20\+ characters or a whole line/.test(why(4)), "a whole sentence of a line and a whole short line are evidence; a short fragment is not: " + JSON.stringify(g.dropped)); }
   // item 11: a form the progression names "as `x`" is known (not the base word before it, not after "not")
   const sw = I.specWords("# x\n\n## Progression\n\n- May rely on: a1-01, a1-02: greetings, Lei, essere, adjective agreement (`buono`, `buona`), `non`. Numbers to 100 and prices from Le basi; `fare colazione` only as `faccio colazione` (fare is a1-04). `Pagare` is used in the infinitive and as `pago`.\n");
   ok(sw.includes("pago") && sw.includes("faccio colazione") && !sw.includes("fare colazione") && !sw.includes("Pagare"), "the progression's \"used ... as `pago`\" is a known form: " + JSON.stringify(sw));
@@ -874,6 +881,12 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   const uM = { pratica: { lines: [["B", "Grazie. Ecco la Sua tessera.", "x"], ["E", "Grazie, arrivederci!", "y"]] } }, itM = { id: "m1", history: [{ round: 3, result: "accepted" }] };
   const ctxM = { list: [{ id: "m1", round: 3, seq: 0, action: "replace", path: "pratica.lines[0]", kind: "line", new: ["B", "Grazie. Ecco la Sua tessera.", "x"] }, { id: "m1", round: 3, seq: 1, action: "drop", path: "pratica.lines[2]", kind: "line", old: ["B", "Grazie. Ecco la Sua tessera.", "x"] }] };
   ok(!FX.missingChanges(uM, itM, ctxM).length, "a drop whose line moved within the same answer is not 'still there': " + JSON.stringify(FX.missingChanges(uM, itM, ctxM)));
+  const uMC = { dialogue: { lines: [["C", "Oggi abbiamo la pasta al pomodoro.", "x"]], questions: [] } }, itMC = { id: "r1", history: [{ round: 4, result: "accepted" }, { round: 9, result: "accepted" }, { round: 12, result: "accepted" }] };
+  const ctxMC = { list: [{ id: "r1", round: 4, seq: 0, action: "replace", path: "dialogue.questions[2]", kind: "question", new: { q: "What dishes?", options: ["a", "b", "c"], a: 0 } },
+    { id: "r1", round: 9, seq: 0, action: "restore", path: "dialogue", kind: "text", new: { lines: [["C", "Oggi abbiamo la pasta al formaggio.", "x"]] } },
+    { id: "r1", round: 12, seq: 0, action: "replace", path: "dialogue.lines[0]", kind: "line", old: ["C", "Oggi abbiamo la pasta al formaggio.", "x"], new: ["C", "Oggi abbiamo la pasta al pomodoro.", "x"] }] };
+  ok(!FX.missingChanges(uMC, itMC, ctxMC).length, "a change replaced by a later change of the piece that holds it, or of a piece inside it, is not missing: " + JSON.stringify(FX.missingChanges(uMC, itMC, ctxMC)));
+  ctxMC.list.pop(); ok(FX.missingChanges(uMC, itMC, ctxMC).length === 1, "without the later line change the restored text is missing");
   // a bare bracket after a named list takes its name: "drills[51] (and [47]-[50])"
   ok(FX.parseWhere("drills[51] (and [47]-[50])").join() === "drills[51],drills[47],drills[48],drills[49],drills[50]", "a bare bracket range after a named list: " + FX.parseWhere("drills[51] (and [47]-[50])"));
   // an item on the spare names' identities (its own finding, or a grouped one's)

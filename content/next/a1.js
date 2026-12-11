@@ -3613,7 +3613,7 @@ ITALIANO.register({
           ["Tom", "Buonasera. Sì, grazie.", "Good evening. Yes, thank you."],
           ["Cameriere", "Prego. Ecco il menù.", "This way. Here is the menu."],
           ["Tom", "Grazie. Che cosa c'è oggi?", "Thank you. What is there today?"],
-          ["Cameriere", "Oggi abbiamo la pasta al formaggio e il pesce con le verdure.", "Today we have pasta with cheese and fish with vegetables."],
+          ["Cameriere", "Oggi abbiamo la pasta al pomodoro e il pesce con le verdure.", "Today we have pasta with tomato sauce and fish with vegetables."],
           ["Tom", "Preferisco il pesce. Prendo il pesce.", "I prefer fish. I'll have the fish."],
           ["Cameriere", "Bene. E da bere? Preferisce il vino o la birra?", "Good. And to drink? Do you prefer wine or beer?"],
           ["Tom", "Prendo un bicchiere di vino e un po' d'acqua.", "I'll have a glass of wine and a little water."],
@@ -3624,14 +3624,31 @@ ITALIANO.register({
         questions: [
           {
             q: "What does Tom order to eat?",
-            options: ["Pasta with cheese", "Meat", "Fish"],
+            options: ["Meat", "Pasta with tomato sauce", "Fish"],
             a: 2,
             evidence: "Preferisco il pesce. Prendo il pesce.",
-            why: { "Pasta with cheese": "The waiter offers it, but Tom prefers the fish.", Meat: "There is no meat in the dialogue." }
+            why: { "Pasta with tomato sauce": "The waiter offers it, but Tom prefers the fish.", Meat: "There is no meat in the dialogue." }
           },
           { q: "What does he drink with his meal?", options: ["Beer", "Only water", "Wine and water"], a: 2 },
           { q: "What does the waiter offer Tom to drink?", options: ["Wine or beer", "Water or juice", "Coffee or tea"], a: 0 },
-          { q: "What does Tom have at the end instead of a dessert?", options: ["A coffee", "A glass of milk", "A tea"], a: 0 }
+          { q: "What does Tom have at the end instead of a dessert?", options: ["A coffee", "A glass of milk", "A tea"], a: 0 },
+          {
+            q: "How many people is Tom's table for?",
+            options: ["Two", "Four", "One"],
+            a: 2,
+            evidence: "Un tavolo per uno?",
+            why: { Two: "The waiter asks about a table for one, and Tom says yes.", Four: "Tom is alone: the waiter offers a table for one." }
+          },
+          {
+            q: "What does the waiter give Tom before he orders?",
+            options: ["The bill", "The menu", "A glass of wine"],
+            a: 1,
+            evidence: "Prego. Ecco il menù.",
+            why: {
+              "The bill": "There is no bill in the dialogue; the waiter brings the menu.",
+              "A glass of wine": "Tom orders the wine later; first the waiter gives him the menu."
+            }
+          }
         ],
         order: [[0, 4]]
       },

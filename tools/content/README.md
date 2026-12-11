@@ -513,4 +513,8 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   (specs README section 7, a unit specification's progression) are known words of their unit. (27) A wrong option that
   makes a short course sentence refuses a drill only when the drill has no context sentence of three or more words and no
   hint in its English. (28) The pieces one answer replaces are not "already in this unit" for its other changes (a line
-  moved within a text). (29) A telephone number said in a transaction line may stay in words.
+  moved within a text). (29) A telephone number said in a transaction line may stay in words. (30) A question's evidence is 20+ characters copied
+  from one line or sentence, or a whole line or a whole sentence of a line of any length (`Un tavolo per uno?`). (31) Items
+  the user deferred to a later task are closed with that reason (`OWNER`); coverage.js prints the cast-check candidates
+  listed in `<flow>/fix/deferred-names.json` as deferred, not as open work. (32) A change is not missing from the file when a later change replaced the piece that
+  holds it or a piece inside it; build makes done an item a merge left open once nothing of it remains.

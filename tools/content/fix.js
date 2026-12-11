@@ -175,6 +175,7 @@ const DECISIONS = [
   { id: "g", units: /^a1-0[1-5]$/, kinds: /progression|rule/, quote: ARTPREP, problem: /preposition \+ article|articulated/i, level: true, why: "decision (g): preposition + article forms in a1-01 to a1-05 are fixed chunks there (README section 7, 2026-12-10); the cast candidates once bundled with this finding are items of their own" },
   { id: "b", units: /^a1-12$/, kinds: /progression|rule/, quote: ARTPREP, problem: /preposition \+ article|articulated|nella|dalla|fixed chunk/i, why: "decision (b): preposition + article in a1-12's directions are fixed chunks listed in the a1-12 specification" },
   { id: "h", units: /^a1-(1[3-9]|20)$/, kinds: /progression|rule/, quote: /(^|[^\p{L}])[Ss]e\b/u, problem: /\b'?se'?\b|condition|whether/i, why: "decision (h): `se` is taught in a1-13 as a headword with one fixed pattern (`Se piove, resto a casa.`); sentences with se from a1-13 on stay, before a1-13 they are rewritten" },
+  { id: "pomodoro", units: /^a1-07$/, kinds: /progression/, quote: /^Oggi abbiamo la pasta al pomodoro e il pesce con le verdure\.?$/, problem: /pomodoro/i, why: "owner, 2026-12-11: `pomodoro` is allowed in a1-07 as a dish name on the menu (allow/a1-07.json, a1-07 specification): line 4 of the kept dialogue stays word for word" },
   { id: "m", units: /^exam$/, kinds: /other/, quote: /\bti\b|Come ti chiami/, problem: /tu form|in the tu/i, noQuote: false, why: "decision (m): the examiner's questions stay in tu" },
 ];
 function decisionFor(id, f, level) {
@@ -198,7 +199,8 @@ const RULINGS = [
 // finding is stable across builds): `close` closes the item with the ruling's words; `open` sends it to the writer with the
 // ruling as a decision finding (and `paths` as its pieces when it has none); `done` closes it the same way where the unit
 // already does what the ruling asks. Applied at every build; an item done since stays done.
-const SPARE_RULING = "owner, 2026-12-11: the spare names keep ONE identity each (the table `identities` in cast.json, shown in this packet); change the sentences so that each person keeps it, or use a name whose identity fits, or a name of the unused list";
+const DEFERRED_NAMES = "deferred by the user (2026-12-11: \"For the name table, after we finish A1, you can deal with it separately\"): the spare names' jobs in a1-04 and its cast-check candidates go to the names task after A1; their findings, quotes and the identity table are kept in fix/deferred-names.json. The gate still refuses new clashes";
+const SPARE_RULING ="owner, 2026-12-11: the spare names keep ONE identity each (the table `identities` in cast.json, shown in this packet); change the sentences so that each person keeps it, or use a name whose identity fits, or a name of the unused list";
 const OWNER = {
   "a1-08|read:part2:a1-08:11": { open: "owner, 2026-12-11: the writer kept this twice while its quoted text is still in the unit: fix it, or, if the text is no longer the fault given the unit as it stands, answer `resolved` with why (two readers judge it)" },
   "a1-01|read:part1:a1-01:6": { close: "decision (g): preposition + article forms in a1-01 to a1-05 are fixed chunks there; this finding (nella and the other articulated prepositions used as chunks from the first unit) is closed by it" },
@@ -242,6 +244,13 @@ const OWNER = {
   "a1-19|read:part4:a1-19:10": { open: "owner, 2026-12-11: the forecast is consistent: Bologna is in the north and gets the north's weather" },
   "a1-20|read:part6:a1-20:3": { open: "owner, 2026-12-11: the telephone message tells callers when to ring" },
   "a1-20|read:part6:a1-20:4": { open: "owner, 2026-12-11: no \"dire di\" + infinitive, in the text and in its true-or-false statements" },
+  // rulings on the last four items (README section 7, 2026-12-11, last items)
+  "a1-02|read:part1:a1-02:11": { close: "owner, 2026-12-11: closed: Pablo is in class from the first week and completes his enrolment at the office in week 2; it is the specification's choice" },
+  "a1-04|read:fixcheck1:a1-04:1": { close: DEFERRED_NAMES },
+  "a1-04|read:fixcheck4:a1-04:0": { close: DEFERRED_NAMES },
+  "a1-04|spare:a1-04": { close: DEFERRED_NAMES },
+  "a1-07|restore:a1-07:dialogue": { open: "owner, 2026-12-11: line 4 of the restored kept dialogue goes back to its original word for word: [\"Cameriere\", \"Oggi abbiamo la pasta al pomodoro e il pesce con le verdure.\", \"Today we have pasta with tomato sauce and fish with vegetables.\"] (so that its translations carry over); `pomodoro` is allowed in a1-07 as a dish name on the menu (allow/a1-07.json, a1-07 specification). Every question on the dialogue that names the dish follows the line (question 0's option \"Pasta with tomato sauce\")" },
+  "a1-07|need:question:dialogue": { open: "owner, 2026-12-11: each question's `evidence` is a whole line of the dialogue, or a whole sentence of one, copied exactly (any length; \"Un tavolo per uno?\" is accepted), or 20+ characters copied exactly from one line" },
 };
 function ownerRule(id, y, u) {
   // a level-read finding on the spare names (decision (o)) that went to the owner is answered by the identity table now:
@@ -488,6 +497,10 @@ function buildStep(units) {
     next.forEach((y) => { const last = (y.history || []).slice(-1)[0]; if (y.status !== "open" || !["replace", "restore"].includes(y.kind) || !last || last.round !== "build" || !/^reopened: what the finding names is still there/.test(last.result)) return;
       if (!(last.why || []).every((w) => /^the piece .* is still as the finding found it$/.test(w)) || !(y.finding || []).some((f) => f.quote && quoteFrags(f).length) || remainsOf(u, y, ctx).length) return;
       y.status = "done"; y.history = y.history.concat([{ round: "build", result: "done: every quoted text of its findings is gone (a piece still as found is no reason on its own)" }]); });
+    // an item a merge left open ("merged, but not done") with nothing remaining now (a rule of what remains changed since) is
+    // done
+    next.forEach((y) => { const last = (y.history || []).slice(-1)[0]; if (y.status !== "open" || !last || last.round !== "merge" || !/^merged, but not done/.test(last.result || "") || remainsOf(u, Object.assign({}, y, { status: "done" }), ctx).length) return;
+      y.status = "done"; y.history = y.history.concat([{ round: "build", result: "done: nothing its merge left remains (its quoted texts are gone and its accepted changes are in the file or replaced by later ones)" }]); });
     // an item a build reopened while it lost its `resolved` verdict is done again once that verdict holds and nothing else
     // remains (after the owner's rulings, which may open it again)
     next.forEach((y) => { if (!["open", "decide"].includes(y.status) || !y.resolved || remainsOf(u, y, ctx).length) return; const lh = (y.history || []).slice().reverse().find((h) => h.round !== "build");
@@ -755,6 +768,10 @@ function missingChanges(u, it, ctx) {
     const sig = sigOf(g.kind, stored);
     if (later.some((x) => x.old !== undefined && (sigOf(x.kind, x.old) === sig || (x.id === g.id && x.path && x.path === g.path)))) return;
     if (later.some((x) => x.id === g.id && x.action === "drop" && sigOf(x.kind, x.old) === sig)) return;
+    // a later change of the piece that holds it (a text restored whole after a question of it was replaced) or of a piece
+    // inside it (a line of a text restored earlier) replaces it
+    const under = (a, b) => isS(a) && isS(b) && (b.startsWith(a + ".") || b.startsWith(a + "["));
+    if (g.path && later.some((x) => x.action !== "keep" && x.action !== "sync" && (under(x.path, g.path) || under(g.path, x.path)))) return;
     // a drop whose text another change of the same answer moved elsewhere (a line moved up within its text) is in the file
     const moved = ctx.list.some((x) => x !== g && x.round === g.round && x.id === g.id && x.new !== undefined && sigOf(x.kind, x.new) === sigOf(g.kind, g.old));
     if (g.action === "drop") { if (g.old !== undefined && !moved && presentIn(u, g.path, g.kind, g.old) && !later.some((x) => sigOf(x.kind, x.new) === sigOf(g.kind, g.old))) out.push("an accepted drop is not in the file: " + g.path + " is still there"); return; }
