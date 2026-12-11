@@ -817,7 +817,7 @@
     const tp = B().topics().find((x) => x.id === topic);
     if (!tp) return h("div.block-page", link("path", ".back", icon("back"), t("Course")),
       h("header.block-head", h("div.eyebrow", t("Basics")), h("h1.it", "Le basi"),
-        h("p.lead", { dir: "auto" }, t("Each step is a round of ten questions, from recognising to writing. You pass a step at 80%; what you miss comes back next time."))), basicsCards(), basicsMixCard());
+        h("p.lead", { dir: "auto" }, t("Each step is a short round of questions, from recognising to writing. You pass a step at 80%; what you miss comes back next time."))), basicsCards(), basicsMixCard());
     const id = n && tp.steps[Number(n) - 1];
     if (!id) {
       const next = tp.steps.find((x) => !B().passed(x));
@@ -832,10 +832,13 @@
         })));
     }
     const host = h("div.block-body"), k = tp.steps.indexOf(id), nx = tp.steps[k + 1], state = { quiet: false };
+    const row = (x) => { const c = B().card(x); return h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: c.ltr ? "ltr" : "auto" }, c.label), h("span.it", c.it), sayBtn(c.say, { name: c.it })); };
+    // n1 and n2: every number, a small list per ten (B().grid)
+    const groups = B().grid(id);
     const card = () => { live = null; clear(host).append(
       h("section.gram.bcard", h("h3", { dir: "auto" }, t("How it works")), I.md(B().rules(id).join("\n\n")),
-        h("ul.bex", B().examples(id).map((x) => { const c = B().card(x); return h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: c.ltr ? "ltr" : "auto" }, c.label), h("span.it", c.it), sayBtn(c.say, { name: c.it })); }))),
-      h("div.intro", h("p.lead", { dir: "auto" }, t("Score 80% or more to pass this step. What you missed comes back next time.")), quietSwitch(state, B().listens(id)),
+        groups ? h("div.bgrid", groups.map((g) => h("ul.bex.bten", g.map(row)))) : h("ul.bex", B().examples(id).map(row))),
+      h("div.intro", B().roundNote(id) ? h("p.muted.bnote", { dir: "auto" }, B().roundNote(id)) : null, h("p.lead", { dir: "auto" }, t("Score 80% or more to pass this step. What you missed comes back next time.")), quietSwitch(state, B().listens(id)),
         h("button.btn.primary.big", { type: "button", onclick: start }, t("Start"), icon("next")))); };
     const result = (res, practice) => {
       live = null;

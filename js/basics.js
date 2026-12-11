@@ -476,11 +476,13 @@
       t("You will also hear **l'America del Nord** and **l'America del Sud**."),
       t("*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**.")],
   };
-  // a round of ten, recognition first, production last (plan, section 7)
+  // a round of ten (n1: 21), recognition first, production last (plan, section 7)
   const NUMS = ["match", "hear", "hear", "hear", "pick", "seq", "dict", "write", "write", "write"], BIGS = ["match", "hear", "hear", "hear", "pick", "pick", "dict", "dict", "write", "write"];
   const FACES = ["face", "face", "face", "pick", "pick", "pick", "dict", "write", "write", "write"];
+  // n1: every number 0–20 once (21 questions, no match: each question is one number), in the same proportions
+  const N1 = ["hear", "hear", "hear", "hear", "hear", "hear", "pick", "pick", "pick", "seq", "seq", "seq", "dict", "dict", "dict", "write", "write", "write", "write", "write", "write"];
   const PLAN = {
-    n1: NUMS, n2: NUMS, n3: ["hear", "hear", "hear", "hear", "pick", "pick", "dict", "dict", "write", "write"], n4: BIGS, n5: BIGS,
+    n1: N1, n2: NUMS, n3: ["hear", "hear", "hear", "hear", "pick", "pick", "dict", "dict", "write", "write"], n4: BIGS, n5: BIGS,
     d1: ["match", "hear", "hear", "seq", "seq", "next", "order", "write", "write", "write"],
     m1: ["match", "hear", "hear", "seq", "seq", "pick", "order", "write", "write", "write"],
     m2: ["hear", "hear", "hear", "pick", "pick", "art", "art", "write", "write", "write"],
@@ -494,8 +496,9 @@
     c4: ["match", "hear", "hear", "pick", "pick", "where", "where", "where", "write", "write"],
   };
   // the examples on a step's card, by their display form (deck items, so every one is in sayable())
+  // n1 and n2: every number, shown by tens (GRID)
   const EXAMPLES = {
-    n1: ["0", "1", "3", "4", "5", "10", "11", "16", "17", "18", "19", "20"], n2: ["21", "22", "23", "28", "30", "33", "35", "38", "60", "90", "99", "100"],
+    n1: null, n2: null,
     n3: ["1,00 €", "1,50 €", "2,50 €", "4,20 €", "10,00 €", "21,00 €", "23,90 €", "50,00 €"],
     n4: ["101", "108", "115", "180", "200", "288", "350", "500", "808", "999"],
     n5: ["1000", "1100", "2000", "9900", "1990", "2001", "2026", "10.000", "100.000", "1.000.000", "1.000.000.000"],
@@ -518,9 +521,13 @@
   const rules = (id) => RULES[id]();
   const rulesEn = (id) => { raw = true; try { return RULES[id](); } finally { raw = false; } };
   const examples = (id) => (EXAMPLES[id] ? EXAMPLES[id].map((v) => (typeof v === "number" ? items(id)[v] : items(id).find((x) => x.show === v))) : items(id));
+  // the card of n1 and n2 lists every number in groups by tens (deck indices where each group starts): 0–9, 10–20;
+  // 21–29, 30–39 … 90–100
+  const GRID = { n1: [0, 10], n2: [0, 9, 19, 29, 39, 49, 59, 69] };
+  const grid = (id) => (GRID[id] ? GRID[id].map((s, k, a) => items(id).slice(s, k + 1 < a.length ? a[k + 1] : DECKS[id].size)) : null);
 
   /* ---------- progress: Store.s.basics[step] = { k seed, t day last dealt, d [cycle, ...mask words], m misses,
-     b best %, n rounds finished } ---------- */
+     b best %, n rounds finished, p the last round's items (n1, n2 only) } ---------- */
   // Safe to lose except b. A record is repaired field by field; step ids this version does not know are left alone, so
   // an older tab and a newer one cannot delete each other's steps. Kept apart from Store.s.deal, which keeps 12 units.
   const isObj = (o) => !!o && typeof o === "object" && !Array.isArray(o);
@@ -538,11 +545,30 @@
     r.m = ints(r.m) ? [...new Set(r.m)].filter((i) => i < DECKS[id].size).slice(-6) : [];
     if (r.b !== undefined && !(typeof r.b === "number" && r.b >= 0 && r.b <= 100)) delete r.b;
     if (!(Number.isInteger(r.n) && r.n >= 0)) r.n = 0;
+    if (r.p !== undefined && !(ints(r.p) && r.p.length <= 21 && r.p.every((i) => i < DECKS[id].size))) delete r.p;
     return r;
   }
   const peek = (id) => { const A = Store().s.basics, r = isObj(A) && A[id]; return isObj(r) ? r : {}; };
   const best = (id) => { const b = peek(id).b; return typeof b === "number" && b >= 0 && b <= 100 ? b : null; };
   const passed = (id) => best(id) != null && best(id) >= PASS;
+  // n2: how many of its numbers this pass through the deck has dealt (the cycle mask d), and whether a pass was completed
+  // before (d[0], the cycle count); null for the other steps. Dealt counts: a round is dealt when it starts.
+  const COUNTED = ["n2"];
+  function practised(id) {
+    if (!COUNTED.includes(id)) return null;
+    const d = peek(id).d, size = DECKS[id].size;
+    let n = 0;
+    if (ints(d) && d.length) for (let i = 0; i < size; i++) n += ((d[1 + (i >> 5)] || 0) >>> (i & 31)) & 1;
+    return { n, of: size, again: ints(d) && d[0] > 0 && n < size };
+  }
+  // the line on the step's card (each a literal t())
+  const roundNote = (id) => {
+    if (id === "n1") return t("Each round asks every number from 0 to 20 once.");
+    const c = practised(id);
+    if (!c) return null;
+    return c.again ? t("You have practised all {total} numbers. This time round: {n} of {total}.", { n: c.n, total: c.of })
+      : t("Numbers practised so far: {n} of {total}. The rounds go through all of them before any comes back.", { n: c.n, total: c.of });
+  };
   const topicState = (topic) => { const tp = topics().find((x) => x.id === topic); return tp ? { done: tp.steps.filter(passed).length, total: tp.steps.length } : { done: 0, total: 0 }; };
   // a first-try answer: a miss goes on the step's list (at most 6), a right answer takes it off
   // a miss is kept from any mode, but cleared only by a right answer in the mode misses come back in (MISS: writing),
@@ -892,8 +918,30 @@
   // twice in one mode, and every item once before any returns. Up to 2 misses come back first, labelled.
   // the "art" items: about half on the days with another word (il primo, l'otto, l'undici), or "il" would be right 9 times in 10
   const ODD = (x) => x.d === 1 || x.d === 8 || x.d === 11;
+  // n1 and n2 are dealt as one pool (ONE): the whole round in one take, so no number is in a round twice, even where a
+  // pass through the deck ends and the next begins; n1's round is the whole deck. Misses (up to 2) come back first, written.
+  const ONE = ["n1", "n2"];
+  function roundOne(id, o) {
+    const r = rec(id), D = DECKS[id], plan = PLAN[id], out = [];
+    const want = Math.min(D.size, plan.reduce((s, m) => s + (m === "match" ? 5 : 1), 0));
+    // the last round's numbers go last in the order (rank), so where a pass ends and the next begins, the next does not
+    // start with what was just asked; rank changes only the order, never what counts as dealt
+    const last = new Set(r.p || []);
+    const got = I.Deal.take("basics-" + id, "d", D.size, want, { rec: r, misses: r.m, missed: Math.min(2, plan.filter((m) => m === MISS).length), rank: (i) => (last.has(i) ? 1 : 0) });
+    r.p = got.map((g) => g.i);
+    const again = got.filter((g) => g.again), fresh = got.filter((g) => !g.again).map((g) => g.i);
+    let back = again.length;   // the written slots the misses take
+    for (const m of plan) {
+      if (m === "match") { const list = fresh.splice(0, 5); if (list.length >= 2) out.push(matchOf(id, list, o)); else fresh.unshift(...list); continue; }
+      if (m === MISS && back > 0) { back--; continue; }
+      if (fresh.length) out.push(make(id, fresh.shift(), m, false, o));
+    }
+    I.Deal.commit();
+    return again.map((g) => make(id, g.i, MISS, true, o)).concat(out);
+  }
   function round(id, o) {
     need(playable(id), "no round for " + id);
+    if (ONE.includes(id)) return roundOne(id, o);
     const r = rec(id), D = DECKS[id], groups = [], out = [], xs = items(id);
     PLAN[id].forEach((m) => { const g = groups.find((x) => x.mode === m); if (g) g.n++; else groups.push({ mode: m, n: 1 }); });
     const firstOne = groups.find((g) => g.mode === MISS);
@@ -954,7 +1002,7 @@
   I.Basics = {
     DAYS, MONTHS, num, numAlt, euro, euroAlt, clock, clockAlt, NOON, MIDNIGHT, time24, time24Alt, date, dateAlt,
     item, alts, DECKS, items, check, checkDigits, checkSpelling, runs, todayTomorrow, sayable, sayOf, card, named, LETTERS, SPELL, COUNTRIES, CONTINENTS, CITY, linksFor, UNITS,
-    PASS, TITLE, topics, topicOf, playable, name, rules, rulesEn, examples, rec, best, passed, topicState, note, finish, forUnit, make, round,
+    PASS, TITLE, topics, topicOf, playable, name, rules, rulesEn, examples, grid, practised, roundNote, rec, best, passed, topicState, note, finish, forUnit, make, round,
     meaning, label, isFace, face, faceOf, wrongs, mixed, forRound, passedSteps, MIXMIN, PLAN, listens, twelve,
   };
 })();

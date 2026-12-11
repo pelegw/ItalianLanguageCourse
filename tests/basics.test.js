@@ -312,10 +312,13 @@ TYPED.push(
       for (let k = 0; k < 40; k++) {
         const r = B.round(id), seen = {}, xs = B.items(id);
         const art1 = r.find((it) => it.basics.mode === 'art'); if (art1) { artFirst[1]++; if ([1, 8, 11].includes(xs[art1.basics.i].d)) artFirst[0]++; }
-        // no more than four of one mode in ten (every step has three or more modes)
+        // no more than four of one mode in ten (every step has three or more modes); n1 asks all 21 numbers, six at most
         const per = {}; r.forEach((it) => { per[it.basics.mode] = (per[it.basics.mode] || 0) + 1; });
-        if (Object.keys(per).length >= 3 && Math.max(...Object.values(per)) > 4) bad.push(id + ': a mode more than four times: ' + JSON.stringify(per));
-        if (r.length !== 10) bad.push(id + ': a round of ' + r.length + ' ' + r.map((it) => it.basics.mode));
+        if (Object.keys(per).length >= 3 && Math.max(...Object.values(per)) > (id === 'n1' ? 6 : 4)) bad.push(id + ': a mode too often: ' + JSON.stringify(per));
+        if (r.length !== (id === 'n1' ? 21 : 10)) bad.push(id + ': a round of ' + r.length + ' ' + r.map((it) => it.basics.mode));
+        // n1 and n2 are dealt as one pool: a number is never twice in a round, whatever the mode
+        if ((id === 'n1' || id === 'n2') && new Set(idxs(r)).size !== idxs(r).length) bad.push(id + ': a number twice in one round: ' + idxs(r).sort((a, b) => a - b));
+        if (id === 'n1' && idxs(r).slice().sort((a, b) => a - b).join() !== Array.from({ length: 21 }, (_, i) => i).join()) bad.push('n1: a round must ask every number 0-20 once: ' + idxs(r));
         if (r.filter((it) => it.again).length > 2 || r.some((it, j) => it.again && j > 1)) bad.push(id + ': misses must be at most 2, first');
         for (const it of r) {
           if (it.key) bad.push(id + ': an item with a key');
@@ -415,12 +418,12 @@ TYPED.push(
     if (B.rec('n2').m.includes(ag[0].basics.i) || B.rec('n2').m.length !== 2) bad.push('a right answer should clear a miss: ' + B.rec('n2').m);
     } catch (e) { bad.push('misses did not come back (' + e.message + '): ' + missed + ' / ' + ag.length); }
     // damaged records
-    for (const junk of [undefined, null, 5, 'x', [], { n1: 'x' }, { n1: { k: 'no', d: 'x', m: 4, b: 'z', n: -1, t: 'q' } }, { n1: { k: 3, d: [1, -2, 'x'], m: [1, 1, 900, 'y'], b: 300 } },
+    for (const junk of [undefined, null, 5, 'x', [], { n1: 'x' }, { n1: { k: 'no', d: 'x', m: 4, b: 'z', n: -1, t: 'q' } }, { n1: { k: 3, d: [1, -2, 'x'], m: [1, 1, 900, 'y'], b: 300, p: [1, 99, 'z'] } },
       { n1: { k: 3, d: [0].concat(new Array(5000).fill(0)), m: [1, 1, 900, 2] } }]) {
       S.s.basics = junk;
       try {
         const r = B.round('n1'), rec = B.rec('n1');
-        if (r.length !== 10) bad.push('damaged record ' + JSON.stringify(junk) + ': a round of ' + r.length);
+        if (r.length !== 21) bad.push('damaged record ' + JSON.stringify(junk) + ': a round of ' + r.length);
         if (!Number.isInteger(rec.k) || !rec.m.every((i) => Number.isInteger(i) && i < 21) || new Set(rec.m).size !== rec.m.length || rec.d.length > 2 || !Number.isInteger(rec.n) || (rec.b !== undefined && !(rec.b >= 0 && rec.b <= 100))) bad.push('damaged record not repaired: ' + JSON.stringify(rec).slice(0, 200));
       } catch (e) { bad.push('damaged record ' + JSON.stringify(junk).slice(0, 80) + ' threw ' + e.message); }
     }
@@ -464,6 +467,98 @@ TYPED.push(
   }
   await p.goto(base + '#a1-04'); await p.waitForTimeout(150);
   if (await p.$('.basics-link')) errs.push('a1-04 teaches no step, so it links to none');
+  });
+
+  /* N. numbers: every number on the cards of n1 and n2, n1 asks all 21, n2's rounds go through all 80 before any comes
+     back, and records saved by the rounds of ten before keep working */
+  await sec('N numbers', async () => {
+  errs.push(...await p.evaluate((L) => {
+    const I = ITALIANO, B = I.Basics, S = I.Store, bad = [], snap = JSON.stringify(S.s.basics || null);
+    const idxs = (r) => r.flatMap((it) => (it.type === 'match' ? it.basics.list : [it.basics.i]));
+    const count = (r) => { const per = {}; r.forEach((it) => { per[it.basics.mode] = (per[it.basics.mode] || 0) + 1; }); return per; };
+    // the cards' groups: 0-9 and 10-20; 21-29, 30-39 … 90-100 (with 100), every number once and in order
+    const g1 = B.grid('n1'), g2 = B.grid('n2');
+    if (JSON.stringify(g1.map((g) => g.map((x) => x.n))) !== JSON.stringify([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]])) bad.push('n1 card groups: ' + JSON.stringify(g1.map((g) => g.map((x) => x.n))));
+    const tens = g2.map((g) => g[0].n + '-' + g[g.length - 1].n).join();
+    if (tens !== '21-29,30-39,40-49,50-59,60-69,70-79,80-89,90-100' || g2.flat().map((x) => x.n).join() !== Array.from({ length: 80 }, (_, i) => 21 + i).join()) bad.push('n2 card groups: ' + tens);
+    g1.concat(g2).flat().forEach((x) => { if (x.text !== L[x.n] && !(x.n === 100 && x.text === 'cento')) bad.push('card word for ' + x.n + ': ' + x.text); });
+    if (B.grid('n3') !== null || B.roundNote('n3') !== null || B.practised('n1') !== null) bad.push('only n1 and n2 have the full card, the note and the count');
+    // n1: 21 questions, each number once, the modes spread as planned, in mixed order (not 0, 1, 2 …)
+    delete S.s.basics;
+    let inOrder = 0;
+    for (let k = 0; k < 10; k++) {
+      const r = B.round('n1'), ix = idxs(r), per = count(r);
+      if (r.length !== 21 || ix.slice().sort((a, b) => a - b).join() !== Array.from({ length: 21 }, (_, i) => i).join()) bad.push('n1 round: ' + ix);
+      if (JSON.stringify(per) !== '{"hear":6,"pick":3,"seq":3,"dict":3,"write":6}' || r.some((it) => it.type === 'match')) bad.push('n1 modes: ' + JSON.stringify(per));
+      if (ix.every((v, j) => !j || v > ix[j - 1])) inOrder++;
+      r.forEach((it) => it.onFirst && it.onFirst(true));
+    }
+    if (inOrder) bad.push('n1: a round asked the numbers in order');
+    // n1 misses: two come back first, written and labelled, and the round still asks each number once
+    B.rec('n1').m.push(4, 17, 19);
+    const rm = B.round('n1');
+    if (!(rm[0].again && rm[1].again && !rm[2].again && rm[0].basics.mode === 'write' && rm[1].basics.mode === 'write') || rm.length !== 21 || new Set(idxs(rm)).size !== 21 || ![4, 17, 19].includes(rm[0].basics.i)) bad.push('n1 misses: ' + rm.map((it) => it.basics.i + (it.again ? '!' : '')).join());
+    if (rm.filter((it) => it.basics.mode === 'write').length !== 6) bad.push('n1 with misses: six written questions in all');
+    // n2: ten questions a round; with every answer right, the first 80 numbers dealt are all 80, a round never holds a
+    // number twice (also where one pass ends and the next begins), and no number is in two rounds in a row
+    delete S.s.basics;
+    const fresh = [];
+    let prevR = [];
+    for (let k = 0; k < 30; k++) {
+      const c = B.practised('n2');
+      // before each of the first six rounds: 14 more numbers each round (a match of five and nine single questions)
+      if (k < 6 && (c.n !== 14 * k || c.of !== 80 || c.again)) bad.push('n2 count before round ' + (k + 1) + ': ' + JSON.stringify(c));
+      if (k === 6 && !(c.again && c.n === 14)) bad.push('n2 count after a full pass: ' + JSON.stringify(c));
+      const r = B.round('n2'), ix = idxs(r.filter((it) => !it.again));
+      if (r.length !== 10 || new Set(idxs(r)).size !== idxs(r).length) bad.push('n2 round ' + (k + 1) + ': ' + idxs(r));
+      fresh.push(...ix);
+      if (ix.some((i) => prevR.includes(i))) bad.push('n2: rounds ' + k + ' and ' + (k + 1) + ' share ' + ix.filter((i) => prevR.includes(i)));
+      prevR = ix;
+      r.forEach((it) => it.onFirst && it.onFirst(true));
+    }
+    if (new Set(fresh.slice(0, 80)).size !== 80) bad.push('n2: the first 80 numbers dealt are not all 80: ' + new Set(fresh.slice(0, 80)).size);
+    // the card line follows the count
+    delete S.s.basics;
+    if (!/0 of 80/.test(B.roundNote('n2'))) bad.push('n2 note: ' + B.roundNote('n2'));
+    B.round('n2');
+    if (!/14 of 80/.test(B.roundNote('n2'))) bad.push('n2 note after a round: ' + B.roundNote('n2'));
+    // records saved by the rounds of ten (n1 dealt ten at a time, n2 by mode) keep working: no reset, the best score
+    // and the misses kept, n2's pass through the deck goes on from where it was
+    const mask = (list) => { const a = [0]; list.forEach((i) => { const w = 1 + (i >> 5); while (a.length <= w) a.push(0); a[w] = (a[w] | (1 << (i & 31))) >>> 0; }); return a; };
+    const n2seen = Array.from({ length: 50 }, (_, i) => (i * 7) % 80);   // 50 numbers dealt before
+    S.s.basics = { n1: { k: 77, t: I.dayNum() - 3, d: mask([0, 1, 2, 5, 8, 9, 13, 14, 20]), m: [6, 11], b: 70, n: 4 }, n2: { k: 5, t: I.dayNum() - 1, d: mask(n2seen), m: [12], b: 90, n: 9 } };
+    S.s.basics.n2.d[0] = 2;   // two passes made before
+    const before = B.practised('n2');
+    if (before.n !== 50 || !before.again) bad.push('old n2 record: count ' + JSON.stringify(before));
+    if (B.best('n1') !== 70 || B.passed('n1') || B.best('n2') !== 90 || !B.passed('n2')) bad.push('old records: best scores not kept');
+    const o1 = B.round('n1'), o2 = B.round('n2');
+    if (o1.length !== 21 || new Set(idxs(o1)).size !== 21 || !o1[0].again || ![6, 11].includes(o1[0].basics.i)) bad.push('old n1 record: ' + idxs(o1));
+    if (o2.length !== 10 || !o2[0].again || o2[0].basics.i !== 12 || idxs(o2.filter((it) => !it.again)).some((i) => n2seen.includes(i))) bad.push('old n2 record: the round did not go on with the numbers not yet dealt: ' + idxs(o2));
+    if (B.practised('n2').n !== 50 + idxs(o2.filter((it) => !it.again)).length) bad.push('old n2 record: count after a round ' + JSON.stringify(B.practised('n2')));
+    if (B.best('n1') !== 70 || B.rec('n1').k !== 77 || B.rec('n1').n !== 4) bad.push('old n1 record changed: ' + JSON.stringify(B.rec('n1')));
+    // passing n1: 80% of 21 (the runner rounds: 17 right is 81%, 16 is 76%)
+    B.finish('n1', Math.round(16 / 21 * 100)); if (B.passed('n1')) bad.push('16 of 21 should not pass n1');
+    B.finish('n1', Math.round(17 / 21 * 100)); if (!B.passed('n1')) bad.push('17 of 21 should pass n1');
+    S.s.basics = JSON.parse(snap); if (S.s.basics === null) delete S.s.basics; S.save();
+    return bad;
+  }, L));
+  // on screen: every number on the card (its digits, its word, a Listen button naming it), the n2 count, in Hebrew too
+  for (const code of ['en', 'he']) {
+    await p.goto(base + '#basics'); await p.waitForTimeout(100); await p.selectOption('#top-lang', code); await p.waitForTimeout(200);
+    for (const [hash, from, to, groups] of [['basics-numbers-1', 0, 20, 2], ['basics-numbers-2', 21, 100, 8]]) {
+      await p.goto(base + '#' + hash); await p.waitForTimeout(150);
+      const got = await p.evaluate(() => ({ groups: document.querySelectorAll('.bgrid ul.bten').length,
+        cells: [...document.querySelectorAll('.bgrid li')].map((li) => [li.querySelector('.bdig').textContent, li.querySelector('.it').textContent, (li.querySelector('button.say') || { getAttribute: () => '' }).getAttribute('aria-label')]),
+        note: (document.querySelector('.intro .bnote') || {}).textContent || '', dirs: [...document.querySelectorAll('.bgrid .bdig, .bgrid .it')].map((e) => getComputedStyle(e).direction) }));
+      const want = Array.from({ length: to - from + 1 }, (_, k) => String(from + k));
+      if (got.groups !== groups || got.cells.map((c) => c[0]).join() !== want.join()) errs.push(code + ' ' + hash + ': the card should list every number by tens: ' + got.groups + ' / ' + got.cells.map((c) => c[0]).join());
+      const words = await p.evaluate((ns) => ns.map((n) => ITALIANO.Basics.num(Number(n))), want);
+      got.cells.forEach((c, k) => { if (c[1] !== words[k] || !c[2].includes(words[k])) errs.push(code + ' ' + hash + ': card cell ' + c.join(' / ')); });
+      if (got.dirs.some((d) => d !== 'ltr')) errs.push(code + ' ' + hash + ': card digits and words must read left to right');
+      if (!got.note || (code === 'he' && !/[֐-׿]/.test(got.note)) || (from === 21 && !/\d+\D+80\b/.test(got.note))) errs.push(code + ' ' + hash + ': the round note: ' + got.note);
+    }
+  }
+  await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(150);
   });
 
   // card example words that break across lines or stick out of their cell (a wrap between words is fine)
@@ -660,7 +755,7 @@ TYPED.push(
   await sec('weak replay', async () => {
   await p.evaluate(() => { ITALIANO.Basics.finish('n1', 100); });
   await p.goto(base + '#basics-numbers-1'); await p.waitForTimeout(150); await p.click('.intro .btn.primary');
-  for (let k = 0; k < 40 && !(await p.$('.result')); k++) {
+  for (let k = 0; k < 160 && !(await p.$('.result')); k++) {
     const cont = await p.$('.rfoot.show .btn.primary'); if (cont) { await cont.click(); continue; }
     if (await p.$('.opt:not(:disabled)')) { await p.click('.opt:not(.right) >> nth=0'); continue; }
     if (await p.$('input.answer')) { await p.fill('input.answer', 'xx'); await p.click('.q .btn.primary'); continue; }

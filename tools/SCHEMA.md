@@ -350,7 +350,11 @@ plain names; c1 countries with the article; c2 nationalities, index 2 × country
 country, said in "Parigi è la capitale della Francia."; c4 continents), and saved progress (`Store.s.basics[step]`: seed, day, cycle mask, misses `m`, best `b`, rounds `n`) points at items
 by that index, so a published deck must never be reordered or changed; add a new step id instead. `tests/basics.test.js`
 holds each deck's size and checksum. A unit's links are the one table `UNITS` in js/basics.js (renumbering the A1 units
-changes that line only). Everything Basics can hand to a voice is `Basics.sayable()` (deck texts or their sentences, the runs of
+changes that line only). A step round is ten questions (`PLAN`), dealt mode by mode from the step's one cycle mask; n1 and
+n2 are dealt as one pool in one take (`ONE`), so no number is in a round twice: n1's round is the whole deck (21
+questions, no match) and n2's rounds go through all 80 before any comes back (misses aside: up to two, first, written);
+`practised(id)` counts n2's mask for its card. The cards of n1 and n2 list every item, by tens (`GRID`, `grid()`).
+Everything Basics can hand to a voice is `Basics.sayable()` (deck texts or their sentences, the runs of
 days and months, "Oggi è … Domani è …"); `tools/voice-list.js` lists it.
 From js/exercises.js it relies on these item fields (all optional for other items):
 - `nokeys`: a choice without number badges or number keys (digit options); its first option takes the focus instead,

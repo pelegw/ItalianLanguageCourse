@@ -40,9 +40,12 @@ const place = (l) => {
   const id = crypto.createHash("sha256").update(["elevenlabs", voice, MODEL, FORMAT, String(SPEED), text].join("\n")).digest("hex");
   return { id, text, slot, voice, file: path.join(OUT, id.slice(0, 2), id + ".mp3") };
 };
-// A word or two on its own can be taken for English ("male", "base"): the model is told what comes before and after
-// (not spoken, not charged), which keeps it in Italian. Checked by ear and by transcription on a few words only.
-const around = (text) => (text.split(" ").length <= 2 ? { previous_text: "In italiano si dice così:", next_text: "Ripetiamo insieme in italiano." } : {});
+// A word or two on its own can be taken for English ("male", "base"): the model is told what came before (not
+// spoken, not charged) and the text is sent with a full stop, which keeps it Italian and ends it cleanly. Telling it
+// what comes after as well left a stray sound at the end of about one short recording in eight.
+const short = (text) => text.split(" ").length <= 2;
+const around = (text) => (short(text) ? { previous_text: "In italiano si dice così:" } : {});
+const sent = (text) => (short(text) && !/[.!?…]$/.test(text) ? text + "." : text);
 const sleep = (ms) => new Promise((go) => setTimeout(go, ms));
 
 async function one(at) {
@@ -52,7 +55,7 @@ async function one(at) {
       r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${at.voice}?output_format=${FORMAT}`, {
         method: "POST", signal: AbortSignal.timeout(120000),
         headers: { "xi-api-key": KEY, "Content-Type": "application/json", "Accept": "audio/mpeg" },
-        body: JSON.stringify(Object.assign({ text: at.text, model_id: MODEL, voice_settings: { speed: SPEED } }, around(at.text))),
+        body: JSON.stringify(Object.assign({ text: sent(at.text), model_id: MODEL, voice_settings: { speed: SPEED } }, around(at.text))),
       });
     } catch (e) { if (attempt <= 4) { await sleep(5000 * attempt); continue; } throw new Error("network: " + e.message); }
     if (r.status === 429 || r.status >= 500) { if (attempt <= 5) { await sleep(8000 * attempt); continue; } }
