@@ -102,11 +102,35 @@ function needLine(n) {
 // (another option matches); `cover`: patterns each matched by the answer of at least one counted drill (the point's
 // parts: every person of dovere). One rule for this script and the fix step (tools/content/fix.js).
 const fillQ = (d) => String(d.q || "").replace("___", d.a);
+// A pattern of the specifications with Unicode-aware word boundaries: `\b`, `\B`, `\w`, `\W` in JavaScript see only ASCII
+// letters, so `\b(qui|lì)\b` never matches "lì" and `\bventitré\b` never ends. Every point, required-phrase and fact
+// pattern is built through this (a letter is \p{L}, a word character \p{L}\p{N}_); the `u` flag is always on.
+const WCH = "[\\p{L}\\p{N}\\p{M}_]", NWCH = "[^\\p{L}\\p{N}\\p{M}_]";
+function uniSrc(src) {
+  let out = "", inClass = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (c === "\\" && i + 1 < src.length) {
+      const n = src[i + 1];
+      if (!inClass && n === "b") out += "(?:(?<!" + WCH + ")(?=" + WCH + ")|(?<=" + WCH + ")(?!" + WCH + "))";
+      else if (!inClass && n === "B") out += "(?:(?<=" + WCH + ")(?=" + WCH + ")|(?<!" + WCH + ")(?!" + WCH + "))";
+      else if (n === "w") out += inClass ? "\\p{L}\\p{N}\\p{M}_" : WCH;
+      else if (n === "W" && !inClass) out += NWCH;
+      else out += c + n;
+      i++; continue;
+    }
+    if (c === "[" && !inClass) inClass = true; else if (c === "]" && inClass) inClass = false;
+    out += c;
+  }
+  return out;
+}
+const uniFlags = (f) => (/u/.test(f || "") ? f : (f || "") + "u");
+function uniRe(src, flags) { return new RegExp(uniSrc(src), uniFlags(flags)); }
 const pnormC = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
 const drillSig = (d) => pnormC(fillQ(d));
 function onPoint(d, p, ledger) {
   if (!d || typeof d.q !== "string" || typeof d.a !== "string") return false;
-  const fl = p.flags !== undefined ? p.flags : "iu", opts = (d.options || []).filter((o) => o !== d.a), re = (x) => new RegExp(x, fl);
+  const fl = p.flags !== undefined ? p.flags : "iu", opts = (d.options || []).filter((o) => o !== d.a), re = (x) => uniRe(x, fl);
   if (p.match && !re(p.match).test(fillQ(d))) return false;
   if (p.answer && !re(p.answer).test(d.a)) return false;
   if (p.answerNot && re(p.answerNot).test(d.a)) return false;
@@ -121,10 +145,25 @@ function onPoint(d, p, ledger) {
 }
 const pointsOf = (T) => ((T.points || {}).list || []);
 // the points of a unit still under their minimum, or with a part (`cover`) no counted drill has: [{ point, have, want, parts }]
+// The alternatives a point's label names ("qui and lì", "ogni against tutti i / tutte le", "sotto and sopra"): the label
+// without its parenthesis, split on " and ", " or ", " against ", " / " and ", ", keeping the parts that are alternatives of
+// its answer or option rule (or its contrast); none when fewer than two are found
+function alternativesOf(p) {
+  const src = [p.answer, p.anyOption, p.otherOption].concat(p.contrast || []).filter(Boolean).join("|").toLowerCase();
+  if (!src) return [];
+  const parts = String(p.label || "").replace(/\([^)]*\)/g, " ").split(/\s+(?:and|or|against)\s+|\s*\/\s*|\s*,\s*/).map((x) => x.replace(/[!?.]/g, "").replace(/\s+/g, " ").trim().toLowerCase()).filter(Boolean);
+  const alt = parts.filter((x) => (p.contrast || []).map((c) => c.toLowerCase()).includes(x) || new RegExp("(^|[|(^])" + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([|)$!?]|$)").test(src));
+  return alt.length >= 2 && alt.length === parts.length && parts.every((x) => x.split(" ").length <= 3) ? [...new Set(alt)] : [];
+}
+// a drill answered with an alternative: its answer (no "!") is that word or begins with it
+const answeredWith = (d, x) => uniRe("^" + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "iu").test(String(d.a || "").replace(/[!?]/g, "").trim());
 function pointGaps(u, T, ledger) {
   return pointsOf(T).filter((p) => p.unit === u.id).map((p) => {
-    const ds = (u.drills || []).filter((d) => onPoint(d, p, ledger)), parts = (p.cover || []).filter((c) => !ds.some((d) => new RegExp(c, p.flags !== undefined ? p.flags : "iu").test(d.a)));
-    return { point: p, have: ds.length, want: Math.max(p.min || 6, ds.length + (ds.length >= (p.min || 6) && parts.length ? parts.length : 0)), parts };
+    const ds = (u.drills || []).filter((d) => onPoint(d, p, ledger)), parts = (p.cover || []).filter((c) => !ds.some((d) => uniRe(c, p.flags !== undefined ? p.flags : "iu").test(d.a)));
+    // every alternative the label names is the answer of two drills at least (in a1-11 all six qui/lì drills were "qui")
+    let short = 0;
+    alternativesOf(p).forEach((x) => { const n = ds.filter((d) => answeredWith(d, x)).length; if (n < 2) { parts.push(x + " (" + n + " of 2)"); short += 2 - n; } });
+    return { point: p, have: ds.length, want: Math.max(p.min || 6, ds.length + (ds.length >= (p.min || 6) && parts.length ? Math.max(parts.length, short) : 0)), parts };
   }).filter((g) => g.have < g.want || g.parts.length);
 }
 // the points ledger of a level's flow (solvers' "tests this point" answers), {} when there is none
@@ -132,7 +171,7 @@ function pointsLedger(file) { try { return fs.existsSync(file) ? JSON.parse(fs.r
 // Required phrases (specs/<level>/required-phrases.json: { units: { id: [{ it, match? }] } }): taught when a phrase of the
 // unit or a useful phrase of its transaction matches (`match`, a regular expression, or the expression's own words in
 // order, punctuation and case ignored, "..." standing for any words)
-function phraseRe(r) { return r.match ? new RegExp(r.match, r.flags !== undefined ? r.flags : "iu") : new RegExp("(^| )" + pnormC(r.it).split(/ ?\.\.\.? ?| … /).map((x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean).join("( .*)? ") + "( |$)", "u"); }
+function phraseRe(r) { return r.match ? uniRe(r.match, r.flags !== undefined ? r.flags : "iu") : new RegExp("(^| )" + pnormC(r.it).split(/ ?\.\.\.? ?| … /).map((x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean).join("( .*)? ") + "( |$)", "u"); }
 function phraseTaught(u, r) { const re = phraseRe(r); return (u.phrases || []).map((p) => p[0]).concat(((u.pratica || {}).phrases || []).map((p) => p[1])).some((t) => re.test(r.match ? t : pnormC(t))); }
 // The quotes of the exercises (validate.js checks a true-or-false proof, not a question's evidence): every question's
 // evidence and every quoted proof must be words of its text, compared with case, punctuation, a table's "|" and spaces
@@ -153,7 +192,7 @@ function evidenceProblems(u) {
   });
   return out;
 }
-module.exports = { tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems };
+module.exports = { uniRe, uniSrc, alternativesOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems };
 if (require.main === module) main();
 
 function main() {

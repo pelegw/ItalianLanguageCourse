@@ -499,7 +499,7 @@ function gate(batch, ctx, round) {
     const unknown = (s) => { const un = unknownWords(s, pre).filter((w) => !declared.has(w)); if (un.length) drop("words not met by this unit and not declared in newWords: " + un.join(", ")); };
     const dup = (s, what, key) => {
       key = key || norm(s);
-      if (levelSet.has(key)) drop(what + " is already in the level (" + levelSet.get(key) + ")");
+      if (levelSet.has(key)) drop(what + " is already in the level (" + levelSet.get(key) + "): " + s);
       else if (ctx.others && ctx.others.has(key)) drop(what + " is already in another batch or round (" + ctx.others.get(key) + ")");
       else if (mine.has(key)) drop(what + " repeats " + mine.get(key) + " of this batch");
     };

@@ -141,8 +141,9 @@ const EITHER = (f) => / vs |\(with /.test(String(f.where || "")) || /near[- ]?co
 const ADDING = (f) => /^add\b/i.test(String(f.fix || "").trim()) || /missing-item/.test(String(f.kind || ""));
 
 /* ------------------------------------------------------------ build: the worklists */
-const DAY = /\b(il|la) (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)\b|il \+ day|\bil sabato\b/i;
-const ARTPREP = /\b(al|allo|alla|all'|ai|agli|alle|dal|dallo|dalla|dall'|dai|dagli|dalle|del|dello|della|dell'|dei|degli|delle|nel|nello|nella|nell'|nei|negli|nelle|sul|sullo|sulla|sull'|sui|sugli|sulle)\b/i;
+const uRe = (src, fl) => COV.uniRe(src, fl);
+const DAY = uRe("\\b(il|la) (lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)\\b|il \\+ day|\\bil sabato\\b", "i");
+const ARTPREP = uRe("\\b(al|allo|alla|all'|ai|agli|alle|dal|dallo|dalla|dall'|dai|dagli|dalle|del|dello|della|dell'|dei|degli|delle|nel|nello|nella|nell'|nei|negli|nelle|sul|sullo|sulla|sull'|sui|sugli|sulle)\\b", "i");
 // Decisions taken by the owner (specs/<level>/README.md section 7): each closes only findings of the kinds it names whose
 // quoted text it names (rule: a closure must match the finding's own subject). `units` (a pattern on the unit id), `kinds`
 // (the finding's kind), `quote` (every quoted text of the finding must match; a finding with no quoted text is closed only
@@ -171,6 +172,67 @@ const RULINGS = [
   { id: "n", units: /^a1-(1[1-9]|20)$/, problem: /palestra|gym|Giulia's (house|door|flat)|talked to the door|step by step|discovers/i, why: "decision (n): Tom knows Giulia's house from a1-11 on and the gym (Palestra Energia, via Mazzini) from a1-08 on: rewrite the setting or lines so that they fit (he does not ask the way to either)" },
   { id: "n8", units: /^a1-(09|1\d|20)$/, problem: /palestra|gym/i, why: "decision (n): Tom knows the gym (Palestra Energia, via Mazzini) from a1-08 on" },
 ];
+// The owner's rulings on single items (README section 7, 2026-12-11), by unit and item key (the key of a level-read
+// finding is stable across builds): `close` closes the item with the ruling's words; `open` sends it to the writer with the
+// ruling as a decision finding (and `paths` as its pieces when it has none); `done` closes it the same way where the unit
+// already does what the ruling asks. Applied at every build; an item done since stays done.
+const SPARE_RULING = "owner, 2026-12-11: the spare names keep ONE identity each (the table `identities` in cast.json, shown in this packet); change the sentences so that each person keeps it, or use a name whose identity fits, or a name of the unused list";
+const OWNER = {
+  "a1-08|read:part2:a1-08:11": { open: "owner, 2026-12-11: the writer kept this twice while its quoted text is still in the unit: fix it, or, if the text is no longer the fault given the unit as it stands, answer `resolved` with why (two readers judge it)" },
+  "a1-01|read:part1:a1-01:6": { close: "decision (g): preposition + article forms in a1-01 to a1-05 are fixed chunks there; this finding (nella and the other articulated prepositions used as chunks from the first unit) is closed by it" },
+  "a1-08|read:part2:a1-08:10": { close: "owner, 2026-12-11: \"Vi aspettiamo!\" is a poster formula, listed as a fixed formula of a1-08 (a1-08 specification)" },
+  "a1-14|read:part3:a1-14:6": { close: "owner, 2026-12-11: shop names with da (dal macellaio, dal fornaio ...) are fixed chunks of a1-14, listed in its specification; a1-20 teaches da + person" },
+  "a1-08|read:part2:a1-08:4": { open: "owner, 2026-12-11: \"al mese\" is a fixed chunk allowed in a1-08 (prices per month, listed in the a1-08 specification): write the fix with it" },
+  "a1-14|read:part6:a1-14:2": { open: "owner, 2026-12-11: `cuocere` is a headword of a1-14 (in the ledger and the required words, with one example); rewrite the recipe with it (an ingredient in the pan is cooked with cuocere), and improve the weak step if you can" },
+  "a1-02|read:part6:a1-02:0": { open: "owner, 2026-12-11: fix the English as the finding says (natural English, not word for word)" },
+  "a1-04|read:part6:a1-04:1": { open: "owner, 2026-12-11: no \"per lui\" (a stressed pronoun after a preposition is a1-08): say it another way" },
+  "a1-04|read:part6:a1-04:2": { open: "owner, 2026-12-11: the advert gives its contact as a real advert does (a telephone number or an e-mail, not \"parlare con Luigi\")" },
+  "a1-05|read:part1:a1-05:4": { open: "owner, 2026-12-11: Emma thanks the librarian and takes leave at the end of the transaction (a line or two of her own)", paths: ["pratica.lines[9]"] },
+  "a1-05|scan:dialogue.lines[2]": { done: "owner, 2026-12-11 (letter names as words): the Italian already spells with the letters' names (dialogue.lines[2], pratica.lines[2], pratica.tf[2]); the English keeps the capitals" },
+  "a1-06|read:part2:a1-06:9": { open: "owner, 2026-12-11: one husband per Laura: within the unit Laura has one husband (the cast sheet's, or none); the other sentences name another wife" },
+  "a1-06|read:part6:a1-06:0": { open: "owner, 2026-12-11: name the unit as \"Unit 5\", never by its file id" },
+  "a1-06|read:part2:a1-06:2": { open: "owner, 2026-12-11: the sentence goes back to the writer: no German parents for Emma, and the spare names keep their one identity (the table below)", paths: ["drills[33]"] },
+  "a1-07|read:part2:a1-07:5": { open: "owner, 2026-12-11: the menu prices the water and the coffee, so that the bill adds up" },
+  "a1-07|read:part6:a1-07:0": { open: "owner, 2026-12-11: the English of the menu uses decimal points (8.00), as the English of every other price does" },
+  "a1-10|read:part2:a1-10:5": { open: "owner, 2026-12-11: not Emma's birthday before the course (her birthday is 12 March, before 8 April): another occasion; Sara has no boyfriend unless the cast sheet says so" },
+  "a1-10|read:part2:a1-10:2": { open: "owner, 2026-12-11: no \"fare la spesa\" before a1-14: say it another way" },
+  "a1-12|read:part3:a1-12:7": { open: "owner, 2026-12-11: no per + infinitive (a1-16): use the signs' own words" },
+  "a1-13|read:part3:a1-13:7": { open: "owner, 2026-12-11: vorrei, not voglio, in the request; use andata e ritorno, which the unit has just taught" },
+  "a1-14|read:part3:a1-14:4": { open: "owner, 2026-12-11: the flyer is dated within the story's July week (after 6 July, before 18 July)" },
+  "a1-14|read:part6:a1-14:0": { open: "owner, 2026-12-11: the flyer is dated within the story's July week (after 6 July, before 18 July)" },
+  "a1-14|read:part3:a1-14:5": { open: "owner, 2026-12-11: the receipt agrees with the transaction (paid by bancomat, the quantities Emma takes)" },
+  "a1-14|read:part6:a1-14:1": { open: "owner, 2026-12-11: the receipt agrees with the transaction (paid by bancomat, the quantities Emma takes)" },
+  "a1-14|read:part3:a1-14:7": { open: "owner, 2026-12-11: the flatmate note addresses no cast member (it is the learner's)" },
+  "a1-14|read:part6:a1-14:3": { open: "owner, 2026-12-11: use the unit's own measure; no number above 100" },
+  "a1-15|read:part6:a1-15:1": { open: "owner, 2026-12-11: \"C'è anche in blu?\" or another form within the unit's grammar, not an elided pronoun before avere" },
+  "a1-15|read:part6:level:1": { open: "owner, 2026-12-11: one body sentence on mi / ti / Le / ci / vi as met in formulas (Mi dica, Le piace, Vi aspettiamo ...)" },
+  "a1-16|read:part6:a1-16:0": { open: "owner, 2026-12-11: fix as the finding says (the flat's dates agree: free from August in the advert and on the phone)" },
+  "a1-18|read:fixcheck3:a1-18:1": { done: "owner, 2026-12-11 (heading and body name the fifth row): the heading names avuto and the body says the last row, avuto, is regular" },
+  "a1-19|read:part4:a1-19:10": { open: "owner, 2026-12-11: the forecast is consistent: Bologna is in the north and gets the north's weather" },
+  "a1-20|read:part6:a1-20:2": { open: "owner, 2026-12-11: a plausible reason to cancel the visit (not being ill)" },
+  "a1-20|read:part6:a1-20:3": { open: "owner, 2026-12-11: the telephone message tells callers when to ring" },
+  "a1-20|read:part6:a1-20:4": { open: "owner, 2026-12-11: no \"dire di\" + infinitive, in the text and in its true-or-false statements" },
+};
+function ownerRule(id, y, u) {
+  // a level-read finding on the spare names (decision (o)) that went to the owner is answered by the identity table now:
+  // one with a piece goes to the writer with the table; one about the old `spare` sheet itself is closed
+  if (!OWNER[id + "|" + y.key] && y.status === "decide" && (y.finding || []).some((f) => /spare.name|decision \(?o\)?|spare sheet|cast\.json spare/i.test(String(f.problem || "")))) {
+    if ((y.targets || []).length) { y.finding = y.finding.concat([{ kind: "decision", problem: SPARE_RULING, quote: null }]); y.status = "open"; delete y.decide; y.history = (y.history || []).concat([{ round: "build", owner: SPARE_RULING, result: "set open: the spare names' identity table answers it" }]); }
+    else { y.status = "closed"; y.closed = "owner, 2026-12-11: the spare names' table is now `identities` in cast.json, written once and authoritative; the clashes with it are the unit's `spare:` item"; delete y.decide; }
+    return;
+  }
+  const r = OWNER[id + "|" + y.key]; if (!r) return;
+  const mark = (txt) => { if (!(y.history || []).some((h) => h.owner === txt)) y.history = (y.history || []).concat([{ round: "build", owner: txt, result: txt }]); };
+  if (r.close) { if (y.status !== "closed") { y.status = "closed"; y.closed = r.close; delete y.decide; mark(r.close); } return; }
+  // the unit already does what the ruling asks: closed with the ruling's words (a "done" whose quoted text is still there
+  // would be reopened by the done check and the sweep)
+  if (r.done) { if (y.status !== "closed") { y.status = "closed"; y.closed = r.done; delete y.decide; mark(r.done); } return; }
+  if (r.open) {
+    if (!y.finding.some((f) => f.kind === "decision" && f.problem === r.open)) y.finding = y.finding.concat([{ kind: "decision", problem: r.open, quote: null }]);
+    if (!(y.targets || []).length && r.paths) y.targets = r.paths.filter((p) => getAt(u, p) !== undefined).map((p) => ({ path: p, kind: kindOf(p), old: pieceOf(u, p) }));
+    if (y.status === "decide") { y.status = "open"; delete y.decide; mark("set open by the owner's ruling"); }
+  }
+}
 const rulingsFor = (id, f) => RULINGS.filter((r) => r.units.test(id) && (!r.where || r.where.test(String(f.where || ""))) && (!r.problem || r.problem.test(String(f.problem || "") + " " + String(f.quote || ""))));
 const PASSIM = /passim|\bto a1-|all spellings|spare names/i;
 // a level finding's `where` names units one by one ("a1-11 writing, a1-12 drills[1]") or as a range ("a1-17 to a1-19 drills")
@@ -205,7 +267,11 @@ const readFiles = () => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => "part" + n).conca
 const findingsFor = (pn, j, id) => ((j.units || {})[id] || []).map((f, k) => [pn + ":" + id + ":" + k, f, false]).concat((j.level || []).map((f, k) => [pn + ":level:" + k, f, true]).filter(([, f]) => namesUnit(String(f.where), id)));
 function buildStep(units) {
   const parts = readFiles();
-  const T = S.targets, RP = I.requiredPhrases(S), cast = exists(path.join(S.specs, "cast.json")) ? CAST.castCheck(S.staged, CAST.loadCast(path.join(S.specs, "cast.json"))) : [];
+  // names of the unused list that merged pieces now use enter the identities (the table itself is never rebuilt)
+  const castF = path.join(S.specs, "cast.json");
+  if (exists(castF)) { const raw = readJ(castF), added = raw.identities ? CAST.adoptNew(S.staged, raw) : []; if (added.length) { E.write(castF, raw); NOTE("cast identities: added " + added.join(", ") + " (first use)"); } }
+  const castSheet = exists(castF) ? CAST.loadCast(castF) : null, IDS = (castSheet && castSheet.identities && castSheet.identities.names) || {};
+  const T = S.targets, RP = I.requiredPhrases(S), cast = castSheet ? CAST.castCheck(S.staged, castSheet) : [];
   const validator = I.validateStaged(S, S.staged), validatorAll = rawValidator(S.staged);
   const RS = restores(S), stats = {}, reopened = {};
   for (const id of units) {
@@ -281,7 +347,14 @@ function buildStep(units) {
     validatorAll.filter((m) => m.startsWith(id + ": ") && validator.indexOf(m) < 0 && !(Number((/: reading length (\d+) words/.exec(m) || [])[1]) > 100)).forEach((m) => add({ key: "validator:" + m.slice(id.length + 2), from: "validate.js --full", kind: "review", severity: "note", status: "closed",
       closed: "validate.js applies today's levels' rule; the rebuilt level's targets.json differs on purpose (headwords per unit, 20 phrases plus the required ones, no writing task 1 in a1-13, a1-17, a1-20): validate.js must read the staged level's targets (owner)", finding: [{ kind: "validator", problem: m.slice(id.length + 2) }], targets: [] }));
     // 3. the cast check: candidates for the writer to judge
-    cast.filter((c) => c.unit === id).forEach((c) => {
+    // a spare name against its identity (authoritative table): one item for the unit with every clash, never a candidate
+    const idClash = cast.filter((c) => c.unit === id && IDS[c.person] && /^(a|b|c|g\/c|g\/b): /.test(c.rule) && !/^a: travels/.test(c.rule) && piecePath(c.path) && getAt(u, piecePath(c.path)) !== undefined);
+    if (idClash.length) add({ key: "spare:" + id, from: "identity table (cast.json identities)", kind: "replace", severity: "must", cheap: true,
+      finding: idClash.map((c) => ({ kind: "cast (identity)", problem: "the spare names' identity table: " + c.detail + (IDS[c.person] && IDS[c.person].secondOf ? "" : "") + ". Change the sentence so that " + c.person + " keeps the identity (" + identityLine(IDS[c.person]) + "), or use a name whose identity fits, or a name of the unused list", quote: c.quote })),
+      targets: uniq(idClash.map((c) => piecePath(c.path))).map((p) => target(p)) });
+    // a form's accepted answers agree in gender with the person it is about
+    (u.realia || []).forEach((r, i) => { const bad = castSheet ? CAST.formGender(castSheet, r) : []; if (bad.length) add({ key: "gender:realia[" + i + "].fields", from: "form gender rule", kind: "replace", severity: "must", cheap: true, finding: bad.map((b) => ({ kind: "form", problem: "field " + b.label + ": " + b.why + " (every accepted answer agrees with the person; leave the other gender out)", quote: null })), targets: [target("realia[" + i + "].fields")] }); });
+    cast.filter((c) => c.unit === id && !idClash.includes(c)).forEach((c) => {
       const p = piecePath(c.path); if (!p || getAt(u, p) === undefined) return;
       const ex0 = byPath.get(p), ex = ex0 && !ex0.status ? ex0 : null, f = { kind: "cast (candidate)", problem: "cast check, rule " + c.rule + ": " + c.detail + (c.person ? " (" + c.person + ")" : ""), quote: c.quote };
       if (ex) { ex.finding.push(f); return; }
@@ -333,7 +406,7 @@ function buildStep(units) {
     const next = items.map((it) => {
       const o = was.get(it.key); const y = Object.assign({ id: o ? o.id : id + ".w" + pad(++top) }, it); if (!y.status) y.status = "open";
       if (o) {
-        ["status", "history", "accepted", "merged"].forEach((k) => { if (o[k] !== undefined && !(k === "status" && (["accepted", "done"].indexOf(o[k]) < 0 || it.status === "closed"))) y[k] = o[k]; });
+        ["status", "history", "accepted", "merged"].forEach((k) => { if (o[k] !== undefined && !(k === "status" && (["accepted", "done"].indexOf(o[k]) < 0 || it.status === "closed" || (o[k] === "done" && /^gender:/.test(it.key))))) y[k] = o[k]; });
         // the pieces an item was worked on stay its targets (their old values are what the finding named), with the new
         // targets a check of the fix adds; a target's path follows its piece (found by its old value)
         if ((o.targets || []).length && ((o.history || []).length || o.status !== "open")) { const keep = clone(o.targets); it.targets.forEach((t) => { if (!keep.some((k) => k.path === t.path || same(k.old, t.old))) keep.push(t); }); keep.forEach((t) => { const nt = it.targets.find((z) => same(z.old, t.old)); if (nt && nt.anchor && !t.anchor) t.anchor = nt.anchor; }); y.targets = keep; }
@@ -352,6 +425,10 @@ function buildStep(units) {
     next.forEach((y) => { if (listed.has(y.key) && /^(need|point|phrase|present|parityform):/.test(y.key) && y.status !== "open" && y.status !== "accepted") { y.status = "open"; y.history = (y.history || []).concat([{ round: "build", result: "coverage still lists it: " + y.finding[0].problem }]); } });
     // a keep on a kept vocabulary example that contradicts the cast sheet is asked again: its example may be replaced now
     next.forEach((y) => { const t = y.targets[0]; if (y.status === "done" && (y.history || []).some((h) => /kept by the writer/.test(h.result)) && t && t.kind === "vocab" && keptEntry(getAt(u, t.path)) && y.finding.some((f) => /cast/.test(f.kind || ""))) { y.status = "open"; y.history = y.history.concat([{ round: "build", result: "asked again: a kept example that contradicts the cast sheet may now be replaced (headword and English stay)" }]); } });
+    // an item grouped into another (one answer for the pieces they share) follows it: done with it (then checked like any
+    // done item), waiting with it while it is accepted; regrouped below while it is open
+    next.forEach((y) => { const o = was.get(y.key); if (!o || o.status !== "grouped") return; const p = next.find((z) => z.id === o.groupedInto);
+      if (p && (p.status === "done" || p.status === "accepted")) { y.status = p.status === "done" ? "done" : "grouped"; y.groupedInto = p.id; if (p.resolved) y.resolved = p.resolved; if (p.status === "done" && !(y.history || []).some((h) => h.group === p.id && h.round === "build")) y.history = (y.history || []).concat([{ round: "build", group: p.id, result: "done with its group (" + p.id + ")" }]); } });
     // "done" means the finding is gone (rule 2): every done item is checked again; what remains reopens it and is said
     const ctx = mergedCtx(id);
     next.forEach((y) => { if (y.status !== "done") return; const rem = remainsOf(u, y, ctx); if (!rem.length) return; y.status = "open"; y.history = (y.history || []).concat([{ round: "build", result: "reopened: what the finding names is still there", why: rem }]); (reopened[id] = reopened[id] || []).push(y.id); });
@@ -367,7 +444,11 @@ function buildStep(units) {
         y.history = (y.history || []).concat([{ round: "build", sweep: x.key, result: "reopened by the sweep: the quoted text of " + x.key + " is still in the unit", why: x.where.map((w) => w.at.join(", ") + ": " + w.quote) }]);
         if (!(reopened[id] || []).includes(y.id)) (reopened[id] = reopened[id] || []).push(y.id);
       }); }
-    const W = { unit: id, built: new Date().toISOString().slice(0, 10), note: "fix worklist (tools/content/README.md, Fix rounds); status: open (for the next fix round), accepted (waiting for fix merge), done (and checked: nothing the finding names is left), closed (by a decision that names the finding), decide (needs the owner)", items: next };
+    // items that name the same piece (or the same text, or a quoted text in one piece) are one item: the writer answers
+    // once for the piece; the others are kept as aliases of the first (status `grouped`, `groupedInto`)
+    next.forEach((y) => ownerRule(id, y, u));
+    groupItems(u, next);
+    const W = { unit: id, built: new Date().toISOString().slice(0, 10), note: "fix worklist (tools/content/README.md, Fix rounds); status: open (for the next fix round), accepted (waiting for fix merge), done (and checked: nothing the finding names is left; `resolved`: two readers found the quoted text no longer a fault), closed (by a decision that names the finding), decide (needs the owner), grouped (one answer with the item `groupedInto` names)", items: next };
     saveWork(W);
     const by = {}; next.forEach((y) => { const k = y.status + "/" + y.kind; by[k] = (by[k] || 0) + 1; }); stats[id] = by;
   }
@@ -375,6 +456,39 @@ function buildStep(units) {
   E.write(S.P("fix", "reopened.json"), { built: new Date().toISOString(), reopened });
   if (S.staged.exam && !E.opt("--units")) examBuild(parts);
   NOTE("worklists in " + E.rel(S.P("fix")));
+}
+// the pieces an item names, as keys: its targets' paths, the paths where the quoted texts of its findings are now, and for a
+// line, setting or whole text the text it belongs to (an item on a line may change any line of its text)
+const TEXT_KINDS = new Set(["line", "setting", "text"]);
+function namedKeys(u, it, all) {
+  const keys = new Set(), put = (p) => { if (!p) return; keys.add("p:" + p); if (TEXT_KINDS.has(kindOf(p))) keys.add("t:" + holderPath(p)); };
+  (it.targets || []).forEach((t) => put(t.path));
+  (it.finding || []).forEach((f) => { if (!f.quote || ADDING(f)) return; quoteFrags(f).forEach((q) => whereQuoted(u, q, all).forEach((p) => put(piecePath(p)))); });
+  return keys;
+}
+// group the open replacements of a unit that share a key: the lowest id carries every finding and target, the others are
+// its aliases
+function groupItems(u, items) {
+  const all = allStrings(u), open = items.filter((y) => y.status === "open" && y.kind === "replace" && !y.auto);
+  const par = open.map((x, i) => i), f = (i) => (par[i] === i ? i : (par[i] = f(par[i]))), seen = new Map();
+  open.forEach((y, i) => namedKeys(u, y, all).forEach((k) => { if (seen.has(k)) par[f(i)] = f(seen.get(k)); else seen.set(k, i); }));
+  const groups = new Map(); open.forEach((y, i) => groups.set(f(i), (groups.get(f(i)) || []).concat([y])));
+  const num = (y) => Number((/\.w(\d+)$/.exec(y.id) || [])[1] || 0);
+  for (const g of groups.values()) {
+    if (g.length < 2) continue;
+    g.sort((a, b) => num(a) - num(b));
+    const p = g[0], rest = g.slice(1);
+    p.aliases = rest.map((y) => y.id);
+    rest.forEach((y) => {
+      y.finding.forEach((fd) => { if (!p.finding.some((x) => x.problem === fd.problem && x.quote === fd.quote)) p.finding.push(Object.assign({ item: y.id }, fd)); });
+      (y.targets || []).forEach((t) => { if (!p.targets.some((x) => x.path === t.path)) p.targets.push(clone(t)); });
+      if (y.suggestion && !p.suggestion) p.suggestion = y.suggestion;
+      y.status = "grouped"; y.groupedInto = p.id;
+    });
+    p.candidate = g.every((y) => y.candidate) || undefined; if (!p.candidate) delete p.candidate;
+    if (g.some((y) => y.severity === "must")) p.severity = "must";
+    p.cheap = g.every((y) => y.cheap); if (g.some((y) => y.rebased)) p.rebased = true;
+  }
 }
 // The mock exam's worklist (fix/exam.work.json): each level-read finding on `exam.<part>[n]` names the piece key it replaces
 // (`examwriting:0` ...; the key the exam merge took for that slot); a decision closes what it names; an item is done when
@@ -398,6 +512,14 @@ function examBuild(parts) {
       items.push(it);
     });
   });
+  // the exam gate on the exam as it stands (owner, 2026-12-11): a writing or speaking task that repeats a unit's task (same
+  // topic and a model sentence near the unit's), and a telephone number used twice (in a unit or in the exam), get items
+  { const ut = I.examUnitTasks(S), phones = new Map(), nextId = () => "exam.w" + pad(Math.max(0, ...items.map((y) => Number(/w(\d+)$/.exec(y.id)[1])), ...before.items.map((y) => Number((/w(\d+)$/.exec(y.id) || [0, 0])[1]))) + 1);
+    const gate = (k, part, i, why, quote) => { const o = was.get(k), old = ex[part][i], first = o && o.first !== undefined ? o.first : old;
+      items.push({ id: o ? o.id : nextId(), key: k, piece: (keys[part] || [])[i] || PART[part] + ":" + i, path: "exam." + part + "[" + i + "]", severity: "must", finding: [{ from: "exam gate", kind: "exam", severity: "must", problem: why, quote, fix: "write a task on a topic no unit uses for its writing, speaking or role-play (the packet lists them), with its own model" }], first, old, status: "open", history: (o && o.history) || [] }); };
+    ["writing", "speaking"].forEach((part) => (ex[part] || []).forEach((w, i) => { if (items.some((y) => y.path === "exam." + part + "[" + i + "]" && y.status === "open")) return; const r = I.examRepeat(w, ut); if (r) gate("gate:repeat:" + part + "[" + i + "]", part, i, I.examRepeatWhy(r), r.pair ? r.pair[0] : w.prompt); }));
+    S.staged.units.forEach((u) => (JSON.stringify(u).match(/\b\d{3} \d{3} \d{4}\b/g) || []).forEach((n) => { if (!phones.has(n)) phones.set(n, u.id); }));
+    ["writing", "forms", "speaking"].forEach((part) => (ex[part] || []).forEach((w, i) => (JSON.stringify(w).match(/\b\d{3} \d{3} \d{4}\b/g) || []).forEach((n) => { if (phones.has(n)) { if (!items.some((y) => y.path === "exam." + part + "[" + i + "]" && y.status === "open")) gate("gate:phone:" + n + ":" + part + "[" + i + "]", part, i, "the telephone number " + n + " is used already (" + phones.get(n) + "): every number is used once", n); } else phones.set(n, "exam." + part + "[" + i + "]"); }))); }
   // the examiner's questions: decision (m) keeps them in tu
   E.write(f, { unit: "exam", built: new Date().toISOString().slice(0, 10), note: "the mock exam's fix worklist: open items are replaced by `exam prepare` (a `replace` answer) and `exam import / read-prepare / read-import / merge`", items });
   const by = {}; items.forEach((y) => { by[y.status] = (by[y.status] || 0) + 1; });
@@ -412,6 +534,8 @@ function decisionItems(u) {
     out.push({ key: "decision:h:vocab", from: "owner decision (h)", kind: "add", severity: "must", cheap: true, finding: [{ kind: "decision", problem: "decision (h): `se` (if) is a headword of a1-13: write its vocabulary entry, with the fixed pattern as its example (`Se piove, resto a casa.`, `If it rains, I stay at home.`)" }], targets: [], add: { list: "vocab", headword: "se", en: "if", field: "travel verbs and the verbs of the unit", count: 1 } });
     body(2, "decision:h:body", "decision (h): one sentence in this body teaches `se` (if) as a fixed pattern, a chunk to learn whole: **Se piove, resto a casa.** (If it rains, I stay at home.); nothing more about conditions at A1", "must");
   }
+  // owner, 2026-12-11: `cuocere` is a headword of a1-14 (ledger add, required words); the recipe (a1-14.w21) uses it
+  if (id === "a1-14" && !(u.vocab || []).some((v) => /^cuocere$/i.test(String(v[0]).trim()))) out.push({ key: "decision:cuocere:vocab", from: "owner ruling (2026-12-11)", kind: "add", severity: "must", cheap: true, finding: [{ kind: "decision", problem: "owner, 2026-12-11: `cuocere` (to cook food in a pan or pot) is a headword of a1-14: write its vocabulary entry with one example (an ingredient cooked in the pan or pot), in the field `supermarket and cooking`" }], targets: [], add: { list: "vocab", headword: "cuocere", en: "to cook (food in a pan or pot)", field: "supermarket and cooking", count: 1 } });
   if (id === "a1-16") body(1, "decision:q:body", "parity (2026-12-11): one sentence in this body teaches the question of da + time, **Da quanto tempo ...?** (How long have you ...?), answered with da + time (**Da quanto tempo abiti qui? Da due mesi.**)", "must");
   if (id === "a1-04") (u.phrases || []).forEach((p, j) => { if (/\bprendiamo un caffè(?!\p{L})/iu.test(p[0])) out.push({ key: "decision:p:phrases[" + j + "]", from: "owner decision (p)", kind: "replace", severity: "should", cheap: true, finding: [{ kind: "decision", problem: "decision (p): `Prendiamo un caffè?` is taught in a1-07, where prendere is conjugated; here `prendiamo` is not known yet: write another phrase of this unit", quote: p[0] }], targets: [Object.assign(t("phrases[" + j + "]"), { anchor: p[0] })] }); });
   // headings corrected in targets.json (decision (l)): the staged heading follows
@@ -422,7 +546,6 @@ function decisionItems(u) {
 // the facts a text states that other pieces may quote: weekdays, clock times, prices and percentages, places (the cast
 // sheet's cities, countries and named places; streets). Each fact: { kind, it, re (Italian), en? (its English) }
 const WEEKDAYS = { "lunedì": "Monday", "martedì": "Tuesday", "mercoledì": "Wednesday", "giovedì": "Thursday", "venerdì": "Friday", sabato: "Saturday", domenica: "Sunday" };
-const NUMW = "una|uno|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|tredici|quattordici|quindici|sedici|diciassette|diciotto|diciannove|venti|ventuno|ventidue|ventitré|ventiquattro|trenta|quaranta|cinquanta|sessanta|settanta|ottanta|novanta|cento";
 let PLACES = null;
 function placesOf() {
   if (PLACES) return PLACES;
@@ -432,16 +555,50 @@ function placesOf() {
   return PLACES;
 }
 const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-function factsOf(text) {
-  const t = String(text || ""), out = [], put = (kind, it, en) => { if (!out.some((x) => x.kind === kind && x.it === it)) out.push({ kind, it, en }); };
-  for (const m of t.matchAll(/(^|[^\p{L}])(lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)(?![\p{L}])/giu)) put("weekday", m[2].toLowerCase(), WEEKDAYS[m[2].toLowerCase()]);
-  for (const m of t.matchAll(new RegExp("\\b(?:alle|dalle|all'|verso le|fino alle|le)\\s*((?:\\d{1,2}(?:[:.]\\d{2})?)|(?:" + NUMW + ")(?: e (?:mezza|mezzo|un quarto|" + NUMW + "))?)\\b", "gi"))) put("time", m[0].toLowerCase().replace(/^(?:dalle|verso le|fino alle|le)\s*/, "alle "));
-  for (const m of t.matchAll(new RegExp("\\b((?:\\d+(?:,\\d+)?)|(?:" + NUMW + ")(?:\\w*)?) euro(?: e (?:" + NUMW + ")\\w*)?\\b|€ ?\\d+(?:,\\d+)?|\\d+(?:,\\d+)? ?€|\\d+ ?%", "gi"))) put("price", m[0].toLowerCase());
-  placesOf().forEach((pl) => { if (new RegExp("(^|[^\\p{L}])" + esc(pl) + "(?![\\p{L}])", "u").test(t)) put("place", pl); });
-  for (const m of t.matchAll(/\b(?:via|piazza|viale|corso) [A-Z][\p{L}]+(?: \d+)?/gu)) put("place", m[0]);
+// numbers in words (0-100) and their values: a time or a price is the same fact in digits or in words ("alle 10", "alle
+// dieci"), and a whole time expression is one fact ("alle otto e dieci" is not "alle otto")
+const NUM_UNITS = ["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto", "diciannove"];
+const NUM_TENS = [["venti", 20], ["trenta", 30], ["quaranta", 40], ["cinquanta", 50], ["sessanta", 60], ["settanta", 70], ["ottanta", 80], ["novanta", 90]];
+const NUM_WORDS = (() => { const m = new Map(NUM_UNITS.map((w, i) => [w, i])); m.set("una", 1); m.set("un", 1); m.set("cento", 100);
+  NUM_TENS.forEach(([t, v]) => { m.set(t, v); for (let k = 1; k <= 9; k++) { const w = NUM_UNITS[k]; if (/^[aeiou]/.test(w)) m.set(t.slice(0, -1) + w, v + k); else { m.set(t + w, v + k); if (k === 3) m.set(t + "tré", v + 3); } } });
+  return m; })();
+const NUMW = [...NUM_WORDS.keys()].sort((x, y) => y.length - x.length).join("|");
+const numVal = (w) => { const x = String(w || "").toLowerCase().trim(); return /^\d+$/.test(x) ? Number(x) : NUM_WORDS.has(x) ? NUM_WORDS.get(x) : null; };
+const NB = "(?<![\\p{L}\\p{N}])", NA = "(?![\\p{L}\\p{N}])";
+const TIME_RE = new RegExp(NB + "(?:alle|dalle|fino alle|verso le|all'|dall'|l'|le|ore|alle ore)\\s*(\\d{1,2}|mezzogiorno|mezzanotte|" + NUMW + ")(?:[:.](\\d{2})|\\s+e\\s+(mezza|mezzo|un quarto|tre quarti|\\d{1,2}|" + NUMW + ")|\\s+meno\\s+(un quarto|\\d{1,2}|" + NUMW + "))?" + NA, "giu");
+const PRICE_RE = new RegExp(NB + "(\\d+|" + NUMW + ")(?:,(\\d{1,2}))? ?(?:euro|€)(?:\\s+e\\s+(\\d{1,2}|" + NUMW + ")" + NA + "(?!\\s*(?:euro|€))(?:\\s+centesimi)?)?" + NA + "|€ ?(\\d+)(?:,(\\d{1,2}))?|" + NB + "(\\d+ ?%)", "giu");
+function timesOf(t) {
+  const out = [];
+  for (const m of String(t || "").matchAll(TIME_RE)) {
+    const h0 = m[1].toLowerCase(), h = h0 === "mezzogiorno" ? 12 : h0 === "mezzanotte" ? 0 : numVal(h0); if (h === null || h > 24) continue;
+    const plus = m[3] ? (/^mezz/.test(m[3]) ? 30 : m[3] === "un quarto" ? 15 : m[3] === "tre quarti" ? 45 : numVal(m[3])) : 0, minus = m[4] ? (m[4] === "un quarto" ? 15 : numVal(m[4])) : 0;
+    const mm = m[2] !== undefined ? Number(m[2]) : (plus || 0) - (minus || 0);
+    out.push({ it: m[0].toLowerCase().replace(/^(?:dalle|verso le|fino alle|le|ore|alle ore)\s*/, "alle "), v: (h * 60 + mm + 1440) % 1440, words: !/^\d/.test(h0) });
+  }
   return out;
 }
-const hasFact = (s, f) => { const t = String(s || ""); if (f.kind === "weekday") return new RegExp("(^|[^\\p{L}])" + f.it + "(?![\\p{L}])", "iu").test(t) || (f.en && new RegExp("\\b" + f.en + "s?\\b").test(t)); if (f.kind === "place") return new RegExp("(^|[^\\p{L}])" + esc(f.it) + "(?![\\p{L}])", "u").test(t); return t.toLowerCase().includes(f.it); };
+function pricesOf(t) {
+  const out = [];
+  for (const m of String(t || "").matchAll(PRICE_RE)) {
+    if (m[6]) { out.push({ it: m[6].replace(/\s/g, ""), v: "%" + m[6].replace(/\D/g, "") }); continue; }
+    const e = numVal(m[1] !== undefined ? m[1] : m[4]); if (e === null) continue;
+    const c = m[2] !== undefined ? Number(m[2].padEnd(2, "0")) : m[5] !== undefined ? Number(m[5].padEnd(2, "0")) : m[3] !== undefined ? numVal(m[3]) || 0 : 0;
+    out.push({ it: m[0].toLowerCase(), v: e * 100 + c });
+  }
+  return out;
+}
+// two facts of one kind are the same fact: a time or a price by its value (a time in words may be the 12-hour form)
+const sameFact = (a, b) => a.kind === b.kind && (a.kind === "time" ? a.v === b.v || ((a.words || b.words) && a.v % 720 === b.v % 720) : a.kind === "price" ? a.v === b.v : a.it === b.it);
+function factsOf(text) {
+  const t = String(text || ""), out = [], put = (f) => { if (!out.some((x) => sameFact(x, f))) out.push(f); };
+  for (const m of t.matchAll(/(^|[^\p{L}])(lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)(?![\p{L}])/giu)) put({ kind: "weekday", it: m[2].toLowerCase(), en: WEEKDAYS[m[2].toLowerCase()] });
+  timesOf(t).forEach((x) => put(Object.assign({ kind: "time" }, x)));
+  pricesOf(t).forEach((x) => put(Object.assign({ kind: "price" }, x)));
+  placesOf().forEach((pl) => { if (new RegExp("(^|[^\\p{L}])" + esc(pl) + "(?![\\p{L}])", "u").test(t)) put({ kind: "place", it: pl }); });
+  for (const m of t.matchAll(/(?<![\p{L}])(?:via|piazza|viale|corso) [A-Z][\p{L}]+(?: \d+)?/gu)) put({ kind: "place", it: m[0] });
+  return out;
+}
+const hasFact = (s, f) => { const t = String(s || ""); if (f.kind === "weekday") return new RegExp("(^|[^\\p{L}])" + f.it + "(?![\\p{L}])", "iu").test(t) || (f.en && new RegExp("\\b" + f.en + "s?\\b").test(t)); if (f.kind === "place") return new RegExp("(^|[^\\p{L}])" + esc(f.it) + "(?![\\p{L}])", "u").test(t); if (f.kind === "time") return timesOf(t).some((x) => sameFact(Object.assign({ kind: "time" }, x), f)); if (f.kind === "price") return pricesOf(t).some((x) => sameFact(Object.assign({ kind: "price" }, x), f)); return t.toLowerCase().includes(f.it); };
 // the pieces of a unit that can quote a fact of a text: drills, tasks, useful phrases, phrases, vocabulary examples,
 // grammar examples, true or false, questions, models, the role-play's opening, and the lines of the other texts
 function quotingPieces(u) {
@@ -493,7 +650,8 @@ function sigOf(kind, v) {
 function listAt(u, at) { const m = /^(.*)\[(\d+)\]$/.exec(at || ""); const base = m ? m[1] : at, l = getAt(u, base); return Array.isArray(l) ? { base, list: l } : null; }
 function presentIn(u, at, kind, v) {
   const s = sigOf(kind, v); if (!s) return false;
-  const L0 = listAt(u, at);
+  // a form's fields are one piece (an array of fields), never a list to search field by field
+  const L0 = kind === "form" || !/\[\d+\]$|^[a-z.]+$|\.(questions|tf|order|examples|lines|phrases)$/i.test(at) ? null : listAt(u, at);
   if (L0) return L0.list.some((y, j) => sigOf(kind, kind === "text" ? pieceOf(u, L0.base + "[" + j + "]") : y) === s);
   return sigOf(kind, kind === "text" ? pieceOf(u, at) : getAt(u, at)) === s;
 }
@@ -533,7 +691,7 @@ function remainsOf(u, it, ctx) {
   (it.finding || []).forEach((f) => {
     if (!f.quote || ADDING(f) || /^(parity|validator)$/.test(String(f.kind || ""))) return;
     if (kept && (it.candidate || it.severity === "note" || /cast/.test(String(f.kind || "")) || it.rebased)) return;
-    const frags = quoteFrags(f), here = frags.map((q) => [q, whereQuoted(u, q, all)]).filter(([, ps]) => ps.length);
+    const res = new Set(((it.resolved || {}).quotes) || []), frags = quoteFrags(f).filter((q) => !res.has(q)), here = frags.map((q) => [q, whereQuoted(u, q, all)]).filter(([, ps]) => ps.length);
     if (!here.length || (EITHER(f) && here.length < frags.length)) return;
     here.forEach(([q, ps]) => out.push("the quoted text is still in the unit (" + ps.join(", ") + "): " + q));
   });
@@ -598,12 +756,14 @@ const SHAPES = {
   question: '{"q": "<question>", "options": ["<3 options>"], "a": <0-2>, "evidence": "<words copied from the text>", "why": {"<wrong option>": "<why>"}, "en": "<English, only where the unit asks questions in Italian>"}',
   order: "[<from line>, <to line>]", task: "<a task of the same type, as shown>", form: '[["<printed label>", "<answer copied from the source>", ["<optional other ways of writing it>"]], ...]',
   text: "<the whole text in the same shape as now, without its true or false, questions, order runs or fields>",
+  table: '[["<cell>", ...], ...] or {"table": [[...]], "tcols": "<one letter a column>", "verb": [...], "pairs": ...}',
 };
 function contextOf(u, p) {
   const k = kindOf(p), h = holderPath(p);
   if (k === "line") { const j = toks(p).pop(), v = getAt(u, h); return "Line " + j + " of the " + (h === "pratica" ? "transaction" : "dialogue") + " \"" + v.title + "\" (setting: " + v.setting + "):\n\n" + E.fence(v.lines.map((l, i) => (i === j ? ">> " : "   ") + i + ". " + l[0] + ": " + l[1] + "  (" + l[2] + ")").join("\n"), "text"); }
   if (k === "useful") return "A useful phrase of the transaction \"" + u.pratica.title + "\".";
   if (k === "drill") { const d = getAt(u, p), g = u.grammar[d.g]; return g ? "Section " + d.g + ": " + g.h + (g.table ? "\n\n" + E.fence(g.table.map((r) => r.join(" | ")).join("\n"), "text") : "") : "A drill without a section (vocabulary)."; }
+  if (k === "table") { const g = u.grammar[toks(p)[1]]; return "Section " + toks(p)[1] + ": " + g.h + "; now `tcols` " + JSON.stringify(g.tcols) + ", `verb` " + JSON.stringify(g.verb === undefined ? null : g.verb) + ", `pairs` " + JSON.stringify(g.pairs === undefined ? null : g.pairs) + " (a replacement whose columns change gives the new ones with it: `{ \"table\", \"tcols\", \"verb\", \"pairs\" }`)."; }
   if (k === "gex" || k === "gbody") { const g = u.grammar[toks(p)[1]]; return "Section " + toks(p)[1] + ": " + g.h + (g.table ? "\n\n" + E.fence(g.table.map((r) => r.join(" | ")).join("\n"), "text") : ""); }
   if (k === "tf" || k === "question" || k === "order" || k === "form") return "On the text `" + keyOfHolder(h) + "` (under \"The unit's texts\").";
   return "";
@@ -652,6 +812,27 @@ function relocate(u, t) {
   // no quoted text to find it by: a piece that changed is not placed by its index
   return { gone: true };
 }
+// the drills of a section (or those on a point) as they stand, so that a new or replaced drill is no near copy of them
+function sectionDrills(u, g, skip, point) {
+  const P = point ? ((S.targets.points || {}).list || []).find((x) => x.id === point) : null;
+  const ds = (u.drills || []).map((d, j) => ["drills[" + j + "]", d]).filter(([p, d]) => p !== skip && d && (d.g === g || (P && COV.onPoint(d, P))));
+  if (!ds.length) return "";
+  return "\nThe drills of this section" + (P ? " and of the point" : "") + " now (a new drill must not be one of these with a word changed, nor share their options and answer): \n\n" + E.fence(ds.map(([p, d]) => p + ": " + fillD(d) + "  [" + (d.options || []).join(" / ") + "]").join("\n"), "text") + "\n";
+}
+// the cast sheet's people and the spare names, as the cast check holds them (specs/<level>/cast.json): every sentence
+// naming a person keeps to these facts
+function castTables() {
+  const f = path.join(S.specs, "cast.json"); if (!exists(f)) return "";
+  const c = readJ(f), fact = (o) => ["nationalityEn", "from", "lives", "ages", "jobEn"].filter((k) => o[k] && [].concat(o[k]).length).map((k) => k.replace(/En$/, "") + ": " + [].concat(o[k]).join("/")).concat(o.relations ? Object.entries(o.relations).filter(([, v]) => v.length).map(([k, v]) => k + ": " + v.join("/")) : []).join("; ");
+  let md = "## Cast and spare names (the cast check holds every sentence to these)\n\n" + Object.entries(c.people || {}).map(([k, o]) => "- " + (o.full || k) + ": " + fact(o)).join("\n") + "\n";
+  if (c.identities) {
+    md += "\nSpare names: ONE identity each (authoritative; the check refuses any sentence that gives one of them another nationality, origin, home or job). A drill that needs a new nationality, city or job uses a name whose identity fits, or a name of the unused list (it then enters the table):\n\n" + Object.entries(c.identities.names || {}).map(([k, e]) => "- " + k + ": " + identityLine(e)).join("\n") + "\n\nUnused names: " + (c.identities.unused || []).join(", ") + "\n" + (Object.keys(c.identities.aliasOf || {}).length ? "\nThese are cast people, not spare names: " + Object.entries(c.identities.aliasOf).map(([a, w]) => a + " = " + ((c.people[w] || {}).full || w)).join("; ") + "\n" : "");
+    return md + "\n";
+  }
+  if (c.spare && Object.keys(c.spare).length) md += "\nSpare names (each keeps one nationality and one city through the level, those of its first use; any other name from the list may be used only with no nationality or city given, or with new ones it keeps):\n\n" + Object.entries(c.spare).map(([k, o]) => "- " + k + ": " + Object.entries(o.facts || {}).filter(([kk]) => !/En$/.test(kk) || !(o.facts[kk.replace(/En$/, "")])).map(([kk, v]) => kk.replace(/En$/, "") + " " + v.join("/")).join(", ")).join("\n") + "\n";
+  if (Array.isArray(c.free)) md += "\nSpare names not used yet with a nationality or city: " + c.free.filter((n) => !(c.spare || {})[n]).join(", ") + "\n";
+  return md + "\n";
+}
 function prepareStep(id) {
   const W = work(id), u = stagedU(id), Lg = I.ledgerOf(S), r = R();
   // every open item's piece is found again by its exact old value (indexes move after merges), else by the quoted text
@@ -669,6 +850,11 @@ function prepareStep(id) {
       t.path = r.path; if (r.old !== undefined) t.old = r.old; keep.push(t);
     });
     it.targets = keep;
+    // pieces gone, but a quoted text of its findings is in the unit (a replacement the cast check flags, a fault moved to
+    // another piece): the item goes back to the writer on the pieces that hold it now
+    if (!keep.length && it.kind === "replace") { const all = allStrings(u), now = uniq(it.finding.filter((f) => f.quote && !ADDING(f)).flatMap((f) => quoteFrags(f).flatMap((q) => whereQuoted(u, q, all).map((p) => [piecePath(p), q])).filter(([p]) => p)).map(([p, q]) => p + "\u0000" + q)).map((x) => x.split("\u0000"));
+      const seenP = new Set(); now.forEach(([p, q]) => { if (seenP.has(p)) return; seenP.add(p); keep.push({ path: p, kind: kindOf(p), old: pieceOf(u, p), anchor: q }); });
+      if (keep.length) { it.targets = keep; it.history = (it.history || []).concat([{ round: R(), result: "its pieces changed since the finding; its quoted text is now in " + keep.map((t) => t.path).join(", ") + ", shown as it stands" }]); it.rebased = true; } }
     if (!keep.length && it.kind === "replace") { const rem = remainsOf(u, it, ctx); if (rem.length) { it.status = "decide"; it.decide = "its pieces changed since the finding and cannot be found by their text, but this remains: " + rem.join("; "); } else { it.status = "done"; it.history = (it.history || []).concat([{ round: R(), result: "done: the pieces it named are gone and nothing of its finding remains in the unit" }]); } }
   });
   if (amb.length) stop("cannot place " + amb.join(", ") + "; nothing written");
@@ -681,7 +867,9 @@ function prepareStep(id) {
     "- A replacement fixes what the finding says and keeps everything else that was right (the same job in the unit: the same section, the same point of the text). Never copy a reader's suggestion blindly: it is checked like your own text.\n" +
     "- Drills: one `___`, exactly 3 options with the answer among them, a `why` for each wrong option, `g` the section (0-based). " + I.HINT_RULE + "\n- Copies: " + I.DRILL_COPY_RULE + "\n- " + I.CLOCK_RULE + "\n- What has English, shape by shape:\n" + I.TEXT_RULES + "\n" +
     "- A change to a text (a line, a whole text) is checked again with every exercise on that text (true or false, questions, order runs, a form's fields): if one of them no longer holds against your text, the change is refused unless you also send a replacement (or a drop) for that exercise, under the same item.\n" +
-    "- Paths: every change names the `path` of the piece it changes, as given under the item (another path is accepted only for an item whose finding covers several places: copy the path exactly from \"The unit's texts\" or the item).\n" +
+    "- Paths: every change names the `path` of the piece it changes, as given under the item (another path is accepted only for an item whose finding covers several places: copy the path exactly from \"The unit's texts\" or the item). An item on a line of a dialogue or transaction may change any line of that text. Each path is changed once in a round: send one change per piece, under one item.\n" +
+    "- `resolved`: when the quoted text is still in the unit but is no longer the fault the finding describes (a fix changed its context so that it is now right), answer `{ \"id\", \"action\": \"resolved\", \"why\": \"<why it is right now, quoting what changed>\" }`. Two readers are asked whether, given the unit as it stands, it is still the fault; two \"no\" close the item.\n" +
+    "- Grammar tables: a replacement of `grammar[N].table` is the rows (`[[cells], ...]`), or `{ \"table\": rows, \"tcols\": ..., \"verb\": ..., \"pairs\": ... }` when its columns change: the table's `tcols` (one letter a column), `verb` and `pairs` change with it in that one change.\n" +
     "- An item goes in whole or not at all: if one of its changes is refused, none of them is merged; changes on one text (a line, the text, its true or false, questions, order runs) go in together.\n" +
     "- Exercises on a text you change: true or false is `" + SHAPES.tf + "`; on a dialogue or transaction the proof is the line number, on any other text it quotes the NEW wording word for word (an everyday text: one of the lines under \"As a proof quotes it\", whole, or three or more words of one); a question's `evidence` also quotes the NEW wording word for word.\n" +
     "- Phrases and useful phrases: 3-9 words, end with . ! or ?, no digits, slashes, brackets, quotation marks or `...`; the English has NO bracketed hint such as (informal), (formal) or (plural): the gate refuses it; write the plain English (`In che anno?` = `In what year?`). A phrase that teaches a required expression may repeat a line of its unit, but never a vocabulary example or a dialogue line word for word: then write a short sentence built on the expression.\n" +
@@ -692,20 +880,24 @@ function prepareStep(id) {
   md += "## Items (" + open.length + ")\n\n";
   for (const it of open) {
     md += "### " + it.id + " (" + it.kind + (it.candidate ? ", candidate: keep it if it is right" : "") + "; " + it.severity + ")\n\n";
-    it.finding.forEach((f) => { md += "- Finding (" + f.kind + "): " + f.problem + (f.quote ? "\n  Quote: " + f.quote : "") + (f.fix ? "\n  The reader's suggestion: " + f.fix : "") + "\n"; });
+    if ((it.aliases || []).length) md += "This item also answers for " + it.aliases.join(", ") + " (they name the same piece or text): answer once, under " + it.id + ", with one change per piece.\n\n";
+    it.finding.forEach((f) => { md += "- Finding (" + f.kind + (f.item ? ", from " + f.item : "") + "): " + f.problem + (f.quote ? "\n  Quote: " + f.quote : "") + (f.fix ? "\n  The reader's suggestion: " + f.fix : "") + "\n"; });
     if (it.suggestion) md += "- A reader gave this exact text (a suggestion: check it like your own): " + it.suggestion + "\n";
     (it.history || []).slice(-3).forEach((h) => { md += "- Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).join("; ") : "") + "\n"; });
+    (it.aliases || []).forEach((a) => { const y = W.items.find((z) => z.id === a); ((y && y.history) || []).slice(-2).forEach((h) => { md += "- (" + a + ") Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).join("; ") : "") + "\n"; }); });
     md += "\n";
-    it.targets.forEach((t) => { const now = pieceOf(u, t.path); md += "Piece `" + t.path + "` (" + t.kind + "), as it stands:\n\n" + E.fence(JSON.stringify(now), "json") + "\n" + contextOf(u, t.path) + "\n\nShape of a replacement: `" + (SHAPES[t.kind] || SHAPES.text) + "`\n\n"; const deps = depsOf(u, t.path); if (deps.length) md += "Exercises on this text, checked again against your change (if your change makes one wrong, send its replacement or a drop under this item, with its path):\n\n" + deps.map((d) => "- `" + d.path + "` (" + d.kind + ", shape `" + (SHAPES[d.kind] || "") + "`): `" + JSON.stringify(d.item) + "`").join("\n") + "\n\n";
+    it.targets.forEach((t) => { const now = pieceOf(u, t.path); md += "Piece `" + t.path + "` (" + t.kind + "), as it stands:\n\n" + E.fence(JSON.stringify(now), "json") + "\n" + contextOf(u, t.path) + (t.kind === "drill" ? sectionDrills(u, (getAt(u, t.path) || {}).g, t.path) : "") + "\n\nShape of a replacement: `" + (SHAPES[t.kind] || SHAPES.text) + "`\n\n"; const deps = depsOf(u, t.path); if (deps.length) md += "Exercises on this text, checked again against your change (if your change makes one wrong, send its replacement or a drop under this item, with its path):\n\n" + deps.map((d) => "- `" + d.path + "` (" + d.kind + ", shape `" + (SHAPES[d.kind] || "") + "`): `" + JSON.stringify(d.item) + "`").join("\n") + "\n\n";
       const fx = ["line", "text", "useful", "setting", "model"].includes(t.kind) ? factsOf(textOfPiece(t.kind, now)) : [], dd = dependentsOf(u, t.path, fx);
       if (dd.length) md += "Pieces of this unit that quote the same facts (" + uniq(dd.flatMap((d) => d.facts)).join(", ") + "). If your change alters one of these facts (a day, a time, a price, a place), every piece below that states it must be brought into step under this item: send its replacement (or a drop) with its path, or `keep` it with its path and why (it is about something else). A change that takes a fact away while a piece below still states it is refused.\n\n" + dd.map((d) => "- `" + d.path + "` (" + d.facts.join(", ") + "): `" + JSON.stringify(d.value) + "`").join("\n") + "\n\n"; });
     if (it.kind === "add") {
       const a = it.add;
       if (a.list === "vocab") md += "Add the vocabulary entry of the headword **" + a.headword + "** (" + a.en + ") to the field \"" + a.field + "\" (`\"to\": \"vocab\"`, shape `" + SHAPES.vocab + "`): the headword and its English exactly as given, an example sentence of this unit's words and its translation.\n\n";
+      if (a.list === "drills") md += sectionDrills(u, a.section - 1, null, a.point) + "\n";
       if (a.list === "drills") md += "Add " + a.count + " new drills (and up to " + Math.ceil(a.count / 2) + " spares) on " + (a.point ? "the point **" + a.label + "**" : "**" + a.label + "**") + ", all with `\"g\": " + (a.section - 1) + "` (the grammar section numbered " + (a.section - 1) + " above: " + u.grammar[a.section - 1].h + "). A drill counts only when it drills that point itself (the gap or the options turn on it). " + (a.point ? pointRule(((S.targets.points || {}).list || []).find((x) => x.id === a.point)) + " " : "") + "Shape: `" + SHAPES.drill + "`\n\n";
       if (a.list === "phrases") md += "Add one phrase that teaches the everyday expression **" + a.expression + "** (the expression itself, or a short sentence built on it), to `phrases` (shape `" + SHAPES.phrase + "`), or as a useful phrase of the transaction (`\"to\": \"pratica.phrases\"`, shape `" + SHAPES.useful + "`)." + (a.formula && a.formula.length ? " Its words " + a.formula.map((w) => "`" + w + "`").join(", ") + " are known only inside this phrase." : "") + "\n\n";
       { const m = /^(.*)\.(questions|tf|order)$/.exec(a.list); if (m) md += "Add " + a.count + " " + (m[2] === "questions" ? "questions" : m[2] === "tf" ? "true-or-false statements" + (a.needTrue || a.needFalse ? " (" + [a.needTrue ? a.needTrue + " true" : "", a.needFalse ? a.needFalse + " false" : ""].filter(Boolean).join(", ") + ")" : "") : "order runs (4-6 consecutive lines with one possible order)") + " on the text `" + keyOfHolder(m[1]) + "` (`\"to\": \"" + a.list + "\"`, one entry each, shape `" + SHAPES[m[2] === "questions" ? "question" : m[2]] + "`).\n\n"; }
-      if (/\.examples$/.test(a.list)) md += "Add the grammar examples the finding asks for to section " + toks(a.list)[1] + " (`\"to\": \"" + a.list + "\"`, one entry each, shape `" + SHAPES.gex + "`), at most 4 in all with the ones there.\n\n";
+      if (/\.examples$/.test(a.list)) { const ls = uniq([a.list].concat(it.finding.flatMap((f) => [...String(f.where || "").matchAll(/grammar\[(\d+)\]\.examples/g)].map((m) => "grammar[" + m[1] + "].examples")))).filter((l) => u.grammar[toks(l)[1]]);
+        md += "Add the grammar examples the finding asks for to " + ls.map((l) => "`" + l + "` (section " + toks(l)[1] + ", heading \"" + u.grammar[toks(l)[1]].h + "\", " + (u.grammar[toks(l)[1]].examples || []).length + " examples now)").join(" or ") + " (`\"to\"` the list's path exactly as written here; the section numbers are 0-based, as under \"The grammar sections\"; a finding's \"s2\" is the second section, `grammar[1]`), one entry each, shape `" + SHAPES.gex + "`.\n\n"; }
       if (a.column) md += "Add a column to the table of section " + toks(a.list)[1] + " for the present of **" + a.column + "**: one cell for each row, in the order of the rows (the six persons). Write `\"column\": [six cells]` and `\"verb\": \"" + a.column + "\"`.\n\n";
       if (a.rows) md += "Add rows to the table of section " + toks(a.list)[1] + " so that it shows " + a.rows.map((f) => "`" + f + "`").join(", ") + ": " + a.what + ". Each row has as many cells as the table's rows, in the same order of columns. Write `\"rows\": [[cells], ...]`.\n\n";
     }
@@ -714,12 +906,14 @@ function prepareStep(id) {
         "Copy every line and its English exactly; change only what the specification names as edited and what contradicts the cast sheet (say which lines in `changed`, each with its reason). The current piece is replaced whole" + (it.restore.questions && it.restore.questions.length ? "; the kept questions of the restored text come back with it (they are solved again), the exercises on the replaced text are dropped" : "") + ".\n\n";
     }
   }
+  md += castTables();
   md += "## Known words (headwords up to this unit)\n\n" + S.ids.slice(0, S.ids.indexOf(id) + 1).map((x) => I.unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n") + "\n\n";
   md += "## Output format\n\n" + E.fence(JSON.stringify({ unit: id, changes: [
     { id: "<item id>", action: "replace", path: "<the piece's path>", new: "<the new piece, in its shape>", why: "<one line>" },
     { id: "<item id>", action: "drop", path: "<the piece's path>", why: "<one line>" },
     { id: "<item id>", action: "join", path: "<path of a line; it and the next line, of one speaker, become one>", new: ["<speaker>", "<Italian>", "<English>"], why: "" },
     { id: "<item id of a candidate>", action: "keep", why: "<why it is right as it is>" },
+    { id: "<item id>", action: "resolved", why: "<why the quoted text is no longer the fault, given the unit as it stands>" },
     { id: "<item id>", action: "add", to: "drills | phrases | vocab | pratica.phrases | grammar[N].table | grammar[N].examples | <text>.questions | <text>.tf | <text>.order", new: "<one new piece; one entry per piece>", why: "" },
     { id: "<item id of a table column>", action: "add", to: "grammar[N].table", column: ["<cell for row 1>", "..."], verb: "<infinitive>" },
     { id: "<item id of table rows>", action: "add", to: "grammar[N].table", rows: [["<cell>", "<cell>"]] },
@@ -732,6 +926,7 @@ function prepareStep(id) {
 /* ------------------------------------------------------------ import: the gate */
 const SAME_KEYS = { drill: ["q", "a", "options", "en", "g"], question: ["q", "options", "a"] };
 function shapeOk(kind, v, old) {
+  if (kind === "table") { const t = v && !Array.isArray(v) && typeof v === "object" ? v.table : v; return Array.isArray(t) && t.length && t.every((r) => Array.isArray(r) && r.length === t[0].length && r.length <= 4 && r.every(isS)) && (Array.isArray(v) || Object.keys(v).every((k) => ["table", "tcols", "verb", "pairs"].includes(k))) ? null : "a table: rows of at most 4 cells, every row as long (or { \"table\": rows, \"tcols\", \"verb\", \"pairs\" } to change those with it)"; }
   if (kind === "vocab") return Array.isArray(v) && v.length === 4 && v.every(isS) && v[0] === old[0] ? null : "a vocabulary entry is [the same headword, English, example, translation]";
   if (kind === "phrase" || kind === "gex") return Array.isArray(v) && v.length === 2 && v.every(isS) ? null : "[Italian, English]";
   if (kind === "useful") return Array.isArray(v) && v.length === 3 && v.every(isS) ? null : "[function, Italian, English]";
@@ -748,6 +943,22 @@ function italianOf(kind, v) {
   if (kind === "model" || kind === "starter") return L.sentencesOf(v);
   return [];
 }
+// A table replaced together with its tcols, verb or pairs: the writer may send them inside the table's change
+// ({ table, tcols, verb, pairs }) or as changes of their own paths (grammar[N].tcols ...); those are folded into the
+// table's change of the same item (one is made with the table as it stands when only the parts change)
+function foldTableParts(list, u0) {
+  const out = [], tables = new Map();
+  (Array.isArray(list) ? list : []).forEach((c) => {
+    const m = c && typeof c.path === "string" && /^(grammar\[\d+\])\.(tcols|verb|pairs)$/.exec(c.path.replace(/\s+/g, ""));
+    if (!m) { out.push(c); if (c && typeof c.path === "string" && /^grammar\[\d+\]\.table$/.test(c.path.replace(/\s+/g, ""))) tables.set(c.id + "|" + c.path.replace(/\s+/g, ""), c); return; }
+    const key = c.id + "|" + m[1] + ".table";
+    let t = tables.get(key);
+    if (!t) { const g = getAt(u0, m[1]); if (!g) { out.push(Object.assign({}, c, { __bad: "no " + m[1] })); return; } t = { id: c.id, action: "replace", path: m[1] + ".table", new: g.table, why: c.why }; tables.set(key, t); out.push(t); }
+    if (c.action !== "replace") { out.push(Object.assign({}, c, { __bad: "a table's " + m[2] + " is replaced with the table (action replace)" })); return; }
+    const v = Array.isArray(t.new) ? { table: t.new } : Object.assign({}, t.new); v[m[2]] = c.new; t.new = v;
+  });
+  return out;
+}
 function importStep(id) {
   const r = R(), W = work(id), u0 = stagedU(id), f = S.P("raw", "fix", id + ".r" + r + ".json"), askF = S.P("fix", id + ".r" + r + ".asked.json");
   const asked = exists(askF) ? readJ(askF) : stop("run fix prepare " + id + " --round " + r + " first");
@@ -762,11 +973,16 @@ function importStep(id) {
     if (it.kind === "sync") { const g = it.sync.section, s = I.sectionsOf(S, id)[g]; gated.push({ id: it.id, seq: gated.length, action: "sync", path: "grammar[" + g + "].table", kind: "table", old: pieceOf(u0, "grammar[" + g + "].table"), new: it.sync.h ? { h: s.h } : { table: s.table, tcols: s.tcols }, read: false }); }
     if (it.kind === "restore" && it.restore.drills) it.restore.drills.forEach((d) => gated.push({ id: it.id, seq: gated.length, action: "add", to: "drills", kind: "drill", new: d, kept: true }));
   });
+  // an item grouped into another is answered under that one (its id is an alias)
+  const live = (iid) => { let y = itemOf.get(iid); for (let n = 0; y && y.status === "grouped" && y.groupedInto && n < 5; n++) y = itemOf.get(y.groupedInto); return y; };
+  // a table replaced with its tcols, verb or pairs: parts sent under their own paths go with the table's change of the item
+  const changes = foldTableParts(x.changes, u0);
   // the writer's changes, each through the gate of its kind
-  for (const c of x.changes) {
-    const it = c && itemOf.get(c.id);
-    if (!it || asked.ids.indexOf(c.id) < 0) { refuse(c, "not an item of this round's packet"); continue; }
-    if (["replace", "drop", "keep", "add", "restore", "join"].indexOf(c.action) < 0) { refuse(c, "action must be replace, drop, keep, add, restore or join"); continue; }
+  for (const c of changes) {
+    const it = c && live(c.id);
+    if (!it || asked.ids.indexOf(it.id) < 0) { refuse(c, "not an item of this round's packet"); continue; }
+    if (["replace", "drop", "keep", "add", "restore", "join", "resolved"].indexOf(c.action) < 0) { refuse(c, "action must be replace, drop, keep, add, restore, join or resolved"); continue; }
+    if (c.__bad) { refuse(c, c.__bad); continue; }
     // the pieces that quote a fact of this item's pieces (a day, a time, a price, a place): the writer brings them into step
     // under this item, or keeps each with its path and why
     const quoting = new Set(it.targets.flatMap((t) => dependentsOf(u0, t.path, factsOf(textOfPiece(t.kind, pieceOf(u0, t.path)))).map((d) => d.path)));
@@ -775,16 +991,30 @@ function importStep(id) {
       if (kp && quoting.has(kp)) { if (!isS(c.why)) refuse(c, "a kept piece that quotes a fact needs its why"); else gated.push({ id: it.id, seq: gated.length, action: "keep", path: kp, ack: true, why: c.why }); continue; }
       if (!it.candidate && it.severity !== "note" && !it.rebased) refuse(c, "keep is only for a candidate, a note, an item whose piece changed since the finding, or (with its path) a piece that quotes a fact of this item's pieces"); else gated.push({ id: it.id, seq: gated.length, action: "keep", why: c.why }); continue;
     }
+    // resolved: the quoted text is still there but is no longer the fault (a fix changed its context); two readers judge it
+    if (c.action === "resolved") {
+      if (!isS(c.why)) { refuse(c, "resolved needs its reason (why the quoted text is no longer the fault the finding describes)"); continue; }
+      if (it.kind === "add") { refuse(c, "an addition cannot be resolved: add what it asks for"); continue; }
+      const all = allStrings(u0), at = it.finding.filter((f) => f.quote && !ADDING(f)).flatMap((f) => quoteFrags(f).map((q) => [f, q, whereQuoted(u0, q, all)])).filter((z) => z[2].length);
+      if (!at.length) { refuse(c, "none of the item's quoted texts is in the unit now: nothing to resolve"); continue; }
+      gated.push({ id: it.id, seq: gated.length, action: "resolved", why: c.why, resolve: { quotes: uniq(at.map((z) => z[1])), findings: uniq(at.map((z) => z[0])).map((f) => ({ problem: f.problem, quote: f.quote })), pieces: uniq(at.flatMap((z) => z[2])).map((pp) => ({ path: pp, value: pieceOf(u0, pp), context: kindOf(pp) === "line" ? (getAt(u0, holderPath(pp)).lines || []).map((l, j) => j + ". " + l[0] + ": " + l[1]).join("\n") : null })) } });
+      continue;
+    }
     if (c.action === "add") { const g = gateAdd(id, u0, it, c, lex, said); if (g.why) refuse(c, g.why); else gated.push(Object.assign({ id: it.id, seq: gated.length, action: "add" }, g.ok)); continue; }
+    // an addition adds: it never replaces or drops a piece that is there (a1-09.w16 replaced drills[57]); a piece it must
+    // change is the item's target, named in its findings
+    if (it.kind === "add" && !(it.targets || []).length && ["replace", "drop", "join", "restore"].includes(c.action)) { refuse(c, "this item adds (" + ((it.add || {}).list || "a list") + "): it appends with \"add\" and never replaces or drops a piece that is there"); continue; }
     const p = piecePath(c.path || "") || "";
     const allowed = new Set(it.targets.map((t) => t.path).concat(it.targets.flatMap((t) => depsOf(u0, t.path).map((d) => d.path)), [...quoting]));
+    // an item on a line (or the setting) of a text may change any line of that text (a finding that spans lines names one)
+    it.targets.filter((t) => ["line", "setting"].includes(kindOf(t.path))).forEach((t) => { const h = holderPath(t.path); ((getAt(u0, h) || {}).lines || []).forEach((l, j) => allowed.add(h + ".lines[" + j + "]")); if (isS((getAt(u0, h) || {}).setting)) allowed.add(h + ".setting"); });
     // a target's piece must be exactly the one the finding named (its old value, and the quoted text it holds): never a
     // piece taken by its index alone
     { const t = it.targets.find((y) => y.path === p);
       if (t && c.action !== "join" && t.old !== undefined && !same(pieceOf(u0, p), t.old)) { refuse(c, "the piece at " + p + " is not the one the finding names (it changed or moved: run fix prepare again)"); continue; }
       if (t && isS(t.anchor) && !whereQuoted(u0, t.anchor).includes(p)) { refuse(c, "the piece at " + p + " does not hold the text the finding quotes (" + t.anchor + ")"); continue; } }
     const nextLine = c.action === "join" && kindOf(p) === "line" ? holderPath(p) + ".lines[" + (toks(p).pop() + 1) + "]" : null;
-    if (!allowed.has(p) && !(nextLine && allowed.has(nextLine)) && !(it.finding.some((ff) => PASSIM.test(String(ff.where || ""))) && getAt(u0, p) !== undefined)) { refuse(c, "path " + JSON.stringify(c.path) + " is not one of this item's pieces"); continue; }
+    if (!allowed.has(p) && !(nextLine && allowed.has(nextLine)) && !(it.finding.some((ff) => PASSIM.test(String(ff.where || ""))) && getAt(u0, p) !== undefined)) { refuse(c, "path " + JSON.stringify(c.path) + " is not one of this item's pieces (" + [...new Set(it.targets.map((t) => t.path))].join(", ") + ")"); continue; }
     if (seen.has(p)) { refuse(c, "a second change of " + p + " in this round"); continue; }
     seen.add(p);
     const kind = kindOf(p), old = pieceOf(u0, p);
@@ -813,7 +1043,7 @@ function importStep(id) {
   gated.forEach((g) => {
     const k = g.kind; if (g.action === "drop" || g.action === "keep" || g.action === "sync") return;
     const put = (list, key, v) => { if (key) (P[list][key] = P[list][key] || []).push(v); else P[list].push(v); back.push([g, list, key]); };
-    if (k === "drill") { const d = clone(g.new); if (caseOnly(d)) d.caseOptions = true; if (!d.why) d.why = Object.fromEntries((d.options || []).filter((o) => o !== d.a).map((o) => [o, g.kept ? "kept" : "?"])); if (d.g === undefined && g.kept) delete d.g; put("drills", null, d); }
+    if (k === "drill") { const d = untyped(clone(g.new)); if (caseOnly(d)) d.caseOptions = true; if (!d.why) d.why = Object.fromEntries((d.options || []).filter((o) => o !== d.a).map((o) => [o, g.kept ? "kept" : "?"])); if (d.g === undefined && g.kept) delete d.g; put("drills", null, d); }
     else if (k === "tf") put("tf", keyOfHolder(holderPath(g.path || g.to)), proofAsText(after, g.path || g.to, g.new));
     else if (k === "question") put("questions", keyOfHolder(holderPath(g.path || g.to)), g.new);
     else if (k === "order") put("order", keyOfHolder(holderPath(g.path || g.to)), g.new);
@@ -851,14 +1081,21 @@ function importStep(id) {
   // same sentence but one word (two with the same options), a phrase or example two words apart, a question on the same
   // evidence, a statement that is another's negation
   { const done = [];
-    gated.forEach((g) => { if (g.refused || g.action === "keep" || g.action === "drop" || g.action === "sync" || g.kept || !g.new) return; const w = nearCopyOf(u0, g.kind, g.gatedItem || g.new, g.path, g.path || g.to, done); if (w) g.refused = ["a near copy of " + w + ": write another sentence"]; else done.push(g); }); }
+    gated.forEach((g) => { if (g.refused || g.action === "keep" || g.action === "drop" || g.action === "sync" || g.kept || !g.new) return; const w = nearCopyOf(u0, g.kind, g.gatedItem || g.new, g.path, g.path || g.to, done, { required: g.action === "add" && (itemOf.get(g.id) || {}).add && itemOf.get(g.id).add.list === "phrases" }); if (w) g.refused = ["a near copy of " + w + ": write another sentence"]; else done.push(g); }); }
+  // the spare names' identities (cast.json, authoritative): no change gives one of them another nationality, origin, home or
+  // job; a form's accepted answers agree in gender with its person
+  { const cf = path.join(S.specs, "cast.json"), sheet = exists(cf) ? CAST.loadCast(cf) : null;
+    if (sheet) gated.forEach((g) => { if (g.refused || !g.new || !["replace", "add", "join", "restore"].includes(g.action)) return; const v = g.gatedItem || g.new;
+      const cl = g.kind === "drill" && v && isS(v.q) ? CAST.pieceClashes(sheet, "drill", null, v) : CAST.pieceClashes(sheet, g.kind, g.path || g.to, v);
+      if (cl.length) g.refused = ["the spare names' identities (cast.json): " + uniq(cl.map((c) => c.detail)).join("; ") + ": use a name whose identity fits, or a name of the unused list"];
+      if (g.kind === "form" && g.path) { const r = getAt(u0, holderPath(g.path)), bad = CAST.formGender(sheet, Object.assign({}, r, { fields: v })); if (bad.length) g.refused = (g.refused || []).concat(bad.map((b) => "field " + b.label + ": " + b.why)); } }); }
   // a change that takes a fact away (a day, a time, a price, a place) while another piece of the unit still states it is
   // refused, unless that piece is changed in this round or kept by the writer with its path
   { const changed = new Set(gated.filter((g) => !g.refused && g.path && g.action !== "keep").map((g) => g.path)), acks = gated.filter((g) => g.ack);
     gated.forEach((g) => {
       if (g.refused || !g.path || !["replace", "drop", "join"].includes(g.action) || !["line", "text", "useful", "setting", "model"].includes(g.kind)) return;
       const was = factsOf(g.action === "join" ? JSON.stringify(g.old) : textOfPiece(g.kind, g.old)), now = g.action === "drop" ? [] : factsOf(g.action === "join" ? JSON.stringify(g.new) : textOfPiece(g.kind, g.new));
-      const gone = was.filter((f) => !now.some((n) => n.kind === f.kind && n.it === f.it)); if (!gone.length) return;
+      const gone = was.filter((f) => !now.some((n) => sameFact(n, f))); if (!gone.length) return;
       const left = dependentsOf(u0, g.path, gone).filter((d) => !changed.has(d.path) && !acks.some((a) => a.id === g.id && a.path === d.path));
       if (left.length) g.refused = ["the change takes away " + uniq(left.flatMap((d) => d.facts)).join(", ") + ", which " + left.map((d) => d.path).join(", ") + " still state" + (left.length > 1 ? "" : "s") + ": send their replacement (or a drop) under this item, or keep each with its path and why"];
     }); }
@@ -895,20 +1132,35 @@ function wdist(a, b) { const d = Array.from({ length: a.length + 1 }, (x, i) => 
 const fillD = (d) => String(d.q || "").replace("___", d.a || "");
 const PW = (s) => norm(s).replace(/[^\p{L}\p{N}' ]+/gu, " ").split(/\s+/).filter(Boolean);
 const noNon = (s) => L.nearWords(s).filter((w) => w !== "non");
+// one run of words inside another (the shorter 5+ words, the longer at most twice as long): "La lezione è molto bella"
+// inside "La lezione di italiano è molto bella" is not; "Il treno parte alle otto" inside "Il treno parte alle otto di sera" is
+const inside = (a, b) => { const [x, y] = a.length <= b.length ? [a, b] : [b, a]; if (x.length < 5 || y.length > 2 * x.length) return false; for (let i = 0; i + x.length <= y.length; i++) if (x.every((w, j) => y[i + j] === w)) return true; return false; };
+const closeWords = (s, o) => o.length >= 3 && s.length >= 3 && (wdist(s, o) <= 1 || (wdist(s, o) <= 2 && Math.min(s.length, o.length) >= 6) || inside(s, o));
+// the sentences of a unit a drill may not copy: vocabulary and grammar examples, phrases, useful phrases, lines
+function sentencePool(u) {
+  return [].concat((u.vocab || []).map((x, j) => ["vocab[" + j + "]", x[2]]), (u.grammar || []).flatMap((g, gi) => (g.examples || []).map((x, j) => ["grammar[" + gi + "].examples[" + j + "]", x[0]])), (u.phrases || []).map((x, j) => ["phrases[" + j + "]", x[0]]), ((u.pratica || {}).phrases || []).map((x, j) => ["pratica.phrases[" + j + "]", x[1]]),
+    ["dialogue", "pratica"].flatMap((h) => ((u[h] || {}).lines || []).flatMap((l, j) => L.sentencesOf(String(l[1] || "")).map((t) => [h + ".lines[" + j + "]", t])))).filter(([, x]) => isS(x));
+}
 // a near copy of `v` (kind) among the unit's pieces (but the one at `skip`) and the changes already through (`batch`):
 // "drills[12] (...)" or null
-function nearCopyOf(u, kind, v, skip, at, batch) {
+function nearCopyOf(u, kind, v, skip, at, batch, opts) {
+  const within = opts && opts.required ? () => false : inside;
   const W = L.nearWords;
   if (kind === "drill" && v && isS(v.q)) {
     const s = W(fillD(v)), a = norm(v.a), os = (v.options || []).map(norm).sort().join("|");
     const pool = (u.drills || []).map((d, j) => ["drills[" + j + "]", d]).filter(([p]) => p !== skip).concat(batch.filter((g) => g.kind === "drill").map((g) => ["a drill of this round", g.gatedItem || g.new]));
     for (const [p, d] of pool) { if (!d || norm(d.a) !== a) continue; const k = wdist(s, W(fillD(d))); if (k <= 1 || (k <= 2 && (d.options || []).map(norm).sort().join("|") === os)) return p + " (" + fillD(d) + ")"; }
+    // another drill's sentence with one word changed, whatever its answer (a1-13 drills[49] and drills[5])
+    for (const [p, d] of pool) { if (!d || !isS(d.q)) continue; const o = W(fillD(d)); if (Math.min(s.length, o.length) >= 4 && wdist(s, o) <= 1) return p + " (" + fillD(d) + ")"; }
+    // a sentence of the unit: a vocabulary or grammar example, a phrase, or a line of the dialogue or transaction (a drill
+    // that gives away a line's answer)
+    for (const [p, x] of sentencePool(u)) { const o = W(x); if (closeWords(s, o)) return p + " (" + x + ")"; }
   }
   if (["phrase", "useful", "gex", "vocab"].includes(kind) && Array.isArray(v)) {
     const t = kind === "useful" ? v[1] : kind === "vocab" ? v[2] : v[0], s = W(t); if (s.length < 4) return null;
     const pool = [].concat((u.phrases || []).map((x, j) => ["phrases[" + j + "]", x[0]]), ((u.pratica || {}).phrases || []).map((x, j) => ["pratica.phrases[" + j + "]", x[1]]), (u.vocab || []).map((x, j) => ["vocab[" + j + "]", x[2]]), (u.grammar || []).flatMap((g, gi) => (g.examples || []).map((x, j) => ["grammar[" + gi + "].examples[" + j + "]", x[0]])))
       .filter(([p]) => p !== skip).concat(batch.filter((g) => ["phrase", "useful", "gex", "vocab"].includes(g.kind)).map((g) => ["a piece of this round", g.kind === "useful" ? g.new[1] : g.kind === "vocab" ? g.new[2] : g.new[0]]));
-    for (const [p, x] of pool) { const o = W(x); if (o.length < 4 || norm(x) === norm(t)) continue; const k = wdist(s, o); if (k <= 1 || (k <= 2 && Math.min(s.length, o.length) >= 6)) return p + " (" + x + ")"; }
+    for (const [p, x] of pool) { const o = W(x); if (o.length < 4 || norm(x) === norm(t)) continue; const k = wdist(s, o); if (k <= 1 || (k <= 2 && Math.min(s.length, o.length) >= 6) || within(s, o)) return p + " (" + x + ")"; }
   }
   const h = at && holderPath(at);
   if (kind === "question" && v && isS(v.q) && h) {
@@ -964,7 +1216,8 @@ function gateOne(id, u0, kind, p, v, old, lex, said, KC, it, c) {
   const orig = (t) => { const o = I.originality(S, t); if (o) why.push(o); };
   if (/[‘’“”]/.test(JSON.stringify(v))) why.push("curly quotes");
   if (["vocab", "phrase", "gex", "useful", "line", "model", "starter"].indexOf(kind) >= 0) {
-    const ss = italianOf(kind, v), fw = (kind === "line" && /^pratica/.test(p)) || kind === "useful" ? I.formulaOf(lex, u0.pratica) : []; words(ss, fw); repeat(ss, kind === "line" || kind === "model" ? 5 : 1); orig(ss.join(" "));
+    // a transaction's formula words are known in it, and in the unit's everyday texts, form, models and role-play opening
+    const ss = italianOf(kind, v), fw = (kind === "line" && /^pratica/.test(p)) || kind === "useful" || kind === "model" || kind === "starter" ? I.formulaOf(lex, u0.pratica) : []; words(ss, fw); repeat(ss, kind === "line" || kind === "model" ? 5 : 1); orig(ss.join(" "));
     if (kind === "phrase") { const k = wc(v[0]); if (k < 3 || k > 9) why.push("a phrase has 3-9 words"); if (!/[.!?]$/.test(v[0].trim())) why.push("a phrase ends with . ! or ?"); if (L.ODD.test(v[0])) why.push("digits, slashes, brackets, quotes or ... keep a phrase out of the rounds"); if (/\((?:in)?formal\)|\(plural\)/.test(v[1])) why.push("a phrase carries no hint"); }
     if (kind === "line" && I.phoneLines({ lines: [v] }).length) why.push(I.PHONE_RULE);
     if ((kind === "line" || kind === "useful") && DIGIT_SPOKEN.test(kind === "line" ? v[1] : v[1])) why.push("decision (f): a price or a time in a spoken line is written in words");
@@ -1015,7 +1268,10 @@ function restoreProblems(it, p, v, c) {
 function gateAdd(id, u0, it, c, lex, said) {
   const a = it.add; if (it.kind !== "add" || !a) return { why: "this item asks for no addition" };
   const to = c.to === "pratica.phrases" && a.list === "phrases" ? "pratica.phrases" : c.to;
-  if (to !== a.list && !(to === "pratica.phrases" && a.list === "phrases")) return { why: "add to " + a.list };
+  // grammar examples may go to every section the item's findings name (a finding on "grammar[1].examples, grammar[2].examples")
+  const exLists = /\.examples$/.test(a.list) ? uniq([a.list].concat(it.finding.flatMap((f) => [...String(f.where || "").matchAll(/grammar\[(\d+)\]\.examples/g)].map((m) => "grammar[" + m[1] + "].examples"))).filter((l) => getAt(u0, l.replace(/\.examples$/, "")))) : [a.list];
+  const head = (l) => { const m = /^grammar\[(\d+)\]/.exec(l || ""); return m && u0.grammar[m[1]] ? l + " (section heading: \"" + u0.grammar[m[1]].h + "\")" : l; };
+  if (!exLists.includes(to) && !(to === "pratica.phrases" && a.list === "phrases")) return { why: "this item adds to " + exLists.map(head).join(" or ") + "; the change names " + head(to) };
   if (a.list === "vocab") {
     const v = c.new; if (!Array.isArray(v) || v.length !== 4 || !v.every(isS)) return { why: "shape: [headword, English, example, its English]" };
     if (v[0] !== a.headword || v[1] !== a.en) return { why: "the headword and its English are given: " + JSON.stringify([a.headword, a.en]) };
@@ -1038,7 +1294,7 @@ function gateAdd(id, u0, it, c, lex, said) {
   }
   if (/^grammar\[\d+\]\.examples$/.test(a.list)) {
     const v = c.new, bad = shapeOk("gex", v); if (bad) return { why: "shape: " + bad };
-    const why = gateOne(id, u0, "gex", a.list + "[999]", v, null, lex, said, I.countsOf(S, id), it, c);
+    const why = gateOne(id, u0, "gex", to + "[999]", v, null, lex, said, I.countsOf(S, id), it, c);
     return why.length ? { why } : { ok: { to, kind: "gex", new: v } };
   }
   if (/^grammar\[\d+\]\.table$/.test(a.list)) {
@@ -1058,10 +1314,18 @@ function placed(q) {
   return Object.assign({}, q, { options: o }, drill ? {} : { a: o.indexOf(right) });
 }
 // a unit with the changes applied: replacements and restores in place, additions appended, drops last (highest index first)
-function applyAll(u0, changes) {
+// a drill that is never typed carries no base or also (validate.js): a writer's `typed: false` with a base is evened out
+const untyped = (d) => { if (d && typeof d === "object" && d.typed === false) { delete d.base; delete d.also; } return d; };
+function applyAll(u0, changes0) {
   const u = clone(u0);
+  // what went through the practice gate is what goes in (a true-or-false proof as the text reads it, a drill's fields)
+  const changes = changes0.map((g) => (g.gatedItem ? Object.assign({}, g, { new: g.gatedItem }) : g)).map((g) => (g.kind === "drill" && g.new && typeof g.new === "object" ? Object.assign({}, g, { new: untyped(clone(g.new)) }) : g));
   changes.filter((g) => g.action === "replace" || g.action === "restore").forEach((g) => {
-    if (kindOf(g.path) === "text") { const cur = getAt(u, g.path) || {}, keep = {}; DEPKEYS.forEach((k) => { if (cur[k] !== undefined) keep[k] = cur[k]; }); if (g.action === "restore" && (g.deps || []).some((d) => d.restored)) { delete keep.tf; delete keep.questions; delete keep.order; keep.questions = g.deps.filter((d) => d.restored).map((d) => d.item); } setAt(u, g.path, Object.assign({}, g.new, keep)); }
+    if (kindOf(g.path) === "text") { const cur = getAt(u, g.path) || {}, keep = {}; DEPKEYS.forEach((k) => { if (cur[k] !== undefined) keep[k] = cur[k]; }); if (g.action === "restore" && (g.deps || []).some((d) => d.restored)) { keep.questions = g.deps.filter((d) => d.restored).map((d) => d.item); } setAt(u, g.path, Object.assign({}, g.new, keep));
+      // a restore brings back the questions it restored and keeps the text's order runs and true-or-false (an order run
+      // added in another round was lost this way: a1-07 round 4); a run past the restored lines goes (validate then names it)
+      if (g.action === "restore") { const t = getAt(u, g.path), n = (t.lines || []).length; if (Array.isArray(t.order)) { t.order = t.order.filter((r) => Array.isArray(r) && r[1] < n); if (!t.order.length) delete t.order; } } }
+    else if (kindOf(g.path) === "table") { const gg = getAt(u, g.path.replace(/\.table$/, "")), v = Array.isArray(g.new) ? { table: g.new } : g.new; gg.table = clone(v.table); ["tcols", "verb", "pairs"].forEach((k) => { if (v[k] !== undefined) { if (v[k] === null) delete gg[k]; else gg[k] = clone(v[k]); } }); }
     else { const v = (g.kind === "drill" || g.kind === "question") && g.action === "replace" ? placed(clone(g.new)) : clone(g.new); if (g.kind === "drill" && v && typeof v === "object") delete v.why; setAt(u, g.path, v); }
   });
   changes.filter((g) => g.action === "sync").forEach((g) => { const gg = getAt(u, g.path.replace(/\.table$/, "")); if (g.new.h) gg.h = g.new.h; if (g.new.table) { gg.table = clone(g.new.table); gg.tcols = clone(g.new.tcols); } });
@@ -1085,6 +1349,9 @@ function gatedOf(id, r) { return readJ(S.P("fix", id + ".r" + r + ".gated.json")
 function readPieces(u, G) {
   const out = {};
   G.changes.forEach((g) => {
+    if (g.action === "resolved") { const n = "c" + pad(g.seq, 3), R0 = g.resolve || {};
+      out["fixresolved:" + n] = { context: "a finding about the course (a reader's), which the writer says is resolved: the text it quotes is still in the unit but, the writer says, is no longer the fault", shown: (R0.findings || []).map((f) => "Finding: " + f.problem + "\nQuoted: " + f.quote).join("\n\n") + "\n\nWhere the quoted text is now, as the unit stands:\n\n" + (R0.pieces || []).map((x) => "- `" + x.path + "`: " + JSON.stringify(x.value) + (x.context ? "\n\n  The whole text, line by line:\n\n" + x.context.split("\n").map((l) => "      " + l).join("\n") : "")).join("\n") + "\n\nThe writer's reason (check it; do not take it on trust): " + g.why };
+      return; }
     if (g.action === "drop" || g.action === "keep" || g.action === "sync" || g.action === "restore" || g.kept) return;
     const k = g.kind, n = "c" + pad(g.seq, 3);
     if (k === "vocab") out["vocab:" + n] = g.new;
@@ -1095,6 +1362,7 @@ function readPieces(u, G) {
     else if (k === "text") { const tk = holderPath(g.path).replace(/\[\d+\]$/, ""); out[tk + ":" + n] = tk === "listen" ? Object.assign({ kind: (getAt(u, g.path) || {}).kind }, g.new) : g.new; }
     else if (k === "model") out[(g.path.split(".")[0]) + ":" + n] = { prompt: (getAt(u, g.path.split(".")[0]) || {}).prompt, model: g.new };
     else if (k === "starter") out["roleplay:" + n] = { role: u.roleplay.role, starter: g.new };
+    else if (k === "table" && g.action === "replace") { const gi = toks(g.path)[1], v = Array.isArray(g.new) ? { table: g.new } : g.new; out["fixtable:" + n] = { context: "a grammar table replaced (section: " + u.grammar[gi].h + "). Judge every Italian cell (a form must be right for its row and column)", rows: v.table.map((row) => ({ it: row.join(" | ") })) }; }
     else if (k === "table") out["fixtable:" + n] = { context: "rows added to a grammar table (section: " + u.grammar[toks(g.to)[1]].h + "); the table as it now stands is " + JSON.stringify(u.grammar[toks(g.to)[1]].table) + ". Judge every Italian cell (a form must be right for its row)", rows: (g.rows || g.column.map((x) => [x])).map((row) => ({ it: row.join(" | ") })) };
   });
   return out;
@@ -1104,7 +1372,7 @@ const depId = (d) => "dep-" + d.path;
 function solveItems(G) {
   const out = [];
   G.changes.forEach((g) => {
-    if (g.action === "keep" || g.action === "sync") return;
+    if (g.action === "keep" || g.action === "sync" || g.action === "resolved") return;
     if (g.action === "drop") { (g.deps || []).forEach((d) => out.push({ id: depId(d), kind: d.kind, text: d.text, item: d.item })); return; }
     // an exercise added to a text has no path, only `to` ("dialogue.order"): its text is the holder of either
     const at = g.path || g.to, key = at && holderPath(at) ? keyOfHolder(holderPath(at)) : null;
@@ -1165,6 +1433,7 @@ function readImportStep(id) {
     if (bad.length && it.kind === "add" && bad.length < list.length) { it.status = "accepted"; it.accepted = { round: r }; it.history = (it.history || []).concat([{ round: r, result: "accepted in part (" + (list.length - bad.length) + " of " + list.length + "); what is still missing is asked again after the merge", why: bad.flatMap((g) => [(g.path || g.to || "") + ": " + g.refusedWhy.join("; ")]) }]); continue; }
     if (bad.length) it.history = (it.history || []).concat([{ round: r, result: "refused by the readers or solvers", why: bad.flatMap((g) => [(g.path || g.to || "") + ": " + g.refusedWhy.join("; ")]) }]);
     else if (list.every((g) => g.ack)) it.history = (it.history || []).concat([{ round: r, result: "only pieces that quote a fact were kept; the item's own change is still to come" }]);
+    else if (list.every((g) => g.action === "resolved")) { it.status = "done"; it.resolved = { round: r, why: list[0].why, quotes: uniq(list.flatMap((g) => (g.resolve || {}).quotes || [])) }; it.history = (it.history || []).concat([{ round: r, result: "resolved: both readers say the quoted text, given the unit as it stands, is no longer the fault (" + list[0].why + ")" }]); }
     else { it.status = "accepted"; it.accepted = { round: r }; it.history = (it.history || []).concat([{ round: r, result: list.every((g) => g.action === "keep" && !g.ack) ? "kept by the writer: " + (list[0].why || "") : "accepted" }]); if (list.every((g) => g.action === "keep" && !g.ack)) it.status = "done"; }
   }
   E.write(S.P("fix", id + ".r" + r + ".result.json"), result); saveWork(W);
@@ -1212,7 +1481,7 @@ function mergeStep(id) {
     let u = clone(u0);
     // a group (an item, or a text with the exercises on it, whichever items they come from) goes in whole, checked with
     // all of it applied, or not at all; groups with drops last
-    const groups = groupsOf(todo.filter((g) => g.action !== "keep"));
+    const groups = groupsOf(todo.filter((g) => g.action !== "keep" && g.action !== "resolved"));
     groups.sort((x, y) => Number(x.some((g) => g.action === "drop")) - Number(y.some((g) => g.action === "drop")));
     for (const gr of groups) {
       const loc = gr.map((g) => locateIn(u, g)), lost = gr.filter((g, i) => !loc[i]);
@@ -1221,15 +1490,15 @@ function mergeStep(id) {
       if (added.length) { gr.forEach((g) => log.push({ uid: g.uid, item: g.id, why: "the group (" + uniq(gr.map((x) => x.id)).join(", ") + ") would add problems, checked with all of it applied: " + added.join("; ") })); continue; }
       u = trial; took.push(...loc);
     }
-    todo.filter((g) => g.action === "keep").forEach((g) => took.push(g));
+    todo.filter((g) => g.action === "keep" || g.action === "resolved").forEach((g) => took.push(g));
     const failed = new Set(log.map((l) => l.item));
-    if (took.some((g) => g.action !== "keep")) {
+    if (took.some((g) => g.action !== "keep" && g.action !== "resolved")) {
       mod.units = mod.units.map((y) => (y.id === id ? u : y));
       I.writeStaged(S, mod, id + ": fix merged (" + took.length + " changes)");
       // tables changed in place: targets.json takes the same table, so specification and staged file agree
       const tchg = took.filter((g) => g.kind === "table" && g.action !== "sync");
       if (tchg.length) { const tf = path.join(S.specs, "targets.json"), T = JSON.parse(fs.readFileSync(tf, "utf8")), su = T.unitList.find((y) => y.id === id);
-        tchg.forEach((g) => { const gi = toks(g.to || g.path)[1], gg = u.grammar[gi], sec = su.sections[gi]; sec.table = gg.table; sec.tcols = gg.tcols; if (gg.verb) sec.verb = gg.verb; });
+        tchg.forEach((g) => { const gi = toks(g.to || g.path)[1], gg = u.grammar[gi], sec = su.sections[gi]; sec.table = gg.table; sec.tcols = gg.tcols; if (g.action === "replace") { sec.verb = gg.verb === undefined ? null : gg.verb; sec.pairs = gg.pairs === undefined ? null : gg.pairs; } else if (gg.verb) sec.verb = gg.verb; });
         const tmp = tf + ".tmp-" + process.pid; fs.writeFileSync(tmp, JSON.stringify(T, null, 1) + "\n"); fs.renameSync(tmp, tf); NOTE("targets.json: the table of " + tchg.map((g) => id + " s" + (toks(g.to || g.path)[1] + 1)).join(", ") + " updated with the staged one"); }
     }
     took.forEach((g) => { rec[g.uid] = id; }); log.forEach((l) => { rec[l.uid] = "not merged"; }); E.write(recF, rec);
@@ -1301,15 +1570,21 @@ function sweepOf(mod, readDir, workDir, items) {
     for (const [pn, j] of files) for (const [key, f, level] of findingsFor(pn, j, u.id)) {
       const frags = quoteFrags(f), here = frags.map((q) => [q, whereQuoted(u, q, all)]).filter(([, ps]) => ps.length);
       const present = !!here.length && !ADDING(f) && !(EITHER(f) && here.length < frags.length);
-      const item = W.items.find((y) => y.key === "read:" + key || (y.checked || []).includes(key) || (y.finding || []).some((x) => x.from === key)) || null;
-      const dec = closedBy(u.id, f, level);
+      // the item that answers for it: an alias answers through the item it is grouped into
+      const prim = (y) => (y && y.status === "grouped" && y.groupedInto && W.items.find((z) => z.id === y.groupedInto)) || y;
+      const cands = W.items.filter((y) => y.key === "read:" + key || (y.checked || []).includes(key) || (y.finding || []).some((x) => x.from === key));
+      const item = cands.find((y) => ["open", "accepted", "decide", "grouped"].includes(y.status)) || cands.find((y) => y.resolved) || cands[0] || null;
+      // a finding whose quoted texts two readers found no longer a fault (the writer's `resolved`) is closed by that
+      const rv = cands.map(prim).find((y) => y && y.resolved && here.length && here.every(([q]) => (y.resolved.quotes || []).includes(q)));
+      const res = rv ? "resolved (" + rv.id + ", round " + rv.resolved.round + "): " + rv.resolved.why : null;
+      const dec = closedBy(u.id, f, level) || res;
       out.push({ unit: u.id, key, severity: f.severity || "should", kind: f.kind, quoted: frags.length > 0, present, where: here.map(([q, ps]) => ({ quote: q, at: ps })), item: item ? { id: item.id, status: item.status } : null, closed: dec || (item && item.status === "closed" ? item.closed : null) });
     }
   }
   return out;
 }
 // a finding still quoted that no live item answers for (open, accepted, decide) and no decision closes
-const unanswered = (x) => x.present && !x.closed && !(x.item && ["open", "accepted", "decide"].includes(x.item.status));
+const unanswered = (x) => x.present && !x.closed && !(x.item && ["open", "accepted", "decide", "grouped"].includes(x.item.status));
 function sweepStep() {
   const list = sweepOf(S.staged, S.P("levelread"), S.P("fix")), by = {};
   list.forEach((x) => { const b = (by[x.unit] = by[x.unit] || { findings: 0, present: 0, gone: 0, unquoted: 0, closed: 0, live: 0, unanswered: 0 }); b.findings++; if (!x.quoted) b.unquoted++; else if (x.present) { b.present++; if (x.closed) b.closed++; else if (unanswered(x)) b.unanswered++; else b.live++; } else b.gone++; });
@@ -1320,10 +1595,23 @@ function sweepStep() {
   NOTE("sweep: " + list.length + " findings, " + tot + " still quoted in the staged file, " + un + " of them with no live item and no decision (" + E.rel(S.P("fix", "sweep.json")) + ")" + (un ? "; run fix build" : ""));
 }
 /* ------------------------------------------------------------ the cast check */
+const identityLine = (e) => [e.nationalityEn ? e.nationalityEn : null, e.from ? "from " + e.from : null, e.lives ? "lives in " + e.lives : null, e.job ? "job " + [].concat(e.job).slice(0, 2).join("/") + (e.jobEn ? " (" + [].concat(e.jobEn).join("/") + ")" : "") : null, e.studies ? "studies " + e.studies : null, e.surname ? "surname " + e.surname : null, e.secondOf ? "the second " + e.secondOf + " (renamed in " + (e.units || []).join(", ") + ")" : null].filter(Boolean).join("; ") || "(no fact yet: the first use sets them)";
 function castStep(sub) {
   const f = path.join(S.specs, "cast.json"); if (!exists(f)) stop("no " + E.rel(f));
+  // `cast identities`: the spare names' ONE identity each, chosen once (the majority of the level, first use breaking ties)
+  // and never rebuilt from the text afterwards (owner, 2026-12-11); a second run is refused
+  if (sub === "identities") {
+    const raw = readJ(f); if (raw.identities) stop("the identities in " + E.rel(f) + " are authoritative and are never rebuilt from the text (edit them by hand, or delete the key to make them again)");
+    const t = CAST.identityTable(S.staged, raw);
+    raw.identities = { made: new Date().toISOString().slice(0, 10), note: "One identity per spare first name, chosen once by script (the facts needing the fewest edits: majority across the level, first use breaking ties); authoritative: never rebuilt from the text. A name of `unused` is taken for a second person or a new nationality, city or job, and enters `names` at its first use. `aliasOf`: a spare first name with a cast surname is that cast person. A name with `secondOf` replaces that name in the `units` listed (the writers rename it there).", names: t.names, unused: t.unused, aliasOf: t.aliasOf };
+    E.write(f, raw);
+    Object.entries(t.names).forEach(([w, e]) => NOTE(w + ": " + identityLine(e)));
+    NOTE("cast identities: " + Object.keys(t.names).length + " names in " + E.rel(f) + "; unused: " + t.unused.join(", "));
+    return;
+  }
   // `cast spare`: the spare names' table (decision (o)) from each name's first use in the staged level, written to the sheet
   if (sub === "spare") {
+    if (readJ(f).identities) stop("cast.json has authoritative identities: the spare table is not rebuilt from the text");
     const raw = readJ(f), t = CAST.spareTable(S.staged, Object.assign({}, raw, { people: Object.assign({}, raw.people) }));
     raw.spare = t; raw.note = String(raw.note || "").replace(/ ?`spare`:.*$/, "") + " `spare`: the spare names' one nationality and city each, from their first use (cast spare; decision (o), 2026-12-11).";
     E.write(f, raw);
@@ -1355,4 +1643,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
 };
 module.exports.sweepOf = sweepOf;
 module.exports.unanswered = unanswered;
-module.exports._internals = { quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

@@ -401,6 +401,7 @@ node tools/content/run.js fix merge <unit>
 node tools/content/run.js fix sweep               (every level-read finding: is its quoted text still in the file?)
 node tools/content/run.js cast                    (the cast check alone: candidates per unit)
 node tools/content/run.js cast spare              (the spare names' facts from their first use, into cast.json)
+node tools/content/run.js cast identities         (once: the spare names' one identity each, into cast.json; never rebuilt)
 node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a packet of exam pieces to replace)
 ```
 
@@ -474,3 +475,29 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   worklist (`fix/exam.work.json`, from level-read findings on `exam.<part>[n]`): `exam prepare` asks for `{ "replace":
   { "<key>": piece } }`, `exam import` gates each piece as before and refuses one that repeats a unit's task or uses a
   unit's telephone number, and `exam merge` keeps the replaced key in its slot.
+- **Rules of the second 2026-12-11 pass.** (8) Point and pattern rules use Unicode word boundaries (`\b` beside `lì`,
+  `è`: `uniRe` in coverage.js). (9) Items that name the same piece, the same text (an item on a line or the setting), or
+  a quoted text held by one piece are one item at build: the lowest id carries every finding (each marked with its item)
+  and the union of pieces; the others are `grouped` (`groupedInto`), shown as aliases in the packet, and follow their
+  item. Send a path's change once, under that one item. (10) An item on a line or the setting of a text may change any
+  line of that text (with its dependents). (11) A grammar table is replaced with its `tcols`, `verb` and `pairs`
+  (`new: { table, tcols, verb, pairs }`, or the three as their own paths in the same round, folded into it; null
+  removes). (12) Facts: a time or price in digits and in words is one fact (`alle 10` = `alle dieci`), a time is the
+  whole expression (`alle otto e dieci` is not `alle otto`). (13) A writer may answer `resolved` with `why` for an item
+  whose quoted text is still there but no longer the fault: two blind readers are asked "given the unit as it stands, is
+  this still the fault described?"; two "no" make it done (`resolved`), and the sweep counts its finding closed. (14) A
+  form's fields are one piece; a form's accepted answers agree in gender with its person (build opens a
+  `gender:` item). A drill with `typed: false` loses `base` and `also`. (15) An addition only appends: an add item
+  without pieces may not replace or drop; a restore keeps the text's order runs and true-or-false. (16) A near copy also
+  means a drill near a vocabulary or grammar example, a phrase, a useful phrase or a line of the unit (one word apart,
+  two when six or more, or five words or more inside it), or another drill's sentence one word apart whatever its
+  answer; the refusal names the piece, and the packet shows the section's or point's drills. (17) Every alternative a
+  point's label names (`qui and lì`) is the answer of two drills (coverage.js). (18) The spare names' identities
+  (`identities` in cast.json, `cast identities`) are authoritative: every packet shows them with the unused names; the
+  fix gate and the practice gate refuse a sentence giving a listed person another nationality, origin, home or job;
+  build opens one `spare:<unit>` item per unit for the clashes; a name of the unused list that a merge brings in enters
+  the table at the next build. (19) The exam gate (`examRepeat`) refuses, and `fix build` opens an item for, an exam
+  writing or speaking task on a unit's writing, writing2, speaking or role-play topic with a model sentence near the
+  unit's, and a telephone number used twice; the exam packet lists the units' topics. The piece a replacement replaces
+  is not "the course" for the repeat check. (20) The owner's rulings on single items (`OWNER` in fix.js, by unit and
+  item key) close an item or send it to the writer with the ruling.

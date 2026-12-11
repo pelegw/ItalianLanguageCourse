@@ -1303,5 +1303,141 @@
     "lives": "a1-16 drills[14]: Paola abita a Napoli da due anni."
    }
   }
+ },
+ "identities": {
+  "made": "2026-12-10",
+  "note": "One identity per spare first name, chosen once by script (the facts needing the fewest edits: majority across the level, first use breaking ties); authoritative: never rebuilt from the text. A name of `unused` is taken for a second person or a new nationality, city or job, and enters `names` at its first use. `aliasOf`: a spare first name with a cast surname is that cast person. A name with `secondOf` replaces that name in the `units` listed (the writers rename it there).",
+  "names": {
+   "Paola": {
+    "sex": "f",
+    "lives": "Napoli",
+    "job": [
+     "cuoco",
+     "cuoca"
+    ],
+    "jobEn": [
+     "cook"
+    ]
+   },
+   "Luigi": {
+    "sex": "m",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "lives": "Stati Uniti",
+    "job": [
+     "studente",
+     "studentessa"
+    ],
+    "jobEn": [
+     "student"
+    ]
+   },
+   "Carla": {
+    "sex": "f",
+    "job": [
+     "dentista"
+    ],
+    "jobEn": [
+     "dentist"
+    ]
+   },
+   "Franco": {
+    "sex": "m",
+    "lives": "Firenze",
+    "job": [
+     "gelataio"
+    ]
+   },
+   "Elena": {
+    "sex": "f",
+    "nationalityEn": "French",
+    "nationality": "frances",
+    "from": "Parigi",
+    "lives": "Cina",
+    "job": [
+     "attrice",
+     "attore"
+    ],
+    "jobEn": [
+     "actress",
+     "actor"
+    ]
+   },
+   "Roberto": {
+    "sex": "m",
+    "nationalityEn": "Brazilian",
+    "nationality": "brasilian",
+    "lives": "Germania",
+    "job": [
+     "operaio",
+     "operaia"
+    ],
+    "jobEn": [
+     "factory worker"
+    ]
+   },
+   "Chiara": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Roma",
+    "lives": "Cina",
+    "job": [
+     "modella",
+     "modello"
+    ],
+    "jobEn": [
+     "model"
+    ],
+    "studies": "spagnolo"
+   },
+   "Laura": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Napoli",
+    "lives": "Bologna",
+    "job": [
+     "giornalista"
+    ],
+    "jobEn": [
+     "journalist"
+    ],
+    "studies": "inglese"
+   },
+   "Silvia": {
+    "sex": "f",
+    "nationalityEn": "Swiss",
+    "nationality": "svizzer",
+    "lives": "Svizzera",
+    "job": [
+     "insegnante",
+     "maestro",
+     "maestra",
+     "professore",
+     "professoressa"
+    ],
+    "jobEn": [
+     "teacher"
+    ]
+   }
+  },
+  "unused": [
+   "Matteo",
+   "Valentina",
+   "Simone",
+   "Martina",
+   "Lorenzo",
+   "Riccardo",
+   "Ilaria",
+   "Alessandro",
+   "Beatrice",
+   "Stefania",
+   "Tommaso"
+  ],
+  "aliasOf": {
+   "Paola Ferri": "Ferri",
+   "Chiara Rossi": "Rossi"
+  }
  }
 }

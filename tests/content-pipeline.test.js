@@ -589,11 +589,12 @@ ok(staged.units[1].dialogue.questions.every((q) => q.en) && staged.units[1].real
 
 /* ---------------------------------------------------------------- the level's exam, status, coverage */
 must(run("exam", "prepare"), "exam prepare");
-put(F("raw/exam/writer.r1.json"), { writing: [{ prompt: "Write about your house.", words: [8, 40], model: "Ciao! Io sono Tom e abito a Bologna. La casa è in centro e il giardino è grande. Il cane e il gatto sono in casa. Ciao!" }],
+put(F("raw/exam/writer.r1.json"), { writing: [{ prompt: "Write who you are and where you are, for a new friend.", words: [8, 40], model: "Ciao! Io sono Emma Walker. Io sono a Bologna. Il cane è in giardino e il gatto è in casa. Ciao!" }, { prompt: "Write about your house.", words: [8, 40], model: "Ciao Paola! Tom è qui con il cane e il gatto. Ciao!" }],
   speaking: [{ prompt: "Talk about where you live.", points: ["city", "house"], model: "Io abito a Roma, in centro. La casa di Paola è grande." }],
   questions: [["Tu abiti a Bologna?", "Do you live in Bologna?", "Io abito a Roma con Paola."], ["Tu sei Tom?", "Are you Tom?", "Io sono Luigi."], ["Il cane è in casa?", "Is the dog in the house?", "Il cane è qui, in giardino."], ["Il gatto è in giardino?", "Is the cat in the garden?", "Il cane è in giardino."]] });
 must(run("exam", "import"), "exam import");
 ok(J(F("log/exam.r1.json")).dropped.some((d) => /already in the course/.test(d.why)), "an exam model already said in the level is dropped");
+ok(J(F("log/exam.r1.json")).dropped.some((d) => d.piece === "examwriting:0" && /repeats a unit's task \(a1-01 writing/.test(d.why)), "an exam task that repeats a unit's task is dropped (its slot kept): " + JSON.stringify(J(F("log/exam.r1.json")).dropped));
 must(run("exam", "read-prepare"), "exam read-prepare"); readers("exam.r1");
 must(run("exam", "read-import"), "exam read-import");
 must(run("exam", "merge"), "exam merge");
@@ -764,6 +765,63 @@ ok(J(F("log/fix-a1-01.r3.json")).some((d) => /is not the one the finding names/.
     ok(l.some((c) => c.path === "drills[1]" && /Roberto/.test(c.detail)), "the cast check holds a spare name to its first use: " + JSON.stringify(l)); }
   // B6: an exam task near a unit's task
   ok(N._internals.examNear("Write an e-mail to a friend inviting them to your birthday party: the day, the place, the time.", "Write an e-mail to a friend: invite them to your birthday party, with the day, the place and the time.") && !N._internals.examNear("Write an e-mail to a friend inviting them to your birthday party.", "Talk about your family."), "an exam task that repeats a unit's task is found"); }
+
+/* ---------------------------------------------------------------- fix-step rules of 2026-12-11 (pure functions) */
+{ const FX = require(path.join(REPO, "tools/content/fix.js"))._internals, COV = require(path.join(REPO, "tools/coverage.js")), C = require(path.join(REPO, "tools/content/cast.js"));
+  // 1. Unicode word boundaries: \b next to an accented letter
+  ok(COV.uniRe("\\b(qui|lì|qua|là)\\b", "i").test("Il libro è lì.") && !COV.uniRe("\\blì\\b", "i").test("lìbro"), "point patterns: \\b works beside accented letters");
+  // 6. facts: digits and words are one fact; whole time expressions
+  const tm = (x) => FX.factsOf(x).filter((f) => f.kind === "time"), tA = tm("Il treno parte alle 10."), tB = tm("Il treno parte alle dieci."), tC = tm("alle otto e dieci"), tD = tm("alle otto");
+  ok(tA.length === 1 && tB.length === 1 && FX.sameFact(tA[0], tB[0]), "facts: alle 10 is alle dieci: " + JSON.stringify([tA, tB]));
+  ok(tC.length === 1 && tD.length === 1 && !FX.sameFact(tC[0], tD[0]), "facts: alle otto e dieci is not alle otto: " + JSON.stringify([tC, tD]));
+  ok(FX.pricesOf("4,50 euro e due euro").length >= 1, "facts: a price in digits");
+  // 3. a form's fields are compared as one piece
+  const uF = { realia: [{ type: "form", fields: [["Nome", "Pablo"], ["Nazionalità", "spagnolo"]] }] };
+  ok(FX.presentIn(uF, "realia[0].fields", "form", [["Nome", "Pablo"], ["Nazionalità", "spagnolo"]]), "presentIn: the form's fields as one piece");
+  // 5. a table's tcols and verb travel with its replacement
+  const uT = { grammar: [{ h: "x", tcols: "sie", verb: ["essere"], table: [["io", "sono", "I am"]] }] };
+  const fo = FX.foldTableParts([{ id: "w1", action: "replace", path: "grammar[0].table", new: [["io", "ho", "I have"]] }, { id: "w1", action: "replace", path: "grammar[0].verb", new: ["avere"] }, { id: "w1", action: "replace", path: "grammar[0].tcols", new: "sie" }], uT);
+  ok(fo.length === 1 && fo[0].new.verb[0] === "avere" && fo[0].new.tcols === "sie", "a table's verb and tcols fold into its replacement: " + JSON.stringify(fo));
+  const uT2 = FX.applyAll(uT, [{ action: "replace", path: "grammar[0].table", kind: "table", new: fo[0].new }]);
+  ok(uT2.grammar[0].verb[0] === "avere" && uT2.grammar[0].table[0][1] === "ho", "the table, its verb and tcols are replaced together");
+  // 13. typed: false drops base and also
+  ok(!("base" in FX.untyped({ q: "x", a: "y", typed: false, base: "y", also: ["z"] })), "typed false: base and also go");
+  // 17. a restore keeps the text's order runs
+  const uR = { dialogue: { title: "t", setting: "s", lines: [["A", "a", ""], ["B", "b", ""], ["A", "c", ""], ["B", "d", ""], ["A", "e", ""]], order: [[0, 3]], questions: [] } };
+  const uR2 = FX.applyAll(uR, [{ action: "restore", path: "dialogue", kind: "text", new: { title: "t", setting: "s", lines: uR.dialogue.lines }, deps: [{ restored: true, item: { q: "q?", options: ["a", "b"], a: 0 } }] }]);
+  ok(JSON.stringify(uR2.dialogue.order) === "[[0,3]]" && uR2.dialogue.questions.length === 1, "a restore keeps the order runs and brings back its questions: " + JSON.stringify(uR2.dialogue));
+  // 2. items naming the same piece are one item, the others aliases
+  const uG = { drills: [{ q: "Lui ___ qui.", a: "è", options: ["è", "sei"], en: "He is here." }] };
+  const its = [{ id: "a1-01.w01", key: "k1", kind: "replace", status: "open", severity: "should", finding: [{ problem: "p1", quote: "Lui ___ qui." }], targets: [{ path: "drills[0]" }] }, { id: "a1-01.w02", key: "k2", kind: "replace", status: "open", severity: "must", finding: [{ problem: "p2", quote: "Lui ___ qui." }], targets: [{ path: "drills[0]" }] }];
+  FX.groupItems(uG, its);
+  ok(its[0].status === "open" && (its[0].aliases || []).includes("a1-01.w02") && its[1].status === "grouped" && its[1].groupedInto === "a1-01.w01" && its[0].severity === "must" && its[0].finding.length === 2, "two items on one piece: one item with both findings, the other its alias: " + JSON.stringify(its));
+  // owner rulings: close, open with the ruling
+  const y1 = { key: "read:part2:a1-08:10", status: "decide", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-08", y1, {});
+  const y2 = { key: "read:part6:a1-04:1", status: "decide", finding: [{ problem: "p" }], targets: [{ path: "reading" }], history: [] }; FX.ownerRule("a1-04", y2, {});
+  ok(y1.status === "closed" && /Vi aspettiamo/.test(y1.closed) && y2.status === "open" && y2.finding.some((f) => f.kind === "decision" && /per lui/.test(f.problem)), "owner rulings close or open with the ruling: " + JSON.stringify([y1, y2]));
+  // 14. the identity table: majority, first use breaking ties; the gate refuses a clash; 18. a form's gender
+  const modI = { units: [{ id: "a1-02", drills: [{ q: "Roberto è ___, di Boston.", a: "americano", options: ["americano"], en: "Roberto is American, from Boston." }, { q: "Roberto è ___.", a: "americano", options: ["americano"], en: "Roberto is American." }, { q: "Roberto è ___.", a: "spagnolo", options: ["spagnolo"], en: "Roberto is Spanish." }] }] };
+  const castI = { people: {}, free: ["Roberto"], cities: ["Boston", "Madrid"], citiesEn: {}, countries: [] }, T = C.identityTable(modI, castI);
+  ok(T.names.Roberto && T.names.Roberto.nationalityEn === "American" && T.names.Roberto.from === "Boston", "identities: the majority wins: " + JSON.stringify(T));
+  const sheet = C.withSpare(Object.assign({}, castI, { identities: T }));
+  ok(C.pieceClashes(sheet, "drill", null, { q: "Roberto è ___.", a: "spagnolo", options: ["spagnolo"], en: "Roberto is Spanish." }).length > 0 && !C.pieceClashes(sheet, "drill", null, { q: "Roberto è ___.", a: "americano", options: ["americano"], en: "Roberto is American." }).length, "identities: a clash is refused, an agreeing sentence passes");
+  const castP = { people: { Pablo: { sex: "m", full: "Pablo García" } }, free: [], cities: [], citiesEn: {}, countries: [] };
+  ok(C.formGender(castP, { fields: [["Nome", "Pablo"], ["Nazionalità", "spagnolo", ["spagnola"]]] }).length === 1 && !C.formGender(castP, { fields: [["Nome", "Pablo"], ["Nazionalità", "spagnolo"]] }).length, "a form's accepted answers agree in gender with its person");
+  // 16. every alternative a point's label names is the answer twice
+  const P17 = { id: "a1-11.p17", unit: "a1-11", section: 3, label: "qui and lì", match: "\\b(qui|lì|qua|là)\\b", anyOption: "^(qui|lì|qua|là)$", min: 2 };
+  ok(JSON.stringify(COV.alternativesOf(P17)) === JSON.stringify(["qui", "lì"]), "a point's alternatives from its label: " + JSON.stringify(COV.alternativesOf(P17)));
+  const uP = { id: "a1-11", drills: [1, 2, 3].map((i) => ({ g: 2, q: "Il libro è ___ " + i + ".", a: "qui", options: ["qui", "lì"], en: "x" })) };
+  const gp = COV.pointGaps(uP, { points: { list: [P17] } }, {});
+  ok(gp.length === 1 && gp[0].parts.some((x) => /^lì/.test(x)) && gp[0].want === 5, "a point keyed on one alternative only still wants the other twice: " + JSON.stringify(gp));
+  // 15. a new drill near a vocabulary example, a line, or another drill with another answer
+  const uN = { vocab: [["il gatto", "the cat", "Il gatto è in giardino con Tom.", "The cat is in the garden with Tom."]], grammar: [], phrases: [], dialogue: { lines: [["Emma", "Ciao Tom, sei a Bologna oggi?", ""]] }, drills: [{ q: "Io ___ a Roma con Paola e Luigi.", a: "sono", options: ["sono", "sei"], en: "x" }] };
+  ok(/vocab\[0\]/.test(FX.nearCopyOf(uN, "drill", { q: "Il gatto è ___ giardino con Tom.", a: "in", options: ["in", "a"], en: "x" }, null, "drills", []) || ""), "a drill that is a vocabulary example with a gap is a near copy");
+  ok(/dialogue\.lines\[0\]/.test(FX.nearCopyOf(uN, "drill", { q: "Ciao Tom, ___ a Bologna oggi?", a: "sei", options: ["sei", "sono"], en: "x" }, null, "drills", []) || ""), "a drill that gives away a line is a near copy");
+  ok(/drills\[0\]/.test(FX.nearCopyOf(uN, "drill", { q: "Io sono a ___ con Paola e Luigi.", a: "Roma", options: ["Roma", "Bologna"], en: "x" }, null, "drills", []) || ""), "a drill that is another drill's sentence with another gap is a near copy");
+  // 19. an exam task on a unit's topic with a near model sentence
+  const ut = [{ at: "a1-06 writing", prompt: "Describe one relative or friend: who they are, what they look like.", model: "La mia amica si chiama Chiara. È molto allegra e gentile." }];
+  ok(N._internals.examRepeat({ prompt: "Talk about a good friend.", model: "Il mio amico si chiama Luca. È bassa e mora, ed è molto allegra e gentile." }, ut) && !N._internals.examRepeat({ prompt: "Talk about your town.", model: "La mia città è piccola e bella." }, ut), "an exam task on a unit's topic with a near model sentence is a repeat");
+}
 
 /* ---------------------------------------------------------------- isolation */
 refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");

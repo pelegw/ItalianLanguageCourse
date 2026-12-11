@@ -22,8 +22,19 @@ function loadCast(file) {
   return withSpare(c);
 }
 function withSpare(c) {
-  Object.entries(c.spare || {}).forEach(([who, f]) => { if (!c.people[who]) Object.defineProperty(c.people, who, { value: Object.assign({ spare: true }, f.facts || {}), enumerable: false }); });
+  // the spare names' identities (authoritative once written: `identities`, decision of 2026-12-11) win over the older
+  // `spare` table derived from first uses
+  const ids = (c.identities || {}).names;
+  Object.entries((c.identities || {}).aliasOf || {}).forEach(([a, who]) => { const p = c.people[who]; if (p && !(p.aliases || []).includes(a)) p.aliases = (p.aliases || []).concat([a]); });
+  if (ids) Object.entries(ids).forEach(([who, f]) => { if (!c.people[who]) Object.defineProperty(c.people, who, { value: Object.assign({ spare: true }, identityFacts(f)), enumerable: false, configurable: true }); });
+  else Object.entries(c.spare || {}).forEach(([who, f]) => { if (!c.people[who]) Object.defineProperty(c.people, who, { value: Object.assign({ spare: true }, f.facts || {}), enumerable: false, configurable: true }); });
   return c;
+}
+// an identity of the table as the check's facts (lists, as the cast sheet's people have them)
+function identityFacts(f) {
+  const o = {}; ["nationality", "nationalityEn", "from", "lives", "job", "jobEn", "studies"].forEach((k) => { if (f[k] !== undefined && f[k] !== null && [].concat(f[k]).length) o[k] = [].concat(f[k]); });
+  if (o.from && f.fromEn) o.from = o.from.concat([].concat(f.fromEn));
+  return o;
 }
 
 /* ------------------------------------------------------------ vocabulary of the matchers */
@@ -71,7 +82,7 @@ function prepare(cast) {
   names.sort((x, y) => y.a.length - x.a.length);
   const cities = (cast.cities || []).concat(cast.countries || []), citiesEn = cast.citiesEn || {};
   const relOf = (who) => { const out = {}; for (const [k, list] of Object.entries((people[who] || {}).relations || {})) { const g = REL[k] || REL_EN[k]; if (g) (out[g] = out[g] || new Set()); if (g) list.forEach((x) => out[g].add(x)); } return out; };
-  const P = { people, names, cities, citiesEn, relOf };
+  const P = { people, names, cities, citiesEn, relOf, countries: cast.countries || [] };
   Object.defineProperty(cast, "_p", { value: P, enumerable: false });
   return P;
 }
@@ -110,6 +121,8 @@ function factsIt(P, c) {
   for (const m of t.matchAll(/\b(?:è|sono|sei|siamo|siete|vengo|viene|vieni|vengono|veniamo)\s+(?:di|da)\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if (city(m[1])) f.push({ kind: "from", value: m[1] });
   for (const m of t.matchAll(/\b(?:nato|nata|nati|nate)\s+a\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if (city(m[1])) f.push({ kind: "from", value: m[1] });
   for (const m of t.matchAll(/\b(?:abito|abiti|abita|abitiamo|abitate|abitano|vivo|vivi|vive|viviamo|vivete|vivono)\s+(?:a|ad)\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if (city(m[1])) f.push({ kind: "lives", value: m[1] });
+  // a country: "abita in Francia", "vive negli Stati Uniti", "lavora in Spagna"
+  for (const m of t.matchAll(/\b(?:abito|abiti|abita|abitiamo|abitate|abitano|vivo|vivi|vive|viviamo|vivete|vivono|lavora|lavorano|lavoro)\s+(?:in|negli|nel|nella)\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if ((P.countries || []).includes(m[1])) f.push({ kind: "lives", value: m[1] });
   for (const m of t.matchAll(/\b(?:è|sono|sei|siamo|siete)\s+(?:(?:molto|un po'|anche|proprio)\s+)?(\p{Ll}+)\b/gu)) { const w = m[1].toLowerCase(), s = (NAT_RE.exec(w) || [])[1]; if (s) f.push({ kind: "nat", value: s, word: w }); }
   for (const m of t.matchAll(/\b(?:è|sono|sei|siamo|siete|fa|faccio|fai|fanno|lavora come|lavoro come|lavori come|lavorano come)\s+(?:il|la|lo|l'|un|una|un'|uno)?\s*(\p{Ll}+)\b/gu)) { const w = m[1].toLowerCase(); if (JOBS.indexOf(w) >= 0) f.push({ kind: "job", value: w }); }
   for (const m of t.matchAll(/\b(?:ha|ho|hai|hanno)\s+(\S+)\s+anni\b/gu)) { const n = numWord(m[1].replace(/[^\p{L}\d']/gu, "")); if (n) f.push({ kind: "age", value: n }); }
@@ -308,11 +321,139 @@ function spareTable(mod, cast) {
   }
   return out;
 }
+/* ------------------------------------------------------------ the spare names' identities (authoritative) */
+// Decision of 2026-12-11: every spare first name the level uses gets ONE identity (nationality, city of origin, home, job;
+// surname if one is used), chosen once by script as the facts that need the fewest edits (the majority of the level's
+// sentences, first use breaking ties) and never rebuilt from the text afterwards. A name plainly used for a second person
+// (its other facts all in units where the first identity is never stated, three or more of them) keeps its first identity,
+// and the second person takes a first name from UNUSED (the writers rename it there). Sentences that clash with the
+// table are fix items; the fix gate and the practice gate refuse new ones.
+const NAT_EN_OF = { italian: "Italian", ingles: "English", american: "American", spagnol: "Spanish", frances: "French", tedesc: "German", portoghes: "Portuguese", olandes: "Dutch", svizzer: "Swiss", russ: "Russian", cines: "Chinese", giappones: "Japanese", brasilian: "Brazilian", argentin: "Argentinian", messican: "Mexican", canades: "Canadian", australian: "Australian", irlandes: "Irish", scozzes: "Scottish", grec: "Greek", polacc: "Polish", austriac: "Austrian", belg: "Belgian", svedes: "Swedish", britannic: "British" };
+const NAT_IT_OF = Object.fromEntries(Object.entries(NAT_EN_OF).map(([k, v]) => [v, k]));
+// first names no unit uses: a second person, or a new nationality, city or job, takes one of these
+const UNUSED = ["Matteo", "Valentina", "Simone", "Martina", "Lorenzo", "Francesca", "Riccardo", "Ilaria", "Alessandro", "Beatrice", "Stefania", "Tommaso"];
+// the nationality a city or country of origin implies (cities the cast sheet lists; an unknown one fits any)
+const PLACE_NAT = { Italian: "Bologna Napoli Milano Roma Firenze Ravenna Verona Modena Venezia Ferrara Trento Rimini Torino Genova Palermo Bari Pisa Siena Padova Sirmione Italia", Spanish: "Madrid Barcellona Valencia Spagna", English: "Londra Bristol Inghilterra", British: "Londra Bristol Inghilterra Scozia Regno Unito", American: "Boston New York Stati Uniti America", French: "Parigi Francia", Portuguese: "Lisbona Portogallo", German: "Berlino Germania", Austrian: "Vienna Austria", Greek: "Atene Grecia", Irish: "Dublino Irlanda", Dutch: "Amsterdam Olanda", Belgian: "Bruxelles Belgio", Swiss: "Svizzera", Brazilian: "Brasile", Mexican: "Messico", Chinese: "Cina", Japanese: "Giappone", Russian: "Russia", Argentinian: "Argentina", Canadian: "Canada", Australian: "Australia", Polish: "Polonia", Swedish: "Svezia" };
+const natOfPlace = (pl) => { const hits = Object.entries(PLACE_NAT).filter(([, v]) => (" " + v + " ").includes(" " + pl + " ")).map(([k]) => k); return hits.length ? hits : null; };
+const fits = (nat, from) => { if (!nat || !from) return true; const n = natOfPlace(from); return !n || n.includes(nat); };
+// a job's English and its Italian words (both genders), to count one job in both languages
+const JOB_PAIRS = [["student", "studente studentessa"], ["teacher", "insegnante maestro maestra professore professoressa"], ["nurse", "infermiere infermiera"], ["office worker", "impiegato impiegata"], ["engineer", "ingegnere"], ["barista", "barista"], ["waiter", "cameriere cameriera"], ["doctor", "dottore dottoressa medico"], ["dentist", "dentista"], ["director", "direttore direttrice"], ["secretary", "segretario segretaria"], ["shop assistant", "commesso commessa"], ["cook", "cuoco cuoca"], ["factory worker", "operaio operaia"], ["architect", "architetto"], ["lawyer", "avvocato avvocata"], ["journalist", "giornalista"], ["musician", "musicista"], ["singer", "cantante"], ["actor", "attore attrice"], ["writer", "scrittore scrittrice"], ["model", "modello modella"], ["police officer", "poliziotto poliziotta"], ["gardener", "giardiniere giardiniera"], ["programmer", "programmatore programmatrice"], ["pharmacist", "farmacista"], ["driver", "autista"], ["pilot", "pilota"]];
+const jobNorm = (en) => String(en).replace(/^waitress$/, "waiter").replace(/^actress$/, "actor").replace(/^chef$/, "cook").replace(/^primary-school teacher$/, "teacher");
+const jobEnOf = (w) => { const k = jobKey(w), hit = JOB_PAIRS.find(([, it]) => it.split(" ").some((x) => jobKey(x) === k)); return hit ? hit[0] : null; };
+const SEX_OF = (n) => (/a$/.test(n) && n !== "Luca" && n !== "Andrea" ? "f" : "m");
+function identityTable(mod, cast) {
+  const names = (cast.free || []).filter((n) => !Object.prototype.hasOwnProperty.call(cast.people, n));
+  const c2 = JSON.parse(JSON.stringify(Object.assign({}, cast, { spare: {}, identities: undefined }))); names.forEach((n) => { c2.people[n] = {}; });
+  const P = prepare(c2), votes = {}, surn = {};
+  const vote = (w, k, v, at) => { const e = ((votes[w] = votes[w] || {})[k] = votes[w][k] || []); e.push({ v, at }); };
+  let order = 0;
+  for (const u of mod.units || []) for (const x of unitTexts(u)) {
+    const speaker0 = x.speaker && P.people[x.speaker] ? x.speaker : null;
+    for (const [lang, text] of [["it", x.it], ["en", x.en]]) {
+      if (!text) continue;
+      for (const s of L.sentencesOf(text)) {
+        if (lang === "it") names.forEach((n) => { for (const m of s.matchAll(new RegExp("(?<![\\p{L}])" + n + " (\\p{Lu}\\p{Ll}+)", "gu"))) if (!P.cities.includes(m[1]) && !names.includes(m[1])) (surn[n] = surn[n] || []).push({ v: m[1], at: { unit: u.id, path: x.path, n: order++ } }); });
+        checkSentence(P, s, lang, speaker0, c2, (w, f) => {
+          if (names.indexOf(w) < 0) return;
+          const at = { unit: u.id, path: x.path, quote: s, n: order++ };
+          if (f.kind === "nat") vote(w, "nat", NAT_EN_OF[f.value] || f.value, at);
+          else if (f.kind === "natEn") vote(w, "nat", f.value, at);
+          else if (f.kind === "from") vote(w, "from", f.value, at);
+          else if (f.kind === "lives") vote(w, "lives", f.value, at);
+          else if (f.kind === "job") vote(w, "job", jobEnOf(f.value) || "it:" + jobKey(f.value), Object.assign({ word: f.value }, at));
+          else if (f.kind === "studies") vote(w, "studies", f.value, at);
+          else if (f.kind === "jobEn") vote(w, "job", jobNorm(f.value), Object.assign({ en: f.value }, at));
+        });
+      }
+    }
+  }
+  // the value with most votes (units counted once per sentence), the first use breaking ties
+  const best = (list) => { if (!list || !list.length) return null; const by = new Map(); list.forEach((x) => { const e = by.get(x.v) || { v: x.v, n: 0, first: x.at.n }; e.n++; by.set(x.v, e); }); return [...by.values()].sort((a, b) => b.n - a.n || a.first - b.first)[0].v; };
+  const out = {}, splits = {}, aliasOf = {}, unused = UNUSED.filter((n) => !mod.units.some((u) => new RegExp("(?<![\\p{L}])" + n + "(?![\\p{L}])", "u").test(JSON.stringify(u))) && !cast.people[n]);
+  for (const n of names) {
+    const v = votes[n]; if (!v && !surn[n]) continue;
+    const id = { sex: SEX_OF(n) }, why = {};
+    for (const k of ["lives", "job", "studies"]) { const b = best((v || {})[k]); if (b === null) continue; id[k] = b; why[k] = ((v[k] || []).find((x) => x.v === b) || {}).at; }
+    // a job: one English and the Italian words of both genders (the words the text used first)
+    if (id.job) { const used = ((v || {}).job || []).filter((x) => x.v === id.job), pair = JOB_PAIRS.find(([en]) => en === id.job);
+      id.jobWord = uniq(used.map((x) => x.at.word).filter(Boolean).concat(pair ? pair[1].split(" ") : [])); if (!id.jobWord.length) id.jobWord = [id.job.replace(/^it:/, "")];
+      id.jobEn = uniq(used.map((x) => x.at.en).filter(Boolean).concat(/^it:/.test(id.job) ? [] : [id.job])); }
+    // nationality and origin together: the pair with the most votes that agree with each other (Parigi is not Italian)
+    { const cnt = (k, x) => ((v || {})[k] || []).filter((y) => y.v === x).length, first = (k, x) => (((v || {})[k] || []).find((y) => y.v === x) || { at: { n: 1e9 } }).at.n;
+      const Ns = [null].concat([...new Set(((v || {}).nat || []).map((x) => x.v))]), Fs = [null].concat([...new Set(((v || {}).from || []).map((x) => x.v))]);
+      let top = null; Ns.forEach((a) => Fs.forEach((b) => { if (!fits(a, b)) return; const sc = (a ? cnt("nat", a) : 0) + (b ? cnt("from", b) : 0), fi = Math.min(a ? first("nat", a) : 1e9, b ? first("from", b) : 1e9); if (!top || sc > top.sc || (sc === top.sc && fi < top.fi)) top = { a, b, sc, fi }; }));
+      if (top && top.a) id.nat = top.a; if (top && top.b) id.from = top.b; }
+    // a surname: never a cast person's (Paola Ferri is signora Ferri; that name is an alias of the cast person)
+    const sb = best((surn[n] || []).filter((x) => !cast.people[x.v])); if (sb) id.surname = sb;
+    (surn[n] || []).filter((x) => cast.people[x.v]).forEach((x) => { aliasOf[n + " " + x.v] = x.v; });
+    // a second person: the facts against this identity, all in units where it is never stated, three or more
+    const against = [], forU = new Set();
+    for (const k of ["nat", "from", "lives", "job"]) (v && v[k] || []).forEach((x) => { if (x.v === id[k]) forU.add(x.at.unit); else against.push(Object.assign({ k }, x)); });
+    const units2 = [...new Set(against.map((x) => x.at.unit))];
+    if (against.length >= 3 && units2.every((uu) => !forU.has(uu)) && unused.length) {
+      const nn = unused.find((x) => SEX_OF(x) === id.sex) || unused[0]; unused.splice(unused.indexOf(nn), 1);
+      const id2 = { sex: id.sex, secondOf: n, units: units2 };
+      for (const k of ["nat", "from", "lives", "job"]) { const b = best(against.filter((x) => x.k === k)); if (b !== null) id2[k] = b; }
+      splits[nn] = id2;
+    }
+    out[n] = id;
+  }
+  const shape = (id) => { const o = { sex: id.sex }; if (id.nat) { o.nationalityEn = id.nat; o.nationality = NAT_IT_OF[id.nat] || null; } if (id.from) o.from = id.from; if (id.lives) o.lives = id.lives; if (id.job) o.job = id.jobWord; if (id.jobEn && id.jobEn.length) o.jobEn = id.jobEn; if (id.studies) o.studies = id.studies; if (id.surname) o.surname = id.surname; if (id.secondOf) { o.secondOf = id.secondOf; o.units = id.units; } return o; };
+  const res = {}; Object.entries(out).forEach(([k, v]) => { res[k] = shape(v); }); Object.entries(splits).forEach(([k, v]) => { res[k] = shape(v); });
+  return { names: res, unused, aliasOf };
+}
+// a job key as the identity stores it, and the facts check: a job key matches any job word with that key
+function jobMatches(list, w) { return (list || []).some((j) => jobKey(j) === jobKey(w)); }
+// the clashes a set of pieces would bring with the identities (the spare names only): [{ path, person, detail, quote }]
+function identityClashes(units, cast) {
+  const ids = (cast.identities || {}).names || {};
+  return castCheck({ units }, cast).filter((c) => ids[c.person] && /^(a|b|c|g\/c|g\/b): /.test(c.rule) && !/^a: travels/.test(c.rule));
+}
+// a form filled in for a person: a field's accepted answers that are a nationality or a job must agree in gender with the
+// person the form is about (its "Nome" field or the first cast name of its source)
+function formGender(cast, r) {
+  if (!r || !Array.isArray(r.fields)) return [];
+  const P = prepare(cast), nome = (r.fields.find((f) => Array.isArray(f) && /^nome$/i.test(String(f[0]).trim())) || [])[1];
+  const who = (namesIn(P, String(nome || "")).concat(namesIn(P, String(r.source || ""))))[0];
+  const p = who && P.people[who.who], sex = p ? p.sex || SEX_OF(who.who) : null; if (!sex) return [];
+  const out = [];
+  r.fields.forEach((f, j) => { if (!Array.isArray(f)) return; [f[1]].concat(Array.isArray(f[2]) ? f[2] : []).forEach((a) => { String(a || "").toLowerCase().split(/[\s,]+/).forEach((w) => {
+    const m = NAT_RE.exec(w), end = m ? m[2] || "" : JOBS.indexOf(w) >= 0 && /[oa]$/.test(w) ? w.slice(-1) : null; if (end === null) return;
+    const fem = /^(a|e|he)$/.test(end) && !(m && /^(e)$/.test(end) && /es$/.test(m[1])), masc = /^(o|i|hi)$/.test(end);
+    if ((sex === "m" && fem && !(m && /es$/.test(m[1]))) || (sex === "f" && masc)) out.push({ field: j, label: f[0], answer: a, why: "the form is about " + who.who + " (" + (sex === "m" ? "a man" : "a woman") + "): \"" + a + "\" does not agree" }); }); }); });
+  return out;
+}
+// a name of the unused list that a merged piece now uses with a nationality, city, home or job enters the table with the
+// facts of its first use (the table is never rebuilt; only new names are added). Returns the names added.
+function adoptNew(mod, castRaw) {
+  const T = castRaw.identities; if (!T) return [];
+  const pool = (T.unused || []).filter((n) => !(T.names || {})[n]); if (!pool.length) return [];
+  const t = identityTable(mod, Object.assign({}, castRaw, { free: pool, identities: undefined, people: castRaw.people })), added = [];
+  Object.entries(t.names).forEach(([n, id]) => { if (!pool.includes(n) || Object.keys(id).length < 2) return; T.names[n] = Object.assign(id, { added: "first use in the staged level" }); T.unused = T.unused.filter((x) => x !== n); added.push(n); });
+  return added;
+}
+// a piece as a one-piece unit, for the identity check of a change (kind as fix.js names it)
+function pieceUnit(kind, p, v) {
+  const h = (/^(dialogue|pratica|reading|realia\[\d+\]|listen\[\d+\])/.exec(p || "") || [])[1];
+  if (kind === "drill") return { drills: [v] };
+  if (kind === "phrase") return { phrases: [v] };
+  if (kind === "vocab") return { vocab: [v] };
+  if (kind === "gex") return { grammar: [{ examples: [v] }] };
+  if (kind === "line") return { [h]: { lines: [v], setting: "" } };
+  if (kind === "useful") return { pratica: { lines: [], phrases: [v] } };
+  if (kind === "tf") return { reading: { text: "", en: "", tf: [v] } };
+  if (kind === "task") return { tasks: [v] };
+  if (kind === "model") return { [String(p).split(".")[0]]: { model: v } };
+  if (kind === "starter") return { roleplay: { starter: v } };
+  if (kind === "text" && h) { const k = h.replace(/\[\d+\]$/, ""); return k === "realia" || k === "listen" ? { [k]: [v] } : { [k]: v }; }
+  return null;
+}
+function pieceClashes(cast, kind, p, v) { const u = pieceUnit(kind, p, v); return u ? identityClashes([Object.assign({ id: "x" }, u)], cast) : []; }
 function castCandidatesByUnit(mod, cast, opts) {
   const by = {}; castCheck(mod, cast, opts).forEach((c) => { (by[c.unit] = by[c.unit] || []).push(c); });
   return by;
 }
-module.exports = { loadCast, withSpare, spareTable, castCheck, castCandidatesByUnit, _internals: { namesIn, factsIt, factsEn, clauses, numWord, relationsIn, conflict, unitTexts } };
+module.exports = { loadCast, withSpare, spareTable, identityTable, identityClashes, adoptNew, pieceClashes, formGender, identityFacts, UNUSED, castCheck, castCandidatesByUnit, _internals: { namesIn, factsIt, factsEn, clauses, numWord, relationsIn, conflict, unitTexts } };
 
 if (require.main === module) {
   const ROOT = path.join(__dirname, "..", "..");

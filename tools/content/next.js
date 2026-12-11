@@ -808,6 +808,8 @@ function readItemsOf(key, v) {
   // a fix round's line of a text, shown with its context; and rows added to a grammar table
   if (k === "fixline") return [{ key, context: v.context, lines: [{ who: v.who, it: v.it, en: v.en }] }];
   if (k === "fixtable") return [{ key, context: v.context, lines: v.rows.map((r) => (r.en ? { it: r.it, en: r.en } : { it: r.it, noEn: NO_EN + ": a table's Italian cells" })) }];
+  // a finding the writer says is resolved: is the quoted text, given the unit as it stands, still the fault described?
+  if (k === "fixresolved") return [{ key, context: v.context, shown: v.shown, still: true }];
   return [];
 }
 // planted items for readers: a sentence of today's course with the English of another (must be "not faithful"), and
@@ -840,14 +842,16 @@ function readPrepare(S, name, pieces, title) {
       "- Judge every line by reading it yourself. Never fill the verdicts by a script, a default or a pattern: an answer whose verdicts were not each given by reading is worthless, and the planted faults are there to show it.\n" +
       "- Say in your `note` whether a fault is in the Italian or in the English, and quote the words.\n" +
       "- An explanation of grammar: `body` is `right` if every statement about Italian is true and clear for a beginner, `wrong` otherwise.\n" +
+      "- An item that asks `still`: a finding about the course, the text it quotes and that text in the unit as it stands now. Answer `still`: `yes` if, given the unit as it stands, the quoted text is still the fault the finding describes, `no` if it is not a fault any more. Check the writer's reason against the text shown; when you hesitate, say `yes`.\n" +
       "- When you hesitate, fault it: a good line dropped costs little, a bad one kept reaches learners. A one-line `note` when you fault something.\n" +
       "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer.\n" +
       "- Write `" + out + "` containing only a JSON list with one entry per item (" + list.length + " items), `lines` in the order shown:\n\n" +
-      E.fence('[{"id": "<item id>", "lines": [{"n": "natural", "f": "faithful"}, {"n": "unnatural", "f": "faithful"}, {"n": "natural"}], "en": "faithful", "note": "<one line or empty>"},\n {"id": "<item id of an explanation>", "body": "right", "note": ""}]', "json") + "\n\n## Items\n\n";
+      E.fence('[{"id": "<item id>", "lines": [{"n": "natural", "f": "faithful"}, {"n": "unnatural", "f": "faithful"}, {"n": "natural"}], "en": "faithful", "note": "<one line or empty>"},\n {"id": "<item id of an explanation>", "body": "right", "note": ""},\n {"id": "<item id that asks still>", "still": "yes", "note": "<one line>"}]', "json") + "\n\n## Items\n\n";
     list.forEach((x, n) => {
       const id = rd + "-" + pad(n + 1, 3), it = x.it; aliases[rd] = aliases[rd] || {}; aliases[rd][id] = x.plant !== undefined ? { plant: x.plant } : it.key + "#" + items.indexOf(it);
       md += "### " + id + "\n\n" + (it.context || "") + "\n\n";
       if (it.body) md += it.body + "\n\n" + (it.shown || "");
+      if (it.still) md += (it.shown || "") + "\n\nIs this, given the unit as it stands, still the fault the finding describes? (`still`: `yes` or `no`)\n\n";
       if (it.lines) md += it.lines.map((l, j) => (j + 1) + ". " + (l.who ? l.who + ": " : "") + l.it + (l.en ? "\n   English: " + l.en : l.noEn ? "\n   (" + l.noEn + ")" : "")).join("\n") + "\n\n";
       if (it.en) md += (it.enLabel || "English of the whole") + ":\n\n" + it.en + "\n\n";
     });
@@ -863,6 +867,7 @@ function faulted(it, v) {
   (it.lines || []).forEach((l, j) => { const x = (v.lines || [])[j] || {}; if (x.n !== "natural") f("it", "line " + (j + 1) + " " + (x.n || "?")); if (l.en && x.f !== "faithful") f("en", "line " + (j + 1) + " translation " + (x.f || "?")); });
   if (it.en && v.en !== "faithful") f("en", "translation " + (v.en || "?"), true);
   if (it.body && v.body !== "right") f("it", "explanation " + (v.body || "?"));
+  if (it.still && v.still !== "no") f("it", "still the fault: " + (v.still || "?"));
   return out;
 }
 const faultText = (x) => x.rd + ": " + x.why + (x.note ? " (" + x.note + ")" : "");
@@ -883,6 +888,7 @@ function readImport(S, name) {
       if ((v.lines || []).length > (it.lines || []).length) problems.push(id + ": more lines than shown");
       if (it.en && VERDICT_F.indexOf(v.en) < 0) problems.push(id + ": en must be faithful or not");
       if (it.body && v.body !== "right" && v.body !== "wrong") problems.push(id + ": body must be right or wrong");
+      if (it.still && v.still !== "yes" && v.still !== "no") problems.push(id + ": still must be yes or no");
     }
     if (problems.length) { refused.push(rd + ": " + E.rel(f) + " malformed:\n    " + problems.slice(0, 20).join("\n    ")); continue; }
     const passed = Object.entries(al).filter(([id, to]) => typeof to !== "string" && !faulted(pf.plants[to.plant], got.get(id)).length);
@@ -1703,6 +1709,10 @@ function practicePrepare(S, id) {
   if (kd.length) md += "## Kept drills (today's course, for these sections; you may carry any of them over word for word, counted in the section; add a `why` for each wrong option)\n\n" + kd.map((d) => "- " + JSON.stringify(d)).join("\n") + "\n\n" + (KD.left ? "(" + KD.left + " more of today's drills for these sections are not shown: the gate would drop them.)\n\n" : "");
   md += "## Known words (headwords up to this unit)\n\n" + S.ids.slice(0, S.ids.indexOf(id) + 1).map((x) => unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n") + "\n\n";
   if (acc.length) md += "## Accepted in earlier rounds (do not repeat)\n\n" + acc.map((x) => "- " + JSON.stringify(x.item)).join("\n") + "\n\n";
+  // the spare names' identities (cast.json, authoritative): the practice gate refuses a sentence that gives one of them
+  // another nationality, origin, home or job
+  { const cf = path.join(S.specs, "cast.json"), ids = exists(cf) ? (readJ(cf).identities || null) : null;
+    if (ids) md += "## Spare names: one identity each\n\nA drill that names one of these people keeps the identity; a drill that needs a new nationality, city or job uses a name whose identity fits, or a name of the unused list (refused otherwise):\n\n" + Object.entries(ids.names || {}).map(([k, e]) => "- " + k + ": " + [e.nationalityEn, e.from ? "from " + e.from : "", e.lives ? "lives in " + e.lives : "", e.job ? "job " + [].concat(e.job).slice(0, 2).join("/") : "", e.studies ? "studies " + e.studies : "", e.surname ? "surname " + e.surname : ""].filter(Boolean).join("; ")).join("\n") + "\n\nUnused names: " + (ids.unused || []).join(", ") + "\n\n"; }
   md += "## Output format\n\n" + E.fence(JSON.stringify(Object.assign({}, PRACTICE_EXAMPLE, { unit: id }, it ? { questions: PRACTICE_QUESTIONS_IT } : {}), null, 1), "json") + "\n\nText keys: `dialogue`, `pratica`, `reading`, `realia N`, `listen N` (N counts from 0, as under \"Texts with their line numbers\": `realia 0` is the first everyday text, not a count). Leave out every part marked 0 or \"none\" above.\n";
   packet(me, md);
   NOTE(id + ": practice writer packet " + E.rel(me) + "; the answer goes to " + E.rel(out));
@@ -1821,6 +1831,13 @@ function practiceGate(S, id, x, R, u, opts) {
     if (why.length) { drop(i, "form", fields, why); continue; }
     passed.push({ id: i, kind: "form", text: k, item: fields });
   }
+  // the spare names' identities (cast.json, authoritative): an item that gives one of them another nationality, origin,
+  // home or job is dropped; a form's accepted answers agree in gender with its person
+  { const cf = path.join(S.specs, "cast.json"), CAST = require("./cast.js"), sheet = exists(cf) ? CAST.loadCast(cf) : null;
+    if (sheet && sheet.identities) for (let j = passed.length - 1; j >= 0; j--) { const y = passed[j];
+      const why = y.kind === "drill" || y.kind === "tf" || y.kind === "task" ? CAST.pieceClashes(sheet, y.kind, null, y.item).map((c) => "the spare names' identities (cast.json): " + c.detail + ": use a name whose identity fits, or a name of the unused list") : [];
+      if (y.kind === "form" && X[y.text] && X[y.text].realia) CAST.formGender(sheet, Object.assign({}, X[y.text].realia, { fields: y.item })).forEach((b) => why.push("field " + b.label + ": " + b.why));
+      if (why.length) { passed.splice(j, 1); dropped.push({ id: y.id, kind: y.kind, item: y.item, why: [...new Set(why)] }); } } }
   return { passed, dropped };
 }
 
@@ -2242,9 +2259,33 @@ const EXAM_EXAMPLE = { writing: [{ prompt: "Write an e-mail to a friend about ..
 // the exam's fix items (fix/exam.work.json, made by fix build): open items, each naming the piece key it replaces
 function examFixes(S) { const f = S.P("fix", "exam.work.json"); return exists(f) ? readJ(f).items.filter((it) => it.status === "open") : []; }
 // every unit's writing and speaking task, for the rule that the exam does not repeat one
-function examUnitTasks(S) { const out = []; S.staged.units.forEach((u) => { ["writing", "writing2", "speaking"].forEach((k) => { const t = u[k]; if (t && isS(t.prompt)) out.push({ at: u.id + " " + k, prompt: t.prompt, model: t.model || "" }); }); (u.tasks || []).forEach((t, j) => { if (t && isS(t.prompt) && t.model) out.push({ at: u.id + " tasks[" + j + "]", prompt: t.prompt, model: t.model }); }); }); return out; }
+function examUnitTasks(S) { const out = []; S.staged.units.forEach((u) => { ["writing", "writing2", "speaking"].forEach((k) => { const t = u[k]; if (t && isS(t.prompt)) out.push({ at: u.id + " " + k, prompt: t.prompt, model: t.model || "" }); }); if (u.roleplay && isS(u.roleplay.scenario)) out.push({ at: u.id + " roleplay", prompt: u.roleplay.scenario, model: u.roleplay.starter || "" }); (u.tasks || []).forEach((t, j) => { if (t && isS(t.prompt) && t.model) out.push({ at: u.id + " tasks[" + j + "]", prompt: t.prompt, model: t.model }); }); }); return out; }
 // two texts that are the same task: half or more of the content words of the shorter one in a common run (drillCopy's rule, looser)
 function examNear(a, b) { if (!isS(a) || !isS(b)) return false; const x = L.nearWords(a), y = L.nearWords(b), n = Math.min(x.length, y.length); if (n < 4) return false; const d = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0)); for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++) d[i][j] = x[i - 1] === y[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]); return d[x.length][y.length] >= Math.max(4, Math.ceil(n * 0.6)); }
+// The same task on the same topic (owner, 2026-12-11): an exam task repeats a unit's writing, writing2, speaking or role-play
+// when its prompt shares a topic with the unit's (content words of the prompts, a few grouped: Saturday and the weekend, a
+// friend and a relative, a flat and a house) and one of its model sentences is near one of the unit's model sentences (60%
+// of the content words of the shorter, three at least, in one run; or a whole two-word sentence of four words or more), or
+// when examNear says so of the prompts or the models. Returns { at, prompt, topic, pair } or null.
+const EX_STOP = new Set("write a an the to of and or in on at for about your you yours what where who how when with say ask them they their it its is are short message email e-mail good italian new talk tell describe from words fill one some do does did".split(" "));
+const EX_SYN = { saturday: "weekend", sunday: "weekend", weekend: "weekend", relative: "person", friend: "person", family: "person", yourself: "person", flat: "home", house: "home", home: "home", apartment: "home", free: "free time", time: "", hobbie: "free time", hobby: "free time", cinema: "cinema", film: "cinema" };
+const IT_STOP = new Set("il lo la i gli le l un uno una e ed è o a ad al alla allo ai agli alle in nel nella nei di del della dei delle da dal con per su sul che non mi ti si ci vi mio mia miei mie tuo tua suo sua molto anche poi ma".split(" "));
+function examTopic(p) { return new Set((String(p || "").toLowerCase().replace(/\b(to|with|for) (a|an|your) (new )?(italian )?friends?\b/g, " ").match(/[a-z]+/g) || []).filter((w) => !EX_STOP.has(w)).map((w) => (EX_SYN[w] !== undefined ? EX_SYN[w] : EX_SYN[w.replace(/s$/, "")] !== undefined ? EX_SYN[w.replace(/s$/, "")] : w.replace(/s$/, ""))).filter(Boolean)); }
+function examSharedSentence(a, b) {
+  const cw = (x) => L.nearWords(x).filter((w) => !IT_STOP.has(w) && w.length > 1), lcs = (x, y) => { const d = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0)); for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++) d[i][j] = x[i - 1] === y[j - 1] ? d[i - 1][j - 1] + 1 : Math.max(d[i - 1][j], d[i][j - 1]); return d[x.length][y.length]; };
+  for (const s of L.sentencesOf(a || "")) for (const t of L.sentencesOf(b || "")) { const x = cw(s), y = cw(t), n = Math.min(x.length, y.length), k = lcs(x, y); if ((n >= 3 && k >= Math.max(3, Math.ceil(n * 0.6))) || (n === 2 && k === 2 && Math.min(L.nearWords(s).length, L.nearWords(t).length) >= 4)) return [s, t]; }
+  return null;
+}
+function examRepeat(w, unitTasks) {
+  if (!w || typeof w !== "object") return null;
+  for (const t of unitTasks) {
+    if (examNear(t.prompt, w.prompt) || examNear(t.model, w.model)) return { at: t.at, prompt: t.prompt, topic: [], pair: null };
+    const tp = [...examTopic(w.prompt)].filter((x) => examTopic(t.prompt).has(x)), pair = tp.length ? examSharedSentence(w.model, t.model) : null;
+    if (pair) return { at: t.at, prompt: t.prompt, topic: tp, pair };
+  }
+  return null;
+}
+const examRepeatWhy = (r) => "repeats a unit's task (" + r.at + ": " + r.prompt + ")" + (r.pair ? ": the same topic (" + r.topic.join(", ") + ") and a model sentence near the unit's (\"" + r.pair[0] + "\" / \"" + r.pair[1] + "\")" : "");
 // the accepted keys in the order merge takes them: { writing: [...keys], forms, speaking, questions }
 function examKeys(S) {
   const acc = Object.assign({}, ...E.listFiles(S.P("exam"), /^accepted\.r\d+\.json$/).sort((a, b) => Number(/r(\d+)/.exec(a)[1]) - Number(/r(\d+)/.exec(b)[1])).map((f) => readJ(S.P("exam", f))));
@@ -2260,16 +2301,17 @@ function examStep(S, sub) {
       "- Natural, simple Italian of the level's end; only words of the level (below); the cast and places of the rules below; faithful English; straight quotes.\n- Writing: `words: " + JSON.stringify(countsOf(S, last).task1) + "`, model " + countsOf(S, last).task1.join("-") + " words. Forms: 4-8 fields, every answer in the source, dates of birth in digits. Speaking: 3-4 points, model 3-5 sentences. Questions: [Italian question, English, model answer], about the learner's own life (name, origin, home, work, family, free time, daily routine). " + CLOCK_RULE + "\n" +
       "- Counts: " + Object.entries(ASK.exam).map(([k, v]) => v + " " + k).join(", ") + ".\n\n## Rules, cast sheet and storyline of the level\n\n" + readmeCore(S).replace(/^## /gm, "### ") + "\n\n## Words of the level\n\n" + S.ids.map((x) => unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n") + "\n\n## Output format\n\n" + E.fence(JSON.stringify(EXAM_EXAMPLE, null, 1), "json") + "\n";
     const fx = examFixes(S);
-    if (fx.length) md += "\n## Pieces to replace (fix round)\n\nThe exam is written. This round replaces only these pieces: answer `{ \"replace\": { \"<key>\": <the new piece, same shape> } }` (no `writing`, `forms`, `speaking` or `questions` arrays). A new piece must not repeat a unit's task (its prompt or model) nor use a telephone number a unit uses.\n\n" + fx.map((it) => "### `" + it.piece + "` (" + it.severity + ")\n\nNow: `" + JSON.stringify(it.old) + "`\n\n" + it.finding.map((f) => "- " + f.problem + (f.fix ? " Suggested: " + f.fix : "")).join("\n")).join("\n\n") + "\n";
-    packet(me, md); NOTE("exam writer packet " + E.rel(me) + "; the answer goes to " + E.rel(out) + (fx.length ? " (" + fx.length + " pieces to replace)" : ""));
+    if (fx.length) md += "\n## Pieces to replace (fix round)\n\nThe exam is written. This round replaces only these pieces: answer `{ \"replace\": { \"<key>\": <the new piece, same shape> } }` (no `writing`, `forms`, `speaking` or `questions` arrays). A new piece must not repeat a unit's task (its prompt or model: the list below) nor use a telephone number a unit uses.\n\n" + [...new Set(fx.map((it) => it.piece))].map((pc) => { const its = fx.filter((it) => it.piece === pc); return "### `" + pc + "` (" + (its.some((it) => it.severity === "must") ? "must" : its[0].severity) + "; items " + its.map((it) => it.id).join(", ") + ": one replacement answers all)\n\nNow: `" + JSON.stringify(its[0].old) + "`\n\n" + its.flatMap((it) => it.finding).map((f) => "- " + f.problem + (f.fix ? " Suggested: " + f.fix : "")).join("\n"); }).join("\n\n") + "\n" +
+      "\n## The units' writing, speaking and role-play tasks (stay away from these: a task on one of their topics whose model has a sentence near one of theirs, or a prompt or model sharing most of its content words with one, is refused)\n\nTopics the units already use: " + [...new Set(examUnitTasks(S).flatMap((t) => [...examTopic(t.prompt)]))].sort().join(", ") + "\n\n" + examUnitTasks(S).map((t) => "- " + t.at + " (topic: " + [...examTopic(t.prompt)].join(", ") + "): " + t.prompt + (t.model ? "\n  Model: " + t.model : "")).join("\n") + "\n";
+    packet(me, md); NOTE("exam writer packet " + E.rel(me) + "; the answer goes to " + E.rel(out) + (fx.length ? " (" + new Set(fx.map((it) => it.piece)).size + " pieces to replace, " + fx.length + " items)" : ""));
   } else if (sub === "import") {
     const f = S.P("raw", "exam", "writer.r" + R + ".json"), x = readJ(f, "the exam writer's answer");
     if (!x || typeof x !== "object" || Object.keys(x).some((k) => ["writing", "forms", "speaking", "questions", "replace"].indexOf(k) < 0)) stop(E.rel(f) + ": want { writing, forms, speaking, questions } or { replace }");
     const lex = lexFor(S, Lg, last, { whole: true }), said = saidBefore(S, null), pieces = {}, dropped = [], unknown = [];
-    const check = (key, ok, sentences, titles) => {
+    const check = (key, ok, sentences, titles, said0) => {
       const no = (why) => { dropped.push({ piece: key, why }); return false; };
       if (!ok) return no("not the shape (validate.js checkExam)");
-      for (const s of sentences) { const k = norm(s); if (said.has(k)) return no("already in the course (" + said.get(k) + "): " + s); }
+      for (const s of sentences) { const k = norm(s); if ((said0 || said).has(k)) return no("already in the course (" + (said0 || said).get(k) + "): " + s); }
       for (const t of titles) { const o = originality(S, t, true); if (o) return no(o); }
       const o = originality(S, sentences.join(" ")); if (o) return no(o);
       const un = uniq(sentences.flatMap((s) => unknownIn(lex, s))); if (un.length) { unknown.push({ piece: key, words: un }); return no("words not known by the level: " + un.join(", ")); }
@@ -2277,9 +2319,10 @@ function examStep(S, sub) {
     };
     const one = (k, v) => { let ok = true; V.checkExam(Object.assign({ writing: [{ prompt: "x", words: [1, 2], model: "x" }], speaking: [{ prompt: "x", points: ["a", "b"], model: "x" }] }, { [k]: [v] }, k === "questions" ? { questions: [v, v, v] } : {}), () => { ok = false; }); return ok; };
     const t1 = countsOf(S, last).task1;
-    (x.writing || []).forEach((w, n) => { if (check("examwriting:" + n, one("writing", w) && same(w.words, t1) && wc(w.model) >= t1[0] && wc(w.model) <= t1[1], L.sentencesOf(w && w.model), [])) pieces["examwriting:" + n] = w; });
+    { const ut = examUnitTasks(S); ["writing", "speaking"].forEach((kk) => { x[kk] = (x[kk] || []).map((w, n) => { const r = examRepeat(w, ut); if (r) dropped.push({ piece: "exam" + kk + ":" + n, why: examRepeatWhy(r) }); return r ? undefined : w; }); }); }
+    (x.writing || []).forEach((w, n) => { if (w !== undefined && check("examwriting:" + n, one("writing", w) && same(w.words, t1) && wc(w.model) >= t1[0] && wc(w.model) <= t1[1], L.sentencesOf(w && w.model), [])) pieces["examwriting:" + n] = w; });
     (x.forms || []).forEach((w, n) => { if (check("examform:" + n, one("forms", w), L.sentencesOf(w && w.source), [w && w.title])) pieces["examform:" + n] = w; });
-    (x.speaking || []).forEach((w, n) => { if (check("examspeaking:" + n, one("speaking", w), L.sentencesOf(w && w.model), [])) pieces["examspeaking:" + n] = w; });
+    (x.speaking || []).forEach((w, n) => { if (w !== undefined && check("examspeaking:" + n, one("speaking", w), L.sentencesOf(w && w.model), [])) pieces["examspeaking:" + n] = w; });
     (x.questions || []).forEach((w, n) => { if (check("examq:" + n, one("questions", w) && !unknownIn(lex, w[0]).length, Array.isArray(w) ? [w[2]] : [], [])) pieces["examq:" + n] = w; });
     // a fix round: named pieces replaced in place (the key keeps its slot at merge); none repeats a unit's task or phone number
     const fx = new Map(examFixes(S).map((it) => [it.piece, it])), unitTasks = examUnitTasks(S), phones = new Map();
@@ -2288,10 +2331,12 @@ function examStep(S, sub) {
       const m = /^(examwriting|examform|examspeaking|examq):\d+$/.exec(k); if (!m || !fx.has(k)) return dropped.push({ piece: k, why: "not a piece this round replaces" });
       const kind = { examwriting: "writing", examform: "forms", examspeaking: "speaking", examq: "questions" }[m[1]];
       const ph = (JSON.stringify(w).match(/\b\d{3} \d{3} \d{4}\b/g) || []).filter((n) => phones.has(n)); if (ph.length) return dropped.push({ piece: k, why: "a telephone number a unit uses (" + ph.map((n) => n + ", " + phones.get(n)).join("; ") + ")" });
-      const rep = (kind === "writing" || kind === "speaking") && unitTasks.find((t) => examNear(t.prompt, w && w.prompt) || examNear(t.model, w && w.model)); if (rep) return dropped.push({ piece: k, why: "repeats a unit's task (" + rep.at + ": " + rep.prompt + ")" });
+      const rep = (kind === "writing" || kind === "speaking") && examRepeat(w, unitTasks); if (rep) return dropped.push({ piece: k, why: examRepeatWhy(rep) });
       const ok = kind === "writing" ? one("writing", w) && same(w.words, t1) && wc(w.model) >= t1[0] && wc(w.model) <= t1[1] : kind === "questions" ? one("questions", w) && !unknownIn(lex, w[0]).length : one(kind, w);
       const sents = kind === "forms" ? L.sentencesOf(w && w.source) : kind === "questions" ? (Array.isArray(w) ? [w[2]] : []) : L.sentencesOf(w && w.model);
-      if (check(k, ok, sents, kind === "forms" ? [w && w.title] : [])) pieces[k] = w;
+      // the piece it replaces is not "the course": its own sentences may come back (only the faulty part need change)
+      const own = new Set(examSentences({ [kind]: [fx.get(k).old] }).map(norm)), said1 = new Map([...said].filter(([sk, wh]) => !(wh === "staged exam" && own.has(sk))));
+      if (check(k, ok, sents, kind === "forms" ? [w && w.title] : [], said1)) pieces[k] = w;
     });
     E.write(S.P("exam", "checked.r" + R + ".json"), { round: R, pieces }); E.write(S.P("log", "exam.r" + R + ".json"), { dropped, unknown });
     NOTE("exam round " + R + ": " + Object.keys(pieces).length + " pieces through the gate, " + dropped.length + " dropped (" + E.rel(S.P("log", "exam.r" + R + ".json")) + ")");
@@ -2385,4 +2430,4 @@ module.exports = function next(env) {
 module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { examKeys, examUnitTasks, examNear, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
