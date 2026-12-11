@@ -2818,49 +2818,42 @@
    "sections": [
     {
      "h": "Regular verbs in -ere and -ire",
-     "tcols": "siii",
+     "tcols": "sii",
      "table": [
       [
        "io",
        "prendo",
-       "dormo",
-       "apro"
+       "dormo"
       ],
       [
        "tu",
        "prendi",
-       "dormi",
-       "apri"
+       "dormi"
       ],
       [
        "lui / lei / Lei",
        "prende",
-       "dorme",
-       "apre"
+       "dorme"
       ],
       [
        "noi",
        "prendiamo",
-       "dormiamo",
-       "apriamo"
+       "dormiamo"
       ],
       [
        "voi",
        "prendete",
-       "dormite",
-       "aprite"
+       "dormite"
       ],
       [
        "loro",
        "prendono",
-       "dormono",
-       "aprono"
+       "dormono"
       ]
      ],
      "verb": [
       "prendere",
-      "dormire",
-      "aprire"
+      "dormire"
      ],
      "pairs": null,
      "beyond": false

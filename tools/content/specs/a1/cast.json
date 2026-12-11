@@ -1420,6 +1420,12 @@
     "jobEn": [
      "teacher"
     ]
+   },
+   "Lorenzo": {
+    "sex": "m",
+    "nationalityEn": "German",
+    "nationality": "tedesc",
+    "added": "first use in the staged level"
    }
   },
   "unused": [
@@ -1427,7 +1433,6 @@
    "Valentina",
    "Simone",
    "Martina",
-   "Lorenzo",
    "Riccardo",
    "Ilaria",
    "Alessandro",
