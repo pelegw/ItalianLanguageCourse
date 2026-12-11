@@ -51,6 +51,24 @@ const JOBS = ("studente studentessa studenti insegnante insegnanti maestro maest
 const JOB_EN = ["student", "teacher", "primary-school teacher", "professor", "nurse", "office worker", "clerk", "engineer", "barista", "barman", "waiter", "waitress", "doctor", "dentist", "director", "manager", "secretary", "shop assistant", "cook", "chef", "factory worker", "architect", "lawyer", "housewife", "journalist", "musician", "singer", "actor", "actress", "writer", "model", "police officer", "gardener", "programmer", "pharmacist", "receptionist", "driver", "pilot"];
 // a job and its other-gender form count as the same job
 const jobKey = (w) => w.toLowerCase().replace(/(essa|ssa)$/, "").replace(/trice$/, "tore").replace(/(a|o|e|i)$/, "");
+// the workplaces a job goes with (by job key): a spare name whose identity has a job is said to work only in one of these
+// ("Chiara lavora in banca" for Chiara the model is another job); a job not listed here is not checked
+const JOB_PLACES = (() => { const m = {}, put = (jobs, places) => jobs.split(" ").forEach((j) => { m[jobKey(j)] = places.split(" "); });
+  put("studente studentessa", "università scuola biblioteca");
+  put("insegnante maestro maestra professore professoressa", "scuola università");
+  put("infermiere infermiera medico dottore dottoressa dentista", "ospedale");
+  put("cuoco cuoca", "ristorante trattoria bar albergo hotel");
+  put("cameriere cameriera barista", "bar caffè caffetteria ristorante trattoria albergo hotel");
+  put("gelataio gelataia", "bar negozio");
+  put("operaio operaia", "fabbrica");
+  put("modella modello attrice attore", "");
+  put("giornalista", "ufficio");
+  put("impiegato impiegata segretario segretaria", "ufficio banca posta scuola biblioteca albergo hotel museo stazione università");
+  put("commesso commessa", "negozio supermercato libreria farmacia");
+  put("farmacista", "farmacia");
+  put("receptionist", "albergo hotel");
+  return m; })();
+
 // relation nouns, by group
 const REL = { fratello: "sib", sorella: "sib", fratelli: "sib", sorelle: "sib", marito: "spouse", moglie: "spouse", padre: "parent", madre: "parent", "papà": "parent", mamma: "parent", genitori: "parent",
   figlio: "child", figlia: "child", figli: "child", amico: "friend", amica: "friend", amici: "friend", amiche: "friend", ragazzo: "partner", ragazza: "partner", fidanzato: "partner", fidanzata: "partner",
@@ -115,9 +133,10 @@ function factsIt(P, c) {
   { const m = /^\s*(?:e\s+)?di\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)\s*[.!?]?\s*$/u.exec(c); if (m && city(m[1])) f.push({ kind: "from", value: m[1] }); }
   for (const m of t.matchAll(/\b(?:nato|nata|nati|nate)\s+in\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if (city(m[1])) f.push({ kind: "from", value: m[1] });
   for (const m of t.matchAll(/\b(?:studia|studio|studi|studiano|studiamo|studiate)\s+(?:l')?(\p{Ll}+)\b/gu)) { const w = m[1].toLowerCase(); if (/^(italiano|inglese|spagnolo|francese|tedesco|medicina|cinese|russo|portoghese|giapponese|arabo|economia|legge|lettere|architettura)$/.test(w)) f.push({ kind: "studies", value: w }); }
-  for (const m of t.matchAll(/(?<!\b(?:un|il|del|nel|al|mio|tuo|suo|nuovo|di)\s)\b(?:lavora|lavoro|lavori|lavorano|lavoriamo)\s+(?:in|al|all'|nell'|nel|nella|a|alla|da|in un|in una|in questo|in questa)\s*(?:un|una|un')?\s*(\p{L}+)/gu)) { const w = m[1].toLowerCase(); if (/^(bar|caffè|caffetteria|ufficio|ospedale|scuola|banca|negozio|ristorante|farmacia|biblioteca|albergo|hotel|supermercato|fabbrica|museo|libreria|trattoria|palestra|università|stazione|posta)$/.test(w)) f.push({ kind: "work", value: w }); }
+  for (const m of t.matchAll(/(?<!\b(?:un|il|del|nel|al|mio|tuo|suo|nuovo|di)\s)\b(?:lavora|lavoro|lavori|lavorano|lavoriamo|lavorare)\s+(?:in|al|all'|nell'|nel|nella|a|alla|da)\s*(?:(?:un|una|questo|questa|quel|quella)\s+|un')?(\p{L}+)/gu)) { const w = m[1].toLowerCase(); if (/^(bar|caffè|caffetteria|ufficio|ospedale|scuola|banca|negozio|ristorante|farmacia|biblioteca|albergo|hotel|supermercato|fabbrica|museo|libreria|trattoria|palestra|università|stazione|posta)$/.test(w)) f.push({ kind: "work", value: w }); }
   for (const m of t.matchAll(/\b(?:università|ospedale)\s+di\s+(\p{Lu}[\p{L}]+)/gu)) if (city(m[1])) f.push({ kind: "lives", value: m[1] });
-  for (const m of t.matchAll(/\b(?:va|vanno|vado|vai|andiamo|torna|tornano|arriva|arrivano)\s+a\s+(\p{Lu}[\p{L}]+)/gu)) if (city(m[1])) f.push({ kind: "goes", value: m[1] });
+  // "torna a <città>" is going home, which fits the city they live in: only going and arriving count
+  for (const m of t.matchAll(/\b(?:va|vanno|vado|vai|andiamo|arriva|arrivano)\s+a\s+(\p{Lu}[\p{L}]+)/gu)) if (city(m[1])) f.push({ kind: "goes", value: m[1] });
   for (const m of t.matchAll(/\b(?:è|sono|sei|siamo|siete|vengo|viene|vieni|vengono|veniamo)\s+(?:di|da)\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if (city(m[1])) f.push({ kind: "from", value: m[1] });
   for (const m of t.matchAll(/\b(?:nato|nata|nati|nate)\s+a\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if (city(m[1])) f.push({ kind: "from", value: m[1] });
   for (const m of t.matchAll(/\b(?:abito|abiti|abita|abitiamo|abitate|abitano|vivo|vivi|vive|viviamo|vivete|vivono)\s+(?:a|ad)\s+(\p{Lu}[\p{L}]+(?:\s\p{Lu}[\p{L}]+)?)/gu)) if (city(m[1])) f.push({ kind: "lives", value: m[1] });
@@ -156,6 +175,8 @@ function conflict(P, who, x) {
   if (x.kind === "jobEn" && p.jobEn && !p.jobEn.some((j) => j === x.value || j.split(" ").pop() === x.value.split(" ").pop())) return who + " is " + p.jobEn.join(" / ") + ", not " + x.value;
   if (x.kind === "age" && p.ages && p.ages.indexOf(x.value) < 0) return who + " is " + p.ages.join(" or ") + ", not " + x.value;
   if (x.kind === "studies" && p.studies && !has(p.studies, x.value)) return who + " studies " + (p.studies.join(" / ") || "nothing named") + ", not " + x.value;
+  // a spare name (identity table) with a job and no workplace of its own: the place must go with the job
+  if (x.kind === "work" && !p.work && p.spare && p.job) { const ok = p.job.map((j) => JOB_PLACES[jobKey(j)]).filter(Boolean); if (ok.length && !ok.some((l) => l.includes(x.value))) return who + " is " + p.job.join(" / ") + ": working in a " + x.value + " is another job"; }
   if (x.kind === "work" && p.work && !has(p.work, x.value)) return p.work.length ? who + " works in " + p.work.join(" / ") + ", not in a " + x.value : who + " does not work (in Italy), but works in a " + x.value + " here";
   if (x.kind === "goes" && p.lives && p.lives.length === 1 && has(p.lives, x.value) && !has(p.from || [], x.value)) return who + " lives in " + x.value + " already: going there";
   if (x.kind === "class" && p.class !== "A1") return who + " is not in the A1 class" + (p.class ? " (" + p.class + ")" : "");

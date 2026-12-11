@@ -250,6 +250,32 @@ const OWNER = {
   "a1-04|read:fixcheck4:a1-04:0": { close: DEFERRED_NAMES },
   "a1-04|spare:a1-04": { close: DEFERRED_NAMES },
   "a1-07|restore:a1-07:dialogue": { open: "owner, 2026-12-11: line 4 of the restored kept dialogue goes back to its original word for word: [\"Cameriere\", \"Oggi abbiamo la pasta al pomodoro e il pesce con le verdure.\", \"Today we have pasta with tomato sauce and fish with vegetables.\"] (so that its translations carry over); `pomodoro` is allowed in a1-07 as a dish name on the menu (allow/a1-07.json, a1-07 specification). Every question on the dialogue that names the dish follows the line (question 0's option \"Pasta with tomato sauce\")" },
+  // rulings on the third check of the fixes (fixcheck7-9; README section 7, owner's rulings of the fifth pass a-f)
+  // the older finding (the class list shows no room) came back when ruling d took `aula` out of the title: it stays to be
+  // done, within ruling d
+  "a1-01|read:part1:a1-01:3": { open: "owner, 2026-12-11 (ruling d, applied to this older finding): `aula` is not taught and is not used: the class list shows the room another way (a number with a word the unit knows, or a label of the printed list, which the allow list can take), with one true-or-false statement on it; the title keeps `Classe A1`", paths: ["realia[0]", "realia[0].tf[2]"] },
+  "a1-01|read:fixcheck7:a1-01:0": { open: "owner, 2026-12-11 (ruling d): `aula` is not taught: say it with `classe` instead, in this statement (realia[0].tf[2]) and in the title of the everyday text (realia[0]); the sentences stay natural, and the statements that quote the title follow it", paths: ["realia[0]"] },
+  "a1-03|read:fixcheck7:a1-03:0": { open: "owner, 2026-12-11 (ruling c): `voglio` stays in drills[59] and drills[60] (do not change them). grammar[2].body gets one sentence that introduces **voglio** (I want) beside **vorrei** as a fixed form (too direct for ordering, heard in a refusal); volere's table stays in a1-10. Send the body change, and answer the drills' quoted texts as `resolved` (`quotes`) with this ruling as why", paths: ["grammar[2].body"] },
+  "a1-03|read:fixcheck7:a1-03:1": { open: "owner, 2026-12-11 (ruling f): rewrite the example of vocab[45] (`il prezzo`) so that it no longer repeats another piece of the unit (vocab[29] opens with the same words); the headword and its gloss stay" },
+  "a1-04|read:fixcheck7:a1-04:0": { open: "owner, 2026-12-11 (ruling d): `E-mail` stays in the adverts as a printed label (allowed in a1-04: allow/a1-04.json), and the adverts do not change; the true-or-false statements realia[0].tf[1] and realia[0].tf[6] are rewritten without `e-mail`, each still true or false by its line, with faithful English", paths: ["realia[0].tf[1]"] },
+  "a1-04|read:fixcheck7:a1-04:1": { open: "owner, 2026-12-11 (ruling f): rewrite drills[64] so that it is no near copy of drills[57] (another frame, not the same answer with the same cue); it stays a drill of its section, replaced in place (the unit keeps its number of drills)" },
+  "a1-06|read:fixcheck7:a1-06:0": { open: "owner, 2026-12-11 (ruling f): rewrite drills[10] so that it no longer restates the lost-cat notice (realia[0]) nor gives away the answer of any of its statements; the point (il loro, one answer) stays, and the spare names keep their identities" },
+  "a1-06|read:fixcheck7:a1-06:1": { close: "deferred by the user (2026-12-11: the name table after A1; ruling a): Chiara's hospital job in writing.model goes to the names task (fix/deferred-names.json)" },
+  "a1-08|read:fixcheck8:a1-08:0": { open: "owner, 2026-12-11 (ruling d): `serve / servono` (is needed) is not known before a1-20: rewrite pratica.lines[8] and pratica.tf[7] without it, in one answer (the line and its statement agree; the statement keeps a proof that is words of the transaction)" },
+  "a1-09|read:fixcheck8:a1-09:0": { open: "owner, 2026-12-11 (ruling f): rewrite drills[30] so that it is no near copy of drills[31] (another frame, another noun, another fact); its point and one answer stay" },
+  "a1-09|read:fixcheck8:a1-09:1": { open: "owner, 2026-12-11 (ruling f): rewrite drills[76], drills[78], drills[79] and drills[80] so that none leans on another piece of the unit (drills[47], vocab[31], drills[72], vocab[36]) and they no longer all show Giulia watching TV or a film; each keeps its point and one answer" },
+  "a1-10|read:fixcheck8:a1-10:0": { open: "owner, 2026-12-11 (ruling f): writing2.model must no longer be the passage of tasks[4] sentence by sentence: rewrite writing2.model (another occasion, other sentences, the prompt's points still covered; Laura is not the host of one birthday and the guest of another), and answer the passage's quoted text as `resolved` (`quotes`) with why", paths: ["writing2.model"] },
+  "a1-11|read:fixcheck8:a1-11:0": { open: "owner, 2026-12-11 (ruling f): at most one of drills[46], drills[51], drills[54] keeps the frame `qui / lì, davanti a + place` in a phone exchange: rewrite the others in other frames, each keeping its answer (the unit keeps three drills answered qui and three answered lì)" },
+  "a1-13|read:fixcheck8:a1-13:0": { open: "owner, 2026-12-11 (ruling e): the model says the ticket with the unit's phrase `andata e ritorno`, and asks with `vorrei`, as the earlier ruling asked" },
+  "a1-13|read:fixcheck8:a1-13:1": { open: "owner, 2026-12-11 (all findings of the check are fixed): rewrite drills[52] so that the negli drills no longer share one frame (an Italian who works or studies in the United States); its answer stays negli" },
+  "a1-14|read:fixcheck8:a1-14:0": { open: "owner, 2026-12-11 (ruling d): no date with il + day + month (`il 16 luglio`) before a1-17: rewrite realia[0].tf[7] without it (for example with the day of the week), still false and proved by the flyer" },
+  "a1-15|read:fixcheck9:a1-15:0": { open: "owner, 2026-12-11 (ruling f): rewrite drills[75] so that it no longer repeats the object of drills[49] (quel cappello grigio); its answer questo stays" },
+  "a1-16|read:fixcheck9:a1-16:0": { close: "deferred by the user (2026-12-11: the name table after A1; ruling a): Chiara in a bar (drills[24]) and in a bank (drills[60]) go to the names task (fix/deferred-names.json); the cast check now sees `lavora in` + a workplace, so the gates refuse new ones" },
+  "a1-17|read:fixcheck9:a1-17:0": { close: "deferred by the user (2026-12-11: the name table after A1; ruling a): Laura's hospital job (drills[51]) goes to the names task (fix/deferred-names.json); the cast check now sees `lavorare in` + a workplace, so the gates refuse new ones" },
+  // the drill cap stays 84 (owner, 2026-12-11, ruling k): a1-15 has 78 drills and its three new points want 10 more, so this
+  // point's four drills replace four near copies among the formal-La drills (thirteen, each "<title>, La + verb"; nine stay)
+  "a1-15|point:a1-15.p53": { open: "owner, 2026-12-11 (ruling k): the unit has 78 drills and the cap is 84, which the other two points of this round fill (2 + 4 appended): this item adds nothing; its four drills (mi, ti, ci, vi as direct objects, each the answer once) REPLACE drills[57], drills[60], drills[63] and drills[64], four near copies among the thirteen formal-La drills (\"Professore, La chiamo ...\"), one each, in place", paths: ["drills[57]", "drills[60]", "drills[63]", "drills[64]"] },
+  "a1-20|read:fixcheck9:a1-20:0": { open: "owner, 2026-12-11 (ruling f): rewrite writing2.model so that it no longer nearly copies the reading (Tom's message to the teacher): other sentences, with ruling (d)'s points (cannot come to the lesson tomorrow, ill, how you feel, asks for the homework), only words a1-20 knows" },
   "a1-07|need:question:dialogue": { open: "owner, 2026-12-11: each question's `evidence` is a whole line of the dialogue, or a whole sentence of one, copied exactly (any length; \"Un tavolo per uno?\" is accepted), or 20+ characters copied exactly from one line" },
 };
 function ownerRule(id, y, u) {
@@ -269,11 +295,25 @@ function ownerRule(id, y, u) {
   if (r.open) {
     if (!y.finding.some((f) => f.kind === "decision" && f.problem === r.open)) y.finding = y.finding.concat([{ kind: "decision", problem: r.open, quote: null }]);
     // the pieces the ruling names are the item's pieces too (added once: afterwards each is found by its old value)
-    if (r.paths && !y.ownerPaths) { y.targets = (y.targets || []).concat(r.paths.filter((p) => getAt(u, p) !== undefined && !(y.targets || []).some((t) => t.path === p)).map((p) => ({ path: p, kind: kindOf(p), old: pieceOf(u, p) }))); y.ownerPaths = true; }
+    // (until a round has worked on the item, a build that recomputed its targets gets them again)
+    if (r.paths && (!y.ownerPaths || !(y.history || []).some((h) => Number.isInteger(h.round)))) { y.targets = (y.targets || []).concat(r.paths.filter((p) => getAt(u, p) !== undefined && !(y.targets || []).some((t) => t.path === p)).map((p) => ({ path: p, kind: kindOf(p), old: pieceOf(u, p) }))); y.ownerPaths = true; }
     if (y.status === "decide") { y.status = "open"; delete y.decide; mark("set open by the owner's ruling"); }
   }
 }
 const rulingsFor = (id, f) => RULINGS.filter((r) => r.units.test(id) && (!r.where || r.where.test(String(f.where || ""))) && (!r.problem || r.problem.test(String(f.problem || "") + " " + String(f.quote || ""))));
+const OWN_ITEM_CHECKS = /^fixcheck[7-9]:/;
+// the cast-check clashes the user did not defer to the names task (deferred-names.json `castCandidates`, by unit and quote)
+function undeferred(list, def) {
+  const key = (c) => c.unit + "\u0000" + String(c.quote || "").trim(), d = new Set(((def && def.castCandidates) || []).map(key));
+  return list.filter((c) => !d.has(key(c)));
+}
+// the headwords `ledger add` gave a unit after its core was merged that its vocabulary lacks: one addition each
+function ledgerAdditions(u, Lg) {
+  const id = u.id, have = new Set((u.vocab || []).map((v) => norm(String(v[0])))), out = [];
+  ((Lg && Lg.units[id] && Lg.units[id].fields) || []).forEach((fl) => fl.words.filter((w) => w.src === "added" && !have.has(norm(w.it))).forEach((w) => {
+    out.push({ key: "required:" + w.it, from: "ledger add" + (w.why ? " (" + w.why + ")" : ""), kind: "add", severity: "must", cheap: true, finding: [{ kind: "decision", problem: "`" + w.it + "` (" + w.en + ") is a headword of " + id + " (" + (w.why || "ledger add") + "): write its vocabulary entry with one example of the unit's known words, in the field `" + fl.name + "`" }], targets: [], add: { list: "vocab", headword: w.it, en: w.en, field: fl.name, count: 1 } }); }));
+  return out;
+}
 const PASSIM = /passim|\bto a1-|all spellings|spare names/i;
 // a level finding's `where` names units one by one ("a1-11 writing, a1-12 drills[1]") or as a range ("a1-17 to a1-19 drills")
 function namesUnit(w, id) {
@@ -311,7 +351,10 @@ function buildStep(units) {
   const castF = path.join(S.specs, "cast.json");
   if (exists(castF)) { const raw = readJ(castF), added = raw.identities ? CAST.adoptNew(S.staged, raw) : []; if (added.length) { E.write(castF, raw); NOTE("cast identities: added " + added.join(", ") + " (first use)"); } }
   const castSheet = exists(castF) ? CAST.loadCast(castF) : null, IDS = (castSheet && castSheet.identities && castSheet.identities.names) || {};
-  const T = S.targets, RP = I.requiredPhrases(S), cast = castSheet ? CAST.castCheck(S.staged, castSheet) : [];
+  // the cast-check clashes the user deferred to the names task (fix/deferred-names.json `castCandidates`, by unit and
+  // quoted sentence) are no work of the fix rounds; the gates still refuse new ones
+  const defF = S.P("fix", "deferred-names.json");
+  const T = S.targets, RP = I.requiredPhrases(S), cast = castSheet ? undeferred(CAST.castCheck(S.staged, castSheet), exists(defF) ? readJ(defF) : null) : [];
   const validator = I.validateStaged(S, S.staged), validatorAll = rawValidator(S.staged);
   const RS = restores(S), stats = {}, reopened = {};
   for (const id of units) {
@@ -348,11 +391,13 @@ function buildStep(units) {
         const suggestion = isS(f.fix) && !/^(rewrite|either|drop|add|move|replace|keep|split|mark|use|cut)\b/i.test(f.fix.trim()) && /[a-zàèéìòù]{3,}.*[.?!]/.test(f.fix) ? f.fix : null;
         const finding = { kind: f.kind, problem: f.problem, quote: f.quote, where: f.where, fix: f.fix, from: key };
         // a check of an earlier fix that names its item: the finding goes back to that item (reopened by the rules below)
-        const owner = f.item && beforeById.get(f.item);
+        // the third check of the fixes (fixcheck7-9, owner 2026-12-11): every finding is an item of its own, with the owner's
+        // ruling by its key (`about` names the item it checks; an addition such as a point is never reopened by a quote)
+        const owner0 = f.item && beforeById.get(f.item), owner = owner0 && !OWN_ITEM_CHECKS.test(key) ? owner0 : null;
         if (owner && !cl) { attach.push({ owner, finding, paths, anchors, key, sev, cheap, rulings: rulingsFor(id, f) }); continue; }
         const it = { key: "read:" + key, from: "level read (" + key + ")", kind: paths.length ? "replace" : exList !== null ? "add" : "review", severity: sev, cheap: cheap || exList !== null,
           finding: [finding], targets: paths.map((p) => target(p, anchors.get(p))) };
-        if (owner) it.about = owner.id;
+        if (owner0) it.about = owner0.id;
         if (exList !== null && !paths.length) { it.add = { list: "grammar[" + exList + "].examples", count: 2, what: "examples the finding asks for" }; exLists.slice(1).forEach((g) => add(Object.assign(clone(it), { key: it.key + ":s" + g, add: { list: "grammar[" + g + "].examples", count: 2, what: "examples the finding asks for" } }))); }
         if (suggestion) it.suggestion = suggestion;
         rulingsFor(id, f).forEach((r) => it.finding.push({ kind: "decision", problem: r.why }));
@@ -565,17 +610,26 @@ function groupItems(u, items) {
 // (`examwriting:0` ...; the key the exam merge took for that slot); a decision closes what it names; an item is done when
 // its quoted text is gone from the exam. Decision (m): writing task 1 and the other three repeated tasks and the phone
 // number used twice are replaced; the examiner's questions stay in tu.
+// the owner's rulings on the exam findings of the third check (fixcheck9; README section 7, ruling b), by finding key: the
+// ruling goes with the finding to the writer; `paths` names the pieces when the finding's `where` does not
+const EXAM_RULINGS = {
+  "fixcheck9:exam:0": { ruling: "owner, 2026-12-11 (ruling b): the model drops the reflexive passato prossimo (not taught at A1): `È stata una bella serata.` in place of `Mi sono divertita tanto.`" },
+  "fixcheck9:exam:1": { ruling: "owner, 2026-12-11 (ruling b): writing[2] becomes a task no unit sets: a note to a neighbour while you are away (what to do, when you are back, thanks); its model is near none of the units' sentences" },
+  "fixcheck9:exam:2": { paths: ["exam.questions[0]", "exam.questions[1]", "exam.questions[3]", "exam.questions[9]"], ruling: "owner, 2026-12-11 (ruling b): the model answers of the examiner's questions are one consistent candidate who is not a person of the cast's stories or of the identity table, e.g. Marie, French, from Parigi, a nurse (infermiera), who speaks French and English; every answer agrees with the others" },
+  "fixcheck9:exam:3": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-10: `Il Natale è la mia festa preferita.`), nor follow one" },
+  "fixcheck9:exam:4": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-02: `Il Portogallo è piccolo, ma molto bello.`): another country or another opening" },
+};
 function examBuild(parts) {
   const ex = S.staged.exam, keys = I.examKeys(S), f = S.P("fix", "exam.work.json"), before = exists(f) ? readJ(f) : { items: [] }, was = new Map(before.items.map((x) => [x.key, x]));
   const PART = { writing: "examwriting", forms: "examform", speaking: "examspeaking", questions: "examq" }, items = [], js = (v) => xnorm(JSON.stringify(v));
   for (const [pn, j] of parts) [].concat(((j.units || {}).exam || []).map((x, k) => [pn + ":exam:" + k, x]), (j.level || []).map((x, k) => [pn + ":level:" + k, x]).filter(([, x]) => /\bexam\./.test(String(x.where)))).forEach(([key, x]) => {
-    const dec = decisionFor("exam", x, true), refs = [...String(x.where).matchAll(/exam\.(writing|forms|speaking|questions)\[(\d+)\]/g)];
+    const rul = EXAM_RULINGS[key], dec = decisionFor("exam", x, true), refs = [...String(rul && rul.paths ? rul.paths.join(" ") : x.where).matchAll(/exam\.(writing|forms|speaking|questions)\[(\d+)\]/g)];
     const frags = quoteFrags(x), there = frags.filter((q) => js(ex).includes(xnorm(q).replace(/"/g, '\\"')));
     refs.forEach((m, n) => {
       const part = m[1], i = Number(m[2]), piece = (keys[part] || [])[i] || PART[part] + ":" + i, k = key + (refs.length > 1 ? ":" + n : "");
       // decision (m) asks for every one of these: a note is a "should" here
       const old = (ex[part] || [])[i], o = was.get(k), sev = x.severity === "note" ? "should" : x.severity || "should", first = o && o.first !== undefined ? o.first : old;
-      const it = { id: o ? o.id : "exam.w" + pad(items.length + 1), key: k, piece, path: "exam." + part + "[" + i + "]", severity: sev, finding: [Object.assign({ from: key }, x)], first, old, status: "open", history: (o && o.history) || [] };
+      const it = { id: o ? o.id : "exam.w" + pad(items.length + 1), key: k, piece, path: "exam." + part + "[" + i + "]", severity: sev, finding: [Object.assign({ from: key }, x)].concat(rul ? [{ kind: "decision", problem: rul.ruling }] : []), first, old, status: "open", history: (o && o.history) || [] };
       // done: the piece is no longer the one the finding saw, and (when the quote is about this piece) its quoted text is gone
       const own = refs.length === 1 || n === 0;
       if (dec) { it.status = "closed"; it.closed = dec.why; }
@@ -622,6 +676,9 @@ function decisionItems(u) {
   }
   // owner, 2026-12-11: `cuocere` is a headword of a1-14 (ledger add, required words); the recipe (a1-14.w21) uses it
   if (id === "a1-14" && !(u.vocab || []).some((v) => /^cuocere$/i.test(String(v[0]).trim()))) out.push({ key: "decision:cuocere:vocab", from: "owner ruling (2026-12-11)", kind: "add", severity: "must", cheap: true, finding: [{ kind: "decision", problem: "owner, 2026-12-11: `cuocere` (to cook food in a pan or pot) is a headword of a1-14: write its vocabulary entry with one example (an ingredient cooked in the pan or pot), in the field `supermarket and cooking`" }], targets: [], add: { list: "vocab", headword: "cuocere", en: "to cook (food in a pan or pot)", field: "supermarket and cooking", count: 1 } });
+  // a headword the ledger added to a unit's field after its core was merged (`ledger add`: il centesimo in a1-03, parity, owner
+  // 2026-12-11 ruling g): its vocabulary entry is an addition, with one example
+  ledgerAdditions(u, exists(S.P("ledger.json")) ? readJ(S.P("ledger.json")) : null).forEach((y) => { if (!out.some((z) => z.add && norm(z.add.headword) === norm(y.add.headword))) out.push(y); });
   // owner, 2026-12-11 (ruling a): the present of aprire is taught in a1-09 s1 (its table takes it: the coverage item), with one
   // body sentence naming it
   if (id === "a1-09") body(0, "decision:a:body", "owner, 2026-12-11 (ruling a): the present of **aprire** (to open) is taught in this section (its table takes a column or rows for it): one body sentence names aprire and says it is a regular -ire verb (**apro, apri, apre**), not a reflexive one", "must");
@@ -830,7 +887,26 @@ function coverageItems(u) {
     if (n.kind === "tf") par("need:tf:" + n.text, n.name + ": " + n.have + " true-or-false statements that count, want " + n.want + (n.needTrue || n.needFalse ? " (" + (n.needTrue ? n.needTrue + " more true" : "") + (n.needTrue && n.needFalse ? ", " : "") + (n.needFalse ? n.needFalse + " more false" : "") + ")" : ""), { list: pathOfKey(n.text) + ".tf", count: Math.max(1, (n.needTrue || 0) + (n.needFalse || 0)) || n.want - n.have, needTrue: n.needTrue, needFalse: n.needFalse });
     if (n.kind === "order") { const k = (n.texts && n.texts[0]) || "dialogue"; par("need:order", n.have + " order runs, want " + n.want, { list: pathOfKey(k) + ".order", count: n.want - n.have }); }
   });
+  const mx = ((S.targets.perUnit || {}).drills || {}).max || 84, safe = safeDrills(u, (v) => gapCount(v, S.T(id), T, COV.pointsLedger(S.P("points.json"))));
+  capItem(u, mx, safe).forEach((x) => out.push(x));
+  // at the cap, a drill a point (or a section) still needs takes the place of a drill no point or section needs
+  if ((u.drills || []).length >= mx) out.forEach((x) => { if (x.kind !== "add" || !x.add || x.add.list !== "drills" || !safe.length) return;
+    x.kind = "replace"; x.atCap = true; x.targets = safe.map((i) => ({ path: "drills[" + i + "]", kind: "drill", old: u.drills[i] }));
+    x.finding = x.finding.concat([{ kind: "cap", problem: "the unit is at the drill cap (" + mx + "): replace " + Math.min(x.add.count || 1, safe.length) + " of the drills listed here (each on no grammar point, in a section with drills to spare: a near copy if there is one) with the drill(s) this item asks for, in place (action \"replace\", same path, \"g\" of the section asked)" }]); });
   return out;
+}
+// how many gaps coverage lists for a unit (points and practice targets): a drill is safe to drop when its loss adds none
+function gapCount(u, t, T, ledger) { return COV.pointGaps(u, T, ledger).reduce((n, g) => n + (g.want - g.have) + g.parts.length, 0) + (t ? COV.practiceNeeds(u, t, T).filter((n) => !n.soft).reduce((n, x) => n + Math.max(1, (x.want || 0) - (x.have || 0)), 0) : 0); }
+function safeDrills(u, gaps) { const base = gaps(u); return (u.drills || []).map((d, i) => i).filter((i) => gaps(Object.assign({}, u, { drills: u.drills.filter((x, j) => j !== i) })) <= base); }
+// the drill cap (owner, 2026-12-11, ruling k: it stays 84): a unit over it drops drills, chosen among its near-duplicates
+// (each drill whose completed sentence is a near copy of another drill of the unit; all drills when there are none)
+function capItem(u, max, safe) {
+  const mx = max || 84, ds = u.drills || [], over = ds.length - mx; if (over <= 0) return [];
+  const ok = safe || ds.map((d, i) => i), s = ds.map((d) => L.fill(d.q, d.a)), near = ok.filter((i) => s.some((t, j) => j !== i && L.nearCopy(s[i], t)));
+  const pick = near.length >= over ? near : ok;
+  return [{ key: "cap:drills", from: "coverage (the drill cap)", kind: "replace", severity: "must", cheap: true,
+    finding: [{ kind: "cap", problem: "the unit has " + ds.length + " drills and the cap is " + mx + ": drop " + over + " of the drills listed here, each on no grammar point and in a section with drills to spare (a near copy of another drill where there is one) (action \"drop\", never replace)" }],
+    targets: pick.map((i) => ({ path: "drills[" + i + "]", kind: "drill", old: ds[i] })) }];
 }
 // after a merge: the worklist follows coverage (a gap still there is open with its count, a gap gone closes its item)
 function syncCoverage(W, u) {
@@ -838,7 +914,7 @@ function syncCoverage(W, u) {
   now.forEach((x) => { const o = W.items.find((y) => y.key === x.key);
     if (!o) { W.items.push(Object.assign({ id: nextId(W), status: "open", history: [{ round: "merge", result: "coverage lists it after the merge" }] }, x)); return; }
     o.add = x.add; o.finding = x.finding; if (o.status !== "open" && o.status !== "accepted") { o.status = "open"; o.history = (o.history || []).concat([{ round: "merge", result: "coverage still lists it: " + x.finding[0].problem }]); } });
-  W.items.filter((y) => /^(need|point|phrase|present|parityform):/.test(y.key) && !keys.has(y.key) && y.status === "open").forEach((y) => { y.status = "done"; y.history = (y.history || []).concat([{ round: "merge", result: "coverage no longer lists it" }]); });
+  W.items.filter((y) => /^(need|point|phrase|present|parityform|cap):/.test(y.key) && !keys.has(y.key) && y.status === "open").forEach((y) => { y.status = "done"; y.history = (y.history || []).concat([{ round: "merge", result: "coverage no longer lists it" }]); });
 }
 // validate.js's problems as it prints them (also the counts that validateStaged leaves to coverage)
 function rawValidator(mod) {
@@ -926,7 +1002,7 @@ function quotePieces(u, it) {
 // the drills of a section (or those on a point) as they stand, so that a new or replaced drill is no near copy of them
 function sectionDrills(u, g, skip, point) {
   const P = point ? ((S.targets.points || {}).list || []).find((x) => x.id === point) : null;
-  const ds = (u.drills || []).map((d, j) => ["drills[" + j + "]", d]).filter(([p, d]) => p !== skip && d && (d.g === g || (P && COV.onPoint(d, P))));
+  const ds = (u.drills || []).map((d, j) => ["drills[" + j + "]", d]).filter(([p, d]) => p !== skip && d && (d.g === g || (P && COV.onPoint(d, P, null, { nouns: COV.nounsOf(u) }))));
   if (!ds.length) return "";
   return "\nThe drills of this section" + (P ? " and of the point" : "") + " now (a new drill must not be one of these with a word changed, nor share their options and answer): \n\n" + E.fence(ds.map(([p, d]) => p + ": " + fillD(d) + "  [" + (d.options || []).join(" / ") + "]").join("\n"), "text") + "\n";
 }
@@ -1212,7 +1288,7 @@ function importStep(id) {
     // options that differ only by a capital letter: kept as a choice only (typed answers are compared without case)
     gated.forEach((g) => { const d = g.gatedItem; if (g.kind === "drill" && d && (d.caseOptions || caseOnly(d))) { delete d.caseOptions; delete d.base; delete d.also; d.typed = false; } });
     // a drill on a named point must be on it; a kept drill keeps no `why`
-    gated.forEach((g) => { if (g.kind === "drill" && g.point && !g.refused && !COV.onPoint(g.gatedItem || g.new, g.point)) g.refused = ["not on the point \"" + g.point.label + "\" (its rule: " + JSON.stringify(Object.assign({}, g.point, { id: undefined, unit: undefined, label: undefined })) + ")"]; });
+    gated.forEach((g) => { if (g.kind === "drill" && g.point && !g.refused && !COV.onPoint(g.gatedItem || g.new, g.point, null, { nouns: COV.nounsOf(u0) })) g.refused = ["not on the point \"" + g.point.label + "\" (its rule: " + JSON.stringify(Object.assign({}, g.point, { id: undefined, unit: undefined, label: undefined })) + ")"]; });
   }
   // decision (c): a restored piece wins over the new pieces of its unit it clashes with; those go on the list to replace
   gated.filter((g) => g.kept && g.refused).forEach((g) => {
@@ -1743,11 +1819,18 @@ function sweepOf(mod, readDir, workDir, items) {
       // a finding whose quoted texts two readers found no longer a fault (the writer's `resolved`) is closed by that
       const rv = cands.map(prim).find((y) => y && y.resolved && here.length && here.every(([q]) => resolvedHolds(u, y, q, all)));
       const res = rv ? "resolved (" + rv.id + ", round " + rv.resolved.round + "): " + rv.resolved.why : null;
-      const dec = closedBy(u.id, f, level) || res;
+      // a finding whose remaining quoted piece the writer kept (a keep-only round after the merge that found it still there)
+      const kp = cands.map(prim).find((y) => y && y.status === "done" && keptAfterMerge(y)), kept = kp ? "kept by the writer (" + kp.id + ")" : null;
+      const dec = closedBy(u.id, f, level) || res || kept;
       out.push({ unit: u.id, key, severity: f.severity || "should", kind: f.kind, quoted: frags.length > 0, present, where: here.map(([q, ps]) => ({ quote: q, at: ps })), item: item ? { id: item.id, status: item.status } : null, closed: dec || (item && item.status === "closed" ? item.closed : null) });
     }
   }
   return out;
+}
+// an item done by a keep-only round that came after a merge left its quoted text in place ("merged, but not done")
+function keptAfterMerge(y) {
+  const hs = y.history || [], m = hs.map((h) => /merged, but not done/.test(h.result || "")).lastIndexOf(true);
+  return m >= 0 && hs.slice(m + 1).some((h) => /^kept by the writer/.test(h.result || ""));
 }
 // a finding still quoted that no live item answers for (open, accepted, decide) and no decision closes
 const unanswered = (x) => x.present && !x.closed && !(x.item && ["open", "accepted", "decide", "grouped"].includes(x.item.status));
@@ -1809,4 +1892,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
 };
 module.exports.sweepOf = sweepOf;
 module.exports.unanswered = unanswered;
-module.exports._internals = { wc, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

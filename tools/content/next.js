@@ -1662,12 +1662,18 @@ function hintNext(en) {
   return null;
 }
 const HINT_RULE = "The English must decide tu / Lei / voi: add (informal), (formal) or (plural) where it reads naturally: after \"you\" (\"Are you (plural) ready?\"), at the end (\"Where do you live? (formal)\"), or on an imperative with no \"you\" (\"Come in (plural).\", \"Sit down, please. (formal)\"); each tag at most once, never (formal) with (informal).";
+// a run of words that one of the unit's grammar points matches (its `match`): drills on that point repeat it by design,
+// so the overuse rule leaves it alone ("da quanto tempo" in the six drills of "Da quanto (tempo)?")
+function pointRun(S, id) {
+  const res = COV.pointsOf(S.targets || {}).filter((p) => p.unit === id && isS(p.match)).map((p) => new RegExp(p.match, "i"));
+  return (words) => res.some((re) => re.test(words));
+}
 // the drill gate of this pipeline: lib.js gate with this level's known words, the near-copy rule and the tag rule above
 function drillGate(S, id, drills, R, others, u0) {
   const u = u0 || stagedUnit(S, id), Lg = ledgerOf(S), lex = lexFor(S, Lg, id, { whole: true });
   const old = asOld(u), level = { level: S.Lv, units: (S.staged.units || []).map(asOld) }, nextU = S.staged.units[S.staged.units.findIndex((y) => y.id === id) + 1];
   return L.gate({ unit: id, drills: drills.map((d) => { const y = Object.assign({}, d); delete y.base; delete y.also; delete y.kept; delete y.about; return y; }) },
-    { unit: old, level, course: Object.assign({}, S.old, { [S.lv]: level }), others, next: nextU ? asOld(nextU) : null, lexicon: lex, near: drillCopy, hint: hintNext, nearPool: (x) => L.nearSources(x).filter(([, w]) => !/ table$/.test(w)) }, R);
+    { unit: old, level, course: Object.assign({}, S.old, { [S.lv]: level }), others, next: nextU ? asOld(nextU) : null, lexicon: lex, near: drillCopy, hint: hintNext, nearPool: (x) => L.nearSources(x).filter(([, w]) => !/ table$/.test(w)), freeRun: pointRun(S, id) }, R);
 }
 // the drills of other rounds of this unit: completed sentence -> id
 function otherDrills(S, id, R) { const m = new Map(); E.listFiles(S.P("practice"), new RegExp("^" + id + "\\.r\\d+\\.json$")).filter((y) => y !== id + ".r" + R + ".json").forEach((y) => readJ(S.P("practice", y)).forEach((i) => { if (i.kind === "drill") m.set(norm(L.fill(i.item.q, i.item.a)), i.id); })); return m; }
@@ -1899,7 +1905,7 @@ function solveViews(S, u, items) {
     if (["tf", "question", "order", "form"].indexOf(x.kind) >= 0 && !X[x.text]) stop(x.id + " (" + x.kind + ") points at text " + JSON.stringify(x.text) + ", which unit " + (u.id || "") + " does not have");
     // a drill on a grammar point of the parity floor (named by the fix round, or matching a point's rule): the solvers say
     // whether its gap tests the point (a drill added for the point is kept only when both say yes)
-    if (x.kind === "drill") { const pt = x.point || (COV.pointsOf(S.targets || {}).filter((p) => p.unit === u.id && COV.onPoint(x.item, p))[0]); views.push(Object.assign({ view: "drill", ref: x.id, item: x.item }, pt ? { point: { id: pt.id, label: pt.label }, pointNeeded: !!x.point } : {})); if (x.item.base) views.push({ view: "open", ref: x.id, item: x.item }); }
+    if (x.kind === "drill") { const pt = x.point || (COV.pointsOf(S.targets || {}).filter((p) => p.unit === u.id && COV.onPoint(x.item, p, null, { nouns: COV.nounsOf(u) }))[0]); views.push(Object.assign({ view: "drill", ref: x.id, item: x.item }, pt ? { point: { id: pt.id, label: pt.label }, pointNeeded: !!x.point } : {})); if (x.item.base) views.push({ view: "open", ref: x.id, item: x.item }); }
     else if (x.kind === "tf") views.push({ view: "tf", ref: x.id, item: x.item, text: x.text, tx: X[x.text] });
     else if (x.kind === "question") views.push({ view: "question", ref: x.id, item: x.item, text: x.text, tx: X[x.text] });
     else if (x.kind === "order") views.push({ view: "order", ref: x.id, item: x.item, text: x.text, tx: X[x.text] });
@@ -2330,7 +2336,8 @@ function examStep(S, sub) {
   } else if (sub === "import") {
     const f = S.P("raw", "exam", "writer.r" + R + ".json"), x = readJ(f, "the exam writer's answer");
     if (!x || typeof x !== "object" || Object.keys(x).some((k) => ["writing", "forms", "speaking", "questions", "replace"].indexOf(k) < 0)) stop(E.rel(f) + ": want { writing, forms, speaking, questions } or { replace }");
-    const lex = lexFor(S, Lg, last, { whole: true }), said = saidBefore(S, null), pieces = {}, dropped = [], unknown = [];
+    // the level's words, and the exam's own allow list (allow/exam.json: words the owner's rulings put in the exam's text)
+    const lex0 = lexFor(S, Lg, last, { whole: true }), exAllow = allowOf(S, "exam"), lex = Object.assign({}, lex0, { isKnown: (w) => exAllow.has(w) || lex0.isKnown(w) }), said = saidBefore(S, null), pieces = {}, dropped = [], unknown = [];
     const check = (key, ok, sentences, titles, said0) => {
       const no = (why) => { dropped.push({ piece: key, why }); return false; };
       if (!ok) return no("not the shape (validate.js checkExam)");
@@ -2453,4 +2460,4 @@ module.exports = function next(env) {
 module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

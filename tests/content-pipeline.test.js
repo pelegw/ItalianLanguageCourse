@@ -903,6 +903,62 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   ok(cw("a1-08").includes("mese") && !cw("a1-08").includes("cuocere") && !cw("a1-08").includes("zzz") && cw("a1-03").includes("bar") && !cw("a1-07").includes("bar") && cw("a1-12").includes("semaforo"), "the owner's chunks are known words of their unit only: " + JSON.stringify([cw("a1-08"), cw("a1-03"), cw("a1-12")]));
   fs.rmSync(cdir, { recursive: true, force: true }); }
 
+/* ---------------------------------------------------------------- tool changes of the fifth fix pass (2026-12-11) */
+{ const COV = require(path.join(REPO, "tools/coverage.js")), FX = require(path.join(REPO, "tools/content/fix.js"))._internals, C = require(path.join(REPO, "tools/content/cast.js"));
+  // a run of words a grammar point matches is never "overused": six drills on "Da quanto (tempo)?" all say "da quanto tempo"
+  { const pr = N._internals.pointRun({ targets: { points: { list: [{ id: "a1-16.p9", unit: "a1-16", section: 2, label: "Da quanto", min: 6, match: "\\bda quanto\\b", answer: "^da$" }] } } }, "a1-16");
+    ok(pr("da quanto tempo") && !pr("quanto tempo aspetti") && !N._internals.pointRun({ targets: { points: { list: [] } } }, "a1-16")("da quanto tempo"), "pointRun: the unit's point matches decide");
+    const src = fs.readFileSync(path.join(REPO, "tools/content/lib.js"), "utf8");
+    ok(/\(props\.get\(k\) \|\| 0\) >= PROPS && !\(ctx\.freeRun && ctx\.freeRun\(tg\.get\(k\)\)\)/.test(src), "the gate's overuse rule leaves ctx.freeRun runs alone"); }
+  // a point names its alternatives (words, or { name, answer }); "un" is not "un'"
+  ok(COV.answeredWith({ a: "un" }, "un") && !COV.answeredWith({ a: "un'" }, "un") && COV.answeredWith({ a: "un'" }, "un'") && !COV.answeredWith({ a: "uno" }, "un"), "an alternative is the answer's word: un is not un' or uno");
+  const Pu = { id: "a1-03.p9", unit: "a1-03", section: 2, label: "un, uno, una, un'", min: 4, answer: "^(un|uno|una|un')$", otherOption: "^(un|uno|una|un')$", alternatives: ["un", "uno", "una", "un'"] };
+  ok(JSON.stringify(COV.alternativesOf(Pu)) === JSON.stringify(["un", "uno", "una", "un'"]), "a point's own alternatives win over its label");
+  const dU = (a) => ({ g: 1, q: "Vorrei ___ cosa.", a, options: ["un", "uno", "una", "un'"].filter((x) => x !== a).slice(0, 2).concat([a]), en: "x" });
+  const gU = COV.pointGaps({ id: "a1-03", drills: ["un", "un", "una", "una", "un'", "un'", "uno"].map(dU) }, { points: { list: [Pu] } }, {});
+  ok(gU.length === 1 && gU[0].parts.join() === "uno (1 of 2)", "each alternative the answer of two drills: " + JSON.stringify(gU));
+  const Pl = { id: "a1-15.p9", unit: "a1-15", section: 3, label: "lo, la", min: 2, flags: "u", answer: "^(lo|la|Lo)$|(ar|er|ir)(lo|la)$", otherOption: "^(lo|la|Lo|La)$|(ar|er|ir)(lo|la)$", alternatives: [{ name: "lo", answer: "^[Ll]o$|(ar|er|ir)lo$" }, { name: "la", answer: "^la$|(ar|er|ir)la$" }] };
+  const gL = COV.pointGaps({ id: "a1-15", drills: [{ q: "Posso ___?", a: "provarlo", options: ["provarlo", "provarla"], en: "x" }, { q: "Il libro? ___ prendo.", a: "Lo", options: ["Lo", "La"], en: "x" }, { q: "La gonna? ___ prendo.", a: "La", options: ["Lo", "La"], en: "x" }] }, { points: { list: [Pl] } }, {});
+  ok(gL.length === 1 && gL[0].parts.join() === "la (0 of 2)" && gL[0].have === 2 && !gL[0].parts.some((x) => /^lo/.test(x)), "an alternative given as a pattern counts provarlo as lo; a case-sensitive point leaves out La: " + JSON.stringify(gL));
+  // `next`: the gap is the preposition right before the means of transport; `nextNotNoun`: the adverb, not the adjective
+  const Pt = { match: "\\b(in|con) (treno|metro)\\b", answer: "^(in|con)$", next: "^((il|la) ?)?(treno|metro)\\b" };
+  ok(COV.onPoint({ q: "Vado ___ treno.", a: "in", options: ["in", "a"] }, Pt) && !COV.onPoint({ q: "Vado ___ Roma in treno.", a: "a", options: ["in", "a"] }, Pt), "next: only the gap before the means of transport");
+  const Pm = { answer: "^(molto|poco)$", otherOption: "^(molt|poc)[aieo]$", nextNotNoun: true }, nouns = COV.nounsOf({ vocab: [["il sale", "salt"], ["la mela", "apple"], ["buono", "good"]] });
+  ok(COV.onPoint({ q: "Sono ___ buoni.", a: "molto", options: ["molto", "molti"] }, Pm, null, { nouns }) && !COV.onPoint({ q: "Metto ___ sale.", a: "poco", options: ["poco", "poca"] }, Pm, null, { nouns }) && !COV.onPoint({ q: "Ho ___ mele.", a: "poco", options: ["poco", "poche"] }, Pm, null, { nouns }), "nextNotNoun: molto buoni counts, poco sale and a plural noun do not");
+  // the cast check: a spare name's workplace goes with the job of its identity
+  const castW = C.withSpare({ people: { Sara: { sex: "f", job: ["infermiera"], work: ["ospedale"] } }, free: [], cities: [], citiesEn: {}, countries: [], identities: { names: { Chiara: { sex: "f", job: ["modella", "modello"] }, Laura: { sex: "f", job: ["giornalista"] }, Carla: { sex: "f", job: ["dentista"] } } } });
+  const cw = (q) => C.castCheck({ units: [{ id: "a1-16", drills: [{ q, a: "x", options: ["x"], en: "" }] }] }, castW).map((c) => c.person + " " + c.rule);
+  ok(/Chiara b: workplace/.test(cw("Chiara lavora in questo bar ___ maggio.").join()) && /Laura b: workplace/.test(cw("Laura comincia a lavorare in ospedale ___ 2027.").join()) && !cw("Carla lavora in un ospedale ___ Bologna.").length && !cw("Sara lavora in ospedale ___ Bologna.").length,
+    "a spare name working in a place that is another job is a clash (lavora in questo bar, lavorare in ospedale); a dentist in a hospital and a cast nurse are not");
+  { const castG = C.withSpare({ people: {}, free: [], cities: ["Napoli", "Roma"], citiesEn: {}, countries: [], identities: { names: { Paola: { sex: "f", lives: ["Napoli"] } } } });
+    const cg = (q) => C.castCheck({ units: [{ id: "a1-13", drills: [{ q, a: "x", options: ["x"], en: "" }] }] }, castG).map((c) => c.person + " " + c.rule);
+    ok(!cg("Paola torna a Napoli ___ il pullman.").length && /Paola a: travels/.test(cg("Paola va a Napoli ___ il pullman.").join()), "tornare a the home city is going home, not a clash; andare there still is: " + cg("Paola va a Napoli ___ il pullman.")); }
+  ok(FX.keptAfterMerge({ history: [{ round: 11, result: "accepted" }, { round: "merge", result: "merged, but not done: what the finding names is still there" }, { round: 12, result: "kept by the writer: fine alone" }] })
+    && !FX.keptAfterMerge({ history: [{ round: 11, result: "kept by the writer: x" }, { round: "merge", result: "merged, but not done: x" }] }) && !FX.keptAfterMerge({ history: [{ round: 3, result: "kept by the writer: x" }] }),
+    "a keep-only round after a merge that left the quote in place closes the finding in the sweep");
+  { const dd = (q, a) => ({ q, a, options: [a, "x"], en: "" }), cu = { id: "a1-15", drills: [dd("Quanto costano questi ___?", "stivali"), dd("Quanto costano questi ___?", "pantaloni"), dd("Marco ___ a Roma.", "abita")] };
+    const ci = FX.capItem(cu, 2);
+    ok(ci.length === 1 && ci[0].key === "cap:drills" && ci[0].targets.map((t) => t.path).join() === "drills[0],drills[1]" && /drop 1 /.test(ci[0].finding[0].problem) && !FX.capItem(cu, 3).length,
+      "a unit over the drill cap gets one item: drop, chosen among its near-duplicate drills: " + JSON.stringify(ci.map((x) => x.targets.map((t) => t.path)))); }
+  { const su = { drills: [{ a: "questi" }, { a: "questi" }, { a: "abita" }] }, gaps = (v) => Math.max(0, 2 - v.drills.filter((d) => d.a === "questi").length);
+    ok(FX.safeDrills(su, gaps).join() === "2" && FX.capItem({ drills: su.drills.map((d) => ({ q: "___", a: d.a, options: [d.a] })) }, 2, [2])[0].targets.map((t) => t.path).join() === "drills[2]",
+      "only a drill whose loss opens no gap is offered for dropping or replacing at the cap"); }
+  ok(/exAllow = allowOf\(S, "exam"\)/.test(fs.readFileSync(path.join(REPO, "tools/content/next.js"), "utf8")) && typeof N._internals.allowOf === "function", "the exam import takes the exam's own allow list (allow/exam.json)");
+  ok(FX.undeferred([{ unit: "a1-16", quote: "Chiara lavora in banca." }, { unit: "a1-17", quote: "Laura è qui." }], { castCandidates: [{ unit: "a1-16", path: "drills[3]", quote: "Chiara lavora in banca." }] }).length === 1, "deferred clashes are found by unit and quote, wherever the piece moved");
+  // a headword `ledger add` gave a merged unit is an addition; one the vocabulary has is not
+  const Lg = { units: { "a1-03": { fields: [{ name: "money and paying", words: [{ it: "il conto", en: "bill", src: "kept" }, { it: "il centesimo", en: "cent", src: "added", why: "parity" }, { it: "il totale", en: "total", src: "added" }] }] } } };
+  const la = FX.ledgerAdditions({ id: "a1-03", vocab: [["il totale", "total"]] }, Lg);
+  ok(la.length === 1 && la[0].key === "required:il centesimo" && la[0].add.field === "money and paying" && la[0].add.list === "vocab", "a headword added to the ledger becomes a vocabulary addition: " + JSON.stringify(la));
+  // the third check's findings are items of their own, with the owner's rulings by key; the exam's rulings name pieces
+  ok(FX.OWN_ITEM_CHECKS.test("fixcheck8:a1-09:1") && !FX.OWN_ITEM_CHECKS.test("fixcheck6:a1-09:1"), "fixcheck7-9 findings are items of their own");
+  const yV = { key: "read:fixcheck7:a1-03:0", status: "open", finding: [{ problem: "p" }], targets: [{ path: "drills[59]", old: "x" }], history: [] }; FX.ownerRule("a1-03", yV, { grammar: [{}, {}, { body: "b" }], drills: [] });
+  const yN = { key: "read:fixcheck9:a1-16:0", status: "open", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-16", yN, {});
+  ok(yV.targets.map((t) => t.path).join() === "drills[59],grammar[2].body" && /voglio/.test(yV.finding.slice(-1)[0].problem) && yN.status === "closed" && /names task/.test(yN.closed), "the fifth pass's rulings: voglio's body sentence joins its item; the deferred names close");
+  const yW = { key: "read:fixcheck7:a1-03:0", status: "open", finding: [{ problem: "p" }], targets: [{ path: "drills[59]", old: "x" }], history: [], ownerPaths: true }; FX.ownerRule("a1-03", yW, { grammar: [{}, {}, { body: "b" }], drills: [] });
+  ok(yW.targets.some((t) => t.path === "grammar[2].body"), "a ruling's paths come back while no round has worked on the item");
+  ok(FX.EXAM_RULINGS["fixcheck9:exam:2"].paths.length === 4 && /neighbour/.test(FX.EXAM_RULINGS["fixcheck9:exam:1"].ruling), "the exam's rulings, with the pieces of the examiner's questions");
+}
+
 /* ---------------------------------------------------------------- isolation */
 refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");
 const rd = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "status", "--root", root, "--level", "a1", "--file", "content/next/a1.js", "--flow", path.join(REPO, "tests/out/dieci/x")], { encoding: "utf8" });

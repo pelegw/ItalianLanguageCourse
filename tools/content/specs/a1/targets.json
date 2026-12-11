@@ -1706,7 +1706,7 @@
    "title": "Un caffè, per favore",
    "part": 1,
    "qlang": null,
-   "headwords": 51,
+   "headwords": 52,
    "fields": [
     {
      "name": "drinks",
@@ -1759,7 +1759,7 @@
     },
     {
      "name": "money and paying",
-     "headwords": 18,
+     "headwords": 19,
      "kept": [
       "vorrei",
       "quanto costa?",
@@ -1779,7 +1779,8 @@
       "il prezzo",
       "il resto",
       "la carta di credito",
-      "il totale"
+      "il totale",
+      "il centesimo"
      ],
      "toChoose": 10
     }
@@ -6312,7 +6313,7 @@
   }
  ],
  "points": {
-  "note": "Parity floor (2026-12-10; rules made strict and points added 2026-12-11): each grammar point the parity audit found thin gets at least `min` drills in its unit that really exercise it: the form or contrast is the answer or among the options. A drill counts when it meets every criterion given: `match` (a regular expression, case-insensitive unless `flags` says otherwise, on the completed sentence), `answer` (on the drill's answer), `answerNot`, `anyOption` (the answer or another option), `otherOption` (another option), `near` (a word within `nearWords`, default 3, of the gap), `contrast` (the answer is one of the words and another option is another of them), `caseContrast`, `orderContrast`; and no blind solver said its gap does not test the point (points.json in the flow folder). `cover`: patterns each matched by the answer of at least one counted drill. tools/coverage.js counts them; a fix round asks for drills on a point with its section (1-based).",
+  "note": "Parity floor (2026-12-10; rules made strict and points added 2026-12-11): each grammar point the parity audit found thin gets at least `min` drills in its unit that really exercise it: the form or contrast is the answer or among the options. A drill counts when it meets every criterion given: `match` (a regular expression, case-insensitive unless `flags` says otherwise, on the completed sentence), `answer` (on the drill's answer), `answerNot`, `anyOption` (the answer or another option), `otherOption` (another option), `near` (a word within `nearWords`, default 3, of the gap), `contrast` (the answer is one of the words and another option is another of them), `caseContrast`, `orderContrast`; and no blind solver said its gap does not test the point (points.json in the flow folder). `cover`: patterns each matched by the answer of at least one counted drill. tools/coverage.js counts them; a fix round asks for drills on a point with its section (1-based). Added 2026-12-11 (third parity audit): `next` (a pattern on the text right after the gap), `nextNotNoun` (the word right after the gap is no noun of the unit's vocabulary: the adverb in `molto buoni`, not the adjective in `poco sale`), `alternatives` (the forms the point names, each the answer of at least two counted drills: words, or { name, answer } with a pattern on the answer).",
   "list": [
    {
     "id": "a1-02.p01",
@@ -6480,8 +6481,13 @@
     "section": 3,
     "label": "molto, poco as adverbs",
     "min": 6,
-    "answer": "^(molto|poco|tanto|troppo)$",
-    "otherOption": "^(molt|poc|tant|tropp)[aieo]$"
+    "answer": "^(molto|poco)$",
+    "otherOption": "^(molt|poc)[aieo]$|^poch[ie]$",
+    "nextNotNoun": true,
+    "alternatives": [
+     "molto",
+     "poco"
+    ]
    },
    {
     "id": "a1-15.p20",
@@ -6673,7 +6679,11 @@
     "section": 1,
     "label": "irregular and two-form imperatives (va'/vai, fa'/fai, da'/dai, sta'/stai, di', sii, abbi)",
     "min": 6,
-    "answer": "^(va'|vai|fa'|fai|da'|dai|sta'|stai|di'|sii|abbi|siate|abbiate)!?$"
+    "answer": "^(va'|vai|fa'|fai|da'|dai|sta'|stai|di'|sii|abbi|siate|abbiate)!?$",
+    "alternatives": [
+     "sii",
+     "abbi"
+    ]
    },
    {
     "id": "a1-12.p40",
@@ -6694,11 +6704,13 @@
     "label": "in / con + transport, and a piedi",
     "min": 6,
     "match": "\\b(in|con (il|la|l'|lo)|col) (treno|autobus|pullman|macchina|aereo|nave|metropolitana|metro|tram|bicicletta|bici|motorino|taxi)\\b|\\ba piedi\\b",
-    "anyOption": "^(in|con|con il|con la|a|a piedi|piedi)$",
     "cover": [
      "^in$",
-     "^(a|a piedi|piedi)$"
-    ]
+     "^con",
+     "^a$"
+    ],
+    "answer": "^(in|con|con il|con la|con l'|col|a)$",
+    "next": "^((il|la|lo|l') ?)?(treno|autobus|pullman|macchina|aereo|nave|metropolitana|metro|tram|bicicletta|bici|motorino|taxi|piedi)\\b"
    },
    {
     "id": "a1-15.p42",
@@ -6724,13 +6736,10 @@
     "id": "a1-16.p44",
     "unit": "a1-16",
     "section": 2,
-    "label": "Da quanto (tempo)? and da + time",
+    "label": "da + time (da maggio, da due anni)",
     "min": 6,
-    "match": "\\bda (quanto|un|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|venti|molto|poco|\\d+)\\b",
-    "anyOption": "^(da|da quanto|da quanto tempo|quanto|per|fa)$",
-    "cover": [
-     "quanto"
-    ]
+    "match": "\\bda (un|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|quindici|venti|trenta|molto|poco|ieri|stamattina|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|\\d+)\\b",
+    "answer": "^da$"
    },
    {
     "id": "a1-19.p45",
@@ -6763,6 +6772,140 @@
     "label": "scritto",
     "min": 3,
     "answer": "\\bscritt[oaie]$"
+   },
+   {
+    "id": "a1-16.p49",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "Da quanto (tempo)?",
+    "min": 6,
+    "match": "\\bda quanto\\b",
+    "answer": "^(da|quanto|da quanto|da quanto tempo)$"
+   },
+   {
+    "id": "a1-03.p50",
+    "unit": "a1-03",
+    "section": 2,
+    "label": "un, uno, una, un'",
+    "min": 8,
+    "answer": "^(un|uno|una|un')$",
+    "otherOption": "^(un|uno|una|un')$",
+    "alternatives": [
+     "un",
+     "uno",
+     "una",
+     "un'"
+    ]
+   },
+   {
+    "id": "a1-04.p51",
+    "unit": "a1-04",
+    "section": 3,
+    "label": "the definite article: il, lo, l', la, i, gli, le",
+    "min": 14,
+    "answer": "^(il|lo|l'|la|i|gli|le)$",
+    "otherOption": "^(il|lo|l'|la|i|gli|le)$",
+    "alternatives": [
+     "il",
+     "lo",
+     "l'",
+     "la",
+     "i",
+     "gli",
+     "le"
+    ]
+   },
+   {
+    "id": "a1-15.p52",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "lo, la, li, le as direct objects (lo prendo, posso provarla)",
+    "min": 8,
+    "flags": "u",
+    "answer": "^(lo|la|li|le|l'|Lo|Li|Le|L')$|(ar|er|ir)(lo|la|li|le)$",
+    "otherOption": "^(lo|la|li|le|l'|Lo|La|Li|Le|L'|mi|ti|ci|vi|gli)$|(ar|er|ir)(lo|la|li|le|La)$",
+    "alternatives": [
+     {
+      "name": "lo",
+      "answer": "^[Ll]o$|(ar|er|ir)lo$"
+     },
+     {
+      "name": "la",
+      "answer": "^la$|(ar|er|ir)la$"
+     },
+     {
+      "name": "li",
+      "answer": "^[Ll]i$|(ar|er|ir)li$"
+     },
+     {
+      "name": "le",
+      "answer": "^[Ll]e$|(ar|er|ir)le$"
+     }
+    ],
+    "note": "case-sensitive: a capital La is the formal pronoun (point a1-15.p23); a capital Lo, Li, Le at the start of a sentence counts"
+   },
+   {
+    "id": "a1-15.p53",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "mi, ti, ci, vi as direct objects",
+    "min": 8,
+    "flags": "u",
+    "answer": "^(mi|ti|ci|vi)$",
+    "otherOption": "^(mi|ti|ci|vi|lo|la|li|le|La|Le|gli|me|te)$",
+    "alternatives": [
+     "mi",
+     "ti",
+     "ci",
+     "vi"
+    ]
+   },
+   {
+    "id": "a1-15.p54",
+    "unit": "a1-15",
+    "section": 1,
+    "label": "quel, quello, quell', quella, quei, quegli, quelle",
+    "min": 14,
+    "answer": "^(quel|quello|quell'|quella|quei|quegli|quelle)$",
+    "otherOption": "^(quel|quello|quell'|quella|quei|quegli|quelle|questo|questa|questi|queste)$",
+    "alternatives": [
+     "quel",
+     "quello",
+     "quell'",
+     "quella",
+     "quei",
+     "quegli",
+     "quelle"
+    ]
+   },
+   {
+    "id": "a1-14.p55",
+    "unit": "a1-14",
+    "section": 3,
+    "label": "molta and poca (adjectives before a feminine noun)",
+    "min": 4,
+    "answer": "^(molta|poca)$",
+    "otherOption": "^(molt|poc)[oaie]$|^poch[ie]$",
+    "alternatives": [
+     "molta",
+     "poca"
+    ]
+   },
+   {
+    "id": "a1-09.p56",
+    "unit": "a1-09",
+    "section": 1,
+    "label": "the present of aprire (apro, apri, apre ...)",
+    "min": 2,
+    "answer": "^(apro|apri|apre|apriamo|aprite|aprono)$"
+   },
+   {
+    "id": "a1-13.p57",
+    "unit": "a1-13",
+    "section": 2,
+    "label": "the present of partire (parto, parti, parte ...)",
+    "min": 2,
+    "answer": "^(parto|parti|parte|partiamo|partite|partono)$"
    }
   ]
  }

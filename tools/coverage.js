@@ -128,10 +128,24 @@ const uniFlags = (f) => (/u/.test(f || "") ? f : (f || "") + "u");
 function uniRe(src, flags) { return new RegExp(uniSrc(src), uniFlags(flags)); }
 const pnormC = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").replace(/[.,!?;:"«»()[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
 const drillSig = (d) => pnormC(fillQ(d));
-function onPoint(d, p, ledger) {
+// the nouns of a unit's vocabulary (headwords with an article), each as a stem that its plural shares: for `nextNotNoun`
+const ARTICLE_HW = /^(il|lo|la|l'|i|gli|le)\s*(?=\p{L})/iu;
+function nounsOf(u) {
+  const out = new Set();
+  ((u && u.vocab) || []).forEach((v) => { const w = String((v || [])[0] || "").trim(); if (!ARTICLE_HW.test(w)) return; const n = pnormC(w.replace(ARTICLE_HW, "")); if (n && !n.includes(" ")) out.add(n.length >= 4 ? n.slice(0, -1) : n); });
+  return out;
+}
+const isNoun = (nouns, w) => { const x = pnormC(w); return !!x && (nouns.has(x) || (x.length >= 4 && nouns.has(x.slice(0, -1))) || (/(chi|ghi|che|ghe)$/.test(x) && nouns.has(x.slice(0, -2)))); };
+// ctx (optional): { nouns } of the unit (nounsOf), for `nextNotNoun`
+function onPoint(d, p, ledger, ctx) {
   if (!d || typeof d.q !== "string" || typeof d.a !== "string") return false;
   const fl = p.flags !== undefined ? p.flags : "iu", opts = (d.options || []).filter((o) => o !== d.a), re = (x) => uniRe(x, fl);
+  const after = String(d.q).split("___").slice(1).join("___").replace(/^\s+/, "");
   if (p.match && !re(p.match).test(fillQ(d))) return false;
+  // `next`: the text right after the gap (`a piedi`: the gap is the preposition before its noun)
+  if (p.next && !uniRe(p.next, "iu").test(after)) return false;
+  // `nextNotNoun`: the word right after the gap is not a noun of the unit (the adverb `molto buoni`, not the adjective `poco sale`)
+  if (p.nextNotNoun) { const nouns = (ctx && ctx.nouns) || new Set(), w = (/^[\p{L}']+/u.exec(after) || [""])[0]; if (w && isNoun(nouns, w)) return false; }
   if (p.answer && !re(p.answer).test(d.a)) return false;
   if (p.answerNot && re(p.answerNot).test(d.a)) return false;
   if (p.anyOption && ![d.a].concat(opts).some((o) => re(p.anyOption).test(o))) return false;
@@ -149,20 +163,29 @@ const pointsOf = (T) => ((T.points || {}).list || []);
 // without its parenthesis, split on " and ", " or ", " against ", " / " and ", ", keeping the parts that are alternatives of
 // its answer or option rule (or its contrast); none when fewer than two are found
 function alternativesOf(p) {
+  // a point may name them itself (`alternatives`: words, or { name, answer } with a pattern on the answer)
+  if (Array.isArray(p.alternatives) && p.alternatives.length) return p.alternatives.map((x) => (typeof x === "string" ? x : x.name));
   const src = [p.answer, p.anyOption, p.otherOption].concat(p.contrast || []).filter(Boolean).join("|").toLowerCase();
   if (!src) return [];
   const parts = String(p.label || "").replace(/\([^)]*\)/g, " ").split(/\s+(?:and|or|against)\s+|\s*\/\s*|\s*,\s*/).map((x) => x.replace(/[!?.]/g, "").replace(/\s+/g, " ").trim().toLowerCase()).filter(Boolean);
   const alt = parts.filter((x) => (p.contrast || []).map((c) => c.toLowerCase()).includes(x) || new RegExp("(^|[|(^])" + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([|)$!?]|$)").test(src));
   return alt.length >= 2 && alt.length === parts.length && parts.every((x) => x.split(" ").length <= 3) ? [...new Set(alt)] : [];
 }
-// a drill answered with an alternative: its answer (no "!") is that word or begins with it
-const answeredWith = (d, x) => uniRe("^" + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "iu").test(String(d.a || "").replace(/[!?]/g, "").trim());
+// a drill answered with an alternative: its answer (no "!") is that word or begins with it ("un" is not "un'"); an
+// alternative the point gives as { name, answer } is matched by its pattern (with the point's flags)
+const answeredWith = (d, x, p) => {
+  const a = String(d.a || "").replace(/[!?]/g, "").trim(), alt = p && Array.isArray(p.alternatives) ? p.alternatives.find((y) => y && typeof y === "object" && y.name === x) : null;
+  if (alt) return uniRe(alt.answer, p.flags !== undefined ? p.flags : "iu").test(a);
+  const e = x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return /['’]$/.test(x) ? uniRe("^" + e, "iu").test(a) : uniRe("^" + e + "\\b(?!['’])", "iu").test(a);
+};
 function pointGaps(u, T, ledger) {
+  const ctx = { nouns: nounsOf(u) };
   return pointsOf(T).filter((p) => p.unit === u.id).map((p) => {
-    const ds = (u.drills || []).filter((d) => onPoint(d, p, ledger)), parts = (p.cover || []).filter((c) => !ds.some((d) => uniRe(c, p.flags !== undefined ? p.flags : "iu").test(d.a)));
+    const ds = (u.drills || []).filter((d) => onPoint(d, p, ledger, ctx)), parts = (p.cover || []).filter((c) => !ds.some((d) => uniRe(c, p.flags !== undefined ? p.flags : "iu").test(d.a)));
     // every alternative the label names is the answer of two drills at least (in a1-11 all six qui/lì drills were "qui")
     let short = 0;
-    alternativesOf(p).forEach((x) => { const n = ds.filter((d) => answeredWith(d, x)).length; if (n < 2) { parts.push(x + " (" + n + " of 2)"); short += 2 - n; } });
+    alternativesOf(p).forEach((x) => { const n = ds.filter((d) => answeredWith(d, x, p)).length; if (n < 2) { parts.push(x + " (" + n + " of 2)"); short += 2 - n; } });
     return { point: p, have: ds.length, want: Math.max(p.min || 6, ds.length + (ds.length >= (p.min || 6) && parts.length ? Math.max(parts.length, short) : 0)), parts };
   }).filter((g) => g.have < g.want || g.parts.length);
 }
@@ -192,7 +215,7 @@ function evidenceProblems(u) {
   });
   return out;
 }
-module.exports = { uniRe, uniSrc, alternativesOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems };
+module.exports = { uniRe, uniSrc, alternativesOf, answeredWith, nounsOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems };
 if (require.main === module) main();
 
 function main() {
@@ -309,11 +332,11 @@ for (const [verb, ref] of Object.entries((tot.irregularParticiples || {}).verbs 
 // the cast check (tools/content/cast.js on specs/<level>/cast.json): candidates are listed for the fix rounds to judge,
 // so they are counted here, not as missing
 const castFile = path.join(path.dirname(tfile), "cast.json");
-// candidates the user deferred to the names task (<flow>/fix/deferred-names.json, `castCandidates`: unit, path and quote)
+// candidates the user deferred to the names task (<flow>/fix/deferred-names.json, `castCandidates`: by unit and quote)
 // are printed as deferred, not as open work
 if (fs.existsSync(castFile) && mod.units.length) { try {
   const C = require("./content/cast.js"), all = C.castCheck(mod, C.loadCast(castFile)), df = path.join(flow, "fix", "deferred-names.json");
-  const key = (c) => [c.unit, c.path, c.quote].join("\u0000"), def = new Set(fs.existsSync(df) ? (JSON.parse(fs.readFileSync(df, "utf8")).castCandidates || []).map(key) : []);
+  const key = (c) => [c.unit, String(c.quote || "").trim()].join("\u0000"), def = new Set(fs.existsSync(df) ? (JSON.parse(fs.readFileSync(df, "utf8")).castCandidates || []).map(key) : []);
   const n = all.filter((c) => !def.has(key(c))).length, d = all.length - n;
   console.log("cast check: " + n + " candidate" + (n === 1 ? "" : "s") + (d ? ", " + d + " deferred (names task: " + path.relative(ROOT, df) + ")" : "") + " (node tools/content/run.js cast --level " + lv + " --file ...)");
 } catch (e) { warn.push("cast check failed: " + e.message); } }

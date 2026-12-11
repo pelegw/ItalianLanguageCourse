@@ -455,7 +455,8 @@ const PROPS = 3; // a run of words may be in this many items of the unit and the
    replacing: true for an item that corrects one in place (`replace`): no reasons or evidence are asked for, and the unit
    and level passed must already leave out the item it replaces; optional, for the whole-unit pipeline: near(s, t, it):
    the near-copy measure (default nearCopy), nearPool(u): the sentences compared (default nearSources(u)), hint(en): the
-   rule on (formal) / (informal) / (plural) in a drill's English (default hintProblem) }.
+   rule on (formal) / (informal) / (plural) in a drill's English (default hintProblem), freeRun(words): true for a run of
+   three words the overuse rule leaves alone }.
    Returns { passed: [items with id], dropped: [{ id, kind, item, why }] }; throws Stop on a batch that is not the format. */
 function gate(batch, ctx, round) {
   const u = ctx.unit, problems = [];
@@ -483,7 +484,8 @@ function gate(batch, ctx, round) {
     if (hit) return drop("a near-copy of " + hit[1] + ": " + hit[0] + " (build new sentences from the vocabulary)");
     const twin = batchSents.find(([t, , o]) => near(s, t, it) || near(t, s, o));
     if (twin) return drop("a twin of " + twin[1] + " of this batch: " + twin[0]);
-    const tg = trigrams(s), over = [...tg.keys()].filter((k) => (props.get(k) || 0) >= PROPS);
+    // ctx.freeRun(words): a run a grammar point asks drills to repeat ("da quanto tempo") is never overused
+    const tg = trigrams(s), over = [...tg.keys()].filter((k) => (props.get(k) || 0) >= PROPS && !(ctx.freeRun && ctx.freeRun(tg.get(k))));
     if (over.length) drop("\"" + tg.get(over[0]) + "\" is already in " + PROPS + " items of this unit and batch: overused");
   };
   for (const k of KINDS) (batch[k] || []).forEach((it, n) => {

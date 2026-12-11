@@ -518,3 +518,14 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   the user deferred to a later task are closed with that reason (`OWNER`); coverage.js prints the cast-check candidates
   listed in `<flow>/fix/deferred-names.json` as deferred, not as open work. (32) A change is not missing from the file when a later change replaced the piece that
   holds it or a piece inside it; build makes done an item a merge left open once nothing of it remains.
+- **Rules of the fifth 2026-12-11 pass.** (33) The findings of the third check of the fixes (`fixcheck7`-`9`) are items of their
+  own (`about` names the item each checks), each carrying the owner's ruling by its key (`OWNER`); the exam's carry theirs
+  by finding key (`EXAM_RULINGS`, with `paths` where the finding's `where` names no piece). An owner's `paths` are added
+  again by every build until a round has worked on the item. (34) The cast check reads a workplace (`lavora in questo bar`,
+  `lavorare in ospedale`) and, for a spare name whose identity has a job, a workplace that goes with another job is a
+  clash (`JOB_PLACES` in cast.js), so the gates refuse it. Clashes the user deferred to the names task
+  (`fix/deferred-names.json` `castCandidates`) are matched by unit and quoted sentence, in build and in coverage.js.
+  (35) Points (targets.json): `next` (a pattern on the text right after the gap), `nextNotNoun` (the word after the gap is
+  no noun of the unit: `molto buoni`, not `poco sale`), and `alternatives` (the forms the point names, each the answer of
+  two counted drills: words, or `{ name, answer }`); an alternative is the answer's own word (`un` is not `un'`).
+  (36) A headword `ledger add` gives a unit already merged is a vocabulary addition of that unit (`required:<word>`).
