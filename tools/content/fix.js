@@ -261,7 +261,9 @@ const OWNER = {
   "a1-04|read:fixcheck7:a1-04:1": { open: "owner, 2026-12-11 (ruling f): rewrite drills[64] so that it is no near copy of drills[57] (another frame, not the same answer with the same cue); it stays a drill of its section, replaced in place (the unit keeps its number of drills)" },
   "a1-06|read:fixcheck7:a1-06:0": { open: "owner, 2026-12-11 (ruling f): rewrite drills[10] so that it no longer restates the lost-cat notice (realia[0]) nor gives away the answer of any of its statements; the point (il loro, one answer) stays, and the spare names keep their identities" },
   "a1-06|read:fixcheck7:a1-06:1": { close: "deferred by the user (2026-12-11: the name table after A1; ruling a): Chiara's hospital job in writing.model goes to the names task (fix/deferred-names.json)" },
-  "a1-08|read:fixcheck8:a1-08:0": { open: "owner, 2026-12-11 (ruling d): `serve / servono` (is needed) is not known before a1-20: rewrite pratica.lines[8] and pratica.tf[7] without it, in one answer (the line and its statement agree; the statement keeps a proof that is words of the transaction)" },
+  // ruling d, then (sixth pass) the line's content: refused three rounds as a verbless list or with `prende`, so the line
+  // no longer says what Tom brings; the earlier ruling and the reader's suggestion (the bottle of water) are dropped
+  "a1-08|read:fixcheck8:a1-08:0": { supersedes: /^owner, 2026-12-11 \(ruling d\): `serve/, noSuggestion: true, open: "owner, 2026-12-11 (sixth pass; replaces ruling d's wording and the reader's suggestion): the clerk's line pratica.lines[8] need NOT say what Tom needs or brings for the lesson. It keeps \"Grazie. Ecco la Sua tessera.\" and then says something natural within a1-08's known words, without serve / servono, without a Lei imperative (porti, prenda ...) and without a verbless list: for example when the first lesson is, or that the lesson is in the swimming pool on Thursday. pratica.tf[7] is rewritten to be decided by the new line (true or false as fits; its proof is that line). Every other piece of the unit that mentions the bottle of water (or the card) for the lesson changes with it, in this one answer (search the whole unit; the English follows)" },
   "a1-09|read:fixcheck8:a1-09:0": { open: "owner, 2026-12-11 (ruling f): rewrite drills[30] so that it is no near copy of drills[31] (another frame, another noun, another fact); its point and one answer stay" },
   "a1-09|read:fixcheck8:a1-09:1": { open: "owner, 2026-12-11 (ruling f): rewrite drills[76], drills[78], drills[79] and drills[80] so that none leans on another piece of the unit (drills[47], vocab[31], drills[72], vocab[36]) and they no longer all show Giulia watching TV or a film; each keeps its point and one answer" },
   "a1-10|read:fixcheck8:a1-10:0": { open: "owner, 2026-12-11 (ruling f): writing2.model must no longer be the passage of tasks[4] sentence by sentence: rewrite writing2.model (another occasion, other sentences, the prompt's points still covered; Laura is not the host of one birthday and the guest of another), and answer the passage's quoted text as `resolved` (`quotes`) with why", paths: ["writing2.model"] },
@@ -293,6 +295,9 @@ function ownerRule(id, y, u) {
   // would be reopened by the done check and the sweep)
   if (r.done) { if (y.status !== "closed") { y.status = "closed"; y.closed = r.done; delete y.decide; mark(r.done); } return; }
   if (r.open) {
+    // a later ruling on the same item replaces an earlier ruling's wording (`supersedes`) and the reader's own text
+    if (r.supersedes) y.finding = y.finding.filter((f) => !(f.kind === "decision" && r.supersedes.test(String(f.problem || ""))));
+    if (r.noSuggestion) { delete y.suggestion; y.finding = y.finding.map((f) => (f.fix && f.kind !== "decision" ? Object.assign({}, f, { fix: null }) : f)); }
     if (!y.finding.some((f) => f.kind === "decision" && f.problem === r.open)) y.finding = y.finding.concat([{ kind: "decision", problem: r.open, quote: null }]);
     // the pieces the ruling names are the item's pieces too (added once: afterwards each is found by its old value)
     // (until a round has worked on the item, a build that recomputed its targets gets them again)
@@ -615,10 +620,17 @@ function groupItems(u, items) {
 const EXAM_RULINGS = {
   "fixcheck9:exam:0": { ruling: "owner, 2026-12-11 (ruling b): the model drops the reflexive passato prossimo (not taught at A1): `È stata una bella serata.` in place of `Mi sono divertita tanto.`" },
   "fixcheck9:exam:1": { ruling: "owner, 2026-12-11 (ruling b): writing[2] becomes a task no unit sets: a note to a neighbour while you are away (what to do, when you are back, thanks); its model is near none of the units' sentences" },
-  "fixcheck9:exam:2": { paths: ["exam.questions[0]", "exam.questions[1]", "exam.questions[3]", "exam.questions[9]"], ruling: "owner, 2026-12-11 (ruling b): the model answers of the examiner's questions are one consistent candidate who is not a person of the cast's stories or of the identity table, e.g. Marie, French, from Parigi, a nurse (infermiera), who speaks French and English; every answer agrees with the others" },
+  "fixcheck9:exam:2": { paths: ["exam.questions[0]", "exam.questions[1]", "exam.questions[3]", "exam.questions[9]"], ruling: "owner, 2026-12-11 (ruling b): the model answers of the examiner's questions are one consistent candidate who is not a person of the cast's stories or of the identity table: French, from Parigi, a nurse (infermiera), 32, who speaks French and English; every answer agrees with the others (the name: EXAM_OWNER_ITEMS, sixth pass)" },
   "fixcheck9:exam:3": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-10: `Il Natale è la mia festa preferita.`), nor follow one" },
   "fixcheck9:exam:4": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-02: `Il Portogallo è piccolo, ma molto bello.`): another country or another opening" },
 };
+// The owner's items on the exam that no finding names (sixth pass, 2026-12-11; README section 7): `part` and the `quote`
+// (a whole word) the pieces of that part must lose. The speaking models are separate sample answers, not the candidate of
+// the examiner's questions, so only `questions` is named.
+const EXAM_OWNER_ITEMS = [
+  { key: "candidate", part: "questions", quote: "Marie", ruling: "owner, 2026-12-11 (sixth pass): the model candidate of the examiner's questions is not a person of the cast. Marie is a cast classmate (a1-01, a1-02): the candidate takes a name that is neither on the cast sheet nor in the identity table nor in its unused list: Sophie (allowed for the exam only, allow/exam.json). The candidate stays French, from Parigi, infermiera, 32; change only the name (`Mi chiamo Sophie.`)" },
+];
+const examHolding = (ex, x) => ((ex || {})[x.part] || []).map((w, i) => (new RegExp("(^|[^\\p{L}])" + x.quote + "(?![\\p{L}])", "u").test(JSON.stringify(w)) ? i : -1)).filter((i) => i >= 0);
 function examBuild(parts) {
   const ex = S.staged.exam, keys = I.examKeys(S), f = S.P("fix", "exam.work.json"), before = exists(f) ? readJ(f) : { items: [] }, was = new Map(before.items.map((x) => [x.key, x]));
   const PART = { writing: "examwriting", forms: "examform", speaking: "examspeaking", questions: "examq" }, items = [], js = (v) => xnorm(JSON.stringify(v));
@@ -643,7 +655,13 @@ function examBuild(parts) {
     const gate = (k, part, i, why, quote) => { const o = was.get(k), old = ex[part][i], first = o && o.first !== undefined ? o.first : old;
       items.push({ id: o ? o.id : nextId(), key: k, piece: (keys[part] || [])[i] || PART[part] + ":" + i, path: "exam." + part + "[" + i + "]", severity: "must", finding: [{ from: "exam gate", kind: "exam", severity: "must", problem: why, quote, fix: "write a task on a topic no unit uses for its writing, speaking or role-play (the packet lists them), with its own model" }], first, old, status: "open", history: (o && o.history) || [] }); };
     ["writing", "speaking"].forEach((part) => (ex[part] || []).forEach((w, i) => { if (items.some((y) => y.path === "exam." + part + "[" + i + "]" && y.status === "open")) return; const r = I.examRepeat(w, ut); if (r) gate("gate:repeat:" + part + "[" + i + "]", part, i, I.examRepeatWhy(r), r.pair ? r.pair[0] : w.prompt); }));
-    phoneClashes(S.staged.units, ex).forEach((x) => { if (!items.some((y) => y.path === "exam." + x.part + "[" + x.i + "]" && y.status === "open")) gate("gate:phone:" + x.n + ":" + x.part + "[" + x.i + "]", x.part, x.i, "the telephone number " + x.n + " is used already (" + x.first + "): every number is used once", x.n); }); }
+    phoneClashes(S.staged.units, ex).forEach((x) => { if (!items.some((y) => y.path === "exam." + x.part + "[" + x.i + "]" && y.status === "open")) gate("gate:phone:" + x.n + ":" + x.part + "[" + x.i + "]", x.part, x.i, "the telephone number " + x.n + " is used already (" + x.first + "): every number is used once", x.n); });
+    // the owner's items on the exam (EXAM_OWNER_ITEMS): open on each piece of the part that still holds the quoted text;
+    // an earlier item whose piece no longer holds it is done
+    EXAM_OWNER_ITEMS.forEach((x) => { const hold = examHolding(ex, x);
+      hold.forEach((i) => { const k = "owner:" + x.key + ":" + x.part + "[" + i + "]", o = was.get(k), old = ex[x.part][i];
+        items.push({ id: o ? o.id : nextId(), key: k, piece: (keys[x.part] || [])[i] || PART[x.part] + ":" + i, path: "exam." + x.part + "[" + i + "]", severity: "must", finding: [{ from: "owner ruling", kind: "decision", severity: "must", problem: x.ruling, quote: x.quote }], first: o && o.first !== undefined ? o.first : old, old, status: "open", history: (o && o.history) || [] }); });
+      before.items.filter((o) => o.key.startsWith("owner:" + x.key + ":") && !items.some((y) => y.key === o.key)).forEach((o) => items.push(Object.assign({}, o, { status: "done" }))); }); }
   // the examiner's questions: decision (m) keeps them in tu
   E.write(f, { unit: "exam", built: new Date().toISOString().slice(0, 10), note: "the mock exam's fix worklist: open items are replaced by `exam prepare` (a `replace` answer) and `exam import / read-prepare / read-import / merge`", items });
   const by = {}; items.forEach((y) => { by[y.status] = (by[y.status] || 0) + 1; });
@@ -1892,4 +1910,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
 };
 module.exports.sweepOf = sweepOf;
 module.exports.unanswered = unanswered;
-module.exports._internals = { keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

@@ -957,6 +957,13 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   const yW = { key: "read:fixcheck7:a1-03:0", status: "open", finding: [{ problem: "p" }], targets: [{ path: "drills[59]", old: "x" }], history: [], ownerPaths: true }; FX.ownerRule("a1-03", yW, { grammar: [{}, {}, { body: "b" }], drills: [] });
   ok(yW.targets.some((t) => t.path === "grammar[2].body"), "a ruling's paths come back while no round has worked on the item");
   ok(FX.EXAM_RULINGS["fixcheck9:exam:2"].paths.length === 4 && /neighbour/.test(FX.EXAM_RULINGS["fixcheck9:exam:1"].ruling), "the exam's rulings, with the pieces of the examiner's questions");
+  // sixth pass: a later ruling replaces an earlier one's wording and the reader's suggestion; the exam's candidate is no cast name
+  const yS = { key: "read:fixcheck8:a1-08:0", status: "open", suggestion: "bottle", finding: [{ kind: "progression", problem: "p", fix: "lines[8] -> bottle" }, { kind: "decision", problem: "owner, 2026-12-11 (ruling d): `serve / servono` old" }], targets: [], history: [] };
+  FX.ownerRule("a1-08", yS, {}); FX.ownerRule("a1-08", yS, {});
+  ok(!yS.suggestion && !yS.finding[0].fix && yS.finding.length === 2 && /need NOT say/.test(yS.finding[1].problem), "a later ruling supersedes the earlier ruling and the reader's suggestion, once: " + JSON.stringify(yS.finding));
+  const exQ = { questions: [["Come ti chiami?", "What's your name?", "Mi chiamo Marie."], ["Di dove sei?", "Where are you from?", "Sono di Parigi."]], speaking: [{ model: "Marie è mia amica." }] };
+  ok(FX.examHolding(exQ, FX.EXAM_OWNER_ITEMS[0]).join() === "0" && !FX.examHolding({ questions: [["a", "b", "Mi chiamo Mariella."]] }, FX.EXAM_OWNER_ITEMS[0]).length && /Sophie/.test(FX.EXAM_OWNER_ITEMS[0].ruling),
+    "the exam's candidate item opens on the examiner's questions that name Marie (whole word), not on the speaking models");
 }
 
 /* ---------------------------------------------------------------- isolation */

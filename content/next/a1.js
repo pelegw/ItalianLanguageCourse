@@ -4739,7 +4739,7 @@ ITALIANO.register({
           ["Tom", "Preferisco il giovedì. Quanto costa?", "I prefer Thursdays. How much is it?"],
           ["Impiegato", "Il corso costa quaranta euro al mese. Il Suo cognome e il Suo numero di telefono, per favore?", "The course costs forty euros a month. Your surname and your telephone number, please?"],
           ["Tom", "Harris: acca, a, erre, erre, i, esse. Il mio numero è 347 555 0119.", "Harris: H, A, R, R, I, S. My number is 347 555 0119."],
-          ["Impiegato", "Grazie. Ecco la Sua tessera. Per la lezione di giovedì servono la tessera e una bottiglia d'acqua.", "Thank you. Here is your card. For Thursday's lesson you need the card and a bottle of water."],
+          ["Impiegato", "Grazie. Ecco la Sua tessera. Ci vediamo giovedì!", "Thank you. Here is your card. See you on Thursday!"],
           ["Tom", "Va bene, grazie. Arrivederci!", "All right, thank you. Goodbye!"]
         ],
         phrases: [
@@ -4760,7 +4760,7 @@ ITALIANO.register({
           ["Tom preferisce il giovedì.", true, "Tom prefers Thursdays.", 5],
           ["Il cognome di Tom è Harrison.", false, "Tom's surname is Harrison.", 7],
           ["Il corso di nuoto costa 40 euro al mese.", true, "The swimming course costs 40 euros a month.", 6],
-          ["Per la lezione di giovedì serve una bottiglia d'acqua.", true, "A bottle of water is needed for Thursday's lesson.", 8]
+          ["L'impiegato dà la tessera a Tom.", true, "The clerk gives Tom the card.", 8]
         ],
         order: [[3, 7]]
       },
@@ -13323,7 +13323,7 @@ ITALIANO.register({
       }
     ],
     questions: [
-      ["Come ti chiami?", "What's your name?", "Mi chiamo Marie."],
+      ["Come ti chiami?", "What's your name?", "Mi chiamo Sophie."],
       ["Di dove sei?", "Where are you from?", "Sono di Parigi, in Francia."],
       ["Dove abiti?", "Where do you live?", "Abito a Bologna, in via Roma."],
       ["Che lavoro fai?", "What's your job?", "Sono infermiera e lavoro in ospedale."],

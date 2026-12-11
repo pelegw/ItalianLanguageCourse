@@ -529,3 +529,7 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   no noun of the unit: `molto buoni`, not `poco sale`), and `alternatives` (the forms the point names, each the answer of
   two counted drills: words, or `{ name, answer }`); an alternative is the answer's own word (`un` is not `un'`).
   (36) A headword `ledger add` gives a unit already merged is a vocabulary addition of that unit (`required:<word>`).
+- **Rules of the sixth 2026-12-11 pass.** (37) An owner's ruling may supersede an earlier one on the same item
+  (`supersedes`: the earlier decision finding is dropped) and drop the reader's suggestion (`noSuggestion`). (38) The
+  exam has owner's items that no finding names (`EXAM_OWNER_ITEMS`: a part and a whole word its pieces must lose): build
+  opens one on each piece holding the word and makes it done once none does.
