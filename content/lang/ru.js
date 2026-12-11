@@ -709,63 +709,63 @@ ITALIANO.addLanguage({
    "exam": {
     "writing": [
      {
-      "prompt": "EN: Write an e-mail to a friend inviting them to the cinema at the weekend: the day, the time, where you meet."
+      "prompt": "Напишите письмо другу: пригласите его в кино на выходных. Укажите день, время и место встречи."
      },
      {
-      "prompt": "EN: Write a message to thank a friend for dinner at their home: say what you enjoyed and what you want to do next time."
+      "prompt": "Напишите сообщение, чтобы поблагодарить друга за ужин у него дома: скажите, что вам понравилось и что вы хотите сделать в следующий раз."
      },
      {
-      "prompt": "EN: Write a note to a neighbour: you are away for a few days. Ask them to do something for you, say when you are back and thank them."
+      "prompt": "Напишите записку соседу: вы уезжаете на несколько дней. Попросите его об одолжении, скажите, когда вернётесь, и поблагодарите его."
      }
     ],
     "forms": [
      {
-      "en": "EN: Good morning, I'm Laura Rinaldi and I would like to get an identity card. I am Italian and I was born in Naples on 21/10/1992. Now I live and work in Bologna: I am a journalist. My e-mail is laura.rinaldi@example.com."
+      "en": "Доброе утро, я Лаура Ринальди, и я хотела бы получить удостоверение личности. Я итальянка, родилась в Неаполе 21/10/1992. Сейчас я живу и работаю в Болонье: я журналистка. Мой e-mail: laura.rinaldi@example.com."
      },
      {
-      "en": "EN: Good evening, my name is Carla Conti. I was born in Modena on 07/05/1990. I am a dentist and I work in a surgery in the centre. I would like to study French in the evening. My mobile is 348 555 0191 and my e-mail is carla.conti@example.com."
+      "en": "Добрый вечер, меня зовут Карла Конти. Я родилась в Модене 07/05/1990. Я стоматолог и работаю в кабинете в центре. Я хотела бы по вечерам изучать французский. Мой мобильный: 348 555 0191, а мой e-mail: carla.conti@example.com."
      }
     ],
     "speaking": [
      {
-      "prompt": "EN: Talk about learning Italian.",
+      "prompt": "Расскажите об изучении итальянского языка.",
       "points": [
-       "EN: how long you have been learning Italian and where",
-       "EN: when you have lessons",
-       "EN: what you enjoy and what is hard for you",
-       "EN: what you want to do with your Italian"
+       "как давно и где вы изучаете итальянский",
+       "когда у вас занятия",
+       "что вам нравится и что даётся вам трудно",
+       "что вы хотите делать со своим итальянским"
       ]
      },
      {
-      "prompt": "EN: Talk about your country.",
+      "prompt": "Расскажите о вашей стране.",
       "points": [
-       "EN: where it is",
-       "EN: the capital and the language",
-       "EN: what it is famous for",
-       "EN: what the summer is like"
+       "где она находится",
+       "столица и язык",
+       "чем она известна",
+       "какое там лето"
       ]
      },
      {
-      "prompt": "EN: Talk about a festival you celebrate every year, for example Christmas or New Year.",
+      "prompt": "Расскажите о празднике, который вы отмечаете каждый год, например о Рождестве или Новом годе.",
       "points": [
-       "EN: which festival it is",
-       "EN: who you celebrate it with",
-       "EN: what you eat and do",
-       "EN: what you did last year"
+       "что это за праздник",
+       "с кем вы его отмечаете",
+       "что вы едите и делаете",
+       "что вы делали в прошлом году"
       ]
      }
     ],
     "questions": [
-     "EN: What's your name?",
+     "Как вас зовут?",
      "Откуда ты?",
-     "EN: Where do you live?",
-     "EN: What's your job?",
+     "Где вы живёте?",
+     "Кем вы работаете?",
      "Сколько тебе лет?",
      "У тебя есть братья или сёстры?",
-     "EN: What do you do in your free time?",
-     "EN: What time do you get up in the morning?",
-     "EN: How do you get to work?",
-     "EN: What languages do you speak?"
+     "Что вы делаете в свободное время?",
+     "Во сколько вы встаёте утром?",
+     "Как вы добираетесь до работы?",
+     "На каких языках вы говорите?"
     ]
    }
   },
@@ -781,13 +781,13 @@ ITALIANO.addLanguage({
  },
  "units": {
   "a1-01": {
-   "subtitle": "EN: Greetings, names, tu or Lei",
+   "subtitle": "Приветствия, имена, tu или Lei",
    "goals": [
-    "EN: Greet people and say goodbye at different times of day",
+    "Здороваться и прощаться в разное время дня",
     "Называть своё имя и спрашивать имя собеседника",
-    "EN: Ask how someone is and answer",
-    "EN: Choose between tu and Lei",
-    "EN: Ask someone to repeat, and spell your name"
+    "Спросить, как дела, и ответить",
+    "Выбирать между tu и Lei",
+    "Попросить повторить и назвать своё имя по буквам"
    ],
    "vocab": [
     [
@@ -819,16 +819,16 @@ ITALIANO.addLanguage({
      "Очень приятно, я Джулия."
     ],
     [
-     "EN: hello",
-     "EN: Hello! I'm Chiara."
+     "привет, здравствуйте",
+     "Здравствуйте! Я Кьяра."
     ],
     [
-     "EN: welcome",
-     "EN: Welcome, Tom!"
+     "добро пожаловать",
+     "Добро пожаловать, Том!"
     ],
     [
-     "EN: see you",
-     "EN: Thanks, Tom, see you!"
+     "увидимся",
+     "Спасибо, Том, увидимся!"
     ],
     [
      "да",
@@ -844,7 +844,7 @@ ITALIANO.addLanguage({
     ],
     [
      "пожалуйста (при просьбе)",
-     "EN: What is your name, please?"
+     "Скажите, пожалуйста, как вас зовут?"
     ],
     [
      "спасибо",
@@ -863,24 +863,24 @@ ITALIANO.addLanguage({
      "Извините, вы синьор Бьянки?"
     ],
     [
-     "EN: lesson",
-     "EN: Excuse me, is the lesson with Paolo Bianchi?"
+     "урок, занятие",
+     "Простите, урок с Паоло Бьянки?"
     ],
     [
-     "EN: class",
-     "EN: Marie is in class A1 with Alice."
+     "класс, группа",
+     "Мари учится в классе A1 вместе с Элис."
     ],
     [
-     "EN: of course",
-     "EN: Marco, see you in class? - Of course, see you soon!"
+     "конечно",
+     "Марко, увидимся на занятии? — Конечно, до скорого!"
     ],
     [
-     "EN: how do you spell it?",
-     "EN: Walker? How do you spell it?"
+     "как это пишется?",
+     "Walker? Как это пишется?"
     ],
     [
-     "EN: can you repeat? (formal)",
-     "EN: Excuse me, madam, can you repeat?"
+     "вы можете повторить? (на «вы»)",
+     "Простите, синьора, вы можете повторить?"
     ],
     [
      "как дела? (на «ты»)",
@@ -900,11 +900,11 @@ ITALIANO.addLanguage({
     ],
     [
      "госпожа, синьора",
-     "EN: Good evening, Mrs Rossi!"
+     "Добрый вечер, синьора Росси!"
     ],
     [
      "друг",
-     "EN: Marco is Sara's friend."
+     "Марко — друг Сары."
     ],
     [
      "подруга",
@@ -912,34 +912,34 @@ ITALIANO.addLanguage({
     ],
     [
      "очень хорошо",
-     "EN: I'm very well, thanks!"
+     "У меня всё отлично, спасибо!"
     ],
     [
-     "EN: so-so",
-     "EN: Luca is so-so."
+     "так себе",
+     "У Луки дела так себе."
     ],
     [
-     "EN: badly",
-     "EN: Chiara is not well."
+     "плохо",
+     "Кьяре плохо."
     ],
     [
-     "EN: person",
-     "EN: The person with Sara is Luca."
+     "человек",
+     "Человек рядом с Сарой — это Лука."
     ],
     [
-     "EN: young lady, Miss",
-     "EN: Excuse me, miss, what is your name?"
+     "девушка, синьорина",
+     "Простите, синьорина, как вас зовут?"
     ]
    ],
    "fields": [
-    "EN: greetings and meeting",
-    "EN: courtesy and classroom phrases",
-    "EN: people and how you are"
+    "приветствия и знакомство",
+    "вежливые фразы и фразы для урока",
+    "люди и самочувствие"
    ],
    "grammar": [
     {
-     "h": "EN: Subject pronouns and essere: singular",
-     "body": "EN: **Essere** (to be) changes with the person: **io sono**, **tu sei**, **lui / lei è**, and **Lei è** when you speak formally to one person.\n\nThe verb form already shows who is meant, so the pronoun is usually left out: **Sono Emma** is enough. Say the pronoun only to stress or contrast: **Io sono Marco, e tu?**\n\nTo make a sentence negative, put **non** just before the verb: **Non sono Luca.**\n\nA yes/no question keeps the word order of the statement; only your voice rises at the end: **Sei Tom?**",
+     "h": "Личные местоимения и essere: единственное число",
+     "body": "**Essere** («быть») изменяется по лицам: **io sono**, **tu sei**, **lui / lei è**, а при вежливом обращении к одному человеку — **Lei è**.\n\nГлагольная форма уже показывает, о ком речь, поэтому местоимение обычно опускают: достаточно сказать **Sono Emma**. Местоимение употребляют только для выделения или противопоставления: **Io sono Marco, e tu?**\n\nЧтобы сделать предложение отрицательным, поставьте **non** прямо перед глаголом: **Non sono Luca.**\n\nВопрос, на который отвечают «да» или «нет», сохраняет порядок слов утверждения; в конце предложения просто повышается голос: **Sei Tom?**",
      "table": [
       [
        "io",
@@ -963,15 +963,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Hi, I'm Sara.",
-      "EN: Excuse me, are you Tom?",
-      "EN: No, I'm not Giulia.",
-      "EN: He is Pablo, Tom's friend."
+      "Привет, я Сара.",
+      "Извини, ты Том?",
+      "Нет, я не Джулия.",
+      "Он Пабло, друг Тома."
      ]
     },
     {
      "h": "Как назвать своё имя: mi chiamo",
-     "body": "EN: To give your name, Italian says **mi chiamo** (literally 'I call myself'). For now, learn the three forms as ready-made phrases: **mi chiamo**, **ti chiami**, **si chiama**.\n\nAsk a friend or a classmate **Come ti chiami?** Ask the teacher or an adult you don't know **Come si chiama?** The same **si chiama** also means 'his name is' or 'her name is'.\n\nYou can also simply say **sono** and your name: **Sono Emma.**",
+     "body": "Чтобы назвать своё имя, по-итальянски говорят **mi chiamo** (буквально «я называю себя»). Пока выучите три формы как готовые фразы: **mi chiamo**, **ti chiami**, **si chiama**.\n\nДругу или однокласснику говорите **Come ti chiami?** Учителю или незнакомому взрослому говорите **Come si chiama?** Та же форма **si chiama** означает также «его зовут» или «её зовут».\n\nМожно также просто сказать **sono** и своё имя: **Sono Emma.**",
      "table": [
       [
        "(io) mi chiamo",
@@ -991,46 +991,46 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: My name is Tom, nice to meet you.",
-      "EN: Hi! What's your name?",
-      "EN: Good evening, madam, what is your name?"
+      "Меня зовут Том, приятно познакомиться.",
+      "Привет! Как тебя зовут?",
+      "Добрый вечер, синьора, как вас зовут?"
      ]
     },
     {
      "h": "Tu или Lei?",
-     "body": "EN: Use **tu** with friends, family, classmates and children. Use **Lei** with adults you don't know, with staff in offices and shops, and with your teacher.\n\n**Lei** (written here with a capital letter) takes the same verb form as **lui / lei**: **Lei è**, **come sta?**, **come si chiama?**\n\nMany everyday phrases come in pairs, one for tu and one for Lei: **scusa / scusi**, **come stai? / come sta?**, **e tu? / e Lei?**\n\nTo ask someone to say something again, say **puoi ripetere?** with tu and **può ripetere?** with Lei. Learn them as fixed phrases, and add **per favore** to sound more polite.\n\nWith **Lei** you often use a title: **signore**, **signora**, **signorina**. Before a surname **signore** drops its final -e: **il signor Rossi**, **Buonasera, signor Rossi!** Alone it keeps it: **Grazie, signore.** **Signora** and **signorina** do not change: **la signora Rossi**.\n\nTo answer **come stai?** or **come sta?**, say **benissimo**, **molto bene**, **bene**, **così così** or **male**, often with **grazie**; then ask back with **e tu?** or **e Lei?**",
+     "body": "**Tu** говорят друзьям, родственникам, одноклассникам и детям. **Lei** говорят незнакомым взрослым, сотрудникам учреждений и магазинов и своему учителю.\n\n**Lei** (здесь пишется с заглавной буквы) принимает ту же форму глагола, что и **lui / lei**: **Lei è**, **come sta?**, **come si chiama?**\n\nМногие повседневные фразы существуют парами: одна для tu, другая для Lei: **scusa / scusi**, **come stai? / come sta?**, **e tu? / e Lei?**\n\nЧтобы попросить повторить сказанное, говорят **puoi ripetere?** на «ты» и **può ripetere?** на «вы» (Lei). Выучите их как устойчивые фразы и добавляйте **per favore**, чтобы звучать вежливее.\n\nС **Lei** часто используют обращение: **signore**, **signora**, **signorina**. Перед фамилией **signore** теряет конечное -e: **il signor Rossi**, **Buonasera, signor Rossi!** Без фамилии оно сохраняется: **Grazie, signore.** **Signora** и **signorina** не меняются: **la signora Rossi**.\n\nЧтобы ответить на **come stai?** или **come sta?**, скажите **benissimo**, **molto bene**, **bene**, **così così** или **male**, часто с **grazie**; затем спросите в ответ: **e tu?** или **e Lei?**",
      "table": [
       [
        "scusa",
        "scusi",
-       "EN: excuse me, sorry"
+       "извини, извините, простите"
       ],
       [
        "come stai?",
        "come sta?",
-       "EN: how are you?"
+       "как дела?"
       ],
       [
        "come ti chiami?",
        "come si chiama?",
-       "EN: what is your name?"
+       "как вас (тебя) зовут?"
       ],
       [
        "e tu?",
        "e Lei?",
-       "EN: and you?"
+       "а ты? / а вы?"
       ],
       [
        "puoi ripetere?",
        "può ripetere?",
-       "EN: can you repeat?"
+       "ты можешь / вы можете повторить?"
       ]
      ],
      "examples": [
-      "EN: Hi, Ana! How are you?",
-      "EN: Good morning, sir, how are you?",
-      "EN: Excuse me, are you the teacher?",
-      "EN: Professor, can you repeat, please?"
+      "Привет, Ана! Как дела?",
+      "Доброе утро, синьор, как ваши дела?",
+      "Извините, вы преподаватель?",
+      "Профессор, вы можете повторить, пожалуйста?"
      ]
     }
    ],
@@ -1044,34 +1044,34 @@ ITALIANO.addLanguage({
     "Спасибо и до свидания, синьора!",
     "Приятно познакомиться, я подруга Марко.",
     "Да, я Джулия, очень приятно!",
-    "EN: Hello, my name is Emma Walker.",
-    "EN: Sorry, Ana, how do you spell it?",
-    "EN: Sorry, can you repeat?",
-    "EN: Hi, Pablo, welcome!",
-    "EN: See you in class, Tom!",
-    "EN: Good evening, miss, how are you?",
-    "EN: Very well, thank you, and you?",
-    "EN: So-so, and you?",
-    "EN: Yes, of course, I'm Emma Walker.",
-    "EN: Good evening, sir, and welcome!",
-    "EN: Excuse me, professor, how do you spell it?",
-    "EN: Hi, Marco! How's it going?",
-    "EN: Sorry, what? Can you repeat?",
-    "EN: Thanks a lot, Sara! See you soon!",
-    "EN: Bye, Luca! See you later!",
-    "EN: Hi, I'm Elena, and what's your name?",
-    "EN: All right, thanks. Goodbye!"
+    "Здравствуйте, меня зовут Эмма Уокер.",
+    "Извини, Ана, как это пишется?",
+    "Извини, можешь повторить?",
+    "Привет, Пабло, добро пожаловать!",
+    "Увидимся на занятии, Том!",
+    "Добрый вечер, синьорина, как ваши дела?",
+    "Очень хорошо, спасибо, а у вас?",
+    "Так себе, а у тебя?",
+    "Да, конечно, я Эмма Уокер.",
+    "Добрый вечер, синьор, и добро пожаловать!",
+    "Извините, профессор, как это пишется?",
+    "Привет, Марко! Как дела?",
+    "Что, прости? Можешь повторить?",
+    "Большое спасибо, Сара! До скорого!",
+    "Пока, Лука! Увидимся позже!",
+    "Привет, я Елена, а тебя как зовут?",
+    "Хорошо, спасибо. До свидания!"
    ],
    "dialogue": {
-    "setting": "EN: The school corridor on the first day.",
+    "setting": "Школьный коридор в первый день.",
     "lines": [
      "Привет! Я Марко. А тебя как зовут?",
      "Привет, Марко! Меня зовут Эмма.",
      "Очень приятно, Эмма!",
      "Очень приятно! Как у тебя дела?",
      "Хорошо, спасибо. А у тебя?",
-     "EN: Very well, thanks. Excuse me, is he Giorgio?",
-     "EN: No, he isn't Giorgio. He's Luca, Giorgio's friend.",
+     "Очень хорошо, спасибо. Извини, это Джорджо?",
+     "Нет, это не Джорджо. Это Лука, друг Джорджо.",
      "А она? Это Сара?",
      "Да, она Сара, подруга Луки.",
      "Спасибо, Марко. До скорого!",
@@ -1079,112 +1079,112 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "EN: How is Marco?",
+      "q": "Как дела у Марко?",
       "options": [
-       "EN: So-so",
-       "EN: Fine",
-       "EN: Not well"
+       "Так себе",
+       "Хорошо",
+       "Плохо"
       ]
      },
      {
-      "q": "EN: How is Emma?",
+      "q": "Как дела у Эммы?",
       "options": [
-       "EN: So-so",
-       "EN: Very well",
-       "EN: Not well"
+       "Так себе",
+       "Очень хорошо",
+       "Плохо"
       ]
      },
      {
-      "q": "EN: Who does Emma think the young man is?",
+      "q": "За кого Эмма принимает молодого человека?",
       "options": [
-       "EN: Marco",
-       "EN: Luca",
-       "EN: Giorgio"
+       "Марко",
+       "Лука",
+       "Джорджо"
       ]
      },
      {
-      "q": "EN: What is the young man's real name?",
+      "q": "Как на самом деле зовут молодого человека?",
       "options": [
-       "EN: Marco",
-       "EN: Giorgio",
-       "EN: Luca"
+       "Марко",
+       "Джорджо",
+       "Лука"
       ]
      },
      {
-      "q": "EN: According to Marco, the young man is a friend of...",
+      "q": "По словам Марко, молодой человек — друг...",
       "options": [
-       "EN: Giorgio",
-       "EN: Emma",
-       "EN: Pablo"
+       "Джорджо",
+       "Эммы",
+       "Пабло"
       ]
      },
      {
-      "q": "EN: Whose friend is Sara?",
+      "q": "Чья подруга Сара?",
       "options": [
-       "EN: Emma's",
-       "EN: Giorgio's",
-       "EN: Luca's"
+       "Эммы",
+       "Джорджо",
+       "Луки"
       ]
      }
     ]
    },
    "drills": [
-    "EN: Good morning, I am Chiara Rossi.",
-    "EN: No, I am not Sara, I'm Giulia.",
-    "EN: Hi, Luca! I am Anna's friend.",
-    "EN: Good evening, madam, I am Marco's friend.",
-    "EN: Hi, are you Ana?",
-    "EN: Excuse me, are you Giorgio's friend?",
-    "EN: Are you (informal) in Paolo Bianchi's class?",
-    "EN: And you, are you Luca's friend?",
-    "EN: He is Tom, Emma's friend.",
-    "EN: Sara is Chiara's friend.",
-    "EN: Alice is in class A1.",
-    "EN: Excuse me, madam, are you (formal) Mrs Rossi?",
-    "EN: Good evening, miss, are you Alice Brown?",
-    "EN: Welcome, sir! Are you Paolo's friend? (formal)",
-    "EN: Good morning, my name is Marie Dubois.",
-    "EN: Nice to meet you, my name is Giorgio.",
-    "EN: Hello, madam, my name is Pablo García.",
-    "EN: My name is Luca, and you?",
-    "EN: Hi, I'm Tom. And you, what's your name?",
-    "EN: Sorry, what's your name? Are you Giulia?",
-    "EN: Is your name Chiara? (informal)",
-    "EN: Excuse me, is your name Pablo? (informal)",
-    "EN: His name is Giorgio.",
-    "EN: Marco's friend's name is Sara.",
-    "EN: Her name is Alice; she is Emma's friend.",
-    "EN: Excuse me, sir, what is your name?",
-    "EN: Good evening! Is your name Rossi? (formal)",
-    "EN: Thank you, madam. And you, what is your name?",
-    "EN: Miss, is your name Marie Dubois? (formal)",
-    "EN: Excuse me, Emma, are you in class A1?",
-    "EN: Excuse me, madam, are you Marie Dubois?",
-    "EN: Excuse me, professor, are you Paolo Bianchi?",
-    "EN: Good evening, Mr Rossi, how are you?",
-    "EN: Hello, miss, how are you? (formal)",
-    "EN: Hi! I'm Pablo. What's your name? (informal)",
-    "EN: So-so. And you, Marco? (informal)",
-    "EN: Excuse me, Mrs Rossi, can you (formal) repeat?",
-    "EN: Sorry, Tom, can you repeat?",
-    "EN: Giorgio, can you repeat, please? (informal)",
-    "EN: Hi, Luca! I'm fine. And you, how are you?",
-    "EN: Good morning, miss! I'm Paolo Bianchi. And you, what is your name?",
-    "EN: Excuse me, sir, are you Paolo Bianchi's friend?",
-    "EN: Hi, Paola! How are you (informal)? - Fine, thanks.",
-    "EN: Chiara, how are you (informal)? - Very bad.",
-    "EN: Good evening, madam. How are you (formal)? - So-so, thanks. And you?",
-    "EN: Excuse me, how is Laura? - She's fine, thanks.",
-    "EN: Good morning, Mr Conti! How are you (formal)?",
-    "EN: Excuse me, are you Mr Ricci? (formal)",
-    "EN: Goodbye, Mr Marini!",
-    "EN: Mr Moretti is Franco's friend.",
-    "EN: Luigi isn't well: he feels bad.",
-    "EN: Good morning, professor, how are you? - Very well, thanks. And you? (formal)",
-    "EN: Thank you, sir, and goodbye!",
-    "EN: Yes, sir, I'm Emma Walker. Nice to meet you!",
-    "EN: Excuse me, Mr Galli, can you repeat, please? (formal)",
-    "EN: How is Tom? - He isn't unwell: he's very well."
+    "Доброе утро, я Кьяра Росси.",
+    "Нет, я не Сара, я Джулия.",
+    "Привет, Лука! Я подруга Анны.",
+    "Добрый вечер, синьора, я друг Марко.",
+    "Привет, ты Ана?",
+    "Извини, ты подруга Джорджо?",
+    "Ты (на «ты») в классе Паоло Бьянки?",
+    "А ты друг Луки?",
+    "Он Том, друг Эммы.",
+    "Сара — подруга Кьяры.",
+    "Элис в классе A1.",
+    "Извините, синьора, вы (на «вы») синьора Росси?",
+    "Добрый вечер, синьорина, вы Элис Браун?",
+    "Добро пожаловать, синьор! Вы друг Паоло? (на «вы»)",
+    "Доброе утро, меня зовут Мари Дюбуа.",
+    "Очень приятно, меня зовут Джорджо.",
+    "Здравствуйте, синьора, меня зовут Пабло Гарсия.",
+    "Меня зовут Лука, а тебя?",
+    "Привет, я Том. А тебя как зовут?",
+    "Извини, как тебя зовут? Ты Джулия?",
+    "Тебя зовут Кьяра? (на «ты»)",
+    "Извини, тебя зовут Пабло? (на «ты»)",
+    "Его зовут Джорджо.",
+    "Подругу Марко зовут Сара.",
+    "Её зовут Элис, она подруга Эммы.",
+    "Извините, синьор, как вас зовут?",
+    "Добрый вечер! Вас зовут Росси? (на «вы»)",
+    "Спасибо, синьора. А вас как зовут?",
+    "Синьорина, вас зовут Мари Дюбуа? (на «вы»)",
+    "Извини, Эмма, ты в классе A1?",
+    "Извините, синьора, вы Мари Дюбуа?",
+    "Извините, профессор, вы Паоло Бьянки?",
+    "Добрый вечер, синьор Росси, как ваши дела?",
+    "Здравствуйте, синьорина, как вы поживаете? (на «вы»)",
+    "Привет! Я Пабло. А тебя как зовут? (на «ты»)",
+    "Так себе. А ты, Марко? (на «ты»)",
+    "Извините, синьора Росси, вы (на «вы») можете повторить?",
+    "Прости, Том, можешь повторить?",
+    "Джорджо, можешь повторить, пожалуйста? (на «ты»)",
+    "Привет, Лука! У меня всё хорошо. А ты как?",
+    "Доброе утро, синьорина! Я Паоло Бьянки. А как вас зовут?",
+    "Извините, синьор, вы друг Паоло Бьянки?",
+    "Привет, Паола! Как дела (на «ты»)? — Хорошо, спасибо.",
+    "Кьяра, как дела (на «ты»)? — Очень плохо.",
+    "Добрый вечер, синьора. Как вы поживаете (на «вы»)? — Так себе, спасибо. А вы?",
+    "Извини, как поживает Лаура? — У неё всё хорошо, спасибо.",
+    "Доброе утро, синьор Конти! Как вы поживаете (на «вы»)?",
+    "Извините, вы синьор Риччи? (на «вы»)",
+    "До свидания, синьор Марини!",
+    "Синьор Моретти — друг Франко.",
+    "Луиджи нехорошо: ему плохо.",
+    "Доброе утро, профессор, как вы поживаете? — Очень хорошо, спасибо. А вы? (на «вы»)",
+    "Спасибо, синьор, и до свидания!",
+    "Да, синьор, я Эмма Уокер. Очень приятно!",
+    "Извините, синьор Галли, можете повторить, пожалуйста? (на «вы»)",
+    "Как поживает Том? — Ему не плохо: ему очень хорошо."
    ],
    "roleplay": {
     "scenario": "Вы на вечеринке у друга в Риме, и к вам подходит незнакомый человек. Поздоровайтесь, назовите своё имя, спросите, как зовут собеседника и как у него дела."
@@ -1194,18 +1194,18 @@ ITALIANO.addLanguage({
     "en": "Привет, Эмма!\n\nМеня зовут Сара, я подруга Марко. Очень приятно! Как у тебя дела? У меня всё очень хорошо, спасибо.\n\nПреподавателя зовут Паоло Бьянки. Это не синьор Росси! Синьора Росси — преподавательница Луки. Лука — друг Марко, у него всё хорошо. А ты подруга Джулии? Джулия очень приятная.\n\nИзвини, как зовут друга Джулии? Луиджи?\n\nСпасибо и до скорого!\nСара",
     "questions": [
      {
-      "q": "EN: Whose friend is Sara?",
+      "q": "Чья подруга Сара?",
       "options": [
-       "EN: Luigi's",
-       "EN: Luca's",
-       "EN: Marco's"
+       "Луиджи",
+       "Луки",
+       "Марко"
       ]
      },
      {
       "q": "Как дела у Сары?",
       "options": [
        "Нехорошо",
-       "EN: So-so",
+       "Так себе",
        "Очень хорошо"
       ]
      },
@@ -1220,7 +1220,7 @@ ITALIANO.addLanguage({
      {
       "q": "Кто такая синьора Росси?",
       "options": [
-       "EN: Sara's friend",
+       "Друг Сары",
        "Преподавательница Луки",
        "Подруга Джулии"
       ]
@@ -1230,158 +1230,158 @@ ITALIANO.addLanguage({
       "options": [
        "Плохо",
        "Хорошо",
-       "EN: So-so"
+       "Так себе"
       ]
      },
      {
-      "q": "EN: What does Sara ask Emma about Giulia?",
+      "q": "О чём Сара спрашивает Эмму про Джулию?",
       "options": [
-       "EN: How to spell Giulia",
-       "EN: Whether Emma is Giulia's friend",
-       "EN: How Giulia is"
+       "Как пишется Giulia",
+       "Дружит ли Эмма с Джулией",
+       "Как поживает Джулия"
       ]
      }
     ],
     "tf": [
      "Сара — подруга Марко.",
-     "EN: Giulia is not nice.",
-     "EN: Luca is Marco's friend.",
-     "EN: The teacher is Mr Rossi.",
-     "EN: Luca's teacher is Mrs Rossi.",
-     "EN: Luca is not well.",
-     "EN: Giulia is very nice.",
-     "EN: The teacher's name is Luigi."
+     "Джулия несимпатичная.",
+     "Лука — друг Марко.",
+     "Преподаватель — синьор Росси.",
+     "Преподаватель Луки — синьора Росси.",
+     "Луке нехорошо.",
+     "Джулия очень симпатичная.",
+     "Преподавателя зовут Луиджи."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Which do you say to a friend (tu) and which to an adult you don't know (Lei)?",
+     "ask": "Что вы скажете другу (на «ты»), а что — незнакомому взрослому (на «вы», Lei)?",
      "bins": [
-      "EN: tu",
-      "EN: Lei"
+      "на «ты»",
+      "на «вы»"
      ]
     },
     {
-     "ask": "EN: How is the person?",
+     "ask": "Как себя чувствует этот человек?",
      "bins": [
-      "EN: well",
-      "EN: so-so",
-      "EN: not well"
+      "хорошо",
+      "так себе",
+      "нехорошо"
      ]
     },
     {
-     "en": "EN: Hi! My name is Tom and I'm in class A1. He is Pablo, Emma's friend. And you, what's your name? Are you Marco's friend? How are you? I'm very well. See you soon!"
+     "en": "Привет! Меня зовут Том, я учусь в классе A1. Это Пабло, друг Эммы. А тебя как зовут? Ты друг Марко? Как дела? У меня всё очень хорошо. До скорой встречи!"
     },
     {
-     "en": "EN: Excuse me, what is your name? (formal)"
+     "en": "Извините, как вас зовут? (на «вы»)"
     },
     {
-     "en": "EN: How are you? (formal)"
+     "en": "Как вы поживаете? (на «вы»)"
     },
     {
-     "en": "EN: Are you Marco's friend? (formal)"
+     "en": "Вы друг Марко? (на «вы»)"
     },
     {
-     "en": "EN: Excuse me, are you Tom? (informal)"
+     "en": "Извини, ты Том? (на «ты»)"
     },
     {
-     "en": "EN: Fine, thanks, and you? (informal)"
+     "en": "Хорошо, спасибо, а ты? (на «ты»)"
     },
     {
-     "en": "EN: What is your name? (informal)"
+     "en": "Как тебя зовут? (на «ты»)"
     },
     {
-     "en": "EN: I am not Giulia."
+     "en": "Я не Джулия."
     },
     {
-     "en": "EN: He is not the teacher."
+     "en": "Он не преподаватель."
     }
    ],
    "pratica": {
-    "setting": "EN: The school office on the first morning. A new student gives her name and is sent to her class.",
+    "setting": "Секретариат школы в первое утро. Новая студентка называет своё имя, и её направляют в её класс.",
     "lines": [
-     "EN: Good morning, how can I help you?",
-     "EN: Good morning! Class A1, please?",
-     "EN: Of course. What is your name?",
-     "EN: My name is Emma Walker.",
-     "EN: Excuse me, how do you spell Walker?",
-     "EN: W, A, L, K, E, R.",
-     "EN: Thank you. Yes, you are in Paolo Bianchi's class, class A1.",
-     "EN: Good, thank you! Goodbye.",
-     "EN: You're welcome. Goodbye, madam!"
+     "Доброе утро, чем могу помочь?",
+     "Доброе утро! Скажите, пожалуйста, где класс A1?",
+     "Конечно. Как вас зовут?",
+     "Меня зовут Эмма Уокер.",
+     "Извините, как пишется Walker?",
+     "W, A, L, K, E, R.",
+     "Спасибо. Да, вы в классе Паоло Бьянки, в классе A1.",
+     "Хорошо, спасибо! До свидания.",
+     "Пожалуйста. До свидания, синьора!"
     ],
     "phrases": [
      [
-      "EN: Greeting an official",
-      "EN: Good morning, madam!"
+      "Поздороваться с сотрудником",
+      "Доброе утро, синьора!"
      ],
      [
-      "EN: Giving name and surname",
-      "EN: I'm Emma Walker."
+      "Назвать имя и фамилию",
+      "Я Эмма Уокер."
      ],
      [
-      "EN: Asking how a name is written",
-      "EN: Excuse me, how do you spell it?"
+      "Спросить, как пишется имя",
+      "Извините, как это пишется?"
      ],
      [
-      "EN: Asking to repeat (formal)",
-      "EN: Can you repeat, please?"
+      "Попросить повторить (на «вы»)",
+      "Можете повторить, пожалуйста?"
      ],
      [
-      "EN: Spelling a name",
-      "EN: Emma: E, M, M, A."
+      "Назвать имя по буквам",
+      "Эмма: E, M, M, A."
      ],
      [
-      "EN: Saying you did not understand",
-      "EN: Sorry, what?"
+      "Сказать, что вы не поняли",
+      "Простите, что?"
      ],
      [
-      "EN: Confirming it is you",
-      "EN: Yes, of course, that's me."
+      "Подтвердить, что это вы",
+      "Да, конечно, это я."
      ],
      [
-      "EN: Thanking and leaving",
-      "EN: Thank you, goodbye!"
+      "Благодарность и прощание",
+      "Спасибо, до свидания!"
      ]
     ],
     "tf": [
-     "EN: Emma Walker is in class A1.",
-     "EN: Emma is in class B1.",
-     "EN: Walker is spelt with a W.",
-     "EN: Emma's name is Emma Bianchi.",
-     "EN: Emma's teacher is Paolo Bianchi.",
-     "EN: Walker is spelt with a double L.",
-     "EN: Walker is spelt with a K.",
-     "EN: Emma is not in class A1."
+     "Эмма Уокер учится в классе A1.",
+     "Эмма учится в классе B1.",
+     "В фамилии Walker есть буква W.",
+     "Эмму зовут Эмма Бьянки.",
+     "Учителя Эммы зовут Паоло Бьянки.",
+     "Фамилия Walker пишется с двумя L.",
+     "В фамилии Walker есть буква K.",
+     "Эмма не учится в классе A1."
     ]
    },
    "realia": [
     {
-     "en": "EN: Class A1 - Room 3 - Teacher: Paolo Bianchi\nName | Surname | Class\nEmma | Walker | A1\nTom | Harris | A1\nPablo | García | A1\nAna | García | A1\nAlice | Brown | A1\nMarie | Dubois | A1",
+     "en": "Класс A1 - Аудитория 3 - Учитель: Паоло Бьянки\nИмя | Фамилия | Класс\nЭмма | Уокер | A1\nТом | Харрис | A1\nПабло | Гарсия | A1\nАна | Гарсия | A1\nЭлис | Браун | A1\nМари | Дюбуа | A1",
      "tf": [
-      "EN: Tom's name is Tom Harris.",
-      "EN: Alice's name is Alice Dubois.",
-      "EN: Class A1 is in room 3.",
-      "EN: Pablo's name is Pablo Harris.",
-      "EN: Marie's name is Marie Dubois.",
-      "EN: Marie is in class B1.",
-      "EN: Emma is in class A1.",
-      "EN: Emma's name is Emma Brown."
+      "Тома зовут Том Харрис.",
+      "Элис зовут Элис Дюбуа.",
+      "Класс A1 находится в аудитории 3.",
+      "Пабло зовут Пабло Харрис.",
+      "Мари зовут Мари Дюбуа.",
+      "Мари учится в классе B1.",
+      "Эмма учится в классе A1.",
+      "Эмму зовут Эмма Браун."
      ]
     },
     {
-     "en": "EN: Hi, my name is Ana García. I am in class A1. The teacher is Paolo Bianchi.",
+     "en": "Привет, меня зовут Ана Гарсия. Я учусь в классе A1. Учитель — Паоло Бьянки.",
      "tf": [
-      "EN: Ana is in class A1.",
-      "EN: Ana is in class B1.",
-      "EN: Ana's name is Ana García.",
-      "EN: Ana's name is Ana Walker.",
-      "EN: Ana's teacher is Paolo Bianchi.",
-      "EN: Ana's teacher is Mr Rossi.",
-      "EN: García is spelt with a K.",
-      "EN: Ana's name is Ana Bianchi."
+      "Ана учится в классе A1.",
+      "Ана учится в классе B1.",
+      "Ану зовут Ана Гарсия.",
+      "Ану зовут Ана Уокер.",
+      "Учителя Аны зовут Паоло Бьянки.",
+      "Учитель Аны — синьор Росси.",
+      "В фамилии García есть буква K.",
+      "Ану зовут Ана Бьянки."
      ]
     }
    ],
@@ -1389,26 +1389,26 @@ ITALIANO.addLanguage({
     "prompt": "Напишите короткое сообщение новому однокурснику. Поздоровайтесь, назовите своё имя, спросите, как его зовут и как у него дела, и попрощайтесь."
    },
    "writing2": {
-    "prompt": "EN: Complete your own school name badge: name, surname, class and teacher."
+    "prompt": "Заполните свой школьный бейдж: имя, фамилия, класс и учитель."
    },
    "speaking": {
     "prompt": "На официальном мероприятии вы впервые встречаете человека старше себя. Вежливо представьтесь.",
     "points": [
      "Поздоровайтесь официально",
      "Назовите своё имя",
-     "EN: Say you are pleased to meet them",
+     "Скажите, что вам приятно познакомиться",
      "Спросите, как зовут собеседника"
     ]
    }
   },
   "a1-02": {
-   "subtitle": "EN: Countries, nationalities and languages",
+   "subtitle": "Страны, национальности и языки",
    "goals": [
-    "EN: Say where you are from and ask others",
-    "EN: Give your nationality",
-    "EN: Say which languages you speak",
-    "EN: Say where you live",
-    "EN: Say what you are not, with non"
+    "Сказать, откуда вы, и спросить об этом других",
+    "Назвать свою национальность",
+    "Сказать, на каких языках вы говорите",
+    "Сказать, где вы живёте",
+    "Сказать, кем вы не являетесь, с помощью non"
    ],
    "vocab": [
     [
@@ -1432,44 +1432,44 @@ ITALIANO.addLanguage({
      "Из какой ты страны?"
     ],
     [
-     "EN: Austria",
-     "EN: Austria is small, Germany is big."
+     "Австрия",
+     "Австрия маленькая, Германия большая."
     ],
     [
-     "EN: Brazil",
-     "EN: Brazil is big and very beautiful."
+     "Бразилия",
+     "Бразилия большая и очень красивая."
     ],
     [
-     "EN: China",
-     "EN: Chiara is Italian, but she lives in China."
+     "Китай",
+     "Кьяра итальянка, но живёт в Китае."
     ],
     [
-     "EN: Germany",
-     "EN: Roberto is Brazilian, but he lives in Germany."
+     "Германия",
+     "Роберто бразилец, но живёт в Германии."
     ],
     [
-     "EN: Japan",
-     "EN: I'm from Bologna, but I live in Japan."
+     "Япония",
+     "Я из Болоньи, но живу в Японии."
     ],
     [
-     "EN: Portugal",
-     "EN: Portugal is small, but very beautiful."
+     "Португалия",
+     "Португалия маленькая, но очень красивая."
     ],
     [
-     "EN: Spain",
-     "EN: Spain is a very beautiful country."
+     "Испания",
+     "Испания — очень красивая страна."
     ],
     [
-     "EN: Switzerland",
-     "EN: Switzerland is a small country."
+     "Швейцария",
+     "Швейцария — маленькая страна."
     ],
     [
-     "EN: north",
-     "EN: In Italy, Milan is in the north and Naples is in the south."
+     "север",
+     "В Италии Милан находится на севере, а Неаполь — на юге."
     ],
     [
-     "EN: south",
-     "EN: The south is very beautiful."
+     "юг",
+     "Юг очень красивый."
     ],
     [
      "итальянский; итальянец",
@@ -1489,43 +1489,43 @@ ITALIANO.addLanguage({
     ],
     [
      "немецкий; немец",
-     "EN: Franco isn't German, he's Swiss."
+     "Франко не немец, он швейцарец."
     ],
     [
      "испанский; испанец",
-     "EN: Pablo is Spanish, but he lives in Bologna."
+     "Пабло испанец, но живёт в Болонье."
     ],
     [
-     "EN: Austrian",
-     "EN: I'm not German: I'm Austrian."
+     "австриец / австрийский",
+     "Я не немка, я австрийка."
     ],
     [
-     "EN: Brazilian",
-     "EN: We're Brazilian, not Portuguese."
+     "бразилец / бразильский",
+     "Мы бразильцы, а не португальцы."
     ],
     [
-     "EN: Chinese",
-     "EN: I speak a little Chinese."
+     "китаец / китайский",
+     "Я немного говорю по-китайски."
     ],
     [
-     "EN: Japanese",
-     "EN: Are you Japanese? No, we're Chinese."
+     "японец / японский",
+     "Вы японцы? Нет, мы китайцы."
     ],
     [
-     "EN: Portuguese",
-     "EN: Carla isn't Italian: she's Portuguese."
+     "португалец / португальский",
+     "Карла не итальянка, она португалка."
     ],
     [
-     "EN: Swiss",
-     "EN: Franco and Silvia are Swiss."
+     "швейцарец / швейцарский",
+     "Франко и Сильвия — швейцарцы."
     ],
     [
-     "EN: European",
-     "EN: Emma and Pablo are European; Tom isn't."
+     "европеец / европейский",
+     "Эмма и Пабло европейцы, а Том нет."
     ],
     [
-     "EN: continent",
-     "EN: Brazil is a country, not a continent."
+     "континент",
+     "Бразилия — страна, а не континент."
     ],
     [
      "город",
@@ -1568,39 +1568,39 @@ ITALIANO.addLanguage({
      "Я немного говорю по-итальянски."
     ],
     [
-     "EN: small",
-     "EN: We're a small class."
+     "маленький",
+     "У нас маленький класс."
     ],
     [
-     "EN: capital",
-     "EN: Rome is the capital of Italy."
+     "столица",
+     "Рим — столица Италии."
     ],
     [
-     "EN: world",
-     "EN: It's a small world!"
+     "мир",
+     "Мир тесен!"
     ],
     [
-     "EN: foreigner",
-     "EN: Here in Bologna I'm a foreigner."
+     "иностранец",
+     "Здесь, в Болонье, я иностранец."
     ],
     [
-     "EN: famous",
-     "EN: Florence is a famous city."
+     "знаменитый",
+     "Флоренция — знаменитый город."
     ],
     [
-     "EN: word",
-     "EN: Ciao is an Italian word."
+     "слово",
+     "Ciao — итальянское слово."
     ]
    ],
    "fields": [
-    "EN: countries",
-    "EN: nationalities",
-    "EN: languages and first adjectives"
+    "страны",
+    "национальности",
+    "языки и первые прилагательные"
    ],
    "grammar": [
     {
      "h": "Essere: все шесть форм",
-     "body": "EN: **Essere** (to be) is irregular: learn its six forms by heart. Italian usually leaves out the subject pronoun, because the verb already shows who is speaking: **Sono di Londra** means I am from London.\n\n**Sono** is both I am and they are: **sono inglese** (I am English), **sono inglesi** (they are English). The rest of the sentence, or the subject, tells you which one is meant.\n\nTo say which city you are from, use **essere di** + city: **Sono di Napoli**, **Siamo di Madrid**.\n\nTo ask, say **Di dove sei?** to a friend and **Di dov'è?** to someone you call Lei. **Dov'è** is short for **dove è**.",
+     "body": "**Essere** («быть») — неправильный глагол: выучите его шесть форм наизусть. По-итальянски личное местоимение обычно опускают, потому что глагол и так показывает, кто говорит: **Sono di Londra** значит «Я из Лондона».\n\n**Sono** — это и «я есть», и «они есть»: **sono inglese** («я англичанин / англичанка»), **sono inglesi** («они англичане»). Какое значение имеется в виду, видно по остальной части предложения или по подлежащему.\n\nЧтобы сказать, из какого вы города, используйте **essere di** + город: **Sono di Napoli**, **Siamo di Madrid**.\n\nЧтобы спросить, скажите **Di dove sei?** другу и **Di dov'è?** тому, кому вы говорите «вы» (Lei). **Dov'è** — сокращение от **dove è**.",
      "table": [
       [
        "io",
@@ -1634,15 +1634,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Where are you from, Marie? I'm from Paris.",
-      "EN: Emma and I are English.",
-      "EN: Pablo, Ana, are you from Madrid?",
-      "EN: Giulia and Marco are Italian, but they aren't from Bologna."
+      "Ты откуда, Мари? Я из Парижа.",
+      "Мы с Эммой англичане.",
+      "Пабло, Ана, вы из Мадрида?",
+      "Джулия и Марко итальянцы, но они не из Болоньи."
      ]
     },
     {
      "h": "Согласование прилагательных: -o, -a, -i, -e",
-     "body": "EN: An adjective agrees with the person or thing it describes. Adjectives in **-o** have four forms: **-o** for one man, **-a** for one woman, **-i** for men, **-e** for women: **americano, americana, americani, americane**.\n\nAdjectives in **-e** have only two forms, the same for men and women: **-e** in the singular and **-i** in the plural: **inglese, inglesi**. A group of men and women takes the masculine plural: **Tom e Kate sono americani**.\n\nNationalities take a small letter: **italiano**, **francese**. The name of a language is the masculine singular of the nationality: **Parlo italiano**, **Parlo francese**.\n\nCapital letters: names, cities and countries take a capital (**Emma**, **Londra**, **l'Inghilterra**); nationalities, languages, days and months do not. **Lei**, the formal you, is often written with a capital.",
+     "body": "Прилагательное согласуется с тем, кого или что оно описывает. У прилагательных на **-o** четыре формы: **-o** для одного мужчины, **-a** для одной женщины, **-i** для мужчин, **-e** для женщин: **americano, americana, americani, americane**.\n\nУ прилагательных на **-e** только две формы, одинаковые для мужчин и женщин: **-e** в единственном числе и **-i** во множественном: **inglese, inglesi**. Группа из мужчин и женщин берёт мужской род множественного числа: **Tom e Kate sono americani**.\n\nНациональности пишутся с маленькой буквы: **italiano**, **francese**. Название языка — это мужской род единственного числа от национальности: **Parlo italiano**, **Parlo francese**.\n\nЗаглавные буквы: имена, города и страны пишутся с заглавной (**Emma**, **Londra**, **l'Inghilterra**); национальности, языки, дни и месяцы — нет. **Lei**, вежливое «вы», часто пишут с заглавной.",
      "table": [
       [
        "italiano",
@@ -1670,48 +1670,48 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Emma and Ana are European.",
-      "EN: Marie is French and Alice is English.",
-      "EN: Pablo and Ana are Spanish.",
-      "EN: Luca is Italian and Giulia is Italian."
+      "Эмма и Ана — европейки.",
+      "Мари — француженка, а Элис — англичанка.",
+      "Пабло и Ана — испанцы.",
+      "Лука — итальянец, а Джулия — итальянка."
      ]
     },
     {
-     "h": "EN: Non, and di, a, in with cities and countries",
-     "body": "EN: **Non** goes directly before the verb: **Non sono inglese**, **Non parlo francese**. A short answer can start with **no** and then put **non** before the verb: **No, non sono di Roma**.\n\n**Di** + city says where you are from: **Sono di Madrid**. To say where you are or where you live, use **a** + city and **in** + country: **Abito a Bologna**, **Bologna è in Italia**.\n\nFor a street or a square it is also **in**, with no article: **Abito in via Zamboni**, **in piazza Maggiore**. The house number follows the name: **in via Zamboni 22**.\n\nLearn **abito** (I live), **abiti** (you live) and **abita** (he or she lives; you live, with Lei) as ready-made forms, like **parlo** (I speak) and **parli** (you speak). The whole verb comes in a later unit.",
+     "h": "Non, а также di, a, in с городами и странами",
+     "body": "**Non** ставится прямо перед глаголом: **Non sono inglese**, **Non parlo francese**. Короткий ответ может начинаться с **no**, а затем **non** ставится перед глаголом: **No, non sono di Roma**.\n\n**Di** + город говорит, откуда вы родом: **Sono di Madrid**. Чтобы сказать, где вы находитесь или где живёте, используйте **a** + город и **in** + страна: **Abito a Bologna**, **Bologna è in Italia**.\n\nДля улицы или площади тоже используется **in**, без артикля: **Abito in via Zamboni**, **in piazza Maggiore**. Номер дома стоит после названия: **in via Zamboni 22**.\n\nВыучите **abito** («я живу»), **abiti** («ты живёшь») и **abita** («он или она живёт»; «вы живёте», если на «вы» — Lei) как готовые формы, так же как **parlo** («я говорю») и **parli** («ты говоришь»). Полностью этот глагол будет в одном из следующих уроков.",
      "table": [
       [
-       "EN: non + verb",
+       "non + глагол",
        "Non sono inglese.",
-       "EN: I am not English."
+       "Я не англичанин / англичанка."
       ],
       [
-       "EN: di + city",
+       "di + город",
        "Sono di Madrid.",
-       "EN: I am from Madrid."
+       "Я из Мадрида."
       ],
       [
-       "EN: a + city",
+       "a + город",
        "Abito a Bologna.",
-       "EN: I live in Bologna."
+       "Я живу в Болонье."
       ],
       [
-       "EN: in + country",
+       "in + страна",
        "Bologna è in Italia.",
-       "EN: Bologna is in Italy."
+       "Болонья находится в Италии."
       ],
       [
-       "EN: in + via / piazza",
+       "in + via / piazza (улица / площадь)",
        "Abito in via Zamboni.",
-       "EN: I live in via Zamboni."
+       "Я живу на via Zamboni."
       ]
      ],
      "examples": [
-      "EN: Tom isn't English: he's American, from Boston.",
-      "EN: Ana is from Madrid, but she lives in Bologna.",
-      "EN: Giulia is from Naples, but she lives in Bologna.",
-      "EN: Emma lives at via Marconi 24.",
-      "EN: Do you live in England? Yes, I live in London."
+      "Том не англичанин: он американец, из Бостона.",
+      "Ана из Мадрида, но живёт в Болонье.",
+      "Джулия из Неаполя, но живёт в Болонье.",
+      "Эмма живёт на via Marconi, 24.",
+      "Ты живёшь в Англии? Да, я живу в Лондоне."
      ]
     }
    ],
@@ -1730,12 +1730,12 @@ ITALIANO.addLanguage({
     "Где Анна и Сара?",
     "Меня зовут Эмма, я англичанка.",
     "Я говорю по-английски и немного по-французски.",
-    "EN: Nice to meet you, I'm Pablo, from Madrid.",
-    "EN: Hi, how are you? Are you from here?",
-    "EN: Excuse me, are you Swiss?",
-    "EN: Marco's friend is Austrian.",
-    "EN: Sara's friend is Portuguese.",
-    "EN: Thanks, but I don't speak very well."
+    "Очень приятно, я Пабло, из Мадрида.",
+    "Привет, как дела? Ты отсюда?",
+    "Извините, вы швейцарец?",
+    "Друг Марко — австриец.",
+    "Подруга Сары — португалка.",
+    "Спасибо, но я говорю не очень хорошо."
    ],
    "dialogue": {
     "setting": "Джулия, итальянская студентка, разговаривает с Томом на перемене в языковой школе.",
@@ -1754,290 +1754,290 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "EN: Is Tom English?",
+      "q": "Том англичанин?",
       "options": [
-       "EN: No, he's American",
-       "EN: No, he's Spanish",
-       "EN: Yes, he's English"
+       "Нет, он американец",
+       "Нет, он испанец",
+       "Да, он англичанин"
       ]
      },
      {
-      "q": "EN: Which city is Tom from?",
+      "q": "Из какого города Том?",
       "options": [
-       "EN: Boston",
-       "EN: London",
-       "EN: Madrid"
+       "Бостон",
+       "Лондон",
+       "Мадрид"
       ]
      },
      {
       "q": "Из какого города Джулия?",
       "options": [
        "Неаполь",
-       "EN: Milan",
-       "EN: Rome"
+       "Милан",
+       "Рим"
       ]
      },
      {
-      "q": "EN: What is Naples like, according to Giulia?",
+      "q": "Какой, по словам Джулии, Неаполь?",
       "options": [
-       "EN: Small but beautiful",
-       "EN: Big but not beautiful",
-       "EN: Big and very beautiful"
+       "Небольшой, но красивый",
+       "Большой, но некрасивый",
+       "Большой и очень красивый"
       ]
      },
      {
-      "q": "EN: What does Giulia say about Tom's Italian?",
+      "q": "Что Джулия говорит об итальянском Тома?",
       "options": [
-       "EN: He speaks it badly",
-       "EN: He doesn't speak it",
-       "EN: He speaks it well"
+       "Он говорит на нём плохо",
+       "Он на нём не говорит",
+       "Он говорит на нём хорошо"
       ]
      },
      {
-      "q": "EN: Which languages does Tom speak a little?",
+      "q": "На каких языках Том немного говорит?",
       "options": [
-       "EN: Italian and Spanish",
-       "EN: French and Spanish",
-       "EN: Italian and French"
+       "На итальянском и испанском",
+       "На французском и испанском",
+       "На итальянском и французском"
       ]
      }
     ]
    },
    "drills": [
-    "EN: I'm from Florence, and you (informal)?",
-    "EN: Marie, are you French? (informal)",
-    "EN: Excuse me, madam, are you from Rome? (formal)",
-    "EN: Laura and I are in Bologna.",
-    "EN: Emma and Alice, are you (plural) from London?",
-    "EN: Luigi and Roberto are in Brazil.",
-    "EN: Milan is a very big city.",
-    "EN: Where are you from, Tom? (informal)",
-    "EN: We are from Naples, in Italy.",
-    "EN: Are you (plural) students?",
-    "EN: I'm Elena and I live in China.",
-    "EN: Mr Bianchi, are you Italian? (formal)",
-    "EN: Sara, are you from here? (informal)",
-    "EN: Carla and Luigi are friends.",
-    "EN: Japan is a big country.",
-    "EN: Are you and Marco from Milan? (informal)",
-    "EN: Sara is Italian, from Bologna.",
-    "EN: Marco and Luca are Italian.",
-    "EN: Laura and Chiara are Italian.",
-    "EN: Marco is Italian, from Milan.",
-    "EN: Tom is American and lives in Bologna.",
-    "EN: Alice is English, from London.",
-    "EN: Ana and Marie aren't English.",
-    "EN: Elena is French, from Paris.",
-    "EN: Elena and Marie are French, from Paris.",
-    "EN: Pablo isn't French, he's Spanish.",
-    "EN: Ana isn't French: she's Spanish.",
-    "EN: Naples is a beautiful city.",
-    "EN: Switzerland and Portugal are small countries.",
-    "EN: Franco lives in Florence.",
-    "EN: Do you live in Austria? (informal)",
-    "EN: I don't speak German, I speak English.",
-    "EN: Tom is from Boston, but he lives in Bologna.",
-    "EN: Pablo isn't from Rome: he's from Madrid.",
-    "EN: Ana and Pablo aren't Italian.",
-    "EN: Excuse me, do you live in Milan? (formal)",
-    "EN: Elena doesn't live in Paris: she lives in China.",
-    "EN: I don't live in Rome, I live in Naples.",
-    "EN: Laura lives on Via Dante 8.",
-    "EN: Nice to meet you, I'm Chiara, from Rome.",
-    "EN: Portugal isn't a big country.",
-    "EN: Emma doesn't live in London: she lives in Bologna.",
-    "EN: Do you live in via Irnerio, Tom? (informal)",
-    "EN: Paola lives in piazza Garibaldi.",
-    "EN: I live in piazza Verdi. And you? (informal)",
-    "EN: I'm from Naples, but I live here, in via Cavour.",
-    "EN: Hi, Roberto! Do you live in piazza Garibaldi? (informal)",
-    "EN: Franco isn't Austrian: he's Swiss.",
-    "EN: I speak Portuguese and English.",
-    "EN: Pablo is from Madrid, in Spain.",
-    "EN: Giulia and Laura are Italian, from Naples.",
-    "EN: I'm Chinese, but I live in Italy.",
-    "EN: Silvia is Swiss and lives in Switzerland.",
-    "EN: I live in Paris, in France.",
-    "EN: Excuse me, do you speak German? (informal)"
+    "Я из Флоренции, а ты? (на «ты»)",
+    "Мари, ты француженка? (на «ты»)",
+    "Извините, синьора, вы из Рима? (на «вы»)",
+    "Мы с Лаурой в Болонье.",
+    "Эмма и Элис, вы из Лондона? (мн. ч.)",
+    "Луиджи и Роберто в Бразилии.",
+    "Милан — очень большой город.",
+    "Ты откуда, Том? (на «ты»)",
+    "Мы из Неаполя, это в Италии.",
+    "Вы студенты? (мн. ч.)",
+    "Я Елена и живу в Китае.",
+    "Синьор Бьянки, вы итальянец? (на «вы»)",
+    "Сара, ты местная? (на «ты»)",
+    "Карла и Луиджи — друзья.",
+    "Япония — большая страна.",
+    "Вы с Марко из Милана? (на «ты»)",
+    "Сара — итальянка, из Болоньи.",
+    "Марко и Лука — итальянцы.",
+    "Лаура и Кьяра — итальянки.",
+    "Марко — итальянец, из Милана.",
+    "Том — американец и живёт в Болонье.",
+    "Элис — англичанка, из Лондона.",
+    "Ана и Мари — не англичанки.",
+    "Елена — француженка, из Парижа.",
+    "Елена и Мари — француженки, из Парижа.",
+    "Пабло не француз, он испанец.",
+    "Ана не француженка: она испанка.",
+    "Неаполь — красивый город.",
+    "Швейцария и Португалия — маленькие страны.",
+    "Франко живёт во Флоренции.",
+    "Ты живёшь в Австрии? (на «ты»)",
+    "Я не говорю по-немецки, я говорю по-английски.",
+    "Том из Бостона, но живёт в Болонье.",
+    "Пабло не из Рима: он из Мадрида.",
+    "Ана и Пабло не итальянцы.",
+    "Извините, вы живёте в Милане? (на «вы»)",
+    "Елена не живёт в Париже: она живёт в Китае.",
+    "Я не живу в Риме, я живу в Неаполе.",
+    "Лаура живёт на via Dante 8.",
+    "Приятно познакомиться, я Кьяра, из Рима.",
+    "Португалия — не большая страна.",
+    "Эмма не живёт в Лондоне: она живёт в Болонье.",
+    "Ты живёшь на via Irnerio, Том? (на «ты»)",
+    "Паола живёт на piazza Garibaldi.",
+    "Я живу на piazza Verdi. А ты? (на «ты»)",
+    "Я из Неаполя, но живу здесь, на via Cavour.",
+    "Привет, Роберто! Ты живёшь на piazza Garibaldi? (на «ты»)",
+    "Франко не австриец: он швейцарец.",
+    "Я говорю по-португальски и по-английски.",
+    "Пабло из Мадрида, в Испании.",
+    "Джулия и Лаура — итальянки, из Неаполя.",
+    "Я китаец, но живу в Италии.",
+    "Сильвия — швейцарка и живёт в Швейцарии.",
+    "Я живу в Париже, во Франции.",
+    "Извини, ты говоришь по-немецки? (на «ты»)"
    ],
    "roleplay": {
     "scenario": "Сегодня ваш первый день в школе итальянского языка во Флоренции. Расскажите однокурснику, откуда вы, кто вы по национальности и на каких языках говорите, и задайте ему те же вопросы."
    },
    "culture": "Итальянцы очень привязаны к родному городу или региону, поэтому на вопрос Di dove sei? естественно назвать город (Sono di Napoli), а не просто страну. Помните, что национальности и языки в итальянском, как и в русском, пишутся с маленькой буквы: italiano, inglese.",
    "reading": {
-    "en": "EN: Hi everyone!\n\nMy name is Pablo and I'm Spanish, from Madrid. Madrid is a very big and very beautiful city. I speak Spanish, English and a little Italian.\n\nAna and I are here in Bologna. Ana is Spanish, from Madrid. We are students.\n\nThere are twelve of us here, students from four countries. Tom is American, from Boston. Emma and Alice are English, from London. Marie is French, from Paris.\n\nAnd you, where are you from? Are you Italian?\n\nSee you soon!\nPablo",
+    "en": "Всем привет!\n\nМеня зовут Пабло, я испанец, из Мадрида. Мадрид — очень большой и очень красивый город. Я говорю по-испански, по-английски и немного по-итальянски.\n\nМы с Аной сейчас здесь, в Болонье. Ана испанка, из Мадрида. Мы студенты.\n\nЗдесь нас двенадцать человек, студентов из четырёх стран. Том американец, из Бостона. Эмма и Элис англичанки, из Лондона. Мари француженка, из Парижа.\n\nА вы, откуда вы? Вы итальянец (итальянка)?\n\nДо скорой встречи!\nПабло",
     "questions": [
      {
-      "q": "EN: Which city is Pablo from?",
+      "q": "Из какого города Пабло?",
       "options": [
-       "EN: Madrid",
-       "EN: Bologna",
-       "EN: Paris"
+       "Мадрид",
+       "Болонья",
+       "Париж"
       ]
      },
      {
-      "q": "EN: How does Pablo describe Madrid?",
+      "q": "Как Пабло описывает Мадрид?",
       "options": [
-       "EN: Very big and very beautiful",
-       "EN: Small but beautiful",
-       "EN: Big but not very beautiful"
+       "Очень большой и очень красивый",
+       "Маленький, но красивый",
+       "Большой, но не очень красивый"
       ]
      },
      {
-      "q": "EN: How much Italian does Pablo speak?",
+      "q": "Насколько хорошо Пабло говорит по-итальянски?",
       "options": [
-       "EN: None",
-       "EN: A little",
-       "EN: Very well"
+       "Совсем не говорит",
+       "Немного",
+       "Очень хорошо"
       ]
      },
      {
-      "q": "EN: Where are Pablo and Ana now?",
+      "q": "Где сейчас Пабло и Ана?",
       "options": [
-       "EN: In Bologna",
-       "EN: In London",
-       "EN: In Madrid"
+       "В Болонье",
+       "В Лондоне",
+       "В Мадриде"
       ]
      },
      {
-      "q": "EN: What nationality is Ana?",
+      "q": "Какой национальности Ана?",
       "options": [
-       "EN: Italian",
-       "EN: Spanish",
-       "EN: French"
+       "Итальянка",
+       "Испанка",
+       "Француженка"
       ]
      },
      {
-      "q": "EN: How many students are there in the class?",
+      "q": "Сколько студентов в классе?",
       "options": [
-       "EN: Three",
-       "EN: Twelve",
-       "EN: Four"
+       "Три",
+       "Двенадцать",
+       "Четыре"
       ]
      }
     ],
     "tf": [
-     "EN: Pablo is from Madrid.",
-     "EN: Madrid is a small city.",
-     "EN: Ana and Pablo are in Bologna.",
-     "EN: Ana is Italian.",
-     "EN: Tom is from Boston.",
-     "EN: The students are from three countries.",
-     "EN: Alice is English.",
-     "EN: Emma and Alice are American."
+     "Пабло из Мадрида.",
+     "Мадрид — маленький город.",
+     "Ана и Пабло в Болонье.",
+     "Ана — итальянка.",
+     "Том из Бостона.",
+     "Студенты из трёх стран.",
+     "Элис — англичанка.",
+     "Эмма и Элис — американки."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Who can it describe: only a man, only a woman, or a man or a woman?",
+     "ask": "Кого оно может описывать: только мужчину, только женщину или и мужчину, и женщину?",
      "bins": [
-      "EN: only a man",
-      "EN: only a woman",
-      "EN: a man or a woman"
+      "только мужчину",
+      "только женщину",
+      "и мужчину, и женщину"
      ]
     },
     {
-     "ask": "EN: A country or a city?",
+     "ask": "Страна или город?",
      "bins": [
-      "EN: a country",
-      "EN: a city"
+      "страна",
+      "город"
      ]
     },
     {
-     "en": "EN: Hi! My name is Laura and I'm Italian, from Naples, but I live in Bologna. Emma and Marco are friends of Tom's. Tom is American, from Boston. Ana and Pablo, are you from Madrid? And you, are you from here?"
+     "en": "Привет! Меня зовут Лаура, я итальянка, из Неаполя, но живу в Болонье. Эмма и Марко — друзья Тома. Том американец, из Бостона. Ана и Пабло, вы из Мадрида? А вы, вы здешние?"
     },
     {
-     "en": "EN: I don't speak German."
+     "en": "Я не говорю по-немецки."
     },
     {
-     "en": "EN: Marco isn't from Milan."
+     "en": "Марко не из Милана."
     },
     {
-     "en": "EN: Are you English? (informal)"
+     "en": "Ты англичанин? (на «ты»)"
     },
     {
-     "en": "EN: I don't live in Rome."
+     "en": "Я не живу в Риме."
     },
     {
-     "en": "EN: You aren't from Naples. (informal)"
+     "en": "Ты не из Неаполя. (на «ты»)"
     },
     {
-     "en": "EN: We aren't from Florence."
+     "en": "Мы не из Флоренции."
     }
    ],
    "pratica": {
-    "setting": "EN: At the desk of the school office, Pablo signs up for the Italian class.",
+    "setting": "У стойки секретариата школы Пабло записывается на курс итальянского.",
     "lines": [
-     "EN: Hello! Can I help you?",
-     "EN: Good morning. I'm Pablo García, for the Italian class.",
-     "EN: How do you spell García?",
-     "EN: G, A, R, C, I, A.",
-     "EN: Thank you. Are you Spanish?",
-     "EN: Yes, I'm Spanish, from Madrid. But I live here in Bologna.",
-     "EN: And Italian?",
-     "EN: A little. But I speak Spanish and English well.",
-     "EN: Very good. You're in the A1 class, with Paolo Bianchi.",
-     "EN: Thank you! See you soon, madam."
+     "Здравствуйте! Чем могу помочь?",
+     "Доброе утро. Я Пабло Гарсия, на курс итальянского.",
+     "Как пишется García?",
+     "G, A, R, C, I, A.",
+     "Спасибо. Вы испанец?",
+     "Да, я испанец, из Мадрида. Но живу здесь, в Болонье.",
+     "А итальянский?",
+     "Немного. Но я хорошо говорю по-испански и по-английски.",
+     "Очень хорошо. Вы в группе A1, у Паоло Бьянки.",
+     "Спасибо! До скорой встречи, синьора."
     ],
     "phrases": [
      [
-      "EN: Asking and giving nationality (formal)",
-      "EN: Are you Italian? No, I'm Spanish."
+      "Спросить о национальности и ответить (на «вы»)",
+      "Вы итальянец? Нет, я испанец."
      ],
      [
-      "EN: Asking and giving origin (formal)",
-      "EN: Excuse me, where are you from? I'm from Madrid, in Spain."
+      "Спросить о происхождении и ответить (на «вы»)",
+      "Извините, откуда вы? Я из Мадрида, это в Испании."
      ],
      [
-      "EN: Saying where you live",
-      "EN: I live here, on Via Zamboni."
+      "Сказать, где вы живёте",
+      "Я живу здесь, на Via Zamboni."
      ],
      [
-      "EN: Saying which languages you speak",
-      "EN: I speak Spanish, English and Italian."
+      "Сказать, на каких языках вы говорите",
+      "Я говорю по-испански, по-английски и по-итальянски."
      ],
      [
-      "EN: Saying 'a little'",
-      "EN: French? Yes, a little."
+      "Сказать «немного»",
+      "Французский? Да, немного."
      ],
      [
-      "EN: Denying with non",
-      "EN: I don't live in Madrid, I live in Bologna."
+      "Отрицание с non",
+      "Я не живу в Мадриде, я живу в Болонье."
      ],
      [
-      "EN: Asking 'and you?' formally",
-      "EN: Fine, thanks. And you?"
+      "Спросить «а вы?» вежливо",
+      "Хорошо, спасибо. А вы?"
      ],
      [
-      "EN: Thanking",
+      "Поблагодарить",
       "Спасибо и до свидания, синьора!"
      ]
     ],
     "tf": [
-     "EN: Pablo is Spanish, from Madrid.",
-     "EN: Pablo lives in Madrid.",
-     "EN: Pablo is in the A1 class.",
-     "EN: Pablo is from Bologna.",
-     "EN: Pablo lives here in Bologna.",
-     "EN: Pablo is here for the English class.",
-     "EN: Pablo is in Paolo Bianchi's class.",
-     "EN: Pablo is in the B1 class."
+     "Пабло — испанец, из Мадрида.",
+     "Пабло живёт в Мадриде.",
+     "Пабло в группе A1.",
+     "Пабло из Болоньи.",
+     "Пабло живёт здесь, в Болонье.",
+     "Пабло пришёл на курс английского.",
+     "Пабло в группе Паоло Бьянки.",
+     "Пабло в группе B1."
     ]
    },
    "realia": [
     {
-     "en": "EN: My name is Pablo García. I'm Spanish, from Madrid, in Spain. I speak Spanish and English, and a little Italian. I'm in the A1 Italian class.",
+     "en": "Меня зовут Пабло Гарсия. Я испанец, из Мадрида, это в Испании. Я говорю по-испански и по-английски, и немного по-итальянски. Я учусь в группе A1 по итальянскому.",
      "tf": [
-      "EN: Pablo is Spanish.",
-      "EN: Pablo is from Bologna.",
-      "EN: Madrid is in Spain.",
-      "EN: Pablo is in the French class.",
-      "EN: Pablo is in the A1 class.",
-      "EN: Pablo is French, from Paris.",
-      "EN: Pablo is in the Italian class.",
-      "EN: Madrid is in Italy."
+      "Пабло — испанец.",
+      "Пабло из Болоньи.",
+      "Мадрид находится в Испании.",
+      "Пабло в группе французского.",
+      "Пабло в группе A1.",
+      "Пабло — француз, из Парижа.",
+      "Пабло в группе итальянского.",
+      "Мадрид находится в Италии."
      ]
     }
    ],
@@ -2045,7 +2045,7 @@ ITALIANO.addLanguage({
     "prompt": "Напишите короткий рассказ о себе для онлайн-форума вашей языковой школы. Назовите своё имя, город и национальность, скажите, на каких языках вы говорите, и задайте читателю один вопрос."
    },
    "writing2": {
-    "prompt": "EN: Fill in the school's enrolment form with your own details."
+    "prompt": "Заполните анкету для записи в школу, указав свои данные."
    },
    "speaking": {
     "prompt": "Представьтесь своей новой группе итальянского языка.",
@@ -2058,13 +2058,13 @@ ITALIANO.addLanguage({
    }
   },
   "a1-03": {
-   "subtitle": "EN: Ordering, prices and paying at the café",
+   "subtitle": "Заказ, цены и оплата в баре",
    "goals": [
     "Заказывать напитки и еду",
-    "EN: Ask the price of one thing and the total",
-    "EN: Pay, and understand the amount",
-    "EN: Say what you want with or without",
-    "EN: Read a price list and a receipt"
+    "Спросить цену одной вещи и общую сумму",
+    "Заплатить и понять сумму",
+    "Сказать, чего вы хотите, с чем-то или без",
+    "Читать прейскурант и чек"
    ],
    "vocab": [
     [
@@ -2101,39 +2101,39 @@ ITALIANO.addLanguage({
     ],
     [
      "жаркий, тёплый, горячий",
-     "EN: The tea is very hot."
+     "Чай очень горячий."
     ],
     [
      "холодный",
-     "EN: Excuse me, is the beer cold?"
+     "Извините, пиво холодное?"
     ],
     [
-     "EN: fresh orange juice",
-     "EN: A large fresh orange juice, please."
+     "свежевыжатый апельсиновый сок",
+     "Большой свежевыжатый апельсиновый сок, пожалуйста."
     ],
     [
-     "EN: still (of water)",
-     "EN: Still water costs one euro."
+     "негазированная (о воде)",
+     "Негазированная вода стоит один евро."
     ],
     [
-     "EN: sparkling",
-     "EN: Is the sparkling water cold?"
+     "газированная",
+     "Газированная вода холодная?"
     ],
     [
-     "EN: cup",
-     "EN: A tea in a large cup, please."
+     "чашка",
+     "Чай в большой чашке, пожалуйста."
     ],
     [
-     "EN: drink",
-     "EN: Tea is a hot drink."
+     "напиток",
+     "Чай — горячий напиток."
     ],
     [
-     "EN: espresso with a dash of milk",
-     "EN: A macchiato for me, please."
+     "эспрессо с каплей молока",
+     "Мне макьято, пожалуйста."
     ],
     [
-     "EN: hot chocolate",
-     "EN: I'll have a hot chocolate and a croissant."
+     "горячий шоколад",
+     "Я возьму горячий шоколад и круассан."
     ],
     [
      "бар, кафе",
@@ -2157,47 +2157,47 @@ ITALIANO.addLanguage({
     ],
     [
      "завтракать",
-     "EN: I have a cappuccino and a croissant for breakfast."
+     "Я завтракаю капучино и круассаном."
     ],
     [
-     "EN: breakfast",
-     "EN: For breakfast I have a coffee and a biscuit."
+     "завтрак",
+     "На завтрак я беру кофе и печенье."
     ],
     [
-     "EN: biscuit",
-     "EN: A coffee with two biscuits, please."
+     "печенье",
+     "Кофе и два печенья, пожалуйста."
     ],
     [
-     "EN: cereal",
-     "EN: For breakfast I'd like a yoghurt with cereal."
+     "хлопья",
+     "На завтрак я хотел бы йогурт с хлопьями."
     ],
     [
-     "EN: butter",
-     "EN: I'd like a toasted sandwich without butter, please."
+     "масло (сливочное)",
+     "Мне, пожалуйста, тост без масла."
     ],
     [
-     "EN: ham",
-     "EN: The ham is very good."
+     "ветчина",
+     "Ветчина очень вкусная."
     ],
     [
-     "EN: yoghurt",
-     "EN: A yoghurt and a coffee, please."
+     "йогурт",
+     "Йогурт и кофе, пожалуйста."
     ],
     [
-     "EN: toasted sandwich",
-     "EN: A toasted sandwich and a tea, please."
+     "тост (горячий сэндвич)",
+     "Тост и чай, пожалуйста."
     ],
     [
-     "EN: savoury, salty",
-     "EN: A savoury croissant for me, please."
+     "солёный",
+     "Мне, пожалуйста, солёный круассан."
     ],
     [
-     "EN: sandwich (triangle of soft bread)",
-     "EN: A sandwich and a sparkling water, please."
+     "сэндвич (треугольник из мягкого хлеба)",
+     "Сэндвич и газированную воду, пожалуйста."
     ],
     [
-     "EN: jam",
-     "EN: A croissant with jam, please."
+     "джем",
+     "Круассан с джемом, пожалуйста."
     ],
     [
      "я хотел бы, я хотела бы",
@@ -2229,62 +2229,62 @@ ITALIANO.addLanguage({
     ],
     [
      "платить",
-     "EN: I'd like to pay, please."
+     "Я бы хотел заплатить, пожалуйста."
     ],
     [
-     "EN: in cash",
-     "EN: I'd like to pay in cash."
+     "наличными",
+     "Я бы хотел заплатить наличными."
     ],
     [
-     "EN: price list",
-     "EN: Excuse me, where is the price list?"
+     "прейскурант / меню с ценами",
+     "Извините, где прейскурант?"
     ],
     [
-     "EN: money",
-     "EN: The money is here."
+     "деньги",
+     "Деньги здесь."
     ],
     [
-     "EN: straight away",
-     "EN: Two coffees? Straight away!"
+     "сейчас же / сразу",
+     "Два кофе? Сейчас!"
     ],
     [
-     "EN: price",
-     "EN: Three euros for a fresh orange juice? That's a good price!"
+     "цена",
+     "Три евро за свежевыжатый апельсиновый сок? Хорошая цена!"
     ],
     [
-     "EN: change (money back)",
-     "EN: Here is your change, madam."
+     "сдача",
+     "Вот ваша сдача, синьора."
     ],
     [
-     "EN: credit card",
-     "EN: Here is the credit card."
+     "кредитная карта",
+     "Вот кредитная карта."
     ],
     [
-     "EN: total",
-     "EN: The total is six euros twenty."
+     "итого / общая сумма",
+     "Итого — шесть евро двадцать центов."
     ],
     [
      "чек",
-     "EN: Excuse me, the receipt, please."
+     "Извините, чек, пожалуйста."
     ],
     [
-     "EN: debit card; cash machine",
-     "EN: I'd like to pay by debit card."
+     "дебетовая карта; банкомат",
+     "Я бы хотел заплатить дебетовой картой."
     ],
     [
-     "EN: cent (one hundredth of a euro)",
-     "EN: Excuse me, does the biscuit cost fifty cents?"
+     "цент (сотая часть евро)",
+     "Извините, печенье стоит пятьдесят центов?"
     ]
    ],
    "fields": [
-    "EN: drinks",
-    "EN: breakfast and snacks",
-    "EN: money and paying"
+    "напитки",
+    "завтрак и перекусы",
+    "деньги и оплата"
    ],
    "grammar": [
     {
      "h": "Существительные: мужской или женский род, единственное или множественное число",
-     "body": "EN: Every Italian noun is **masculine** or **feminine**, and the ending usually tells you which. Nouns in **-o** are mostly masculine (**panino**, **cornetto**); nouns in **-a** are mostly feminine (**birra**, **tazza**).\n\nNouns in **-e** can be masculine or feminine: **il bicchiere** is masculine, **la chiave** and **la lezione** are feminine. Learn them with their gender. Nouns in **-zione** and **-tà** are feminine (**la lezione**, **la città**).\n\nTo make the plural, **-o** becomes **-i** (**panino**, **panini**), **-a** becomes **-e** (**birra**, **birre**) and **-e** becomes **-i** (**bicchiere**, **bicchieri**).\n\nNouns that end in an accented vowel or in a consonant do not change in the plural: **un caffè**, **due caffè**; **un bar**, **due bar**. The word for 'the' also changes with gender and number; Unit 4 explains it fully.",
+     "body": "Каждое итальянское существительное — **мужского** или **женского** рода, и обычно это видно по окончанию. Существительные на **-o** в основном мужского рода (**panino**, **cornetto**); существительные на **-a** в основном женского рода (**birra**, **tazza**).\n\nСуществительные на **-e** могут быть и мужского, и женского рода: **il bicchiere** — мужского, **la chiave** и **la lezione** — женского. Запоминайте их вместе с родом. Существительные на **-zione** и **-tà** — женского рода (**la lezione**, **la città**).\n\nЧтобы образовать множественное число, **-o** меняется на **-i** (**panino**, **panini**), **-a** — на **-e** (**birra**, **birre**), а **-e** — на **-i** (**bicchiere**, **bicchieri**).\n\nСуществительные, оканчивающиеся на ударную гласную или на согласную, во множественном числе не меняются: **un caffè**, **due caffè**; **un bar**, **due bar**. Слово, соответствующее «the», тоже меняется по роду и числу; подробно это объясняется в уроке 4.",
      "table": [
       [
        "panino (m.)",
@@ -2314,13 +2314,13 @@ ITALIANO.addLanguage({
      ],
      "examples": [
       "Два капучино, пожалуйста.",
-      "EN: Three sandwiches and two beers, thanks.",
-      "EN: Four coffees and two teas, please."
+      "Три сэндвича и два пива, спасибо.",
+      "Четыре кофе и два чая, пожалуйста."
      ]
     },
     {
      "h": "Неопределённый артикль: un, uno, una, un'",
-     "body": "EN: **Un**, **uno**, **una** and **un'** all mean 'a' or 'an'. The form depends on the gender of the noun and on its first letters.\n\nMasculine nouns take **un**: **un caffè**, **un amico**. Before **s** + consonant, **z**, **ps**, **gn** and **y** they take **uno**: **uno studente**, **uno zio**, **uno psicologo**, **uno yogurt**. Masculine **un** never takes an apostrophe.\n\nFeminine nouns take **una** before a consonant (**una birra**, **una signora**) and **un'** before a vowel (**un'acqua**, **un'amica**).\n\n**Buono** before a noun shortens like **un**: **buon caffè**, **buon appetito**. The feminine stays **buona**: **buona giornata**.",
+     "body": "**Un**, **uno**, **una** и **un'** — всё это неопределённый артикль («a», «an»). Форма зависит от рода существительного и от его первых букв.\n\nСуществительные мужского рода берут **un**: **un caffè**, **un amico**. Перед **s** + согласная, **z**, **ps**, **gn** и **y** берётся **uno**: **uno studente**, **uno zio**, **uno psicologo**, **uno yogurt**. Мужской **un** никогда не пишется с апострофом.\n\nСуществительные женского рода берут **una** перед согласной (**una birra**, **una signora**) и **un'** перед гласной (**un'acqua**, **un'amica**).\n\n**Buono** перед существительным сокращается так же, как **un**: **buon caffè**, **buon appetito**. Женский род остаётся **buona**: **buona giornata**.",
      "table": [
       [
        "un",
@@ -2329,7 +2329,7 @@ ITALIANO.addLanguage({
       ],
       [
        "uno",
-       "EN: masculine before s + consonant, z, ps, gn, y",
+       "мужской род перед s + согласная, z, ps, gn, y",
        "uno studente, uno yogurt"
       ],
       [
@@ -2344,45 +2344,45 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: A coffee and a fresh orange juice, please.",
-      "EN: A sparkling water for me.",
-      "EN: Roberto is a Swiss student."
+      "Кофе и свежевыжатый апельсиновый сок, пожалуйста.",
+      "Мне газированную воду.",
+      "Роберто — швейцарский студент."
      ]
     },
     {
-     "h": "EN: Ordering and paying",
-     "body": "EN: There are three easy ways to order. **Vorrei** (I would like) is the polite one: **Vorrei un cappuccino, per favore.** **Per me** (for me) simply names what you want: **Per me un caffè.** **Prendo** (I'll have) is a form of the verb **prendere**; for now, use it as a ready-made word. You will also hear **voglio** (I want), another fixed form for now: it is too direct for ordering, so order with **vorrei**, but people say **voglio** when they refuse or insist: **No, grazie, non voglio latte.**\n\nTo ask the price of one thing, say **Quanto costa?** or **Quanto costa un cornetto?** To ask the total, say **Quant'è?** The answer often starts with **Sono**: **Sono tre euro.**\n\n**Euro** never changes: **un euro**, **due euro**, **venti euro**. A price is said with **e** between the euros and the cents: **due euro e cinquanta** (2,50 euros; Italian writes a comma where English writes a point).\n\n**Con** means 'with' and **senza** means 'without': **un tè con latte**, **un caffè senza zucchero**.",
+     "h": "Заказ и оплата",
+     "body": "Есть три простых способа сделать заказ. **Vorrei** («я бы хотел») — вежливый: **Vorrei un cappuccino, per favore.** **Per me** («мне») просто называет то, что вы хотите: **Per me un caffè.** **Prendo** («я возьму») — форма глагола **prendere**; пока пользуйтесь ею как готовым словом. Вы также услышите **voglio** («я хочу»), пока тоже как готовую форму: для заказа она слишком резкая, поэтому заказывайте с **vorrei**, но **voglio** говорят, когда отказываются или настаивают: **No, grazie, non voglio latte.**\n\nЧтобы узнать цену одной вещи, скажите **Quanto costa?** или **Quanto costa un cornetto?** Чтобы узнать общую сумму, скажите **Quant'è?** Ответ часто начинается с **Sono**: **Sono tre euro.**\n\n**Euro** не изменяется: **un euro**, **due euro**, **venti euro**. Цена произносится с **e** между евро и центами: **due euro e cinquanta** (2,50 евро; по-итальянски пишут запятую там, где по-английски ставят точку).\n\n**Con** значит «с», а **senza** — «без»: **un tè con latte**, **un caffè senza zucchero**.",
      "table": [
       [
        "Vorrei un caffè.",
-       "EN: I would like a coffee."
+       "Я бы хотел кофе."
       ],
       [
        "Per me un tè.",
-       "EN: A tea for me."
+       "Мне чай."
       ],
       [
        "Prendo un cornetto.",
-       "EN: I'll have a croissant."
+       "Я возьму круассан."
       ],
       [
        "Quanto costa?",
-       "EN: How much is it?"
+       "Сколько это стоит?"
       ],
       [
        "Quant'è?",
-       "EN: How much is that altogether?"
+       "Сколько всего?"
       ],
       [
        "con / senza zucchero",
-       "EN: with / without sugar"
+       "с сахаром / без сахара"
       ]
      ],
      "examples": [
-      "EN: I would like a hot chocolate, please.",
-      "EN: How much is the toasted sandwich? Three euros fifty.",
-      "EN: How much is that altogether? That's five euros sixty.",
-      "EN: A macchiato without sugar for me."
+      "Я бы хотел горячий шоколад, пожалуйста.",
+      "Сколько стоит тост? Три евро пятьдесят центов.",
+      "Сколько всего? Пять евро шестьдесят центов.",
+      "Мне макьято без сахара."
      ]
     }
    ],
@@ -2400,15 +2400,15 @@ ITALIANO.addLanguage({
     "Капучино без сахара, пожалуйста.",
     "Вот два круассана и чай.",
     "С вас пять евро восемьдесят центов, синьора.",
-    "EN: Excuse me, how much is the fresh orange juice?",
-    "EN: A macchiato and a biscuit for me.",
-    "EN: I'd like a large cappuccino, please.",
-    "EN: Excuse me, a little cold milk, please.",
-    "EN: I'll have a toasted sandwich and a still water.",
-    "EN: The total is eight euros forty.",
-    "EN: A fresh orange juice and a toasted sandwich. How much is that?",
-    "EN: My treat! Two coffees, please.",
-    "EN: A fruit juice for me, please."
+    "Извините, сколько стоит свежевыжатый апельсиновый сок?",
+    "Мне макьято и печенье.",
+    "Я бы хотел большой капучино, пожалуйста.",
+    "Извините, немного холодного молока, пожалуйста.",
+    "Я возьму тост и воду без газа.",
+    "Итого — восемь евро сорок центов.",
+    "Свежевыжатый апельсиновый сок и тост. Сколько всего?",
+    "Я угощаю! Два кофе, пожалуйста.",
+    "Мне фруктовый сок, пожалуйста."
    ],
    "dialogue": {
     "setting": "Эмма заказывает завтрак у стойки бара в Болонье.",
@@ -2428,120 +2428,120 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "EN: What does Emma order first?",
+      "q": "Что Эмма заказывает сначала?",
       "options": [
-       "EN: A tea",
-       "EN: A coffee",
-       "EN: A cappuccino"
+       "Чай",
+       "Кофе",
+       "Капучино"
       ]
      },
      {
-      "q": "EN: What does Emma ask the price of?",
+      "q": "О цене чего спрашивает Эмма?",
       "options": [
-       "EN: The cappuccino",
-       "EN: The croissant",
-       "EN: The water"
+       "Капучино",
+       "Круассан",
+       "Вода"
       ]
      },
      {
       "q": "Сколько стоит круассан?",
       "options": [
-       "EN: Two euros",
-       "EN: One euro fifty",
-       "EN: One euro twenty"
+       "Два евро",
+       "Один евро пятьдесят центов",
+       "Один евро двадцать центов"
       ]
      },
      {
-      "q": "EN: What else does Emma order?",
+      "q": "Что ещё заказывает Эмма?",
       "options": [
-       "EN: A glass of water",
-       "EN: An orange juice",
-       "EN: A glass of milk"
+       "Стакан воды",
+       "Апельсиновый сок",
+       "Стакан молока"
       ]
      },
      {
-      "q": "EN: How much is it altogether?",
+      "q": "Сколько всего?",
       "options": [
-       "EN: Three euros seventy",
-       "EN: Four euros",
-       "EN: Three euros twenty"
+       "Три евро семьдесят",
+       "Четыре евро",
+       "Три евро двадцать"
       ]
      },
      {
-      "q": "EN: How much money does Emma hand over?",
+      "q": "Сколько денег отдаёт Эмма?",
       "options": [
-       "EN: Three euros",
-       "EN: Four euros",
-       "EN: Five euros"
+       "Три евро",
+       "Четыре евро",
+       "Пять евро"
       ]
      }
     ]
    },
    "drills": [
-    "EN: Three croissants and a tea, please.",
-    "EN: Two cold beers, please.",
-    "EN: I'd like two glasses of water.",
-    "EN: Two coffees without sugar for me.",
-    "EN: Bar Roma and Bar Italia are two very good cafés.",
-    "EN: I'd like two sandwiches and a beer.",
-    "EN: Two fresh orange juices, please.",
-    "EN: Two cups of tea, please.",
-    "EN: For breakfast I have two biscuits.",
-    "EN: I'd like three cappuccinos and a tea.",
-    "EN: I'd like two toasted sandwiches and a beer.",
-    "EN: I'd like a cold beer.",
-    "EN: A macchiato and two teas, please.",
-    "EN: I'd like three sandwiches, please.",
-    "EN: I'll have a fresh orange juice.",
-    "EN: Luigi is a friend of Emma's.",
-    "EN: I'd like a cup of tea.",
-    "EN: For breakfast I have a croissant with jam.",
-    "EN: I'll have a cold beer.",
-    "EN: A toasted sandwich and a beer for me.",
-    "EN: I'd like a hot drink.",
-    "EN: A hot chocolate and two biscuits, please.",
-    "EN: I would like an iced tea, please.",
-    "EN: A tea with milk, please.",
-    "EN: A hot chocolate without sugar, please.",
-    "EN: How much is that altogether? That's six euros fifty.",
-    "EN: A hot chocolate costs two euros fifty.",
-    "EN: How much is that altogether? That's eight euros forty.",
-    "EN: How much does a sandwich cost?",
-    "EN: An orange juice for me.",
-    "EN: Here is the coffee, sir.",
-    "EN: I'd like to pay by credit card.",
-    "EN: A sandwich without butter, please.",
-    "EN: Excuse me, how much is the cappuccino?",
-    "EN: Good morning! A hot tea for me, please.",
-    "EN: Two cappuccinos? Straight away!",
-    "EN: Luigi is a student from Bologna.",
-    "EN: Emma is a friend of Paola's.",
-    "EN: I'd like a still water and a toasted sandwich.",
-    "EN: A large cappuccino for Paola, please.",
-    "EN: I'll have a sandwich and a beer.",
-    "EN: The lesson is very nice.",
-    "EN: Breakfast here is very good.",
-    "EN: It's an Italian lesson.",
-    "EN: Good morning, madam. I'd like a fresh orange juice, please.",
-    "EN: Excuse me, I'd like a toasted sandwich and a still water.",
-    "EN: I'd like two croissants and a coffee, please.",
-    "EN: I'd like to pay in cash, please.",
-    "EN: I'd like a macchiato without sugar, please.",
-    "EN: Good evening. I'd like a beer and a sandwich, please.",
-    "EN: Excuse me, I'd like a glass of sparkling water.",
-    "EN: Good evening. I'd like a still water, please.",
-    "EN: Excuse me, I'd like a hot chocolate, please.",
-    "EN: Hello. I'd like a sandwich and a juice, please.",
-    "EN: I'd like the bill, please.",
-    "EN: Excuse me, is the milk hot?",
-    "EN: Bologna is a very beautiful city.",
-    "EN: The lessons here are very nice.",
-    "EN: Rome and Naples are two famous cities.",
-    "EN: I don't want sugar, thanks.",
-    "EN: I want a cappuccino, not a tea!",
-    "EN: Good morning, madam. I'd like a cup of hot milk, please.",
-    "EN: An Italian breakfast for me: a macchiato and two biscuits.",
-    "EN: Tom is a foreigner here in Bologna."
+    "Три круассана и чай, пожалуйста.",
+    "Два холодных пива, пожалуйста.",
+    "Я бы хотел два стакана воды.",
+    "Для меня два кофе без сахара.",
+    "«Рома» и «Италия» — два очень хороших бара.",
+    "Я бы хотел два бутерброда и пиво.",
+    "Два свежевыжатых апельсиновых сока, пожалуйста.",
+    "Две чашки чая, пожалуйста.",
+    "На завтрак я беру два печенья.",
+    "Я бы хотел три капучино и чай.",
+    "Я бы хотел два тоста и пиво.",
+    "Я бы хотел холодное пиво.",
+    "Один макьято и два чая, пожалуйста.",
+    "Я бы хотел три сэндвича, пожалуйста.",
+    "Я возьму свежевыжатый апельсиновый сок.",
+    "Луиджи — друг Эммы.",
+    "Я бы хотел чашку чая.",
+    "На завтрак я беру круассан с джемом.",
+    "Я возьму холодное пиво.",
+    "Для меня тост и пиво.",
+    "Я бы хотел горячий напиток.",
+    "Один горячий шоколад и два печенья, пожалуйста.",
+    "Я бы хотел холодный чай, пожалуйста.",
+    "Чай с молоком, пожалуйста.",
+    "Горячий шоколад без сахара, пожалуйста.",
+    "Сколько с меня всего? Шесть евро пятьдесят.",
+    "Горячий шоколад стоит два евро пятьдесят.",
+    "Сколько с меня всего? Восемь евро сорок.",
+    "Сколько стоит сэндвич?",
+    "Для меня апельсиновый сок.",
+    "Вот ваш кофе, синьор.",
+    "Я бы хотел заплатить кредитной картой.",
+    "Сэндвич без масла, пожалуйста.",
+    "Извините, сколько стоит капучино?",
+    "Доброе утро! Для меня горячий чай, пожалуйста.",
+    "Два капучино? Сию минуту!",
+    "Луиджи — студент из Болоньи.",
+    "Эмма — подруга Паолы.",
+    "Я бы хотел воду без газа и тост.",
+    "Для Паолы большой капучино, пожалуйста.",
+    "Я возьму бутерброд и пиво.",
+    "Урок очень приятный.",
+    "Завтрак здесь очень вкусный.",
+    "Это урок итальянского.",
+    "Доброе утро, синьора. Я бы хотел свежевыжатый апельсиновый сок, пожалуйста.",
+    "Извините, я бы хотел тост и воду без газа.",
+    "Я бы хотел два круассана и кофе, пожалуйста.",
+    "Я бы хотел заплатить наличными, пожалуйста.",
+    "Я бы хотел макьято без сахара, пожалуйста.",
+    "Добрый вечер. Я бы хотел пиво и бутерброд, пожалуйста.",
+    "Извините, я бы хотел стакан газированной воды.",
+    "Добрый вечер. Я бы хотел воду без газа, пожалуйста.",
+    "Извините, я бы хотел горячий шоколад, пожалуйста.",
+    "Здравствуйте. Я бы хотел сэндвич и сок, пожалуйста.",
+    "Я бы хотел счёт, пожалуйста.",
+    "Извините, молоко горячее?",
+    "Болонья — очень красивый город.",
+    "Уроки здесь очень приятные.",
+    "Рим и Неаполь — два знаменитых города.",
+    "Я не хочу сахара, спасибо.",
+    "Я хочу капучино, а не чай!",
+    "Доброе утро, синьора. Я бы хотел чашку горячего молока, пожалуйста.",
+    "Для меня итальянский завтрак: макьято и два печенья.",
+    "Том — иностранец здесь, в Болонье."
    ],
    "roleplay": {
     "scenario": "Утром вы заходите в бар в Риме. Закажите напиток и что-нибудь поесть, спросите, сколько это стоит, и заплатите."
@@ -2551,188 +2551,188 @@ ITALIANO.addLanguage({
     "en": "Bar Roma — очень хороший бар, здесь, в Болонье. Кофе стоит один евро десять, а капучино — один евро пятьдесят. Капучино очень вкусный! Чай стоит два евро.\n\nКруассан стоит один евро двадцать. Сэндвич стоит четыре евро, а сэндвич с пивом — семь евро.\n\nЯ здесь с подругой. Я хотел бы чай без сахара и два круассана. Сколько с меня? Четыре евро сорок. Спасибо и до свидания!",
     "questions": [
      {
-      "q": "EN: Where is Bar Roma?",
+      "q": "Где находится бар «Рома»?",
       "options": [
-       "EN: In Florence",
-       "EN: In Rome",
-       "EN: In Bologna"
+       "Во Флоренции",
+       "В Риме",
+       "В Болонье"
       ]
      },
      {
-      "q": "EN: How much is a coffee?",
+      "q": "Сколько стоит кофе?",
       "options": [
-       "EN: Two euros",
-       "EN: One euro fifty",
-       "EN: One euro ten"
+       "Два евро",
+       "Один евро пятьдесят",
+       "Один евро десять"
       ]
      },
      {
-      "q": "EN: How much is a cappuccino?",
+      "q": "Сколько стоит капучино?",
       "options": [
-       "EN: One euro fifty",
-       "EN: Two euros",
-       "EN: One euro ten"
+       "Один евро пятьдесят",
+       "Два евро",
+       "Один евро десять"
       ]
      },
      {
-      "q": "EN: What does the writer say is very good?",
+      "q": "Что, по словам автора, очень вкусно?",
       "options": [
-       "EN: The cappuccino",
-       "EN: The sandwich",
-       "EN: The tea"
+       "Капучино",
+       "Бутерброд",
+       "Чай"
       ]
      },
      {
-      "q": "EN: How much is a tea?",
+      "q": "Сколько стоит чай?",
       "options": [
-       "EN: Two euros",
-       "EN: One euro twenty",
-       "EN: Four euros"
+       "Два евро",
+       "Один евро двадцать",
+       "Четыре евро"
       ]
      },
      {
-      "q": "EN: How much is a croissant?",
+      "q": "Сколько стоит круассан?",
       "options": [
-       "EN: One euro twenty",
-       "EN: One euro ten",
-       "EN: Two euros"
+       "Один евро двадцать",
+       "Один евро десять",
+       "Два евро"
       ]
      }
     ],
     "tf": [
-     "EN: Bar Roma is in Bologna.",
-     "EN: Bar Roma is in Rome.",
-     "EN: A coffee costs one euro ten.",
-     "EN: A cappuccino costs two euros.",
-     "EN: A tea costs two euros.",
-     "EN: A croissant costs one euro fifty.",
-     "EN: A sandwich with a beer costs seven euros.",
-     "EN: A sandwich costs five euros."
+     "Бар «Рома» находится в Болонье.",
+     "Бар «Рома» находится в Риме.",
+     "Кофе стоит один евро десять.",
+     "Капучино стоит два евро.",
+     "Чай стоит два евро.",
+     "Круассан стоит один евро пятьдесят.",
+     "Бутерброд с пивом стоит семь евро.",
+     "Бутерброд стоит пять евро."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Who says it: the customer or the barista?",
+     "ask": "Кто это говорит: клиент или бариста?",
      "bins": [
-      "EN: the customer",
-      "EN: the barista"
+      "клиент",
+      "бариста"
      ]
     },
     {
-     "ask": "EN: Masculine or feminine?",
+     "ask": "Мужской или женский род?",
      "bins": [
-      "EN: masculine",
-      "EN: feminine"
+      "мужской род",
+      "женский род"
      ]
     },
     {
-     "en": "EN: Good morning! I'd like a cappuccino and two croissants, please. The cappuccino without sugar, thanks. How much is that? That's four euros."
+     "en": "Доброе утро! Мне, пожалуйста, капучино и два круассана. Капучино без сахара, спасибо. Сколько с меня? Четыре евро."
     },
     {
-     "en": "EN: I'd like two sandwiches."
+     "en": "Я хотел бы два бутерброда."
     },
     {
-     "en": "EN: Two cold beers, please."
+     "en": "Два холодных пива, пожалуйста."
     },
     {
-     "en": "EN: Two coffees and two croissants, thanks."
+     "en": "Два кофе и два круассана, спасибо."
     },
     {
-     "en": "EN: A cappuccino, please."
+     "en": "Один капучино, пожалуйста."
     },
     {
-     "en": "EN: A fresh orange juice, thanks."
+     "en": "Один свежевыжатый апельсиновый сок, спасибо."
     },
     {
-     "en": "EN: I'll have a toasted sandwich."
+     "en": "Я возьму тост."
     }
    ],
    "pratica": {
-    "setting": "EN: A busy morning at the Bar Roma: Emma pays at the till first, then takes the receipt to the counter.",
+    "setting": "Оживлённое утро в баре «Рома»: Эмма сначала платит в кассе, потом несёт чек к стойке.",
     "lines": [
-     "EN: Good morning, madam. What would you like?",
-     "EN: Good morning. I'd like a cappuccino and a croissant, please.",
-     "EN: A cappuccino and a croissant. Anything else?",
-     "EN: No, thank you, madam. How much is that?",
-     "EN: That's two euros seventy.",
-     "EN: Here are five euros. And the receipt, please.",
-     "EN: Here are the receipt and the change: two euros thirty.",
-     "EN: Thank you. And the cappuccino?",
-     "EN: Take the receipt to the barista, please.",
-     "EN: Thanks, have a nice day!"
+     "Доброе утро, синьора. Что желаете?",
+     "Доброе утро. Мне, пожалуйста, капучино и круассан.",
+     "Капучино и круассан. Что-нибудь ещё?",
+     "Нет, спасибо, синьора. Сколько с меня?",
+     "Два евро семьдесят.",
+     "Вот пять евро. И чек, пожалуйста.",
+     "Вот чек и сдача: два евро тридцать.",
+     "Спасибо. А капучино?",
+     "Отнесите чек баристе, пожалуйста.",
+     "Спасибо, хорошего дня!"
     ],
     "phrases": [
      [
-      "EN: Ordering politely",
-      "EN: I'd like a fresh orange juice, please."
+      "Вежливый заказ",
+      "Мне, пожалуйста, свежевыжатый апельсиновый сок."
      ],
      [
-      "EN: Ordering for me",
-      "EN: A coffee and a croissant for me."
+      "Заказ для себя",
+      "Мне кофе и круассан."
      ],
      [
-      "EN: Adding one more thing",
-      "EN: And a sparkling water, please."
+      "Добавить ещё что-нибудь",
+      "И газированную воду, пожалуйста."
      ],
      [
-      "EN: Saying that's all",
-      "EN: No, thank you, madam."
+      "Сказать, что это всё",
+      "Нет, спасибо, синьора."
      ],
      [
-      "EN: Asking the total",
-      "EN: How much is it altogether, please?"
+      "Спросить общую сумму",
+      "Сколько всего с меня, пожалуйста?"
      ],
      [
-      "EN: Handing over money",
-      "EN: Here are ten euros, madam."
+      "Передать деньги",
+      "Вот десять евро, синьора."
      ],
      [
-      "EN: Asking for the receipt",
-      "EN: The receipt, please."
+      "Попросить чек",
+      "Чек, пожалуйста."
      ],
      [
-      "EN: Thanking and wishing a good day",
-      "EN: Thank you and have a nice day!"
+      "Поблагодарить и пожелать хорошего дня",
+      "Спасибо и хорошего дня!"
      ]
     ],
     "tf": [
-     "EN: A cappuccino and a croissant for Emma.",
-     "EN: A tea and a croissant for Emma.",
-     "EN: The total is 2.70 euros.",
-     "EN: The total is 5 euros.",
-     "EN: The change is 2.30 euros.",
-     "EN: The change is 2.70 euros.",
-     "EN: The receipt is for the barista.",
-     "EN: The receipt is for the cashier."
+     "Капучино и круассан для Эммы.",
+     "Чай и круассан для Эммы.",
+     "Общая сумма — 2.70 евро.",
+     "Общая сумма — 5 евро.",
+     "Сдача — 2.30 евро.",
+     "Сдача — 2.70 евро.",
+     "Чек предназначен для баристы.",
+     "Чек предназначен для кассира."
     ]
    },
    "realia": [
     {
-     "en": "EN: Price list\nBar Roma | Euros\nCoffee | 1.10\nCappuccino | 1.50\nTea | 2.00\nCroissant | 1.20\nSandwich | 4.00\nSandwich with beer | 7.00\nGlass of water | 1.00\nFresh orange juice | 3.00\nToasted sandwich | 3.50\nHot chocolate | 2.50",
+     "en": "Прайс-лист\nBar Roma | Евро\nКофе | 1.10\nКапучино | 1.50\nЧай | 2.00\nКруассан | 1.20\nБутерброд | 4.00\nБутерброд с пивом | 7.00\nСтакан воды | 1.00\nСвежевыжатый апельсиновый сок | 3.00\nТост | 3.50\nГорячий шоколад | 2.50",
      "tf": [
-      "EN: The cappuccino costs 1.50 euros.",
-      "EN: The tea costs 1.50 euros.",
-      "EN: The sandwich costs 4.00 euros.",
-      "EN: The sandwich with beer costs 4.00 euros.",
-      "EN: A glass of water costs 1.00 euro.",
-      "EN: The fresh orange juice costs 2.50 euros.",
-      "EN: The toasted sandwich costs 3.50 euros.",
-      "EN: The hot chocolate costs 3.50 euros."
+      "Капучино стоит 1.50 евро.",
+      "Чай стоит 1.50 евро.",
+      "Бутерброд стоит 4.00 евро.",
+      "Бутерброд с пивом стоит 4.00 евро.",
+      "Стакан воды стоит 1.00 евро.",
+      "Свежевыжатый апельсиновый сок стоит 2.50 евро.",
+      "Тост стоит 3.50 евро.",
+      "Горячий шоколад стоит 3.50 евро."
      ]
     },
     {
-     "en": "EN: Bar Roma\nCoffee: 1.10\nCroissant: 1.20\nFresh orange juice: 3.00\nTotal: 5.30\nCash: 10.00\nChange: 4.70",
+     "en": "Bar Roma\nКофе: 1.10\nКруассан: 1.20\nСвежевыжатый апельсиновый сок: 3.00\nИтого: 5.30\nНаличные: 10.00\nСдача: 4.70",
      "tf": [
-      "EN: The total is 5.30 euros.",
-      "EN: The total is 4.70 euros.",
-      "EN: The change is 4.70 euros.",
-      "EN: The change is 5.30 euros.",
-      "EN: The coffee costs 1.10 euros.",
-      "EN: The croissant costs 3.00 euros.",
-      "EN: The fresh orange juice costs 3.00 euros.",
-      "EN: The coffee costs 1.20 euros."
+      "Итого 5.30 евро.",
+      "Итого 4.70 евро.",
+      "Сдача — 4.70 евро.",
+      "Сдача — 5.30 евро.",
+      "Кофе стоит 1.10 евро.",
+      "Круассан стоит 3.00 евро.",
+      "Свежевыжатый апельсиновый сок стоит 3.00 евро.",
+      "Кофе стоит 1.20 евро."
      ]
     }
    ],
@@ -2740,7 +2740,7 @@ ITALIANO.addLanguage({
     "prompt": "Напишите другу короткое сообщение из бара в Италии. Скажите, где вы, что там вкусно и сколько стоят две-три вещи."
    },
    "writing2": {
-    "prompt": "EN: Write a note to the café with the order for three colleagues: say what each one wants, with or without something, and ask about the total (15-30 words)."
+    "prompt": "Напишите записку в кафе с заказом для трёх коллег: скажите, что хочет каждый, с чем-то или без чего-то, и спросите, сколько всего (15–30 слов)."
    },
    "speaking": {
     "prompt": "Вы у стойки итальянского бара. Сделайте заказ для себя и для друга.",
@@ -2748,119 +2748,119 @@ ITALIANO.addLanguage({
      "Поздоровайтесь с бариста",
      "Закажите два напитка",
      "Спросите, сколько стоит что-нибудь из еды",
-     "EN: Ask how much it is altogether"
+     "Спросите, сколько всего"
     ]
    }
   },
   "a1-04": {
-   "subtitle": "EN: Jobs, workplaces and studies",
+   "subtitle": "Профессии, места работы и учёба",
    "goals": [
-    "EN: Say what your job is and where you work",
-    "EN: Ask someone what they do, with tu and with Lei",
-    "EN: Say what you study",
-    "EN: Use regular -are verbs for all persons",
-    "EN: Use il, lo, la and their plurals"
+    "Скажите, кто вы по профессии и где работаете",
+    "Спросите собеседника, чем он занимается, на «ты» и на «вы» (Lei)",
+    "Скажите, что вы изучаете",
+    "Используйте правильные глаголы на -are во всех лицах",
+    "Используйте il, lo, la и их формы множественного числа"
    ],
    "vocab": [
     [
-     "EN: factory worker (f. l'operaia)",
-     "EN: Roberto is a factory worker in a factory in Bologna."
+     "рабочий на заводе (ж. р. l'operaia)",
+     "Роберто — рабочий на фабрике в Болонье."
     ],
     [
-     "EN: shop assistant (f. la commessa)",
-     "EN: The shop assistant speaks English and French."
+     "продавец (ж. р. la commessa)",
+     "Продавщица говорит по-английски и по-французски."
     ],
     [
-     "EN: office worker (f. l'impiegata)",
-     "EN: The office workers work a lot."
+     "служащий, сотрудник офиса (ж. р. l'impiegata)",
+     "Служащие много работают."
     ],
     [
-     "EN: doctor (f. la dottoressa)",
-     "EN: The doctor is at the hospital."
+     "врач (ж. р. la dottoressa)",
+     "Врач в больнице."
     ],
     [
-     "EN: waiter (f. la cameriera)",
-     "EN: The waiter is Spanish and speaks three languages."
+     "официант (ж. р. la cameriera)",
+     "Официант — испанец и говорит на трёх языках."
     ],
     [
-     "EN: architect",
-     "EN: The architect is French, but lives in Bologna."
+     "архитектор",
+     "Архитектор — француз, но живёт в Болонье."
     ],
     [
-     "EN: teacher",
-     "EN: The Spanish teacher is from Madrid."
+     "преподаватель, учитель",
+     "Преподаватель испанского родом из Мадрида."
     ],
     [
-     "EN: cook (f. la cuoca)",
-     "EN: The cook works in a restaurant."
+     "повар (ж. р. la cuoca)",
+     "Повар работает в ресторане."
     ],
     [
-     "EN: nurse (f. l'infermiera)",
-     "EN: The nurse is talking to the doctor."
+     "медбрат (ж. р. l'infermiera)",
+     "Медбрат разговаривает с врачом."
     ],
     [
-     "EN: secretary (f. la segretaria)",
-     "EN: The secretary is in the office."
+     "секретарь (ж. р. la segretaria)",
+     "Секретарь в офисе."
     ],
     [
-     "EN: model (f. la modella)",
-     "EN: Chiara is a model in Milan."
+     "модель, манекенщик (ж. р. la modella)",
+     "Кьяра работает моделью в Милане."
     ],
     [
-     "EN: singer",
-     "EN: The singer is famous in Italy."
+     "певец, певица",
+     "Певица известна в Италии."
     ],
     [
-     "EN: teacher, professor (f. la professoressa)",
-     "EN: The teacher teaches Italian in Bologna."
+     "преподаватель, профессор (ж. р. la professoressa)",
+     "Преподаватель преподаёт итальянский в Болонье."
     ],
     [
-     "EN: director, manager",
-     "EN: The manager speaks English and German."
+     "директор, руководитель",
+     "Директор говорит по-английски и по-немецки."
     ],
     [
-     "EN: ice-cream maker (f. la gelataia)",
-     "EN: Franco is an ice-cream maker in Bologna."
+     "мороженщик (ж. р. la gelataia)",
+     "Франко работает мороженщиком в Болонье."
     ],
     [
-     "EN: barista, barman",
-     "EN: The barista at the Bar Roma is very good."
+     "бариста, бармен",
+     "Бариста в баре «Рома» очень хороший."
     ],
     [
-     "EN: writer (f. la scrittrice)",
-     "EN: The writer lives in a small house."
+     "писатель (ж. р. la scrittrice)",
+     "Писатель живёт в маленьком доме."
     ],
     [
-     "EN: actor (f. l'attrice)",
-     "EN: The actress is American, but she speaks Italian."
+     "актёр (ж. р. l'attrice)",
+     "Актриса — американка, но говорит по-итальянски."
     ],
     [
-     "EN: journalist",
-     "EN: Laura is a journalist and speaks four languages."
+     "журналист",
+     "Лаура работает журналисткой и говорит на четырёх языках."
     ],
     [
-     "EN: musician",
-     "EN: The musicians are waiting at the café."
+     "музыкант",
+     "Музыканты ждут в баре."
     ],
     [
-     "EN: gardener (f. la giardiniera)",
-     "EN: The gardener is here, madam."
+     "садовник (ж. р. la giardiniera)",
+     "Садовник здесь, синьора."
     ],
     [
-     "EN: programmer",
-     "EN: The programmer works at a company in Milan."
+     "программист",
+     "Программист работает в компании в Милане."
     ],
     [
-     "EN: dentist",
-     "EN: Carla is a dentist in London."
+     "стоматолог",
+     "Карла работает стоматологом в Лондоне."
     ],
     [
-     "EN: engineer",
-     "EN: Daniel is an engineer at a company in Bologna."
+     "инженер",
+     "Даниэль работает инженером в компании в Болонье."
     ],
     [
-     "EN: police officer (f. la poliziotta)",
-     "EN: The police officer is talking to the foreigner."
+     "полицейский (ж. р. la poliziotta)",
+     "Полицейский разговаривает с иностранцем."
     ],
     [
      "офис",
@@ -2868,47 +2868,47 @@ ITALIANO.addLanguage({
     ],
     [
      "магазин",
-     "EN: The shop is small but nice."
+     "Магазин маленький, но красивый."
     ],
     [
      "ресторан",
      "На площади есть два ресторана."
     ],
     [
-     "EN: factory",
-     "EN: The factory is looking for factory workers with experience."
+     "фабрика",
+     "Фабрика ищет рабочих с опытом."
     ],
     [
-     "EN: hospital",
-     "EN: The hospital is looking for two nurses."
+     "больница",
+     "Больница ищет двух медбратьев."
     ],
     [
-     "EN: school",
-     "EN: The language school is big and beautiful."
+     "школа",
+     "Языковая школа большая и красивая."
     ],
     [
-     "EN: ice-cream shop",
-     "EN: Paola works in an ice-cream shop."
+     "магазин мороженого, кафе-мороженое",
+     "Паола работает в кафе-мороженом."
     ],
     [
-     "EN: company",
-     "EN: Luigi's company is small."
+     "компания, предприятие",
+     "Фирма Луиджи небольшая."
     ],
     [
-     "EN: university",
-     "EN: The University of Bologna is very famous."
+     "университет",
+     "Болонский университет очень известен."
     ],
     [
-     "EN: school office",
-     "EN: Excuse me, where's the school office?"
+     "секретариат",
+     "Простите, где секретариат?"
     ],
     [
-     "EN: practice, studio (of a dentist, architect)",
-     "EN: The dentist's practice is small."
+     "кабинет, студия (врача, архитектора)",
+     "Кабинет стоматолога небольшой."
     ],
     [
-     "EN: clinic",
-     "EN: The doctor works in a clinic."
+     "клиника",
+     "Врач (ж. р.) работает в клинике."
     ],
     [
      "работать",
@@ -2916,7 +2916,7 @@ ITALIANO.addLanguage({
     ],
     [
      "учиться, учить, изучать",
-     "EN: We study Italian at school."
+     "Мы изучаем итальянский в школе."
     ],
     [
      "жить (проживать)",
@@ -2924,7 +2924,7 @@ ITALIANO.addLanguage({
     ],
     [
      "работа",
-     "EN: Paola is looking for a job in a shop."
+     "Паола ищет работу в магазине."
     ],
     [
      "дом",
@@ -2932,78 +2932,78 @@ ITALIANO.addLanguage({
     ],
     [
      "делать",
-     "EN: What are you doing here?"
+     "Что вы здесь делаете?"
     ],
     [
-     "EN: to look for",
-     "EN: I'm looking for a job in a café."
+     "искать",
+     "Я ищу работу в баре."
     ],
     [
-     "EN: to wait, to wait for",
-     "EN: I'm waiting for Marco at the café."
+     "ждать",
+     "Я жду Марко в баре."
     ],
     [
-     "EN: to ask",
-     "EN: I ask the barista the price."
+     "спрашивать",
+     "Я спрашиваю у бариста цену."
     ],
     [
-     "EN: to think",
-     "EN: I think about work a lot."
+     "думать",
+     "Я много думаю о работе."
     ],
     [
-     "EN: good, clever",
-     "EN: Sara is a very good nurse."
+     "хороший, способный",
+     "Сара — очень хорошая медсестра."
     ],
     [
-     "EN: to teach",
-     "EN: Paolo Bianchi teaches Italian."
+     "преподавать",
+     "Паоло Бьянки преподаёт итальянский."
     ],
     [
-     "EN: course",
-     "EN: The Italian course is nice."
+     "курс",
+     "Курс итальянского хороший."
     ],
     [
-     "EN: easy",
-     "EN: The lesson is easy."
+     "лёгкий",
+     "Урок лёгкий."
     ],
     [
-     "EN: difficult",
-     "EN: The doctor's job is difficult."
+     "трудный",
+     "Работа врача трудная."
     ],
     [
-     "EN: colleague",
-     "EN: Giulia's colleague is from Naples."
+     "коллега (м. р.)",
+     "Коллега Джулии из Неаполя."
     ],
     [
      "зарабатывать",
-     "EN: The waiter doesn't earn much."
+     "Официант зарабатывает немного."
     ],
     [
-     "EN: hello (on the phone)",
-     "EN: Hello? It's Tom."
+     "алло (по телефону)",
+     "Алло? Это Том."
     ],
     [
-     "EN: experience",
-     "EN: We're looking for a cook with experience."
+     "опыт",
+     "Мы ищем повара с опытом."
     ],
     [
-     "EN: to learn",
-     "EN: I'm learning Italian in Bologna."
+     "учить, изучать",
+     "Я учу итальянский в Болонье."
     ],
     [
-     "EN: exam",
-     "EN: Is the English exam difficult?"
+     "экзамен",
+     "Экзамен по английскому трудный?"
     ]
    ],
    "fields": [
-    "EN: jobs",
-    "EN: workplaces",
-    "EN: work and study"
+    "профессии",
+    "места работы",
+    "работа и учёба"
    ],
    "grammar": [
     {
-     "h": "EN: Regular verbs in -are; verbs in -care and -gare",
-     "body": "EN: Most Italian verbs end in **-are** in the dictionary form (the infinitive), like **lavorare** (to work). To make the present, take off **-are** and add the six endings **-o, -i, -a, -iamo, -ate, -ano**: **lavoro, lavori, lavora, lavoriamo, lavorate, lavorano**.\n\nItalian has one present tense for both 'I work' and 'I am working': **Lavoro in un bar** can mean either.\n\nVerbs in **-care** and **-gare**, like **cercare** (to look for) and **pagare** (to pay), add an **h** before **-i** and **-iamo** to keep the hard sound of c and g: **cerchi, cerchiamo**; **paghi, paghiamo**.",
+     "h": "Правильные глаголы на -are; глаголы на -care и -gare",
+     "body": "Большинство итальянских глаголов в словарной форме (инфинитиве) оканчиваются на **-are**, например **lavorare** (работать). Чтобы образовать настоящее время, отбросьте **-are** и добавьте шесть окончаний **-o, -i, -a, -iamo, -ate, -ano**: **lavoro, lavori, lavora, lavoriamo, lavorate, lavorano**.\n\nВ итальянском одно настоящее время для «я работаю» и для «я сейчас работаю»: **Lavoro in un bar** может значить и то, и другое.\n\nГлаголы на **-care** и **-gare**, такие как **cercare** (искать) и **pagare** (платить), перед **-i** и **-iamo** получают букву **h**, чтобы сохранить твёрдый звук c и g: **cerchi, cerchiamo**; **paghi, paghiamo**.",
      "table": [
       [
        "io",
@@ -3043,15 +3043,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Sara works in a hospital.",
-      "EN: Do you live in Bologna?",
-      "EN: We pay in cash.",
-      "EN: The students are waiting for the teacher."
+      "Сара работает в больнице.",
+      "Ты живёшь в Болонье?",
+      "Мы платим наличными.",
+      "Студенты ждут преподавателя."
      ]
     },
     {
-     "h": "EN: Fare, and saying what you do",
-     "body": "EN: **Fare** (to do, to make) is irregular, so learn its forms by heart: **faccio, fai, fa, facciamo, fate, fanno**.\n\nTo ask someone's job, say **Che lavoro fai?** (tu) or **Che lavoro fa?** (Lei). To answer, use **faccio** + the article + the job (**Faccio l'infermiera**) or **sono** + the job with no article (**Sono infermiera**). To ask about studies, say **Che cosa studi?**\n\nVerbs whose stem ends in **-i**, like **studiare**, **mangiare** and **cominciare**, keep only one **i**: **tu studi**, **noi studiamo**.\n\nJob nouns follow patterns: **-o / -a** (**impiegato, impiegata**; **commesso, commessa**); **-iere / -iera** (**cameriere, cameriera**; **infermiere, infermiera**); **-tore / -trice** (**attore, attrice**); one form for both in **-ista** and **-ante** (**il barista, la barista**; **l'insegnante**); **-essa** (**studente, studentessa**; **dottore, dottoressa**). **Medico** is used for both men and women.",
+     "h": "Fare и как сказать, чем вы занимаетесь",
+     "body": "**Fare** (делать) — неправильный глагол, поэтому его формы нужно выучить наизусть: **faccio, fai, fa, facciamo, fate, fanno**.\n\nЧтобы спросить о профессии, скажите **Che lavoro fai?** (на «ты») или **Che lavoro fa?** (на «вы», Lei). Отвечая, используйте **faccio** + артикль + профессия (**Faccio l'infermiera**) или **sono** + профессия без артикля (**Sono infermiera**). Чтобы спросить об учёбе, скажите **Che cosa studi?**\n\nУ глаголов, основа которых оканчивается на **-i**, таких как **studiare**, **mangiare** и **cominciare**, остаётся только одна **i**: **tu studi**, **noi studiamo**.\n\nНазвания профессий образуются по моделям: **-o / -a** (**impiegato, impiegata**; **commesso, commessa**); **-iere / -iera** (**cameriere, cameriera**; **infermiere, infermiera**); **-tore / -trice** (**attore, attrice**); одна форма для мужчин и женщин на **-ista** и **-ante** (**il barista, la barista**; **l'insegnante**); **-essa** (**studente, studentessa**; **dottore, dottoressa**). Слово **medico** употребляется и для мужчин, и для женщин.",
      "table": [
       [
        "io",
@@ -3091,15 +3091,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: What do you do? - I'm a cook.",
-      "EN: Luigi is a cook in a restaurant.",
-      "EN: Ana studies English and Italian.",
-      "EN: Madam, what do you do?"
+      "Кем ты работаешь? — Я повар.",
+      "Луиджи — повар в ресторане.",
+      "Ана изучает английский и итальянский.",
+      "Синьора, кем вы работаете?"
      ]
     },
     {
      "h": "Определённый артикль: il, lo, l', la, i, gli, le",
-     "body": "EN: Italian has seven words for *the*. The form depends on the noun's gender, on its number (singular or plural) and on its first letters.\n\nMasculine nouns take **il** before most consonants and **l'** before a vowel. **Lo**, and **gli** in the plural, come before **s** + consonant, **z**, **ps**, **gn** and **y**: **lo studente**, **lo zio**, **gli zii**, **lo psicologo**, **lo yogurt**, **gli gnocchi**. Feminine nouns take **la** before a consonant and **l'** before a vowel.\n\nIn the plural, **il** becomes **i**, **lo** and **l'** become **gli**, and **la** and **l'** become **le**: **l'ufficio, gli uffici**; **l'amica, le amiche** (with an **h** to keep the hard sound).\n\nCountries take the article: **L'Italia è bella**, **la Spagna**. After **in** a singular country usually has no article (**in Italia**, **in Brasile**). After **di** the article normally stays: **la capitale della Francia**, **il nord della Spagna** (a few set phrases drop it: **la capitale d'Italia**). A plural country such as **gli Stati Uniti** always keeps its article. With a language after **parlare** and **studiare** the article is optional: **parlo inglese** or **parlo l'inglese**.",
+     "body": "В итальянском семь слов для *the* (определённого артикля). Его форма зависит от рода существительного, от числа (единственное или множественное) и от первых букв слова.\n\nМужские существительные берут **il** перед большинством согласных и **l'** перед гласной. **Lo**, а во множественном числе **gli**, ставятся перед **s** + согласная, **z**, **ps**, **gn** и **y**: **lo studente**, **lo zio**, **gli zii**, **lo psicologo**, **lo yogurt**, **gli gnocchi**. Женские существительные берут **la** перед согласной и **l'** перед гласной.\n\nВо множественном числе **il** превращается в **i**, **lo** и **l'** — в **gli**, а **la** и **l'** — в **le**: **l'ufficio, gli uffici**; **l'amica, le amiche** (с буквой **h**, чтобы сохранить твёрдый звук).\n\nНазвания стран употребляются с артиклем: **L'Italia è bella**, **la Spagna**. После **in** страна в единственном числе обычно стоит без артикля (**in Italia**, **in Brasile**). После **di** артикль, как правило, сохраняется: **la capitale della Francia**, **il nord della Spagna** (в нескольких устойчивых выражениях он опускается: **la capitale d'Italia**). Страна во множественном числе, например **gli Stati Uniti**, всегда сохраняет артикль. С названием языка после **parlare** и **studiare** артикль необязателен: **parlo inglese** или **parlo l'inglese**.",
      "table": [
       [
        "il",
@@ -3112,7 +3112,7 @@ ITALIANO.addLanguage({
        "lo studente, gli studenti"
       ],
       [
-       "EN: l' (masculine)",
+       "l' (м. р.)",
        "gli",
        "l'ufficio, gli uffici"
       ],
@@ -3128,403 +3128,403 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: The manager is in the office.",
-      "EN: The engineers work in the factory.",
-      "EN: The student is waiting in the school office.",
-      "EN: The shop assistants speak English."
+      "Директор в офисе.",
+      "Инженеры работают на заводе.",
+      "Студент ждёт в секретариате.",
+      "Продавщицы говорят по-английски."
      ]
     }
    ],
    "phrases": [
-    "EN: Excuse me, what do you do?",
-    "EN: And you, what do you do?",
-    "EN: I'm an office worker at a company.",
-    "EN: I'm a nurse in a hospital.",
-    "EN: I work in a shop here in the city.",
-    "EN: Where do you work?",
-    "EN: What are you studying here in Bologna?",
-    "EN: I study English at a language school.",
-    "EN: I don't work, I'm a student.",
-    "EN: I'm looking for a job here in Bologna.",
-    "EN: I speak Italian and a little French.",
-    "EN: Do you speak English or Spanish?",
-    "EN: The work is difficult, but nice.",
-    "EN: The English course is easy.",
-    "EN: I'm a waiter in a restaurant.",
-    "EN: Elena's colleague is good.",
-    "EN: I teach English in a school.",
-    "EN: Do you earn well at the café?",
-    "EN: We're studying Italian for the exam.",
-    "EN: Do you study or work?",
-    "EN: Pablo, are you looking for work here in the city?",
-    "EN: And you, where do you work?"
+    "Извини, кем ты работаешь?",
+    "А вы, кем вы работаете?",
+    "Я служащий в фирме.",
+    "Я медсестра в больнице.",
+    "Я работаю в магазине здесь, в городе.",
+    "Где вы работаете?",
+    "Что ты изучаешь здесь, в Болонье?",
+    "Я изучаю английский в языковой школе.",
+    "Я не работаю, я студент.",
+    "Я ищу работу здесь, в Болонье.",
+    "Я говорю по-итальянски и немного по-французски.",
+    "Ты говоришь по-английски или по-испански?",
+    "Работа трудная, но хорошая.",
+    "Курс английского лёгкий.",
+    "Я официант в ресторане.",
+    "Коллега Элены хороший.",
+    "Я преподаю английский в школе.",
+    "Ты хорошо зарабатываешь в баре?",
+    "Мы учим итальянский для экзамена.",
+    "Ты учишься или работаешь?",
+    "Пабло, ты ищешь работу здесь, в городе?",
+    "А ты, где ты работаешь?"
    ],
    "dialogue": {
-    "setting": "EN: A break at the school: Giulia and Tom talk about their jobs and studies.",
+    "setting": "Перерыв в школе: Джулия и Том разговаривают о работе и учёбе.",
     "lines": [
-     "EN: Tom, do you work or do you study?",
-     "EN: I work and I study. I'm a barista.",
-     "EN: And where do you work?",
-     "EN: In a café, here in Bologna. And you, what do you do?",
-     "EN: I'm an office worker and I work in an office.",
-     "EN: And what do you study here at the school?",
-     "EN: I study English. And you study Italian, don't you?",
-     "EN: Yes, but Italian is difficult!",
-     "EN: No, you're good! You speak well.",
-     "EN: Thanks! At the café they're looking for a waiter. Are you looking for work?",
-     "EN: No, thanks! The job in the office is nice."
+     "Том, ты работаешь или учишься?",
+     "Я работаю и учусь. Я бариста.",
+     "А где ты работаешь?",
+     "В баре, здесь, в Болонье. А ты, кем ты работаешь?",
+     "Я служащая и работаю в офисе.",
+     "А что ты изучаешь здесь, в школе?",
+     "Я изучаю английский. А ты изучаешь итальянский, да?",
+     "Да, но итальянский — это сложно!",
+     "Нет, ты молодец! Ты хорошо говоришь.",
+     "Спасибо! В баре ищут официанта. Ты ищешь работу?",
+     "Нет, спасибо! Работа в офисе хорошая."
     ],
     "questions": [
      {
-      "q": "EN: What is Tom's job?",
+      "q": "Кем работает Том?",
       "options": [
-       "EN: He's an office worker",
-       "EN: He's a barista",
-       "EN: He's a waiter"
+       "Он служащий",
+       "Он бариста",
+       "Он официант"
       ]
      },
      {
-      "q": "EN: Where does Tom work?",
+      "q": "Где работает Том?",
       "options": [
-       "EN: In an office",
-       "EN: At the school",
-       "EN: In a café in Bologna"
+       "В офисе",
+       "В школе",
+       "В баре в Болонье"
       ]
      },
      {
-      "q": "EN: What is Giulia's job?",
+      "q": "Кем работает Джулия?",
       "options": [
-       "EN: She's a waitress",
-       "EN: She's a barista",
-       "EN: She's an office worker"
+       "Она официантка",
+       "Она бариста",
+       "Она служащая"
       ]
      },
      {
-      "q": "EN: What does Giulia study at the school?",
+      "q": "Что Джулия изучает в школе?",
       "options": [
-       "EN: Italian",
-       "EN: English",
-       "EN: Spanish"
+       "Итальянский",
+       "Английский",
+       "Испанский"
       ]
      },
      {
-      "q": "EN: What does Tom say about Italian?",
+      "q": "Что Том говорит об итальянском?",
       "options": [
-       "EN: It's easy",
-       "EN: It's nice",
-       "EN: It's difficult"
+       "Он лёгкий",
+       "Он красивый",
+       "Он трудный"
       ]
      },
      {
-      "q": "EN: What does Giulia think of Tom's Italian?",
+      "q": "Что Джулия думает об итальянском Тома?",
       "options": [
-       "EN: He speaks well",
-       "EN: He speaks badly",
-       "EN: He speaks a little"
+       "Он хорошо говорит",
+       "Он плохо говорит",
+       "Он немного говорит"
       ]
      }
     ]
    },
    "drills": [
-    "EN: I'm looking for the school office.",
-    "EN: Marco, are you looking for a job in a shop? (informal)",
-    "EN: We're looking for two waiters for the restaurant.",
-    "EN: Are you paying for the coffee, Tom? (informal)",
-    "EN: We pay by credit card.",
-    "EN: The students pay the bill at the café.",
-    "EN: Mr Walker works at a company in Bologna.",
-    "EN: Do you (plural) work in a hospital?",
-    "EN: I work in an ice-cream shop.",
-    "EN: The students live here in Bologna.",
-    "EN: Are you (plural) waiting for Elena at the café?",
-    "EN: You think about work a lot, Paola! (informal)",
-    "EN: The teacher teaches English in London.",
-    "EN: We're learning Italian at school.",
-    "EN: The shop assistants don't earn much.",
-    "EN: The student asks the price of the course.",
-    "EN: Madam, are you a teacher? (formal)",
-    "EN: Tom, what do you do? (informal)",
-    "EN: I'm an architect in Bologna.",
-    "EN: We have breakfast at the café.",
-    "EN: What do you (plural) do?",
-    "EN: Roberto and Franco are factory workers.",
-    "EN: Chiara is a dentist in Bologna.",
-    "EN: Do you study English or French? (informal)",
-    "EN: We study Spanish and French.",
-    "EN: I study German at school.",
-    "EN: Ana studies Italian here in Bologna.",
-    "EN: Do you (plural) study Chinese or Japanese?",
-    "EN: Paola and Chiara study Spanish at school.",
-    "EN: Madam, what do you study? (formal)",
-    "EN: Sara is a nurse in a hospital.",
-    "EN: Paola is a cook in a restaurant.",
-    "EN: The writers are famous.",
-    "EN: The engineer speaks German.",
-    "EN: Elena's company is big.",
-    "EN: The offices are in via Marconi.",
-    "EN: The language schools are big.",
-    "EN: The hospital is looking for a doctor.",
-    "EN: The cook is from Naples.",
-    "EN: The ice-cream shop is in the square.",
-    "EN: The shops in via Irnerio are small.",
-    "EN: The Italian exam is easy.",
-    "EN: The architect's studio is big.",
-    "EN: The factory workers work a lot.",
-    "EN: Giulia's friends study English.",
-    "EN: The waitress speaks Spanish.",
-    "EN: In the hospital the women nurses work a lot.",
-    "EN: Laura is a waitress in a restaurant.",
-    "EN: Roberto and Franco are gardeners.",
-    "EN: Elena is an actress: she's very famous.",
-    "EN: Silvia is a teacher and teaches English.",
-    "EN: Luigi and Paola are journalists.",
-    "EN: Chiara and Silvia are musicians.",
-    "EN: Ana is a Spanish student.",
-    "EN: Ana and Marie are students in Bologna.",
-    "EN: Dr Neri is a dentist.",
-    "EN: Carla is a doctor and works in a hospital.",
-    "EN: Two doctors work in a clinic.",
-    "EN: Sara talks to two women doctors in the hospital.",
-    "EN: Marco is a student from Milan.",
-    "EN: Pablo and Ana are students.",
-    "EN: Emma doesn't work: she's a student.",
-    "EN: Good morning, Dr Neri!",
-    "EN: Sara is a nurse, not a doctor.",
-    "EN: Tom is a barista and Giulia is an office worker.",
-    "EN: Paola talks to the waiter in Italian.",
-    "EN: The teacher is waiting for the Spanish student.",
-    "EN: Pablo pays for the croissants at the café.",
-    "EN: Sara is looking for Marco's friends in the square."
+    "Я ищу секретариат школы.",
+    "Марко, ты ищешь работу в магазине? (на «ты»)",
+    "Мы ищем двух официантов для ресторана.",
+    "Ты платишь за кофе, Том? (на «ты»)",
+    "Мы платим кредитной картой.",
+    "Студенты оплачивают счёт в баре.",
+    "Синьор Уокер работает в компании в Болонье.",
+    "Вы работаете в больнице? (мн. ч.)",
+    "Я работаю в кафе-мороженом.",
+    "Студенты живут здесь, в Болонье.",
+    "Вы ждёте Элену в баре? (мн. ч.)",
+    "Ты много думаешь о работе, Паола! (на «ты»)",
+    "Преподаватель преподаёт английский в Лондоне.",
+    "Мы учим итальянский в школе.",
+    "Продавцы мало зарабатывают.",
+    "Студент спрашивает цену курса.",
+    "Синьора, вы преподаватель? (на «вы»)",
+    "Том, кем ты работаешь? (на «ты»)",
+    "Я работаю архитектором в Болонье.",
+    "Мы завтракаем в баре.",
+    "А вы, кем вы работаете? (мн. ч.)",
+    "Роберто и Франко работают рабочими.",
+    "Кьяра — стоматолог в Болонье.",
+    "Ты изучаешь английский или французский? (на «ты»)",
+    "Мы изучаем испанский и французский.",
+    "Я изучаю немецкий в школе.",
+    "Ана изучает итальянский здесь, в Болонье.",
+    "Вы изучаете китайский или японский? (мн. ч.)",
+    "Паола и Кьяра изучают испанский в школе.",
+    "Синьора, что вы изучаете? (на «вы»)",
+    "Сара — медсестра в больнице.",
+    "Паола — повар в ресторане.",
+    "Писатели знамениты.",
+    "Инженер говорит по-немецки.",
+    "Компания Элены большая.",
+    "Офисы находятся на виа Маркони.",
+    "Школы иностранных языков большие.",
+    "Больница ищет врача.",
+    "Повар родом из Неаполя.",
+    "Кафе-мороженое находится на площади.",
+    "Магазины на виа Ирнерио маленькие.",
+    "Экзамен по итальянскому лёгкий.",
+    "Студия архитектора большая.",
+    "Рабочие на заводе много работают.",
+    "Подруги Джулии изучают английский.",
+    "Официантка говорит по-испански.",
+    "В больнице медсёстры много работают.",
+    "Лаура работает официанткой в ресторане.",
+    "Роберто и Франко работают садовниками.",
+    "Элена — актриса: она очень известна.",
+    "Сильвия — учительница, преподаёт английский.",
+    "Луиджи и Паола работают журналистами.",
+    "Кьяра и Сильвия — музыканты (ж. р.).",
+    "Ана — испанская студентка.",
+    "Ана и Мари — студентки в Болонье.",
+    "Доктор Нери (ж. р.) работает стоматологом.",
+    "Карла — врач и работает в больнице.",
+    "Двое врачей работают в клинике.",
+    "Сара разговаривает в больнице с двумя женщинами-врачами.",
+    "Марко — студент из Милана.",
+    "Пабло и Ана — студенты.",
+    "Эмма не работает: она студентка.",
+    "Доброе утро, доктор Нери!",
+    "Сара работает медсестрой, а не врачом.",
+    "Том работает бариста, а Джулия — служащей.",
+    "Паола разговаривает с официантом по-итальянски.",
+    "Преподаватель ждёт испанского студента.",
+    "Пабло платит за круассаны в баре.",
+    "Сара ищет друзей Марко на площади."
    ],
    "roleplay": {
-    "scenario": "EN: You are at a party. An Italian guest asks what you do. Say your job and where you work, ask about theirs, and say what you study."
+    "scenario": "Вы на вечеринке. Итальянский гость спрашивает, чем вы занимаетесь. Скажите, кем и где вы работаете, спросите о его работе и скажите, что вы изучаете."
    },
-   "culture": "EN: In Italy people often address a university graduate as dottore or dottoressa, even when the person is not a medical doctor. Professional titles such as ingegnere, avvocato and professore are used with the surname or instead of it: Buongiorno, ingegnere! Between colleagues, though, Italians usually use first names and tu.",
+   "culture": "В Италии выпускника университета часто называют dottore или dottoressa, даже если он не врач. Профессиональные звания, такие как ingegnere, avvocato и professore, используются с фамилией или вместо неё: Buongiorno, ingegnere! Между коллегами, однако, итальянцы обычно обращаются друг к другу по имени и на «ты» (tu).",
    "reading": {
-    "en": "EN: Sara Fabbri is from Bologna. She's a nurse and works in a hospital here in the city. At the school she studies Spanish.\n\nMarco Colombo is from Milan. He's a student and studies at the University of Bologna. Here he studies English. For Marco, English is easy.\n\nMy name is Emma Walker and I'm English. In England I'm a teacher, but here in Bologna I don't work. I study Italian: it's difficult, but the class is very nice!",
+    "en": "Сара Фаббри из Болоньи. Она медсестра и работает в больнице здесь, в городе. В школе она изучает испанский.\n\nМарко Коломбо из Милана. Он студент и учится в Болонском университете. Здесь он изучает английский. Для Марко английский лёгкий.\n\nМеня зовут Эмма Уокер, я англичанка. В Англии я учительница, но здесь, в Болонье, я не работаю. Я изучаю итальянский: он трудный, но занятия очень приятные!",
     "questions": [
      {
-      "q": "EN: What is Sara's job?",
+      "q": "Кто Сара по профессии?",
       "options": [
-       "EN: She's a doctor",
-       "EN: She's a teacher",
-       "EN: She's a nurse"
+       "Она врач",
+       "Она учительница",
+       "Она медсестра"
       ]
      },
      {
-      "q": "EN: What does Sara study at the school?",
+      "q": "Что Сара изучает в школе?",
       "options": [
-       "EN: English",
-       "EN: Spanish",
-       "EN: Italian"
+       "Английский",
+       "Испанский",
+       "Итальянский"
       ]
      },
      {
-      "q": "EN: Where is Marco from?",
+      "q": "Откуда Марко?",
       "options": [
-       "EN: England",
-       "EN: Milan",
-       "EN: Bologna"
+       "Из Англии",
+       "Из Милана",
+       "Из Болоньи"
       ]
      },
      {
-      "q": "EN: Where does Marco study?",
+      "q": "Где учится Марко?",
       "options": [
-       "EN: Only at the language school",
-       "EN: At the University of Milan",
-       "EN: At the University of Bologna"
+       "Только в языковой школе",
+       "В Миланском университете",
+       "В Болонском университете"
       ]
      },
      {
-      "q": "EN: How does Marco find English?",
+      "q": "Каким Марко находит английский?",
       "options": [
-       "EN: Boring",
-       "EN: Easy",
-       "EN: Difficult"
+       "Скучным",
+       "Лёгким",
+       "Трудным"
       ]
      },
      {
-      "q": "EN: What nationality is Emma?",
+      "q": "Какой национальности Эмма?",
       "options": [
-       "EN: English",
-       "EN: American",
-       "EN: Italian"
+       "Англичанка",
+       "Американка",
+       "Итальянка"
       ]
      }
     ],
     "tf": [
-     "EN: Sara works in a hospital.",
-     "EN: Sara is a doctor.",
-     "EN: Marco studies at university.",
-     "EN: At the school Sara studies English.",
+     "Сара работает в больнице.",
+     "Сара — врач.",
+     "Марко учится в университете.",
+     "В школе Сара изучает английский.",
      "Эмма англичанка.",
-     "EN: Marco Colombo is from Bologna.",
-     "EN: In England Emma is a teacher.",
-     "EN: For Marco English is difficult."
+     "Марко Коломбо из Болоньи.",
+     "В Англии Эмма — учительница.",
+     "Для Марко английский трудный."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Is it a job or a place of work?",
+     "ask": "Это профессия или место работы?",
      "bins": [
-      "EN: a job",
-      "EN: a place of work"
+      "профессия",
+      "место работы"
      ]
     },
     {
-     "ask": "EN: Which word for 'the' goes with each plural?",
+     "ask": "Какой артикль подходит к каждому слову во множественном числе?",
      "bins": [
-      "EN: i",
-      "EN: gli",
-      "EN: le"
+      "i",
+      "gli",
+      "le"
      ]
     },
     {
-     "en": "EN: Tom is a barista in a café in Bologna. Giulia works in an office. At the school Tom studies Italian and Giulia studies English. Tom's colleagues are looking for a waiter, but Giulia isn't looking for work."
+     "en": "Том — бариста в кафе в Болонье. Джулия работает в офисе. В школе Том изучает итальянский, а Джулия — английский. Коллеги Тома ищут официанта, а Джулия не ищет работу."
     },
     {
-     "en": "EN: What do you do? (formal)"
+     "en": "Чем вы занимаетесь? (на «вы»)"
     },
     {
-     "en": "EN: Where do you work? (formal)"
+     "en": "Где вы работаете? (на «вы»)"
     },
     {
-     "en": "EN: Do you speak English? (informal)"
+     "en": "Ты говоришь по-английски? (на «ты»)"
     },
     {
-     "en": "EN: The waiters speak Spanish."
+     "en": "Официанты говорят по-испански."
     },
     {
-     "en": "EN: The students are looking for the school office."
+     "en": "Студенты ищут секретариат школы."
     },
     {
-     "en": "EN: The engineers have breakfast at the café."
+     "en": "Инженеры завтракают в баре."
     },
     {
-     "en": "EN: The shop assistant works in a shop."
+     "en": "Продавщица работает в магазине."
     },
     {
-     "en": "EN: I don't work in an office."
+     "en": "Я не работаю в офисе."
     }
    ],
    "pratica": {
-    "setting": "EN: Emma phones Meccanica Reno and asks for her husband, Daniel Walker; he is at the factory.",
+    "setting": "Эмма звонит в Meccanica Reno и просит позвать своего мужа, Даниэля Уокера; он на заводе.",
     "lines": [
-     "EN: Meccanica Reno, good morning.",
-     "EN: Good morning. I'm looking for Mr Walker, please.",
-     "EN: Who's speaking, sorry?",
-     "EN: It's Emma Walker.",
-     "EN: Good morning, madam. One moment.",
-     "EN: Of course, thank you.",
-     "EN: Madam, Mr Walker isn't here: he's at the factory.",
-     "EN: Thank you. I'll wait for Daniel at home.",
-     "EN: Of course, madam, goodbye.",
-     "EN: Thank you, goodbye."
+     "Meccanica Reno, доброе утро.",
+     "Доброе утро. Мне нужен синьор Уокер, пожалуйста.",
+     "Простите, кто говорит?",
+     "Это Эмма Уокер.",
+     "Доброе утро, синьора. Одну минуту.",
+     "Конечно, спасибо.",
+     "Синьора, синьора Уокера нет на месте: он на заводе.",
+     "Спасибо. Я подожду Даниэля дома.",
+     "Конечно, синьора, до свидания.",
+     "Спасибо, до свидания."
     ],
     "phrases": [
      [
-      "EN: Answering the phone",
-      "EN: School office, good morning."
+      "Ответ на телефонный звонок",
+      "Секретариат школы, доброе утро."
      ],
      [
-      "EN: Asking for a person",
-      "EN: I'd like to speak to Luigi, please."
+      "Просьба позвать человека к телефону",
+      "Я хотел бы поговорить с Луиджи, пожалуйста."
      ],
      [
-      "EN: Saying who you are on the phone",
-      "EN: Good morning, it's Franco, a colleague."
+      "Как представиться по телефону",
+      "Доброе утро, это Франко, коллега."
      ],
      [
-      "EN: Asking who is speaking",
-      "EN: Hello? Who's speaking?"
+      "Вопрос, кто говорит",
+      "Алло? Кто говорит?"
      ],
      [
-      "EN: Saying someone is not here",
-      "EN: The doctor isn't here, he's at the hospital."
+      "Как сказать, что человека нет на месте",
+      "Врача нет на месте, он в больнице."
      ],
      [
-      "EN: Asking someone to wait a moment",
+      "Просьба подождать минутку",
       "Одну минуту, пожалуйста."
      ],
      [
-      "EN: Saying where you will wait",
-      "EN: Thank you, I'll wait for Luigi at home."
+      "Как сказать, где вы подождёте",
+      "Спасибо, я подожду Луиджи дома."
      ],
      [
-      "EN: Saying goodbye on the phone",
-      "EN: Thank you and goodbye, sir."
+      "Прощание по телефону",
+      "Спасибо и до свидания, синьор."
      ]
     ],
     "tf": [
-     "EN: The company is called Meccanica Reno.",
-     "EN: Emma is looking for Mrs Walker.",
-     "EN: Emma is looking for Mr Walker.",
-     "EN: Emma asks who is speaking.",
-     "EN: The office worker asks who is speaking.",
-     "EN: Mr Walker is in the office.",
-     "EN: Mr Walker isn't there.",
-     "EN: Emma is waiting for Daniel at the office."
+     "Компания называется Meccanica Reno.",
+     "Эмма ищет синьору Уокер.",
+     "Эмма ищет синьора Уокера.",
+     "Эмма спрашивает, кто говорит.",
+     "Сотрудник офиса спрашивает, кто говорит.",
+     "Синьор Уокер в офисе.",
+     "Синьора Уокера нет на месте.",
+     "Эмма ждёт Даниэля в офисе."
     ]
    },
    "realia": [
     {
-     "en": "EN: Work\nRestaurant in via Dante is looking for a waiter or waitress.\nLanguages: Italian and English. E-mail: tommaso@example.com\nShop in via Irnerio is looking for a shop assistant with experience.\nE-mail: stefania@example.com\nCompany in via Marconi is looking for an English teacher.\nLanguages: English and German. E-mail: beatrice@example.com",
+     "en": "Работа\nРесторан на via Dante ищет официанта или официантку.\nЯзыки: итальянский и английский. E-mail: tommaso@example.com\nМагазин на via Irnerio ищет продавца с опытом работы.\nE-mail: stefania@example.com\nКомпания на via Marconi ищет преподавателя английского языка.\nЯзыки: английский и немецкий. E-mail: beatrice@example.com",
      "tf": [
-      "EN: The restaurant in via Dante is looking for a waiter or a waitress.",
-      "EN: beatrice@example.com is for the restaurant.",
-      "EN: For the restaurant the languages are Italian and English.",
-      "EN: The restaurant is in via Irnerio.",
-      "EN: The shop is looking for a shop assistant with experience.",
-      "EN: The shop is in via Marconi.",
-      "EN: stefania@example.com is for the shop.",
-      "EN: The shop is looking for a person without experience."
+      "Ресторан на via Dante ищет официанта или официантку.",
+      "beatrice@example.com — адрес ресторана.",
+      "Для ресторана нужны итальянский и английский языки.",
+      "Ресторан находится на via Irnerio.",
+      "Магазин ищет продавца с опытом работы.",
+      "Магазин находится на via Marconi.",
+      "stefania@example.com — адрес магазина.",
+      "Магазин ищет человека без опыта работы."
      ]
     },
     {
-     "en": "EN: Meccanica Reno\nName: Daniel Walker\nJob: Engineer\nCompany: Meccanica Reno S.r.l.\nCity: Bologna\nOffice: 051 555 0162\nE-mail: d.walker@example.com",
+     "en": "Meccanica Reno\nИмя: Daniel Walker\nПрофессия: инженер\nКомпания: Meccanica Reno S.r.l.\nГород: Болонья\nОфис: 051 555 0162\nE-mail: d.walker@example.com",
      "tf": [
-      "EN: The name is Daniel Walker.",
-      "EN: The name is Emma Walker.",
-      "EN: Daniel Walker is an engineer.",
-      "EN: Daniel Walker is an architect.",
-      "EN: Daniel works at a company.",
-      "EN: Daniel Walker is a teacher.",
-      "EN: Daniel's company is called Meccanica Reno.",
-      "EN: Daniel works in a hospital."
+      "Имя — Daniel Walker.",
+      "Имя — Emma Walker.",
+      "Даниэль Уокер — инженер.",
+      "Даниэль Уокер — архитектор.",
+      "Даниэль работает в компании.",
+      "Даниэль Уокер — преподаватель.",
+      "Компания Даниэля называется Meccanica Reno.",
+      "Даниэль работает в больнице."
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Describe a person you know and their job: who they are, what they do, where they work and a language they speak (20-40 words)."
+    "prompt": "Опишите человека, которого вы знаете, и его работу: кто он, чем занимается, где работает и на каком языке говорит (20–40 слов)."
    },
    "writing2": {
-    "prompt": "EN: Reply to one of the three job adverts: say who you are, what you do now and which languages you speak (15-30 words)."
+    "prompt": "Ответьте на одно из трёх объявлений о работе: скажите, кто вы, чем сейчас занимаетесь и на каких языках говорите (15–30 слов)."
    },
    "speaking": {
-    "prompt": "EN: Talk about your work or your studies.",
+    "prompt": "Расскажите о своей работе или учёбе.",
     "points": [
-     "EN: what you do",
-     "EN: where you work or study",
-     "EN: what you study",
-     "EN: which languages you speak"
+     "чем вы занимаетесь",
+     "где вы работаете или учитесь",
+     "что вы изучаете",
+     "на каких языках вы говорите"
     ]
    }
   },
   "a1-05": {
-   "subtitle": "EN: Personal data, forms and spelling",
+   "subtitle": "Личные данные, анкеты, написание по буквам",
    "goals": [
-    "EN: Give your name, surname, age, address, telephone and e-mail",
-    "EN: Ask someone for the same, with tu and with Lei",
-    "EN: Spell a surname and an e-mail address",
-    "EN: Fill in a form with personal data",
-    "EN: Use the question words"
+    "Назвать своё имя, фамилию, возраст, адрес, телефон и e-mail",
+    "Спросить о том же у собеседника, на «ты» и на «вы» (Lei)",
+    "Продиктовать по буквам фамилию и адрес электронной почты",
+    "Заполнить анкету с личными данными",
+    "Пользоваться вопросительными словами"
    ],
    "vocab": [
     [
      "иметь",
-     "EN: I have an English passport."
+     "У меня английский паспорт."
     ],
     [
      "год",
@@ -3532,231 +3532,231 @@ ITALIANO.addLanguage({
     ],
     [
      "женатый; замужняя",
-     "EN: Daniel is married to Emma."
+     "Даниэль женат на Эмме."
     ],
     [
-     "EN: surname",
-     "EN: Pablo's surname is García."
+     "фамилия",
+     "Фамилия Пабло — Гарсия."
     ],
     [
-     "EN: nationality",
-     "EN: Ana's nationality is Spanish."
+     "гражданство",
+     "Гражданство Аны — испанское."
     ],
     [
-     "EN: identity card",
-     "EN: Giulia has an Italian identity card."
+     "удостоверение личности",
+     "У Джулии итальянское удостоверение личности."
     ],
     [
-     "EN: first name",
-     "EN: Tom is the first name, Harris is the surname."
+     "имя",
+     "Том — имя, Харрис — фамилия."
     ],
     [
-     "EN: profession",
-     "EN: What is your profession?"
+     "профессия",
+     "Какая у вас профессия?"
     ],
     [
-     "EN: enrolment",
-     "EN: Enrolment on the course costs fifty euros."
+     "запись (на курс)",
+     "Запись на курс стоит пятьдесят евро."
     ],
     [
      "паспорт",
-     "EN: Pablo has a Spanish passport."
+     "У Пабло испанский паспорт."
     ],
     [
-     "EN: document, ID",
-     "EN: The ID is in the rucksack."
+     "документ, удостоверение",
+     "Документ в рюкзаке."
     ],
     [
-     "EN: residence (on a form)",
-     "EN: Pablo's residence is in Bologna."
+     "место жительства (в анкете)",
+     "Место жительства Пабло — Болонья."
     ],
     [
-     "EN: personal details",
-     "EN: The personal details are on the form."
+     "личные данные",
+     "Личные данные указаны в бланке."
     ],
     [
-     "EN: date of birth",
-     "EN: The date of birth is on the identity card."
+     "дата рождения",
+     "Дата рождения указана в удостоверении личности."
     ],
     [
-     "EN: signature",
-     "EN: Here is the teacher's signature."
+     "подпись",
+     "Вот подпись преподавателя."
     ],
     [
      "бланк, формуляр",
-     "EN: The enrolment form is easy."
+     "Бланк для записи на курс несложный."
     ],
     [
-     "EN: membership card",
-     "EN: Here is the card for the Italian course."
+     "членская карточка",
+     "Вот карточка для курса итальянского."
     ],
     [
-     "EN: citizenship",
-     "EN: Pablo has Spanish citizenship."
+     "гражданство",
+     "У Пабло испанское гражданство."
     ],
     [
-     "EN: place of birth",
-     "EN: Marco's place of birth is Milan."
+     "место рождения",
+     "Место рождения Марко — Милан."
     ],
     [
-     "EN: marital status",
-     "EN: Is marital status on the form?"
+     "семейное положение",
+     "Семейное положение указано в бланке?"
     ],
     [
-     "EN: address",
-     "EN: Tom's address is via Irnerio 15."
+     "адрес",
+     "Адрес Тома — via Irnerio 15."
     ],
     [
-     "EN: telephone number",
-     "EN: The school's telephone number is 051 555 0130."
+     "номер телефона",
+     "Номер телефона школы — 051 555 0130."
     ],
     [
-     "EN: postcode",
-     "EN: The postcode of via Marconi is 40122."
+     "почтовый индекс",
+     "Почтовый индекс улицы via Marconi — 40122."
     ],
     [
-     "EN: business card",
-     "EN: Daniel has a business card."
+     "визитка",
+     "У Даниэля есть визитка."
     ],
     [
-     "EN: landline",
-     "EN: Giulia doesn't have a landline."
+     "стационарный телефон",
+     "У Джулии нет стационарного телефона."
     ],
     [
-     "EN: mobile phone",
-     "EN: Pablo's mobile is 320 555 0164."
+     "мобильный телефон",
+     "Мобильный телефон Пабло — 320 555 0164."
     ],
     [
-     "EN: e-mail",
-     "EN: Giulia's e-mail is giulia.esposito@example.com."
+     "электронная почта",
+     "Электронная почта Джулии — giulia.esposito@example.com."
     ],
     [
-     "EN: website",
-     "EN: The school has a website."
+     "сайт",
+     "У школы есть сайт."
     ],
     [
-     "EN: at sign (@)",
-     "EN: In the e-mail address there is an at sign."
+     "знак @ («собака»)",
+     "В адресе электронной почты есть знак @."
     ],
     [
-     "EN: dot",
-     "EN: In the e-mail address there is a dot between the first name and the surname."
+     "точка",
+     "В адресе электронной почты есть точка между именем и фамилией."
     ],
     [
-     "EN: street (in addresses)",
-     "EN: Giulia lives in via Saragozza."
+     "улица (в адресах)",
+     "Джулия живёт на улице via Saragozza."
     ],
     [
-     "EN: house number",
-     "EN: Giulia's house number is 31."
+     "номер дома",
+     "Номер дома Джулии — 31."
     ],
     [
-     "EN: hyphen, dash",
-     "EN: Is there a hyphen in the surname?"
+     "дефис, тире",
+     "В фамилии есть дефис?"
     ],
     [
      "когда",
-     "EN: When do you study Italian?"
+     "Когда ты учишь итальянский?"
     ],
     [
      "почему; потому что",
-     "EN: I study Italian because I live in Bologna."
+     "Я учу итальянский, потому что живу в Болонье."
     ],
     [
-     "EN: to write",
-     "EN: I'd like to write an e-mail to the teacher."
+     "писать",
+     "Я хотел бы написать письмо преподавателю."
     ],
     [
-     "EN: who",
-     "EN: Who is Pablo García?"
+     "кто",
+     "Кто такой Пабло Гарсия?"
     ],
     [
-     "EN: question",
-     "EN: The question is easy."
+     "вопрос",
+     "Вопрос несложный."
     ],
     [
-     "EN: what",
-     "EN: What does Marco study?"
+     "что",
+     "Что изучает Марко?"
     ],
     [
-     "EN: how",
-     "EN: How do you spell Fabbri?"
+     "как",
+     "Как пишется Fabbri?"
     ],
     [
-     "EN: how much, how many",
-     "EN: How many students are there in the class?"
+     "сколько",
+     "Сколько студентов в классе?"
     ],
     [
-     "EN: right, correct",
-     "EN: The telephone number is right."
+     "правильный, верный",
+     "Номер телефона правильный."
     ],
     [
-     "EN: wrong",
-     "EN: The address is wrong."
+     "неправильный, ошибочный",
+     "Адрес неправильный."
     ],
     [
      "заполнять",
-     "EN: Emma fills in the form."
+     "Эмма заполняет бланк."
     ],
     [
-     "EN: which",
-     "EN: Which pen is Ana's?"
+     "какой, который",
+     "Какая ручка принадлежит Ане?"
     ],
     [
-     "EN: board (in a classroom)",
-     "EN: The teacher is at the board."
+     "доска (в классе)",
+     "Преподаватель стоит у доски."
     ],
     [
-     "EN: pen",
-     "EN: The pen is in the pencil case."
+     "ручка",
+     "Ручка в пенале."
     ],
     [
-     "EN: exercise book",
-     "EN: I have an exercise book for Italian."
+     "тетрадь",
+     "У меня есть тетрадь по итальянскому."
     ],
     [
-     "EN: sheet of paper",
-     "EN: Do you have a sheet of paper, please?"
+     "лист бумаги",
+     "У тебя есть лист бумаги, пожалуйста?"
     ],
     [
-     "EN: rucksack",
-     "EN: Tom's rucksack is big."
+     "рюкзак",
+     "Рюкзак Тома большой."
     ],
     [
-     "EN: pencil",
-     "EN: I don't have a pencil."
+     "карандаш",
+     "У меня нет карандаша."
     ],
     [
-     "EN: dictionary",
-     "EN: Pablo is looking for an Italian dictionary."
+     "словарь",
+     "Пабло ищет словарь итальянского языка."
     ],
     [
-     "EN: diary",
-     "EN: Sara's number is in the diary."
+     "ежедневник",
+     "Номер Сары записан в ежедневнике."
     ],
     [
-     "EN: highlighter",
-     "EN: Emma has a highlighter and a pen."
+     "маркер (текстовыделитель)",
+     "У Эммы есть маркер и ручка."
     ],
     [
-     "EN: rubber, eraser",
-     "EN: The rubber is on the exercise book."
+     "ластик, резинка",
+     "Ластик лежит на тетради."
     ],
     [
-     "EN: pencil case",
-     "EN: In my pencil case I have a rubber and two pens."
+     "пенал",
+     "В моём пенале есть ластик и две ручки."
     ]
    ],
    "fields": [
-    "EN: personal data and documents",
-    "EN: contact details",
-    "EN: asking and answering",
-    "EN: school things"
+    "личные данные и документы",
+    "контактные данные",
+    "вопросы и ответы",
+    "школьные принадлежности"
    ],
    "grammar": [
     {
      "h": "Avere (иметь)",
-     "body": "EN: **Avere** (to have) is the second essential verb after **essere**. It is irregular, so learn all six forms: **ho**, **hai**, **ha**, **abbiamo**, **avete**, **hanno**.\n\nThe letter **h** is never pronounced in Italian: **ho** sounds like *o*, **ha** like *a* and **hanno** like *anno*. The **h** is there only in writing, to tell **ho** (I have) from **o** (or), **ha** from **a** (to, at) and **hanno** from **anno** (year).\n\nUse **avere** for the things you have: **Ho un passaporto**, **Hai un dizionario?** For a negative, put **non** before the verb: **Non ho il cellulare**.",
+     "body": "**Avere** («иметь») — второй важнейший глагол после **essere**. Он неправильный, поэтому выучите все шесть форм: **ho**, **hai**, **ha**, **abbiamo**, **avete**, **hanno**.\n\nБуква **h** в итальянском никогда не произносится: **ho** звучит как *o*, **ha** — как *a*, а **hanno** — как *anno*. **h** нужна только на письме, чтобы отличать **ho** («я имею») от **o** («или»), **ha** от **a** («к, в») и **hanno** от **anno** («год»).\n\n**Avere** используется, когда речь идёт о том, что у вас есть: **Ho un passaporto**, **Hai un dizionario?** Для отрицания **non** ставится перед глаголом: **Non ho il cellulare**.",
      "table": [
       [
        "io",
@@ -3790,471 +3790,471 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: I have my identity card in my rucksack.",
-      "EN: Do you have an e-mail address?",
-      "EN: We don't have a landline.",
-      "EN: Pablo and Ana have an Italian mobile."
+      "Удостоверение личности у меня в рюкзаке.",
+      "У тебя есть адрес электронной почты?",
+      "У нас нет стационарного телефона.",
+      "У Пабло и Аны есть итальянский мобильный телефон."
      ]
     },
     {
-     "h": "EN: Age, and Qual è il tuo ...?",
-     "body": "EN: In Italian you have years: age is **avere** + number + **anni**: **Ho ventotto anni**. Never use **essere** for age. A number ending in -uno drops its final -o before **anni**: **ventun anni**, **trentun anni**. The question is **Quanti anni hai?** with tu, and **Quanti anni ha?** with Lei or about another person.\n\nTo ask for a piece of data (surname, address, number, nationality), use **Qual è** + **il tuo** or **la tua** + the noun: **Qual è il tuo cognome?**, **Qual è la tua nazionalità?** Write **Qual è** with no apostrophe. Use **il tuo** with a masculine noun and **la tua** with a feminine one.\n\nThe answer starts with **Il mio** or **La mia** (my): **Il mio indirizzo è via Saragozza 31.** For nationality the usual answer is simply **Sono** + the adjective: **Sono italiana.**\n\nHere you learn **tuo** and **mio** only inside these questions and answers; Unit 6 gives all the forms.",
+     "h": "Возраст и Qual è il tuo ...?",
+     "body": "По-итальянски возраст «имеют»: **avere** + число + **anni**: **Ho ventotto anni**. Для возраста никогда не используйте **essere**. Число, оканчивающееся на -uno, перед **anni** теряет конечное -o: **ventun anni**, **trentun anni**. Вопрос: **Quanti anni hai?** на «ты» и **Quanti anni ha?** на «вы» (Lei) или о другом человеке.\n\nЧтобы спросить о каких-то данных (фамилия, адрес, номер, национальность), используйте **Qual è** + **il tuo** или **la tua** + существительное: **Qual è il tuo cognome?**, **Qual è la tua nazionalità?** **Qual è** пишется без апострофа. **Il tuo** ставится с существительным мужского рода, **la tua** — с существительным женского рода.\n\nОтвет начинается с **Il mio** или **La mia** («мой, моя»): **Il mio indirizzo è via Saragozza 31.** Для национальности обычный ответ — просто **Sono** + прилагательное: **Sono italiana.**\n\nЗдесь вы учите **tuo** и **mio** только в этих вопросах и ответах; все формы даются в уроке 6.",
      "table": [
       [
        "Quanti anni hai?",
        "Ho ventotto anni.",
-       "EN: How old are you? - I am twenty-eight."
+       "Сколько тебе лет? — Мне двадцать восемь."
       ],
       [
        "Qual è il tuo cognome?",
        "Il mio cognome è Esposito.",
-       "EN: What is your surname? - My surname is Esposito."
+       "Какая у тебя фамилия? — Моя фамилия Эспозито."
       ],
       [
        "Qual è il tuo indirizzo?",
        "Il mio indirizzo è via Saragozza 31.",
-       "EN: What is your address? - My address is via Saragozza 31."
+       "Какой у тебя адрес? — Мой адрес: via Saragozza 31."
       ],
       [
        "Qual è il tuo numero di telefono?",
        "Il mio numero è 339 555 0173.",
-       "EN: What is your phone number? - My number is 339 555 0173."
+       "Какой у тебя номер телефона? — Мой номер 339 555 0173."
       ],
       [
        "Qual è la tua nazionalità?",
        "Sono italiana.",
-       "EN: What is your nationality? - I am Italian."
+       "Какая у тебя национальность? — Я итальянка."
       ]
      ],
      "examples": [
-      "EN: How old are you, Marco? - I'm twenty-four.",
-      "EN: What is your e-mail, Sara?",
-      "EN: Tom is twenty-five.",
-      "EN: Ana is twenty-one and Pablo is twenty-four."
+      "Сколько тебе лет, Марко? — Мне двадцать четыре года.",
+      "Какой у тебя адрес электронной почты, Сара?",
+      "Тому двадцать пять лет.",
+      "Ане двадцать один год, а Пабло двадцать четыре."
      ]
     },
     {
-     "h": "EN: Question words; from tu to Lei",
-     "body": "EN: Learn the nine question words as a set: **chi** (who), **che cosa** (what), **come** (how), **dove** (where), **di dove** (where from), **quando** (when), **perché** (why), **quale** (which, what) and **quanto** (how much, how many). The question word comes first: **Dove abita Giulia?**\n\n**Quale** becomes **qual** before **è**, with no apostrophe: **Qual è il tuo indirizzo?** Its plural is **quali**: **Quali lingue parli?** When **quanto** means how many, it agrees with the noun: **Quanti anni hai?**\n\n**Perché** also means because: **Perché studi italiano? - Perché abito a Bologna.** There is more on this in Unit 10.\n\nTo turn a tu question into a Lei question, put the verb in the lui/lei form and change **tuo** to **Suo** (and **tua** to **Sua**): **Dove abiti?** becomes **Dove abita?**, and **Qual è il tuo cognome?** becomes **Qual è il Suo cognome?** Use Lei at a desk or a counter and with people you don't know.",
+     "h": "Вопросительные слова; от tu к Lei",
+     "body": "Выучите девять вопросительных слов как набор: **chi** («кто»), **che cosa** («что»), **come** («как»), **dove** («где»), **di dove** («откуда»), **quando** («когда»), **perché** («почему»), **quale** («какой») и **quanto** («сколько»). Вопросительное слово стоит в начале: **Dove abita Giulia?**\n\n**Quale** перед **è** превращается в **qual** без апострофа: **Qual è il tuo indirizzo?** Множественное число — **quali**: **Quali lingue parli?** Когда **quanto** значит «сколько» при исчисляемых существительных, оно согласуется с существительным: **Quanti anni hai?**\n\n**Perché** значит ещё и «потому что»: **Perché studi italiano? - Perché abito a Bologna.** Подробнее об этом в уроке 10.\n\nЧтобы превратить вопрос на «ты» в вопрос на «вы» (Lei), поставьте глагол в форму lui/lei и замените **tuo** на **Suo** (а **tua** на **Sua**): **Dove abiti?** превращается в **Dove abita?**, а **Qual è il tuo cognome?** — в **Qual è il Suo cognome?** Lei используют у стойки или окошка и с незнакомыми людьми.",
      "table": [
       [
        "chi",
-       "EN: who",
+       "кто",
        "Chi è il professore?"
       ],
       [
        "che cosa",
-       "EN: what",
+       "что",
        "Che cosa studi?"
       ],
       [
        "come",
-       "EN: how",
+       "как",
        "Come si scrive?"
       ],
       [
        "dove",
-       "EN: where",
+       "где",
        "Dove abiti?"
       ],
       [
        "di dove",
-       "EN: where from",
+       "откуда",
        "Di dove sei?"
       ],
       [
        "quando",
-       "EN: when",
+       "когда",
        "Quando lavori?"
       ],
       [
        "perché",
-       "EN: why",
+       "почему",
        "Perché studi italiano?"
       ],
       [
        "quale / quali",
-       "EN: which, what",
+       "какой",
        "Qual è il tuo indirizzo?"
       ],
       [
        "quanto",
-       "EN: how much, how many",
+       "сколько",
        "Quanti anni hai?"
       ]
      ],
      "examples": [
-      "EN: Where do you work? - Where do you work, madam?",
-      "EN: Good morning, what is your mobile number?",
-      "EN: Who is the person on the passport?",
-      "EN: Why are you learning Italian, Tom? - Because I work in Italy."
+      "Где ты работаешь? — Где вы работаете, синьора?",
+      "Добрый день, какой у вас номер мобильного телефона?",
+      "Кто этот человек на паспорте?",
+      "Почему ты учишь итальянский, Том? — Потому что я работаю в Италии."
      ]
     }
    ],
    "phrases": [
-    "EN: Excuse me, what is your surname?",
-    "EN: How do you spell your name?",
-    "EN: Is your e-mail on the business card?",
-    "EN: Do you have a business card?",
-    "EN: The landline is in the office.",
-    "EN: The business card is in the diary.",
-    "EN: The number is wrong.",
-    "EN: Is the postcode right?",
-    "EN: What is the house number?",
-    "EN: The hyphen or the dot?",
-    "EN: What does the word firma mean?",
-    "EN: I fill in the form in pen.",
-    "EN: Do you have a rubber and a pencil?",
-    "EN: The dictionary is in the rucksack.",
-    "EN: What is in the pencil case?",
-    "EN: I have a question, professor.",
-    "EN: The question is on the board.",
-    "EN: How much is the exercise book?",
-    "EN: Do you have an Italian dictionary?",
+    "Извините, какая у вас фамилия?",
+    "Как пишется ваше имя?",
+    "Твой адрес электронной почты указан на визитке?",
+    "У тебя есть визитка?",
+    "Стационарный телефон стоит в офисе.",
+    "Визитка лежит в ежедневнике.",
+    "Номер неправильный.",
+    "Почтовый индекс правильный?",
+    "Какой номер дома?",
+    "Дефис или точка?",
+    "Что значит слово firma?",
+    "Я заполняю бланк ручкой.",
+    "У тебя есть ластик и карандаш?",
+    "Словарь лежит в рюкзаке.",
+    "Что лежит в пенале?",
+    "У меня есть вопрос, профессор.",
+    "Вопрос написан на доске.",
+    "Сколько стоит тетрадь?",
+    "У вас (мн. ч.) есть словарь итальянского языка?",
     "Из какой ты страны?",
-    "EN: How old are you? I'm twenty-six."
+    "Сколько тебе лет? Мне двадцать шесть лет."
    ],
    "dialogue": {
-    "setting": "EN: At a table in the Biblioteca comunale, Giulia helps Emma with the application form.",
+    "setting": "За столом в городской библиотеке (Biblioteca comunale) Джулия помогает Эмме заполнить анкету.",
     "lines": [
-     "EN: Giulia, do you have a pen? I have a pencil and an exercise book, but I don't have a pen.",
-     "EN: Yes, here's a pen. The surname: how do you spell Walker?",
-     "EN: Walker is spelt W-A-L-K-E-R.",
-     "EN: Right. Nationality: where are you from?",
-     "EN: I'm English, from London.",
-     "EN: And what job do you do?",
-     "EN: I'm a teacher, but in Italy I don't work. What does luogo di nascita mean?",
-     "EN: It's the city: London, right?",
-     "EN: Yes, London. And here there's the date of birth.",
-     "EN: How old are you, Emma?",
-     "EN: I'm thirty-one. And you?",
-     "EN: I'm twenty-eight."
+     "Джулия, у тебя есть ручка? У меня есть карандаш и тетрадь, но ручки нет.",
+     "Да, вот ручка. Фамилия: как пишется Walker?",
+     "Walker пишется W-A-L-K-E-R.",
+     "Верно. Национальность: откуда ты?",
+     "Я англичанка, из Лондона.",
+     "А кем ты работаешь?",
+     "Я преподаватель, но в Италии не работаю. Что значит luogo di nascita?",
+     "Это город: Лондон, верно?",
+     "Да, Лондон. А здесь дата рождения.",
+     "Сколько тебе лет, Эмма?",
+     "Мне тридцать один год. А тебе?",
+     "Мне двадцать восемь лет."
     ],
     "questions": [
      {
-      "q": "EN: What doesn't Emma have?",
+      "q": "Чего нет у Эммы?",
       "options": [
-       "EN: An exercise book",
-       "EN: A pen",
-       "EN: A pencil"
+       "Тетради",
+       "Ручки",
+       "Карандаша"
       ]
      },
      {
-      "q": "EN: How is Emma's surname spelt?",
+      "q": "Как пишется фамилия Эммы?",
       "options": [
-       "EN: W-A-L-L-E-R",
-       "EN: W-A-L-T-E-R",
-       "EN: W-A-L-K-E-R"
+       "W-A-L-L-E-R",
+       "W-A-L-T-E-R",
+       "W-A-L-K-E-R"
       ]
      },
      {
-      "q": "EN: What nationality is Emma?",
+      "q": "Какой национальности Эмма?",
       "options": [
-       "EN: English",
-       "EN: American",
-       "EN: Italian"
+       "Англичанка",
+       "Американка",
+       "Итальянка"
       ]
      },
      {
-      "q": "EN: What is Emma's job?",
+      "q": "Кем работает Эмма?",
       "options": [
-       "EN: A teacher",
-       "EN: A secretary",
-       "EN: A waitress"
+       "Учительницей",
+       "Секретарём",
+       "Официанткой"
       ]
      },
      {
-      "q": "EN: Does Emma work in Italy?",
+      "q": "Эмма работает в Италии?",
       "options": [
-       "EN: Yes, at a school",
-       "EN: No, she doesn't",
-       "EN: Yes, in an office"
+       "Да, в школе",
+       "Нет, не работает",
+       "Да, в офисе"
       ]
      },
      {
-      "q": "EN: Which label of the form does Emma not understand?",
+      "q": "Какую графу анкеты Эмма не понимает?",
       "options": [
-       "EN: Data di nascita",
-       "EN: Nazionalità",
-       "EN: Luogo di nascita"
+       "Data di nascita",
+       "Nazionalità",
+       "Luogo di nascita"
       ]
      }
     ]
    },
    "drills": [
-    "EN: Emma, do you have a rubber? (informal)",
-    "EN: Giulia has her mobile in her rucksack.",
-    "EN: We have an enrolment form.",
-    "EN: Tom and Pablo, do you (plural) have a sheet of paper, please?",
-    "EN: Pablo and Ana have Spanish citizenship.",
-    "EN: Madam, do you have an ID, please? (formal)",
-    "EN: I don't have a landline, but I have a mobile.",
-    "EN: Giulia and I have two pens and a pencil.",
-    "EN: Emma and Daniel don't have a landline.",
-    "EN: Giulia lives in Bologna.",
-    "EN: Marco and Sara have an English dictionary.",
-    "EN: Is the surname Fabbri or Fabri?",
-    "EN: Tom and Pablo have an exercise book and a pen.",
-    "EN: I'm twenty-two.",
-    "EN: How old is the teacher?",
-    "EN: What is your nationality? - I'm American. (informal)",
-    "EN: What is your postcode? - My postcode is 40123. (informal)",
-    "EN: How old are Pablo and Ana?",
-    "EN: Madam, how old are you? (formal)",
-    "EN: Emma is English and she is thirty-one.",
-    "EN: Who is the lady at the board? - She's Sara.",
-    "EN: What is in the rucksack? - A dictionary and an exercise book.",
-    "EN: How do you spell your surname? - E, S, P, O, S, I, T, O. (informal)",
-    "EN: Where do you live, Marco? - In via Irnerio. (informal)",
-    "EN: Where are you from, Ana? - I'm Spanish, from Madrid. (informal)",
-    "EN: When are you filling in the form? - Straight away. (informal)",
-    "EN: Why are you looking for a dictionary? - Because I have an Italian exam. (informal)",
-    "EN: What is the postcode of via dei Mille? - 40121.",
-    "EN: Which documents do you have? - My passport and my identity card. (informal)",
-    "EN: How much is the dictionary? - Twenty euros.",
-    "EN: How many students are there in the class? - Twelve.",
-    "EN: What is your e-mail, Mr Bianchi? (formal)",
-    "EN: What are you studying, madam? - I'm studying German. (formal)",
-    "EN: Where are you from, Mr García? - I'm Spanish. (formal)",
-    "EN: What is your address, Sara? (informal)",
-    "EN: What is your nationality, Tom? (informal)",
-    "EN: What is your surname? - My surname is Fabbri. (informal)",
-    "EN: I'm forty-one.",
-    "EN: How old are you, Giulia? (informal)",
-    "EN: What is your address? - Via Saragozza 31. (informal)",
-    "EN: What is your date of birth? (informal)",
-    "EN: Which languages do you speak? - English and French. (informal)",
-    "EN: What is your mobile number? - 347 555 0119. (informal)",
-    "EN: Which document do you have? - The identity card. (formal)",
-    "EN: Which students are English? - Emma and Alice.",
-    "EN: What is your nationality? - I'm Spanish. (formal)",
-    "EN: What is your e-mail, madam? (formal)",
-    "EN: Madam, what is your nationality? (formal)",
-    "EN: Excuse me, what is your place of birth? (formal)",
-    "EN: Professor, what is your e-mail? (formal)",
-    "EN: Madam, what is your mobile number? (formal)",
-    "EN: Excuse me, what is your postcode? (formal)",
-    "EN: Which language does Sara study? - Spanish.",
-    "EN: Which rucksack is Tom's? - The big rucksack."
+    "Эмма, у тебя есть ластик? (на «ты»)",
+    "У Джулии мобильный телефон в рюкзаке.",
+    "У нас есть бланк для записи на курс.",
+    "Том и Пабло, у вас (мн. ч.) есть листок бумаги, пожалуйста?",
+    "У Пабло и Аны испанское гражданство.",
+    "Синьора, у вас есть документ, пожалуйста? (на «вы»)",
+    "У меня нет стационарного телефона, но есть мобильный.",
+    "У нас с Джулией две ручки и карандаш.",
+    "У Эммы и Даниэля нет стационарного телефона.",
+    "Джулия живёт в Болонье.",
+    "У Марко и Сары есть словарь английского языка.",
+    "Фамилия Fabbri или Fabri?",
+    "У Тома и Пабло есть тетрадь и ручка.",
+    "Мне двадцать два года.",
+    "Сколько лет преподавателю?",
+    "Какая у тебя национальность? — Я американец. (на «ты»)",
+    "Какой у тебя почтовый индекс? — Мой почтовый индекс 40123. (на «ты»)",
+    "Сколько лет Пабло и Ане?",
+    "Синьора, сколько вам лет? (на «вы»)",
+    "Эмма англичанка, ей тридцать один год.",
+    "Кто эта женщина у доски? — Это Сара.",
+    "Что в рюкзаке? — Словарь и тетрадь.",
+    "Как пишется твоя фамилия? — E, esse, pi, o, esse, i, ti, o. (на «ты»)",
+    "Где ты живёшь, Марко? — На улице via Irnerio. (на «ты»)",
+    "Откуда ты, Ана? — Я испанка, из Мадрида. (на «ты»)",
+    "Когда ты заполняешь анкету? — Прямо сейчас. (на «ты»)",
+    "Почему ты ищешь словарь? — Потому что у меня экзамен по итальянскому. (на «ты»)",
+    "Какой почтовый индекс у улицы via dei Mille? — 40121.",
+    "Какие у тебя документы? — Паспорт и удостоверение личности. (на «ты»)",
+    "Сколько стоит словарь? — Двадцать евро.",
+    "Сколько студентов в классе? — Двенадцать.",
+    "Какой у вас адрес электронной почты, синьор Бьянки? (на «вы»)",
+    "Что вы изучаете, синьора? — Я изучаю немецкий. (на «вы»)",
+    "Откуда вы, синьор Гарсия? — Я испанец. (на «вы»)",
+    "Какой у тебя адрес, Сара? (на «ты»)",
+    "Какая у тебя национальность, Том? (на «ты»)",
+    "Какая у тебя фамилия? — Моя фамилия Фаббри. (на «ты»)",
+    "Мне сорок один год.",
+    "Сколько тебе лет, Джулия? (на «ты»)",
+    "Какой у тебя адрес? — Via Saragozza 31. (на «ты»)",
+    "Какая у тебя дата рождения? (на «ты»)",
+    "На каких языках ты говоришь? — На английском и французском. (на «ты»)",
+    "Какой у тебя номер мобильного телефона? — 347 555 0119. (на «ты»)",
+    "Какой документ у вас есть? — Удостоверение личности. (на «вы»)",
+    "Какие студенты англичане? — Эмма и Элис.",
+    "Какая у вас национальность? — Я испанец. (на «вы»)",
+    "Какой у вас адрес электронной почты, синьора? (на «вы»)",
+    "Синьора, какая у вас национальность? (на «вы»)",
+    "Извините, какое у вас место рождения? (на «вы»)",
+    "Профессор, какой у вас адрес электронной почты? (на «вы»)",
+    "Синьора, какой у вас номер мобильного телефона? (на «вы»)",
+    "Извините, какой у вас почтовый индекс? (на «вы»)",
+    "Какой язык изучает Сара? — Испанский.",
+    "Какой рюкзак у Тома? — Большой рюкзак."
    ],
    "roleplay": {
-    "scenario": "EN: You enrol at a sports club. The employee at the desk fills in your form: answer each question and spell what you are asked to spell."
+    "scenario": "Вы записываетесь в спортивный клуб. Сотрудник за стойкой заполняет вашу анкету: отвечайте на каждый вопрос и называйте по буквам то, что вас просят назвать по буквам."
    },
-   "culture": "EN: Italian forms put the surname (cognome) before the first name (nome), and Italians often say their surname first at a desk. Almost every form also asks for the codice fiscale, a personal tax code of sixteen letters and digits made from your name, date and place of birth; foreigners who live in Italy get one too. A signature (firma) closes every form.",
+   "culture": "В итальянских анкетах фамилия (cognome) стоит перед именем (nome), и итальянцы у стойки часто называют сначала фамилию. Почти в каждой анкете также спрашивают codice fiscale — личный налоговый код из шестнадцати букв и цифр, составленный из вашего имени, даты и места рождения; иностранцы, живущие в Италии, тоже его получают. Подпись (firma) завершает каждую анкету.",
    "reading": {
-    "en": "EN: Due Torri Language School\nAddress: via dei Mille 12, 40121 Bologna\nTelephone: 051 555 0130\n\nWe are a language school in Bologna: Italian for foreigners and foreign languages for Italians.\n\nSecretary's office: segreteria@example.com, for enrolment and for prices.\nQuestions about the courses: corsi@example.com.\nDirector of the courses: Paolo Bianchi, bianchi@example.com.\n\nFor enrolment: the form, a document and a photo, by e-mail to segreteria@example.com.\nThe form is on the school's website.",
+    "en": "Языковая школа Due Torri\nАдрес: via dei Mille 12, 40121 Болонья\nТелефон: 051 555 0130\n\nМы языковая школа в Болонье: итальянский для иностранцев и иностранные языки для итальянцев.\n\nСекретариат: segreteria@example.com, по вопросам записи и цен.\nВопросы о курсах: corsi@example.com.\nДиректор курсов: Паоло Бьянки, bianchi@example.com.\n\nДля записи: анкета, документ и фотография, по электронной почте на segreteria@example.com.\nАнкета находится на сайте школы.",
     "questions": [
      {
-      "q": "EN: In which city is the school?",
+      "q": "В каком городе находится школа?",
       "options": [
-       "EN: In Naples",
-       "EN: In Milan",
-       "EN: In Bologna"
+       "В Неаполе",
+       "В Милане",
+       "В Болонье"
       ]
      },
      {
-      "q": "EN: What is the school's street address?",
+      "q": "По какому адресу находится школа?",
       "options": [
-       "EN: Via dei Mille 12",
-       "EN: Via Irnerio 15",
-       "EN: Via Marconi 24"
+       "Via dei Mille 12",
+       "Via Irnerio 15",
+       "Via Marconi 24"
       ]
      },
      {
-      "q": "EN: Who are the school's courses for?",
+      "q": "Для кого предназначены курсы школы?",
       "options": [
-       "EN: Foreigners and Italians",
-       "EN: Only foreigners",
-       "EN: Only Italians"
+       "Для иностранцев и итальянцев",
+       "Только для иностранцев",
+       "Только для итальянцев"
       ]
      },
      {
-      "q": "EN: Which e-mail address is for prices?",
+      "q": "Какой адрес электронной почты указан для вопросов о ценах?",
       "options": [
-       "EN: bianchi@example.com",
-       "EN: segreteria@example.com",
-       "EN: corsi@example.com"
+       "bianchi@example.com",
+       "segreteria@example.com",
+       "corsi@example.com"
       ]
      },
      {
-      "q": "EN: Where do you write with questions about the courses?",
+      "q": "Куда писать с вопросами о курсах?",
       "options": [
-       "EN: bianchi@example.com",
-       "EN: segreteria@example.com",
-       "EN: corsi@example.com"
+       "bianchi@example.com",
+       "segreteria@example.com",
+       "corsi@example.com"
       ]
      },
      {
-      "q": "EN: Who is Paolo Bianchi?",
+      "q": "Кто такой Паоло Бьянки?",
       "options": [
-       "EN: The director of the courses",
-       "EN: A student",
-       "EN: The secretary"
+       "Директор курсов",
+       "Студент",
+       "Секретарь"
       ]
      }
     ],
     "tf": [
-     "EN: The school's postcode is 40121.",
-     "EN: The school's address is via Marconi 24.",
-     "EN: The school has Italian courses for foreigners.",
-     "EN: For prices there is the e-mail corsi@example.com.",
-     "EN: The director of the courses is Paolo Bianchi.",
-     "EN: The school doesn't have a telephone number.",
-     "EN: The enrolment form is on the website.",
-     "EN: For questions about the courses there is the e-mail bianchi@example.com."
+     "Почтовый индекс школы — 40121.",
+     "Адрес школы — via Marconi 24.",
+     "В школе есть курсы итальянского для иностранцев.",
+     "По вопросам цен есть адрес электронной почты corsi@example.com.",
+     "Директор курсов — Паоло Бьянки.",
+     "У школы нет номера телефона.",
+     "Бланк для записи находится на сайте.",
+     "По вопросам о курсах есть адрес электронной почты bianchi@example.com."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Which article goes with each noun: il or la?",
+     "ask": "Какой артикль подходит к каждому существительному: il или la?",
      "bins": [
-      "EN: il",
-      "EN: la"
+      "il",
+      "la"
      ]
     },
     {
-     "ask": "EN: Is the question with tu (informal) or with Lei (formal)?",
+     "ask": "Вопрос задан на «ты» (tu) или на «вы» (Lei)?",
      "bins": [
-      "EN: tu",
-      "EN: Lei"
+      "tu",
+      "Lei"
      ]
     },
     {
-     "en": "EN: Tom is twenty-five. He is American, from Boston. He lives in Bologna, at via Irnerio 15, and he has an American passport. Tom fills in the enrolment form. The surname is spelt H, A, R, R, I, S."
+     "en": "Тому двадцать пять лет. Он американец, из Бостона. Он живёт в Болонье, на via Irnerio 15, и у него американский паспорт. Том заполняет бланк для записи. Фамилия пишется по буквам: H, A, R, R, I, S."
     },
     {
-     "en": "EN: What is your surname? (formal)"
+     "en": "Как ваша фамилия? (на «вы»)"
     },
     {
-     "en": "EN: Do you have an ID? (formal)"
+     "en": "У вас есть удостоверение личности? (на «вы»)"
     },
     {
-     "en": "EN: I don't have a landline."
+     "en": "У меня нет стационарного телефона."
     },
     {
-     "en": "EN: I have a library card."
+     "en": "У меня есть читательский билет."
     },
     {
-     "en": "EN: What is your e-mail? (formal)"
+     "en": "Какой у вас адрес электронной почты? (на «вы»)"
     },
     {
-     "en": "EN: Do you (plural) have a pen?"
+     "en": "У вас есть ручка? (мн. ч.)"
     }
    ],
    "pratica": {
-    "setting": "EN: At the desk of the Biblioteca comunale, Emma asks for a library card.",
+    "setting": "За стойкой Biblioteca comunale Эмма просит читательский билет.",
     "lines": [
-     "EN: Good morning, I'd like to get a library card.",
-     "EN: Of course. What is your surname?",
-     "EN: Walker. It's spelt W-A-L-K-E-R.",
-     "EN: Thank you. Your address and telephone number, please?",
-     "EN: I live at via Marconi 24, in Bologna. The number is three three three, five five five, zero one four seven.",
-     "EN: Very good. Your e-mail and an ID, please?",
-     "EN: The e-mail is emma dot walker, at, example dot com. Here's my passport.",
-     "EN: Thank you. Here's the passport and your card.",
-     "EN: Thank you, goodbye!"
+     "Добрый день, я хотела бы получить читательский билет.",
+     "Конечно. Как ваша фамилия?",
+     "Walker. Пишется W-A-L-K-E-R.",
+     "Спасибо. Ваш адрес и номер телефона, пожалуйста?",
+     "Я живу на via Marconi 24, в Болонье. Номер: три три три, пять пять пять, ноль один четыре семь.",
+     "Очень хорошо. Ваш адрес электронной почты и удостоверение личности, пожалуйста?",
+     "Адрес электронной почты: emma точка walker, собака, example точка com. Вот мой паспорт.",
+     "Спасибо. Вот ваш паспорт и ваш билет.",
+     "Спасибо, до свидания!"
     ],
     "phrases": [
      [
-      "EN: Asking to enrol",
-      "EN: I'd like to enrol, please."
+      "Просьба о записи",
+      "Я хотел бы записаться, пожалуйста."
      ],
      [
-      "EN: Asking for a piece of data with Lei",
-      "EN: What is your address, please?"
+      "Как попросить данные на «вы» (Lei)",
+      "Какой у вас адрес, пожалуйста?"
      ],
      [
-      "EN: Spelling a surname",
-      "EN: It's spelt B, I, A, N, C, H, I."
+      "Как назвать фамилию по буквам",
+      "Пишется B, I, A, N, C, H, I."
      ],
      [
-      "EN: Saying a phone number",
-      "EN: Three three three, five five five, zero one, forty-seven."
+      "Как назвать номер телефона",
+      "Три три три, пять пять пять, ноль один, сорок семь."
      ],
      [
-      "EN: Saying an e-mail address",
-      "EN: Giulia dot esposito, at, example dot com."
+      "Как назвать адрес электронной почты",
+      "Giulia точка esposito, собака, example точка com."
      ],
      [
-      "EN: Asking someone to repeat",
-      "EN: Excuse me, can you repeat that, please?"
+      "Просьба повторить",
+      "Извините, вы можете повторить, пожалуйста?"
      ],
      [
-      "EN: Asking where to sign",
-      "EN: Excuse me, does the signature go here?"
+      "Вопрос о том, где подписать",
+      "Извините, подпись ставится здесь?"
      ],
      [
-      "EN: Handing over a document",
-      "EN: Here is my identity card."
+      "Как передать документ",
+      "Вот моё удостоверение личности."
      ]
     ],
     "tf": [
-     "EN: Emma is at the library for the card.",
-     "EN: Emma lives in London.",
-     "EN: Emma's surname is spelt W-A-L-K-E-R.",
-     "EN: Emma's house number is 42.",
-     "EN: In Emma's e-mail address there is an at sign.",
-     "EN: Emma doesn't have an e-mail address.",
-     "EN: The librarian asks for Emma's surname.",
-     "EN: Emma is at the library for a dictionary."
+     "Эмма пришла в библиотеку за читательским билетом.",
+     "Эмма живёт в Лондоне.",
+     "Фамилия Эммы пишется W-A-L-K-E-R.",
+     "Номер дома Эммы — 42.",
+     "В адресе электронной почты Эммы есть знак «собака».",
+     "У Эммы нет адреса электронной почты.",
+     "Библиотекарь спрашивает фамилию Эммы.",
+     "Эмма пришла в библиотеку за словарём."
     ]
    },
    "realia": [
     {
-     "en": "EN: Municipal library: enrolment form. My name is Emma Walker: Walker is the surname. My date of birth is 12/03/1995 and my place of birth is London. I am English. I live at via Marconi 24, 40122 Bologna. My mobile is 333 555 0147 and my e-mail is emma.walker@example.com.",
+     "en": "Муниципальная библиотека: бланк для записи. Меня зовут Emma Walker: Walker — фамилия. Моя дата рождения — 12/03/1995, место рождения — Лондон. Я англичанка. Я живу на via Marconi 24, 40122 Болонья. Мой мобильный — 333 555 0147, а мой адрес электронной почты — emma.walker@example.com.",
      "tf": [
-      "EN: The surname is Walker.",
-      "EN: The first name is Walker and the surname is Emma.",
-      "EN: Emma's place of birth is London.",
-      "EN: Emma is American.",
-      "EN: Emma's date of birth is 12/03/1995.",
-      "EN: Emma lives in London.",
-      "EN: Emma's house number is 24.",
-      "EN: Emma's postcode is 40121."
+      "Фамилия — Walker.",
+      "Имя — Walker, а фамилия — Emma.",
+      "Эмма родилась в Лондоне.",
+      "Эмма американка.",
+      "Дата рождения Эммы — 12/03/1995.",
+      "Эмма живёт в Лондоне.",
+      "Номер дома Эммы — 24.",
+      "Почтовый индекс Эммы — 40121."
      ]
     },
     {
-     "en": "EN: Identity card\nSurname: Esposito\nFirst name: Giulia\nDate of birth: 15/06/1997\nPlace of birth: Naples\nCitizenship: Italian\nResidence: Bologna, via Saragozza 31\nMarital status: single",
+     "en": "Удостоверение личности\nФамилия: Эспозито\nИмя: Джулия\nДата рождения: 15/06/1997\nМесто рождения: Неаполь\nГражданство: итальянское\nМесто жительства: Болонья, via Saragozza 31\nСемейное положение: не замужем",
      "tf": [
-      "EN: Giulia's place of birth is Naples.",
-      "EN: Giulia lives in Naples.",
-      "EN: Giulia lives in via Saragozza.",
-      "EN: Giulia's house number is 13.",
-      "EN: Giulia's date of birth is 15/06/1997.",
-      "EN: Giulia's date of birth is 12/03/1995.",
-      "EN: The marital status is on the identity card.",
-      "EN: Giulia is married."
+      "Джулия родилась в Неаполе.",
+      "Джулия живёт в Неаполе.",
+      "Джулия живёт на улице via Saragozza.",
+      "Номер дома Джулии — 13.",
+      "Дата рождения Джулии — 15/06/1997.",
+      "Дата рождения Джулии — 12/03/1995.",
+      "Семейное положение указано в удостоверении личности.",
+      "Джулия замужем."
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Describe yourself for the 'about me' box of a form: your name, age, nationality, job, where you live and the languages you speak."
+    "prompt": "Расскажите о себе для графы «О себе» в анкете: ваше имя, возраст, национальность, профессия, где вы живёте и на каких языках говорите."
    },
    "writing2": {
-    "prompt": "EN: Fill in the library's enrolment form with your own data."
+    "prompt": "Заполните анкету для записи в библиотеку, указав свои данные."
    },
    "speaking": {
-    "prompt": "EN: Answer the examiner's personal questions.",
+    "prompt": "Ответьте на личные вопросы экзаменатора.",
     "points": [
-     "EN: your name, and spell your surname",
-     "EN: your age",
-     "EN: your nationality",
-     "EN: where you live",
-     "EN: your job",
-     "EN: your telephone number"
+     "ваше имя; назовите свою фамилию по буквам",
+     "ваш возраст",
+     "ваша национальность",
+     "где вы живёте",
+     "ваша профессия",
+     "ваш номер телефона"
     ]
    }
   },
   "a1-06": {
-   "subtitle": "EN: Family, looks and character",
+   "subtitle": "Семья, внешность и характер",
    "goals": [
-    "EN: Name the people in your family",
-    "EN: Say whose something or someone is",
-    "EN: Say how old relatives are and whether they are married",
-    "EN: Describe what a person looks like",
-    "EN: Say what a person is like"
+    "Назвать членов своей семьи",
+    "Сказать, чей это предмет или чей это человек",
+    "Сказать, сколько лет родственникам и состоят ли они в браке",
+    "Описать внешность человека",
+    "Рассказать, какой человек по характеру"
    ],
    "vocab": [
     [
@@ -4315,7 +4315,7 @@ ITALIANO.addLanguage({
     ],
     [
      "мальчик, юноша; парень (возлюбленный)",
-     "EN: My boyfriend is called Franco and he works in Rome."
+     "Моего парня зовут Франко, и он работает в Риме."
     ],
     [
      "собака",
@@ -4326,155 +4326,155 @@ ITALIANO.addLanguage({
      "У меня две кошки."
     ],
     [
-     "EN: dad",
-     "EN: My dad is a cook."
+     "папа",
+     "Мой папа — повар."
     ],
     [
-     "EN: mum",
-     "EN: Marco's mum is from Milan."
+     "мама",
+     "Мама Марко из Милана."
     ],
     [
-     "EN: nephew, grandson",
-     "EN: My nephew is five years old."
+     "племянник / внук",
+     "Моему племяннику пять лет."
     ],
     [
-     "EN: cousin",
-     "EN: My cousin studies in Bologna."
+     "двоюродный брат",
+     "Мой двоюродный брат учится в Болонье."
     ],
     [
-     "EN: relatives",
-     "EN: My relatives live in Spain."
+     "родственники",
+     "Мои родственники живут в Испании."
     ],
     [
-     "EN: animal",
-     "EN: My grandmother has no animals."
+     "животное",
+     "У моей бабушки нет животных."
     ],
     [
-     "EN: child",
-     "EN: Paola's child is two years old."
+     "ребёнок / мальчик",
+     "Ребёнку Паолы два года."
     ],
     [
-     "EN: brother-in-law",
-     "EN: My brother-in-law is an engineer."
+     "шурин / зять (муж сестры)",
+     "Мой шурин — инженер."
     ],
     [
-     "EN: father-in-law",
-     "EN: My father-in-law is very nice."
+     "свёкор / тесть",
+     "Мой тесть очень приятный человек."
     ],
     [
-     "EN: boyfriend, fiancé",
-     "EN: Elena's boyfriend is German."
+     "жених / парень",
+     "Жених Елены — немец."
     ],
     [
-     "EN: twin",
-     "EN: Franco and Roberto are twins."
+     "близнец",
+     "Франко и Роберто — близнецы."
     ],
     [
      "белый",
-     "EN: My grandfather has white hair."
+     "У моего дедушки седые волосы."
     ],
     [
      "чёрный",
-     "EN: Carla's dog is black."
+     "Собака Карлы чёрная."
     ],
     [
      "волосы",
-     "EN: Emma has short brown hair."
+     "У Эммы короткие каштановые волосы."
     ],
     [
      "очки",
-     "EN: Giulia wears glasses."
+     "Джулия носит очки."
     ],
     [
-     "EN: tall",
-     "EN: Marco is very tall."
+     "высокий",
+     "Марко очень высокий."
     ],
     [
-     "EN: young",
-     "EN: Sara is young: she is twenty-six."
+     "молодой",
+     "Сара молодая: ей двадцать шесть лет."
     ],
     [
-     "EN: elderly",
-     "EN: Giulia's grandmother is elderly: she is ninety-two."
+     "пожилой",
+     "Бабушка Джулии пожилая: ей девяносто два года."
     ],
     [
-     "EN: blond, fair",
-     "EN: Federica has long fair hair."
+     "светловолосый / светлый (о волосах)",
+     "У Федерики длинные светлые волосы."
     ],
     [
-     "EN: short (of height)",
-     "EN: Luigi isn't tall: he's short."
+     "низкий (о росте)",
+     "Луиджи не высокий: он низкого роста."
     ],
     [
-     "EN: brown (of hair)",
-     "EN: Laura has brown hair."
+     "каштановый (о волосах)",
+     "У Лауры каштановые волосы."
     ],
     [
-     "EN: thin",
-     "EN: Marco is tall and thin."
+     "худой",
+     "Марко высокий и худой."
     ],
     [
-     "EN: dark (of hair)",
-     "EN: Giulia has long dark hair."
+     "тёмный (о волосах) / брюнет",
+     "У Джулии длинные тёмные волосы."
     ],
     [
-     "EN: sturdy, stocky",
-     "EN: My uncle is short and stocky."
+     "крепкий, коренастый",
+     "Мой дядя невысокий и коренастый."
     ],
     [
-     "EN: long",
-     "EN: My sister has very long hair."
+     "длинный",
+     "У моей сестры очень длинные волосы."
     ],
     [
-     "EN: short (of length)",
-     "EN: Tom has short hair."
+     "короткий (о длине)",
+     "У Тома короткие волосы."
     ],
     [
-     "EN: beard",
-     "EN: My father has a beard."
+     "борода",
+     "У моего отца борода."
     ],
     [
-     "EN: curly",
-     "EN: Chiara has curly hair."
+     "кудрявый",
+     "У Кьяры вьющиеся волосы."
     ],
     [
      "застенчивый",
-     "EN: Roberto is a shy boy."
+     "Роберто — застенчивый парень."
     ],
     [
-     "EN: nice, friendly",
-     "EN: The teacher is nice."
+     "милый, приятный",
+     "Преподаватель — приятный человек."
     ],
     [
-     "EN: sociable",
-     "EN: Ana is a sociable girl."
+     "общительный",
+     "Ана — общительная девушка."
     ],
     [
-     "EN: unpleasant",
-     "EN: The waiter is unpleasant."
+     "неприятный",
+     "Официант неприятный."
     ],
     [
-     "EN: happy",
-     "EN: Elena is very happy in Bologna."
+     "счастливый",
+     "Елена очень счастлива в Болонье."
     ],
     [
-     "EN: cheerful",
-     "EN: Luigi's children are cheerful."
+     "весёлый",
+     "Дети Луиджи весёлые."
     ],
     [
      "любезный, добрый",
-     "EN: The school secretary is very kind."
+     "Секретарь школы очень любезна."
     ]
    ],
    "fields": [
-    "EN: family",
-    "EN: looks",
-    "EN: character"
+    "семья",
+    "внешность",
+    "характер"
    ],
    "grammar": [
     {
      "h": "Мой, твой, его, её: притяжательные местоимения",
-     "body": "EN: A possessive agrees with the *thing owned*, not with the owner. **Il mio zaino** is *my rucksack* whether a man or a woman says it; **la mia penna** is *my pen*, because **penna** is feminine. In the plural: **i miei amici**, **le mie amiche**.\n\nNormally the possessive comes together with the article: **il mio quaderno**, **la nostra classe**, **i vostri amici**.\n\n**Suo** means both *his* and *her*: **il suo cane** is his dog or her dog, and the situation tells you which. **Loro** (their) never changes its ending: **il loro gatto**, **la loro casa**, **i loro amici**.\n\nThere are six persons: **mio**, **tuo**, **suo**, **nostro**, **vostro**, **loro**. Written with a capital letter, **il Suo** / **la Sua** is the formal *your* you met in Unit 5: **Qual è il Suo cognome?**",
+     "body": "Притяжательное согласуется с *предметом обладания*, а не с обладателем. **Il mio zaino** — это *мой рюкзак*, скажет ли это мужчина или женщина; **la mia penna** — *моя ручка*, потому что **penna** — женского рода. Во множественном числе: **i miei amici**, **le mie amiche**.\n\nОбычно притяжательное употребляется вместе с артиклем: **il mio quaderno**, **la nostra classe**, **i vostri amici**.\n\n**Suo** значит и *его*, и *её*: **il suo cane** — это его собака или её собака, а какая именно, ясно из ситуации. **Loro** (их) никогда не меняет окончание: **il loro gatto**, **la loro casa**, **i loro amici**.\n\nЛиц шесть: **mio**, **tuo**, **suo**, **nostro**, **vostro**, **loro**. С заглавной буквы **il Suo** / **la Sua** — это вежливое *ваш*, которое вы встречали в уроке 5: **Qual è il Suo cognome?**",
      "table": [
       [
        "il mio / la mia",
@@ -4508,99 +4508,99 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: My rucksack is small.",
-      "EN: Sara is looking for her notebook.",
-      "EN: My friends are Spanish.",
-      "EN: Your dog is very beautiful!"
+      "Мой рюкзак маленький.",
+      "Сара ищет свою тетрадь.",
+      "Мои подруги — испанки.",
+      "Ваша собака очень красивая!"
      ]
     },
     {
-     "h": "EN: Possessives with family words",
-     "body": "EN: With a *single* family member, drop the article: **mio padre**, **mia sorella**, **tuo zio**, **sua madre**.\n\nWith more than one, the article comes back: **i miei fratelli**, **le mie sorelle**, **i suoi nonni**. **Loro** always keeps it, even with one person: **il loro padre**, **la loro figlia**. On its own, **i miei** can mean *my parents*.\n\nThe article also stays with **ragazzo** / **ragazza** and **fidanzato** / **fidanzata**: **il mio ragazzo**, never **mio ragazzo**. It usually stays when the family word is changed by an adjective or a suffix (**la mia sorella piccola**, **la mia sorellina**), and in speech with **mamma** and **papà** (**la mia mamma**).",
+     "h": "Притяжательные со словами о семье",
+     "body": "С *одним* членом семьи артикль опускается: **mio padre**, **mia sorella**, **tuo zio**, **sua madre**.\n\nЕсли членов семьи несколько, артикль возвращается: **i miei fratelli**, **le mie sorelle**, **i suoi nonni**. С **loro** артикль остаётся всегда, даже при одном человеке: **il loro padre**, **la loro figlia**. Само по себе **i miei** может значить *мои родители*.\n\nАртикль остаётся и со словами **ragazzo** / **ragazza** и **fidanzato** / **fidanzata**: **il mio ragazzo**, но никогда не **mio ragazzo**. Обычно он остаётся и тогда, когда слово о семье изменено прилагательным или суффиксом (**la mia sorella piccola**, **la mia sorellina**), а в разговорной речи — со словами **mamma** и **papà** (**la mia mamma**).",
      "table": [
       [
        "mio padre",
        "i miei genitori",
-       "EN: my father / my parents"
+       "мой отец / мои родители"
       ],
       [
        "mia sorella",
        "le mie sorelle",
-       "EN: my sister / my sisters"
+       "моя сестра / мои сёстры"
       ],
       [
        "tuo fratello",
        "i tuoi fratelli",
-       "EN: your brother / your brothers"
+       "твой брат / твои братья"
       ],
       [
        "sua madre",
        "i suoi nonni",
-       "EN: his or her mother / his or her grandparents"
+       "его или её мать / его или её бабушка и дедушка"
       ],
       [
        "nostro zio",
        "i nostri zii",
-       "EN: our uncle / our uncles"
+       "наш дядя / наши дяди"
       ],
       [
        "il loro padre",
        "i loro figli",
-       "EN: their father / their children"
+       "их отец / их дети"
       ]
      ],
      "examples": [
-      "EN: My brother works in Milan.",
-      "EN: My brothers work in Milan.",
-      "EN: Where do your parents live?",
-      "EN: Their son studies in Bologna."
+      "Мой брат работает в Милане.",
+      "Мои братья работают в Милане.",
+      "Где живут твои родители?",
+      "Их сын учится в Болонье."
      ]
     },
     {
-     "h": "EN: Describing people",
-     "body": "EN: To describe build and character, use **essere** + adjective: **Marco è alto**, **Sara è simpatica**. To describe hair, use **avere** + **i capelli** + adjective: **Tom ha i capelli corti**.\n\nAdjectives in **-co** need care. The feminine is regular, and its plural always ends in **-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. The masculine plural ends in **-ci** for some words and **-chi** for others: **simpatico** gives **simpatici**, but **tedesco** gives **tedeschi** and **bianco** gives **bianchi**. The singular does not show which ending a word takes, so learn the masculine plural together with the word. Unit 16 explains the general tendency; until then, learn each plural as you meet it.\n\n**Molto** before an adjective never changes: **una ragazza molto alta**, **due amici molto simpatici**.\n\nAdjectives usually come after the noun: **una ragazza simpatica**, **un ragazzo alto**. A few short, common ones often come before it: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
+     "h": "Описание людей",
+     "body": "Чтобы описать телосложение и характер, используйте **essere** + прилагательное: **Marco è alto**, **Sara è simpatica**. Чтобы описать волосы, используйте **avere** + **i capelli** + прилагательное: **Tom ha i capelli corti**.\n\nС прилагательными на **-co** нужно быть внимательным. Женский род образуется правильно, а его множественное число всегда оканчивается на **-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. Множественное число мужского рода оканчивается на **-ci** у одних слов и на **-chi** у других: **simpatico** даёт **simpatici**, но **tedesco** даёт **tedeschi**, а **bianco** даёт **bianchi**. По единственному числу не видно, какое окончание у слова, поэтому учите множественное число мужского рода вместе со словом. Общую закономерность объясняет урок 16; до тех пор запоминайте каждую форму множественного числа по мере знакомства.\n\n**Molto** перед прилагательным никогда не меняется: **una ragazza molto alta**, **due amici molto simpatici**.\n\nПрилагательные обычно стоят после существительного: **una ragazza simpatica**, **un ragazzo alto**. Несколько коротких и частых прилагательных часто ставятся перед ним: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
      "table": [
       [
        "alto",
        "alti",
-       "EN: tall (m.)"
+       "высокий (м. р.)"
       ],
       [
        "alta",
        "alte",
-       "EN: tall (f.)"
+       "высокая (ж. р.)"
       ],
       [
        "simpatico",
        "simpatici",
-       "EN: nice (m.)"
+       "приятный (м. р.)"
       ],
       [
        "simpatica",
        "simpatiche",
-       "EN: nice (f.)"
+       "приятная (ж. р.)"
       ],
       [
        "tedesco",
        "tedeschi",
-       "EN: German (m.)"
+       "немец / немецкий (м. р.)"
       ],
       [
        "tedesca",
        "tedesche",
-       "EN: German (f.)"
+       "немка / немецкая (ж. р.)"
       ],
       [
        "giovane",
        "giovani",
-       "EN: young"
+       "молодой"
       ]
      ],
      "examples": [
-      "EN: Tom is tall and has short fair hair.",
-      "EN: My sisters are tall and thin.",
-      "EN: Chiara's aunt is very kind.",
-      "EN: Elena's grandparents are very nice."
+      "Том высокий, у него короткие светлые волосы.",
+      "Мои сёстры высокие и худые.",
+      "Тётя Кьяры очень любезна.",
+      "Бабушка и дедушка Елены очень милые."
      ]
     }
    ],
@@ -4612,20 +4612,20 @@ ITALIANO.addLanguage({
     "Мой дядя женат, и у него трое детей.",
     "Моя мама француженка, а мой папа немец.",
     "Моему мужу сорок два года.",
-    "EN: The guy with the beard is my cousin.",
-    "EN: My sister is married to a German.",
-    "EN: We have a lot of relatives in Italy.",
-    "EN: My grandfather is elderly but very cheerful.",
-    "EN: My family isn't big.",
-    "EN: I have short brown hair.",
-    "EN: My mother has long black hair.",
-    "EN: My cousin is tall and stocky.",
-    "EN: The dog is my sister's.",
-    "EN: Whose is the black cat?",
-    "EN: My friend Laura is very nice.",
-    "EN: My friend Franco is a bit shy.",
-    "EN: Do your parents work?",
-    "EN: My grandfather is retired."
+    "Парень с бородой — мой двоюродный брат.",
+    "Моя сестра замужем за немцем.",
+    "У нас много родственников в Италии.",
+    "Мой дедушка пожилой, но очень весёлый.",
+    "Моя семья небольшая.",
+    "У меня короткие каштановые волосы.",
+    "У моей мамы длинные чёрные волосы.",
+    "Мой двоюродный брат высокий и крепкий.",
+    "Собака принадлежит моей сестре.",
+    "Чей чёрный кот?",
+    "Моя подруга Лаура очень милая.",
+    "Мой друг Франко немного застенчивый.",
+    "Твои родители работают?",
+    "Мой дедушка на пенсии."
    ],
    "dialogue": {
     "setting": "Джулия и Том пьют кофе и разговаривают о своих семьях.",
@@ -4644,51 +4644,51 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "EN: How many sisters does Tom have?",
+      "q": "Сколько сестёр у Тома?",
       "options": [
-       "EN: Two",
-       "EN: One",
-       "EN: None"
+       "Две",
+       "Одна",
+       "Ни одной"
       ]
      },
      {
-      "q": "EN: What is Tom's sister's name?",
+      "q": "Как зовут сестру Тома?",
       "options": [
-       "EN: Giulia",
-       "EN: Anna",
-       "EN: Kate"
+       "Джулия",
+       "Анна",
+       "Кейт"
       ]
      },
      {
-      "q": "EN: How old is Kate?",
+      "q": "Сколько лет Кейт?",
       "options": [
-       "EN: Twenty-six",
-       "EN: Twenty-eight",
-       "EN: Twenty-two"
+       "Двадцать шесть",
+       "Двадцать восемь",
+       "Двадцать два"
       ]
      },
      {
-      "q": "EN: What do we learn about Kate's family?",
+      "q": "Что мы узнаём о семье Кейт?",
       "options": [
-       "EN: She is married and has a son",
-       "EN: She is married but has no children",
-       "EN: She is not married"
+       "Она замужем и у неё есть сын",
+       "Она замужем, но у неё нет детей",
+       "Она не замужем"
       ]
      },
      {
-      "q": "EN: Where is Tom's father from?",
+      "q": "Откуда отец Тома?",
       "options": [
-       "EN: Italy",
-       "EN: America",
-       "EN: England"
+       "Италия",
+       "Америка",
+       "Англия"
       ]
      },
      {
-      "q": "EN: Where is Tom's mother from?",
+      "q": "Откуда мама Тома?",
       "options": [
-       "EN: England",
-       "EN: America",
-       "EN: Naples"
+       "Англия",
+       "Америка",
+       "Неаполь"
       ]
      }
     ]
@@ -4696,244 +4696,244 @@ ITALIANO.addLanguage({
    "drills": [
     "Мою собаку зовут Лео.",
     "Марко и Сара, как зовут вашего пса?",
-    "EN: Luigi and Carla have a son. Their son is two.",
+    "У Луиджи и Карлы есть сын. Их сыну два года.",
     "Мои сёстры замужем.",
-    "EN: Giulia, your rucksack is small.",
-    "EN: Tom is looking for his dictionary.",
-    "EN: Sara has a dog. Her dog is black.",
-    "EN: Madam, what is your address? (formal)",
-    "EN: We live in Rome. Our house is small.",
-    "EN: Guys, where are your (plural) rucksacks?",
-    "EN: Matteo and Valentina are talking with their friends.",
-    "EN: Your (informal) friends live in Milan.",
-    "EN: My class is big.",
-    "EN: My friends are nice.",
-    "EN: Elena is looking for her pens.",
-    "EN: My parents live in Bologna.",
-    "EN: Giulia, do your brothers work?",
-    "EN: Chiara, what's your boyfriend's name?",
-    "EN: Our uncles live in Spain.",
-    "EN: Chiara and Roberto have a daughter. Their daughter is three.",
-    "EN: Sara is with her boyfriend.",
-    "EN: Silvia and Lorenzo are married. Their children are cheerful.",
-    "EN: I have two sisters. My sisters live in Rome.",
-    "EN: Federica lives with her grandparents.",
-    "EN: My brother is very tall.",
-    "EN: Luca's wife is tall and thin.",
-    "EN: My brothers are tall.",
-    "EN: Paola's daughters are tall.",
-    "EN: Tom's grandfather is very nice.",
-    "EN: My colleagues are nice.",
-    "EN: My teacher is nice.",
-    "EN: Sara's friends are nice.",
-    "EN: Lorenzo's grandparents are German: they live in Germany.",
-    "EN: Lorenzo's father is German, but he speaks Italian well.",
-    "EN: Federica's grandmother is German.",
-    "EN: My aunts are German.",
-    "EN: My mother is young: she is thirty-eight.",
-    "EN: Marco's parents are young.",
-    "EN: My uncle has white hair.",
-    "EN: My daughter has long hair.",
-    "EN: Paola and Luigi are brother and sister. Their father is an engineer.",
-    "EN: My father-in-law works in a hospital.",
-    "EN: Giulia has an aunt. Her aunt lives in Naples.",
-    "EN: Paola has a black cat.",
-    "EN: Marie is a French girl.",
-    "EN: Pablo is a Spanish student.",
-    "EN: Elena has an English cousin.",
-    "EN: Carla has two white cats.",
-    "EN: Paola's husband is a German engineer."
+    "Джулия, твой рюкзак маленький.",
+    "Том ищет свой словарь.",
+    "У Сары есть собака. Её собака чёрная.",
+    "Синьора, какой у вас адрес? (на «вы»)",
+    "Мы живём в Риме. Наш дом маленький.",
+    "Ребята, где ваши (мн. ч.) рюкзаки?",
+    "Маттео и Валентина разговаривают со своими подругами.",
+    "Твои (на «ты») подруги живут в Милане.",
+    "Мой класс большой.",
+    "Мои друзья милые.",
+    "Елена ищет свои ручки.",
+    "Мои родители живут в Болонье.",
+    "Джулия, твои братья работают?",
+    "Кьяра, как зовут твоего парня?",
+    "Наши дяди живут в Испании.",
+    "У Кьяры и Роберто есть дочь. Их дочери три года.",
+    "Сара со своим парнем.",
+    "Сильвия и Лоренцо женаты. Их дети весёлые.",
+    "У меня две сестры. Мои сёстры живут в Риме.",
+    "Федерика живёт со своими дедушкой и бабушкой.",
+    "Мой брат очень высокий.",
+    "Жена Луки высокая и худая.",
+    "Мои братья высокие.",
+    "Дочери Паолы высокие.",
+    "Дедушка Тома очень милый.",
+    "Мои коллеги приятные люди.",
+    "Моя учительница милая.",
+    "Подруги Сары милые.",
+    "Дедушка и бабушка Лоренцо — немцы: они живут в Германии.",
+    "Отец Лоренцо — немец, но хорошо говорит по-итальянски.",
+    "Бабушка Федерики — немка.",
+    "Мои тёти — немки.",
+    "Моя мама молодая: ей тридцать восемь лет.",
+    "Родители Марко молодые.",
+    "У моего дяди седые волосы.",
+    "У моей дочери длинные волосы.",
+    "Паола и Луиджи — брат и сестра. Их отец — инженер.",
+    "Мой тесть работает в больнице.",
+    "У Джулии есть тётя. Её тётя живёт в Неаполе.",
+    "У Паолы чёрный кот.",
+    "Мари — французская девушка.",
+    "Пабло — испанский студент.",
+    "У Елены есть английский двоюродный брат.",
+    "У Карлы два белых кота.",
+    "Муж Паолы — немецкий инженер."
    ],
    "roleplay": {
     "scenario": "Новый итальянский друг расспрашивает вас о семье. Расскажите, кто есть в вашей семье, назовите несколько имён и возраст и тоже спросите о его семье."
    },
    "culture": "Не попадитесь в классическую ловушку: i parenti — это родственники вообще, а не родители. Родители — это i genitori. В повседневной речи итальянцы гораздо чаще говорят mamma и papà, чем madre и padre.",
    "reading": {
-    "en": "EN: Hi! My name is Giulia and I'm twenty-eight. My family is big.\n\nMy father's name is Paolo and he is sixty-two. My mother's name is Anna and she is fifty-nine. My parents are from Naples.\n\nI have two brothers and a sister. My brother Luca is married and has two children. My sister Marta is twenty-two. My grandmother is ninety-two.\n\nWe don't have a dog, but we have three cats!",
+    "en": "Привет! Меня зовут Джулия, мне двадцать восемь лет. У меня большая семья.\n\nМоего отца зовут Паоло, ему шестьдесят два года. Мою маму зовут Анна, ей пятьдесят девять лет. Мои родители из Неаполя.\n\nУ меня два брата и сестра. Мой брат Лука женат, у него двое детей. Моей сестре Марте двадцать два года. Моей бабушке девяносто два года.\n\nСобаки у нас нет, зато есть три кошки!",
     "questions": [
      {
-      "q": "EN: How old is Giulia?",
+      "q": "Сколько лет Джулии?",
       "options": [
-       "EN: Twenty-six",
-       "EN: Twenty-two",
-       "EN: Twenty-eight"
+       "Двадцать шесть",
+       "Двадцать два",
+       "Двадцать восемь"
       ]
      },
      {
-      "q": "EN: What is Giulia's father's name?",
+      "q": "Как зовут отца Джулии?",
       "options": [
-       "EN: Paolo",
-       "EN: Marco",
-       "EN: Luca"
+       "Паоло",
+       "Марко",
+       "Лука"
       ]
      },
      {
-      "q": "EN: How old is Giulia's mother?",
+      "q": "Сколько лет маме Джулии?",
       "options": [
-       "EN: Ninety-two",
-       "EN: Fifty-nine",
-       "EN: Sixty-two"
+       "Девяносто два",
+       "Пятьдесят девять",
+       "Шестьдесят два"
       ]
      },
      {
-      "q": "EN: Where are Giulia's parents from?",
+      "q": "Откуда родители Джулии?",
       "options": [
-       "EN: Milan",
-       "EN: Naples",
-       "EN: Rome"
+       "Милан",
+       "Неаполь",
+       "Рим"
       ]
      },
      {
-      "q": "EN: Who is Luca?",
+      "q": "Кто такой Лука?",
       "options": [
-       "EN: Giulia's father",
-       "EN: Giulia's brother",
-       "EN: Giulia's son"
+       "Отец Джулии",
+       "Брат Джулии",
+       "Сын Джулии"
       ]
      },
      {
-      "q": "EN: How many children does Luca have?",
+      "q": "Сколько детей у Луки?",
       "options": [
-       "EN: Two",
-       "EN: One",
-       "EN: None"
+       "Двое",
+       "Один",
+       "Ни одного"
       ]
      }
     ],
     "tf": [
-     "EN: Giulia is twenty-eight.",
-     "EN: Giulia's family is small.",
-     "EN: Giulia's father's name is Paolo.",
-     "EN: Giulia's mother is sixty-two.",
-     "EN: Giulia's parents are from Naples.",
-     "EN: Giulia has two sisters.",
-     "EN: Luca is married.",
-     "EN: Luca has no children."
+     "Джулии двадцать восемь лет.",
+     "Семья Джулии маленькая.",
+     "Отца Джулии зовут Паоло.",
+     "Маме Джулии шестьдесят два года.",
+     "Родители Джулии из Неаполя.",
+     "У Джулии две сестры.",
+     "Лука женат.",
+     "У Луки нет детей."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Does the word describe looks or character?",
+     "ask": "Слово описывает внешность или характер?",
      "bins": [
-      "EN: looks",
-      "EN: character"
+      "внешность",
+      "характер"
      ]
     },
     {
-     "ask": "EN: Is it a man or a woman?",
+     "ask": "Это мужчина или женщина?",
      "bins": [
-      "EN: a man",
-      "EN: a woman"
+      "мужчина",
+      "женщина"
      ]
     },
     {
-     "en": "EN: My name is Silvia and I'm thirty-four. My husband's name is Lorenzo. Our children are small: they are five and three. My parents live in Switzerland. My father is elderly and my mother is very nice."
+     "en": "Меня зовут Сильвия, мне тридцать четыре года. Моего мужа зовут Лоренцо. Наши дети маленькие: им пять и три года. Мои родители живут в Швейцарии. Мой отец пожилой, а моя мама очень милая."
     },
     {
-     "en": "EN: My brothers are tall."
+     "en": "Мои братья высокие."
     },
     {
-     "en": "EN: My sisters are nice."
+     "en": "Мои сёстры милые."
     },
     {
-     "en": "EN: My uncles are German."
+     "en": "Мои дяди — немцы."
     },
     {
-     "en": "EN: My friend is German."
+     "en": "Мой друг — немец."
     },
     {
-     "en": "EN: Your children are nice. (formal)"
+     "en": "Ваши дети милые. (на «вы»)"
     },
     {
-     "en": "EN: My aunt is elderly."
+     "en": "Моя тётя пожилая."
     },
     {
-     "en": "EN: Your daughters are tall."
+     "en": "Твои дочери высокие."
     },
     {
-     "en": "EN: Is your mother Italian? (formal)"
+     "en": "Ваша мама итальянка? (на «вы»)"
     }
    ],
    "pratica": {
-    "setting": "EN: Tom phones Federica, the conversation partner he found on the school's noticeboard. They agree to meet at the Bar Roma and say what they look like.",
+    "setting": "Том звонит Федерике, собеседнице для разговорной практики, которую он нашёл на доске объявлений в школе. Они договариваются встретиться в баре «Рома» и рассказывают, как выглядят.",
     "lines": [
-     "EN: Hello, Federica? It's Tom, the American student. I'm studying Italian. Shall we speak Italian and English?",
-     "EN: Hi, Tom! Nice to meet you. Shall we meet at the Bar Roma?",
-     "EN: Yes, of course. But how will I recognise you?",
-     "EN: I'm tall, I have long fair hair and I wear glasses. And you?",
-     "EN: I'm tall, with short fair hair.",
-     "EN: Good. I'm bringing my dog too. He's small and black.",
-     "EN: A small black dog, right?",
-     "EN: Yes, that's right! See you soon, Tom.",
-     "EN: Bye, Federica, see you soon!"
+     "Алло, Федерика? Это Том, американский студент. Я изучаю итальянский. Будем говорить по-итальянски и по-английски?",
+     "Привет, Том! Очень приятно. Встретимся в баре «Рома»?",
+     "Да, конечно. Но как я тебя узнаю?",
+     "Я высокая, у меня длинные светлые волосы, и я ношу очки. А ты?",
+     "Я высокий, с короткими светлыми волосами.",
+     "Хорошо. Я возьму с собой и своего пса. Он маленький и чёрный.",
+     "Маленький чёрный пёс, да?",
+     "Да, всё верно! До скорого, Том.",
+     "Пока, Федерика, до скорого!"
     ],
     "phrases": [
      [
-      "EN: Saying who you are on the phone",
-      "EN: Hello, it's Tom."
+      "Как назвать себя по телефону",
+      "Алло, это Том."
      ],
      [
-      "EN: Asking what someone looks like",
-      "EN: How will I recognise you?"
+      "Как спросить, как кто-то выглядит",
+      "Как я тебя узнаю?"
      ],
      [
-      "EN: Saying your height",
-      "EN: I'm a tall guy."
+      "Как сказать о своём росте",
+      "Я высокий парень."
      ],
      [
-      "EN: Describing your hair",
-      "EN: I have short fair hair."
+      "Как описать свои волосы",
+      "У меня короткие светлые волосы."
      ],
      [
-      "EN: Saying you wear glasses",
-      "EN: I wear glasses."
+      "Как сказать, что вы носите очки",
+      "Я ношу очки."
      ],
      [
-      "EN: Saying who or what you bring",
-      "EN: I'm bringing my dog too."
+      "Как сказать, кого или что вы берёте с собой",
+      "Я возьму с собой и своего пса."
      ],
      [
-      "EN: Checking you understood",
-      "EN: At the Bar Roma, right?"
+      "Как уточнить, правильно ли вы поняли",
+      "В баре «Рома», да?"
      ],
      [
-      "EN: Closing the call",
+      "Как закончить разговор",
       "Пока, до скорого!"
      ]
     ],
     "tf": [
-     "EN: Tom is an American student.",
-     "EN: Federica is short.",
-     "EN: Federica wears glasses.",
-     "EN: Federica has short hair.",
-     "EN: Tom is tall.",
-     "EN: Tom has long hair.",
-     "EN: Tom has fair hair.",
-     "EN: Federica's dog is big."
+     "Том — американский студент.",
+     "Федерика невысокого роста.",
+     "Федерика носит очки.",
+     "У Федерики короткие волосы.",
+     "Том высокий.",
+     "У Тома длинные волосы.",
+     "У Тома светлые волосы.",
+     "Собака Федерики большая."
     ]
    },
    "realia": [
     {
-     "en": "EN: Notice\nWE ARE LOOKING FOR OUR CAT!\nHis name is Romeo and he is three.\nHe is white and black.\nHe is very sociable and friendly.\nHe is Chiara and Roberto's cat.\nMobile: 348 555 0126\nThank you!",
+     "en": "Объявление\nМЫ ИЩЕМ НАШЕГО КОТА!\nЕго зовут Ромео, ему три года.\nОн бело-чёрный.\nОчень общительный и ласковый.\nЭто кот Кьяры и Роберто.\nМобильный: 348 555 0126\nСпасибо!",
      "tf": [
-      "EN: The cat's name is Romeo.",
-      "EN: The cat is five.",
-      "EN: The cat is white and black.",
-      "EN: The cat's name is Roberto.",
-      "EN: The cat is friendly.",
-      "EN: The cat is shy.",
-      "EN: The cat is Chiara and Roberto's.",
-      "EN: The cat is Federica's."
+      "Кота зовут Ромео.",
+      "Коту пять лет.",
+      "Кот бело-чёрный.",
+      "Кота зовут Роберто.",
+      "Кот ласковый.",
+      "Кот застенчивый.",
+      "Это кот Кьяры и Роберто.",
+      "Это кот Федерики."
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Describe one relative or friend: who they are, how old they are, what they look like and what they are like (20-40 words)."
+    "prompt": "Опишите одного родственника или друга: кто он, сколько ему лет, как он выглядит и какой у него характер (20-40 слов)."
    },
    "writing2": {
-    "prompt": "EN: Write a short notice for a noticeboard: you have lost a pet or found one. Say what it looks like and how to reach you (15-30 words)."
+    "prompt": "Напишите короткое объявление для доски объявлений: вы потеряли домашнее животное или нашли его. Скажите, как оно выглядит и как с вами связаться (15-30 слов)."
    },
    "speaking": {
     "prompt": "Расскажите о себе и о своей семье.",
@@ -4946,22 +4946,22 @@ ITALIANO.addLanguage({
    }
   },
   "a1-07": {
-   "subtitle": "EN: Meals, ordering and booking a table",
+   "subtitle": "Приёмы пищи, заказ в ресторане и бронирование столика",
    "goals": [
-    "EN: Say what you eat and drink at each meal",
-    "EN: Order a meal and ask what there is",
-    "EN: Say what you prefer",
-    "EN: Book a table by phone",
-    "EN: Read a menu"
+    "Говорить, что вы едите и пьёте за каждым приёмом пищи",
+    "Заказать еду и спросить, что есть в меню",
+    "Говорить, что вы предпочитаете",
+    "Забронировать столик по телефону",
+    "Читать меню"
    ],
    "vocab": [
     [
      "обед",
-     "EN: Lunch is ready."
+     "Обед готов."
     ],
     [
      "ужин",
-     "EN: Dinner is at Giulia's house."
+     "Ужин у Джулии дома."
     ],
     [
      "десерт",
@@ -4972,44 +4972,44 @@ ITALIANO.addLanguage({
      "Мы едим дома."
     ],
     [
-     "EN: afternoon snack",
-     "EN: For her afternoon snack my daughter has a yogurt."
+     "полдник",
+     "На полдник моя дочь ест йогурт."
     ],
     [
-     "EN: starter",
-     "EN: Today's starter is ham with cheese."
+     "закуска",
+     "Сегодня на закуску — ветчина с сыром."
     ],
     [
-     "EN: first course",
-     "EN: As a first course I'll have the soup."
+     "первое блюдо",
+     "На первое я возьму суп."
     ],
     [
-     "EN: main course",
-     "EN: For the main course I'll have the chicken."
+     "второе блюдо",
+     "На второе я возьму курицу."
     ],
     [
-     "EN: side dish",
-     "EN: What is there as a side dish?"
+     "гарнир",
+     "Что на гарнир?"
     ],
     [
-     "EN: ice cream",
-     "EN: The children prefer ice cream."
+     "мороженое",
+     "Дети предпочитают мороженое."
     ],
     [
-     "EN: menu",
-     "EN: The menu is in English too."
+     "меню",
+     "Меню есть и на английском."
     ],
     [
-     "EN: typical",
-     "EN: Pizza is a typical dish of Naples."
+     "типичный",
+     "Пицца — типичное блюдо Неаполя."
     ],
     [
-     "EN: snack",
-     "EN: I have a snack at the café."
+     "перекус",
+     "В баре я перекусываю."
     ],
     [
-     "EN: speciality",
-     "EN: What is the house speciality?"
+     "фирменное блюдо / специалитет",
+     "Какое у вас фирменное блюдо?"
     ],
     [
      "паста, макароны",
@@ -5033,7 +5033,7 @@ ITALIANO.addLanguage({
     ],
     [
      "сыр",
-     "EN: Paola has bread with cheese."
+     "Паола берёт хлеб с сыром."
     ],
     [
      "салат",
@@ -5044,40 +5044,40 @@ ITALIANO.addLanguage({
      "Бокал вина, пожалуйста."
     ],
     [
-     "EN: fruit",
-     "EN: For dessert I'll have fresh fruit."
+     "фрукты",
+     "На десерт я беру свежие фрукты."
     ],
     [
-     "EN: rice",
-     "EN: Do you prefer rice or pasta?"
+     "рис",
+     "Ты предпочитаешь рис или пасту?"
     ],
     [
-     "EN: chicken",
-     "EN: The child eats chicken with rice."
+     "курица",
+     "Ребёнок ест курицу с рисом."
     ],
     [
-     "EN: pizza",
-     "EN: Shall we have a pizza for dinner?"
+     "пицца",
+     "Поедим пиццу на ужин?"
     ],
     [
-     "EN: steak",
-     "EN: A steak with salad, please."
+     "стейк",
+     "Стейк с салатом, пожалуйста."
     ],
     [
-     "EN: mixed",
-     "EN: I'll have a mixed salad."
+     "смешанный / ассорти",
+     "Я возьму смешанный салат."
     ],
     [
-     "EN: food",
-     "EN: The food here is good and fresh."
+     "еда",
+     "Еда здесь вкусная и свежая."
     ],
     [
-     "EN: soup",
-     "EN: The soup is very hot."
+     "суп",
+     "Суп очень горячий."
     ],
     [
-     "EN: pasta sauce",
-     "EN: Grandma makes a very good sauce."
+     "соус к пасте",
+     "Бабушка готовит очень вкусный соус."
     ],
     [
      "стол, столик",
@@ -5100,60 +5100,60 @@ ITALIANO.addLanguage({
      "Бутылку воды, пожалуйста."
     ],
     [
-     "EN: bad, nasty",
-     "EN: The coffee here is bad."
+     "плохой / невкусный",
+     "Кофе здесь плохой."
     ],
     [
-     "EN: knife",
-     "EN: Excuse me, I don't have a knife."
+     "нож",
+     "Извините, у меня нет ножа."
     ],
     [
-     "EN: fork",
-     "EN: Could you give me a fork, please?"
+     "вилка",
+     "Не могли бы вы дать мне вилку, пожалуйста?"
     ],
     [
-     "EN: spoon",
-     "EN: I eat the soup with a spoon."
+     "ложка",
+     "Я ем суп ложкой."
     ],
     [
-     "EN: teaspoon",
-     "EN: The teaspoon is for the coffee."
+     "чайная ложка",
+     "Чайная ложка — для кофе."
     ],
     [
-     "EN: plate; dish",
-     "EN: The plate is very big."
+     "тарелка / блюдо",
+     "Тарелка очень большая."
     ],
     [
-     "EN: to be thirsty",
-     "EN: I'm thirsty: a glass of water, please."
+     "хотеть пить",
+     "Я хочу пить: стакан воды, пожалуйста."
     ],
     [
-     "EN: fresh",
-     "EN: Is the fish fresh?"
+     "свежий",
+     "Рыба свежая?"
     ],
     [
-     "EN: vegetarian",
-     "EN: My wife is a vegetarian."
+     "вегетарианский; вегетарианец",
+     "Моя жена — вегетарианка."
     ],
     [
      "бронировать",
-     "EN: I'm booking a table for six."
+     "Я бронирую столик на шестерых."
     ],
     [
-     "EN: booking",
-     "EN: I have a booking for two people."
+     "бронирование",
+     "У меня бронь на двоих."
     ],
     [
-     "EN: trattoria, small restaurant",
-     "EN: We eat in a typical trattoria."
+     "траттория, небольшой ресторан",
+     "Мы обедаем в типичной траттории."
     ],
     [
-     "EN: napkin",
-     "EN: A napkin, please."
+     "салфетка",
+     "Салфетку, пожалуйста."
     ],
     [
-     "EN: cover charge",
-     "EN: The cover charge is two euros."
+     "куверт (плата за посадку)",
+     "Куверт — два евро."
     ],
     [
      "брать; заказывать (еду, напиток)",
@@ -5173,39 +5173,39 @@ ITALIANO.addLanguage({
     ],
     [
      "заканчивать, заканчиваться",
-     "EN: Tom doesn't finish the pizza: it's very big."
+     "Том не доедает пиццу: она очень большая."
     ],
     [
      "спать",
-     "EN: The child is sleeping and we are eating."
+     "Ребёнок спит, а мы едим."
     ],
     [
-     "EN: to give",
-     "EN: The waiter gives Tom the menu."
+     "давать",
+     "Официант даёт Тому меню."
     ],
     [
-     "EN: to order",
-     "EN: Shall we order the wine?"
+     "заказывать",
+     "Закажем вино?"
     ],
     [
-     "EN: to serve",
-     "EN: The restaurant serves pizza too."
+     "подавать",
+     "В ресторане подают и пиццу."
     ],
     [
-     "EN: to choose",
-     "EN: What are you choosing as a main course?"
+     "выбирать",
+     "Что ты выбираешь на второе?"
     ]
    ],
    "fields": [
-    "EN: meals and courses",
-    "EN: food",
-    "EN: at the table",
-    "EN: the verbs of the unit"
+    "приёмы пищи и блюда",
+    "еда",
+    "за столом",
+    "глаголы урока"
    ],
    "grammar": [
     {
      "h": "Правильные глаголы на -ere и -ire",
-     "body": "EN: Regular verbs in **-ere** and **-ire** work like the -are verbs: take off the ending of the infinitive and add a personal ending. **Prendere** (to take, to have) gives **prendo, prendi, prende**; **dormire** (to sleep) gives **dormo, dormi, dorme**.\n\nThe two groups share almost all their endings: **-o, -i, -e, -iamo, -ono**. Only **voi** is different: **prendete** with -ete, **dormite** with -ite.\n\nWatch the third persons. For lui, lei and Lei the ending is **-e** (**prende, dorme**), not -a as in the -are verbs, and for loro it is **-ono** (**prendono, dormono**).",
+     "body": "Правильные глаголы на **-ere** и **-ire** спрягаются так же, как глаголы на -are: отбросьте окончание инфинитива и добавьте личное окончание. **Prendere** (брать; заказывать — о еде) даёт **prendo, prendi, prende**; **dormire** (спать) даёт **dormo, dormi, dorme**.\n\nУ двух групп почти все окончания общие: **-o, -i, -e, -iamo, -ono**. Отличается только **voi**: **prendete** с -ete, **dormite** с -ite.\n\nОбратите внимание на третье лицо. Для lui, lei и Lei окончание — **-e** (**prende, dorme**), а не -a, как у глаголов на -are, а для loro — **-ono** (**prendono, dormono**).",
      "table": [
       [
        "io",
@@ -5239,15 +5239,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: What are you having? I'm having the rice with vegetables.",
-      "EN: We're having a mixed starter.",
-      "EN: Marco and Sara are having a pizza.",
-      "EN: What are you having for the main course?"
+      "Что ты берёшь? Я беру рис с овощами.",
+      "Мы берём ассорти из закусок.",
+      "Марко и Сара берут пиццу.",
+      "Что вы берёте на второе?"
      ]
     },
     {
-     "h": "EN: -ire verbs with -isc-: finire, preferire, capire",
-     "body": "EN: Some -ire verbs add **-isc-** before the ending in four persons: io, tu, lui/lei/Lei and loro. So **finire** (to finish) gives **finisco, finisci, finisce, finiscono**, and **preferire** (to prefer) and **capire** (to understand) work the same way.\n\n**Noi** and **voi** have no -isc-: they are regular, like dormire: **finiamo, finite**; **preferiamo, preferite**; **capiamo, capite**.\n\nListen to **sc**. Before **o** it sounds like 'sk': **capisco**, **preferiscono**. Before **i** and **e** it sounds like English 'sh': **capisci**, **capisce**.",
+     "h": "Глаголы на -ire с -isc-: finire, preferire, capire",
+     "body": "Некоторые глаголы на -ire добавляют **-isc-** перед окончанием в четырёх лицах: io, tu, lui/lei/Lei и loro. Так, **finire** (заканчивать) даёт **finisco, finisci, finisce, finiscono**, а **preferire** (предпочитать) и **capire** (понимать) спрягаются так же.\n\nУ **noi** и **voi** -isc- нет: они правильные, как dormire: **finiamo, finite**; **preferiamo, preferite**; **capiamo, capite**.\n\nПрислушайтесь к **sc**. Перед **o** оно звучит как «ск»: **capisco**, **preferiscono**. Перед **i** и **e** оно звучит примерно как «ш»: **capisci**, **capisce**.",
      "table": [
       [
        "io",
@@ -5287,15 +5287,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: I don't understand the Italian menu well.",
-      "EN: I prefer rice, not pasta.",
-      "EN: We finish dinner and pay the bill.",
-      "EN: Do you prefer fish or meat, madam?"
+      "Я плохо понимаю итальянское меню.",
+      "Я предпочитаю рис, а не пасту.",
+      "Мы заканчиваем ужин и оплачиваем счёт.",
+      "Что вы предпочитаете, рыбу или мясо, синьора?"
      ]
     },
     {
-     "h": "EN: Bere and dare",
-     "body": "EN: **Bere** (to drink) uses the stem **bev-** and then the normal -ere endings: **bevo, bevi, beve, beviamo, bevete, bevono**.\n\n**Dare** (to give) is irregular. Two forms need care in writing: **dà** (he or she gives; you give, formal) has an accent, which tells it apart from the preposition **da**, and **danno** (they give) has a double **n**.\n\nAt a counter or in a restaurant, **Mi dà ...?** (literally 'Do you give me ...?') is a polite way to ask for something: **Mi dà un cucchiaio?**",
+     "h": "Bere и dare",
+     "body": "**Bere** («пить») образует формы от основы **bev-** и дальше принимает обычные окончания глаголов на -ere: **bevo, bevi, beve, beviamo, bevete, bevono**.\n\n**Dare** («давать») — неправильный глагол. В двух формах нужно быть внимательным при письме: у **dà** (он или она даёт; вы даёте, на «вы») пишется знак ударения, который отличает его от предлога **da**, а в **danno** (они дают) пишется двойная **n**.\n\nУ стойки или в ресторане **Mi dà ...?** (буквально «Вы даёте мне ...?») — вежливый способ о чём-то попросить: **Mi dà un cucchiaio?**",
      "table": [
       [
        "io",
@@ -5329,10 +5329,10 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: At lunch Giulia drinks sparkling water.",
-      "EN: Excuse me, could you give me the menu?",
-      "EN: At dinner we drink a bottle of white wine.",
-      "EN: Sara gives Marco the bread."
+      "За обедом Джулия пьёт газированную воду.",
+      "Простите, вы не дадите мне меню?",
+      "За ужином мы пьём бутылку белого вина.",
+      "Сара даёт Марко хлеб."
      ]
     }
    ],
@@ -5345,387 +5345,387 @@ ITALIANO.addLanguage({
     "За обедом мой сын пьёт молоко.",
     "Я голоден, возьму бутерброд с сыром.",
     "Салат и бутерброд, пожалуйста.",
-    "EN: I'm thirsty, I'll have a bottle of water.",
-    "EN: I'll have the chicken without a side dish.",
-    "EN: Do you have a vegetarian dish?",
-    "EN: We drink still water, thank you.",
-    "EN: A coffee without sugar for me.",
-    "EN: Dinner finishes with a coffee.",
-    "EN: Could you give me a glass of water, please?",
-    "EN: Do you prefer white wine or beer?",
-    "EN: My wife is having the rice with vegetables.",
-    "EN: For their afternoon snack the children eat fruit.",
-    "EN: Shall we order a mixed starter for two?",
-    "EN: The first course is good, but the main course is bad.",
-    "EN: What is the dish of the day?",
-    "EN: What name is the booking under?",
-    "EN: When is the booking for?",
-    "EN: Shall we have a coffee at the café?"
+    "Я хочу пить, возьму бутылку воды.",
+    "Я возьму курицу без гарнира.",
+    "У вас есть вегетарианское блюдо?",
+    "Мы пьём негазированную воду, спасибо.",
+    "Мне кофе без сахара.",
+    "Ужин заканчивается чашкой кофе.",
+    "Дайте мне, пожалуйста, стакан воды.",
+    "Что вы предпочитаете, белое вино или пиво?",
+    "Моя жена берёт рис с овощами.",
+    "На полдник дети едят фрукты.",
+    "Закажем ассорти из закусок на двоих?",
+    "Первое блюдо вкусное, а второе невкусное.",
+    "Какое сегодня блюдо дня?",
+    "На чьё имя забронирован столик?",
+    "На когда забронирован столик?",
+    "Выпьем кофе в баре?"
    ],
    "dialogue": {
-    "setting": "EN: A small restaurant in Bologna in the evening.",
+    "setting": "Небольшой ресторан в Болонье вечером.",
     "lines": [
      "Добрый вечер! Столик на одного?",
      "Добрый вечер. Да, спасибо.",
      "Прошу. Вот меню.",
      "Спасибо. Что у вас сегодня?",
      "Сегодня у нас паста с томатным соусом и рыба с овощами.",
-     "EN: I prefer fish. I'll have the fish.",
+     "Я предпочитаю рыбу. Возьму рыбу.",
      "Хорошо. А что будете пить? Вы предпочитаете вино или пиво?",
      "Я возьму бокал вина и немного воды.",
      "Десерт тоже возьмёте?",
-     "EN: No, thanks, I won't have dessert. I'll have a coffee.",
+     "Нет, спасибо, десерт я не буду. Я возьму кофе.",
      "Отлично. Приятного аппетита!"
     ],
     "questions": [
      {
-      "q": "EN: What does Tom order to eat?",
+      "q": "Что Том заказывает поесть?",
       "options": [
-       "EN: Meat",
-       "EN: Pasta with tomato sauce",
-       "EN: Fish"
+       "Мясо",
+       "Макароны с томатным соусом",
+       "Рыбу"
       ]
      },
      {
-      "q": "EN: What does he drink with his meal?",
+      "q": "Что он пьёт во время еды?",
       "options": [
-       "EN: Beer",
-       "EN: Only water",
-       "EN: Wine and water"
+       "Пиво",
+       "Только воду",
+       "Вино и воду"
       ]
      },
      {
-      "q": "EN: What does the waiter offer Tom to drink?",
+      "q": "Что официант предлагает Тому выпить?",
       "options": [
-       "EN: Wine or beer",
-       "EN: Water or juice",
-       "EN: Coffee or tea"
+       "Вино или пиво",
+       "Воду или сок",
+       "Кофе или чай"
       ]
      },
      {
-      "q": "EN: What does Tom have at the end instead of a dessert?",
+      "q": "Что Том берёт в конце вместо десерта?",
       "options": [
-       "EN: A coffee",
-       "EN: A glass of milk",
-       "EN: A tea"
+       "Кофе",
+       "Стакан молока",
+       "Чай"
       ]
      },
      {
-      "q": "EN: How many people is Tom's table for?",
+      "q": "На сколько человек столик Тома?",
       "options": [
-       "EN: Two",
-       "EN: Four",
-       "EN: One"
+       "На двоих",
+       "На четверых",
+       "На одного"
       ]
      },
      {
-      "q": "EN: What does the waiter give Tom before he orders?",
+      "q": "Что официант даёт Тому до того, как тот делает заказ?",
       "options": [
-       "EN: The bill",
-       "EN: The menu",
-       "EN: A glass of wine"
+       "Счёт",
+       "Меню",
+       "Бокал вина"
       ]
      }
     ]
    },
    "drills": [
-    "EN: I'm having a coffee without sugar.",
-    "EN: Are you having tea or coffee? (informal)",
-    "EN: Madam, what are you having as a first course? (formal)",
-    "EN: We're having the soup and the chicken.",
-    "EN: Guys, what are you (plural) having to drink?",
-    "EN: Are you (plural) having fish or meat?",
-    "EN: The children are having an ice cream.",
-    "EN: I don't sleep well.",
-    "EN: Are you sleeping at Marco's house? (informal)",
-    "EN: The cat sleeps with the dog.",
-    "EN: We sleep very well here.",
-    "EN: Guys, are you (plural) sleeping well here?",
-    "EN: The children are sleeping and Mum is working.",
-    "EN: Are you (plural) writing an email to the teacher?",
-    "EN: The trattoria serves dinner too.",
-    "EN: Do you (plural) serve pizza at lunch too?",
-    "EN: I finish my coffee and pay the bill.",
-    "EN: Dinner finishes with dessert.",
-    "EN: Today we finish work and eat at the trattoria.",
-    "EN: The children finish the pasta and have an ice cream.",
-    "EN: I prefer sparkling water.",
-    "EN: Do you prefer pizza or a sandwich? (informal)",
-    "EN: My sister doesn't eat meat: she prefers fish.",
-    "EN: We prefer to eat at home.",
-    "EN: Do you (plural) prefer meat or fish?",
-    "EN: My parents prefer white wine.",
-    "EN: Excuse me, I don't understand the question.",
+    "Я беру кофе без сахара.",
+    "Ты будешь чай или кофе? (на «ты»)",
+    "Синьора, что вы возьмёте на первое? (на «вы»)",
+    "Мы берём суп и курицу.",
+    "Ребята, что вы (мн. ч.) будете пить?",
+    "Вы (мн. ч.) берёте рыбу или мясо?",
+    "Дети берут мороженое.",
+    "Я плохо сплю.",
+    "Ты спишь у Марко дома? (на «ты»)",
+    "Кот спит вместе с собакой.",
+    "Мы здесь очень хорошо спим.",
+    "Ребята, вы (мн. ч.) хорошо спите здесь?",
+    "Дети спят, а мама работает.",
+    "Вы (мн. ч.) пишете письмо (e-mail) преподавателю?",
+    "В траттории подают и ужин.",
+    "Вы (мн. ч.) подаёте пиццу и в обед?",
+    "Я допиваю кофе и плачу по счёту.",
+    "Ужин заканчивается десертом.",
+    "Сегодня мы заканчиваем работу и едим в траттории.",
+    "Дети доедают пасту и берут мороженое.",
+    "Я предпочитаю газированную воду.",
+    "Ты предпочитаешь пиццу или бутерброд? (на «ты»)",
+    "Моя сестра не ест мясо: она предпочитает рыбу.",
+    "Мы предпочитаем есть дома.",
+    "Вы (мн. ч.) предпочитаете мясо или рыбу?",
+    "Мои родители предпочитают белое вино.",
+    "Простите, я не понимаю вопрос.",
     "Ты понимаешь английский? (на «ты»)",
-    "EN: The waiter doesn't understand German.",
-    "EN: We don't understand the menu.",
-    "EN: Guys, do you (plural) understand the lesson?",
-    "EN: At dinner I drink a glass of wine.",
-    "EN: What do you drink at breakfast? (informal)",
-    "EN: My father drinks coffee without sugar.",
-    "EN: My wife doesn't drink wine: she has water.",
-    "EN: We're drinking a hot tea.",
-    "EN: What are you (plural) drinking, guys?",
-    "EN: The children drink milk for their afternoon snack.",
-    "EN: I give the child the bread.",
-    "EN: Will you give me your phone number? (informal)",
-    "EN: Excuse me, could you give me a napkin?",
-    "EN: The waiter gives Emma the bill.",
-    "EN: Grandma gives the child a biscuit.",
-    "EN: We give Marco a coffee.",
-    "EN: Do you (plural) give the dog bread?",
-    "EN: The grandparents give the children an ice cream.",
-    "EN: Marco and Sara give Paola a bottle of wine."
+    "Официант не понимает по-немецки.",
+    "Мы не понимаем меню.",
+    "Ребята, вы (мн. ч.) понимаете урок?",
+    "За ужином я пью бокал вина.",
+    "Что ты пьёшь на завтрак? (на «ты»)",
+    "Мой отец пьёт кофе без сахара.",
+    "Моя жена не пьёт вино: она берёт воду.",
+    "Мы пьём горячий чай.",
+    "Что вы (мн. ч.) пьёте, ребята?",
+    "Дети пьют молоко на полдник.",
+    "Я даю ребёнку хлеб.",
+    "Дашь мне свой номер телефона? (на «ты»)",
+    "Извините, не могли бы вы дать мне салфетку?",
+    "Официант даёт Эмме счёт.",
+    "Бабушка даёт ребёнку печенье.",
+    "Мы даём Марко кофе.",
+    "Вы (мн. ч.) даёте собаке хлеб?",
+    "Бабушка и дедушка дают детям мороженое.",
+    "Марко и Сара дают Паоле бутылку вина."
    ],
    "roleplay": {
-    "scenario": "EN: You are having dinner in a trattoria in Bologna. Ask for a table, find out what there is, order food and a drink, and say what you prefer."
+    "scenario": "Вы ужинаете в траттории в Болонье. Попросите столик, узнайте, что есть в меню, закажите еду и напиток и скажите, что вы предпочитаете."
    },
    "culture": "Полный итальянский обед состоит из primo (паста, рис или суп), за которым следует secondo (мясо или рыба); овощи заказывают отдельно как contorno. При этом можно спокойно заказать только одно блюдо. Многие рестораны добавляют к счёту небольшую плату за обслуживание стола с каждого человека — il coperto.",
    "reading": {
-    "en": "EN: Trattoria Da Anna is a restaurant in the centre.\n\nThe menu is good: there is pasta, meat, fish and vegetables. I have the pasta with cheese: it's very good! My husband doesn't eat meat and prefers the fish with salad.\n\nWe drink a glass of wine and a little water. I have a dessert too, but my husband has a coffee.\n\nThe bill? Fifty euros for two.",
+    "en": "Траттория «Да Анна» — это ресторан в центре.\n\nМеню хорошее: есть паста, мясо, рыба и овощи. Я беру пасту с сыром: она очень вкусная! Мой муж не ест мясо и предпочитает рыбу с салатом.\n\nМы пьём бокал вина и немного воды. Я беру ещё и десерт, а мой муж — кофе.\n\nСчёт? Пятьдесят евро на двоих.",
     "questions": [
      {
-      "q": "EN: Where is the Trattoria Da Anna?",
+      "q": "Где находится траттория «Да Анна»?",
       "options": [
-       "EN: Near the station",
-       "EN: In the centre",
-       "EN: In Naples"
+       "Возле вокзала",
+       "В центре",
+       "В Неаполе"
       ]
      },
      {
-      "q": "EN: What is on the menu?",
+      "q": "Что есть в меню?",
       "options": [
-       "EN: Only pizza and pasta",
-       "EN: Only fish",
-       "EN: Pasta, meat, fish and vegetables"
+       "Только пицца и паста",
+       "Только рыба",
+       "Паста, мясо, рыба и овощи"
       ]
      },
      {
-      "q": "EN: What does the writer have?",
+      "q": "Что берёт автор текста?",
       "options": [
-       "EN: Pasta with cheese",
-       "EN: Fish with salad",
-       "EN: Chicken"
+       "Пасту с сыром",
+       "Рыбу с салатом",
+       "Курицу"
       ]
      },
      {
-      "q": "EN: What does the writer think of her pasta?",
+      "q": "Что автор думает о своей пасте?",
       "options": [
-       "EN: It is cold",
-       "EN: It is bad",
-       "EN: It is very good"
+       "Она холодная",
+       "Она невкусная",
+       "Она очень вкусная"
       ]
      },
      {
-      "q": "EN: What doesn't her husband eat?",
+      "q": "Что не ест её муж?",
       "options": [
-       "EN: Pasta",
-       "EN: Meat",
-       "EN: Fish"
+       "Пасту",
+       "Мясо",
+       "Рыбу"
       ]
      },
      {
-      "q": "EN: What does her husband choose?",
+      "q": "Что выбирает её муж?",
       "options": [
-       "EN: Fish with salad",
-       "EN: Rice with vegetables",
-       "EN: Pasta with cheese"
+       "Рыбу с салатом",
+       "Рис с овощами",
+       "Пасту с сыром"
       ]
      }
     ],
     "tf": [
-     "EN: The trattoria is in the centre.",
-     "EN: There is no fish on the menu.",
-     "EN: The writer has the pasta with cheese.",
-     "EN: The pasta is not good.",
-     "EN: The husband prefers the fish with salad.",
-     "EN: The husband eats meat.",
-     "EN: They also drink a little water.",
-     "EN: They drink a bottle of wine."
+     "Траттория находится в центре.",
+     "В меню нет рыбы.",
+     "Автор текста берёт пасту с сыром.",
+     "Паста невкусная.",
+     "Муж предпочитает рыбу с салатом.",
+     "Муж ест мясо.",
+     "Они пьют ещё и немного воды.",
+     "Они пьют бутылку вина."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Who says it: the customer or the waiter?",
+     "ask": "Кто это говорит: клиент или официант?",
      "bins": [
-      "EN: the customer",
-      "EN: the waiter"
+      "клиент",
+      "официант"
      ]
     },
     {
-     "ask": "EN: Which course is it: primo, secondo or dolce?",
+     "ask": "Что это за блюдо: primo, secondo или dolce?",
      "bins": [
-      "EN: primo",
-      "EN: secondo",
-      "EN: dolce"
+      "primo",
+      "secondo",
+      "dolce"
      ]
     },
     {
-     "en": "EN: This evening Paola and I are eating in a trattoria. Paola doesn't eat meat and prefers fish. I'm having pasta with sauce. We're drinking a bottle of water. The waiter gives Paola the menu in English, but we understand Italian well."
+     "en": "Сегодня вечером мы с Паолой ужинаем в траттории. Паола не ест мясо и предпочитает рыбу. Я беру пасту с соусом. Мы пьём бутылку воды. Официант даёт Паоле меню на английском, но мы хорошо понимаем по-итальянски."
     },
     {
-     "en": "EN: Do you prefer the soup or the salad? (formal)"
+     "en": "Вы предпочитаете суп или салат? (на «вы»)"
     },
     {
-     "en": "EN: Could you give me a spoon, please? (informal)"
+     "en": "Дашь мне ложку, пожалуйста? (на «ты»)"
     },
     {
-     "en": "EN: Do you understand the menu? (informal)"
+     "en": "Ты понимаешь меню? (на «ты»)"
     },
     {
-     "en": "EN: The children are sleeping."
+     "en": "Дети спят."
     },
     {
-     "en": "EN: You (plural) finish lunch."
+     "en": "Вы (мн. ч.) заканчиваете обед."
     },
     {
-     "en": "EN: The girl prefers fruit."
+     "en": "Девочка предпочитает фрукты."
     },
     {
-     "en": "EN: I don't understand German."
+     "en": "Я не понимаю по-немецки."
     }
    ],
    "pratica": {
-    "setting": "EN: Emma phones the Trattoria Da Anna to book a table for four for this evening.",
+    "setting": "Эмма звонит в тратторию «Да Анна», чтобы забронировать столик на четверых на сегодняшний вечер.",
     "lines": [
-     "EN: Hello, Trattoria Da Anna, how can I help?",
-     "EN: Good evening, I'd like to make a booking.",
-     "EN: Yes, of course. How many people?",
-     "EN: Four people: me, my husband and two friends. For this evening, at eight.",
-     "EN: Fine, there is a table. The name, please?",
-     "EN: Walker: W, A, L, K, E, R.",
-     "EN: Thank you, Mrs Walker.",
-     "EN: My husband doesn't eat meat: is there fish too?",
-     "EN: Yes, today we have fresh fish. Good: four people at eight. See you this evening!",
-     "EN: Thank you, goodbye!"
+     "Здравствуйте, траттория «Да Анна», чем могу помочь?",
+     "Добрый вечер, я хотела бы забронировать столик.",
+     "Да, конечно. На сколько человек?",
+     "На четверых: я, мой муж и двое друзей. На сегодня, на восемь часов.",
+     "Хорошо, столик есть. На какую фамилию?",
+     "Walker: W, A, L, K, E, R.",
+     "Спасибо, синьора Уокер.",
+     "Мой муж не ест мясо: рыба тоже есть?",
+     "Да, сегодня у нас свежая рыба. Хорошо: четыре человека на восемь. До вечера!",
+     "Спасибо, до свидания!"
     ],
     "phrases": [
      [
-      "EN: Asking to book",
-      "EN: I'd like to make a booking for this evening."
+      "Просьба о бронировании",
+      "Я хотела бы забронировать столик на сегодняшний вечер."
      ],
      [
-      "EN: Saying for how many",
-      "EN: A table for four people, please."
+      "Сказать, на сколько человек",
+      "Столик на четверых, пожалуйста."
      ],
      [
-      "EN: Saying for when",
-      "EN: I'm booking for this evening, at eight."
+      "Сказать, на когда",
+      "Я бронирую на сегодня, на восемь вечера."
      ],
      [
-      "EN: Giving the name for the booking",
-      "EN: In the name of Walker, please."
+      "Назвать имя для брони",
+      "На фамилию Уокер, пожалуйста."
      ],
      [
-      "EN: Asking if there is a table free",
-      "EN: Is there a table for four this evening?"
+      "Спросить, есть ли свободный столик",
+      "Есть ли сегодня вечером столик на четверых?"
      ],
      [
-      "EN: Saying someone does not eat something",
-      "EN: My friend doesn't eat meat."
+      "Сказать, что кто-то чего-то не ест",
+      "Мой друг не ест мясо."
      ],
      [
-      "EN: Asking what there is today",
-      "EN: What do you have today?"
+      "Спросить, что есть сегодня",
+      "Что у вас сегодня есть?"
      ],
      [
-      "EN: Asking for the bill",
-      "EN: Excuse me, the bill, please."
+      "Попросить счёт",
+      "Извините, счёт, пожалуйста."
      ]
     ],
     "tf": [
-     "EN: Emma's surname is Walker.",
-     "EN: Emma books a table for two people.",
-     "EN: Emma's husband doesn't eat meat.",
-     "EN: There is no table for this evening.",
-     "EN: Today's fish is fresh.",
-     "EN: The booking is for nine o'clock.",
-     "EN: There are two friends with Emma and her husband.",
-     "EN: Today the trattoria has no fish."
+     "Фамилия Эммы — Уокер.",
+     "Эмма бронирует столик на двоих.",
+     "Муж Эммы не ест мясо.",
+     "На сегодняшний вечер столика нет.",
+     "Сегодняшняя рыба свежая.",
+     "Бронь на девять часов.",
+     "С Эммой и её мужем двое друзей.",
+     "Сегодня в траттории нет рыбы."
     ]
    },
    "realia": [
     {
-     "en": "EN: Trattoria Da Anna: menu\nSTARTERS | euros\nHam and cheese | 8.00\nFIRST COURSES | \nPasta with cheese | 10.00\nMAIN COURSES WITH A SIDE DISH | \nFish with salad | 16.00\nChicken with vegetables | 13.00\nDESSERTS AND DRINKS | \nHouse dessert | 7.00\nHouse wine, glass | 4.00\nWater, bottle | 3.00\nCoffee | 2.00\nCover charge | 2.00",
+     "en": "Траттория «Да Анна»: меню\nЗАКУСКИ | евро\nВетчина и сыр | 8.00\nПЕРВЫЕ БЛЮДА | \nПаста с сыром | 10.00\nВТОРЫЕ БЛЮДА С ГАРНИРОМ | \nРыба с салатом | 16.00\nКурица с овощами | 13.00\nДЕСЕРТЫ И НАПИТКИ | \nФирменный десерт | 7.00\nДомашнее вино, бокал | 4.00\nВода, бутылка | 3.00\nКофе | 2.00\nПлата за сервировку | 2.00",
      "tf": [
-      "EN: The fish with salad costs sixteen euros.",
-      "EN: The house dessert costs eight euros.",
-      "EN: The chicken with vegetables costs thirteen euros.",
-      "EN: The pasta with cheese costs nine euros.",
-      "EN: The cover charge is two euros.",
-      "EN: The ham and cheese starter costs seven euros.",
-      "EN: A glass of house wine costs four euros.",
-      "EN: The coffee costs three euros."
+      "Рыба с салатом стоит шестнадцать евро.",
+      "Фирменный десерт стоит восемь евро.",
+      "Курица с овощами стоит тринадцать евро.",
+      "Паста с сыром стоит девять евро.",
+      "Плата за сервировку — два евро.",
+      "Закуска «ветчина и сыр» стоит семь евро.",
+      "Бокал домашнего вина стоит четыре евро.",
+      "Кофе стоит три евро."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Trattoria Da Anna, good evening. At the moment the trattoria is closed and we are not answering. We serve lunch and dinner, with typical dishes of Bologna. To book: name, telephone number, number of people. Thank you and see you soon!",
+     "en": "Траттория «Да Анна», добрый вечер. Сейчас траттория закрыта, и мы не отвечаем на звонки. Мы подаём обеды и ужины с типичными блюдами Болоньи. Для брони: имя, номер телефона, количество человек. Спасибо и до скорой встречи!",
      "tf": [
-      "EN: At the moment the trattoria is closed.",
-      "EN: At the moment the trattoria is answering the phone.",
-      "EN: The trattoria doesn't serve lunch.",
-      "EN: The trattoria serves dinner too.",
-      "EN: The trattoria serves typical dishes.",
-      "EN: The trattoria's dishes are typical of Naples.",
-      "EN: To book, the trattoria asks for the name.",
-      "EN: On the phone the trattoria says good morning."
+      "Сейчас траттория закрыта.",
+      "Сейчас траттория отвечает по телефону.",
+      "Траттория не подаёт обеды.",
+      "Траттория подаёт и ужины.",
+      "В траттории подают типичные блюда.",
+      "Блюда траттории типичны для Неаполя.",
+      "Для брони траттория просит назвать имя.",
+      "По телефону траттория говорит «доброе утро»."
      ],
      "questions": [
       {
-       "q": "EN: Why does nobody answer the phone?",
+       "q": "Почему никто не отвечает на звонок?",
        "options": [
-        "EN: The staff are on holiday",
-        "EN: The line is busy",
-        "EN: The trattoria is closed at the moment"
+        "Персонал в отпуске",
+        "Линия занята",
+        "Сейчас траттория закрыта"
        ]
       },
       {
-       "q": "EN: Which meals does the trattoria serve?",
+       "q": "Какие приёмы пищи подаёт траттория?",
        "options": [
-        "EN: Lunch and dinner",
-        "EN: Only dinner",
-        "EN: Only lunch"
+        "Обеды и ужины",
+        "Только ужины",
+        "Только обеды"
        ]
       },
       {
-       "q": "EN: What kind of dishes does the trattoria serve?",
+       "q": "Какие блюда подаёт траттория?",
        "options": [
-        "EN: Typical dishes of Bologna",
-        "EN: Only vegetarian dishes",
-        "EN: Typical dishes of Naples"
+        "Типичные блюда Болоньи",
+        "Только вегетарианские блюда",
+        "Типичные блюда Неаполя"
        ]
       }
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Write what you eat and drink at breakfast, at lunch and at dinner, and one thing you do not eat (20-40 words)."
+    "prompt": "Напишите, что вы едите и пьёте на завтрак, на обед и на ужин, и одну вещь, которую вы не едите (20–40 слов)."
    },
    "writing2": {
-    "prompt": "EN: Write a message to a trattoria to book a table: for how many people, for when (this evening or tomorrow), in what name, and one request (15-30 words)."
+    "prompt": "Напишите сообщение в тратторию, чтобы забронировать столик: на сколько человек, на когда (сегодня вечером или завтра), на чьё имя, и одну просьбу (15–30 слов)."
    },
    "speaking": {
-    "prompt": "EN: Talk about what you eat and drink.",
+    "prompt": "Расскажите, что вы едите и пьёте.",
     "points": [
      "Что вы едите на обед",
      "Что вы предпочитаете вечером",
-     "EN: Something you don't eat",
-     "EN: What you prefer to drink"
+     "Что-то, что вы не едите",
+     "Что вы предпочитаете пить"
     ]
    }
   },
   "a1-08": {
-   "subtitle": "EN: Likes, hobbies and going out",
+   "subtitle": "Что нравится, хобби и куда пойти",
    "goals": [
-    "EN: Say what you like and do not like, and ask others",
-    "EN: Agree and disagree with someone's taste",
-    "EN: Say what you do in your free time",
-    "EN: Say where you go and who with",
-    "EN: Sign up for a course"
+    "Говорить, что вам нравится и не нравится, и спрашивать других",
+    "Соглашаться и не соглашаться с чьим-то вкусом",
+    "Рассказывать, чем вы занимаетесь в свободное время",
+    "Говорить, куда вы ходите и с кем",
+    "Записаться на курс"
    ],
    "vocab": [
     [
@@ -5742,7 +5742,7 @@ ITALIANO.addLanguage({
     ],
     [
      "играть (в спортивную или другую игру)",
-     "EN: Today Luigi and Franco are playing tennis."
+     "Сегодня Луиджи и Франко играют в теннис."
     ],
     [
      "слушать",
@@ -5754,7 +5754,7 @@ ITALIANO.addLanguage({
     ],
     [
      "спортзал",
-     "EN: Today Chiara is going to the gym with her sister."
+     "Сегодня Кьяра идёт в спортзал со своей сестрой."
     ],
     [
      "плавать",
@@ -5762,59 +5762,59 @@ ITALIANO.addLanguage({
     ],
     [
      "гулять, идти на прогулку",
-     "EN: This evening we're going for a walk in the centre."
+     "Сегодня вечером мы гуляем по центру."
     ],
     [
      "смотреть",
-     "EN: This evening I'm watching a film on TV."
+     "Сегодня вечером я смотрю фильм по телевизору."
     ],
     [
      "читать",
      "Я читаю меню."
     ],
     [
-     "EN: to cook",
-     "EN: I like cooking for friends."
+     "готовить (еду)",
+     "Мне нравится готовить для друзей."
     ],
     [
-     "EN: television, TV",
-     "EN: My father watches a lot of television."
+     "телевидение / телевизор",
+     "Мой отец много смотрит телевизор."
     ],
     [
-     "EN: exercises, gym",
-     "EN: I do exercises at the gym."
+     "физические упражнения, гимнастика",
+     "Я занимаюсь гимнастикой в спортзале."
     ],
     [
-     "EN: music",
-     "EN: Do you like Italian music?"
+     "музыка",
+     "Тебе нравится итальянская музыка?"
     ],
     [
-     "EN: tennis",
-     "EN: I play tennis with my brother."
+     "теннис",
+     "Я играю в теннис с братом."
     ],
     [
-     "EN: swimming",
-     "EN: Sara loves swimming."
+     "плавание",
+     "Сара обожает плавание."
     ],
     [
-     "EN: running",
-     "EN: Running is my favourite sport."
+     "бег",
+     "Бег — мой любимый вид спорта."
     ],
     [
-     "EN: yoga",
-     "EN: For me yoga is difficult."
+     "йога",
+     "Для меня йога — это трудно."
     ],
     [
-     "EN: to dance",
-     "EN: Elena dances very well."
+     "танцевать",
+     "Элена очень хорошо танцует."
     ],
     [
-     "EN: to play (an instrument)",
-     "EN: My friend plays in a restaurant."
+     "играть (на инструменте)",
+     "Мой друг играет в ресторане."
     ],
     [
-     "EN: to paint",
-     "EN: Laura paints at home in her free time."
+     "рисовать (красками)",
+     "Лаура рисует дома в свободное время."
     ],
     [
      "кино, кинотеатр",
@@ -5838,180 +5838,180 @@ ITALIANO.addLanguage({
     ],
     [
      "завтра",
-     "EN: Tomorrow we're going to the restaurant."
+     "Завтра мы идём в ресторан."
     ],
     [
      "море",
      "Море красивое."
     ],
     [
-     "EN: weekend (from English)",
-     "EN: At the weekend Carla cooks for the family."
+     "выходные (из английского)",
+     "В выходные Карла готовит для семьи."
     ],
     [
-     "EN: film",
-     "EN: Shall we watch a film tonight?"
+     "фильм",
+     "Посмотрим фильм сегодня вечером?"
     ],
     [
-     "EN: theatre",
-     "EN: Shall we go to the theatre tomorrow?"
+     "театр",
+     "Пойдём завтра в театр?"
     ],
     [
-     "EN: concert",
-     "EN: The concert is on Saturday."
+     "концерт",
+     "Концерт в субботу."
     ],
     [
-     "EN: show",
-     "EN: The show is very good."
+     "спектакль / шоу",
+     "Спектакль очень хороший."
     ],
     [
-     "EN: nightclub",
-     "EN: Laura and Silvia are going to a nightclub."
+     "дискотека",
+     "Лаура и Сильвия идут на дискотеку."
     ],
     [
      "выставка",
-     "EN: The exhibition is in the centre."
+     "Выставка в центре."
     ],
     [
-     "EN: to love",
-     "EN: Giulia loves the cinema."
+     "любить",
+     "Джулия любит кино."
     ],
     [
-     "EN: interesting",
-     "EN: The book is very interesting."
+     "интересный",
+     "Книга очень интересная."
     ],
     [
-     "EN: favourite",
-     "EN: What is your favourite film?"
+     "любимый",
+     "Какой твой любимый фильм?"
     ],
     [
-     "EN: instead, on the other hand",
-     "EN: I'm going to the cinema; Tom, on the other hand, is playing football."
+     "вместо этого; а, зато (при противопоставлении)",
+     "Я иду в кино, а Том играет в футбол."
     ],
     [
-     "EN: to hate",
-     "EN: My brother hates football."
+     "ненавидеть",
+     "Мой брат ненавидит футбол."
     ],
     [
-     "EN: boring",
-     "EN: For me tennis is boring."
+     "скучный",
+     "Для меня теннис скучный."
     ],
     [
-     "EN: a lot",
-     "EN: I like dancing a lot."
+     "много / очень",
+     "Мне очень нравится танцевать."
     ],
     [
-     "EN: not at all",
-     "EN: I don't like yoga at all."
+     "совсем не",
+     "Йога мне совсем не нравится."
     ]
    ],
    "fields": [
-    "EN: sport and hobbies",
-    "EN: going out",
-    "EN: opinions"
+    "спорт и хобби",
+    "куда пойти",
+    "мнения"
    ],
    "grammar": [
     {
-     "h": "EN: Mi piace, mi piacciono",
-     "body": "EN: To say you like something, Italian says that the thing is pleasing to you: the thing liked is the subject. Use **piace** with a singular noun or with a verb in the infinitive (**Mi piace il teatro**, **Mi piace ballare**) and **piacciono** with a plural noun (**Mi piacciono i film**).\n\nThe noun keeps its article: **Mi piace la musica**. Names of cities take no article: **Mi piace Bologna**. For the negative, **non** goes before the pronoun: **Non mi piace il calcio**.\n\nThe pronoun shows who likes it: **mi** (I), **ti** (you), **gli** (he), **le** (she), **Le** (you, formal). For we and you (plural) use **ci piace** and **vi piace**. For they use **gli piace** (it pleases them); in writing you also find **a loro piace**.\n\nWith a name, use **a**: **A Tom piace leggere**, **A Giulia piacciono i film**.",
+     "h": "Mi piace, mi piacciono",
+     "body": "Чтобы сказать, что вам что-то нравится, по-итальянски говорят, что вещь нравится вам: то, что нравится, — подлежащее. Используйте **piace** с существительным в единственном числе или с глаголом в инфинитиве (**Mi piace il teatro**, **Mi piace ballare**) и **piacciono** с существительным во множественном числе (**Mi piacciono i film**).\n\nСуществительное сохраняет артикль: **Mi piace la musica**. Названия городов употребляются без артикля: **Mi piace Bologna**. В отрицании **non** ставится перед местоимением: **Non mi piace il calcio**.\n\nМестоимение показывает, кому нравится: **mi** (мне), **ti** (тебе), **gli** (ему), **le** (ей), **Le** (вам, на «вы»). Для «нам» и «вам» (мн. ч.) используйте **ci piace** и **vi piace**. Для «им» используйте **gli piace** (им нравится); на письме встречается также **a loro piace**.\n\nС именем используйте **a**: **A Tom piace leggere**, **A Giulia piacciono i film**.",
      "table": [
       [
        "mi piace",
        "mi piacciono",
-       "EN: I like"
+       "мне нравится"
       ],
       [
        "ti piace",
        "ti piacciono",
-       "EN: you like"
+       "тебе нравится"
       ],
       [
        "gli piace",
        "gli piacciono",
-       "EN: he likes"
+       "ему нравится"
       ],
       [
        "le piace",
        "le piacciono",
-       "EN: she likes"
+       "ей нравится"
       ],
       [
        "Le piace",
        "Le piacciono",
-       "EN: you like (formal)"
+       "вам нравится (на «вы»)"
       ],
       [
        "ci piace",
        "ci piacciono",
-       "EN: we like"
+       "нам нравится"
       ],
       [
        "vi piace",
        "vi piacciono",
-       "EN: you (plural) like"
+       "вам нравится (мн. ч.)"
       ],
       [
        "gli piace (a loro)",
        "gli piacciono (a loro)",
-       "EN: they like"
+       "им нравится"
       ]
      ],
      "examples": [
-      "EN: I like cooking pasta.",
-      "EN: I don't like boring films.",
-      "EN: Do you like the theatre?",
-      "EN: Marco likes music a lot."
+      "Мне нравится готовить пасту.",
+      "Мне не нравятся скучные фильмы.",
+      "Тебе нравится театр?",
+      "Марко очень нравится музыка."
      ]
     },
     {
-     "h": "EN: A me, a te, a lui, a lei; anche a me, neanche a me",
-     "body": "EN: After **a** Italian uses the stressed forms **me**, **te**, **lui**, **lei**. Use them for contrast and in short answers: **A me piace il calcio, a lei no.** **E a te?**\n\nTo agree with a like, say **Anche a me** (me too); to agree with a dislike, say **Neanche a me** (me neither). To disagree, say **A me no** after a like and **A me sì** after a dislike. Use one form or the other, never both: say **a me piace** or **mi piace**, never \"a me mi piace\".\n\nThe same forms follow other prepositions: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** and **con loro** work the same way, as in **Vieni con noi?**\n\n**Anch'io** (me too) answers a verb other than piacere: **Gioco a tennis. - Anch'io.**",
+     "h": "A me, a te, a lui, a lei; anche a me, neanche a me",
+     "body": "После **a** по-итальянски используются ударные формы **me**, **te**, **lui**, **lei**. Они нужны для противопоставления и в коротких ответах: **A me piace il calcio, a lei no.** **E a te?**\n\nЧтобы согласиться с «нравится», скажите **Anche a me** (мне тоже); чтобы согласиться с «не нравится», скажите **Neanche a me** (мне тоже нет). Чтобы возразить, скажите **A me no** после «нравится» и **A me sì** после «не нравится». Используйте одну форму или другую, но не обе сразу: говорите **a me piace** или **mi piace**, но никогда «a me mi piace».\n\nТе же формы стоят и после других предлогов: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** и **con loro** употребляются так же, как в **Vieni con noi?**\n\n**Anch'io** (я тоже) отвечает на глагол, отличный от piacere: **Gioco a tennis. - Anch'io.**",
      "table": [
       [
        "a me",
-       "EN: to me",
+       "мне",
        "A me piace il calcio."
       ],
       [
        "a te",
-       "EN: to you",
+       "тебе",
        "E a te?"
       ],
       [
        "a lui",
-       "EN: to him",
+       "ему",
        "A lui non piace nuotare."
       ],
       [
        "a lei",
-       "EN: to her",
+       "ей",
        "A lei piacciono i libri."
       ],
       [
        "anche a me",
-       "EN: me too",
+       "мне тоже",
        "Mi piace il cinema. - Anche a me."
       ],
       [
        "neanche a me",
-       "EN: me neither",
+       "мне тоже нет",
        "Non mi piace il calcio. - Neanche a me."
       ],
       [
        "con me, con te, con lui, con lei",
-       "EN: with me, you, him, her",
+       "со мной, с тобой, с ним, с ней",
        "Giochi con me?"
       ]
      ],
      "examples": [
-      "EN: I like yoga. - Me too.",
-      "EN: I don't like running. - Me neither.",
-      "EN: Will you go for a walk with me?"
+      "Мне нравится йога. — Мне тоже.",
+      "Мне не нравится бег. — Мне тоже нет.",
+      "Погуляешь со мной?"
      ]
     },
     {
-     "h": "EN: Andare and uscire; where you go",
-     "body": "EN: **Andare** (to go) and **uscire** (to go out) are irregular: learn the forms in the table by heart.\n\nWith **andare** use **a** + a city (**Vado a Roma**) and **a casa** (**Vado a casa**), and **in** + a country (**Vado in Spagna**). Learn these as fixed phrases: **in palestra**, **in centro**, **al cinema**, **al mare**, **al ristorante**.\n\n**Uscire** means to go out. To say who with, use **con** + the person: **Esco con Marco**, **Esci con Giulia?**",
+     "h": "Andare и uscire; куда идти",
+     "body": "**Andare** (идти, ехать) и **uscire** (выходить) — неправильные глаголы: выучите формы из таблицы наизусть.\n\nС **andare** используйте **a** + город (**Vado a Roma**) и **a casa** (**Vado a casa**), а также **in** + страна (**Vado in Spagna**). Выучите как устойчивые выражения: **in palestra**, **in centro**, **al cinema**, **al mare**, **al ristorante**.\n\n**Uscire** значит «выходить, идти куда-то вне дома». Чтобы сказать, с кем, используйте **con** + человек: **Esco con Marco**, **Esci con Giulia?**",
      "table": [
       [
        "io",
@@ -6045,107 +6045,107 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Where are you going, Paola? - I'm going to the centre.",
-      "EN: Tonight I'm going out with Carla and Silvia.",
-      "EN: Shall we go to the seaside on Saturday?",
-      "EN: My parents are going to Spain."
+      "Куда ты идёшь, Паола? — Я иду в центр.",
+      "Сегодня вечером я иду гулять с Карлой и Сильвией.",
+      "Поедем в субботу на море?",
+      "Мои родители едут в Испанию."
      ]
     }
    ],
    "phrases": [
-    "EN: What do you like doing?",
-    "EN: I really like listening to music.",
-    "EN: I hate long films.",
-    "EN: I like the theatre too.",
-    "EN: I don't like television either.",
+    "Что тебе нравится делать?",
+    "Мне очень нравится слушать музыку.",
+    "Я ненавижу длинные фильмы.",
+    "Мне тоже нравится театр.",
+    "Мне тоже не нравится телевидение.",
     "Ты идёшь с нами?",
-    "EN: Where are you going tonight?",
-    "EN: Are you going out with us tonight?",
-    "EN: What is your favourite sport?",
-    "EN: What do you do in your free time?",
-    "EN: Shall we eat at the restaurant today?",
-    "EN: Tonight I prefer to cook at home.",
-    "EN: My brother loves football.",
-    "EN: My sister does a lot of sport.",
-    "EN: Is the film interesting?",
-    "EN: For me it's very boring.",
-    "EN: I do, a lot!",
-    "EN: I don't, I prefer the theatre.",
-    "EN: Shall we go to the cinema with our friends?",
-    "EN: Do you like concerts?",
-    "EN: Football? I don't like it at all.",
-    "EN: On Sunday I'm not leaving the house.",
-    "EN: Sara does sport: she likes swimming.",
-    "EN: On Saturday Marie is going to Paris.",
-    "EN: On Saturdays Giulia goes to the gym.",
-    "EN: Tomorrow Elena is going to Mexico.",
-    "EN: On Sunday we're going to the seaside with our friends.",
-    "EN: This evening we're going to a restaurant with my brother.",
-    "EN: Today I'm going to the café with my sister.",
-    "EN: Tomorrow Roberto isn't going to work.",
-    "EN: I like doing exercises at the gym."
+    "Куда ты идёшь сегодня вечером?",
+    "Ты идёшь с нами сегодня вечером?",
+    "Какой твой любимый вид спорта?",
+    "Что ты делаешь в свободное время?",
+    "Сегодня обедаем в ресторане?",
+    "Сегодня вечером я предпочитаю готовить дома.",
+    "Мой брат любит футбол.",
+    "Моя сестра много занимается спортом.",
+    "Фильм интересный?",
+    "Для меня он очень скучный.",
+    "Мне — да, очень!",
+    "Мне — нет, я предпочитаю театр.",
+    "Пойдём в кино с друзьями?",
+    "Тебе нравятся концерты?",
+    "Футбол? Мне он совсем не нравится.",
+    "В воскресенье я не выхожу из дома.",
+    "Сара занимается спортом: ей нравится плавать.",
+    "В субботу Мари едет в Париж.",
+    "По субботам Джулия ходит в спортзал.",
+    "Завтра Елена едет в Мексику.",
+    "В воскресенье мы едем на море с друзьями.",
+    "Сегодня вечером мы идём в ресторан с моим братом.",
+    "Сегодня я иду в бар с моей сестрой.",
+    "Завтра Роберто не идёт на работу.",
+    "Мне нравится делать упражнения в спортзале."
    ],
    "dialogue": {
-    "setting": "EN: The school café: Giulia and Tom talk about what they like and about their weekend.",
+    "setting": "Школьный бар: Джулия и Том говорят о том, что им нравится, и о своих выходных.",
     "lines": [
-     "EN: Tom, what are you doing on Saturday?",
-     "EN: I'm playing football with my friends. Do you like football?",
-     "EN: No, I don't like it at all. On Saturday I'm going to the gym.",
-     "EN: I, on the other hand, don't go to the gym. I like reading and watching television.",
-     "EN: Watching television? Not me. I prefer going out.",
-     "EN: On Sunday I'm not going out with friends: I'm reading a book at home and going for a walk. And you?",
-     "EN: On Sunday I'm going out with friends. And on Saturday I'm going to the cinema with Ana: I like the cinema so much!",
-     "EN: Me too! And I really like Italian films.",
-     "EN: On Saturday there's an Italian film. Are you coming with us, Tom?",
-     "EN: Yes, of course! Thanks, Giulia."
+     "Том, что ты делаешь в субботу?",
+     "Играю в футбол с друзьями. Тебе нравится футбол?",
+     "Нет, совсем не нравится. В субботу я иду в спортзал.",
+     "А я не хожу в спортзал. Мне нравится читать и смотреть телевизор.",
+     "Смотреть телевизор? Мне — нет. Я предпочитаю гулять.",
+     "В воскресенье я не иду гулять с друзьями: читаю дома книгу и иду на прогулку. А ты?",
+     "В воскресенье я иду гулять с друзьями. А в субботу иду в кино с Аной: я так люблю кино!",
+     "Мне тоже! И мне очень нравятся итальянские фильмы.",
+     "В субботу будет итальянский фильм. Пойдёшь с нами, Том?",
+     "Да, конечно! Спасибо, Джулия."
     ],
     "questions": [
      {
-      "q": "EN: What is Tom doing on Saturday?",
+      "q": "Что Том делает в субботу?",
       "options": [
-       "EN: He's going to the gym",
-       "EN: He's playing football with friends",
-       "EN: He's reading a book"
+       "Идёт в спортзал",
+       "Играет в футбол с друзьями",
+       "Читает книгу"
       ]
      },
      {
-      "q": "EN: Does Giulia like football?",
+      "q": "Нравится ли Джулии футбол?",
       "options": [
-       "EN: Yes, a lot",
-       "EN: No, not at all",
-       "EN: Only on TV"
+       "Да, очень",
+       "Нет, совсем нет",
+       "Только по телевизору"
       ]
      },
      {
-      "q": "EN: Who is Giulia going to the cinema with?",
+      "q": "С кем Джулия идёт в кино?",
       "options": [
-       "EN: Marco",
-       "EN: Pablo",
-       "EN: Ana"
+       "С Марко",
+       "С Пабло",
+       "С Аной"
       ]
      },
      {
-      "q": "EN: What does Tom like doing?",
+      "q": "Что нравится делать Тому?",
       "options": [
-       "EN: Dancing",
-       "EN: Going to the gym",
-       "EN: Reading and watching television"
+       "Танцевать",
+       "Ходить в спортзал",
+       "Читать и смотреть телевизор"
       ]
      },
      {
-      "q": "EN: What does Giulia prefer to watching television?",
+      "q": "Что Джулия предпочитает просмотру телевизора?",
       "options": [
-       "EN: Reading",
-       "EN: Going out",
-       "EN: Playing football"
+       "Читать",
+       "Гулять",
+       "Играть в футбол"
       ]
      },
      {
-      "q": "EN: What does Tom say he is doing on Sunday?",
+      "q": "Что, по словам Тома, он делает в воскресенье?",
       "options": [
-       "EN: Reading a book at home",
-       "EN: Playing football",
-       "EN: Going to the gym"
+       "Читать книгу дома",
+       "Играть в футбол",
+       "Идти в спортзал"
       ]
      }
     ]
@@ -6157,282 +6157,282 @@ ITALIANO.addLanguage({
     "Марко, тебе нравится молоко? (на «ты»)",
     "Мне нравится хлеб с сыром.",
     "Тебе нравятся собаки и кошки? (на «ты»)",
-    "EN: I don't like studying at the weekend.",
-    "EN: Luigi loves sport: he likes tennis a lot.",
-    "EN: Sara does a lot of sport: she likes running so much.",
-    "EN: Marco and I love music: we like concerts.",
-    "EN: Guys, do you (plural) like the show?",
-    "EN: Madam, do you like exhibitions? (formal)",
-    "EN: Giulia likes dancing.",
-    "EN: Tom doesn't like long films.",
-    "EN: My parents love the seaside: they like swimming.",
-    "EN: I like swimming, he doesn't.",
-    "EN: I like the cinema. And you, Paola? (informal)",
-    "EN: Marco hates television: he likes books.",
-    "EN: Elena doesn't dance: she doesn't like nightclubs.",
-    "EN: I'm going to the cinema tonight. Are you coming with me?",
-    "EN: Sara is going to the gym and I'm going with her.",
-    "EN: Tom plays tennis: I play with him.",
-    "EN: Paola, tomorrow I'm playing tennis with you. (informal)",
-    "EN: Do you like football? - I don't, I prefer tennis.",
-    "EN: I don't like running. - I do, it's my favourite sport.",
-    "EN: Tomorrow I'm going to the gym with Chiara.",
-    "EN: Where are you going tomorrow, Carla? (informal)",
-    "EN: My sister is going to the seaside with her husband.",
-    "EN: Tonight Paola and I are going to the theatre.",
+    "Мне не нравится учиться по выходным.",
+    "Луиджи любит спорт: ему очень нравится теннис.",
+    "Сара много занимается спортом: ей так нравится бег.",
+    "Мы с Марко любим музыку: нам нравятся концерты.",
+    "Ребята, вам нравится спектакль?",
+    "Синьора, вам нравятся выставки? (на «вы»)",
+    "Джулии нравится танцевать.",
+    "Тому не нравятся длинные фильмы.",
+    "Мои родители любят море: им нравится плавать.",
+    "Мне нравится плавание, ему — нет.",
+    "Мне нравится кино. А тебе, Паола? (на «ты»)",
+    "Марко ненавидит телевизор: ему нравятся книги.",
+    "Елена не танцует: ей не нравятся дискотеки.",
+    "Сегодня вечером я иду в кино. Пойдёшь со мной?",
+    "Сара идёт в спортзал, и я иду с ней.",
+    "Том играет в теннис: я играю с ним.",
+    "Паола, завтра я играю в теннис с тобой. (на «ты»)",
+    "Тебе нравится футбол? — А мне нет, я предпочитаю теннис.",
+    "Мне не нравится бег. — А мне да, это мой любимый вид спорта.",
+    "Завтра я иду в спортзал с Кьярой.",
+    "Куда ты идёшь завтра, Карла? (на «ты»)",
+    "Моя сестра едет на море с мужем.",
+    "Сегодня вечером мы с Паолой идём в театр.",
     "Куда вы (мн. ч.) идёте в субботу?",
-    "EN: Laura and Silvia are going to the restaurant tomorrow.",
-    "EN: This evening I'm going out with Laura and Roberto.",
-    "EN: Are you going out with Marco tomorrow?",
-    "EN: My father isn't going out this evening: he's watching television.",
-    "EN: On Sunday we're going out with Carla and Franco.",
-    "EN: Guys, are you (plural) going out tonight?",
-    "EN: On Saturday Marco is going to Milan.",
-    "EN: On Sunday Elena is going to Rome.",
-    "EN: My grandparents are going to France.",
-    "EN: On Saturday Giulia is going to the cinema with Ana.",
-    "EN: Today my mother is going to the gym.",
-    "EN: Paola, the book is for you. (informal)",
-    "EN: Tomorrow I'm going to the seaside. Are you coming with me? (informal)",
-    "EN: Pablo and Ana love the cinema: they like Italian films.",
-    "EN: Guys, do you (plural) like dancing?",
-    "EN: Sara and I do sport: we like swimming a lot.",
-    "EN: Giulia likes the cinema, and so do I.",
-    "EN: Tom doesn't like discos, and neither do I.",
-    "EN: I like concerts. - Me too!",
-    "EN: I don't like cooking. - Me neither.",
-    "EN: I don't like yoga. - Me neither: I prefer running.",
-    "EN: I really like dancing. - Me too!",
-    "EN: I don't like exhibitions. - I don't like them either: they're boring.",
-    "EN: My husband doesn't love the sea and I don't like it either: we prefer the city.",
-    "EN: Tom likes football. Giulia, on the other hand, doesn't like it at all.",
-    "EN: Marco likes music, and so do I.",
-    "EN: I go to the gym. My sister, on the other hand, goes swimming.",
-    "EN: Do you (informal) like tennis? I like it a lot, and I also like swimming.",
-    "EN: I'm not working today; tomorrow, on the other hand, I am.",
-    "EN: My brother eats meat; I, on the other hand, am a vegetarian.",
-    "EN: Luigi plays tennis and football too.",
-    "EN: Chiara loves the theatre and she also loves concerts.",
-    "EN: I prefer the cinema. Laura, on the other hand, prefers the theatre.",
-    "EN: This evening Pablo and Ana are going out with Marco.",
-    "EN: Paola, are you (informal) going out with us tomorrow?"
+    "Лаура и Сильвия идут завтра в ресторан.",
+    "Сегодня вечером я иду гулять с Лаурой и Роберто.",
+    "Ты завтра идёшь куда-нибудь с Марко?",
+    "Мой отец сегодня вечером никуда не идёт: он смотрит телевизор.",
+    "В воскресенье мы идём куда-нибудь с Карлой и Франко.",
+    "Ребята, вы (мн. ч.) идёте сегодня вечером куда-нибудь?",
+    "В субботу Марко едет в Милан.",
+    "В воскресенье Елена едет в Рим.",
+    "Мои бабушка и дедушка едут во Францию.",
+    "В субботу Джулия идёт в кино с Аной.",
+    "Сегодня моя мама идёт в спортзал.",
+    "Паола, эта книга для тебя. (на «ты»)",
+    "Завтра я еду на море. Ты поедешь со мной? (на «ты»)",
+    "Пабло и Ана любят кино: им нравятся итальянские фильмы.",
+    "Ребята, вам (мн. ч.) нравится танцевать?",
+    "Мы с Сарой занимаемся спортом: нам очень нравится плавать.",
+    "Джулии нравится кино, и мне тоже.",
+    "Тому не нравятся дискотеки, и мне тоже не нравятся.",
+    "Мне нравятся концерты. — Мне тоже!",
+    "Мне не нравится готовить. — Мне тоже.",
+    "Мне не нравится йога. — Мне тоже не нравится: я предпочитаю бег.",
+    "Мне очень нравится танцевать. — Мне тоже!",
+    "Мне не нравятся выставки. — Мне тоже не нравятся: они скучные.",
+    "Мой муж не любит море, и мне оно тоже не нравится: мы предпочитаем город.",
+    "Тому нравится футбол. А Джулии, наоборот, совсем не нравится.",
+    "Марко нравится музыка, и мне тоже.",
+    "Я хожу в спортзал. А моя сестра, наоборот, ходит плавать.",
+    "Тебе нравится теннис? (на «ты») Мне он очень нравится, и ещё мне нравится плавание.",
+    "Сегодня я не работаю; а завтра, наоборот, работаю.",
+    "Мой брат ест мясо; а я, наоборот, вегетарианец.",
+    "Луиджи играет в теннис, а также в футбол.",
+    "Кьяра любит театр, а также любит концерты.",
+    "Я предпочитаю кино. А Лаура, наоборот, предпочитает театр.",
+    "Сегодня вечером Пабло и Ана идут гулять с Марко.",
+    "Паола, ты завтра идёшь куда-нибудь с нами? (на «ты»)"
    ],
    "roleplay": {
-    "scenario": "EN: An Italian friend asks what you do in your free time. Tell them about your hobbies and which ones you like most, ask about theirs, and accept an invitation to do something together."
+    "scenario": "Итальянский друг спрашивает, чем вы занимаетесь в свободное время. Расскажите ему о своих увлечениях и о том, какие из них вам нравятся больше всего, спросите о его увлечениях и примите приглашение сделать что-нибудь вместе."
    },
    "culture": "Во многих итальянских городах люди всех возрастов выходят на la passeggiata — неспешную прогулку по центру ранним вечером, чтобы повидать друзей и показать себя. А calcio — это футбол, национальная страсть итальянцев.",
    "reading": {
-    "en": "EN: Hi Pablo!\n\nToday is Saturday and I'm not working. I'm playing football with my friends: I like football so much! This evening, on the other hand, I'm going to the cinema with Giulia. She likes Italian films, and so do I.\n\nTomorrow, Sunday, I'm not going out with my friends. I'm reading a book, listening to music and going for a walk in the centre. I don't like nightclubs at all: I prefer books and music.\n\nAnd you, what are you doing this evening? Do you like Italian films? Are you coming to the cinema with us?\n\nSee you soon,\nTom",
+    "en": "Привет, Пабло!\n\nСегодня суббота, и я не работаю. Я играю в футбол с друзьями: я так люблю футбол! А сегодня вечером я, наоборот, иду в кино с Джулией. Ей нравятся итальянские фильмы, и мне тоже.\n\nЗавтра, в воскресенье, я не иду гулять с друзьями. Я читаю книгу, слушаю музыку и гуляю по центру. Мне совсем не нравятся ночные клубы: я предпочитаю книги и музыку.\n\nА ты что делаешь сегодня вечером? Тебе нравятся итальянские фильмы? Пойдёшь с нами в кино?\n\nДо скорой встречи,\nТом",
     "questions": [
      {
-      "q": "EN: What day is it when Tom writes?",
+      "q": "В какой день недели Том пишет письмо?",
       "options": [
-       "EN: Sunday",
-       "EN: Saturday",
-       "EN: Monday"
+       "Воскресенье",
+       "Суббота",
+       "Понедельник"
       ]
      },
      {
-      "q": "EN: What does Tom play with his friends?",
+      "q": "Во что Том играет с друзьями?",
       "options": [
-       "EN: Tennis",
-       "EN: Football",
-       "EN: Nothing, he doesn't play"
+       "В теннис",
+       "В футбол",
+       "Ни во что, он не играет"
       ]
      },
      {
-      "q": "EN: Who is Tom going to the cinema with this evening?",
+      "q": "С кем Том идёт сегодня вечером в кино?",
       "options": [
-       "EN: Giulia",
-       "EN: His friends from football",
-       "EN: Pablo"
+       "С Джулией",
+       "С друзьями по футболу",
+       "С Пабло"
       ]
      },
      {
-      "q": "EN: What does Giulia like?",
+      "q": "Что нравится Джулии?",
       "options": [
-       "EN: Television",
-       "EN: Football",
-       "EN: Italian films"
+       "Телевизор",
+       "Футбол",
+       "Итальянские фильмы"
       ]
      },
      {
-      "q": "EN: Where does Tom go for a walk on Sunday?",
+      "q": "Где Том гуляет в воскресенье?",
       "options": [
-       "EN: At the seaside",
-       "EN: To the gym",
-       "EN: In the centre"
+       "На море",
+       "В спортзале",
+       "В центре"
       ]
      },
      {
-      "q": "EN: What else does Tom do on Sunday besides reading?",
+      "q": "Что ещё Том делает в воскресенье, кроме чтения?",
       "options": [
-       "EN: He cooks",
-       "EN: He listens to music",
-       "EN: He plays tennis"
+       "Он готовит",
+       "Он слушает музыку",
+       "Он играет в теннис"
       ]
      }
     ],
     "tf": [
-     "EN: Today Tom isn't working.",
-     "EN: Today is Sunday.",
-     "EN: Tom likes football so much.",
-     "EN: This evening Tom is going to the cinema with Giulia.",
-     "EN: This evening Tom is going to the theatre.",
-     "EN: Giulia likes Italian films.",
-     "EN: On Sunday Tom is going out with his friends."
+     "Сегодня Том не работает.",
+     "Сегодня воскресенье.",
+     "Том очень любит футбол.",
+     "Сегодня вечером Том идёт в кино с Джулией.",
+     "Сегодня вечером Том идёт в театр.",
+     "Джулии нравятся итальянские фильмы.",
+     "В воскресенье Том идёт гулять с друзьями."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Mi piace or mi piacciono?",
+     "ask": "Mi piace или mi piacciono?",
      "bins": [
-      "EN: mi piace",
-      "EN: mi piacciono"
+      "mi piace",
+      "mi piacciono"
      ]
     },
     {
-     "ask": "EN: You agree. Which answer?",
+     "ask": "Вы согласны. Какой ответ?",
      "bins": [
-      "EN: Anche a me.",
-      "EN: Neanche a me."
+      "Anche a me.",
+      "Neanche a me."
      ]
     },
     {
-     "en": "EN: Sara likes sport a lot. Today she's going to the gym and tomorrow she's playing tennis with her brother. At the weekend she goes out with her friends: they go to the cinema. Sara doesn't like boring films."
+     "en": "Сара очень любит спорт. Сегодня она идёт в спортзал, а завтра играет в теннис с братом. На выходных она гуляет с друзьями: они ходят в кино. Саре не нравятся скучные фильмы."
     },
     {
-     "en": "EN: We're going to the seaside."
+     "en": "Мы едем на море."
     },
     {
-     "en": "EN: Are you (plural) going out tonight?"
+     "en": "Вы (мн. ч.) идёте сегодня вечером куда-нибудь?"
     },
     {
-     "en": "EN: The boy goes to the gym."
+     "en": "Мальчик ходит в спортзал."
     },
     {
-     "en": "EN: Are you going out with Marco? (informal)"
+     "en": "Ты идёшь куда-нибудь с Марко? (на «ты»)"
     },
     {
-     "en": "EN: I don't like long films."
+     "en": "Мне не нравятся длинные фильмы."
     },
     {
-     "en": "EN: Do you like dancing? (formal)"
+     "en": "Вам нравится танцевать? (на «вы»)"
     },
     {
-     "en": "EN: Where are you going tonight? (informal)"
+     "en": "Куда ты идёшь сегодня вечером? (на «ты»)"
     },
     {
-     "en": "EN: Paola doesn't like swimming."
+     "en": "Паоле не нравится плавать."
     }
    ],
    "pratica": {
-    "setting": "EN: The desk of the Palestra Energia: Tom wants to sign up for a course.",
+    "setting": "Стойка регистрации спортзала Palestra Energia: Том хочет записаться на курс.",
     "lines": [
-     "EN: Good morning, how can I help?",
-     "EN: Good morning. I'd like to sign up for a course.",
-     "EN: Of course. What do you like doing?",
-     "EN: I like swimming a lot. Is there a swimming course?",
-     "EN: Yes, here are the courses: swimming is on Tuesdays and Thursdays.",
-     "EN: I prefer Thursdays. How much is it?",
-     "EN: The course costs forty euros a month. Your surname and your telephone number, please?",
-     "EN: Harris: H, A, R, R, I, S. My number is 347 555 0119.",
-     "EN: Thank you. Here is your card. See you on Thursday!",
-     "EN: All right, thank you. Goodbye!"
+     "Добрый день, чем могу помочь?",
+     "Добрый день. Я хотел бы записаться на курс.",
+     "Конечно. Что вы любите делать?",
+     "Я очень люблю плавать. Есть курс плавания?",
+     "Да, вот курсы: плавание по вторникам и четвергам.",
+     "Я предпочитаю четверги. Сколько это стоит?",
+     "Курс стоит сорок евро в месяц. Ваша фамилия и номер телефона, пожалуйста?",
+     "Harris: H, A, R, R, I, S. Мой номер 347 555 0119.",
+     "Спасибо. Вот ваша карта. До встречи в четверг!",
+     "Хорошо, спасибо. До свидания!"
     ],
     "phrases": [
      [
-      "EN: Saying you want to sign up",
-      "EN: I'd like to sign up for the yoga course."
+      "Сказать, что вы хотите записаться",
+      "Я хотел бы записаться на курс йоги."
      ],
      [
-      "EN: Asking which courses there are",
-      "EN: Which courses are there at the gym?"
+      "Спросить, какие есть курсы",
+      "Какие курсы есть в спортзале?"
      ],
      [
-      "EN: Saying what you like doing",
-      "EN: I really like swimming."
+      "Сказать, что вы любите делать",
+      "Я очень люблю плавать."
      ],
      [
-      "EN: Asking which day a course is",
-      "EN: What day is the yoga course on?"
+      "Спросить, в какой день проходит курс",
+      "В какой день проходит курс йоги?"
      ],
      [
-      "EN: Asking the price per month",
-      "EN: How much is the course per month?"
+      "Спросить цену за месяц",
+      "Сколько стоит курс в месяц?"
      ],
      [
-      "EN: Asking someone formally what they like",
-      "EN: Do you like yoga?"
+      "Спросить собеседника на «вы», что ему нравится",
+      "Вам нравится йога?"
      ],
      [
-      "EN: Saying you prefer another day",
-      "EN: Not Mondays, I prefer Thursdays."
+      "Сказать, что вы предпочитаете другой день",
+      "Не по понедельникам, я предпочитаю четверги."
      ],
      [
-      "EN: Asking for the form",
-      "EN: Can you give me the form, please?"
+      "Попросить анкету",
+      "Вы можете дать мне анкету, пожалуйста?"
      ]
     ],
     "tf": [
-     "EN: Tom likes swimming a lot.",
-     "EN: Tom is signing up for a yoga course.",
-     "EN: The swimming course is on Tuesdays and Thursdays.",
-     "EN: The swimming course is on Mondays.",
-     "EN: Tom prefers Thursdays.",
-     "EN: Tom's surname is Harrison.",
-     "EN: The swimming course costs 40 euros a month.",
-     "EN: The clerk gives Tom the card."
+     "Тому очень нравится плавать.",
+     "Том записывается на курс йоги.",
+     "Курс плавания проходит по вторникам и четвергам.",
+     "Курс плавания проходит по понедельникам.",
+     "Том предпочитает четверги.",
+     "Фамилия Тома — Харрисон.",
+     "Курс плавания стоит 40 евро в месяц.",
+     "Сотрудник даёт Тому карту."
     ]
    },
    "realia": [
     {
-     "en": "EN: Palestra Energia: the courses\nCourse | Days | Time | Room\nYoga | Monday and Thursday | 18:30 | Room 1\nExercises | Tuesday and Friday | 19:00 | Room 2\nGentle exercises | Wednesday | 10:00 | Room 2\nSwimming | Tuesday and Thursday | 20:00 | Pool\nExercises for children | Saturday | 11:00 | Room 1",
+     "en": "Palestra Energia: курсы\nКурс | Дни | Время | Зал\nЙога | понедельник и четверг | 18:30 | зал 1\nГимнастика | вторник и пятница | 19:00 | зал 2\nМягкая гимнастика | среда | 10:00 | зал 2\nПлавание | вторник и четверг | 20:00 | бассейн\nГимнастика для детей | суббота | 11:00 | зал 1",
      "tf": [
-      "EN: The yoga course is on Mondays and Thursdays.",
-      "EN: The yoga course is on Tuesdays.",
-      "EN: Exercises are on Tuesdays and Fridays.",
-      "EN: The yoga course is in Room 2.",
-      "EN: Gentle exercises are in Room 2.",
-      "EN: Gentle exercises are on Saturdays.",
-      "EN: On Wednesdays there is an exercise course.",
-      "EN: The swimming course is on Mondays."
+      "Курс йоги проходит по понедельникам и четвергам.",
+      "Курс йоги проходит по вторникам.",
+      "Гимнастика проходит по вторникам и пятницам.",
+      "Курс йоги проходит в зале 2.",
+      "Мягкая гимнастика проходит в зале 2.",
+      "Мягкая гимнастика проходит по субботам.",
+      "По средам есть курс гимнастики.",
+      "Курс плавания проходит по понедельникам."
      ]
     },
     {
-     "en": "EN: My name is Tom Harris. My date of birth is 23/09/2000 and my place of birth is Boston. I live at via Irnerio 15, 40126 Bologna. My mobile is 347 555 0119 and my e-mail is tom.harris@example.com. I like swimming: I'd like to do the swimming course.",
+     "en": "Меня зовут Том Харрис. Моя дата рождения — 23/09/2000, место рождения — Бостон. Я живу по адресу via Irnerio 15, 40126 Bologna. Мой мобильный — 347 555 0119, а адрес электронной почты — tom.harris@example.com. Я люблю плавать: я хотел бы записаться на курс плавания.",
      "tf": [
-      "EN: Tom's place of birth is Boston.",
-      "EN: Tom's first name is Harris.",
-      "EN: Tom's date of birth is 23/09/2000.",
-      "EN: Tom lives in Boston.",
-      "EN: Tom lives in via Irnerio.",
-      "EN: Tom's house number is 50.",
-      "EN: Tom's postcode is 40126.",
-      "EN: Tom doesn't have an e-mail."
+      "Место рождения Тома — Бостон.",
+      "Имя Тома — Харрис.",
+      "Дата рождения Тома — 23/09/2000.",
+      "Том живёт в Бостоне.",
+      "Том живёт на via Irnerio.",
+      "Номер дома Тома — 50.",
+      "Почтовый индекс Тома — 40126.",
+      "У Тома нет электронной почты."
      ]
     },
     {
-     "en": "EN: Concert\nCONCERT OF ITALIAN MUSIC\nMusicians from the University of Bologna are playing.\nSaturday, 21:00\nPiazza Maggiore\nFree entry\nDo you like music? We look forward to seeing you!",
+     "en": "Концерт\nКОНЦЕРТ ИТАЛЬЯНСКОЙ МУЗЫКИ\nИграют музыканты Болонского университета.\nСуббота, 21:00\nPiazza Maggiore\nВход свободный\nВы любите музыку? Ждём вас!",
      "tf": [
-      "EN: The concert is of Italian music.",
-      "EN: The concert is of American music.",
-      "EN: The musicians are from the University of Bologna.",
-      "EN: The musicians are from the University of Rome.",
-      "EN: The concert is at 21:00.",
-      "EN: The concert is on Sunday.",
-      "EN: The concert is in Piazza Maggiore.",
-      "EN: The concert is at 12:00."
+      "Концерт итальянской музыки.",
+      "Концерт американской музыки.",
+      "Музыканты из Болонского университета.",
+      "Музыканты из Римского университета.",
+      "Концерт в 21:00.",
+      "Концерт в воскресенье.",
+      "Концерт на Piazza Maggiore.",
+      "Концерт в 12:00."
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Write a short message to a new Italian friend about your free time. Say what you like doing, where you go and who with, and ask what they do."
+    "prompt": "Напишите короткое сообщение новому итальянскому другу о вашем свободном времени. Расскажите, что вы любите делать, куда ходите и с кем, и спросите, чем занимается он."
    },
    "writing2": {
-    "prompt": "EN: Fill in the gym's sign-up form with your own details and the course you choose from the timetable."
+    "prompt": "Заполните анкету для записи в спортзал, указав свои данные и курс, который вы выбрали из расписания."
    },
    "speaking": {
     "prompt": "Расскажите, что вы делаете по выходным.",
@@ -6440,18 +6440,18 @@ ITALIANO.addLanguage({
      "Каким спортом или чем ещё вы занимаетесь",
      "Ходите ли вы куда-нибудь и с кем",
      "Что вы делаете по воскресеньям",
-     "EN: Something you do not like"
+     "Что-то, что вам не нравится"
     ]
    }
   },
   "a1-09": {
-   "subtitle": "EN: Daily routine, times and how often",
+   "subtitle": "Распорядок дня, время и частота",
    "goals": [
-    "EN: Describe your day from morning to evening",
-    "EN: Say at what time and from when to when",
+    "Описывать свой день от утра до вечера",
+    "Говорить, в котором часу и с какого по какое время",
     "Говорить, как часто вы что-то делаете",
-    "EN: Put actions in order",
-    "EN: Make an appointment by phone"
+    "Располагать действия в порядке очерёдности",
+    "Договариваться о встрече по телефону"
    ],
    "vocab": [
     [
@@ -6480,11 +6480,11 @@ ITALIANO.addLanguage({
     ],
     [
      "вставать",
-     "EN: On Sundays I get up late."
+     "По воскресеньям я встаю поздно."
     ],
     [
      "мыться, умываться",
-     "EN: In the morning I wash and then have breakfast."
+     "Утром я умываюсь, а потом завтракаю."
     ],
     [
      "одеваться",
@@ -6496,35 +6496,35 @@ ITALIANO.addLanguage({
     ],
     [
      "засыпать",
-     "EN: The children fall asleep at nine."
+     "Дети засыпают в девять."
     ],
     [
-     "EN: to close",
-     "EN: The gym closes at ten."
+     "закрывать / закрываться",
+     "Спортзал закрывается в десять."
     ],
     [
-     "EN: to go to bed",
-     "EN: Tonight I'm going to bed early."
+     "ложиться спать",
+     "Сегодня вечером я ложусь спать рано."
     ],
     [
-     "EN: homework",
-     "EN: In the afternoon I do my Italian homework."
+     "домашнее задание",
+     "Днём я делаю домашнее задание по итальянскому."
     ],
     [
      "собираться, готовиться",
-     "EN: I get ready in ten minutes."
+     "Я собираюсь за десять минут."
     ],
     [
-     "EN: to get angry",
-     "EN: Why are you getting angry?"
+     "сердиться",
+     "Почему ты сердишься?"
     ],
     [
-     "EN: to relax",
-     "EN: In the evening I relax with a book."
+     "расслабляться",
+     "Вечером я расслабляюсь с книгой."
     ],
     [
      "причёсываться",
-     "EN: I comb my hair after the shower."
+     "Я причёсываюсь после душа."
     ],
     [
      "утро",
@@ -6556,27 +6556,27 @@ ITALIANO.addLanguage({
     ],
     [
      "неделя",
-     "EN: Giulia works five days a week."
+     "Джулия работает пять дней в неделю."
     ],
     [
-     "EN: night",
-     "EN: Sara works at night at the hospital."
+     "ночь",
+     "Сара работает ночью в больнице."
     ],
     [
-     "EN: minute",
-     "EN: An hour has sixty minutes."
+     "минута",
+     "В часе шестьдесят минут."
     ],
     [
-     "EN: appointment, date",
-     "EN: Tomorrow I have an appointment at four."
+     "встреча / свидание",
+     "Завтра в четыре у меня встреча."
     ],
     [
-     "EN: day (the whole day)",
-     "EN: My day starts early."
+     "день (целиком)",
+     "Мой день начинается рано."
     ],
     [
-     "EN: moment",
-     "EN: Excuse me, do you have a moment?"
+     "момент",
+     "Извините, у вас есть минутка?"
     ],
     [
      "потом, затем",
@@ -6584,66 +6584,66 @@ ITALIANO.addLanguage({
     ],
     [
      "после, за",
-     "EN: After work I go to the gym."
+     "После работы я иду в спортзал."
     ],
     [
      "иногда",
-     "EN: Sometimes I have lunch at the café with my colleagues."
+     "Иногда я обедаю в баре с коллегами."
     ],
     [
      "обычно",
      "Обычно я завтракаю в кафе."
     ],
     [
-     "EN: first, before",
-     "EN: First I study, then I go out with friends."
+     "сначала / раньше",
+     "Сначала я занимаюсь, потом иду гулять с друзьями."
     ],
     [
-     "EN: during",
-     "EN: During the lesson I don't speak English."
+     "во время",
+     "Во время урока я не говорю по-английски."
     ],
     [
      "всегда",
-     "EN: Marco always listens to music."
+     "Марко всегда слушает музыку."
     ],
     [
      "часто",
-     "EN: Sara often swims in the evening."
+     "Сара часто плавает вечером."
     ],
     [
-     "EN: never",
-     "EN: Tom never has dinner early."
+     "никогда",
+     "Том никогда не ужинает рано."
     ],
     [
-     "EN: once a day",
-     "EN: I drink a coffee once a day."
+     "раз в день",
+     "Я пью кофе раз в день."
     ],
     [
      "редко",
-     "EN: I rarely eat meat."
+     "Я редко ем мясо."
     ],
     [
-     "EN: now and then",
-     "EN: Now and then I have lunch at the café with a colleague."
+     "время от времени",
+     "Время от времени я обедаю в баре с коллегой."
     ],
     [
-     "EN: finally",
-     "EN: First I wash, then I get dressed and finally I have breakfast."
+     "наконец",
+     "Сначала я умываюсь, потом одеваюсь и наконец завтракаю."
     ],
     [
-     "EN: every day",
-     "EN: I study Italian every day."
+     "каждый день",
+     "Я занимаюсь итальянским каждый день."
     ]
    ],
    "fields": [
-    "EN: daily actions",
-    "EN: times of day",
-    "EN: order and frequency"
+    "повседневные действия",
+    "время суток",
+    "порядок и частота"
    ],
    "grammar": [
     {
-     "h": "EN: Reflexive verbs: svegliarsi, alzarsi",
-     "body": "EN: Some verbs describe something you do to yourself. Their infinitive ends in **-si**: **svegliarsi** (to wake up), **alzarsi** (to get up), **lavarsi** (to wash). You already know one of them: **mi chiamo** (literally *I call myself*).\n\nConjugate the verb as usual and put the matching pronoun **mi, ti, si, ci, vi, si** before it: **mi alzo**, **ti alzi**, **si alza**. Verbs in -ere and -ire work the same way: **vestirsi** gives **mi vesto, ti vesti, si veste**.\n\nIn a negative sentence **non** goes before the pronoun: **Non mi sveglio presto.** **Lei** (formal you) takes the same form as **lui** and **lei**: **A che ora si alza?**\n\nThe last column of the table is **aprire** (to open): a regular -ire verb, not a reflexive one, so it takes no pronoun: **apro, apri, apre, apriamo, aprite, aprono**. **Il negozio apre alle nove.**",
+     "h": "Возвратные глаголы: svegliarsi, alzarsi",
+     "body": "Некоторые глаголы обозначают действие, направленное на себя. Их инфинитив оканчивается на **-si**: **svegliarsi** (просыпаться), **alzarsi** (вставать), **lavarsi** (мыться). Один из них вы уже знаете: **mi chiamo** (буквально *я называю себя*).\n\nСпрягайте глагол как обычно и ставьте перед ним соответствующее местоимение **mi, ti, si, ci, vi, si**: **mi alzo**, **ti alzi**, **si alza**. Глаголы на -ere и -ire ведут себя так же: от **vestirsi** получаем **mi vesto, ti vesti, si veste**.\n\nВ отрицательном предложении **non** стоит перед местоимением: **Non mi sveglio presto.** **Lei** (вежливое «вы») имеет ту же форму, что и **lui** и **lei**: **A che ora si alza?**\n\nПоследний столбец таблицы — **aprire** (открывать): это правильный глагол на -ire, не возвратный, поэтому местоимения у него нет: **apro, apri, apre, apriamo, aprite, aprono**. **Il negozio apre alle nove.**",
      "table": [
       [
        "io",
@@ -6683,291 +6683,291 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Emma wakes up at seven.",
-      "EN: What time are you getting up tomorrow?",
-      "EN: Today I'm not getting up early.",
-      "EN: We get dressed and go out."
+      "Эмма просыпается в семь.",
+      "Во сколько ты завтра встаёшь?",
+      "Сегодня я не встаю рано.",
+      "Мы одеваемся и выходим."
      ]
     },
     {
-     "h": "EN: At what time? Parts of the day",
-     "body": "EN: Ask **A che ora?** to find out when something happens. Answer with **alle** + the hour, because hours are plural: **alle otto**, **alle nove e mezza**. One o'clock, noon and midnight are singular: **all'una**, **a mezzogiorno**, **a mezzanotte**.\n\nFor a stretch of time say **dalle ... alle ...**: **dalle nove alle sei**. Learn **dal lunedì al venerdì** as a ready-made phrase in the same way. For an approximate time put **verso** in front: **verso le sette**, **verso l'una**.\n\nFor something you do regularly at a part of the day, use **la mattina**, **il pomeriggio** or **la sera** with no preposition: **La mattina lavoro.** Telling the time itself is practised in Le basi.",
+     "h": "Во сколько? Части дня",
+     "body": "Спросите **A che ora?**, чтобы узнать, когда что-то происходит. Отвечайте с **alle** + час, потому что часы в итальянском — множественное число: **alle otto**, **alle nove e mezza**. Час дня, полдень и полночь стоят в единственном числе: **all'una**, **a mezzogiorno**, **a mezzanotte**.\n\nДля промежутка времени говорите **dalle ... alle ...**: **dalle nove alle sei**. Так же выучите **dal lunedì al venerdì** как готовое выражение. Для приблизительного времени поставьте перед ним **verso**: **verso le sette**, **verso l'una**.\n\nЕсли вы что-то делаете регулярно в определённое время суток, используйте **la mattina**, **il pomeriggio** или **la sera** без предлога: **La mattina lavoro.** Само называние времени отрабатывается в разделе Le basi.",
      "table": [
       [
        "A che ora?",
-       "EN: at what time?",
+       "во сколько?",
        "A che ora cominci?"
       ],
       [
        "alle + hour",
-       "EN: at",
+       "в",
        "Comincio alle nove."
       ],
       [
        "all'una, a mezzogiorno, a mezzanotte",
-       "EN: at one, at noon, at midnight",
+       "в час, в полдень, в полночь",
        "Pranzo all'una."
       ],
       [
        "dalle ... alle ...",
-       "EN: from ... to ...",
+       "с ... до ...",
        "Lavoro dalle nove alle sei."
       ],
       [
        "dal lunedì al venerdì",
-       "EN: from Monday to Friday",
+       "с понедельника по пятницу",
        "Lo studio è aperto dal lunedì al venerdì."
       ],
       [
        "verso le ...",
-       "EN: at about",
+       "около",
        "Torno verso le sette."
       ],
       [
        "la mattina, il pomeriggio, la sera",
-       "EN: in the morning, afternoon, evening",
+       "утром, днём, вечером",
        "La sera guardo la TV."
       ]
      ],
      "examples": [
-      "EN: What time does the lesson start? At half past two.",
-      "EN: Giulia works from nine to six.",
-      "EN: In the evening I go out at about eight."
+      "Во сколько начинается урок? В половине третьего.",
+      "Джулия работает с девяти до шести.",
+      "Вечером я ухожу около восьми."
      ]
     },
     {
-     "h": "EN: How often, and in what order",
-     "body": "EN: **Sempre**, **spesso** and **mai** usually come right after the verb: **Vado spesso in palestra.** For *never* Italian puts **non ... mai** around the verb: **Non ceno mai tardi.** Longer expressions such as **di solito**, **qualche volta**, **ogni tanto**, **raramente**, **ogni giorno**, **tutti i giorni** and **una volta alla settimana** usually open or close the sentence.\n\n**Ogni** is followed by a singular noun and never changes: **ogni giorno**, **ogni settimana**. **Tutti i** and **tutte le** take a plural: **tutti i giorni**, **tutte le sere**. To say how many times, use **volta / volte**: **una volta alla settimana**, **due volte al mese**.\n\n**Prima**, **poi** and **dopo** put actions in order: **Prima studio, poi esco.** To say before or after something, use **prima di** + noun (**prima di cena**) and **dopo** + noun or article + noun (**dopo cena**, **dopo il lavoro**).",
+     "h": "Как часто и в каком порядке",
+     "body": "**Sempre**, **spesso** и **mai** обычно стоят сразу после глагола: **Vado spesso in palestra.** Для «никогда» в итальянском **non ... mai** окружает глагол: **Non ceno mai tardi.** Более длинные выражения, такие как **di solito**, **qualche volta**, **ogni tanto**, **raramente**, **ogni giorno**, **tutti i giorni** и **una volta alla settimana**, обычно стоят в начале или в конце предложения.\n\n**Ogni** никогда не меняется, и после него идёт существительное в единственном числе: **ogni giorno**, **ogni settimana**. После **tutti i** и **tutte le** идёт множественное число: **tutti i giorni**, **tutte le sere**. Чтобы сказать, сколько раз, используйте **volta / volte**: **una volta alla settimana**, **due volte al mese**.\n\n**Prima**, **poi** и **dopo** выстраивают действия по порядку: **Prima studio, poi esco.** Чтобы сказать «до» или «после» чего-то, используйте **prima di** + существительное (**prima di cena**) и **dopo** + существительное или артикль + существительное (**dopo cena**, **dopo il lavoro**).",
      "table": [
       [
        "sempre",
-       "EN: always",
+       "всегда",
        "Faccio sempre colazione a casa."
       ],
       [
        "di solito",
-       "EN: usually",
+       "обычно",
        "Di solito pranzo all'una."
       ],
       [
        "spesso",
-       "EN: often",
+       "часто",
        "Vado spesso in palestra."
       ],
       [
        "qualche volta, ogni tanto",
-       "EN: sometimes, now and then",
+       "иногда, время от времени",
        "Qualche volta ceno tardi."
       ],
       [
        "raramente",
-       "EN: rarely",
+       "редко",
        "Vado raramente al cinema."
       ],
       [
        "non ... mai",
-       "EN: never",
+       "никогда",
        "Non mi alzo mai presto."
       ],
       [
        "ogni giorno, tutti i giorni",
-       "EN: every day",
+       "каждый день",
        "Lavoro tutti i giorni."
       ],
       [
        "una volta alla settimana",
-       "EN: once a week",
+       "раз в неделю",
        "Gioco a calcio una volta alla settimana."
       ],
       [
        "prima, poi, dopo",
-       "EN: first, then, afterwards",
+       "сначала, потом, после",
        "Prima ceno, poi leggo. Dopo cena esco."
       ]
      ],
      "examples": [
-      "EN: Giulia usually goes to the gym after work.",
-      "EN: Emma never watches television in the morning.",
-      "EN: First I take a shower, then I have breakfast. After breakfast I go to work."
+      "Обычно Джулия ходит в спортзал после работы.",
+      "Эмма никогда не смотрит телевизор по утрам.",
+      "Сначала я принимаю душ, потом завтракаю. После завтрака я иду на работу."
      ]
     }
    ],
    "phrases": [
-    "EN: What time do you wake up in the morning?",
-    "EN: I get up early every day.",
-    "EN: I have breakfast at half past seven.",
-    "EN: At the office I start at nine.",
-    "EN: I work from nine to five.",
-    "EN: I have lunch at about one.",
-    "EN: I get home late in the evening.",
-    "EN: First I have dinner, then I watch a film.",
-    "EN: After dinner I relax a little.",
-    "EN: I usually go to bed at midnight.",
-    "EN: Do you often go to the gym?",
-    "EN: I go out with friends once a week.",
-    "EN: I never get angry.",
-    "EN: What do you do in the afternoon?",
-    "EN: Today I'm leaving the office early.",
-    "EN: Tomorrow I'm getting up late.",
-    "EN: During the week I study a lot.",
-    "EN: I always eat at home.",
-    "EN: Now and then I do my homework at the café.",
-    "EN: I have an appointment at ten.",
+    "Во сколько ты просыпаешься утром?",
+    "Я встаю рано каждый день.",
+    "Я завтракаю в половине восьмого.",
+    "В офисе я начинаю в девять.",
+    "Я работаю с девяти до пяти.",
+    "Я обедаю около часа.",
+    "Я возвращаюсь домой поздно вечером.",
+    "Сначала я ужинаю, потом смотрю фильм.",
+    "После ужина я немного отдыхаю.",
+    "Обычно я ложусь спать в полночь.",
+    "Ты часто ходишь в спортзал?",
+    "Я выхожу куда-нибудь с друзьями раз в неделю.",
+    "Я никогда не злюсь.",
+    "Что ты делаешь днём?",
+    "Сегодня я рано ухожу из офиса.",
+    "Завтра я встаю поздно.",
+    "В течение недели я много занимаюсь.",
+    "Я всегда ем дома.",
+    "Время от времени я делаю домашнее задание в баре.",
+    "У меня встреча в десять.",
     "Я чищу зубы после завтрака.",
-    "EN: In the evening I go to sleep at eleven."
+    "Вечером я ложусь спать в одиннадцать."
    ],
    "dialogue": {
-    "setting": "EN: Giulia and Tom meet at the school café in the evening and compare their days.",
+    "setting": "Джулия и Том встречаются вечером в школьном баре и рассказывают друг другу о своём дне.",
     "lines": [
-     "EN: Hi Giulia! Are you at school this evening too?",
-     "EN: Yes, I have my English lesson. And you?",
-     "EN: I'm doing my Italian homework.",
-     "EN: Tom, what time do you get up in the morning?",
-     "EN: I get up at six and have breakfast at half past six.",
-     "EN: Very early! I get up at half past seven.",
-     "EN: And do you work at the office from nine to six?",
-     "EN: Yes, and I get home at half past six.",
-     "EN: And after work do you go to the gym?",
-     "EN: Yes, often. But not today, today I'm studying English.",
-     "EN: This evening I'm going out with friends. We're having dinner at nine.",
-     "EN: At nine? I usually have dinner at eight!"
+     "Привет, Джулия! Ты тоже сегодня вечером в школе?",
+     "Да, у меня урок английского. А ты?",
+     "А я делаю домашнее задание по итальянскому.",
+     "Том, во сколько ты встаёшь по утрам?",
+     "Я встаю в шесть и завтракаю в половине седьмого.",
+     "Очень рано! А я встаю в половине восьмого.",
+     "А в офисе ты работаешь с девяти до шести?",
+     "Да, и возвращаюсь домой в половине седьмого.",
+     "А после работы ты ходишь в спортзал?",
+     "Да, часто. Но сегодня нет, сегодня я занимаюсь английским.",
+     "А я сегодня вечером иду гулять с друзьями. Мы ужинаем в девять.",
+     "В девять? А я обычно ужинаю в восемь!"
     ],
     "questions": [
      {
-      "q": "EN: Where are Tom and Giulia this evening?",
+      "q": "Где Том и Джулия сегодня вечером?",
       "options": [
-       "EN: At the gym",
-       "EN: At the office",
-       "EN: At school"
+       "В спортзале",
+       "В офисе",
+       "В школе"
       ]
      },
      {
-      "q": "EN: What does Giulia have this evening?",
+      "q": "Что у Джулии сегодня вечером?",
       "options": [
-       "EN: An appointment",
-       "EN: An English lesson",
-       "EN: An Italian lesson"
+       "Встреча",
+       "Урок английского",
+       "Урок итальянского"
       ]
      },
      {
-      "q": "EN: What is Tom doing at school?",
+      "q": "Что Том делает в школе?",
       "options": [
-       "EN: His Italian homework",
-       "EN: Working",
-       "EN: Studying English"
+       "Домашнее задание по итальянскому",
+       "Работает",
+       "Изучает английский"
       ]
      },
      {
-      "q": "EN: What time does Tom get up?",
+      "q": "Во сколько Том встаёт?",
       "options": [
-       "EN: At six",
-       "EN: At half past seven",
-       "EN: At half past six"
+       "В шесть",
+       "В половине восьмого",
+       "В половине седьмого"
       ]
      },
      {
-      "q": "EN: What time does Giulia get up?",
+      "q": "Во сколько Джулия встаёт?",
       "options": [
-       "EN: At seven",
-       "EN: At six",
-       "EN: At half past seven"
+       "В семь",
+       "В шесть",
+       "В половине восьмого"
       ]
      },
      {
-      "q": "EN: When does Tom have breakfast?",
+      "q": "Когда Том завтракает?",
       "options": [
-       "EN: At six",
-       "EN: At seven",
-       "EN: At half past six"
+       "В шесть",
+       "В семь",
+       "В половине седьмого"
       ]
      }
     ]
    },
    "drills": [
-    "EN: I usually wake up at half past six.",
-    "EN: Do you always wake up early? (informal)",
-    "EN: Mrs Neri, what time do you wake up in the morning? (formal)",
-    "EN: My mother wakes up at half past five.",
-    "EN: We wake up late when we don't work.",
-    "EN: Guys, what time do you (plural) usually wake up?",
-    "EN: Paola and Luigi wake up at six.",
-    "EN: Today I'm getting up at eight, I don't have class.",
-    "EN: Marco, why are you getting up at five? It's Sunday today! (informal)",
-    "EN: Professor, what time do you usually get up? (formal)",
-    "EN: When he isn't working, my father gets up late.",
-    "EN: My sister and I get up at seven.",
-    "EN: Are you (plural) getting up early tomorrow too?",
-    "EN: The children get up at seven and have breakfast.",
-    "EN: Doctor, do you wake up early in the morning? (formal)",
-    "EN: Mrs Walker, do you get up early in the morning? (formal)",
-    "EN: What time does the English lesson start?",
-    "EN: Today Marco is having lunch at one with Sara.",
-    "EN: The café opens at seven.",
-    "EN: We usually have dinner at eight.",
-    "EN: Sara gets home at midnight.",
-    "EN: Giulia and Tom have lunch at noon.",
-    "EN: The lesson starts at half past one.",
-    "EN: I work from eight to two.",
-    "EN: The shop is open from nine to seven.",
-    "EN: The school is open from Monday to Friday.",
-    "EN: Emma has class from Monday to Thursday.",
-    "EN: Giulia works from Monday to Friday.",
-    "EN: We come back at about one.",
-    "EN: In the morning I have breakfast at the café.",
-    "EN: In the evening Franco works at the ice-cream shop.",
-    "EN: In the afternoon Ana studies Italian.",
-    "EN: Giulia never has lunch at the café.",
-    "EN: Tom never drinks milk.",
-    "EN: Sara and I never get angry.",
-    "EN: On Sundays I never wake up early.",
-    "EN: Marco often goes to the gym: four times a week.",
-    "EN: Emma always drinks a coffee after lunch.",
-    "EN: I usually have lunch at one, but today I'm having lunch at two.",
-    "EN: Now and then Tom has dinner at the restaurant.",
-    "EN: Sometimes I work on Sundays too.",
-    "EN: Sara rarely goes to the theatre: once a year.",
-    "EN: I study Italian every day.",
-    "EN: Pablo and Ana speak Italian every day.",
-    "EN: First I take a shower, then I get dressed.",
-    "EN: Tom has breakfast every day.",
-    "EN: Giulia goes to the gym every week.",
-    "EN: Elena goes to the gym every morning.",
-    "EN: Marco listens to music every evening.",
-    "EN: Pablo and Ana study every day.",
-    "EN: Tom studies Italian every afternoon.",
-    "EN: Sara swims after work.",
-    "EN: I do my homework before dinner.",
-    "EN: Marco reads a book after dinner.",
-    "EN: Pablo has a shower before breakfast.",
-    "EN: Ana reads after the lesson.",
-    "EN: Marco goes back to Milan once a month.",
-    "EN: Laura swims twice a week.",
-    "EN: Giulia goes to the gym three times a week.",
-    "EN: Emma and Daniel eat at a restaurant twice a month.",
-    "EN: I have a shower once a day.",
-    "EN: I rarely go to the disco.",
-    "EN: Pablo rarely cooks.",
-    "EN: Marco listens to music every day, but he rarely goes to concerts.",
-    "EN: Sara works at the hospital and rarely gets home early.",
-    "EN: Emma rarely speaks English in class.",
-    "EN: Giulia rarely goes to Naples: once or twice a year.",
-    "EN: Emma and Daniel go for a walk before dinner.",
-    "EN: This evening Carla is having a pizza after the cinema.",
-    "EN: Silvia plays tennis twice a month.",
-    "EN: Laura goes to the seaside once a month.",
-    "EN: Giulia gets dressed after her shower.",
-    "EN: During the lesson Tom doesn't speak English.",
-    "EN: First I get up, then I have breakfast.",
-    "EN: After dinner I watch TV.",
-    "EN: After the gym Giulia washes and goes back home.",
-    "EN: Paola cooks at the restaurant every evening.",
-    "EN: First Pablo does his homework, then he goes out with Tom.",
-    "EN: Pablo has lunch at one, then he sleeps a little.",
-    "EN: Tom and Giulia talk a lot during lunch.",
-    "EN: Silvia works at the weekend too.",
-    "EN: Franco and I open the ice-cream shop at ten.",
-    "EN: Carla, what time do you open the surgery in the morning? (informal)",
-    "EN: On Sundays the shops open late."
+    "Обычно я просыпаюсь в половине седьмого.",
+    "Ты всегда рано просыпаешься? (на «ты»)",
+    "Синьора Нери, во сколько вы просыпаетесь по утрам? (на «вы»)",
+    "Моя мама просыпается в половине шестого.",
+    "Мы просыпаемся поздно, когда не работаем.",
+    "Ребята, во сколько вы обычно просыпаетесь? (мн. ч.)",
+    "Паола и Луиджи просыпаются в шесть.",
+    "Сегодня я встаю в восемь, у меня нет занятий.",
+    "Марко, почему ты встаёшь в пять? Сегодня же воскресенье! (на «ты»)",
+    "Профессор, во сколько вы обычно встаёте? (на «вы»)",
+    "Когда мой отец не работает, он встаёт поздно.",
+    "Мы с сестрой встаём в семь.",
+    "Вы завтра тоже встаёте рано? (мн. ч.)",
+    "Дети встают в семь и завтракают.",
+    "Доктор, вы рано просыпаетесь по утрам? (на «вы»)",
+    "Синьора Уокер, вы рано встаёте по утрам? (на «вы»)",
+    "Во сколько начинается урок английского?",
+    "Сегодня Марко обедает в час с Сарой.",
+    "Бар открывается в семь.",
+    "Обычно мы ужинаем в восемь.",
+    "Сара возвращается домой в полночь.",
+    "Джулия и Том обедают в полдень.",
+    "Урок начинается в половине второго.",
+    "Я работаю с восьми до двух.",
+    "Магазин открыт с девяти до семи.",
+    "Школа открыта с понедельника по пятницу.",
+    "У Эммы занятия с понедельника по четверг.",
+    "Джулия работает с понедельника по пятницу.",
+    "Мы возвращаемся около часа.",
+    "Утром я завтракаю в баре.",
+    "Вечером Франко работает в кафе-мороженом.",
+    "Днём Ана занимается итальянским.",
+    "Джулия никогда не обедает в баре.",
+    "Том никогда не пьёт молоко.",
+    "Мы с Сарой никогда не сердимся.",
+    "По воскресеньям я никогда не просыпаюсь рано.",
+    "Марко часто ходит в спортзал: четыре раза в неделю.",
+    "Эмма всегда пьёт кофе после обеда.",
+    "Обычно я обедаю в час, но сегодня обедаю в два.",
+    "Время от времени Том ужинает в ресторане.",
+    "Иногда я работаю и по воскресеньям.",
+    "Сара редко ходит в театр: раз в год.",
+    "Я занимаюсь итальянским каждый день.",
+    "Пабло и Ана говорят по-итальянски каждый день.",
+    "Сначала я принимаю душ, потом одеваюсь.",
+    "Том завтракает каждый день.",
+    "Джулия ходит в спортзал каждую неделю.",
+    "Елена ходит в спортзал каждое утро.",
+    "Марко слушает музыку каждый вечер.",
+    "Пабло и Ана занимаются каждый день.",
+    "Том занимается итальянским каждый день во второй половине дня.",
+    "Сара плавает после работы.",
+    "Я делаю домашнее задание перед ужином.",
+    "Марко читает книгу после ужина.",
+    "Пабло принимает душ перед завтраком.",
+    "Ана читает после урока.",
+    "Марко возвращается в Милан раз в месяц.",
+    "Лаура плавает два раза в неделю.",
+    "Джулия ходит в спортзал три раза в неделю.",
+    "Эмма и Даниэль едят в ресторане два раза в месяц.",
+    "Я принимаю душ раз в день.",
+    "Я редко хожу на дискотеку.",
+    "Пабло редко готовит.",
+    "Марко слушает музыку каждый день, но редко ходит на концерты.",
+    "Сара работает в больнице и редко приходит домой рано.",
+    "Эмма редко говорит по-английски на уроке.",
+    "Джулия редко ездит в Неаполь: один или два раза в год.",
+    "Эмма и Даниэль гуляют перед ужином.",
+    "Сегодня вечером Карла ест пиццу после кино.",
+    "Сильвия играет в теннис два раза в месяц.",
+    "Лаура ездит на море раз в месяц.",
+    "Джулия одевается после душа.",
+    "Во время урока Том не говорит по-английски.",
+    "Сначала я встаю, потом завтракаю.",
+    "После ужина я смотрю телевизор.",
+    "После спортзала Джулия моется и возвращается домой.",
+    "Паола готовит в ресторане каждый вечер.",
+    "Сначала Пабло делает домашнее задание, потом идёт гулять с Томом.",
+    "Пабло обедает в час, потом немного спит.",
+    "Том и Джулия много разговаривают во время обеда.",
+    "Сильвия работает и в выходные.",
+    "Мы с Франко открываем кафе-мороженое в десять.",
+    "Карла, во сколько ты открываешь кабинет по утрам? (на «ты»)",
+    "По воскресеньям магазины открываются поздно."
    ],
    "roleplay": {
     "scenario": "Новый коллега хочет узнать, как проходит ваш обычный день. Скажите, где вы живёте и работаете или учитесь, во сколько начинаете, обедаете и возвращаетесь домой, а потом спросите, как проходит его день."
@@ -6980,7 +6980,7 @@ ITALIANO.addLanguage({
       "q": "Где живёт Том?",
       "options": [
        "В Риме",
-       "EN: In London",
+       "В Лондоне",
        "В Болонье"
       ]
      },
@@ -6988,201 +6988,201 @@ ITALIANO.addLanguage({
       "q": "Во сколько Том завтракает?",
       "options": [
        "В семь",
-       "EN: At six",
+       "В шесть",
        "В половине седьмого"
       ]
      },
      {
-      "q": "EN: Where does Tom work?",
+      "q": "Где работает Том?",
       "options": [
-       "EN: At a school",
-       "EN: In a café",
-       "EN: In an office"
+       "В школе",
+       "В кафе",
+       "В офисе"
       ]
      },
      {
-      "q": "EN: What time does Tom start work?",
+      "q": "Во сколько Том начинает работу?",
       "options": [
-       "EN: At nine",
-       "EN: At seven",
-       "EN: At half past six"
+       "В девять",
+       "В семь",
+       "В половине седьмого"
       ]
      },
      {
-      "q": "EN: Who does Tom have lunch with?",
+      "q": "С кем Том обедает?",
       "options": [
-       "EN: His friends",
-       "EN: His family",
-       "EN: Giulia"
+       "С друзьями",
+       "С семьёй",
+       "С Джулией"
       ]
      },
      {
-      "q": "EN: Where does Giulia work?",
+      "q": "Где работает Джулия?",
       "options": [
-       "EN: In a café",
-       "EN: In an office",
-       "EN: In a shop"
+       "В кафе",
+       "В офисе",
+       "В магазине"
       ]
      }
     ],
     "tf": [
-     "EN: Tom lives in Bologna.",
-     "EN: Tom has breakfast at seven.",
+     "Том живёт в Болонье.",
+     "Том завтракает в семь.",
      "Том работает в баре.",
-     "EN: Tom starts at the café at nine.",
-     "EN: Tom has lunch with Giulia.",
-     "EN: Giulia works in a café.",
+     "Том начинает работу в кафе в девять.",
+     "Том обедает с Джулией.",
+     "Джулия работает в кафе.",
      "Джулия начинает в девять.",
-     "EN: Tom goes back home at three."
+     "Том возвращается домой в три."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: When do you usually do it: in the morning or in the evening?",
+     "ask": "Когда вы обычно это делаете: утром или вечером?",
      "bins": [
-      "EN: la mattina",
-      "EN: la sera"
+      "la mattina",
+      "la sera"
      ]
     },
     {
-     "ask": "EN: Is the verb reflexive?",
+     "ask": "Это возвратный глагол?",
      "bins": [
-      "EN: reflexive verb",
-      "EN: not reflexive"
+      "возвратный глагол",
+      "не возвратный"
      ]
     },
     {
-     "en": "EN: Chiara wakes up at seven. First she takes a shower, then she has breakfast. She works at the hospital from nine to five and has lunch at noon. In the evening she goes back home at about six."
+     "en": "Кьяра просыпается в семь. Сначала она принимает душ, потом завтракает. Она работает в больнице с девяти до пяти, а обедает в полдень. Вечером она возвращается домой около шести."
     },
     {
-     "en": "EN: What time do you get up? (formal)"
+     "en": "В котором часу вы встаёте? (на «вы»)"
     },
     {
-     "en": "EN: What time do you wake up in the morning? (informal)"
+     "en": "В котором часу ты просыпаешься утром? (на «ты»)"
     },
     {
-     "en": "EN: Do you relax in the evening? (formal)"
+     "en": "Вы отдыхаете вечером? (на «вы»)"
     },
     {
-     "en": "EN: We get up at seven."
+     "en": "Мы встаём в семь."
     },
     {
-     "en": "EN: Do you (plural) get dressed in five minutes?"
+     "en": "Вы одеваетесь за пять минут? (мн. ч.)"
     },
     {
-     "en": "EN: I don't wake up early on Sundays."
+     "en": "По воскресеньям я не просыпаюсь рано."
     }
    ],
    "pratica": {
-    "setting": "EN: Emma phones the dentist's surgery to make an appointment.",
+    "setting": "Эмма звонит в стоматологический кабинет, чтобы записаться на приём.",
     "lines": [
-     "EN: Neri surgery, good morning.",
-     "EN: Good morning. I'd like an appointment, please.",
-     "EN: Of course. Tuesday at three?",
-     "EN: Tuesday at three doesn't suit me, I have class. Do you have anything later?",
-     "EN: Is Thursday at half past four all right?",
-     "EN: Yes, Thursday at half past four is fine.",
-     "EN: Can you give me your name and a telephone number?",
-     "EN: Emma Walker. My mobile is 333 555 0147.",
-     "EN: Thank you, Mrs Walker. See you on Thursday at half past four.",
-     "EN: Yes, Thursday at half past four. Goodbye!"
+     "Кабинет Нери, добрый день.",
+     "Добрый день. Я хотела бы записаться на приём, пожалуйста.",
+     "Конечно. Во вторник в три часа?",
+     "Во вторник в три мне не подходит, у меня занятие. У вас есть что-нибудь попозже?",
+     "В четверг в половине пятого вам подойдёт?",
+     "Да, в четверг в половине пятого хорошо.",
+     "Можете назвать мне ваше имя и номер телефона?",
+     "Эмма Уокер. Мой мобильный — 333 555 0147.",
+     "Спасибо, синьора Уокер. До встречи в четверг в половине пятого.",
+     "Да, в четверг в половине пятого. До свидания!"
     ],
     "phrases": [
      [
-      "EN: Asking for an appointment",
-      "EN: I'd like an appointment with the dentist."
+      "Попросить о записи на приём",
+      "Я хотел бы записаться на приём к стоматологу."
      ],
      [
-      "EN: Asking when there is a free time",
-      "EN: When is the dentist free?"
+      "Спросить, когда есть свободное время",
+      "Когда стоматолог свободен?"
      ],
      [
-      "EN: Saying a day and a time",
-      "EN: Does Thursday at ten suit you?"
+      "Назвать день и время",
+      "Вам подходит четверг в десять?"
      ],
      [
-      "EN: Saying a time does not suit",
-      "EN: I'm sorry, Tuesday doesn't suit me."
+      "Сказать, что время не подходит",
+      "Извините, вторник мне не подходит."
      ],
      [
-      "EN: Asking for later",
-      "EN: Is there anything later?"
+      "Попросить время попозже",
+      "Есть что-нибудь попозже?"
      ],
      [
-      "EN: Confirming day and time",
-      "EN: Fine, Wednesday at five."
+      "Подтвердить день и время",
+      "Хорошо, в среду в пять."
      ],
      [
-      "EN: Giving your name and number",
-      "EN: This is Emma Walker. I'll give you my mobile number."
+      "Назвать своё имя и номер",
+      "Говорит Эмма Уокер. Я дам вам номер своего мобильного."
      ],
      [
-      "EN: Thanking on the phone",
-      "EN: Great, thank you. Goodbye!"
+      "Поблагодарить по телефону",
+      "Отлично, спасибо. До свидания!"
      ]
     ],
     "tf": [
-     "EN: Emma has an appointment on Thursday.",
-     "EN: On Tuesday at three Emma has class.",
-     "EN: The surgery is called Studio Neri.",
-     "EN: Emma gives the secretary her mobile number.",
-     "EN: Emma's mobile is 333 555 0158.",
-     "EN: Tuesday at three suits Emma."
+     "У Эммы есть запись на четверг.",
+     "Во вторник в три у Эммы занятие.",
+     "Кабинет называется Studio Neri.",
+     "Эмма даёт секретарю номер своего мобильного.",
+     "Мобильный Эммы — 333 555 0158.",
+     "Вторник в три Эмме подходит."
     ]
    },
    "realia": [
     {
-     "en": "EN: Dental surgery\nDR NERI - DENTIST\nMonday to Friday\nMorning: 9:00 - 13:00\nAfternoon: 15:00 - 19:00\nSaturday and Sunday: closed\nTel. 051 555 0158",
+     "en": "Стоматологический кабинет\nДОКТОР НЕРИ - СТОМАТОЛОГ\nС понедельника по пятницу\nУтром: 9:00 - 13:00\nПосле обеда: 15:00 - 19:00\nСуббота и воскресенье: закрыто\nТел. 051 555 0158",
      "tf": [
-      "EN: The dentist's name is Neri.",
-      "EN: The surgery is open on Saturday.",
-      "EN: On Sundays the surgery is closed.",
-      "EN: In the morning the surgery closes at 12:00.",
-      "EN: The surgery is open from Monday to Friday.",
-      "EN: In the afternoon the surgery opens at 14:00.",
-      "EN: In the morning the surgery opens at 9:00.",
-      "EN: The surgery's telephone number is 051 555 0147."
+      "Стоматолога зовут Нери.",
+      "Кабинет открыт в субботу.",
+      "По воскресеньям кабинет закрыт.",
+      "Утром кабинет закрывается в 12:00.",
+      "Кабинет открыт с понедельника по пятницу.",
+      "После обеда кабинет открывается в 14:00.",
+      "Утром кабинет открывается в 9:00.",
+      "Телефон кабинета — 051 555 0147."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Dr Neri's dental surgery, via Dante 10. The surgery is open from Monday to Friday, from nine to one and from three to seven. On Saturday and Sunday it is closed. For an appointment: telephone 051 555 0158, in the morning, from nine to one. Thank you.",
+     "en": "Стоматологический кабинет доктора Нери, via Dante 10. Кабинет открыт с понедельника по пятницу, с девяти до часу и с трёх до семи. В субботу и воскресенье он закрыт. Для записи на приём звоните по телефону 051 555 0158 утром, с девяти до часу. Спасибо.",
      "tf": [
-      "EN: The surgery is in via Dante.",
-      "EN: The surgery is open on Mondays.",
-      "EN: In the morning the surgery opens at nine.",
-      "EN: On Sundays the surgery is open.",
-      "EN: On Saturdays the surgery is open in the morning.",
-      "EN: In the morning the surgery closes at noon.",
-      "EN: In the afternoon the surgery closes at eight.",
-      "EN: The surgery is open six days a week."
+      "Кабинет находится на via Dante.",
+      "По понедельникам кабинет открыт.",
+      "Утром кабинет открывается в девять.",
+      "По воскресеньям кабинет открыт.",
+      "По субботам кабинет открыт утром.",
+      "Утром кабинет закрывается в полдень.",
+      "После обеда кабинет закрывается в восемь.",
+      "Кабинет открыт шесть дней в неделю."
      ],
      "questions": [
       {
-       "q": "EN: On which days is the surgery open?",
+       "q": "В какие дни кабинет открыт?",
        "options": [
-        "EN: Every day",
-        "EN: Monday to Friday",
-        "EN: Monday to Saturday"
+        "Каждый день",
+        "С понедельника по пятницу",
+        "С понедельника по субботу"
        ]
       },
       {
-       "q": "EN: When is the surgery open in the afternoon?",
+       "q": "Когда кабинет открыт после обеда?",
        "options": [
-        "EN: From four to eight",
-        "EN: From three to seven",
-        "EN: From two to six"
+        "С четырёх до восьми",
+        "С трёх до семи",
+        "С двух до шести"
        ]
       },
       {
-       "q": "EN: When is the surgery closed?",
+       "q": "Когда кабинет закрыт?",
        "options": [
-        "EN: On Saturday and Sunday",
-        "EN: Only on Sunday",
-        "EN: On Monday"
+        "В субботу и воскресенье",
+        "Только в воскресенье",
+        "В понедельник"
        ]
       }
      ]
@@ -7192,7 +7192,7 @@ ITALIANO.addLanguage({
     "prompt": "Напишите короткое электронное письмо итальянскому другу и опишите свой обычный день. Скажите, где вы живёте, чем занимаетесь и в какое время."
    },
    "writing2": {
-    "prompt": "EN: Write a message to the dentist's surgery to move your appointment: say which appointment you have, why you cannot come, and ask for a new day and time (15-30 words)."
+    "prompt": "Напишите сообщение в стоматологический кабинет, чтобы перенести приём: скажите, на какое время вы записаны, почему не можете прийти, и попросите новый день и время (15-30 слов)."
    },
    "speaking": {
     "prompt": "Опишите свой обычный день.",
@@ -7205,13 +7205,13 @@ ITALIANO.addLanguage({
    }
   },
   "a1-10": {
-   "subtitle": "EN: Invitations, plans and good wishes",
+   "subtitle": "Приглашения, планы и поздравления",
    "goals": [
     "Приглашать кого-то и вежливо соглашаться или отказываться",
     "Говорить, что вы должны, можете и хотите сделать",
-    "EN: Fix a day and move a meeting",
-    "EN: Say why, with perché",
-    "EN: Give good wishes for a birthday or a festival"
+    "Назначить день и перенести встречу",
+    "Объяснять причину с помощью perché",
+    "Поздравить с днём рождения или праздником"
    ],
    "vocab": [
     [
@@ -7240,83 +7240,83 @@ ITALIANO.addLanguage({
     ],
     [
      "торт",
-     "EN: My mother always makes a cake for my birthday."
+     "Моя мама всегда печёт торт на мой день рождения."
     ],
     [
-     "EN: to receive",
-     "EN: At Christmas I receive a lot of presents."
+     "получать",
+     "На Рождество я получаю много подарков."
     ],
     [
-     "EN: to blow out the candles",
-     "EN: Giulia blows out the candles on the cake."
+     "задувать свечи",
+     "Джулия задувает свечи на торте."
     ],
     [
      "праздновать",
-     "EN: We're celebrating Sara's birthday at the restaurant."
+     "Мы отмечаем день рождения Сары в ресторане."
     ],
     [
-     "EN: to prepare",
-     "EN: On Saturday I'm preparing dinner for my friends."
+     "готовить",
+     "В субботу я готовлю ужин для друзей."
     ],
     [
      "приглашать",
-     "EN: I'm inviting my friends to dinner."
+     "Я приглашаю друзей на ужин."
     ],
     [
-     "EN: invitation",
-     "EN: Thanks for the invitation!"
+     "приглашение",
+     "Спасибо за приглашение!"
     ],
     [
      "месяц",
      "В году двенадцать месяцев."
     ],
     [
-     "EN: toast, a drink to someone",
-     "EN: Let's drink a toast to Giulia!"
+     "тост (выпить за кого-то)",
+     "Давайте выпьем за Джулию!"
     ],
     [
-     "EN: New Year's Day",
-     "EN: On New Year's Day I don't work."
+     "Новый год (1 января)",
+     "В Новый год я не работаю."
     ],
     [
-     "EN: Epiphany",
-     "EN: Epiphany is a traditional Italian holiday."
+     "Богоявление (Эпифания)",
+     "Эпифания — традиционный итальянский праздник."
     ],
     [
-     "EN: Easter",
-     "EN: At Easter we have lunch with our grandparents."
+     "Пасха",
+     "На Пасху мы обедаем с бабушками и дедушками."
     ],
     [
-     "EN: 15 August holiday",
-     "EN: At Ferragosto a lot of people go to the seaside."
+     "праздник 15 августа",
+     "На Феррагосто многие едут на море."
     ],
     [
-     "EN: Christmas",
-     "EN: Christmas is my favourite holiday."
+     "Рождество",
+     "Рождество — мой любимый праздник."
     ],
     [
      "поздравления, наилучшие пожелания",
-     "EN: Best wishes for your birthday!"
+     "Поздравляю тебя с днём рождения!"
     ],
     [
-     "EN: traditional",
-     "EN: At Christmas we eat a traditional dessert."
+     "традиционный",
+     "На Рождество мы едим традиционный десерт."
     ],
     [
-     "EN: Carnival",
-     "EN: Carnival is a cheerful festival."
+     "карнавал",
+     "Карнавал — весёлый праздник."
     ],
     [
-     "EN: tradition",
-     "EN: Having dinner together at Christmas is a family tradition."
+     "традиция",
+     "Ужинать вместе на Рождество — семейная традиция."
     ],
     [
-     "EN: happy birthday",
-     "EN: Happy birthday, Giulia!"
+     "с днём рождения",
+     "С днём рождения, Джулия!"
     ],
     [
-     "EN: cheers",
-     "EN: Cheers, and happy birthday!"
+     "за здоровье! (чин-чин)",
+     "Чин-чин, и с днём рождения!"
     ],
     [
      "быть должным (надо, нужно)",
@@ -7324,7 +7324,7 @@ ITALIANO.addLanguage({
     ],
     [
      "мочь",
-     "EN: Can I come with my sister?"
+     "Можно мне прийти с сестрой?"
     ],
     [
      "хотеть",
@@ -7360,30 +7360,30 @@ ITALIANO.addLanguage({
     ],
     [
      "следующий",
-     "EN: Next Saturday we're going to the seaside."
+     "В следующую субботу мы едем на море."
     ],
     [
-     "EN: plan",
-     "EN: What's the plan for this evening?"
+     "программа, план",
+     "Какие планы на этот вечер?"
     ],
     [
      "к сожалению",
-     "EN: Unfortunately I have to work on Saturday."
+     "К сожалению, в субботу мне надо работать."
     ],
     [
-     "EN: perfect",
-     "EN: Friday at six? Perfect!"
+     "идеальный, отлично",
+     "В пятницу в шесть? Отлично!"
     ]
    ],
    "fields": [
-    "EN: parties and invitations",
-    "EN: wishes, festivals and the calendar",
-    "EN: plans and replies"
+    "вечеринки и приглашения",
+    "поздравления, праздники и календарь",
+    "планы и ответы"
    ],
    "grammar": [
     {
      "h": "Dovere, potere, volere + инфинитив",
-     "body": "EN: **Dovere** (*to have to, must*), **potere** (*can, to be able to*) and **volere** (*to want*) are three irregular verbs. A second verb in the infinitive follows them directly, with no word in between: **Devo lavorare**, **Puoi venire**, **Vogliamo mangiare**.\n\n**Posso ...?** asks permission: **Posso pagare con la carta di credito?** **Vuoi ...?** invites: **Vuoi venire a cena?**\n\n**Non devo** often means *I don't have to*: **Domani non devo lavorare** (*I don't have to work tomorrow*). In a rule it means *must not*: **Non devi parlare durante l'esame** (*you must not talk during the exam*). The situation tells you which.\n\n**Volere** can also take a noun: **Voglio un gelato**. But to order, say **vorrei** (*I would like*): it is softer and more polite than **voglio**: **Vorrei un cappuccino, per favore.**",
+     "body": "**Dovere** (*быть должным, быть обязанным*), **potere** (*мочь, уметь*) и **volere** (*хотеть*) — три неправильных глагола. После них сразу, без каких-либо слов между ними, стоит второй глагол в инфинитиве: **Devo lavorare**, **Puoi venire**, **Vogliamo mangiare**.\n\n**Posso ...?** — просьба о разрешении: **Posso pagare con la carta di credito?** **Vuoi ...?** — приглашение: **Vuoi venire a cena?**\n\n**Non devo** часто значит *мне не нужно*: **Domani non devo lavorare** (*Завтра мне не нужно работать*). В правилах оно значит *нельзя*: **Non devi parlare durante l'esame** (*Во время экзамена нельзя разговаривать*). Какой смысл имеется в виду, подсказывает ситуация.\n\n**Volere** может употребляться и с существительным: **Voglio un gelato**. Но чтобы сделать заказ, говорят **vorrei** (*я хотел бы*): это мягче и вежливее, чем **voglio**: **Vorrei un cappuccino, per favore.**",
      "table": [
       [
        "io",
@@ -7423,15 +7423,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Do you want to come to Giulia's party?",
-      "EN: I can't go out this evening: I have to study.",
-      "EN: We can go to the cinema tomorrow.",
-      "EN: Pablo and Ana want to celebrate Christmas in Italy."
+      "Ты хочешь прийти на вечеринку к Джулии?",
+      "Сегодня вечером я не могу выйти: мне надо учиться.",
+      "Мы можем пойти в кино завтра.",
+      "Пабло и Ана хотят отпраздновать Рождество в Италии."
      ]
     },
     {
-     "h": "EN: Venire and stare",
-     "body": "EN: **Venire** (*to come*) and **stare** (*to stay*) are two irregular verbs: learn their six forms by heart. The third column of the table, **sentire** (*to hear, to feel*), is a regular **-ire** verb like **dormire**: it is there for comparison, so you can see how far **vengo**, **vieni**, **vengono** are from the regular forms.\n\nWith a place, **venire** takes the same small words as **andare**: **a** with a city or an event (**Vengo a Bologna**, **Vieni alla festa?**), **in** with a country (**Vengo in Italia**). To say who you come with, use **con**: **Vengo con mia sorella**.\n\n**Stare** means *to stay*, to be in a place for a while: **Sto a casa**. It is also the verb of **Come stai?** - **Sto bene**, which you know from Unit 1.",
+     "h": "Venire и stare",
+     "body": "**Venire** (*приходить, приезжать*) и **stare** (*оставаться, находиться*) — два неправильных глагола: выучите их шесть форм наизусть. Третий столбец таблицы, **sentire** (*слышать, чувствовать*), — правильный глагол на **-ire**, как **dormire**: он дан для сравнения, чтобы вы видели, насколько **vengo**, **vieni**, **vengono** отличаются от правильных форм.\n\nС названием места **venire** употребляется с теми же короткими словами (предлогами), что и **andare**: **a** с городом или событием (**Vengo a Bologna**, **Vieni alla festa?**), **in** со страной (**Vengo in Italia**). Чтобы сказать, с кем вы приходите, используйте **con**: **Vengo con mia sorella**.\n\n**Stare** значит *оставаться*, то есть находиться где-то некоторое время: **Sto a casa**. Это также глагол в выражении **Come stai?** — **Sto bene**, которое вы знаете из урока 1.",
      "table": [
       [
        "io",
@@ -7471,52 +7471,52 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Saturday? Yes, I'd love to come!",
-      "EN: Who's coming to the party?",
-      "EN: On Sunday we're staying at home with the children.",
-      "EN: Are you (plural) coming to the cinema with us this evening?"
+      "В субботу? Да, с удовольствием приду!",
+      "Кто придёт на вечеринку?",
+      "В воскресенье мы остаёмся дома с детьми.",
+      "Вы придёте сегодня вечером с нами в кино? (мн. ч.)"
      ]
     },
     {
-     "h": "EN: When and why: sabato or il sabato, fra due giorni, perché",
-     "body": "EN: A day without the article means one particular day, usually the next one: **Sabato faccio una festa** (*this Saturday*). With the article it means every week: **Il sabato gioco a calcio** (*on Saturdays*). All the days are masculine except **la domenica**.\n\nOther time words work the same way, with the present tense: **stasera** (*this evening*), **domani** (*tomorrow*), **dopodomani** (*the day after tomorrow*), and **fra** + a time: **fra due giorni** (*in two days*). The present with one of these words says what is going to happen.\n\n**Perché?** asks *why?*, and the answer starts with the same word, **perché** (*because*): **Perché stai a casa? - Perché devo lavorare.**\n\nThe date of an event is **il** + number + month: **il quindici giugno**. Unit 17 has the rules.",
+     "h": "Когда и почему: sabato или il sabato, fra due giorni, perché",
+     "body": "День недели без артикля означает один конкретный день, обычно ближайший: **Sabato faccio una festa** (*в эту субботу*). С артиклем — что это повторяется каждую неделю: **Il sabato gioco a calcio** (*по субботам*). Все дни недели мужского рода, кроме **la domenica**.\n\nДругие слова со значением времени работают так же, с настоящим временем: **stasera** (*сегодня вечером*), **domani** (*завтра*), **dopodomani** (*послезавтра*) и **fra** + срок: **fra due giorni** (*через два дня*). Настоящее время с одним из этих слов говорит о том, что произойдёт.\n\n**Perché?** значит *почему?*, а ответ начинается с того же слова, **perché** (*потому что*): **Perché stai a casa? - Perché devo lavorare.**\n\nДата события — это **il** + число + месяц: **il quindici giugno**. Правила даны в уроке 17.",
      "table": [
       [
        "sabato",
-       "EN: on Saturday (this one)",
+       "в субботу (в эту)",
        "Sabato faccio una festa."
       ],
       [
        "il sabato",
-       "EN: on Saturdays",
+       "по субботам",
        "Il sabato gioco a calcio."
       ],
       [
        "stasera",
-       "EN: this evening",
+       "сегодня вечером",
        "Stasera sto a casa."
       ],
       [
        "domani",
-       "EN: tomorrow",
+       "завтра",
        "Domani devo lavorare."
       ],
       [
        "fra due giorni",
-       "EN: in two days",
+       "через два дня",
        "La festa è fra due giorni."
       ],
       [
        "Perché? - Perché ...",
-       "EN: Why? - Because ...",
+       "Почему? — Потому что ...",
        "Perché non vieni? - Perché devo studiare."
       ]
      ],
      "examples": [
-      "EN: This Saturday I'm going to the seaside, but on Saturdays I usually work.",
-      "EN: Tomorrow evening we're going out with Marco.",
-      "EN: Christmas is in three days.",
-      "EN: Why are you staying at home this evening? - Because I'm not well."
+      "В эту субботу я еду на море, но по субботам я обычно работаю.",
+      "Завтра вечером мы идём гулять с Марко.",
+      "Рождество через три дня.",
+      "Почему ты сегодня вечером остаёшься дома? — Потому что мне нехорошо."
      ]
     }
    ],
@@ -7529,36 +7529,36 @@ ITALIANO.addLanguage({
     "Мне нужно заниматься, но завтра я свободен.",
     "Хочешь погулять вместе?",
     "В субботу я занята, мне очень жаль.",
-    "EN: Merry Christmas and Happy New Year!",
-    "EN: Do you have a plan for the weekend?",
-    "EN: Thanks for the invitation, I'd love to come!",
-    "EN: Unfortunately I can't go out on Friday evening.",
-    "EN: What are you doing the day after tomorrow?",
-    "EN: What time does the party start?",
-    "EN: Shall I bring the wine or the dessert?",
-    "EN: Why don't you come to the seaside with us?",
-    "EN: I can come, but a bit late.",
-    "EN: Let's drink a toast! Cheers!",
-    "EN: Tomorrow I'm going out with my sister.",
-    "EN: Shall we meet on Friday at six?",
-    "EN: A toast to Giulia: cheers!",
-    "EN: I can't on Friday. Shall we make it Saturday?",
-    "EN: Do I have to bring a present to the party?",
-    "EN: Happy Easter to you and your family!",
-    "EN: I'm working tomorrow: I can't stay out late.",
-    "EN: Thanks, you too!",
-    "EN: Shall we go out this evening after the lesson?",
-    "EN: With love, your friend Giulia.",
-    "EN: Best wishes for a merry Christmas!"
+    "С Рождеством и с Новым годом!",
+    "У тебя есть план на выходные?",
+    "Спасибо за приглашение, с удовольствием приду!",
+    "К сожалению, в пятницу вечером я не могу выйти.",
+    "Что ты делаешь послезавтра?",
+    "Во сколько начинается вечеринка?",
+    "Принести вино или десерт?",
+    "Почему бы тебе не поехать с нами на море?",
+    "Я могу прийти, но немного поздно.",
+    "Давайте выпьем! Чин-чин!",
+    "Завтра я иду гулять с сестрой.",
+    "Увидимся в пятницу в шесть?",
+    "Тост за Джулию: за здоровье!",
+    "В пятницу не могу. Давай в субботу?",
+    "Мне нужно принести подарок на праздник?",
+    "Счастливой Пасхи тебе и твоей семье!",
+    "Завтра я работаю: не могу гулять допоздна.",
+    "Спасибо, и тебе!",
+    "Сходим куда-нибудь сегодня вечером после урока?",
+    "С любовью, твоя подруга Джулия.",
+    "Поздравляю с Рождеством, всего самого доброго!"
    ],
    "dialogue": {
-    "setting": "EN: Giulia meets Tom at the school.",
+    "setting": "Джулия встречает Тома в школе.",
     "lines": [
      "Привет, Том! Ты свободен в субботу вечером?",
-     "EN: Yes, I'm free. Why?",
-     "EN: Saturday the fifteenth of June is my birthday and I'm having a party!",
+     "Да, я свободен. А что?",
+     "В субботу, пятнадцатого июня, мой день рождения, и я устраиваю праздник!",
      "Как здорово! Приду с удовольствием. А где будет вечеринка?",
-     "EN: At my place, in the garden.",
+     "У меня дома, в саду.",
      "Во сколько мне прийти?",
      "Можешь прийти в восемь. Хочешь привести друга?",
      "Да, спасибо! А можно я ещё принесу бутылку вина?",
@@ -7569,342 +7569,342 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "EN: When is Giulia's birthday?",
+      "q": "Когда день рождения у Джулии?",
       "options": [
-       "EN: 14 June",
-       "EN: 15 July",
-       "EN: 15 June"
+       "14 июня",
+       "15 июля",
+       "15 июня"
       ]
      },
      {
-      "q": "EN: Where is the party?",
+      "q": "Где будет праздник?",
       "options": [
-       "EN: In a restaurant",
-       "EN: In Giulia's garden",
-       "EN: At Tom's apartment"
+       "В ресторане",
+       "В саду у Джулии",
+       "В квартире Тома"
       ]
      },
      {
-      "q": "EN: What does Tom want to do for the party?",
+      "q": "Что Том хочет сделать для праздника?",
       "options": [
-       "EN: Make a dessert",
-       "EN: Buy a present",
-       "EN: Cook dinner"
+       "Приготовить десерт",
+       "Купить подарок",
+       "Приготовить ужин"
       ]
      },
      {
-      "q": "EN: What time can Tom come to the party?",
+      "q": "Во сколько Том может прийти на праздник?",
       "options": [
-       "EN: At seven",
-       "EN: At eight",
-       "EN: At nine"
+       "В семь",
+       "В восемь",
+       "В девять"
       ]
      },
      {
-      "q": "EN: Who does Giulia say Tom can bring to the party?",
+      "q": "Кого, по словам Джулии, Том может привести на праздник?",
       "options": [
-       "EN: Marco",
-       "EN: A friend",
-       "EN: His sister"
+       "Марко",
+       "Друга",
+       "Свою сестру"
       ]
      },
      {
-      "q": "EN: What does Tom ask if he can bring?",
+      "q": "Что Том спрашивает, можно ли принести?",
       "options": [
-       "EN: A present",
-       "EN: His sister",
-       "EN: A bottle of wine"
+       "Подарок",
+       "Свою сестру",
+       "Бутылку вина"
       ]
      }
     ]
    },
    "drills": [
-    "EN: Tomorrow I have to go to the office at eight.",
-    "EN: Tom, you have to finish your homework before dinner. (informal)",
-    "EN: The doctor has to work on Sundays too.",
-    "EN: We don't have to work tomorrow: it's Christmas.",
-    "EN: Mum, can I go out with Marco this evening?",
-    "EN: Sara, can you bring the dessert to the party? (informal)",
-    "EN: Pablo can't come to the seaside on Sunday.",
-    "EN: Mrs Rossi, can you come at ten? (formal)",
-    "EN: On Saturday we can celebrate Laura's birthday at the restaurant.",
-    "EN: Guys, can you (plural) come to the party at eight?",
-    "EN: I want to buy a present for my father.",
-    "EN: Emma, do you want to go for a walk with me? (informal)",
-    "EN: Mr Bianchi, do you want to drink a coffee? (formal)",
-    "EN: My brother wants to study in Italy.",
-    "EN: What do you (plural) want to eat this evening?",
-    "EN: Marco and Giulia want to go to the theatre on Saturday.",
-    "EN: Tomorrow I'm coming to Bologna with my mother.",
-    "EN: Ana, are you coming to Giulia's party too? (informal)",
-    "EN: Are you coming to Italy at Christmas? (informal)",
-    "EN: Who's coming to the seaside on Sunday?",
-    "EN: Madam, are you coming to the party on Saturday? (formal)",
-    "EN: We're coming to your place at eight.",
-    "EN: Are you (plural) coming to the concert this evening?",
-    "EN: My parents are coming to Rome at Easter.",
-    "EN: On Sunday I'm staying at home with my cat.",
-    "EN: Hi Pablo, how are you? (informal)",
-    "EN: Grandpa is well, thanks.",
-    "EN: At Ferragosto we stay at the seaside with our friends.",
-    "EN: Guys, how are you (plural)?",
-    "EN: Pablo and Ana are staying in Italy for a year.",
-    "EN: This Saturday I'm going to the cinema with Emma.",
-    "EN: This Saturday there's Giulia's party: are you coming? (informal)",
-    "EN: On Tuesdays Giulia plays tennis.",
-    "EN: On Mondays I go to the gym.",
-    "EN: On Sundays I usually have dinner with my family.",
-    "EN: This evening I'm staying at home: tomorrow I have an exam.",
-    "EN: Shall we have dinner together at the restaurant this evening? - Yes, at eight!",
-    "EN: Today I'm busy, but tomorrow I'm free.",
-    "EN: Tomorrow is Giulia's birthday: I'm buying a present today.",
-    "EN: Sara's birthday is in three days.",
-    "EN: The concert is in a week.",
-    "EN: I'm going back home in two hours.",
-    "EN: Next Friday we're going to the theatre.",
-    "EN: Why are you learning Italian? - Because I want to study in Italy.",
-    "EN: I'm not coming to the seaside, because I'm not well.",
-    "EN: Ana wants an ice cream.",
-    "EN: The children want the cake!",
-    "EN: This evening we want a pizza.",
-    "EN: Guys, do you (plural) want a coffee?",
-    "EN: Giulia wants a dessert for the party.",
-    "EN: Tom, do you want wine or beer? (informal)",
-    "EN: This Saturday I'm going to the cinema with Sara: do you want to come? (informal)",
-    "EN: Pablo, are you free this Saturday evening? (informal)",
-    "EN: Emma, are you coming to the seaside with Tom and me this Sunday?",
-    "EN: Sara always goes to the gym on Sundays.",
-    "EN: Guys, do you (plural) have to study for the exam tomorrow?",
-    "EN: Pablo and Ana have to go to the university tomorrow morning.",
-    "EN: Tom and Marco, what time do you (plural) have to go back home?"
+    "Завтра мне нужно идти в офис к восьми.",
+    "Том, ты должен закончить домашнее задание до ужина. (на «ты»)",
+    "Врач должен работать и по воскресеньям.",
+    "Нам не нужно работать завтра: Рождество.",
+    "Мама, можно мне сегодня вечером пойти погулять с Марко?",
+    "Сара, ты можешь принести десерт на праздник? (на «ты»)",
+    "Пабло не может приехать на море в воскресенье.",
+    "Синьора Росси, вы можете прийти в десять? (на «вы»)",
+    "В субботу мы можем отпраздновать день рождения Лауры в ресторане.",
+    "Ребята, вы (мн. ч.) можете прийти на праздник в восемь?",
+    "Я хочу купить подарок отцу.",
+    "Эмма, ты хочешь прогуляться со мной? (на «ты»)",
+    "Синьор Бьянки, вы хотите выпить кофе? (на «вы»)",
+    "Мой брат хочет учиться в Италии.",
+    "Что вы (мн. ч.) хотите съесть сегодня вечером?",
+    "Марко и Джулия хотят пойти в театр в субботу.",
+    "Завтра я приезжаю в Болонью с мамой.",
+    "Ана, ты тоже придёшь на праздник к Джулии? (на «ты»)",
+    "Ты приедешь в Италию на Рождество? (на «ты»)",
+    "Кто поедет на море в воскресенье?",
+    "Синьора, вы придёте на праздник в субботу? (на «вы»)",
+    "Мы придём к тебе домой в восемь.",
+    "Вы (мн. ч.) придёте на концерт сегодня вечером?",
+    "Мои родители приезжают в Рим на Пасху.",
+    "В воскресенье я остаюсь дома со своим котом.",
+    "Привет, Пабло, как ты? (на «ты»)",
+    "Дедушка в порядке, спасибо.",
+    "На Феррагосто мы остаёмся на море с друзьями.",
+    "Ребята, как вы (мн. ч.)?",
+    "Пабло и Ана остаются в Италии на год.",
+    "В эту субботу я иду в кино с Эммой.",
+    "В эту субботу праздник у Джулии: ты придёшь? (на «ты»)",
+    "По вторникам Джулия играет в теннис.",
+    "По понедельникам я хожу в спортзал.",
+    "По воскресеньям я обычно ужинаю с семьёй.",
+    "Сегодня вечером я остаюсь дома: завтра у меня экзамен.",
+    "Поужинаем вместе в ресторане сегодня вечером? — Да, в восемь!",
+    "Сегодня я занят, но завтра я свободен.",
+    "Завтра день рождения Джулии: сегодня я покупаю подарок.",
+    "День рождения Сары через три дня.",
+    "Концерт через неделю.",
+    "Я вернусь домой через два часа.",
+    "В следующую пятницу мы идём в театр.",
+    "Почему ты учишь итальянский? — Потому что я хочу учиться в Италии.",
+    "Я не приду на море, потому что плохо себя чувствую.",
+    "Ана хочет мороженое.",
+    "Дети хотят торт!",
+    "Сегодня вечером мы хотим пиццу.",
+    "Ребята, вы (мн. ч.) хотите кофе?",
+    "Джулия хочет десерт к празднику.",
+    "Том, ты хочешь вина или пива? (на «ты»)",
+    "В эту субботу я иду в кино с Сарой: хочешь пойти? (на «ты»)",
+    "Пабло, ты свободен в эту субботу вечером? (на «ты»)",
+    "Эмма, ты поедешь в это воскресенье на море со мной и Томом?",
+    "Сара всегда ходит в спортзал по воскресеньям.",
+    "Ребята, вам (мн. ч.) завтра нужно учиться к экзамену?",
+    "Пабло и Ана должны завтра утром идти в университет.",
+    "Том и Марко, во сколько вам (мн. ч.) нужно вернуться домой?"
    ],
    "roleplay": {
     "scenario": "Итальянский друг приглашает вас на ужин. В тот день, который он предлагает сначала, вы не можете: объясните почему, предложите другой день и договоритесь о времени."
    },
    "culture": "Пятнадцатое августа — это Ferragosto, разгар итальянских летних отпусков: в городах закрываются многие магазины, офисы и рестораны, а полстраны отдыхает на море. Когда вас приглашают на ужин, принято приносить вино или десерт.",
    "reading": {
-    "en": "EN: Hi Emma!\n\nSaturday the fifteenth of June is my birthday and I want to have a party at my place, in the garden. Do you want to come? You can bring your sister too.\n\nThe party starts at eight. You don't have to bring a present, but you can bring a dessert or a bottle of wine. Tom and Marco are coming too.\n\nOn Sunday I want to go to the seaside with Tom. Are you free? We can go together.\n\nSee you soon,\nGiulia",
+    "en": "Привет, Эмма!\n\nВ субботу, пятнадцатого июня, у меня день рождения, и я хочу устроить праздник у себя дома, в саду. Хочешь прийти? Можешь взять с собой и сестру.\n\nПраздник начинается в восемь. Подарок приносить не обязательно, но можешь принести десерт или бутылку вина. Том и Марко тоже придут.\n\nВ воскресенье я хочу поехать на море с Томом. Ты свободна? Можем поехать вместе.\n\nДо скорой встречи,\nДжулия",
     "questions": [
      {
-      "q": "EN: Why is Giulia writing to Emma?",
+      "q": "Зачем Джулия пишет Эмме?",
       "options": [
-       "EN: To move a meeting",
-       "EN: To invite her to a party",
-       "EN: To ask for a present"
+       "Чтобы перенести встречу",
+       "Чтобы пригласить её на праздник",
+       "Чтобы попросить подарок"
       ]
      },
      {
-      "q": "EN: When is Giulia's birthday?",
+      "q": "Когда у Джулии день рождения?",
       "options": [
-       "EN: On Saturday the fifteenth of June",
-       "EN: On Saturday the fifth of June",
-       "EN: On Sunday the fifteenth of June"
+       "В субботу, пятнадцатого июня",
+       "В субботу, пятого июня",
+       "В воскресенье, пятнадцатого июня"
       ]
      },
      {
-      "q": "EN: Where exactly is the party?",
+      "q": "Где именно будет праздник?",
       "options": [
-       "EN: In the garden at Giulia's place",
-       "EN: In a restaurant",
-       "EN: At the seaside"
+       "В саду у Джулии",
+       "В ресторане",
+       "На море"
       ]
      },
      {
-      "q": "EN: Who can Emma bring to the party?",
+      "q": "Кого Эмма может взять с собой на праздник?",
       "options": [
-       "EN: Her brother",
-       "EN: Her mother",
-       "EN: Her sister"
+       "Брата",
+       "Маму",
+       "Сестру"
       ]
      },
      {
-      "q": "EN: What time does the party start?",
+      "q": "Во сколько начинается праздник?",
       "options": [
-       "EN: At nine",
-       "EN: At seven",
-       "EN: At eight"
+       "В девять",
+       "В семь",
+       "В восемь"
       ]
      },
      {
-      "q": "EN: What can Emma bring?",
+      "q": "Что Эмма может принести?",
       "options": [
-       "EN: Some bread",
-       "EN: Coffee",
-       "EN: A dessert or a bottle of wine"
+       "Хлеб",
+       "Кофе",
+       "Десерт или бутылку вина"
       ]
      }
     ],
     "tf": [
-     "EN: Giulia's birthday is on Saturday the fifteenth of June.",
-     "EN: The party is at the restaurant.",
-     "EN: The party is in the garden.",
-     "EN: The party starts at nine.",
-     "EN: Emma can bring her sister too.",
-     "EN: Emma has to bring a present.",
-     "EN: Emma can bring a dessert or a bottle of wine.",
-     "EN: Tom and Marco aren't coming to the party."
+     "День рождения Джулии в субботу, пятнадцатого июня.",
+     "Праздник проходит в ресторане.",
+     "Праздник проходит в саду.",
+     "Праздник начинается в девять.",
+     "Эмма может взять с собой и сестру.",
+     "Эмма должна принести подарок.",
+     "Эмма может принести десерт или бутылку вина.",
+     "Том и Марко не придут на праздник."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Does the speaker accept or refuse the invitation?",
+     "ask": "Принимает ли говорящий приглашение или отказывается?",
      "bins": [
-      "EN: accepting",
-      "EN: refusing"
+      "принимает",
+      "отказывается"
      ]
     },
     {
-     "ask": "EN: Is it about every week or about one particular day?",
+     "ask": "Речь о каждой неделе или об одном конкретном дне?",
      "bins": [
-      "EN: every week",
-      "EN: one particular day"
+      "каждую неделю",
+      "один конкретный день"
      ]
     },
     {
-     "en": "EN: Hi Carla! Are you free on Friday evening? I'm having a party for my birthday. Do you want to come? The party starts at nine. You can bring a friend too! See you soon, Laura"
+     "en": "Привет, Карла! Ты свободна в пятницу вечером? Я устраиваю праздник по случаю дня рождения. Хочешь прийти? Праздник начинается в девять. Можешь взять с собой и друга! До скорой встречи, Лаура"
     },
     {
-     "en": "EN: Can you come at ten? (formal)"
+     "en": "Вы можете прийти в десять? (на «вы»)"
     },
     {
-     "en": "EN: Do you want a coffee? (formal)"
+     "en": "Хотите кофе? (на «вы»)"
     },
     {
-     "en": "EN: How are you? (informal)"
+     "en": "Как дела? (на «ты»)"
     },
     {
-     "en": "EN: Are you coming to the party on Saturday? (informal)"
+     "en": "Ты придёшь на праздник в субботу? (на «ты»)"
     },
     {
-     "en": "EN: Are you (plural) coming to the seaside with us?"
+     "en": "Вы (мн. ч.) поедете с нами на море?"
     },
     {
-     "en": "EN: Tomorrow I don't have to work."
+     "en": "Завтра мне не нужно работать."
     }
    ],
    "pratica": {
-    "setting": "EN: Emma has not listened to Marco's voicemail, so in the evening he calls her again. They were going to meet on Thursday to practise English and Italian, and now they move the meeting to Friday.",
+    "setting": "Эмма не прослушала голосовое сообщение Марко, поэтому вечером он звонит ей снова. Они собирались встретиться в четверг, чтобы попрактиковать английский и итальянский, а теперь переносят встречу на пятницу.",
     "lines": [
-     "EN: Hi Emma, it's Marco. I'm calling about Thursday's meeting.",
-     "EN: Hi, Marco! What's up?",
-     "EN: I can't on Thursday, because I have to study for an exam. Can we make it Friday at five?",
-     "EN: I can't on Friday at five, because I have to go and pick up my sister. Are you free at ten in the morning?",
-     "EN: Yes, I'm free at ten. Shall we meet at the Bar Roma, OK?",
-     "EN: Perfect, at the Bar Roma at ten. And are you coming to Giulia's party on Saturday?",
-     "EN: Of course, I'm coming! Are you coming with your sister?",
-     "EN: Yes, we're coming together. See you on Friday, Marco!",
-     "EN: See you on Friday, bye!"
+     "Привет, Эмма, это Марко. Я звоню насчёт встречи в четверг.",
+     "Привет, Марко! Что случилось?",
+     "В четверг я не могу, потому что мне нужно готовиться к экзамену. Может, перенесём на пятницу, на пять часов?",
+     "В пятницу в пять я не могу, потому что мне нужно забрать сестру. Ты свободен в десять утра?",
+     "Да, в десять я свободен. Встретимся в баре «Рома», хорошо?",
+     "Отлично, в баре «Рома» в десять. А ты придёшь на праздник к Джулии в субботу?",
+     "Конечно, приду! Ты придёшь с сестрой?",
+     "Да, мы придём вместе. До встречи в пятницу, Марко!",
+     "До встречи в пятницу, пока!"
     ],
     "phrases": [
      [
-      "EN: Saying you cannot make it",
-      "EN: I can't come on Thursday."
+      "Сказать, что не можешь прийти",
+      "В четверг я не могу прийти."
      ],
      [
-      "EN: Giving a reason",
-      "EN: I can't, because I have an exam."
+      "Назвать причину",
+      "Не могу, потому что у меня экзамен."
      ],
      [
-      "EN: Proposing another day",
-      "EN: Can we make it Friday instead?"
+      "Предложить другой день",
+      "Может, лучше в пятницу?"
      ],
      [
-      "EN: Asking if someone is free",
-      "EN: Are you free on Friday morning?"
+      "Спросить, свободен ли человек",
+      "У тебя есть время в пятницу утром?"
      ],
      [
-      "EN: Accepting",
-      "EN: OK, that's fine for me."
+      "Согласиться",
+      "Хорошо, мне подходит."
      ],
      [
-      "EN: Refusing with regret",
-      "EN: I'm sorry, I'm busy on Friday afternoon."
+      "Отказ с сожалением",
+      "Мне жаль, в пятницу после обеда я занят."
      ],
      [
-      "EN: Fixing the hour and the place",
-      "EN: Let's meet at ten at the café."
+      "Назначение времени и места",
+      "Давайте встретимся в десять в баре."
      ],
      [
-      "EN: Saying see you on a day",
-      "EN: Bye, see you on Friday!"
+      "Как сказать «до встречи» в определённый день",
+      "Пока, до пятницы!"
      ]
     ],
     "tf": [
-     "EN: Marco is calling about Thursday's meeting.",
-     "EN: Emma calls Marco.",
-     "EN: On Thursday Marco has to study for an exam.",
-     "EN: Emma is free on Friday at five.",
-     "EN: On Friday at five Emma has to go and pick up her sister.",
-     "EN: The meeting is on Friday at ten in the evening.",
-     "EN: The meeting is at the Bar Roma.",
-     "EN: Giulia's party is on Sunday."
+     "Марко звонит насчёт встречи в четверг.",
+     "Эмма звонит Марко.",
+     "В четверг Марко должен готовиться к экзамену.",
+     "В пятницу в пять Эмма свободна.",
+     "В пятницу в пять Эмма должна забрать сестру.",
+     "Встреча в пятницу в десять вечера.",
+     "Встреча в баре «Рома».",
+     "Вечеринка Джулии в воскресенье."
     ]
    },
    "realia": [
     {
-     "en": "EN: Birthday party\nWhen: Saturday 15 June, at 8 in the evening\nWhere: Via Saragozza 31, Bologna\nTo bring: A dessert or a bottle of wine\nTelephone: 339 555 0173, I'm waiting for your reply!",
+     "en": "Вечеринка по случаю дня рождения\nКогда: суббота, 15 июня, в 8 вечера\nГде: Via Saragozza 31, Болонья\nЧто принести: десерт или бутылку вина\nТелефон: 339 555 0173, жду вашего ответа!",
      "tf": [
-      "EN: It's a birthday party.",
-      "EN: It's a party for Christmas.",
-      "EN: The party is on Saturday.",
-      "EN: The party is on Sunday.",
-      "EN: The party is on 15 June.",
-      "EN: The party starts at 8 in the morning.",
-      "EN: The party is in Bologna.",
-      "EN: The party is in Rome."
+      "Это вечеринка по случаю дня рождения.",
+      "Это вечеринка на Рождество.",
+      "Вечеринка в субботу.",
+      "Вечеринка в воскресенье.",
+      "Вечеринка 15 июня.",
+      "Вечеринка начинается в 8 утра.",
+      "Вечеринка в Болонье.",
+      "Вечеринка в Риме."
      ]
     },
     {
-     "en": "EN: Happy birthday!\nTo: Giulia\nWishes: Best wishes on your 29th birthday!\nFor you: A cheerful party and a happy year!\nSignatures: Emma, Tom, Pablo and Ana",
+     "en": "С днём рождения!\nКому: Джулии\nПожелания: наилучшие пожелания к твоим 29 годам!\nТебе: весёлой вечеринки и счастливого года!\nПодписи: Эмма, Том, Пабло и Ана",
      "tf": [
-      "EN: They are happy birthday wishes.",
-      "EN: They are Christmas wishes.",
-      "EN: The wishes are for Giulia.",
-      "EN: The wishes are for Emma.",
-      "EN: Giulia is 29.",
-      "EN: Giulia is 19.",
-      "EN: For Giulia: a cheerful party and a happy year.",
-      "EN: Marco's signature is there."
+      "Это поздравления с днём рождения.",
+      "Это рождественские поздравления.",
+      "Поздравления адресованы Джулии.",
+      "Поздравления адресованы Эмме.",
+      "Джулии 29 лет.",
+      "Джулии 19 лет.",
+      "Для Джулии: весёлая вечеринка и счастливый год.",
+      "Там есть подпись Марко."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Hi Emma, it's Marco. I'm sorry, I can't come on Thursday, because I have an exam at the university and I have to study. Can we make it Friday at five, like Thursday? Can you call this evening? Thanks, bye!",
+     "en": "Привет, Эмма, это Марко. Мне жаль, в четверг я не могу прийти, потому что у меня экзамен в университете и мне нужно заниматься. Можем перенести на пятницу в пять, как в четверг? Ты можешь позвонить сегодня вечером? Спасибо, пока!",
      "tf": [
-      "EN: Marco can't come on Thursday.",
-      "EN: Marco can come on Thursday.",
-      "EN: Marco has an exam at the university.",
-      "EN: Marco has to study.",
-      "EN: Marco wants to make it Friday at four.",
-      "EN: Marco asks Emma to call this evening.",
-      "EN: Marco asks Emma to call tomorrow."
+      "Марко не может прийти в четверг.",
+      "Марко может прийти в четверг.",
+      "У Марко экзамен в университете.",
+      "Марко нужно заниматься.",
+      "Марко хочет перенести на пятницу в четыре.",
+      "Марко просит Эмму позвонить сегодня вечером.",
+      "Марко просит Эмму позвонить завтра."
      ],
      "questions": [
       {
-       "q": "EN: Which day can't Marco come?",
+       "q": "В какой день Марко не может прийти?",
        "options": [
-        "EN: Saturday",
-        "EN: Thursday",
-        "EN: Friday"
+        "суббота",
+        "четверг",
+        "пятница"
        ]
       },
       {
-       "q": "EN: Why can't Marco come?",
+       "q": "Почему Марко не может прийти?",
        "options": [
-        "EN: He has to work",
-        "EN: He is going to the seaside",
-        "EN: He has an exam at the university"
+        "Ему нужно работать",
+        "Он едет на море",
+        "У него экзамен в университете"
        ]
       },
       {
-       "q": "EN: Which day does Marco suggest instead?",
+       "q": "Какой день Марко предлагает вместо этого?",
        "options": [
-        "EN: Sunday",
-        "EN: Wednesday",
-        "EN: Friday"
+        "воскресенье",
+        "среда",
+        "пятница"
        ]
       }
      ]
@@ -7914,7 +7914,7 @@ ITALIANO.addLanguage({
     "prompt": "Итальянский друг пригласил вас на вечеринку в субботу, но вы не можете пойти. Напишите короткий ответ: поблагодарите, объясните, почему не можете прийти, и предложите сделать что-нибудь вместе в другой день."
    },
    "writing2": {
-    "prompt": "EN: Write an invitation to a party or a dinner: say what the occasion is, the day and the time, the place, and one thing the guest can bring (15-30 words)."
+    "prompt": "Напишите приглашение на вечеринку или ужин: скажите, по какому поводу, укажите день и время, место и одну вещь, которую гость может принести (15–30 слов)."
    },
    "speaking": {
     "prompt": "Расскажите о своём дне рождения и о своих планах.",
@@ -7922,18 +7922,18 @@ ITALIANO.addLanguage({
      "Дата вашего дня рождения",
      "Как вы хотите его отметить",
      "Что вы должны и что можете сделать в эти выходные",
-     "EN: What you want to do next weekend"
+     "Что вы хотите сделать в следующие выходные"
     ]
    }
   },
   "a1-11": {
-   "subtitle": "EN: Places in town: what there is and where",
+   "subtitle": "Места в городе: что есть и где находится",
    "goals": [
-    "EN: Name the places in a town",
-    "EN: Say what there is and is not in an area",
-    "EN: Say where a place is in relation to another",
-    "EN: Say whether there are many or few of something",
-    "EN: Ask for information at a tourist office"
+    "Называть места в городе",
+    "Говорить, что есть и чего нет в районе",
+    "Говорить, где находится одно место относительно другого",
+    "Говорить, что чего-то много или мало",
+    "Узнавать информацию в туристическом бюро"
    ],
    "vocab": [
     [
@@ -7977,48 +7977,48 @@ ITALIANO.addLanguage({
      "Автобус в центр — здесь."
     ],
     [
-     "EN: stadium",
-     "EN: The stadium is big and modern."
+     "стадион",
+     "Стадион большой и современный."
     ],
     [
      "церковь",
-     "EN: There is an old church in the square."
+     "На площади есть старая церковь."
     ],
     [
-     "EN: car park",
-     "EN: The car park is behind the supermarket."
+     "парковка",
+     "Парковка находится за супермаркетом."
     ],
     [
-     "EN: building, palace",
-     "EN: My office is in a modern building."
+     "здание, дворец",
+     "Мой офис находится в современном здании."
     ],
     [
-     "EN: skyscraper",
-     "EN: There are many skyscrapers in Milan."
+     "небоскрёб",
+     "В Милане много небоскрёбов."
     ],
     [
      "мост",
-     "EN: The bridge is old, but it's beautiful."
+     "Мост старый, но красивый."
     ],
     [
      "район, квартал",
-     "EN: I live in an old neighbourhood."
+     "Я живу в старом районе."
     ],
     [
-     "EN: old town",
-     "EN: Bologna's old town is very beautiful."
+     "исторический центр",
+     "Исторический центр Болоньи очень красивый."
     ],
     [
-     "EN: park",
-     "EN: On Sundays I go for a walk in the park."
+     "парк",
+     "По воскресеньям я гуляю в парке."
     ],
     [
-     "EN: library",
-     "EN: I study in the library in the afternoon."
+     "библиотека",
+     "Днём я занимаюсь в библиотеке."
     ],
     [
-     "EN: town hall",
-     "EN: The town hall is in the square, opposite the church."
+     "мэрия",
+     "Мэрия находится на площади, напротив церкви."
     ],
     [
      "близкий, близко",
@@ -8033,40 +8033,40 @@ ITALIANO.addLanguage({
      "Я возвращаюсь домой пешком."
     ],
     [
-     "EN: new",
-     "EN: The supermarket is new and very big."
+     "новый",
+     "Супермаркет новый и очень большой."
     ],
     [
-     "EN: old",
-     "EN: My grandfather lives in an old house."
+     "старый",
+     "Мой дедушка живёт в старом доме."
     ],
     [
-     "EN: ugly",
-     "EN: The skyscraper is tall and ugly."
+     "некрасивый / безобразный",
+     "Небоскрёб высокий и некрасивый."
     ],
     [
-     "EN: area",
-     "EN: There are two pharmacies in the area."
+     "район",
+     "В районе есть две аптеки."
     ],
     [
-     "EN: old, ancient",
-     "EN: The bridge is very old."
+     "древний, старинный",
+     "Мост очень старинный."
     ],
     [
      "современный",
-     "EN: The station is new and modern."
+     "Вокзал новый и современный."
     ],
     [
      "дорожное движение, пробки",
-     "EN: There is always traffic in the centre."
+     "В центре всегда пробки."
     ],
     [
-     "EN: quiet, peaceful",
-     "EN: In the evening the park is quiet."
+     "спокойный, тихий",
+     "Вечером в парке тихо."
     ],
     [
      "живой, подвижный",
-     "EN: The neighbourhood is lively: there are many cafés."
+     "Район оживлённый: там много баров."
     ],
     [
      "справа, направо",
@@ -8078,11 +8078,11 @@ ITALIANO.addLanguage({
     ],
     [
      "рядом с",
-     "EN: The pharmacy is next to the supermarket."
+     "Аптека рядом с супермаркетом."
     ],
     [
      "перед",
-     "EN: I'm waiting for Chiara in front of the cinema."
+     "Я жду Кьяру перед кинотеатром."
     ],
     [
      "за, позади",
@@ -8090,38 +8090,38 @@ ITALIANO.addLanguage({
     ],
     [
      "между",
-     "EN: The bank is between the café and the pharmacy."
+     "Банк находится между баром и аптекой."
     ],
     [
-     "EN: opposite",
-     "EN: The stop is opposite the hospital."
+     "напротив",
+     "Остановка напротив больницы."
     ],
     [
-     "EN: inside",
-     "EN: There isn't a café inside the museum."
+     "внутри",
+     "Внутри музея нет бара."
     ],
     [
-     "EN: there",
-     "EN: The gym is there, on the right."
+     "там",
+     "Спортзал вон там, справа."
     ],
     [
-     "EN: outside",
-     "EN: The dog is waiting outside."
+     "снаружи / на улице",
+     "Собака ждёт снаружи."
     ],
     [
-     "EN: in the middle of",
-     "EN: In the middle of the square there's a small café."
+     "посреди / в середине",
+     "Посреди площади есть небольшой бар."
     ]
    ],
    "fields": [
-    "EN: places",
-    "EN: describing a place",
-    "EN: position"
+    "места",
+    "описание места",
+    "положение"
    ],
    "grammar": [
     {
-     "h": "EN: There is, there are: c'è, ci sono; molti, pochi",
-     "body": "EN: Use **c'è** + a singular noun for *there is* and **ci sono** + a plural noun for *there are*. For a question, just change your intonation: **C'è una banca?** For the negative, put **non** in front: **non c'è**, **non ci sono**.\n\nDo not confuse **c'è** with **è**. **C'è** says that something exists somewhere; **è** says where a known thing is: **C'è un parco?** - **Sì, è lì, a destra.**\n\nTo say *many* or *few*, put **molti** or **pochi** before the noun. They agree with it: **molti negozi**, **molte chiese**, **pochi bar**, **poche farmacie**. Unit 14 has the whole family.",
+     "h": "Есть, имеется: c'è, ci sono; molti, pochi",
+     "body": "Используйте **c'è** + существительное в единственном числе в значении *есть, имеется* и **ci sono** + существительное во множественном числе в значении *есть, имеются*. Для вопроса достаточно изменить интонацию: **C'è una banca?** Для отрицания поставьте **non** перед глаголом: **non c'è**, **non ci sono**.\n\nНе путайте **c'è** и **è**. **C'è** сообщает, что что-то где-то существует; **è** говорит, где находится известный предмет: **C'è un parco?** - **Sì, è lì, a destra.**\n\nЧтобы сказать *много* или *мало*, поставьте **molti** или **pochi** перед существительным. Они согласуются с ним: **molti negozi**, **molte chiese**, **pochi bar**, **poche farmacie**. Все эти слова — в уроке 14.",
      "table": [
       [
        "c'è",
@@ -8145,25 +8145,25 @@ ITALIANO.addLanguage({
       ],
       [
        "ci sono molti / molte",
-       "EN: there are many",
+       "есть много",
        "Ci sono molti negozi."
       ],
       [
        "ci sono pochi / poche",
-       "EN: there are few",
+       "мало",
        "Ci sono poche farmacie."
       ]
      ],
      "examples": [
-      "EN: Excuse me, is there a pharmacy in the area?",
-      "EN: In the centre there are many shops and two museums.",
-      "EN: There isn't a car park here.",
-      "EN: Is there a supermarket? Yes, it's next to the bank."
+      "Извините, в районе есть аптека?",
+      "В центре много магазинов и два музея.",
+      "Здесь нет парковки.",
+      "Есть супермаркет? Да, он рядом с банком."
      ]
     },
     {
-     "h": "EN: A + article: al, allo, all', alla, ai, agli, alle; and in centro, in banca",
-     "body": "EN: **A** joins the article that follows it: **a + il** becomes **al**, **a + la** becomes **alla**, and so on. You already say **alle otto**, **all'una** and **al cinema**.\n\nWith everyday places there is no rule you can work out. Many take **in** without an article: **in centro**, **in piazza**, **in banca**, **in farmacia**, **in ufficio**, **in albergo**. A few take **a** alone: **a casa**, **a scuola**. Others take **a** + article: **al supermercato**, **al bar**, **alla stazione**. Learn each place together with its little word.\n\nWhen the place is named or described, the article comes back: **in banca**, but **alla banca di piazza della Pace**; **in albergo**, but **all'albergo Verdi**.",
+     "h": "A + артикль: al, allo, all', alla, ai, agli, alle; и in centro, in banca",
+     "body": "Предлог **a** сливается со следующим за ним артиклем: **a + il** даёт **al**, **a + la** даёт **alla** и так далее. Вы уже говорите **alle otto**, **all'una** и **al cinema**.\n\nДля обычных мест общего правила нет. С многими употребляется **in** без артикля: **in centro**, **in piazza**, **in banca**, **in farmacia**, **in ufficio**, **in albergo**. С некоторыми — один **a**: **a casa**, **a scuola**. С другими — **a** + артикль: **al supermercato**, **al bar**, **alla stazione**. Учите каждое место вместе с его предлогом.\n\nКогда место названо или описано, артикль возвращается: **in banca**, но **alla banca di piazza della Pace**; **in albergo**, но **all'albergo Verdi**.",
      "table": [
       [
        "a + il",
@@ -8202,126 +8202,126 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: On Saturdays I go to the supermarket.",
-      "EN: Tomorrow I'm going to the pharmacy.",
-      "EN: Paola is at home, but Luigi is at the office.",
-      "EN: On Sundays Chiara goes to the concerts in the square."
+      "По субботам я хожу в супермаркет.",
+      "Завтра я иду в аптеку.",
+      "Паола дома, а Луиджи в офисе.",
+      "По воскресеньям Кьяра ходит на концерты на площади."
      ]
     },
     {
-     "h": "EN: Where things are: davanti a, dietro, accanto a, di fronte a, vicino a, lontano da, tra",
-     "body": "EN: Some position words are followed directly by the noun: **dietro la banca**, **dentro il museo** (*inside the museum*). Others need **a**, which joins the article: **accanto al bar**, **davanti alla stazione**, **di fronte al museo**, **vicino alla piazza**.\n\n**Lontano** takes **da**: **lontano da qui**, **lontano da via Roma**. **Tra** goes with two places joined by **e**: **tra la banca e il bar**.\n\n**Vicino** and **lontano** are also adjectives. After **è** they can agree with the noun: **La stazione è vicina.** **La mia casa è lontana da qui.** They can also stay as they are: **La farmacia è vicino alla piazza.** Both are correct.\n\n**A destra** and **a sinistra** say on which side: **La farmacia è a sinistra.** **Qui** means *here* and **lì** means *there*.",
+     "h": "Где что находится: davanti a, dietro, accanto a, di fronte a, vicino a, lontano da, tra",
+     "body": "После некоторых слов, обозначающих положение, существительное идёт сразу: **dietro la banca**, **dentro il museo** (*внутри музея*). Другим нужен **a**, который сливается с артиклем: **accanto al bar**, **davanti alla stazione**, **di fronte al museo**, **vicino alla piazza**.\n\n**Lontano** требует **da**: **lontano da qui**, **lontano da via Roma**. **Tra** используется с двумя местами, соединёнными союзом **e**: **tra la banca e il bar**.\n\n**Vicino** и **lontano** — это ещё и прилагательные. После **è** они могут согласоваться с существительным: **La stazione è vicina.** **La mia casa è lontana da qui.** А могут и оставаться неизменными: **La farmacia è vicino alla piazza.** Оба варианта правильны.\n\n**A destra** и **a sinistra** показывают сторону: **La farmacia è a sinistra.** **Qui** значит *здесь*, а **lì** — *там*.",
      "table": [
       [
        "davanti a",
-       "EN: in front of",
+       "перед",
        "davanti alla stazione"
       ],
       [
        "dietro",
-       "EN: behind",
+       "за / позади",
        "dietro la banca"
       ],
       [
        "accanto a",
-       "EN: next to",
+       "рядом с",
        "accanto al bar"
       ],
       [
        "di fronte a",
-       "EN: opposite",
+       "напротив",
        "di fronte al museo"
       ],
       [
        "vicino a",
-       "EN: near",
+       "около / близко от",
        "vicino alla piazza"
       ],
       [
        "lontano da",
-       "EN: far from",
+       "далеко от",
        "lontano da qui"
       ],
       [
        "tra",
-       "EN: between",
+       "между",
        "tra la banca e il bar"
       ],
       [
        "a destra, a sinistra",
-       "EN: on the right, on the left",
+       "справа, слева",
        "La fermata è a destra."
       ]
      ],
      "examples": [
-      "EN: Elena's shop is next to the pharmacy.",
-      "EN: The café is opposite the town hall.",
-      "EN: The car park is between the church and the park.",
-      "EN: The gym is near my house, but the office is far from here."
+      "Магазин Елены рядом с аптекой.",
+      "Бар напротив мэрии.",
+      "Парковка находится между церковью и парком.",
+      "Спортзал рядом с моим домом, а офис далеко отсюда."
      ]
     }
    ],
    "phrases": [
-    "EN: I live in a very quiet neighbourhood.",
-    "EN: Is there a cash machine near here?",
-    "EN: There are many restaurants in the centre.",
-    "EN: There are few shops here.",
-    "EN: The stop is in front of the church.",
-    "EN: The pharmacy closes at half past seven.",
-    "EN: Excuse me, is the old town far?",
-    "EN: No, it's close: five minutes on foot.",
-    "EN: I go to the gym every day.",
-    "EN: My neighbourhood is nice and lively.",
-    "EN: In the evening there's no traffic.",
-    "EN: The park is big and very beautiful.",
-    "EN: Do you live near the station?",
-    "EN: My house is far from here.",
-    "EN: The restaurant is between the bank and the cinema.",
-    "EN: There's a café inside the station.",
-    "EN: Shall we meet in front of the museum?",
-    "EN: Shall we go to the park on foot?",
-    "EN: The building opposite is very old.",
-    "EN: The shop opens on Sundays too.",
-    "EN: After the lesson I go home.",
-    "EN: Shall we go on foot? It's close.",
-    "EN: For the museum you have to go right.",
-    "EN: After the bank you have to go left.",
-    "EN: Shall we go into the centre this evening?"
+    "Я живу в очень тихом районе.",
+    "Здесь поблизости есть банкомат?",
+    "В центре много ресторанов.",
+    "Здесь мало магазинов.",
+    "Остановка перед церковью.",
+    "Аптека закрывается в половине восьмого.",
+    "Извините, исторический центр далеко?",
+    "Нет, это близко: пять минут пешком.",
+    "Я хожу в спортзал каждый день.",
+    "Мой район красивый и оживлённый.",
+    "Вечером нет пробок.",
+    "Парк большой и очень красивый.",
+    "Ты живёшь рядом с вокзалом?",
+    "Мой дом далеко отсюда.",
+    "Ресторан находится между банком и кинотеатром.",
+    "Внутри вокзала есть бар.",
+    "Встретимся перед музеем?",
+    "Пойдём в парк пешком?",
+    "Здание напротив очень старинное.",
+    "Магазин открыт и по воскресеньям.",
+    "После урока я иду домой.",
+    "Пойдём пешком? Это близко.",
+    "Чтобы попасть в музей, вам нужно идти направо.",
+    "После банка тебе нужно идти налево.",
+    "Пойдём сегодня вечером в центр?"
    ],
    "dialogue": {
-    "setting": "EN: On Saturday 8 June, a week before her party, Giulia shows Tom via Saragozza, the street where she lives: Tom is looking for a new place to live.",
+    "setting": "В субботу, 8 июня, за неделю до своей вечеринки, Джулия показывает Тому via Saragozza, улицу, на которой она живёт: Том ищет новое жильё.",
     "lines": [
-     "EN: Tom, are you looking for a place to live? Here's my area: via Saragozza.",
-     "EN: It's quiet! Is there a park here?",
-     "EN: Yes, there's a big park, near my house.",
-     "EN: And are there any shops?",
-     "EN: Few, but there's a supermarket: it's there, next to the bank.",
-     "EN: And where's the bus stop?",
-     "EN: In the square, near the pharmacy. To go to the school I take the 25.",
-     "EN: And the Palestra Energia is near here, right?",
-     "EN: It's in via Mazzini, on the right: I go to the gym on foot.",
-     "EN: And where's your house?",
-     "EN: Here it is, it's number 31. The Bar Sole is opposite: it's very good and there are always lots of people.",
-     "EN: How lovely! I really like the area."
+     "Том, ты ищешь жильё? Вот мой район: via Saragozza.",
+     "Здесь тихо! Тут есть парк?",
+     "Да, есть большой парк, рядом с моим домом.",
+     "А магазины есть?",
+     "Мало, но есть супермаркет: он вон там, рядом с банком.",
+     "А где остановка?",
+     "На площади, рядом с аптекой. В школу я езжу на 25-м.",
+     "А Palestra Energia ведь где-то рядом, да?",
+     "Она на via Mazzini, справа: в спортзал я хожу пешком.",
+     "А где твой дом?",
+     "Вот, это дом номер 31. Напротив — Bar Sole: он очень хороший, и там всегда много народу.",
+     "Как здорово! Район мне очень нравится."
     ],
     "questions": [
      {
-      "en": "EN: What is Giulia's area like?"
+      "en": "Какой район у Джулии?"
      },
      {
-      "en": "EN: Where is the park?"
+      "en": "Где находится парк?"
      },
      {
-      "en": "EN: Are there many shops?"
+      "en": "Много ли там магазинов?"
      },
      {
-      "en": "EN: Where is the supermarket?"
+      "en": "Где находится супермаркет?"
      },
      {
-      "en": "EN: Where is the bus stop?"
+      "en": "Где остановка?"
      },
      {
-      "en": "EN: Which bus does Giulia take to the school?"
+      "en": "Каким автобусом Джулия ездит в школу?"
      }
     ]
    },
@@ -8331,205 +8331,205 @@ ITALIANO.addLanguage({
     "Здесь поблизости нет аптеки.",
     "Извините, на площади есть кафе?",
     "В Болонье есть музеи?",
-    "EN: There are no restaurants here: let's go to the centre.",
-    "EN: Near the station there's a modern hotel.",
-    "EN: In Milan there are many modern buildings.",
-    "EN: In Rome there are many old churches.",
-    "EN: There are few shops in via Dante.",
-    "EN: In the evening there are few people in the square.",
-    "EN: Excuse me, where's the bank? - It's there, on the right.",
-    "EN: The library is in via Mazzini.",
-    "EN: Where's the car park? - It's behind the church.",
-    "EN: Where's the town hall? - It's in the square, next to the bank.",
-    "EN: There are no skyscrapers here: the buildings are old.",
-    "EN: On Saturdays Marco goes to the stadium.",
-    "EN: On Sunday I'm going to the museum with my sister.",
-    "EN: Shall we meet at the station at eight?",
-    "EN: I study at the University of Bologna.",
-    "EN: I give the biscuits to the children.",
-    "EN: The teacher gives the homework to the students.",
-    "EN: The library opens at nine.",
-    "EN: The shop closes at half past seven.",
-    "EN: Shall we meet in the square at six?",
+    "Здесь нет ресторанов: пойдём в центр.",
+    "Возле вокзала есть современная гостиница.",
+    "В Милане много современных зданий.",
+    "В Риме много старинных церквей.",
+    "На via Dante мало магазинов.",
+    "Вечером на площади мало людей.",
+    "Извините, где банк? — Он вон там, справа.",
+    "Библиотека находится на via Mazzini.",
+    "Где парковка? — Она за церковью.",
+    "Где мэрия? — Она на площади, рядом с банком.",
+    "Здесь нет небоскрёбов: здания старинные.",
+    "По субботам Марко ходит на стадион.",
+    "В воскресенье я иду в музей с сестрой.",
+    "Встретимся на вокзале в восемь?",
+    "Я учусь в Болонском университете.",
+    "Я даю печенье детям.",
+    "Преподаватель даёт студентам домашнее задание.",
+    "Библиотека открывается в девять.",
+    "Магазин закрывается в половине восьмого.",
+    "Встретимся на площади в шесть?",
     "Сегодня вечером мы ужинаем в центре.",
-    "EN: My father works in a bank.",
-    "EN: I go back home at seven.",
-    "EN: I buy bread at the supermarket.",
-    "EN: Shall we go to the café? I'll have a coffee.",
-    "EN: My sister is waiting at the stop.",
-    "EN: The stop is in front of the bank.",
-    "EN: The car park is behind the museum.",
-    "EN: The pharmacy is next to the station.",
-    "EN: The café is opposite the museum.",
-    "EN: The stadium is far from here.",
-    "EN: The café is between the pharmacy and the bank.",
-    "EN: The church is near the park.",
-    "EN: Excuse me, is the station on the right? - No, it's on the left.",
-    "EN: I'm waiting for Laura in front of the church.",
-    "EN: The pharmacy is next to the restaurant.",
-    "EN: The hospital is far from here: I take the bus.",
-    "EN: I live opposite the school.",
-    "EN: The town hall is between the church and the museum.",
-    "EN: The station is near the square.",
-    "EN: The cinema is on the right, the theatre is on the left.",
-    "EN: I'm here, in front of the station. Where are you? (informal)",
-    "EN: Excuse me, is there a supermarket near here?",
-    "EN: Here's my house: I live here.",
-    "EN: Excuse me, is the car park far? - Yes, from here it's thirty minutes on foot.",
-    "EN: We're at the park. Are you (informal) coming here too?",
-    "EN: I live in Bologna, but my brother lives in Naples: there's the sea there.",
-    "EN: The café isn't here: it's there, behind the church.",
-    "EN: Are you (informal) at the cinema? I'm here in the square: I'll come there right away.",
-    "EN: In the afternoon I go to the library and I study there with Marco."
+    "Мой отец работает в банке.",
+    "Я возвращаюсь домой в семь.",
+    "Я покупаю хлеб в супермаркете.",
+    "Пойдём в бар? Я выпью кофе.",
+    "Моя сестра ждёт на остановке.",
+    "Остановка находится перед банком.",
+    "Парковка находится позади музея.",
+    "Аптека находится рядом с вокзалом.",
+    "Бар находится напротив музея.",
+    "Стадион далеко отсюда.",
+    "Бар находится между аптекой и банком.",
+    "Церковь находится близко от парка.",
+    "Извините, вокзал справа? — Нет, он слева.",
+    "Я жду Лауру перед церковью.",
+    "Аптека находится рядом с рестораном.",
+    "Больница далеко отсюда: я еду на автобусе.",
+    "Я живу напротив школы.",
+    "Мэрия находится между церковью и музеем.",
+    "Вокзал находится близко от площади.",
+    "Кинотеатр справа, театр слева.",
+    "Я здесь, перед вокзалом. Где ты? (на «ты»)",
+    "Извините, здесь поблизости есть супермаркет?",
+    "Вот мой дом: я живу здесь.",
+    "Извините, парковка далеко? — Да, отсюда тридцать минут пешком.",
+    "Мы в парке. Ты тоже придёшь сюда? (на «ты»)",
+    "Я живу в Болонье, а мой брат живёт в Неаполе: там есть море.",
+    "Бара здесь нет: он там, за церковью.",
+    "Ты в кинотеатре? (на «ты») Я здесь, на площади: сейчас приду туда.",
+    "После обеда я иду в библиотеку и занимаюсь там с Марко."
    ],
    "roleplay": {
-    "scenario": "EN: A new neighbour has just moved in next door. They ask you what there is in the area and where it is. Answer, and recommend one place you like."
+    "scenario": "По соседству с вами только что поселился новый сосед. Он спрашивает, что есть в районе и где это находится. Ответьте и порекомендуйте одно место, которое вам нравится."
    },
-   "culture": "EN: In an Italian neighbourhood, look for a big T on a sign outside a small shop: it marks the tabaccheria. It sells far more than tobacco: bus tickets, stamps, top-ups for your phone and many small everyday things. With the bar and the newsstand, it is one of the places where a neighbourhood meets: people stop on their way to work, buy a ticket and say a few words to the owner.",
+   "culture": "В итальянском районе ищите на вывеске у небольшого магазина большую букву T: так обозначена tabaccheria. Там продают гораздо больше, чем табак: билеты на автобус, марки, пополнение телефона и множество мелочей на каждый день. Вместе с баром и газетным киоском это одно из мест, где встречается весь район: люди заходят по дороге на работу, покупают билет и перекидываются парой слов с хозяином.",
    "reading": {
-    "en": "EN: Good morning, Mrs Smith!\n\nThe Hotel Verdi is in the centre, in Via Roma. The station is close: ten minutes on foot. It's behind the bank.\n\nNear here there are two restaurants and there is a very good café. In Piazza Garibaldi there is a pharmacy. The supermarket is far, but there is the bus: the stop is in the square, on the right.\n\nThe museum is close, in Via Dante.\n\nSee you tomorrow!\nStefano, Hotel Verdi",
+    "en": "Доброе утро, синьора Смит!\n\nHotel Verdi находится в центре, на Via Roma. Вокзал рядом: десять минут пешком. Он позади банка.\n\nПоблизости два ресторана и очень хорошее кафе. На Piazza Garibaldi есть аптека. Супермаркет далеко, но есть автобус: остановка на площади, справа.\n\nМузей рядом, на Via Dante.\n\nДо завтра!\nСтефано, Hotel Verdi",
     "questions": [
      {
-      "en": "EN: Who writes the message?"
+      "en": "Кто пишет сообщение?"
      },
      {
-      "en": "EN: Where is the Hotel Verdi?"
+      "en": "Где находится Hotel Verdi?"
      },
      {
-      "en": "EN: Is the station far?"
+      "en": "Вокзал далеко?"
      },
      {
-      "en": "EN: Where is the station?"
+      "en": "Где находится вокзал?"
      },
      {
-      "en": "EN: How many restaurants are there near the hotel?"
+      "en": "Сколько ресторанов рядом с гостиницей?"
      },
      {
-      "en": "EN: What is the café like?"
+      "en": "Какое там кафе?"
      }
     ],
     "tf": [
-     "EN: The Hotel Verdi is in via Roma.",
+     "Hotel Verdi находится на via Roma.",
      "Вокзал далеко.",
-     "EN: Near the hotel there are two restaurants.",
-     "EN: The station is in front of the bank.",
-     "EN: The pharmacy is in piazza Garibaldi.",
-     "EN: Near the hotel there are three cafés.",
-     "EN: The museum is in via Dante.",
-     "EN: The supermarket is close."
+     "Рядом с отелем два ресторана.",
+     "Вокзал находится перед банком.",
+     "Аптека находится на piazza Garibaldi.",
+     "Рядом с отелем три кафе.",
+     "Музей находится на via Dante.",
+     "Супермаркет близко."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: c'è or ci sono?",
+     "ask": "c'è или ci sono?",
      "bins": [
-      "EN: c'è",
-      "EN: ci sono"
+      "c'è",
+      "ci sono"
      ]
     },
     {
-     "en": "EN: I live in a quiet neighbourhood. Here there's a big park and there are two cafés. There isn't a pharmacy, but there's a supermarket: it's next to the bank. In the evening I go to the park on foot."
+     "en": "Я живу в тихом районе. Здесь есть большой парк и два бара. Аптеки нет, но есть супермаркет: он рядом с банком. Вечером я хожу в парк пешком."
     },
     {
-     "en": "EN: Do you live far from here? (informal)"
+     "en": "Ты живёшь далеко отсюда? (на «ты»)"
     },
     {
-     "en": "EN: Are you going to the centre on foot? (formal)"
+     "en": "Вы идёте в центр пешком? (на «вы»)"
     },
     {
-     "ask": "EN: a + the article: al, alla or allo?",
+     "ask": "a + артикль: al, alla или allo?",
      "bins": [
-      "EN: al",
-      "EN: alla",
-      "EN: allo"
+      "al",
+      "alla",
+      "allo"
      ]
     },
     {
-     "en": "EN: Do you live near the park? (informal)"
+     "en": "Ты живёшь рядом с парком? (на «ты»)"
     },
     {
-     "en": "EN: Do you work near the station? (formal)"
+     "en": "Вы работаете рядом с вокзалом? (на «вы»)"
     },
     {
-     "en": "EN: The churches are old."
+     "en": "Церкви старые."
     },
     {
-     "en": "EN: The building is modern."
+     "en": "Здание современное."
     }
    ],
    "pratica": {
-    "setting": "EN: Emma goes to the tourist office in piazza Maggiore to ask what there is for her sister to do in the centre.",
+    "setting": "Эмма идёт в туристическое бюро на piazza Maggiore, чтобы узнать, чем может заняться её сестра в центре.",
     "lines": [
-     "EN: Good morning. What is there of interest in the centre? It's for my sister.",
-     "EN: The old town is very beautiful: there are old buildings, many churches and the Museo civico.",
-     "EN: Where's the museum? Does it open on Mondays too?",
-     "EN: It's in via Dante, at number four. Not on Mondays: it opens from Tuesday to Sunday, at ten, and closes at six in the evening.",
-     "EN: How much is the ticket for one person?",
-     "EN: Eight euros, but students pay five euros.",
-     "EN: Do you also have a map? My sister is staying at the Hotel Verdi, in via Roma. Is the museum far from via Roma?",
-     "EN: Here's a map. No, the museum is close: fifteen minutes on foot.",
-     "EN: Perfect! Thank you, that's very kind of you.",
-     "EN: You're welcome, have a nice day."
+     "Доброе утро. Что интересного есть в центре? Это для моей сестры.",
+     "Исторический центр очень красивый: там старинные здания, много церквей и Museo civico.",
+     "Где находится музей? Он открыт и по понедельникам?",
+     "Он на via Dante, дом четыре. По понедельникам нет: он открыт со вторника по воскресенье, с десяти часов, и закрывается в шесть вечера.",
+     "Сколько стоит билет на одного человека?",
+     "Восемь евро, но студенты платят пять евро.",
+     "А карта у вас тоже есть? Моя сестра остановилась в Hotel Verdi на via Roma. Музей далеко от via Roma?",
+     "Вот карта. Нет, музей близко: пятнадцать минут пешком.",
+     "Отлично! Спасибо, вы очень любезны.",
+     "Пожалуйста, хорошего дня."
     ],
     "phrases": [
      [
-      "EN: Asking what there is to see",
-      "EN: What is there that's nice in the town?"
+      "Спросить, что можно посмотреть",
+      "Что красивого есть в городе?"
      ],
      [
-      "EN: Asking where something is",
-      "EN: Excuse me, where is the Museo civico?"
+      "Спросить, где что-то находится",
+      "Извините, где находится Museo civico?"
      ],
      [
-      "EN: Asking when a place is open",
-      "EN: Does the museum open on Sundays too?"
+      "Спросить, когда место открыто",
+      "Музей открыт и по воскресеньям?"
      ],
      [
-      "EN: Asking the price of a ticket",
-      "EN: How much is a ticket for the museum?"
+      "Спросить цену билета",
+      "Сколько стоит билет в музей?"
      ],
      [
-      "EN: Asking about a reduced ticket",
-      "EN: How much is it for students?"
+      "Спросить о льготном билете",
+      "Сколько это стоит для студентов?"
      ],
      [
-      "EN: Asking for a map",
-      "EN: Can you give me a map?"
+      "Попросить карту",
+      "Можете дать мне карту?"
      ],
      [
-      "EN: Asking whether it is far",
-      "EN: Is the museum far from here?"
+      "Спросить, далеко ли",
+      "Музей далеко отсюда?"
      ],
      [
-      "EN: Thanking for the information",
-      "EN: Thank you, you're very kind."
+      "Поблагодарить за информацию",
+      "Спасибо, вы очень любезны."
      ]
     ],
     "tf": [
-     "EN: Emma asks what there is of interest in the centre.",
-     "EN: The museum is in via Roma.",
-     "EN: The old town has many churches.",
-     "EN: On Mondays Emma and her sister can go to the museum.",
-     "EN: At seven in the evening the museum is closed.",
-     "EN: From via Roma to the museum it's thirty minutes on foot.",
-     "EN: The clerk gives Emma a map.",
-     "EN: Students pay 8 euros."
+     "Эмма спрашивает, что интересного есть в центре.",
+     "Музей находится на via Roma.",
+     "В историческом центре много церквей.",
+     "По понедельникам Эмма и её сестра могут пойти в музей.",
+     "В семь вечера музей закрыт.",
+     "От via Roma до музея тридцать минут пешком.",
+     "Сотрудница даёт Эмме карту.",
+     "Студенты платят 8 евро."
     ]
    },
    "realia": [
     {
-     "en": "EN: Museo civico\nAddress | via Dante 4\nTuesday to Sunday | 10:00-18:00\nMonday | closed\nPrice | 8 euros\nStudents and senior citizens | 5 euros\nChildren and teenagers | do not pay",
+     "en": "Museo civico\nАдрес | via Dante 4\nСо вторника по воскресенье | 10:00-18:00\nПонедельник | закрыто\nЦена | 8 евро\nСтуденты и пенсионеры | 5 евро\nДети и подростки | бесплатно",
      "tf": [
-      "EN: On Mondays the museum is closed.",
-      "EN: Senior citizens pay 5 euros.",
-      "EN: The museum opens on Sundays too.",
-      "EN: On Tuesdays the museum is closed.",
-      "EN: Teenagers pay 8 euros.",
-      "EN: A student pays 8 euros for the ticket.",
-      "EN: The museum opens at ten.",
-      "EN: Children pay 5 euros."
+      "По понедельникам музей закрыт.",
+      "Пенсионеры платят 5 евро.",
+      "Музей открыт и по воскресеньям.",
+      "По вторникам музей закрыт.",
+      "Подростки платят 8 евро.",
+      "Студент платит за билет 8 евро.",
+      "Музей открывается в десять.",
+      "Дети платят 5 евро."
      ]
     }
    ],
@@ -8537,7 +8537,7 @@ ITALIANO.addLanguage({
     "prompt": "К вам в гости едет друг. Напишите короткое сообщение и опишите район, где вы живёте: что есть поблизости и как найти автобусную остановку."
    },
    "writing2": {
-    "prompt": "EN: Write an e-mail to the tourist office: ask what there is to see in the town, when the Museo civico is open and how much it costs (15-30 words)."
+    "prompt": "Напишите письмо (e-mail) в туристическое бюро: спросите, что можно посмотреть в городе, когда открыт Museo civico и сколько стоит вход (15-30 слов)."
    },
    "speaking": {
     "prompt": "Опишите город, в котором вы живёте.",
@@ -8550,13 +8550,13 @@ ITALIANO.addLanguage({
    }
   },
   "a1-12": {
-   "subtitle": "EN: Asking the way and giving directions",
+   "subtitle": "Как спросить дорогу и объяснить, как пройти",
    "goals": [
-    "EN: Ask the way politely",
-    "EN: Give directions to a friend",
-    "EN: Follow directions on a map",
+    "Вежливо спрашивать дорогу",
+    "Объяснять дорогу другу",
+    "Следовать указаниям по карте",
     "Говорить кому-то, чего не надо делать",
-    "EN: Understand common street signs"
+    "Понимать распространённые уличные указатели"
    ],
    "vocab": [
     [
@@ -8564,188 +8564,188 @@ ITALIANO.addLanguage({
      "Вокзал? Всё время прямо!"
     ],
     [
-     "EN: to continue, go on",
-     "EN: Carry on as far as the square and then turn right."
+     "продолжать / идти дальше",
+     "Идите дальше до площади, а потом поверните направо."
     ],
     [
-     "EN: to turn",
-     "EN: At the second crossroads I turn left."
+     "поворачивать",
+     "На втором перекрёстке я поворачиваю налево."
     ],
     [
-     "EN: now",
-     "EN: I'm at the bus stop now."
+     "сейчас",
+     "Сейчас я на автобусной остановке."
     ],
     [
-     "EN: to cross",
-     "EN: We cross the road at the traffic lights."
+     "переходить / пересекать",
+     "Мы переходим улицу на светофоре."
     ],
     [
-     "EN: as far as, until",
-     "EN: Go straight on as far as the pharmacy."
+     "до",
+     "Иди прямо до аптеки."
     ],
     [
-     "EN: back, backwards",
-     "EN: The bank is closed: we're going back."
+     "назад",
+     "Банк закрыт: идём обратно."
     ],
     [
-     "EN: to follow",
-     "EN: Follow the teacher, guys!"
+     "следовать / идти за",
+     "Идите за преподавателем, ребята!"
     ],
     [
-     "EN: at the end of",
-     "EN: The café is at the end of the street, on the right."
+     "в конце (чего-либо)",
+     "Бар в конце улицы, справа."
     ],
     [
-     "EN: to go past",
-     "EN: Go past the church and turn left."
+     "миновать / пройти мимо",
+     "Пройди мимо церкви и поверни налево."
     ],
     [
-     "EN: to stop",
-     "EN: The bus stops in front of the station."
+     "останавливаться",
+     "Автобус останавливается перед вокзалом."
     ],
     [
-     "EN: direction",
-     "EN: Excuse me, is this the right direction for the centre?"
+     "направление",
+     "Извините, это правильное направление к центру?"
     ],
     [
-     "EN: towards",
-     "EN: We're going towards the park."
+     "к / в сторону",
+     "Мы идём к парку."
     ],
     [
      "улица, дорога",
      "Это дорога в центр?"
     ],
     [
-     "EN: crossroads",
-     "EN: There are traffic lights at the crossroads."
+     "перекрёсток",
+     "На перекрёстке есть светофор."
     ],
     [
-     "EN: traffic lights",
-     "EN: Wait at the traffic lights!"
+     "светофор",
+     "Жди у светофора!"
     ],
     [
-     "EN: tourist",
-     "EN: The tourist is looking for the station."
+     "турист",
+     "Турист ищет вокзал."
     ],
     [
-     "EN: corner",
-     "EN: The bank is on the corner, on the left."
+     "угол",
+     "Банк на углу, слева."
     ],
     [
-     "EN: zebra crossing",
-     "EN: Always cross at the zebra crossing."
+     "пешеходный переход («зебра»)",
+     "Всегда переходи улицу по пешеходному переходу."
     ],
     [
-     "EN: pavement",
-     "EN: The children are playing on the pavement."
+     "тротуар",
+     "Дети играют на тротуаре."
     ],
     [
-     "EN: roundabout",
-     "EN: At the roundabout take the second road."
+     "круговое движение (кольцо)",
+     "На круговом перекрёстке поверни на вторую улицу."
     ],
     [
-     "EN: closed",
-     "EN: The library is closed on Sundays."
+     "закрытый",
+     "По воскресеньям библиотека закрыта."
     ],
     [
-     "EN: open",
-     "EN: The supermarket is open until nine in the evening."
+     "открытый",
+     "Супермаркет открыт до девяти вечера."
     ],
     [
-     "EN: entrance",
-     "EN: The entrance to the museum is in the square."
+     "вход",
+     "Вход в музей находится на площади."
     ],
     [
-     "EN: free of charge",
-     "EN: The museum is free for children."
+     "бесплатно",
+     "Для детей музей бесплатный."
     ],
     [
-     "EN: forbidden",
-     "EN: No smoking in the library."
+     "запрещённый",
+     "В библиотеке курить запрещено."
     ],
     [
-     "EN: allowed",
-     "EN: Is smoking allowed here?"
+     "разрешённый",
+     "Здесь можно курить?"
     ],
     [
-     "EN: to park",
-     "EN: I can't park in the centre."
+     "парковаться",
+     "В центре я не могу парковаться."
     ],
     [
-     "EN: to smoke",
-     "EN: My father doesn't smoke."
+     "курить",
+     "Мой отец не курит."
     ],
     [
-     "EN: to go in",
-     "EN: Shall we go into the museum?"
+     "входить",
+     "Зайдём в музей?"
     ],
     [
-     "EN: exit",
-     "EN: The station exit is on the left."
+     "выход",
+     "Выход с вокзала слева."
     ],
     [
-     "EN: one way",
-     "EN: In the centre there are a lot of one-way streets."
+     "одностороннее движение",
+     "В центре много улиц с односторонним движением."
     ],
     [
-     "EN: first",
-     "EN: It's my first day in Bologna."
+     "первый",
+     "Это мой первый день в Болонье."
     ],
     [
-     "EN: second",
-     "EN: The second lesson starts at three."
+     "второй",
+     "Второй урок начинается в три."
     ],
     [
-     "EN: third",
-     "EN: The third exam is easy."
+     "третий",
+     "Третий экзамен лёгкий."
     ],
     [
-     "EN: fourth",
-     "EN: April is the fourth month of the year."
+     "четвёртый",
+     "Апрель — четвёртый месяц года."
     ],
     [
-     "EN: fifth",
-     "EN: Today I'm on my fifth coffee!"
+     "пятый",
+     "Сегодня у меня уже пятый кофе!"
     ],
     [
-     "EN: sixth",
-     "EN: Saturday is the sixth day of the week."
+     "шестой",
+     "Суббота — шестой день недели."
     ],
     [
-     "EN: seventh",
-     "EN: July is the seventh month of the year."
+     "седьмой",
+     "Июль — седьмой месяц года."
     ],
     [
-     "EN: eighth",
-     "EN: The eighth stop is the station."
+     "восьмой",
+     "Восьмая остановка — вокзал."
     ],
     [
-     "EN: ninth",
-     "EN: We're on the ninth lesson."
+     "девятый",
+     "Мы на девятом уроке."
     ],
     [
-     "EN: tenth",
-     "EN: Paola is celebrating her daughter's tenth birthday."
+     "десятый",
+     "Паола празднует десятый день рождения своей дочери."
     ],
     [
-     "EN: last",
-     "EN: The last bus is at half past eleven."
+     "последний",
+     "Последний автобус в половине двенадцатого."
     ],
     [
-     "EN: time, occasion",
-     "EN: It's the first time I've come to Ferrara."
+     "раз",
+     "Я первый раз приезжаю в Феррару."
     ]
    ],
    "fields": [
-    "EN: directions",
-    "EN: street words",
-    "EN: signs",
-    "EN: ordinal numbers"
+    "как пройти",
+    "слова о городе и улице",
+    "знаки и надписи",
+    "порядковые числительные"
    ],
    "grammar": [
     {
-     "h": "EN: The imperative: tu and voi",
-     "body": "EN: The imperative gives instructions and directions. Use the **tu** form to one person you call tu, and the **voi** form to several people (a group, a class).\n\nRegular verbs, tu form: **-are** verbs end in **-a** (**guarda!**); **-ere** and **-ire** verbs have the same form as the present (**prendi!**, **apri!**, **finisci!**). Regular verbs, voi form: the same form as the present (**guardate!**, **prendete!**, **aprite!**, **finite!**).\n\n**Andare**, **fare**, **dare** and **stare** have a short tu form beside the present form (**vai!** or **va'!**); **dire** has **di'!**. **Essere** and **avere** are irregular in both persons, as the table gives them: **sii!**, **siate!**; **abbi!**, **abbiate!**.\n\nThe negative tu form is **non** + the infinitive (see section 2).\n\nWith people you call **Lei**, at this level we use **deve** or **può** + infinitive (**Deve girare a destra.**, **Può prendere l'autobus.**). **Scusi** and **senta** are Lei forms, learned now as fixed words for getting someone's attention; the other Lei forms come later.",
+     "h": "Повелительное наклонение: tu и voi",
+     "body": "Повелительное наклонение используется для указаний и объяснения дороги. Форма **tu** употребляется, когда вы говорите одному человеку на «ты», а форма **voi** — нескольким людям (группе, классу).\n\nПравильные глаголы, форма tu: глаголы на **-are** оканчиваются на **-a** (**guarda!**); у глаголов на **-ere** и **-ire** форма та же, что в настоящем времени (**prendi!**, **apri!**, **finisci!**). Правильные глаголы, форма voi: та же форма, что в настоящем времени (**guardate!**, **prendete!**, **aprite!**, **finite!**).\n\nУ глаголов **andare**, **fare**, **dare** и **stare** рядом с формой настоящего времени есть краткая форма tu (**vai!** или **va'!**); у **dire** — **di'!**. Глаголы **essere** и **avere** неправильные в обоих лицах, как показано в таблице: **sii!**, **siate!**; **abbi!**, **abbiate!**.\n\nОтрицательная форма tu — это **non** + инфинитив (см. раздел 2).\n\nС людьми, к которым вы обращаетесь на **Lei**, на этом уровне мы используем **deve** или **può** + инфинитив (**Deve girare a destra.**, **Può prendere l'autobus.**). **Scusi** и **senta** — формы Lei; сейчас их учат как устойчивые слова, чтобы привлечь чьё-то внимание; остальные формы Lei появятся позже.",
      "table": [
       [
        "guardare",
@@ -8814,15 +8814,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Turn right after the pharmacy.",
-      "EN: Guys, open the book and look at the board!",
-      "EN: Go straight on as far as the bridge.",
-      "EN: Be good at school!"
+      "Поверни направо после аптеки.",
+      "Ребята, откройте книгу и посмотрите на доску!",
+      "Иди всё время прямо до моста.",
+      "Будь хорошим учеником в школе!"
      ]
     },
     {
      "h": "Отрицательная форма повелительного наклонения",
-     "body": "EN: To tell one person you call **tu** not to do something, use **non** + the infinitive: **Non girare!**, **Non attraversare qui!** This surprises English speakers, but it is the only form.\n\nFor **voi** nothing special happens: put **non** before the normal form: **Non girate!**, **Non andate a piedi!**\n\nThe short forms have no negative of their own: **va'!** becomes **non andare!**, **fa'!** becomes **non fare!**",
+     "body": "Чтобы сказать одному человеку, с которым вы на **tu**, не делать что-то, используйте **non** + инфинитив: **Non girare!**, **Non attraversare qui!** Это удивляет тех, кто говорит по-русски или по-английски, но другой формы нет.\n\nДля **voi** ничего особенного не происходит: **non** ставится перед обычной формой: **Non girate!**, **Non andate a piedi!**\n\nУ кратких форм нет собственной отрицательной формы: **va'!** превращается в **non andare!**, **fa'!** — в **non fare!**",
      "table": [
       [
        "tu",
@@ -8846,71 +8846,71 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Don't take via Cavour, it's the wrong street!",
-      "EN: Guys, don't talk during the exam!",
-      "EN: Turn right, don't turn left!"
+      "Не езжай по улице Кавур, это не та улица!",
+      "Ребята, не разговаривайте во время экзамена!",
+      "Поверни направо, не поворачивай налево!"
      ]
     },
     {
-     "h": "EN: Ordinal numbers: primo to decimo",
-     "body": "EN: Ordinal numbers say which one in a row: first, second, third. They work like adjectives in **-o** and agree with the noun: **primo**, **prima**, **primi**, **prime**. They stand before the noun: **la prima strada**, **il secondo semaforo**, **la terza fermata**.\n\nIn directions the noun is often left out when it is clear: **la seconda a destra** (the second street on the right), **la terza a sinistra**.\n\nIn figures they are written with a small raised letter: **1º** for **primo**, **1ª** for **prima**. **Ultimo** (last) works the same way: **l'ultima fermata**.",
+     "h": "Порядковые числительные: от primo до decimo",
+     "body": "Порядковые числительные показывают, какой по счёту: первый, второй, третий. Они изменяются как прилагательные на **-o** и согласуются с существительным: **primo**, **prima**, **primi**, **prime**. Они стоят перед существительным: **la prima strada**, **il secondo semaforo**, **la terza fermata**.\n\nВ объяснении дороги существительное часто опускают, если и так понятно: **la seconda a destra** (вторая улица направо), **la terza a sinistra**.\n\nЦифрами они записываются с маленькой буквой сверху: **1º** для **primo**, **1ª** для **prima**. **Ultimo** (последний) изменяется так же: **l'ultima fermata**.",
      "table": [
       [
        "1º",
        "primo",
-       "EN: first"
+       "первый"
       ],
       [
        "2º",
        "secondo",
-       "EN: second"
+       "второй"
       ],
       [
        "3º",
        "terzo",
-       "EN: third"
+       "третий"
       ],
       [
        "4º",
        "quarto",
-       "EN: fourth"
+       "четвёртый"
       ],
       [
        "5º",
        "quinto",
-       "EN: fifth"
+       "пятый"
       ],
       [
        "6º",
        "sesto",
-       "EN: sixth"
+       "шестой"
       ],
       [
        "7º",
        "settimo",
-       "EN: seventh"
+       "седьмой"
       ],
       [
        "8º",
        "ottavo",
-       "EN: eighth"
+       "восьмой"
       ],
       [
        "9º",
        "nono",
-       "EN: ninth"
+       "девятый"
       ],
       [
        "10º",
        "decimo",
-       "EN: tenth"
+       "десятый"
       ]
      ],
      "examples": [
-      "EN: The pharmacy is in the first street on the right.",
-      "EN: Our stop is the third one.",
-      "EN: The museum? It's the second on the left.",
-      "EN: The hotel is the second building on the left."
+      "Аптека на первой улице справа.",
+      "Наша остановка — третья.",
+      "Музей? Это вторая улица слева.",
+      "Гостиница — второе здание слева."
      ]
     }
    ],
@@ -8923,31 +8923,31 @@ ITALIANO.addLanguage({
     "Остановка на площади, слева.",
     "Музей справа, после площади.",
     "Вокзал близко, всё время прямо.",
-    "EN: Turn left at the second traffic lights.",
-    "EN: Cross the road at the zebra crossing!",
-    "EN: Don't park on the zebra crossing!",
-    "EN: Excuse me, is the museum open today?",
-    "EN: The pharmacy is open on Sundays too.",
-    "EN: Entry is free for students.",
-    "EN: Carry on as far as the roundabout, then turn right.",
-    "EN: Go back as far as the square.",
-    "EN: There's an ice-cream shop on the corner.",
-    "EN: Don't smoke in front of the school!",
-    "EN: The car park is at the end of the street.",
-    "EN: Stay on the pavement, there's traffic!",
-    "EN: Excuse me, is there a bank near here?"
+    "Поверни налево у второго светофора.",
+    "Переходите улицу по пешеходному переходу!",
+    "Не паркуйся на пешеходном переходе!",
+    "Извините, музей сегодня открыт?",
+    "Аптека открыта и по воскресеньям.",
+    "Вход для студентов бесплатный.",
+    "Иди дальше до кольца, потом поверни направо.",
+    "Вернись назад до площади.",
+    "На углу есть кафе-мороженое.",
+    "Не курите перед школой!",
+    "Парковка в конце улицы.",
+    "Оставайся на тротуаре, тут машины!",
+    "Послушайте, извините, здесь поблизости есть банк?"
    ],
    "dialogue": {
-    "setting": "EN: A street in Ferrara, Saturday 22 June. Emma is spending the day in Ferrara with her sister Lucy and stops a man in the street to ask the way.",
+    "setting": "Улица в Ферраре, суббота, 22 июня. Эмма проводит день в Ферраре со своей сестрой Люси и останавливает на улице мужчину, чтобы спросить дорогу.",
     "lines": [
      "Извините, здесь поблизости есть аптека?",
      "Да, аптека есть на площади Гарибальди.",
      "Это далеко?",
-     "EN: No, it's close. You have to go straight on and then turn into the first street on the right, after the bank.",
+     "Нет, это близко. Нужно идти всё время прямо, а потом повернуть на первую улицу направо, после банка.",
      "Спасибо. А где находится вокзал?",
      "Вокзал отсюда далеко. Есть автобус.",
      "Где остановка?",
-     "EN: You can cross here and go left: the stop is after the supermarket.",
+     "Вы можете перейти здесь и пойти налево: остановка после супермаркета.",
      "А в центре есть хорошие рестораны?",
      "Да, на площади есть два очень хороших ресторана.",
      "Большое спасибо, вы очень любезны!",
@@ -8955,289 +8955,289 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "en": "EN: What is Emma looking for first?"
+      "en": "Что Эмма ищет сначала?"
      },
      {
-      "en": "EN: Where is the pharmacy?"
+      "en": "Где находится аптека?"
      },
      {
-      "en": "EN: Is the pharmacy far?"
+      "en": "Аптека далеко?"
      },
      {
-      "en": "EN: Where does Emma have to turn for the pharmacy?"
+      "en": "Где Эмме нужно повернуть, чтобы дойти до аптеки?"
      },
      {
-      "en": "EN: Where is the bus stop?"
+      "en": "Где автобусная остановка?"
      },
      {
-      "en": "EN: How many good restaurants are there in the square?"
+      "en": "Сколько хороших ресторанов на площади?"
      }
     ]
    },
    "drills": [
-    "EN: Paola, take the second street on the right! (informal)",
-    "EN: Laura, finish your homework before dinner! (informal)",
-    "EN: Sara, go for a walk in the centre! (informal)",
-    "EN: Emma, give the book to your sister! (informal)",
-    "EN: Tom, tell Giulia where you are! (informal)",
-    "EN: Franco, look at the traffic lights and then cross! (informal)",
-    "EN: Emma, don't turn at the roundabout: carry straight on! (informal)",
-    "EN: Dad, don't park on the pavement! (informal)",
-    "EN: Sara, don't go on foot: take the bus! (informal)",
-    "EN: Tom, don't go left: go right! (informal)",
-    "EN: Roberto, don't talk in the library! (informal)",
-    "EN: Paola, don't cross here: there's a lot of traffic! (informal)",
-    "EN: Paola, don't speak English in class: speak Italian! (informal)",
-    "EN: The Bar Roma? It's after the second traffic lights.",
-    "EN: It's the third time I've taken this bus today!",
-    "EN: Laura's house is the fourth on the right, after the bank.",
-    "EN: The museum is at the fifth stop of the number 25 bus.",
-    "EN: This is my sixth Italian exam.",
-    "EN: Today is the seventh day of the course.",
-    "EN: Today there's the eighth yoga lesson.",
-    "EN: Tomorrow Franco's son is celebrating his ninth birthday.",
-    "EN: This is my tenth coffee today!",
-    "EN: The school is the second on the left, after the café.",
-    "EN: Franco, your stop is the first one after the station. (informal)",
-    "EN: The first days of the course are difficult.",
-    "EN: The first two stops are in the centre.",
-    "EN: The park is at the last stop of the bus.",
-    "EN: Our hotel is the fifth building after the bridge.",
-    "EN: Guys, open the dictionary and look for the word! (plural)",
-    "EN: Children, stay on the pavement: there's a lot of traffic! (plural)",
-    "EN: Guys, be kind to the tourists! (plural)",
-    "EN: Guys, tell the teacher your name! (plural)",
-    "EN: Guys, take the number 12 bus to the centre! (plural)",
-    "EN: Guys, have breakfast with us tomorrow! (plural)",
-    "EN: Marco, carry on as far as the traffic lights and then turn right! (informal)",
-    "EN: Guys, cross the square and turn right! (plural)",
-    "EN: Guys, go to the library and study! (plural)",
-    "EN: Guys, don't turn into via Mazzini! (plural)",
-    "EN: Children, don't play in the street: there's a lot of traffic! (plural)",
-    "EN: Guys, don't go on foot: it's far! (plural)",
-    "EN: Tom, don't take the number 25 bus: it's the wrong direction! (informal)",
-    "EN: Grandpa, don't smoke in the house! (informal)",
-    "EN: Guys, don't cross here: cross at the traffic lights! (plural)",
-    "EN: Guys, don't speak English during the lesson! (plural)",
-    "EN: Chiara, be kind to your grandmother! (informal)",
-    "EN: Kids, be good in class today! (plural)",
-    "EN: Silvia, read a book this evening and don't watch television! (informal)",
-    "EN: Kids, now read the questions and then write! (plural)",
-    "EN: Carla, stay at home today and sleep! (informal)",
-    "EN: Kids, stay in the square: I'm going to the pharmacy and I'll be right back! (plural)",
-    "EN: Elena, first read the menu and then order! (informal)",
-    "EN: Laura, don't go into the centre: stay here with us! (informal)",
-    "EN: Children, look to the left: there's the bus! (plural)",
-    "EN: Chiara, stay in class: the lesson ends at four! (informal)",
-    "EN: Pablo, always have your passport with you! (informal)",
-    "EN: Silvia, always have a bit of money on you! (informal)",
-    "EN: Pablo, be ready at half past seven: the show starts at eight! (informal)",
-    "EN: Ana, don't worry: the station is close! (informal)"
+    "Паола, поверни на вторую улицу направо! (на «ты»)",
+    "Лаура, закончи домашнее задание до ужина! (на «ты»)",
+    "Сара, прогуляйся по центру! (на «ты»)",
+    "Эмма, отдай книгу своей сестре! (на «ты»)",
+    "Том, скажи Джулии, где ты! (на «ты»)",
+    "Франко, посмотри на светофор, а потом переходи! (на «ты»)",
+    "Эмма, не поворачивай у кольца: продолжай ехать прямо! (на «ты»)",
+    "Папа, не парковайся на тротуаре! (на «ты»)",
+    "Сара, не ходи пешком: поезжай на автобусе! (на «ты»)",
+    "Том, не иди налево: иди направо! (на «ты»)",
+    "Роберто, не разговаривай в библиотеке! (на «ты»)",
+    "Паола, не переходи здесь: очень оживлённое движение! (на «ты»)",
+    "Паола, не говори по-английски в классе: говори по-итальянски! (на «ты»)",
+    "Бар «Рома»? Он после второго светофора.",
+    "Уже в третий раз сегодня я еду на этом автобусе!",
+    "Дом Лауры — четвёртый справа, после банка.",
+    "Музей находится на пятой остановке автобуса номер 25.",
+    "Это мой шестой экзамен по итальянскому.",
+    "Сегодня седьмой день курса.",
+    "Сегодня восьмое занятие по йоге.",
+    "Завтра сын Франко празднует девятый день рождения.",
+    "Это моя десятая чашка кофе за сегодня!",
+    "Школа — вторая слева, после кафе.",
+    "Франко, твоя остановка — первая после вокзала. (на «ты»)",
+    "Первые дни курса трудные.",
+    "Первые две остановки — в центре.",
+    "Парк находится на последней остановке автобуса.",
+    "Наша гостиница — пятое здание после моста.",
+    "Ребята, откройте словарь и найдите слово! (мн. ч.)",
+    "Дети, оставайтесь на тротуаре: очень оживлённое движение! (мн. ч.)",
+    "Ребята, будьте вежливы с туристами! (мн. ч.)",
+    "Ребята, скажите учителю своё имя! (мн. ч.)",
+    "Ребята, садитесь на автобус номер 12 до центра! (мн. ч.)",
+    "Ребята, завтракайте с нами завтра! (мн. ч.)",
+    "Марко, иди дальше до светофора, а потом поверни направо! (на «ты»)",
+    "Ребята, пересеките площадь и поверните направо! (мн. ч.)",
+    "Ребята, идите в библиотеку и занимайтесь! (мн. ч.)",
+    "Ребята, не поворачивайте на улицу Маццини! (мн. ч.)",
+    "Дети, не играйте на улице: там очень оживлённое движение! (мн. ч.)",
+    "Ребята, не ходите пешком: это далеко! (мн. ч.)",
+    "Том, не садись на автобус номер 25: он идёт в другую сторону! (на «ты»)",
+    "Дедушка, не кури в доме! (на «ты»)",
+    "Ребята, не переходите здесь: переходите на светофоре! (мн. ч.)",
+    "Ребята, не говорите по-английски во время урока! (мн. ч.)",
+    "Кьяра, будь вежлива с бабушкой! (на «ты»)",
+    "Ребята, ведите себя хорошо сегодня в классе! (мн. ч.)",
+    "Сильвия, сегодня вечером читай книгу и не смотри телевизор! (на «ты»)",
+    "Ребята, теперь прочитайте вопросы, а потом пишите! (мн. ч.)",
+    "Карла, оставайся сегодня дома и поспи! (на «ты»)",
+    "Ребята, оставайтесь на площади: я схожу в аптеку и сразу вернусь! (мн. ч.)",
+    "Елена, сначала прочитай меню, а потом заказывай! (на «ты»)",
+    "Лаура, не ходи в центр: оставайся здесь с нами! (на «ты»)",
+    "Дети, посмотрите налево: вот автобус! (мн. ч.)",
+    "Кьяра, оставайся в классе: урок заканчивается в четыре! (на «ты»)",
+    "Пабло, всегда носи с собой паспорт! (на «ты»)",
+    "Сильвия, всегда имей при себе немного денег! (на «ты»)",
+    "Пабло, будь готов в половине восьмого: спектакль начинается в восемь! (на «ты»)",
+    "Ана, не волнуйся: вокзал рядом! (на «ты»)"
    ],
    "roleplay": {
     "scenario": "Вы турист во Флоренции, и вам нужно найти аптеку, а потом вокзал. Вежливо остановите прохожего, спросите, где они находятся и далеко ли до них, и поблагодарите."
    },
-   "culture": "EN: In an Italian address the number comes after the name of the street: via Saragozza 31, via dei Mille 12. The word before the name tells you the kind of street: a via is an ordinary street, a viale a wide avenue, often with trees, a corso a main street, usually in the centre, a piazza a square, and a vicolo a narrow lane. In many old town centres you will see a sign reading ZTL (zona a traffico limitato, limited-traffic zone): only residents and authorised vehicles may drive in, so visitors' cars are not allowed and cameras fine those that enter.",
+   "culture": "В итальянском адресе номер дома стоит после названия улицы: via Saragozza 31, via dei Mille 12. Слово перед названием показывает вид улицы: via — обычная улица, viale — широкий проспект, часто с деревьями, corso — главная улица, обычно в центре, piazza — площадь, а vicolo — узкий переулок. Во многих старых городских центрах вы увидите табличку ZTL (zona a traffico limitato, зона с ограниченным движением): въезжать могут только местные жители и автомобили с разрешением, поэтому машины гостей не допускаются, а камеры штрафуют тех, кто всё же въехал.",
    "reading": {
-    "en": "EN: Welcome to the Scuola di lingue Due Torri! The school is in via dei Mille 12.\n\nBy bus: at the station take bus 25. Your stop is the third one. From the stop it's two minutes on foot: cross the road at the traffic lights and go right. The entrance is next to the Bar Roma.\n\nOn foot: it's fifteen minutes. Leave the station and turn left. Carry straight on as far as the square with the church. After the church turn right: you are in via dei Mille. Don't cross away from the zebra crossings: there's a lot of traffic!",
+    "en": "Добро пожаловать в языковую школу Scuola di lingue Due Torri! Школа находится на via dei Mille, 12.\n\nНа автобусе: на вокзале садитесь на автобус 25. Ваша остановка — третья. От остановки идти пешком две минуты: перейдите дорогу на светофоре и идите направо. Вход рядом с Bar Roma.\n\nПешком: это пятнадцать минут. Выйдите с вокзала и поверните налево. Идите прямо до площади с церковью. После церкви поверните направо: вы на via dei Mille. Не переходите дорогу вне пешеходных переходов: там очень оживлённое движение!",
     "questions": [
      {
-      "en": "EN: Where is the school?"
+      "en": "Где находится школа?"
      },
      {
-      "en": "EN: Which bus do the students take at the station?"
+      "en": "На какой автобус садятся студенты на вокзале?"
      },
      {
-      "en": "EN: Which is the right stop?"
+      "en": "Какая остановка нужная?"
      },
      {
-      "en": "EN: How many minutes on foot is it from the stop to the school?"
+      "en": "Сколько минут пешком от остановки до школы?"
      },
      {
-      "en": "EN: Where do they cross the road from the stop?"
+      "en": "Где они переходят дорогу от остановки?"
      },
      {
-      "en": "EN: Where is the school entrance?"
+      "en": "Где находится вход в школу?"
      }
     ],
     "tf": [
-     "EN: The school is in via dei Mille.",
-     "EN: At the station you (plural) take bus 12.",
-     "EN: The entrance is next to the Bar Roma.",
-     "EN: The stop for the school is the fourth one.",
-     "EN: From the station it's fifteen minutes on foot.",
-     "EN: From the stop to the school it's ten minutes on foot.",
-     "EN: There is a church in the square.",
-     "EN: It's a music school."
+     "Школа находится на via dei Mille.",
+     "На вокзале вы (мн. ч.) садитесь на автобус 12.",
+     "Вход рядом с Bar Roma.",
+     "Остановка у школы — четвёртая.",
+     "От вокзала пятнадцать минут пешком.",
+     "От остановки до школы десять минут пешком.",
+     "На площади есть церковь.",
+     "Это музыкальная школа."
     ]
    },
    "tasks": [
     {
      "right": [
-      "EN: Entra da qui.",
-      "EN: Esci da qui.",
-      "EN: Qui non puoi fumare.",
-      "EN: Oggi non puoi entrare.",
-      "EN: Non devi pagare."
+      "Entra da qui.",
+      "Esci da qui.",
+      "Qui non puoi fumare.",
+      "Oggi non puoi entrare.",
+      "Non devi pagare."
      ]
     },
     {},
     {
-     "ask": "EN: An ordinal number or a cardinal number?",
+     "ask": "Порядковое или количественное числительное?",
      "bins": [
-      "EN: an ordinal number",
-      "EN: a cardinal number"
+      "порядковое числительное",
+      "количественное числительное"
      ]
     },
     {
-     "ask": "EN: Who says it: the person asking the way or the person giving directions?",
+     "ask": "Кто это говорит: тот, кто спрашивает дорогу, или тот, кто объясняет путь?",
      "bins": [
-      "EN: asking the way",
-      "EN: giving directions"
+      "спрашивает дорогу",
+      "объясняет путь"
      ]
     },
     {
-     "en": "EN: Hi guys! The party is at my house, in via Verdi 8. From the square take via Roma and go straight on. At the second traffic lights turn left. Don't cross the road away from the zebra crossing: there's traffic! My house is the third on the right, next to the ice-cream shop."
+     "en": "Привет, ребята! Вечеринка у меня дома, на via Verdi, 8. С площади идите по via Roma прямо. На втором светофоре поверните налево. Не переходите дорогу вне пешеходного перехода: там движение! Мой дом — третий справа, рядом с мороженицей."
     },
     {
-     "en": "EN: Don't turn right! (informal)"
+     "en": "Не поворачивай направо! (на «ты»)"
     },
     {
-     "en": "EN: Don't cross here! (plural)"
+     "en": "Не переходите здесь! (мн. ч.)"
     },
     {
-     "en": "EN: Don't go to the centre! (informal)"
+     "en": "Не ходи в центр! (на «ты»)"
     },
     {
-     "en": "EN: Don't take this road! (informal)"
+     "en": "Не иди по этой дороге! (на «ты»)"
     },
     {
-     "en": "EN: Carry on as far as the square! (plural)"
+     "en": "Идите прямо до площади! (мн. ч.)"
     },
     {
-     "en": "EN: Don't park here! (plural)"
+     "en": "Не паркуйтесь здесь! (мн. ч.)"
     },
     {
-     "en": "EN: Follow via Roma! (informal)"
+     "en": "Иди по via Roma! (на «ты»)"
     },
     {
-     "en": "EN: Don't smoke in front of the entrance! (informal)"
+     "en": "Не кури перед входом! (на «ты»)"
     }
    ],
    "pratica": {
-    "setting": "EN: Saturday 15 June, the evening of Giulia's party. Tom comes by bus on his own for the first time, gets off in Piazza della Pace and is not sure he remembers the way, so he phones Giulia and she guides him to her door.",
+    "setting": "Суббота, 15 июня, вечер вечеринки у Джулии. Том впервые едет на автобусе один, выходит на Piazza della Pace и не уверен, что помнит дорогу, поэтому звонит Джулии, и она ведёт его к своей двери.",
     "lines": [
-     "EN: Hi Tom! Where are you?",
-     "EN: I'm in Piazza della Pace. There's the number 25 stop here and a pharmacy.",
-     "EN: Perfect. Follow via Saragozza, straight on.",
-     "EN: OK. And where do I turn?",
-     "EN: Carry straight on and go past the bank and the supermarket.",
-     "EN: And via Mazzini? It's at the traffic lights, right?",
-     "EN: Yes, but don't turn into via Mazzini! Cross at the traffic lights and carry on.",
-     "EN: And then? Where's your house?",
-     "EN: My house is the third on the left, opposite the Bar Sole.",
-     "EN: Good: the third house on the left. I can see the Bar Sole! And I can see you too!"
+     "Привет, Том! Где ты?",
+     "Я на Piazza della Pace. Здесь остановка автобуса номер 25 и аптека.",
+     "Отлично. Иди по via Saragozza, всё время прямо.",
+     "Хорошо. А где мне поворачивать?",
+     "Иди всё время прямо и пройди мимо банка и супермаркета.",
+     "А via Mazzini? Она у светофора, да?",
+     "Да, но не поворачивай на via Mazzini! Перейди дорогу на светофоре и иди дальше.",
+     "А потом? Где твой дом?",
+     "Мой дом — третий слева, напротив Bar Sole.",
+     "Хорошо: третий дом слева. Я вижу Bar Sole! И тебя тоже вижу!"
     ],
     "phrases": [
      [
-      "EN: Saying where you are",
-      "EN: I'm at the bus stop, near the station."
+      "Сказать, где вы находитесь",
+      "Я на автобусной остановке, рядом с вокзалом."
      ],
      [
-      "EN: Asking which way to go",
-      "EN: Sorry, where do I turn?"
+      "Спросить, куда идти",
+      "Извините, где мне поворачивать?"
      ],
      [
-      "EN: Telling someone to go straight on",
-      "EN: Carry straight on to the end of the street."
+      "Сказать, чтобы шли прямо",
+      "Идите прямо до конца улицы."
      ],
      [
-      "EN: Telling someone to turn",
-      "EN: At the traffic lights turn left."
+      "Сказать, чтобы повернули",
+      "На светофоре поверните налево."
      ],
      [
-      "EN: Telling someone not to take a street",
-      "EN: Don't take the second street on the right."
+      "Сказать, чтобы не сворачивали на какую-то улицу",
+      "Не поворачивайте на вторую улицу направо."
      ],
      [
-      "EN: Telling someone to cross",
-      "EN: Cross at the crossroads, near the café."
+      "Сказать, чтобы перешли дорогу",
+      "Перейдите дорогу на перекрёстке, возле кафе."
      ],
      [
-      "EN: Saying which door or building it is",
-      "EN: My house is opposite the church."
+      "Сказать, какая это дверь или какое здание",
+      "Мой дом напротив церкви."
      ],
      [
-      "EN: Checking you understood",
-      "EN: I turn into the third on the right, is that right?"
+      "Проверить, правильно ли вы поняли",
+      "Я поворачиваю на третью улицу направо, верно?"
      ]
     ],
     "tf": [
-     "EN: Tom is in Piazza della Pace.",
-     "EN: In Piazza della Pace there are the number 25 stop and a bank.",
-     "EN: Tom has to go past the bank and the supermarket.",
-     "EN: Giulia's house is the second on the left.",
-     "EN: Tom has to cross at the traffic lights.",
-     "EN: Tom is at the station.",
-     "EN: Giulia's house is opposite the Bar Sole.",
-     "EN: Tom can see the Bar Sole."
+     "Том на Piazza della Pace.",
+     "На Piazza della Pace есть остановка автобуса номер 25 и банк.",
+     "Тому нужно пройти мимо банка и супермаркета.",
+     "Дом Джулии — второй слева.",
+     "Тому нужно перейти дорогу у светофора.",
+     "Том на вокзале.",
+     "Дом Джулии напротив бара Sole.",
+     "Том видит бар Sole."
     ]
    },
    "realia": [
     {
-     "en": "EN: Giulia's area. Via Saragozza runs from piazza della Pace to viale del Parco. Via Cavour, via Mazzini and via della Chiesa leave from via Saragozza. Places: the bus stop, the pharmacy, the bank, the supermarket, the church, the gym, Giulia's house, the Bar Sole and the park.",
+     "en": "Район Джулии. Via Saragozza идёт от piazza della Pace до viale del Parco. Via Cavour, via Mazzini и via della Chiesa отходят от via Saragozza. Места: автобусная остановка, аптека, банк, супермаркет, церковь, спортзал, дом Джулии, бар Sole и парк.",
      "tf": [
-      "EN: There is a bus stop in the area.",
-      "EN: For via Mazzini, you turn left at the traffic lights.",
-      "EN: The gym is in via Mazzini.",
-      "EN: Via della Chiesa is before the supermarket.",
-      "EN: There is an avenue in the area.",
-      "EN: The café in the area is the Bar Roma.",
-      "EN: Piazza Garibaldi is in the area.",
-      "EN: The avenue in the area is viale della Pace."
+      "В этом районе есть автобусная остановка.",
+      "Чтобы попасть на via Mazzini, нужно повернуть налево у светофора.",
+      "Спортзал находится на via Mazzini.",
+      "Via della Chiesa находится перед супермаркетом.",
+      "В этом районе есть проспект.",
+      "Кафе в этом районе — бар Roma.",
+      "Piazza Garibaldi находится в этом районе.",
+      "Проспект в этом районе — viale della Pace."
      ],
      "routes": [
-      "EN: Take via Saragozza and go straight on. Cross at the traffic lights: it's on the left, opposite the Bar Sole.",
-      "EN: Go straight on along via Saragozza. At the traffic lights turn right into via Mazzini. It's on the left.",
-      "EN: Take via Saragozza. After the supermarket turn left into via della Chiesa and carry straight on. It's on the left.",
-      "EN: Follow via Saragozza to the end and cross: it's opposite."
+      "Идите по via Saragozza прямо. Перейдите дорогу у светофора: это слева, напротив бара Sole.",
+      "Идите прямо по via Saragozza. У светофора поверните направо на via Mazzini. Это слева.",
+      "Идите по via Saragozza. После супермаркета поверните налево на via della Chiesa и идите дальше прямо. Это слева.",
+      "Идите по via Saragozza до конца и перейдите дорогу: это напротив."
      ]
     },
     {
-     "en": "EN: Signs in town\nClosed on Mondays\nEntrance\nExit\nNo smoking\nOne way\nCity museum: free on the first Sunday of the month",
+     "en": "Таблички в городе\nПо понедельникам закрыто\nВход\nВыход\nНе курить\nОдностороннее движение\nГородской музей: бесплатно в первое воскресенье месяца",
      "tf": [
-      "EN: The Museo civico is free on the first Sunday of the month.",
-      "EN: The Museo civico is free every Sunday.",
-      "EN: Smoking is allowed here.",
-      "EN: It is closed on Mondays.",
-      "EN: Once a month the Museo civico is free.",
-      "EN: There is no exit here.",
-      "EN: This street is one-way.",
-      "EN: The Museo civico is never free."
+      "Museo civico бесплатный в первое воскресенье месяца.",
+      "Museo civico бесплатный каждое воскресенье.",
+      "Здесь курить разрешено.",
+      "По понедельникам закрыто.",
+      "Раз в месяц Museo civico бесплатный.",
+      "Здесь нет выхода.",
+      "Эта улица с односторонним движением.",
+      "Museo civico никогда не бывает бесплатным."
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Write directions for a friend from a bus stop or station to your home: three or four steps with tu imperatives and one landmark (20-40 words)."
+    "prompt": "Напишите другу, как дойти от автобусной остановки или вокзала до вашего дома: три или четыре шага, императивы на «ты» (tu) и один ориентир (20–40 слов)."
    },
    "speaking": {
-    "prompt": "EN: Look at the map of Giulia's area and explain the way from the bus stop to two places, step by step.",
+    "prompt": "Посмотрите на карту района Джулии и объясните по шагам, как дойти от автобусной остановки до двух мест.",
     "points": [
-     "EN: where you start",
-     "EN: which street to take and where to turn",
-     "EN: what you pass on the way",
-     "EN: where each place is"
+     "откуда вы начинаете",
+     "по какой улице идти и где поворачивать",
+     "что вы проходите по пути",
+     "где находится каждое место"
     ]
    }
   },
   "a1-13": {
-   "subtitle": "EN: Trains, tickets and timetables",
+   "subtitle": "Поезда, билеты и расписания",
    "goals": [
-    "EN: Buy a train ticket and ask for the time and the platform",
-    "EN: Read a departures board and a ticket",
-    "EN: Understand a station announcement",
-    "EN: Say how long a journey takes",
-    "EN: Ask a stranger for information with Sa ...?"
+    "Купить билет на поезд, спросить время отправления и платформу",
+    "Читать табло отправления и билет",
+    "Понимать объявление на вокзале",
+    "Сказать, сколько длится поездка",
+    "Спросить у незнакомого человека информацию с Sa ...?"
    ],
    "vocab": [
     [
@@ -9246,150 +9246,150 @@ ITALIANO.addLanguage({
     ],
     [
      "поездка, путешествие",
-     "EN: The coach journey is long but quiet."
+     "Поездка на автобусе дальняя, но спокойная."
     ],
     [
-     "EN: car",
-     "EN: Paola goes to work by car."
+     "машина, автомобиль",
+     "Паола ездит на работу на машине."
     ],
     [
-     "EN: ship",
-     "EN: In Naples I take the ship to Capri."
+     "корабль",
+     "В Неаполе я сажусь на корабль до Капри."
     ],
     [
-     "EN: underground",
-     "EN: In Milan I often take the underground."
+     "метро",
+     "В Милане я часто езжу на метро."
     ],
     [
-     "EN: tram",
-     "EN: The tram stops in front of the station."
+     "трамвай",
+     "Трамвай останавливается перед вокзалом."
     ],
     [
-     "EN: aeroplane",
-     "EN: Roberto arrives from London by plane."
+     "самолёт",
+     "Роберто прилетает из Лондона на самолёте."
     ],
     [
-     "EN: bicycle",
-     "EN: Chiara goes to work by bicycle."
+     "велосипед",
+     "Кьяра ездит на работу на велосипеде."
     ],
     [
-     "EN: moped",
-     "EN: My cousin goes to school by moped."
+     "мопед",
+     "Мой двоюродный брат ездит в школу на мопеде."
     ],
     [
      "аэропорт",
-     "EN: The airport is far from the centre."
+     "Аэропорт далеко от центра."
     ],
     [
-     "EN: taxi",
-     "EN: At night I take a taxi."
+     "такси",
+     "Ночью я беру такси."
     ],
     [
-     "EN: coach",
-     "EN: The coach to Florence costs eight euros."
+     "междугородний автобус",
+     "Автобус до Флоренции стоит восемь евро."
     ],
     [
-     "EN: motorbike",
-     "EN: Roberto has a new motorbike."
+     "мотоцикл",
+     "У Роберто новый мотоцикл."
     ],
     [
      "билет",
-     "EN: I have the ticket for the eight o'clock train."
+     "У меня есть билет на поезд в восемь часов."
     ],
     [
-     "EN: information office",
-     "EN: The information office is next to the ticket office."
+     "справочное бюро",
+     "Справочное бюро рядом с билетной кассой."
     ],
     [
-     "EN: ticket office",
-     "EN: The ticket office opens at six."
+     "билетная касса",
+     "Билетная касса открывается в шесть."
     ],
     [
-     "EN: timetable; opening hours",
-     "EN: I look at the train timetable."
+     "расписание / часы работы",
+     "Я смотрю расписание поездов."
     ],
     [
-     "EN: full-price, of a ticket",
-     "EN: The full-price ticket costs nine euros."
+     "полный (о билете)",
+     "Полный билет стоит девять евро."
     ],
     [
-     "EN: reduced, of a ticket",
-     "EN: Children have a reduced ticket."
+     "льготный (о билете)",
+     "У детей льготный билет."
     ],
     [
-     "EN: adult",
-     "EN: Two adults and a child, please."
+     "взрослый",
+     "Два взрослых и один ребёнок, пожалуйста."
     ],
     [
-     "EN: coach (of a train)",
-     "EN: Our coach is the last one."
+     "вагон (поезда)",
+     "Наш вагон — последний."
     ],
     [
-     "EN: platform",
-     "EN: The train to Ravenna leaves from platform three."
+     "путь (на вокзале), платформа",
+     "Поезд на Равенну отправляется с пути три."
     ],
     [
      "отправление, отъезд",
-     "EN: Departure is at ten past eight."
+     "Отправление в десять минут девятого."
     ],
     [
      "прибытие, приезд",
-     "EN: Arrival in Rome is at eleven."
+     "Прибытие в Рим в одиннадцать."
     ],
     [
-     "EN: delay",
-     "EN: The train from Milan is late."
+     "опоздание, задержка",
+     "Поезд из Милана опаздывает."
     ],
     [
-     "EN: seat",
-     "EN: My seat is next to yours."
+     "место",
+     "Моё место рядом с твоим."
     ],
     [
      "уезжать, отправляться",
-     "EN: The coach leaves at seven."
+     "Автобус отправляется в семь."
     ],
     [
      "приезжать, прибывать",
-     "EN: The coach arrives in Florence at ten."
+     "Автобус прибывает во Флоренцию в десять."
     ],
     [
-     "EN: to say, tell",
-     "EN: Sorry, what are you saying? I don't understand."
+     "говорить, сказать",
+     "Извини, что ты говоришь? Я не понимаю."
     ],
     [
-     "EN: to know",
-     "EN: Sara can swim very well."
+     "знать",
+     "Сара очень хорошо умеет плавать."
     ],
     [
-     "EN: to ask",
-     "EN: I ask for the timetable at the information office."
+     "спрашивать, просить",
+     "Я спрашиваю расписание в справочном бюро."
     ],
     [
-     "EN: to get off",
-     "EN: Emma gets off the bus in the square."
+     "выходить, сходить",
+     "Эмма выходит из автобуса на площади."
     ],
     [
-     "EN: to get on",
-     "EN: We get on the train at platform seven."
+     "садиться, подниматься",
+     "Мы садимся на поезд на пути семь."
     ],
     [
-     "EN: to validate (a ticket)",
-     "EN: On the bus you have to validate the ticket."
+     "компостировать (билет)",
+     "В автобусе нужно компостировать билет."
     ],
     [
-     "EN: if",
-     "EN: If it's late, I go home by taxi."
+     "если",
+     "Если уже поздно, я еду домой на такси."
     ]
    ],
    "fields": [
-    "EN: transport",
-    "EN: at the station",
-    "EN: travel verbs and the verbs of the unit"
+    "транспорт",
+    "на вокзале",
+    "глаголы поездок и глаголы урока"
    ],
    "grammar": [
     {
-     "h": "EN: Preposition + article: al, dal, del, nel, sul",
-     "body": "EN: The prepositions **a** (to, at), **da** (from), **di** (of), **in** (in) and **su** (on) join the definite article that follows them into one word: **da** + **il** gives **dal**, **su** + **il** gives **sul**. You already know the **a** row from Unit 11: **al bar**, **alla stazione**.\n\nThe ending is always the article you would use anyway: **il binario** gives **dal binario**, **lo zaino** gives **nello zaino**, **l'aeroporto** gives **all'aeroporto**, **le otto** gives **delle otto**. Notice that **in** becomes **ne-** and **di** becomes **de-**: **in** + **la** gives **nella**, **di** + **i** gives **dei**.\n\nThe prepositions **con**, **per** and **tra** stay separate: **con il treno**, **per la stazione**.\n\nMost countries take **in** with no article (**in Italia**, **in Spagna**), but a country with a plural name takes **in** + the article: **negli Stati Uniti**, **nei Paesi Bassi**. With a city you normally use **a** alone, with no article: **a Boston**, **a Firenze**.",
+     "h": "Предлог + артикль: al, dal, del, nel, sul",
+     "body": "Предлоги **a** («в, к, на»), **da** («из, от, с»), **di** («из, о, принадлежность»), **in** («в») и **su** («на») сливаются со следующим за ними определённым артиклем в одно слово: **da** + **il** даёт **dal**, **su** + **il** даёт **sul**. Ряд с **a** вы уже знаете из урока 11: **al bar**, **alla stazione**.\n\nОкончание всегда такое же, как у артикля, который вы использовали бы и так: **il binario** даёт **dal binario**, **lo zaino** даёт **nello zaino**, **l'aeroporto** даёт **all'aeroporto**, **le otto** даёт **delle otto**. Обратите внимание: **in** превращается в **ne-**, а **di** — в **de-**: **in** + **la** даёт **nella**, **di** + **i** даёт **dei**.\n\nПредлоги **con**, **per** и **tra** остаются отдельными словами: **con il treno**, **per la stazione**.\n\nС большинством стран употребляется **in** без артикля (**in Italia**, **in Spagna**), но со страной, у которой название во множественном числе, — **in** + артикль: **negli Stati Uniti**, **nei Paesi Bassi**. С городом обычно используют только **a**, без артикля: **a Boston**, **a Firenze**.",
      "table": [
       [
        "a",
@@ -9418,15 +9418,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: The train to Florence leaves from platform seven.",
-      "EN: We are taking the ten past eight train.",
-      "EN: The tickets are in the rucksack.",
-      "EN: Tom's sister lives in the United States, in Boston."
+      "Поезд во Флоренцию отправляется с пути семь.",
+      "Мы едем на поезде в десять минут девятого.",
+      "Билеты в рюкзаке.",
+      "Сестра Тома живёт в Соединённых Штатах, в Бостоне."
      ]
     },
     {
-     "h": "EN: Dire and sapere",
-     "body": "EN: **Dire** (to say, to tell) and **sapere** (to know) are irregular verbs: their forms do not follow the regular pattern, so learn them from the table. **Dire** has **dic-** in every form except **voi dite**. The table also gives **partire** (to leave): it is a regular **-ire** verb, like **dormire** (**parto, parti, parte** ...), and you need it in section 3.\n\n**Sa ...?** and **Sai ...?** open a question to someone who may know the answer. Use **Sa ...?** with a person you call Lei: **Scusi, sa dov'è il binario 7?** is the polite way to ask a stranger. Use **Sai ...?** with a friend you call tu: **Sai dov'è la fermata?**\n\nIf you do not know, the answer is **Non lo so** (I don't know): learn it as a whole.\n\n**Sapere** + infinitive means knowing how to do something: **So cucinare** (I can cook).\n\nTo ask for a word in Italian, use **Come si dice ...?** (How do you say ...?): **Come si dice 'ticket' in italiano?**",
+     "h": "Dire и sapere",
+     "body": "**Dire** («говорить, сказать») и **sapere** («знать») — неправильные глаголы: их формы не следуют обычной схеме, поэтому учите их по таблице. У **dire** во всех формах основа **dic-**, кроме **voi dite**. В таблице есть и **partire** («уезжать, отправляться»): это правильный глагол на **-ire**, как **dormire** (**parto, parti, parte** ...), и он понадобится вам в разделе 3.\n\n**Sa ...?** и **Sai ...?** начинают вопрос к тому, кто, возможно, знает ответ. **Sa ...?** используйте с человеком, которому говорите Lei («вы»): **Scusi, sa dov'è il binario 7?** — вежливый способ спросить незнакомого человека. **Sai ...?** используйте с другом, которому говорите tu («ты»): **Sai dov'è la fermata?**\n\nЕсли вы не знаете, ответ — **Non lo so** («я не знаю»): выучите его целиком.\n\n**Sapere** + инфинитив значит «уметь что-то делать»: **So cucinare** («я умею готовить»).\n\nЧтобы спросить, как сказать слово по-итальянски, используйте **Come si dice ...?** («Как сказать ...?»): **Come si dice 'ticket' in italiano?**",
      "table": [
       [
        "io",
@@ -9466,126 +9466,126 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Excuse me, do you know where the ticket office is?",
-      "EN: I don't know, I have to ask Sara.",
-      "EN: What is the teacher saying?",
-      "EN: Pablo can speak Spanish and English."
+      "Извините, вы не знаете, где касса?",
+      "Не знаю, надо спросить у Сары.",
+      "Что говорит преподаватель?",
+      "Пабло умеет говорить по-испански и по-английски."
      ]
     },
     {
-     "h": "EN: Ci vuole, ci vogliono; da ... a; partire per",
-     "body": "EN: **Ci vuole** and **ci vogliono** say how long something takes: **ci vuole** goes with a singular (**ci vuole un'ora**), **ci vogliono** with a plural (**ci vogliono due ore**). The question is **Quanto tempo ci vuole?** The same two forms also say what is needed: **Per il treno ci vuole il biglietto** (for the train you need a ticket), **Per due persone ci vogliono due biglietti** (for two people you need two tickets).\n\nFor a route, use **da** ... **a** ...: **da Bologna a Firenze**. You **partire per** a destination (**parto per Roma**) and **partire da** a place or a platform (**parte dal binario 3**). You **arrivare a** a city (**arrivo a Firenze**), **arrivare in** a country or a region (**arrivare in Toscana**), and **arrivare alla stazione**.\n\nFor means of transport, use **in** with no article: **in treno**, **in autobus**, **in macchina**. When you mean a particular one, use **con** + the article: **con il treno delle 8:10**, **con l'autobus 25**. On foot is **a piedi**.\n\n**Se** (if) is learned here as one fixed pattern, a chunk to learn whole: **Se è tardi, torno a casa in taxi.** (If it's late, I go home by taxi.)",
+     "h": "Ci vuole, ci vogliono; da ... a; partire per",
+     "body": "**Ci vuole** и **ci vogliono** говорят о том, сколько времени что-то занимает: **ci vuole** употребляется с единственным числом (**ci vuole un'ora**), **ci vogliono** — с множественным (**ci vogliono due ore**). Вопрос звучит так: **Quanto tempo ci vuole?** Те же две формы говорят и о том, что нужно: **Per il treno ci vuole il biglietto** («для поезда нужен билет»), **Per due persone ci vogliono due biglietti** («для двух человек нужны два билета»).\n\nДля маршрута используйте **da** ... **a** ...: **da Bologna a Firenze**. **Partire per** — уезжать в пункт назначения (**parto per Roma**), а **partire da** — отправляться из места или с пути (**parte dal binario 3**). **Arrivare a** — приезжать в город (**arrivo a Firenze**), **arrivare in** — приезжать в страну или область (**arrivare in Toscana**), а ещё **arrivare alla stazione**.\n\nДля средств передвижения используйте **in** без артикля: **in treno**, **in autobus**, **in macchina**. Когда речь о конкретном транспорте, используйте **con** + артикль: **con il treno delle 8:10**, **con l'autobus 25**. «Пешком» — **a piedi**.\n\n**Se** («если») здесь изучается как один устойчивый оборот, который нужно выучить целиком: **Se è tardi, torno a casa in taxi.** («Если уже поздно, я еду домой на такси.»)",
      "table": [
       [
-       "EN: ci vuole (+ singular)",
-       "EN: it takes",
+       "ci vuole (+ ед. ч.)",
+       "требуется, занимает (о времени)",
        "Ci vuole un'ora."
       ],
       [
-       "EN: ci vogliono (+ plural)",
-       "EN: it takes",
+       "ci vogliono (+ мн. ч.)",
+       "требуются, занимает (о времени)",
        "Ci vogliono trentotto minuti."
       ],
       [
        "Quanto tempo ci vuole?",
-       "EN: How long does it take?",
+       "Сколько времени это занимает?",
        "Quanto tempo ci vuole in treno?"
       ],
       [
        "da ... a ...",
-       "EN: from ... to ...",
+       "от ... до ...",
        "da Bologna a Firenze"
       ],
       [
        "partire per",
-       "EN: to leave for",
+       "уезжать в, отправляться в",
        "Parto per Firenze."
       ],
       [
        "partire da",
-       "EN: to leave from",
+       "отправляться из, с",
        "Il treno parte dal binario 5."
       ],
       [
        "arrivare a",
-       "EN: to arrive in, at",
+       "приезжать, прибывать в",
        "Arriviamo a Firenze alle nove."
       ],
       [
        "in treno, in autobus, a piedi",
-       "EN: by train, by bus, on foot",
+       "поездом, автобусом, пешком",
        "Vado a Firenze in treno."
       ]
      ],
      "examples": [
-      "EN: Tomorrow I'm going to work by bicycle, not on foot.",
-      "EN: From Bologna to Modena it takes thirty minutes by train.",
-      "EN: The train to Venice leaves from platform eight.",
-      "EN: How long does it take to the station on foot?"
+      "Завтра я еду на работу на велосипеде, а не пешком.",
+      "От Болоньи до Модены на поезде тридцать минут.",
+      "Поезд в Венецию отправляется с пути восемь.",
+      "Сколько времени идти пешком до вокзала?"
      ]
     }
    ],
    "phrases": [
-    "EN: A ticket to Florence, please.",
-    "EN: What time does the next train leave?",
-    "EN: Which platform does the train leave from?",
-    "EN: How long does it take by coach?",
-    "EN: By underground it takes ten minutes.",
-    "EN: Is the train late?",
-    "EN: Excuse me, do you know where the information office is?",
-    "EN: Do I have to validate the ticket?",
-    "EN: Which stop do I have to get off at?",
-    "EN: Can I pay by credit card?",
-    "EN: Excuse me, is the seat free?",
-    "EN: Get on the train, it's late!",
-    "EN: Tomorrow I'm taking the eight o'clock train.",
-    "EN: I'm going to the station by bus.",
-    "EN: Where can I buy the bus ticket?",
-    "EN: What time does the train arrive in Ravenna?",
-    "EN: We have to leave early tomorrow.",
-    "EN: I want to go to Florence on Saturday.",
-    "EN: Do you know what time the coach leaves?",
-    "EN: On foot it takes a quarter of an hour.",
-    "EN: Tomorrow we're going to Ravenna by train.",
-    "EN: Where can I get a ticket?",
-    "EN: Can you tell me what time the train leaves?",
-    "EN: I don't know: ask at the information office.",
-    "EN: I prefer to go by bike, not by car."
+    "Один билет во Флоренцию, пожалуйста.",
+    "Во сколько отправляется следующий поезд?",
+    "С какого пути отправляется поезд?",
+    "Сколько времени занимает дорога на автобусе?",
+    "На метро это десять минут.",
+    "Поезд опаздывает?",
+    "Извините, вы не знаете, где справочное бюро?",
+    "Мне нужно компостировать билет?",
+    "На какой остановке мне нужно выходить?",
+    "Можно заплатить кредитной картой?",
+    "Извините, это место свободно?",
+    "Садись в поезд, уже поздно!",
+    "Завтра я еду на поезде в восемь часов.",
+    "Я еду на вокзал на автобусе.",
+    "Где я могу купить билет на автобус?",
+    "Во сколько поезд прибывает в Равенну?",
+    "Завтра нам нужно выехать рано.",
+    "Я хочу поехать во Флоренцию в субботу.",
+    "Ты не знаешь, во сколько отправляется междугородный автобус?",
+    "Пешком идти четверть часа.",
+    "Завтра мы едем в Равенну на поезде.",
+    "Где можно купить билет?",
+    "Вы не подскажете, во сколько отправляется поезд?",
+    "Не знаю: спроси в справочном бюро.",
+    "Я предпочитаю ездить на велосипеде, а не на машине."
    ],
    "dialogue": {
-    "setting": "EN: At the school café, Pablo asks Sara how best to get to Florence.",
+    "setting": "В школьном кафе Пабло спрашивает Сару, как лучше всего добраться до Флоренции.",
     "lines": [
-     "EN: Hi Sara! On Saturday Ana and I are leaving for Florence.",
-     "EN: How lovely! Are you going by train or by coach?",
-     "EN: I don't know. Do you know how long it takes by train?",
-     "EN: Yes, by train it takes thirty-eight minutes.",
-     "EN: And by coach?",
-     "EN: By coach it takes two hours.",
-     "EN: Two hours? That's a lot! And how much is the ticket?",
-     "EN: The train costs 15 euros, the coach 8.",
-     "EN: All right, we'll take the train. What time does it leave?",
-     "EN: There's a train at ten past eight.",
-     "EN: And in the evening, to come back?",
-     "EN: There's a train at 19:20. Buy the tickets at the station!"
+     "Привет, Сара! В субботу мы с Аной уезжаем во Флоренцию.",
+     "Как здорово! Вы поедете на поезде или на междугородном автобусе?",
+     "Не знаю. Ты не знаешь, сколько времени ехать на поезде?",
+     "Да, на поезде ехать тридцать восемь минут.",
+     "А на междугородном автобусе?",
+     "На междугородном автобусе ехать два часа.",
+     "Два часа? Это много! А сколько стоит билет?",
+     "Поезд стоит 15 евро, автобус — 8.",
+     "Хорошо, поедем на поезде. Во сколько он отправляется?",
+     "Есть поезд в восемь десять.",
+     "А вечером, чтобы вернуться?",
+     "Есть поезд в 19:20. Купите билеты на вокзале!"
     ],
     "questions": [
      {
-      "en": "EN: When are Pablo and Ana leaving?"
+      "en": "Когда уезжают Пабло и Ана?"
      },
      {
-      "en": "EN: Where are Pablo and Ana going?"
+      "en": "Куда едут Пабло и Ана?"
      },
      {
-      "en": "EN: How long does it take by train?"
+      "en": "Сколько времени ехать на поезде?"
      },
      {
-      "en": "EN: How long does it take by coach?"
+      "en": "Сколько времени ехать на междугородном автобусе?"
      },
      {
-      "en": "EN: How much is the train ticket?"
+      "en": "Сколько стоит билет на поезд?"
      },
      {
-      "en": "EN: How much is the coach ticket?"
+      "en": "Сколько стоит билет на междугородный автобус?"
      }
     ]
    },
@@ -9594,301 +9594,301 @@ ITALIANO.addLanguage({
     "Я возвращаюсь из офиса в шесть.",
     "Книга студента лежит на столе.",
     "Книги студентов здесь.",
-    "EN: Emma gets out of the car in front of the school.",
-    "EN: The passport is in the rucksack.",
-    "EN: We get on the nine o'clock coach.",
-    "EN: I'm taking the seven o'clock coach.",
-    "EN: The phone number is in the diary.",
-    "EN: Roberto goes to the airport by car.",
-    "EN: The cat is sleeping on the car.",
-    "EN: The train's delay is ten minutes.",
-    "EN: My aunt lives in the United States.",
-    "EN: The teacher talks to the students.",
-    "EN: I get off the tram in front of the museum.",
-    "EN: Excuse me, do you know what time the train to Modena leaves? (formal)",
-    "EN: Marco, do you know where the bus stop is? (informal)",
-    "EN: I can't swim.",
-    "EN: We don't know where platform three is.",
-    "EN: My parents can't speak English.",
-    "EN: Giulia can cook very well.",
-    "EN: I always say thank you.",
-    "EN: What do you say, Marco? Train or coach? (informal)",
-    "EN: The teacher always says good morning to the students.",
-    "EN: We always say good morning to the barista.",
-    "EN: Guys, what do you (plural) say? Shall we go by train?",
-    "EN: Italians say 'ciao' to their friends.",
-    "EN: Excuse me, what are you saying? I don't understand. (formal)",
-    "EN: Ana, do you know what time the ticket office opens? (informal)",
-    "EN: Professor, do you know how much the ticket to Ravenna costs? (formal)",
-    "EN: From my house to the university it takes twenty minutes.",
-    "EN: By plane it takes an hour.",
-    "EN: From the station to the museum it takes five minutes on foot.",
-    "EN: By moped it takes a quarter of an hour.",
-    "EN: Tomorrow Paola leaves for Rome.",
-    "EN: The coach to Ravenna leaves from the station at seven.",
-    "EN: From Rome to Naples it takes two hours by train.",
-    "EN: From Milan to Venice it takes three hours by car.",
-    "EN: I go to work by underground.",
-    "EN: My mother goes into town on foot.",
-    "EN: Paola arrives in Venice at ten.",
-    "EN: Silvia arrives in Italy tomorrow.",
-    "EN: How long does it take from here to the airport?",
-    "EN: To get to the sea it takes two hours.",
-    "EN: I'm going to Florence on the nine o'clock train.",
-    "EN: Are you (plural) leaving for Capri tomorrow?",
-    "EN: Here are the children's tickets.",
-    "EN: I'm getting off at the next stop.",
-    "EN: Smoking is forbidden on trains.",
-    "EN: The station is in the centre of the city.",
-    "EN: Chiara and Roberto are going to the Netherlands by plane.",
-    "EN: Are there many trains in the United States?",
-    "EN: At Christmas Tom goes back to the United States, to Boston.",
-    "EN: What language do they speak in the Netherlands?",
-    "EN: Luigi is Italian, but he studies in the United States.",
-    "EN: My grandparents live in the Netherlands, in a small town.",
-    "EN: Sara goes to the hospital by bus.",
-    "EN: Paola goes back to Naples on the seven o'clock coach.",
-    "EN: The station is near: we're going on foot.",
-    "EN: Marco goes to the university on the number six tram.",
-    "EN: On Saturday I'm leaving early: the train is at ten past eight.",
-    "EN: Pablo and Ana are leaving for Florence on Saturday morning.",
-    "EN: Guys, what time are you (plural) leaving tomorrow?"
+    "Эмма выходит из машины перед школой.",
+    "Паспорт лежит в рюкзаке.",
+    "Мы садимся в девятичасовой междугородный автобус.",
+    "Я еду на семичасовом междугородном автобусе.",
+    "Номер телефона записан в ежедневнике.",
+    "Роберто едет в аэропорт на машине.",
+    "Кошка спит на машине.",
+    "Опоздание поезда — десять минут.",
+    "Моя тётя живёт в Соединённых Штатах.",
+    "Преподаватель обращается к студентам.",
+    "Я выхожу из трамвая перед музеем.",
+    "Извините, вы не знаете, во сколько отправляется поезд в Модену? (на «вы»)",
+    "Марко, ты знаешь, где остановка автобуса? (на «ты»)",
+    "Я не умею плавать.",
+    "Мы не знаем, где третья платформа.",
+    "Мои родители не умеют говорить по-английски.",
+    "Джулия очень хорошо умеет готовить.",
+    "Я всегда говорю «спасибо».",
+    "Что ты скажешь, Марко? Поезд или междугородный автобус? (на «ты»)",
+    "Преподаватель всегда говорит студентам «доброе утро».",
+    "Мы всегда говорим бариста «доброе утро».",
+    "Ребята, что скажете (мн. ч.)? Поедем на поезде?",
+    "Итальянцы говорят друзьям «ciao».",
+    "Извините, что вы говорите? Я не понимаю. (на «вы»)",
+    "Ана, ты знаешь, во сколько открывается касса? (на «ты»)",
+    "Профессор, вы знаете, сколько стоит билет до Равенны? (на «вы»)",
+    "От моего дома до университета нужно двадцать минут.",
+    "На самолёте нужен один час.",
+    "От вокзала до музея пять минут пешком.",
+    "На мопеде нужно четверть часа.",
+    "Завтра Паола уезжает в Рим.",
+    "Междугородный автобус в Равенну отправляется от вокзала в семь.",
+    "От Рима до Неаполя ехать два часа на поезде.",
+    "От Милана до Венеции ехать три часа на машине.",
+    "Я езжу на работу на метро.",
+    "Моя мама ходит в центр пешком.",
+    "Паола приезжает в Венецию в десять.",
+    "Сильвия приезжает в Италию завтра.",
+    "Сколько времени отсюда до аэропорта?",
+    "Чтобы добраться до моря, нужно два часа.",
+    "Я еду во Флоренцию на девятичасовом поезде.",
+    "Вы завтра уезжаете на Капри? (мн. ч.)",
+    "Вот билеты детей.",
+    "Я выхожу на следующей остановке.",
+    "В поездах курить запрещено.",
+    "Вокзал находится в центре города.",
+    "Кьяра и Роберто летят в Нидерланды на самолёте.",
+    "В Соединённых Штатах много поездов?",
+    "На Рождество Том возвращается в Соединённые Штаты, в Бостон.",
+    "На каком языке говорят в Нидерландах?",
+    "Луиджи итальянец, но учится в Соединённых Штатах.",
+    "Мои бабушка и дедушка живут в Нидерландах, в маленьком городе.",
+    "Сара ездит в больницу на автобусе.",
+    "Паола возвращается в Неаполь на семичасовом междугородном автобусе.",
+    "Вокзал близко: мы идём пешком.",
+    "Марко едет в университет на трамвае номер шесть.",
+    "В субботу я уезжаю рано: поезд в десять минут девятого.",
+    "Пабло и Ана уезжают во Флоренцию в субботу утром.",
+    "Ребята, во сколько вы (мн. ч.) уезжаете завтра?"
    ],
    "roleplay": {
-    "scenario": "EN: You are at a small station and your train is not on the board. Ask the employee whether it is late, which platform it leaves from and how long the journey takes."
+    "scenario": "Вы на небольшом вокзале, и вашего поезда нет на табло. Спросите у служащего, опаздывает ли он, с какой платформы он отправляется и сколько времени длится поездка."
    },
    "culture": "В городских автобусах билет обычно покупают до посадки — в tabaccheria (табачной лавке), в газетном киоске или в автомате — и компостируют в аппарате в салоне. За поездку с непрокомпостированным билетом можно получить штраф.",
    "reading": {
-    "en": "EN: Hi, everyone!\n\nOn Friday we are going to Ravenna by train. We'll meet at 8:15 at the station, in front of the ticket office. The train leaves at 8:36 from platform 3 and arrives in Ravenna at 9:50: it takes an hour and a quarter.\n\nThe ticket costs 9 euros. You have to buy the ticket beforehand and bring a bottle of water. To come back, we are taking the 18:05 train.\n\nIf you have any questions, write to me or to the school office.\n\nSee you soon!\nPaolo Bianchi",
+    "en": "Всем привет!\n\nВ пятницу мы едем в Равенну на поезде. Встречаемся в 8:15 на вокзале, перед кассой. Поезд отправляется в 8:36 с платформы 3 и прибывает в Равенну в 9:50: в пути час с четвертью.\n\nБилет стоит 9 евро. Билет нужно купить заранее и взять с собой бутылку воды. Обратно мы поедем на поезде в 18:05.\n\nЕсли у вас есть вопросы, напишите мне или в секретариат школы.\n\nДо скорой встречи!\nПаоло Бьянки",
     "questions": [
      {
-      "en": "EN: When are the young people going to Ravenna?"
+      "en": "Когда молодые люди едут в Равенну?"
      },
      {
-      "en": "EN: How are they going to Ravenna?"
+      "en": "Как они едут в Равенну?"
      },
      {
-      "en": "EN: What time do they meet at the station?"
+      "en": "Во сколько они встречаются на вокзале?"
      },
      {
-      "en": "EN: Where do they meet?"
+      "en": "Где они встречаются?"
      },
      {
-      "en": "EN: Which platform does the train leave from?"
+      "en": "С какой платформы отправляется поезд?"
      },
      {
-      "en": "EN: How long does it take to get to Ravenna?"
+      "en": "Сколько времени занимает дорога до Равенны?"
      }
     ],
     "tf": [
-     "EN: The young people are going to Ravenna on Friday.",
-     "EN: The young people are going to Ravenna by coach.",
-     "EN: The meeting point is in front of the ticket office.",
-     "EN: The meeting is at 8:36.",
-     "EN: The train leaves from platform 3.",
-     "EN: The train arrives in Ravenna at 9:15.",
-     "EN: It takes two hours to get to Ravenna.",
-     "EN: The train leaves at 8:15."
+     "Молодые люди едут в Равенну в пятницу.",
+     "Молодые люди едут в Равенну на междугородном автобусе.",
+     "Место встречи — перед кассой.",
+     "Встреча в 8:36.",
+     "Поезд отправляется с платформы 3.",
+     "Поезд прибывает в Равенну в 9:15.",
+     "Дорога до Равенны занимает два часа.",
+     "Поезд отправляется в 8:15."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Ci vuole or ci vogliono?",
+     "ask": "Ci vuole или ci vogliono?",
      "bins": [
-      "EN: ci vuole",
-      "EN: ci vogliono"
+      "ci vuole",
+      "ci vogliono"
      ]
     },
     {
-     "ask": "EN: Is the speaker using tu or Lei?",
+     "ask": "Говорящий обращается на «ты» (tu) или на «вы» (Lei)?",
      "bins": [
-      "EN: tu",
-      "EN: Lei"
+      "tu",
+      "Lei"
      ]
     },
     {
-     "en": "EN: On Saturday Emma leaves for Venice. She goes to the station by bus and buys the ticket at the ticket office. The train leaves from platform eight at 8:22. From Bologna to Venice it takes two hours."
+     "en": "В субботу Эмма уезжает в Венецию. На вокзал она едет на автобусе и покупает билет в кассе. Поезд отправляется с платформы восемь в 8:22. От Болоньи до Венеции два часа пути."
     },
     {
-     "en": "EN: Do you know where the ticket office is? (formal)"
+     "en": "Вы не знаете, где касса? (на «вы»)"
     },
     {
-     "en": "EN: Do you (plural) know how to say 'binario' in English?"
+     "en": "Вы (мн. ч.) знаете, как по-английски будет «binario»?"
     },
     {
-     "en": "EN: Are you (plural) leaving for Rome tomorrow?"
+     "en": "Вы (мн. ч.) завтра уезжаете в Рим?"
     },
     {
-     "en": "EN: We always say thank you."
+     "en": "Мы всегда говорим «спасибо»."
     },
     {
-     "en": "EN: The boy can't swim."
+     "en": "Мальчик не умеет плавать."
     },
     {
-     "en": "EN: The student says good morning to the teacher."
+     "en": "Студент говорит учителю «доброе утро»."
     },
     {
-     "en": "EN: I don't know what time the coach leaves."
+     "en": "Я не знаю, во сколько отправляется автобус."
     }
    ],
    "pratica": {
-    "setting": "EN: At the ticket office of Bologna Centrale, Pablo buys return tickets to Florence for himself and his sister.",
+    "setting": "В кассе вокзала Болонья-Центральная Пабло покупает билеты туда и обратно во Флоренцию для себя и своей сестры.",
     "lines": [
-     "EN: Good morning. On Saturday I'm going to Florence with my sister: I'd like two tickets.",
-     "EN: Single or return?",
-     "EN: Return: we're coming back to Bologna on Saturday evening, on the 19:20 train.",
-     "EN: Fine. And what time do you want to leave on Saturday morning?",
-     "EN: On the 8:10 train. How much is it in second class?",
-     "EN: Fifteen euros per person for the outward journey and fifteen for the return journey.",
-     "EN: And which platform does it leave from? How long does it take?",
-     "EN: From platform five. It arrives in Florence at eight forty-eight: it takes thirty-eight minutes. For two people, the total is sixty euros.",
-     "EN: I'm paying cash: here are 60 euros. Thank you and goodbye!"
+     "Добрый день. В субботу я еду во Флоренцию с сестрой: мне нужны два билета.",
+     "В один конец или туда и обратно?",
+     "Туда и обратно: мы возвращаемся в Болонью в субботу вечером, на поезде в 19:20.",
+     "Хорошо. А во сколько вы хотите уехать в субботу утром?",
+     "На поезде в 8:10. Сколько стоит билет во втором классе?",
+     "Пятнадцать евро с человека туда и пятнадцать обратно.",
+     "А с какой платформы он отправляется? Сколько времени в пути?",
+     "С платформы пять. Он прибывает во Флоренцию в восемь сорок восемь: в пути тридцать восемь минут. За двоих всего шестьдесят евро.",
+     "Плачу наличными: вот 60 евро. Спасибо и до свидания!"
     ],
     "phrases": [
      [
-      "EN: Asking for a ticket to a place",
-      "EN: I'd like a ticket to Ravenna."
+      "Просим билет до нужного места",
+      "Я хотел бы билет до Равенны."
      ],
      [
-      "EN: Single or return",
-      "EN: A return to Modena, please."
+      "В один конец или туда и обратно",
+      "Билет до Модены туда и обратно, пожалуйста."
      ],
      [
-      "EN: Asking when the next train leaves",
-      "EN: When does the next train to Venice leave?"
+      "Спрашиваем, когда отправляется следующий поезд",
+      "Когда отправляется следующий поезд до Венеции?"
      ],
      [
-      "EN: Asking which platform",
-      "EN: Which platform does the train to Rimini leave from?"
+      "Спрашиваем, с какой платформы",
+      "С какой платформы отправляется поезд до Римини?"
      ],
      [
-      "EN: Asking how long it takes",
-      "EN: How long does it take to get to Florence?"
+      "Спрашиваем, сколько времени в пути",
+      "Сколько времени занимает дорога до Флоренции?"
      ],
      [
-      "EN: Asking whether you have to change",
-      "EN: For Ravenna, do I have to take another train?"
+      "Спрашиваем, нужна ли пересадка",
+      "До Равенны мне нужно пересесть на другой поезд?"
      ],
      [
-      "EN: Asking the price",
-      "EN: How much is a ticket to Modena?"
+      "Спрашиваем цену",
+      "Сколько стоит билет до Модены?"
      ],
      [
-      "EN: Asking another traveller",
-      "EN: Excuse me, do you know what time the train arrives?"
+      "Обращаемся к другому пассажиру",
+      "Извините, вы не знаете, во сколько прибывает поезд?"
      ]
     ],
     "tf": [
-     "EN: Pablo is going to Florence with his sister.",
-     "EN: Pablo wants three tickets.",
-     "EN: Pablo and his sister come back to Bologna on Sunday.",
-     "EN: Pablo and his sister come back on the 19:20 train.",
-     "EN: Pablo wants to leave on the 8:10 train.",
-     "EN: Pablo asks the price in first class.",
-     "EN: The train leaves from platform 8.",
-     "EN: The total is 30 euros."
+     "Пабло едет во Флоренцию с сестрой.",
+     "Пабло хочет три билета.",
+     "Пабло и его сестра возвращаются в Болонью в воскресенье.",
+     "Пабло и его сестра возвращаются на поезде в 19:20.",
+     "Пабло хочет уехать на поезде в 8:10.",
+     "Пабло спрашивает цену в первом классе.",
+     "Поезд отправляется с платформы 8.",
+     "Всего 30 евро."
     ]
    },
    "realia": [
     {
-     "en": "EN: Departures\nTime | Destination | Train | Platform | Minutes late\n7:52 | Milano Centrale | High-speed | 6 | 0\n8:05 | Rimini | Regional | 2 | 5\n8:10 | Florence | High-speed | 5 | 0\n8:22 | Venice | High-speed | 8 | 10\n8:36 | Ravenna | Regional | 3 | 0\n8:50 | Modena | Regional | 4 | 0",
+     "en": "Отправление\nВремя | Направление | Поезд | Платформа | Опоздание (мин)\n7:52 | Milano Centrale | Скоростной | 6 | 0\n8:05 | Римини | Региональный | 2 | 5\n8:10 | Флоренция | Скоростной | 5 | 0\n8:22 | Венеция | Скоростной | 8 | 10\n8:36 | Равенна | Региональный | 3 | 0\n8:50 | Модена | Региональный | 4 | 0",
      "tf": [
-      "EN: The train to Milano Centrale leaves at 7:52.",
-      "EN: The train to Milano Centrale leaves from platform 2.",
-      "EN: The train to Rimini is five minutes late.",
-      "EN: The train to Rimini leaves at 8:50.",
-      "EN: The train to Florence is late.",
-      "EN: The 8:22 train goes to Venice.",
-      "EN: The train to Venice leaves from platform 6.",
-      "EN: The train to Ravenna is late."
+      "Поезд до Milano Centrale отправляется в 7:52.",
+      "Поезд до Milano Centrale отправляется с платформы 2.",
+      "Поезд до Римини опаздывает на пять минут.",
+      "Поезд до Римини отправляется в 8:50.",
+      "Поезд до Флоренции опаздывает.",
+      "Поезд в 8:22 идёт в Венецию.",
+      "Поезд до Венеции отправляется с платформы 6.",
+      "Поезд до Равенны опаздывает."
      ]
     },
     {
-     "en": "EN: Ticket\nFrom: Bologna Centrale\nTo: Florence\nDay: 06/07\nDeparture: 8:10\nArrival: 8:48\nClass: Second\nCoach and seat: 4, 12A\nPrice: 15.00 euros",
+     "en": "Билет\nОткуда: Bologna Centrale\nКуда: Флоренция\nДата: 06/07\nОтправление: 8:10\nПрибытие: 8:48\nКласс: второй\nВагон и место: 4, 12A\nЦена: 15.00 евро",
      "tf": [
-      "EN: The train leaves from Bologna Centrale.",
-      "EN: The train leaves from Florence.",
-      "EN: The ticket is for Venice.",
-      "EN: The ticket is for 06/07.",
-      "EN: The train leaves at 8:10.",
-      "EN: The train leaves at 8:48.",
-      "EN: The train arrives in Florence at 9:48.",
-      "EN: The ticket is first class."
+      "Поезд отправляется из Bologna Centrale.",
+      "Поезд отправляется из Флоренции.",
+      "Билет до Венеции.",
+      "Билет на 06/07.",
+      "Поезд отправляется в 8:10.",
+      "Поезд отправляется в 8:48.",
+      "Поезд прибывает во Флоренцию в 9:48.",
+      "Билет первого класса."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Ladies and gentlemen, good morning. The ten past eight train to Florence is not leaving from platform five today. The train leaves from platform seven. The ten past eight train to Florence is at platform seven, not at platform five. Thank you.",
+     "en": "Дамы и господа, доброе утро. Поезд на Флоренцию в восемь десять сегодня отправляется не с пятой платформы. Поезд отправляется с седьмой платформы. Поезд на Флоренцию в восемь десять стоит на седьмой платформе, а не на пятой. Спасибо.",
      "tf": [
-      "EN: The train is going to Florence.",
-      "EN: The train is going to Venice.",
-      "EN: The train leaves at ten past eight.",
-      "EN: The train leaves at ten past seven.",
-      "EN: Today the train leaves from platform seven.",
-      "EN: Today the train leaves from platform five.",
-      "EN: The train is at platform eight."
+      "Поезд идёт во Флоренцию.",
+      "Поезд идёт в Венецию.",
+      "Поезд отправляется в десять минут девятого.",
+      "Поезд отправляется в десять минут восьмого.",
+      "Сегодня поезд отправляется с седьмой платформы.",
+      "Сегодня поезд отправляется с пятой платформы.",
+      "Поезд стоит на восьмой платформе."
      ],
      "questions": [
       {
-       "en": "EN: Where is the train going?"
+       "en": "Куда идёт поезд?"
       },
       {
-       "en": "EN: What time does the train leave?"
+       "en": "В котором часу отправляется поезд?"
       },
       {
-       "en": "EN: Which platform is the train leaving from today?"
+       "en": "С какой платформы сегодня отправляется поезд?"
       }
      ]
     },
     {
-     "en": "EN: Ladies and gentlemen, good evening. The eighteen fifteen train from Modena is arriving ten minutes late, at eighteen twenty-five. The train arrives at platform four. Sorry for the delay.",
+     "en": "Дамы и господа, добрый вечер. Поезд из Модены, прибывающий в восемнадцать пятнадцать, опаздывает на десять минут и прибудет в восемнадцать двадцать пять. Поезд прибывает на четвёртую платформу. Приносим извинения за задержку.",
      "tf": [
-      "EN: The train is coming from Modena.",
-      "EN: The train is coming from Florence.",
-      "EN: The train is late.",
-      "EN: The train is five minutes late.",
-      "EN: The train arrives at eighteen twenty-five.",
-      "EN: The train arrives at eighteen fifteen.",
-      "EN: The train arrives at platform four.",
-      "EN: The train arrives at platform five."
+      "Поезд идёт из Модены.",
+      "Поезд идёт из Флоренции.",
+      "Поезд опаздывает.",
+      "Поезд опаздывает на пять минут.",
+      "Поезд прибывает в восемнадцать двадцать пять.",
+      "Поезд прибывает в восемнадцать пятнадцать.",
+      "Поезд прибывает на четвёртую платформу.",
+      "Поезд прибывает на пятую платформу."
      ],
      "questions": [
       {
-       "en": "EN: Where is the train coming from?"
+       "en": "Откуда идёт поезд?"
       },
       {
-       "en": "EN: How many minutes late is the train?"
+       "en": "На сколько минут опаздывает поезд?"
       },
       {
-       "en": "EN: What time does the train arrive?"
+       "en": "В котором часу прибывает поезд?"
       }
      ]
     }
    ],
    "writing2": {
-    "prompt": "EN: Write an e-mail to a coach or railway company (15-30 words): you want to travel from one city to another on a given day. Ask the departure times and the price of a return ticket."
+    "prompt": "Напишите письмо (e-mail) в автобусную или железнодорожную компанию (15–30 слов): вы хотите поехать из одного города в другой в определённый день. Спросите время отправления и цену билета туда и обратно."
    },
    "speaking": {
-    "prompt": "EN: You are at a ticket office. Say where you want to go, when, and what kind of ticket you want; then ask three things.",
+    "prompt": "Вы в билетной кассе. Скажите, куда вы хотите поехать, когда и какой билет вам нужен; затем задайте три вопроса.",
     "points": [
-     "EN: where you want to go",
-     "EN: when you want to leave",
-     "EN: what kind of ticket you want",
-     "EN: three questions: the price, the platform and how long it takes"
+     "куда вы хотите поехать",
+     "когда вы хотите выехать",
+     "какой билет вам нужен",
+     "три вопроса: о цене, о платформе и о времени в пути"
     ]
    }
   },
   "a1-14": {
-   "subtitle": "EN: Market, supermarket and quantities",
+   "subtitle": "Рынок, супермаркет и количества",
    "goals": [
-    "EN: Ask for an amount of something and say how much you want",
-    "EN: Ask the price of one thing and of several",
-    "EN: Shop at a market stall and at a counter",
-    "EN: Say there is much, little or too much of something",
-    "EN: Follow a simple recipe"
+    "Просить определённое количество чего-либо и говорить, сколько вам нужно",
+    "Спрашивать цену одной вещи и нескольких",
+    "Делать покупки на рыночном прилавке и в магазине у прилавка",
+    "Говорить, что чего-то много, мало или слишком много",
+    "Следовать простому рецепту"
    ],
    "vocab": [
     [
@@ -9908,52 +9908,52 @@ ITALIANO.addLanguage({
      "На рынке недорого."
     ],
     [
-     "EN: to go shopping",
-     "EN: On Saturdays Giulia goes shopping in the centre."
+     "ходить по магазинам",
+     "По субботам Джулия ходит по магазинам в центре."
     ],
     [
-     "EN: butcher's",
-     "EN: I buy chicken at the butcher's."
+     "мясная лавка",
+     "В мясной лавке я покупаю курицу."
     ],
     [
-     "EN: bakery; oven",
-     "EN: I buy bread at the bakery near home."
+     "пекарня / печь",
+     "Я покупаю хлеб в пекарне рядом с домом."
     ],
     [
-     "EN: bakery",
-     "EN: The bakery opens at seven."
+     "булочная",
+     "Булочная открывается в семь."
     ],
     [
      "продавец овощей и фруктов",
-     "EN: The greengrocer has some very good oranges."
+     "У продавца овощей и фруктов есть очень хорошие апельсины."
     ],
     [
-     "EN: grocer's",
-     "EN: The grocer's closes at eight."
+     "продуктовый магазин",
+     "Продуктовый магазин закрывается в восемь."
     ],
     [
-     "EN: customer",
-     "EN: The customer is waiting at the till."
+     "покупатель",
+     "Покупатель ждёт у кассы."
     ],
     [
-     "EN: shopping centre",
-     "EN: We're going to the shopping centre by car."
+     "торговый центр",
+     "Мы едем в торговый центр на машине."
     ],
     [
-     "EN: to cost",
-     "EN: Bananas don't cost much."
+     "стоить",
+     "Бананы стоят недорого."
     ],
     [
-     "EN: offer; in offerta: on offer",
-     "EN: Today the cheese is on offer."
+     "предложение; in offerta: по акции",
+     "Сегодня сыр по акции."
     ],
     [
-     "EN: fishmonger's",
-     "EN: On Fridays I buy fish at the fishmonger's."
+     "рыбный магазин",
+     "По пятницам я покупаю рыбу в рыбном магазине."
     ],
     [
-     "EN: delicatessen",
-     "EN: The delicatessen in the square has some very good cold meats."
+     "колбасная лавка (магазин колбас и мясных деликатесов)",
+     "В колбасной лавке на площади очень вкусные колбасы и мясные деликатесы."
     ],
     [
      "яблоко",
@@ -9964,52 +9964,52 @@ ITALIANO.addLanguage({
      "Мне нравятся помидоры."
     ],
     [
-     "EN: potato",
-     "EN: I'm buying a kilo of potatoes."
+     "картофелина / картофель",
+     "Я покупаю килограмм картофеля."
     ],
     [
-     "EN: mushroom",
-     "EN: I don't like mushrooms."
+     "гриб",
+     "Мне не нравятся грибы."
     ],
     [
-     "EN: carrot",
-     "EN: Cut the carrots, please."
+     "морковь",
+     "Нарежь морковь, пожалуйста."
     ],
     [
-     "EN: courgette",
-     "EN: Courgettes cost three euros a kilo."
+     "кабачок",
+     "Кабачки стоят три евро за килограмм."
     ],
     [
      "лук, луковица",
-     "EN: I don't put onion in the sauce."
+     "Я не кладу лук в соус."
     ],
     [
      "чеснок",
-     "EN: Marco doesn't eat garlic."
+     "Марко не ест чеснок."
     ],
     [
-     "EN: orange",
-     "EN: I eat an orange every day."
+     "апельсин",
+     "Каждый день я ем апельсин."
     ],
     [
-     "EN: banana",
-     "EN: Tom eats a banana at breakfast."
+     "банан",
+     "Том ест банан на завтрак."
     ],
     [
-     "EN: pear",
-     "EN: The pears are a bit expensive."
+     "груша",
+     "Груши немного дороговаты."
     ],
     [
-     "EN: olive",
-     "EN: Put some olives in the salad."
+     "олива, маслина",
+     "Положи в салат немного оливок."
     ],
     [
-     "EN: strawberry",
-     "EN: Strawberries are very good in May."
+     "клубника",
+     "Клубника в мае очень вкусная."
     ],
     [
-     "EN: lemon",
-     "EN: I'd like a tea with lemon."
+     "лимон",
+     "Я бы хотел чай с лимоном."
     ],
     [
      "килограмм",
@@ -10021,139 +10021,139 @@ ITALIANO.addLanguage({
     ],
     [
      "ломтик, кусок",
-     "EN: Can you give me a slice of cake?"
+     "Вы не дадите мне кусок торта?"
     ],
     [
-     "EN: egg",
-     "EN: At breakfast I eat an egg."
+     "яйцо",
+     "На завтрак я ем яйцо."
     ],
     [
-     "EN: salami",
-     "EN: The salami is too salty for me."
+     "салями",
+     "Салями для меня слишком солёная."
     ],
     [
-     "EN: gram",
-     "EN: One etto is a hundred grams."
+     "грамм",
+     "Один etto — это сто граммов."
     ],
     [
-     "EN: half a kilo",
-     "EN: I'm buying half a kilo of bread."
+     "полкило",
+     "Я покупаю полкило хлеба."
     ],
     [
-     "EN: litre",
-     "EN: I drink a litre of water a day."
+     "литр",
+     "Я пью литр воды в день."
     ],
     [
-     "EN: oil",
-     "EN: Italian oil is good but expensive."
+     "масло (растительное)",
+     "Итальянское масло хорошее, но дорогое."
     ],
     [
-     "EN: salt",
-     "EN: I don't put much salt in the pasta."
+     "соль",
+     "В пасту я не кладу много соли."
     ],
     [
-     "EN: pepper",
-     "EN: Do you want some pepper on the pasta?"
+     "перец",
+     "Хочешь перца на пасту?"
     ],
     [
-     "EN: mozzarella",
-     "EN: I'm buying a mozzarella for the pizza."
+     "моцарелла",
+     "Я покупаю моцареллу для пиццы."
     ],
     [
-     "EN: pack",
-     "EN: A pack of biscuits costs two euros."
+     "упаковка",
+     "Упаковка печенья стоит два евро."
     ],
     [
      "взвешивать",
-     "EN: The greengrocer weighs the apples."
+     "Зеленщик взвешивает яблоки."
     ],
     [
-     "EN: cold meats",
-     "EN: My husband doesn't eat cold meats."
+     "колбасы и ветчины (мясные деликатесы)",
+     "Мой муж не ест колбасы и ветчину."
     ],
     [
-     "EN: flour",
-     "EN: For the cake you need half a kilo of flour."
+     "мука",
+     "Для торта нужно полкило муки."
     ],
     [
-     "EN: box, tin",
-     "EN: I'm buying a tin of tomatoes."
+     "коробка, банка",
+     "Я покупаю банку помидоров."
     ],
     [
      "(банковская) карта",
      "Я заплачу картой."
     ],
     [
-     "EN: to put",
-     "EN: I put milk in my coffee."
+     "класть, ставить",
+     "Я наливаю молоко в кофе."
     ],
     [
-     "EN: seasoning",
-     "EN: For the salad, the seasoning is oil and salt."
+     "заправка, приправа",
+     "Для салата заправка — это масло и соль."
     ],
     [
-     "EN: pot",
-     "EN: Put the water in the pot."
+     "кастрюля",
+     "Налей воду в кастрюлю."
     ],
     [
-     "EN: frying pan",
-     "EN: I cook the mushrooms in a frying pan."
+     "сковорода",
+     "Я готовлю грибы на сковороде."
     ],
     [
-     "EN: trolley",
-     "EN: I take a trolley at the entrance."
+     "тележка",
+     "Я беру тележку у входа."
     ],
     [
-     "EN: bag (plastic or paper)",
-     "EN: Would you like a bag, madam?"
+     "пакет (пластиковый или бумажный)",
+     "Хотите пакет, синьора?"
     ],
     [
-     "EN: till",
-     "EN: We pay at the till."
+     "касса",
+     "Мы платим на кассе."
     ],
     [
-     "EN: to taste",
-     "EN: Can I taste the cheese?"
+     "пробовать (на вкус)",
+     "Можно попробовать сыр?"
     ],
     [
-     "EN: ingredient",
-     "EN: Which ingredients do you need?"
+     "ингредиент",
+     "Какие ингредиенты нужны?"
     ],
     [
-     "EN: to cut",
-     "EN: I cut the bread for breakfast."
+     "резать",
+     "Я нарезаю хлеб к завтраку."
     ],
     [
-     "EN: queue",
-     "EN: At the supermarket there's always a queue."
+     "очередь",
+     "В супермаркете всегда очередь."
     ],
     [
-     "EN: shopping list",
-     "EN: I write the shopping list."
+     "список покупок",
+     "Я пишу список покупок."
     ],
     [
      "добавлять",
-     "EN: I add a bit of salt."
+     "Я добавляю немного соли."
     ],
     [
-     "EN: to stir, to mix",
-     "EN: Stir the sauce with the spoon."
+     "мешать, перемешивать",
+     "Размешай соус ложкой."
     ],
     [
-     "EN: to cook (food in a pan or pot)",
-     "EN: Cook the courgettes in a frying pan for ten minutes."
+     "готовить, варить (еду в сковороде или кастрюле)",
+     "Туши кабачки на сковороде десять минут."
     ]
    ],
    "fields": [
-    "EN: shops",
-    "EN: fruit and vegetables",
-    "EN: groceries and quantities",
-    "EN: supermarket and cooking"
+    "магазины",
+    "фрукты и овощи",
+    "продукты и количества",
+    "супермаркет и приготовление еды"
    ],
    "grammar": [
     {
      "h": "Неопределённое количество: del, della, dei ... и un po' di",
-     "body": "EN: As the table in Unit 13 showed, **di** joins with the word for *the*: **di + il = del**, **di + la = della**, **di + i = dei**, and so on. Before a noun these forms also mean *some*, an amount you do not say exactly: **Compro del pane** means *I'm buying some bread*, and **Vorrei delle mele** means *I'd like some apples*.\n\nWith things you cannot count, such as milk, salt or cheese, you can also say **un po' di** (*a bit of*): **un po' di latte**, **un po' di sale**.\n\nAfter an exact amount use plain **di**, with no article: **un chilo di mele**, **una bottiglia di vino**, **due etti di prosciutto**. Before a vowel **di** often becomes **d'**: **un bicchiere d'acqua**.",
+     "body": "Как показала таблица в уроке 13, предлог **di** сливается с артиклем: **di + il = del**, **di + la = della**, **di + i = dei** и так далее. Перед существительным эти формы означают ещё и *некоторое количество, немного* — количество, которое вы не называете точно: **Compro del pane** значит *Я покупаю хлеб (немного хлеба)*, а **Vorrei delle mele** — *Я бы хотел яблок*.\n\nС тем, что нельзя сосчитать, например с молоком, солью или сыром, можно также сказать **un po' di** (*немного*): **un po' di latte**, **un po' di sale**.\n\nПосле точного количества ставится простое **di**, без артикля: **un chilo di mele**, **una bottiglia di vino**, **due etti di prosciutto**. Перед гласной **di** часто превращается в **d'**: **un bicchiere d'acqua**.",
      "table": [
       [
        "di + il",
@@ -10192,67 +10192,67 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: I'd like some bread and some olives.",
-      "EN: I drink a bit of milk in the morning.",
-      "EN: I'm buying half a kilo of mushrooms.",
-      "EN: Will you have some water or some beer?"
+      "Я бы хотел хлеба и оливок.",
+      "Утром я пью немного молока.",
+      "Я покупаю полкило грибов.",
+      "Ты возьмёшь воды или пива?"
      ]
     },
     {
-     "h": "EN: How much, how many: quanto, quanta, quanti, quante; and Quanto costa, quanto costano?",
-     "body": "EN: Before a noun, **quanto** means *how much* or *how many* and agrees with the noun like an adjective: **Quanto pane?**, **Quanta pasta?**, **Quanti pomodori?**, **Quante mele?**\n\nTo ask a price, use **quanto** with **costare**. Here **quanto** never changes; the verb agrees with the thing you ask about: **Quanto costa il formaggio?** for one thing, **Quanto costano le pere?** for several.\n\nAn amount is followed by plain **di**: **un chilo di**, **mezzo chilo di**, **un etto di** (100 grams, so **due etti** are 200 grams), **un litro di**. The price per kilo is **al chilo**: **Le mele costano due euro al chilo.**",
+     "h": "Сколько: quanto, quanta, quanti, quante; и Quanto costa, quanto costano?",
+     "body": "Перед существительным **quanto** значит *сколько* и согласуется с существительным, как прилагательное: **Quanto pane?**, **Quanta pasta?**, **Quanti pomodori?**, **Quante mele?**\n\nЧтобы спросить о цене, используйте **quanto** с глаголом **costare**. Здесь **quanto** не меняется; глагол согласуется с тем, о чём вы спрашиваете: **Quanto costa il formaggio?** — об одной вещи, **Quanto costano le pere?** — о нескольких.\n\nПосле количества стоит простое **di**: **un chilo di**, **mezzo chilo di**, **un etto di** (100 граммов, значит **due etti** — это 200 граммов), **un litro di**. Цена за килограмм — **al chilo**: **Le mele costano due euro al chilo.**",
      "table": [
       [
        "quanto",
-       "EN: how much (masculine)",
+       "сколько (м. р.)",
        "Quanto pane vuole?"
       ],
       [
        "quanta",
-       "EN: how much (feminine)",
+       "сколько (ж. р.)",
        "Quanta pasta compro?"
       ],
       [
        "quanti",
-       "EN: how many (masculine)",
+       "сколько (м. р., мн. ч.)",
        "Quanti pomodori vuole?"
       ],
       [
        "quante",
-       "EN: how many (feminine)",
+       "сколько (ж. р., мн. ч.)",
        "Quante mele prende?"
       ],
       [
        "un chilo di, mezzo chilo di",
-       "EN: a kilo of, half a kilo of",
+       "килограмм (чего-то), полкило (чего-то)",
        "un chilo di mele"
       ],
       [
        "un etto di",
-       "EN: 100 grams of",
+       "100 граммов",
        "due etti di formaggio"
       ],
       [
        "un litro di",
-       "EN: a litre of",
+       "литр",
        "un litro di latte"
       ],
       [
        "Quanto costa? / Quanto costano?",
-       "EN: how much is it? / are they?",
+       "сколько стоит? / стоят?",
        "Quanto costano i pomodori?"
       ]
      ],
      "examples": [
-      "EN: How many oranges would you like, madam?",
-      "EN: How much are the courgettes? Two euros a kilo.",
-      "EN: I'd like three hundred grams of salami.",
-      "EN: How much flour do you need?"
+      "Сколько апельсинов вы хотите, синьора?",
+      "Сколько стоят кабачки? Два евро за килограмм.",
+      "Я хотел бы триста граммов салями.",
+      "Сколько муки нужно?"
      ]
     },
     {
-     "h": "EN: Molto, poco, tanto, troppo, tutto",
-     "body": "EN: Before a noun, **molto**, **poco**, **tanto**, **troppo** and **tutto** agree with it like adjectives: **molta frutta** (a lot of fruit), **pochi soldi** (little money), **troppe cose** (too many things).\n\nWith a verb, or before an adjective, **molto**, **poco**, **tanto** and **troppo** are adverbs and never change: **mangio molto** (I eat a lot), **è troppo caro** (it's too expensive), **la pasta è molto buona** (the pasta is very good).\n\nOn its own, **tutto** means *everything*: **Mangio tutto.** Before a noun, **tutto** also takes the article: **tutto il giorno** (all day), **tutta la settimana** (all week), **tutti i giorni** (every day).",
+     "h": "Molto, poco, tanto, troppo, tutto",
+     "body": "Перед существительным **molto**, **poco**, **tanto**, **troppo** и **tutto** согласуются с ним, как прилагательные: **molta frutta** (много фруктов), **pochi soldi** (мало денег), **troppe cose** (слишком много вещей).\n\nПри глаголе или перед прилагательным **molto**, **poco**, **tanto** и **troppo** — наречия и никогда не изменяются: **mangio molto** (я много ем), **è troppo caro** (это слишком дорого), **la pasta è molto buona** (паста очень вкусная).\n\nСамо по себе **tutto** значит *всё*: **Mangio tutto.** Перед существительным **tutto** принимает ещё и артикль: **tutto il giorno** (весь день), **tutta la settimana** (всю неделю), **tutti i giorni** (каждый день).",
      "table": [
       [
        "molto",
@@ -10286,10 +10286,10 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Giulia eats a lot of fruit.",
-      "EN: Today the greengrocer has few strawberries.",
-      "EN: The pears are too expensive.",
-      "EN: Sara studies all afternoon."
+      "Джулия ест много фруктов.",
+      "Сегодня у зеленщика мало клубники.",
+      "Груши слишком дорогие.",
+      "Сара занимается всю вторую половину дня."
      ]
     }
    ],
@@ -10299,34 +10299,34 @@ ITALIANO.addLanguage({
     "Я бы хотел немного сыра.",
     "Я покупаю продукты по субботам утром.",
     "Хорошо, я заплачу картой.",
-    "EN: Could you make up the bill for me, please?",
+    "Посчитаете меня, пожалуйста?",
     "Я хотел бы бутылку воды и немного хлеба.",
-    "EN: How much are the oranges per kilo?",
-    "EN: Can you give me half a kilo of mushrooms?",
-    "EN: How many tomatoes do you need for the sauce?",
-    "EN: Strawberries cost too much today.",
-    "EN: We have little pasta and little milk.",
-    "EN: There is a lot of fruit at the market.",
-    "EN: Courgettes are on offer today.",
-    "EN: The bread from the bakery is very good.",
-    "EN: I eat everything, even garlic.",
-    "EN: I do the food shopping every week.",
-    "EN: How much is a litre of milk?",
-    "EN: Take the trolley, I'll take the list.",
-    "EN: There are too many customers at the till.",
-    "EN: Good morning, madam, what can I get you?",
-    "EN: Excuse me, how much is it a kilo?",
-    "EN: Excuse me, how much does the mozzarella weigh?"
+    "Сколько стоят апельсины за килограмм?",
+    "Дадите мне полкило грибов?",
+    "Сколько помидоров нужно для соуса?",
+    "Сегодня клубника стоит слишком дорого.",
+    "У нас мало пасты и мало молока.",
+    "На рынке много фруктов.",
+    "Сегодня кабачки по акции.",
+    "Хлеб из пекарни очень вкусный.",
+    "Я ем всё, даже чеснок.",
+    "Я хожу за продуктами каждую неделю.",
+    "Сколько стоит литр молока?",
+    "Возьми тележку, а я возьму список.",
+    "У кассы слишком много покупателей.",
+    "Доброе утро, синьора, слушаю вас.",
+    "Извините, сколько это стоит за килограмм?",
+    "Извините, сколько весит моцарелла?"
    ],
    "dialogue": {
-    "setting": "EN: A fruit and vegetable stall at the market in the square.",
+    "setting": "Прилавок с фруктами и овощами на рынке на площади.",
     "lines": [
      "Добрый день, синьора! Слушаю вас.",
      "Добрый день. Я бы хотела яблок. Сколько они стоят?",
-     "EN: The apples cost two euros a kilo.",
-     "EN: And the pears, how much are they?",
-     "EN: The pears cost three euros fifty a kilo, but they are very good.",
-     "EN: Good, I'll take a kilo of apples.",
+     "Яблоки стоят два евро за килограмм.",
+     "А груши, сколько они стоят?",
+     "Груши стоят три евро пятьдесят за килограмм, но они очень вкусные.",
+     "Хорошо, я возьму килограмм яблок.",
      "Пожалуйста. Что-нибудь ещё?",
      "Да, я бы хотела ещё помидоров и немного салата.",
      "Полкило помидоров подойдёт?",
@@ -10336,22 +10336,22 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "en": "EN: How much are the apples?"
+      "en": "Сколько стоят яблоки?"
      },
      {
-      "en": "EN: How much are the pears?"
+      "en": "Сколько стоят груши?"
      },
      {
-      "en": "EN: What are the pears like, according to the seller?"
+      "en": "Какие груши, по словам продавца?"
      },
      {
-      "en": "EN: How many apples does Emma take?"
+      "en": "Сколько яблок берёт Эмма?"
      },
      {
-      "en": "EN: What else does Emma want?"
+      "en": "Что ещё хочет Эмма?"
      },
      {
-      "en": "EN: How many tomatoes does Emma take?"
+      "en": "Сколько помидоров берёт Эмма?"
      }
     ]
    },
@@ -10365,261 +10365,261 @@ ITALIANO.addLanguage({
     "Сегодня я ем салат.",
     "У нас есть молоко?",
     "Сегодня вечером к ужину придут друзья.",
-    "EN: I'd like a kilo of oranges.",
-    "EN: Can you give me three hundred grams of salami?",
-    "EN: I put a bit of pepper on the pasta.",
-    "EN: There are some bananas in the trolley.",
-    "EN: For the cake I'm buying some flour.",
-    "EN: At the bakery I get some bread.",
-    "EN: The greengrocer has some lemons.",
-    "EN: How much bread shall I buy?",
-    "EN: How much flour would you like, madam?",
-    "EN: How many potatoes shall I take?",
-    "EN: How many mushrooms does Marco want?",
-    "EN: How much are the carrots?",
-    "EN: How much is the mozzarella?",
-    "EN: How much do the strawberries cost today?",
-    "EN: How much does the pasta cost?",
-    "EN: Lemons cost three euros a kilo.",
-    "EN: I'd like half a kilo of tomatoes.",
-    "EN: I'm buying a litre of milk.",
-    "EN: Can you give me 200 grams of ham?",
-    "EN: How many bottles of wine shall we buy?",
-    "EN: How much oil do I put in the frying pan?",
-    "EN: How much water do you drink a day? (informal)",
-    "EN: How much is a kilo of oranges?",
-    "EN: There are a lot of customers at the market.",
-    "EN: Paola buys a lot of fruit.",
-    "EN: These lemons are very good.",
-    "EN: The ham is too expensive for me.",
-    "EN: I put little salt in the sauce.",
-    "EN: The shop has few bananas today.",
-    "EN: We have few tomatoes for the sauce.",
-    "EN: There are too many things in the trolley!",
-    "EN: Marco eats too many biscuits.",
-    "EN: I go to the market every day.",
-    "EN: I work all week.",
-    "EN: All the apples are good.",
-    "EN: The dog eats a lot.",
-    "EN: The pasta is too salty.",
-    "EN: Emma buys a lot of oranges.",
-    "EN: There are so many strawberries at the market!",
-    "EN: The strawberries are very expensive: six euros a kilo!",
-    "EN: In the morning Tom eats little and drinks a coffee.",
-    "EN: At the market courgettes cost little.",
-    "EN: This mozzarella is very fresh.",
-    "EN: There's little flour: I can't make the cake.",
-    "EN: For pasta you need a lot of water.",
-    "EN: Sara drinks little beer.",
-    "EN: Daniel doesn't eat meat, but he eats a lot of vegetables."
+    "Я хотел бы килограмм апельсинов.",
+    "Дадите мне триста граммов салями?",
+    "Я добавляю немного перца в пасту.",
+    "В тележке есть несколько бананов.",
+    "Для торта я покупаю немного муки.",
+    "В пекарне я беру хлеба.",
+    "У зеленщика есть лимоны.",
+    "Сколько хлеба мне купить?",
+    "Сколько муки вы хотите, синьора?",
+    "Сколько картофелин мне взять?",
+    "Сколько грибов хочет Марко?",
+    "Сколько стоит морковь?",
+    "Сколько стоит моцарелла?",
+    "Сколько сегодня стоит клубника?",
+    "Сколько стоит паста?",
+    "Лимоны стоят три евро за килограмм.",
+    "Я хотел бы полкило помидоров.",
+    "Я покупаю литр молока.",
+    "Дадите мне 200 граммов ветчины?",
+    "Сколько бутылок вина мы купим?",
+    "Сколько масла мне налить на сковороду?",
+    "Сколько воды ты пьёшь в день? (на «ты»)",
+    "Сколько стоит килограмм апельсинов?",
+    "На рынке много покупателей.",
+    "Паола покупает много фруктов.",
+    "Эти лимоны очень вкусные.",
+    "Ветчина слишком дорогая для меня.",
+    "В соус я кладу мало соли.",
+    "Сегодня в магазине мало бананов.",
+    "У нас мало помидоров для соуса.",
+    "В тележке слишком много вещей!",
+    "Марко ест слишком много печенья.",
+    "Я хожу на рынок каждый день.",
+    "Я работаю всю неделю.",
+    "Все яблоки вкусные.",
+    "Собака много ест.",
+    "Паста слишком солёная.",
+    "Эмма покупает много апельсинов.",
+    "На рынке столько клубники!",
+    "Клубника очень дорогая: шесть евро за килограмм!",
+    "По утрам Том мало ест и пьёт кофе.",
+    "На рынке кабачки стоят дёшево.",
+    "Эта моцарелла очень свежая.",
+    "Муки мало: я не могу испечь торт.",
+    "Для пасты нужно много воды.",
+    "Сара пьёт мало пива.",
+    "Даниэль не ест мясо, но ест много овощей."
    ],
    "roleplay": {
     "scenario": "Вы на уличном рынке в Италии. Купите фруктов и овощей: спросите цены, скажите, сколько вам нужно, и расплатитесь."
    },
    "culture": "В отделе деликатесов итальянцы заказывают в etti: un etto — это 100 граммов, так что due etti di prosciutto — это 200 граммов ветчины. Fare la spesa означает только покупку продуктов; покупка одежды — это fare shopping. На рынке не трогайте фрукты сами: пусть их выберет продавец.",
    "reading": {
-    "en": "EN: Hi Sara!\n\nToday I'm doing the food shopping at the market in the square. It's very cheap! The apples cost two euros a kilo and the tomatoes three euros. I'm also buying some bread, some cheese and a bottle of wine.\n\nAt the market there are also a lot of vegetables: potatoes, carrots, courgettes and mushrooms. The strawberries are very good, but they cost too much: six euros a kilo! Today there are few pears.\n\nAre you coming too?\nEmma",
+    "en": "Привет, Сара!\n\nСегодня я покупаю продукты на рынке на площади. Тут очень дёшево! Яблоки стоят два евро за килограмм, а помидоры — три евро. Я покупаю ещё хлеб, сыр и бутылку вина.\n\nНа рынке также много овощей: картофель, морковь, кабачки и грибы. Клубника очень вкусная, но стоит слишком дорого: шесть евро за килограмм! Сегодня груш мало.\n\nТы тоже придёшь?\nЭмма",
     "questions": [
      {
-      "en": "EN: Where is Emma doing the food shopping today?"
+      "en": "Где Эмма сегодня покупает продукты?"
      },
      {
-      "en": "EN: What is the market like, according to Emma?"
+      "en": "Какой, по словам Эммы, рынок?"
      },
      {
-      "en": "EN: How much are the tomatoes?"
+      "en": "Сколько стоят помидоры?"
      },
      {
-      "en": "EN: What does Emma buy to drink?"
+      "en": "Что Эмма покупает из напитков?"
      },
      {
-      "en": "EN: What vegetables are there at the market?"
+      "en": "Какие овощи есть на рынке?"
      },
      {
-      "en": "EN: What are the strawberries like?"
+      "en": "Какая клубника?"
      }
     ],
     "tf": [
-     "EN: Emma does the food shopping at the supermarket.",
-     "EN: According to Emma, the market is very cheap.",
-     "EN: The apples cost two euros a kilo.",
-     "EN: The tomatoes cost four euros.",
-     "EN: Emma buys a bottle of wine.",
-     "EN: The strawberries don't cost much.",
-     "EN: The strawberries aren't good.",
-     "EN: Today there are a lot of pears."
+     "Эмма покупает продукты в супермаркете.",
+     "По словам Эммы, рынок очень дешёвый.",
+     "Яблоки стоят два евро за килограмм.",
+     "Помидоры стоят четыре евро.",
+     "Эмма покупает бутылку вина.",
+     "Клубника стоит недорого.",
+     "Клубника невкусная.",
+     "Сегодня груш много."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Where do you buy it?",
+     "ask": "Где вы это покупаете?",
      "bins": [
-      "EN: al forno",
-      "EN: dal fruttivendolo",
-      "EN: in macelleria"
+      "al forno",
+      "dal fruttivendolo",
+      "in macelleria"
      ]
     },
     {
-     "ask": "EN: Which word asks how much or how many?",
+     "ask": "Какое слово спрашивает «сколько»?",
      "bins": [
-      "EN: Quanta ...?",
-      "EN: Quanti ...?",
-      "EN: Quante ...?"
+      "Quanta ...?",
+      "Quanti ...?",
+      "Quante ...?"
      ]
     },
     {
-     "en": "EN: On Saturdays Emma does the food shopping at the market. She buys a kilo of apples and some tomatoes. The strawberries are good, but they cost too much. Emma pays and goes back home."
+     "en": "По субботам Эмма покупает продукты на рынке. Она берёт килограмм яблок и немного помидоров. Клубника хорошая, но стоит слишком дорого. Эмма платит и возвращается домой."
     },
     {
-     "en": "EN: How much are the apples?"
+     "en": "Сколько стоят яблоки?"
     },
     {
-     "en": "EN: The pears are very good."
+     "en": "Груши очень вкусные."
     },
     {
-     "en": "EN: The oranges are expensive."
+     "en": "Апельсины дорогие."
     },
     {
-     "en": "EN: The tomato costs too much."
+     "en": "Помидор стоит слишком дорого."
     },
     {
-     "en": "EN: I'll take some bread."
+     "en": "Я возьму немного хлеба."
     },
     {
-     "en": "EN: Are you paying by card? (informal)"
+     "en": "Ты платишь картой? (на «ты»)"
     },
     {
-     "en": "EN: I don't buy fish at the market."
+     "en": "Я не покупаю рыбу на рынке."
     }
    ],
    "pratica": {
-    "setting": "EN: The deli counter of a supermarket: Emma takes a number and waits her turn.",
+    "setting": "Гастрономический отдел супермаркета: Эмма берёт номерок и ждёт своей очереди.",
     "lines": [
-     "EN: Good morning! Number thirty-six?",
-     "EN: Yes, that's me. I'd like 200 grams of ham, please.",
-     "EN: There. Is this all right, or a bit more?",
-     "EN: A bit more. I'd also like some cheese: how much is it per kilo?",
-     "EN: It's eighteen euros a kilo. How much cheese would you like?",
-     "EN: 200 grams, please.",
-     "EN: Here you are. Anything else?",
-     "EN: No, thank you, that's all. Can I pay by debit card?",
-     "EN: Yes, of course. You have to pay at the till.",
-     "EN: All right. Thank you, have a nice day!"
+     "Добрый день! Номер тридцать шесть?",
+     "Да, это я. Я хотела бы 200 граммов ветчины, пожалуйста.",
+     "Вот, пожалуйста. Так хорошо или чуть побольше?",
+     "Чуть побольше. Я хотела бы ещё сыр: сколько он стоит за килограмм?",
+     "Восемнадцать евро за килограмм. Сколько сыра вы хотите?",
+     "200 граммов, пожалуйста.",
+     "Вот, пожалуйста. Что-нибудь ещё?",
+     "Нет, спасибо, это всё. Можно заплатить дебетовой картой?",
+     "Да, конечно. Платить нужно на кассе.",
+     "Хорошо. Спасибо, хорошего дня!"
     ],
     "phrases": [
      [
-      "EN: Saying it is your turn",
-      "EN: That's me, good morning."
+      "Сказать, что подошла ваша очередь",
+      "Это я, добрый день."
      ],
      [
-      "EN: Asking for an amount in etti",
-      "EN: I'd like three hundred grams of ham."
+      "Попросить нужное количество в etti",
+      "Я хотел бы триста граммов ветчины."
      ],
      [
-      "EN: Saying a little more",
-      "EN: A little more, please."
+      "Сказать, что нужно чуть больше",
+      "Чуть побольше, пожалуйста."
      ],
      [
-      "EN: Saying that is too much",
-      "EN: No, that's too much."
+      "Сказать, что это слишком много",
+      "Нет, это слишком много."
      ],
      [
-      "EN: Asking the price per kilo",
-      "EN: How much is the salami per kilo?"
+      "Спросить цену за килограмм",
+      "Сколько стоит салями за килограмм?"
      ],
      [
-      "EN: Asking for some slices",
-      "EN: Can you give me six slices of salami?"
+      "Попросить несколько ломтиков",
+      "Вы можете дать мне шесть ломтиков салями?"
      ],
      [
-      "EN: Saying that is all",
-      "EN: That's all, thank you."
+      "Сказать, что это всё",
+      "Это всё, спасибо."
      ],
      [
-      "EN: Asking whether you can pay by card",
-      "EN: Can I pay by card?"
+      "Спросить, можно ли заплатить картой",
+      "Можно заплатить картой?"
      ],
      [
-      "EN: Asking whether the customer wants anything else",
-      "EN: Anything else, madam?"
+      "Спросить покупателя, нужно ли ему что-нибудь ещё",
+      "Что-нибудь ещё, синьора?"
      ]
     ],
     "tf": [
-     "EN: Emma has number thirty-six.",
-     "EN: The shop assistant asks if this is all right.",
-     "EN: Emma also wants some cheese.",
-     "EN: The cheese costs eighteen euros a kilo.",
-     "EN: Emma wants three hundred grams of cheese.",
-     "EN: The shop assistant asks Emma if she wants anything else.",
-     "EN: Emma wants to pay in cash.",
-     "EN: The shop assistant says that Emma can't pay by debit card."
+     "У Эммы номер тридцать шесть.",
+     "Продавец спрашивает, подходит ли так.",
+     "Эмма хочет ещё сыр.",
+     "Сыр стоит восемнадцать евро за килограмм.",
+     "Эмма хочет триста граммов сыра.",
+     "Продавец спрашивает Эмму, не нужно ли ей что-нибудь ещё.",
+     "Эмма хочет заплатить наличными.",
+     "Продавец говорит, что Эмма не может заплатить дебетовой картой."
     ]
    },
    "realia": [
     {
-     "en": "EN: Supermarket: this week's offers\nFrom 8 to 14 July\nHam, 1 etto (100 g): 2.20 euros\nMozzarella, 1 pack: 1.10 euros\nPasta, 1 kilo: 1.60 euros\nOil, 1 litre: 6.90 euros, was 8.50 euros\nTomatoes, 1 kilo: 2.40 euros\nOranges, 2 kilos: 2.90 euros, was 3.80 euros",
+     "en": "Супермаркет: предложения этой недели\nС 8 по 14 июля\nВетчина, 1 etto (100 г): 2.20 евро\nМоцарелла, 1 упаковка: 1.10 евро\nПаста, 1 килограмм: 1.60 евро\nМасло, 1 литр: 6.90 евро, раньше 8.50 евро\nПомидоры, 1 килограмм: 2.40 евро\nАпельсины, 2 килограмма: 2.90 евро, раньше 3.80 евро",
      "tf": [
-      "EN: The offers are from a supermarket.",
-      "EN: The offers are from 8 to 14 July.",
-      "EN: 100 grams of ham costs 2.20 euros.",
-      "EN: A pack of mozzarella costs 1.60 euros.",
-      "EN: Today a litre of oil costs 8.50 euros.",
-      "EN: A kilo of tomatoes costs 2.90 euros.",
-      "EN: Two kilos of oranges cost 3.80 euros.",
-      "EN: The offers are for the whole month."
+      "Эти предложения — из супермаркета.",
+      "Предложения действуют с 8 по 14 июля.",
+      "100 граммов ветчины стоят 2.20 евро.",
+      "Упаковка моцареллы стоит 1.60 евро.",
+      "Сегодня литр масла стоит 8.50 евро.",
+      "Килограмм помидоров стоит 2.90 евро.",
+      "Два килограмма апельсинов стоят 3.80 евро.",
+      "Акции действуют весь месяц."
      ]
     },
     {
-     "en": "EN: Receipt\nHam, 2 and a half etti (250 g): 5.50 euros\nCheese, 2 etti (200 g): 3.60 euros\nMozzarella, 1 pack: 1.10 euros\nPasta, 1 kilo: 1.60 euros\nMilk, 1 litre: 1.30 euros\nBread, half a kilo: 1.90 euros\nOil, 1 litre: 6.90 euros\nTotal: 21.90 euros\nPayment: debit card",
+     "en": "Чек\nВетчина, 2 с половиной etti (250 г): 5.50 евро\nСыр, 2 etti (200 г): 3.60 евро\nМоцарелла, 1 упаковка: 1.10 евро\nМакароны, 1 килограмм: 1.60 евро\nМолоко, 1 литр: 1.30 евро\nХлеб, полкило: 1.90 евро\nМасло, 1 литр: 6.90 евро\nИтого: 21.90 евро\nОплата: дебетовая карта",
      "tf": [
-      "EN: The customer buys 250 grams of ham.",
-      "EN: 200 grams of cheese cost 5.50 euros.",
-      "EN: The customer buys a pack of mozzarella.",
-      "EN: The customer buys two kilos of pasta.",
-      "EN: The customer buys two litres of milk.",
-      "EN: The customer buys a kilo of bread.",
-      "EN: Half a kilo of bread costs 1.90 euros.",
-      "EN: The customer pays in cash."
+      "Покупатель покупает 250 граммов ветчины.",
+      "200 граммов сыра стоят 5.50 евро.",
+      "Покупатель покупает упаковку моцареллы.",
+      "Покупатель покупает два килограмма макарон.",
+      "Покупатель покупает два литра молока.",
+      "Покупатель покупает килограмм хлеба.",
+      "Полкило хлеба стоит 1.90 евро.",
+      "Покупатель платит наличными."
      ]
     },
     {
-     "en": "EN: Tomato pasta\nIngredients for 4 people\n4 etti (400 g) of pasta\n1 kilo of tomatoes\n1 onion\n4 spoonfuls of oil\n1 etto (100 g) of cheese\na bit of salt\n1. Cut the onion and the tomatoes.\n2. Put the oil in a frying pan and cook the onion for two minutes.\n3. Add the tomatoes and the salt. Cook the sauce for fifteen minutes.\n4. Cook the pasta in a pot with a lot of salted water.\n5. Put the pasta in the frying pan with the sauce, stir and add the cheese.",
+     "en": "Паста с томатами\nИнгредиенты на 4 человека\n4 etti (400 г) пасты\n1 килограмм помидоров\n1 луковица\n4 ложки масла\n1 etto (100 г) сыра\nнемного соли\n1. Нарежьте лук и помидоры.\n2. Налейте масло на сковороду и жарьте лук две минуты.\n3. Добавьте помидоры и соль. Готовьте соус пятнадцать минут.\n4. Сварите пасту в кастрюле с большим количеством подсоленной воды.\n5. Выложите пасту на сковороду с соусом, перемешайте и добавьте сыр.",
      "tf": [
-      "EN: The ingredients are for four people.",
-      "EN: You need 400 grams of pasta.",
-      "EN: You need two kilos of tomatoes.",
-      "EN: You need two onions.",
-      "EN: You need a bit of salt.",
-      "EN: First you cut the onion and the tomatoes.",
-      "EN: You put the oil in a pot.",
-      "EN: You cook the sauce for five minutes."
+      "Ингредиенты рассчитаны на четырёх человек.",
+      "Нужно 400 граммов пасты.",
+      "Нужно два килограмма помидоров.",
+      "Нужно две луковицы.",
+      "Нужно немного соли.",
+      "Сначала режут лук и помидоры.",
+      "Масло наливают в кастрюлю.",
+      "Соус готовят пять минут."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Dear customers, good morning! Today at the deli counter there is an offer: salami costs fifteen euros a kilo, instead of eighteen. The mozzarella is on offer too. Today the supermarket closes at 20:00. Thank you and happy shopping!",
+     "en": "Уважаемые покупатели, доброе утро! Сегодня в отделе гастрономии акция: салями стоит пятнадцать евро за килограмм вместо восемнадцати. Моцарелла тоже по акции. Сегодня супермаркет закрывается в 20:00. Спасибо и приятных покупок!",
      "tf": [
-      "EN: Today there is an offer at the deli counter.",
-      "EN: Today salami costs fifteen euros a kilo.",
-      "EN: Today salami costs eighteen euros a kilo.",
-      "EN: Without the offer salami costs eighteen euros a kilo.",
-      "EN: Salami costs fifteen euros per 100 grams.",
-      "EN: The mozzarella isn't on offer.",
-      "EN: Today the supermarket closes at 18:00.",
-      "EN: Today the supermarket closes at 22:00."
+      "Сегодня в отделе гастрономии есть акция.",
+      "Сегодня салями стоит пятнадцать евро за килограмм.",
+      "Сегодня салями стоит восемнадцать евро за килограмм.",
+      "Без акции салями стоит восемнадцать евро за килограмм.",
+      "Салями стоит пятнадцать евро за 100 граммов.",
+      "Моцарелла не по акции.",
+      "Сегодня супермаркет закрывается в 18:00.",
+      "Сегодня супермаркет закрывается в 22:00."
      ],
      "questions": [
       {
-       "en": "EN: Where is there an offer today?"
+       "en": "Где сегодня акция?"
       },
       {
-       "en": "EN: How much does the salami cost today?"
+       "en": "Сколько сегодня стоит салями?"
       },
       {
-       "en": "EN: How much does the salami cost without the offer?"
+       "en": "Сколько стоит салями без акции?"
       }
      ]
     }
@@ -10628,31 +10628,31 @@ ITALIANO.addLanguage({
     "prompt": "Ваш сосед по квартире идёт в супермаркет. Напишите короткую записку: скажите, что вам нужно и в каком количестве, и спросите цену одного товара."
    },
    "writing2": {
-    "prompt": "EN: A friend is going to the shop for your dinner for four tonight. Send a message with a shopping list with amounts, and ask about one price (15-30 words)."
+    "prompt": "Друг идёт в магазин за продуктами для вашего сегодняшнего ужина на четверых. Отправьте сообщение со списком покупок с количеством и спросите об одной цене (15-30 слов)."
    },
    "speaking": {
     "prompt": "Расскажите о том, как вы обычно делаете покупки.",
     "points": [
      "Когда и где вы покупаете продукты",
      "Что вы обычно покупаете",
-     "EN: How much you buy",
-     "EN: What is dear where you live"
+     "Сколько вы покупаете",
+     "Что дорого там, где вы живёте"
     ]
    }
   },
   "a1-15": {
-   "subtitle": "EN: Clothes, colours and sizes",
+   "subtitle": "Одежда, цвета и размеры",
    "goals": [
-    "EN: Name clothes and say what someone is wearing",
-    "EN: Say the colour of something",
+    "Называть предметы одежды и говорить, что на ком надето",
+    "Называть цвет предмета",
     "Указывать на предметы с помощью questo и quello",
-    "EN: Ask for a size, try something on and ask the price",
-    "EN: Say 'it' and 'them' with lo, la, li, le"
+    "Просить нужный размер, примерять вещи и спрашивать цену",
+    "Говорить «его/её» и «их» с помощью lo, la, li, le"
    ],
    "vocab": [
     [
      "одежда",
-     "EN: I buy clothes in the centre."
+     "Я покупаю одежду в центре."
     ],
     [
      "футболка",
@@ -10676,7 +10676,7 @@ ITALIANO.addLanguage({
     ],
     [
      "свитер",
-     "EN: The red sweater is very warm."
+     "Красный свитер очень тёплый."
     ],
     [
      "юбка",
@@ -10684,43 +10684,43 @@ ITALIANO.addLanguage({
     ],
     [
      "сапоги",
-     "EN: These brown boots are comfortable."
+     "Эти коричневые сапоги удобные."
     ],
     [
      "шарф",
-     "EN: This scarf is a present for Ana."
+     "Этот шарф — подарок для Аны."
     ],
     [
-     "EN: hat",
-     "EN: Tom is wearing a blue hat."
+     "шляпа / шапка",
+     "Том носит синюю шляпу."
     ],
     [
      "платье",
-     "EN: Giulia puts on a red dress for the party."
+     "Джулия надевает красное платье на праздник."
     ],
     [
-     "EN: bag",
-     "EN: Sara's bag is black."
+     "сумка",
+     "Сумка Сары чёрная."
     ],
     [
-     "EN: a pair of",
-     "EN: I'd like a pair of black shoes."
+     "пара (чего-либо)",
+     "Я хотел бы пару чёрных туфель."
     ],
     [
-     "EN: jeans",
-     "EN: On Saturdays Marco always wears jeans."
+     "джинсы",
+     "По субботам Марко всегда носит джинсы."
     ],
     [
-     "EN: clothing",
-     "EN: In this street there are three clothes shops."
+     "одежда",
+     "На этой улице три магазина одежды."
     ],
     [
-     "EN: belt",
-     "EN: This belt is too long."
+     "ремень",
+     "Этот ремень слишком длинный."
     ],
     [
-     "EN: coat",
-     "EN: The grey coat costs ninety euros."
+     "пальто",
+     "Серое пальто стоит девяносто евро."
     ],
     [
      "красный",
@@ -10735,40 +10735,40 @@ ITALIANO.addLanguage({
      "У меня две синие футболки."
     ],
     [
-     "EN: pink",
-     "EN: Laura has a pink bag."
+     "розовый",
+     "У Лауры розовая сумка."
     ],
     [
-     "EN: brown",
-     "EN: Daniel has a brown coat."
+     "коричневый",
+     "У Даниеля коричневое пальто."
     ],
     [
-     "EN: yellow",
-     "EN: Chiara is wearing a yellow T-shirt."
+     "жёлтый",
+     "Кьяра носит жёлтую футболку."
     ],
     [
-     "EN: purple",
-     "EN: Elena is wearing a purple skirt."
+     "фиолетовый",
+     "Елена носит фиолетовую юбку."
     ],
     [
-     "EN: grey",
-     "EN: Franco is looking for some grey trousers."
+     "серый",
+     "Франко ищет серые брюки."
     ],
     [
-     "EN: orange",
-     "EN: This orange jacket is nice, but expensive."
+     "оранжевый",
+     "Эта оранжевая куртка красивая, но дорогая."
     ],
     [
-     "EN: light blue",
-     "EN: Pablo tries on a light blue shirt."
+     "голубой",
+     "Пабло примеряет голубую рубашку."
     ],
     [
-     "EN: colour",
-     "EN: What colour is your bag?"
+     "цвет",
+     "Какого цвета твоя сумка?"
     ],
     [
-     "EN: beige",
-     "EN: Silvia is wearing a beige coat."
+     "бежевый",
+     "Сильвия носит бежевое пальто."
     ],
     [
      "размер (одежды)",
@@ -10795,43 +10795,43 @@ ITALIANO.addLanguage({
      "Есть скидка двадцать процентов."
     ],
     [
-     "EN: comfortable",
-     "EN: These shoes are very comfortable."
+     "удобный",
+     "Эти туфли очень удобные."
     ],
     [
-     "EN: uncomfortable",
-     "EN: The black boots are uncomfortable."
+     "неудобный",
+     "Чёрные сапоги неудобные."
     ],
     [
-     "EN: to change, to exchange",
-     "EN: The sweater is tight: I'll exchange it."
+     "менять / обменивать",
+     "Свитер тесный: я его обменяю."
     ],
     [
-     "EN: to spend (money)",
-     "EN: I don't want to spend a lot on a present."
+     "тратить (деньги)",
+     "Я не хочу тратить много на подарок."
     ],
     [
-     "EN: size (of shoes)",
-     "EN: For shoes I take a size forty."
+     "размер (обуви)",
+     "Обувь я ношу сорокового размера."
     ],
     [
-     "EN: the sales",
-     "EN: The sales start in July."
+     "распродажа",
+     "Распродажи начинаются в июле."
     ],
     [
-     "EN: to suit, to fit (of clothes)",
-     "EN: This jacket suits you very well."
+     "идти / быть впору (об одежде)",
+     "Эта куртка тебе очень идёт."
     ]
    ],
    "fields": [
-    "EN: clothes",
-    "EN: colours",
-    "EN: size and fit"
+    "одежда",
+    "цвета",
+    "размер и посадка"
    ],
    "grammar": [
     {
      "h": "Этот и тот: questo, quello",
-     "body": "EN: **Questo** (*this*) is a normal four-form adjective: **questo, questa, questi, queste**. It goes before the noun: **questa giacca**, **questi pantaloni**. Before a vowel you can also write **quest'**: **quest'anno**.\n\n**Quello** (*that*) is trickier: before a noun its endings copy the word for *the*. If you would say **il negozio**, say **quel negozio**; if you would say **lo studente**, say **quello studente**, and so on, as in the table. So **quello** has seven forms before a noun: **quel, quello, quell', quella, quei, quegli, quelle**.\n\n**Bello** before a noun takes the same endings as **quello**: **bel tempo**, **bei pantaloni**, **un bell'albergo**. After the noun or after **è** it is a normal adjective: **la giacca è bella**.\n\nIn shops you also hear **volevo** + infinitive or noun: **Volevo vedere la sciarpa verde in vetrina**. It is a past form used as a fixed phrase, and it is as polite as **vorrei**.",
+     "body": "**Questo** (*этот*) — обычное прилагательное с четырьмя формами: **questo, questa, questi, queste**. Оно стоит перед существительным: **questa giacca**, **questi pantaloni**. Перед гласной можно также писать **quest'**: **quest'anno**.\n\n**Quello** (*тот*) устроено сложнее: перед существительным его окончания повторяют артикль. Если вы скажете **il negozio**, то скажете и **quel negozio**; если **lo studente**, то **quello studente**, и так далее, как в таблице. Так что перед существительным у **quello** семь форм: **quel, quello, quell', quella, quei, quegli, quelle**.\n\n**Bello** перед существительным принимает те же окончания, что и **quello**: **bel tempo**, **bei pantaloni**, **un bell'albergo**. После существительного или после **è** это обычное прилагательное: **la giacca è bella**.\n\nВ магазинах вы также услышите **volevo** + инфинитив или существительное: **Volevo vedere la sciarpa verde in vetrina**. Это прошедшая форма, ставшая устойчивым выражением, и она так же вежлива, как **vorrei**.",
      "table": [
       [
        "il negozio",
@@ -10860,15 +10860,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: This shirt is nice, but that jacket is expensive.",
-      "EN: Those jeans are too tight.",
-      "EN: Those boots are Giulia's.",
-      "EN: These red shoes cost too much."
+      "Эта рубашка красивая, но та куртка дорогая.",
+      "Те джинсы слишком тесные.",
+      "Те сапоги принадлежат Джулии.",
+      "Эти красные туфли стоят слишком дорого."
      ]
     },
     {
-     "h": "EN: Colours",
-     "body": "EN: Colours agree like other adjectives (**rosso, rossa, rossi, rosse**; **verde, verdi**) and come after the noun; **blu** never changes.\n\nThere are three kinds of colour. Four forms, like **rosso**: **bianco**, **nero**, **giallo**, **grigio** and **azzurro** (**bianco** gives **bianchi, bianche**, and **grigio** gives **grigi, grigie**). Two forms, like **verde**: **marrone** and **arancione**, with **-e** in the singular and **-i** in the plural: **le scarpe marroni**. One form, like **blu**: **rosa**, **viola** and also **beige** never change: **due borse rosa**.\n\nTo ask the colour, say **Di che colore è?** for one thing and **Di che colore sono?** for more than one.\n\nSome clothes are plural in Italian, like **i pantaloni** and **le scarpe**, so you ask **Quanto costano?**, not **Quanto costa?**: **Quanto costano le scarpe nere?**",
+     "h": "Цвета",
+     "body": "Названия цветов согласуются, как и другие прилагательные (**rosso, rossa, rossi, rosse**; **verde, verdi**), и стоят после существительного; **blu** никогда не меняется.\n\nНазвания цветов бывают трёх типов. Четыре формы, как у **rosso**: **bianco**, **nero**, **giallo**, **grigio** и **azzurro** (**bianco** даёт **bianchi, bianche**, а **grigio** даёт **grigi, grigie**). Две формы, как у **verde**: **marrone** и **arancione**, с **-e** в единственном числе и **-i** во множественном: **le scarpe marroni**. Одна форма, как у **blu**: **rosa**, **viola** и также **beige** не меняются: **due borse rosa**.\n\nЧтобы спросить о цвете, скажите **Di che colore è?** об одном предмете и **Di che colore sono?** о нескольких.\n\nНекоторые предметы одежды в итальянском стоят во множественном числе, например **i pantaloni** и **le scarpe**, поэтому спрашивают **Quanto costano?**, а не **Quanto costa?**: **Quanto costano le scarpe nere?**",
      "table": [
       [
        "rosso",
@@ -10902,393 +10902,393 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Laura is wearing a yellow skirt.",
-      "EN: I'm looking for some brown shoes.",
-      "EN: I'd like those blue jeans.",
-      "EN: What colour are your boots?"
+      "Лаура носит жёлтую юбку.",
+      "Я ищу коричневые туфли.",
+      "Я бы хотел(а) те синие джинсы.",
+      "Какого цвета твои сапоги?"
      ]
     },
     {
-     "h": "EN: It and them: lo, la, li, le",
-     "body": "EN: **Lo**, **la**, **li** and **le** replace a noun you have already named, and they go **before** the verb: **Il maglione? Lo prendo.** **Lo** and **li** are for masculine nouns, **la** and **le** for feminine ones. In the negative, **non** goes before the pronoun: **non la compro**.\n\nWith **potere**, **volere** and **dovere** + infinitive, the pronoun can join the end of the infinitive, which loses its **-e**: **posso provarlo**. Or it goes before the modal verb: **lo posso provare**. Both mean the same. Now **Non lo so** is clear: *I don't know (it)*.\n\n**Mi** (*me*), **ti** (*you*), **ci** (*us*) and **vi** (*you*, plural) also go before the verb: **Mi chiami stasera?**, **Ti vedo domani**. The formal *you* is **La**, which is **la** with a capital letter: **La chiamo domani**. You have already met these little words in fixed phrases (**Mi dica**, **Ci vediamo domani**, **Vi aspettiamo**); with **piacere** they mean *to me, to you*, and there the formal *to you* is **Le**, not **La**: **Mi piace**, **Ti piace?**, **Le piace?**",
+     "h": "Его, её, их: lo, la, li, le",
+     "body": "**Lo**, **la**, **li** и **le** заменяют уже названное существительное и стоят **перед** глаголом: **Il maglione? Lo prendo.** **Lo** и **li** — для существительных мужского рода, **la** и **le** — для женского. В отрицании **non** стоит перед местоимением: **non la compro**.\n\nС **potere**, **volere** и **dovere** + инфинитив местоимение может присоединяться к концу инфинитива, который теряет **-e**: **posso provarlo**. Или оно стоит перед модальным глаголом: **lo posso provare**. Оба варианта значат одно и то же. Теперь понятно, что **Non lo so** значит *я этого не знаю*.\n\n**Mi** (*меня, мне*), **ti** (*тебя, тебе*), **ci** (*нас, нам*) и **vi** (*вас, вам*, мн. ч.) тоже стоят перед глаголом: **Mi chiami stasera?**, **Ti vedo domani**. Вежливое *вас* — это **La**, то есть **la** с заглавной буквы: **La chiamo domani**. Вы уже встречали эти маленькие слова в устойчивых выражениях (**Mi dica**, **Ci vediamo domani**, **Vi aspettiamo**); с **piacere** они значат *мне, тебе*, и там вежливое *вам* — это **Le**, а не **La**: **Mi piace**, **Ti piace?**, **Le piace?**",
      "table": [
       [
        "lo",
-       "EN: him, it (masculine)",
+       "его, это (м. р.)",
        "Il maglione? Lo prendo."
       ],
       [
        "la",
-       "EN: her, it (feminine)",
+       "её, это (ж. р.)",
        "La giacca? La provo."
       ],
       [
        "li",
-       "EN: them (masculine)",
+       "их (м. р.)",
        "I pantaloni? Li compro."
       ],
       [
        "le",
-       "EN: them (feminine)",
+       "их (ж. р.)",
        "Le scarpe? Le prendo."
       ],
       [
        "provarlo, provarla, provarli, provarle",
-       "EN: to try it, them on",
+       "примерить его, её, их",
        "La gonna? Posso provarla?"
       ],
       [
        "mi, ti, ci, vi",
-       "EN: me, you, us, you (plural)",
+       "меня, тебя, нас, вас (мн. ч.)",
        "Mi chiami stasera? Ti vedo domani."
       ]
      ],
      "examples": [
-      "EN: This coat is nice: can I try it on?",
-      "EN: The yellow shoes? No, I'm not buying them.",
-      "EN: Hi Marco, I'll call you tomorrow morning."
+      "Это пальто красивое: можно его примерить?",
+      "Жёлтые туфли? Нет, я их не покупаю.",
+      "Привет, Марко, я позвоню тебе завтра утром."
      ]
     }
    ],
    "phrases": [
-    "EN: Excuse me, where is the fitting room?",
-    "EN: Have you got this shirt in blue?",
-    "EN: What shoe size do you take, sir?",
-    "EN: Can I try on these shoes?",
-    "EN: This jacket is too tight.",
-    "EN: The coat is a bit loose.",
-    "EN: How much are those grey trousers?",
-    "EN: Is there a discount on the shoes?",
-    "EN: I like it, I'll take it.",
-    "EN: I'm sorry, it's too expensive.",
-    "EN: What colour is the scarf?",
-    "EN: This colour suits you.",
-    "EN: Can I pay by card?",
-    "EN: These jeans are tight and uncomfortable.",
-    "EN: I prefer that white bag.",
-    "EN: I'm looking for a pair of black boots.",
-    "EN: What are you wearing tonight?",
-    "EN: Those jeans are too expensive.",
-    "EN: During the sales I always spend too much.",
-    "EN: This bag is cheap and nice.",
-    "EN: What size do you take, sir?",
-    "EN: These shoes? What size do you take?"
+    "Извините, где примерочная?",
+    "У вас есть эта рубашка синего цвета?",
+    "Какой размер обуви вы носите, синьор?",
+    "Можно примерить эти туфли?",
+    "Эта куртка слишком тесная.",
+    "Пальто немного широкое.",
+    "Сколько стоят те серые брюки?",
+    "На туфли есть скидка?",
+    "Мне нравится, беру её.",
+    "Мне жаль, это слишком дорого.",
+    "Какого цвета шарф?",
+    "Этот цвет тебе идёт.",
+    "Можно оплатить картой?",
+    "Эти джинсы тесные и неудобные.",
+    "Я предпочитаю ту белую сумку.",
+    "Я ищу пару чёрных сапог.",
+    "Что ты наденешь сегодня вечером?",
+    "Те джинсы слишком дорогие.",
+    "Во время распродаж я всегда трачу слишком много.",
+    "Эта сумка дешёвая и красивая.",
+    "Какой размер вы носите, синьор?",
+    "Эти туфли? Какой у вас размер?"
    ],
    "dialogue": {
-    "setting": "EN: Pablo and Giulia stop in front of a shop window in the centre: Ana's birthday is on Thursday.",
+    "setting": "Пабло и Джулия останавливаются перед витриной магазина в центре: в четверг день рождения Аны.",
     "lines": [
-     "EN: Giulia, Ana's birthday is on Thursday. What shall I buy?",
-     "EN: Look, the sales are on! Ana likes green and blue things.",
-     "EN: Do you like that green skirt?",
-     "EN: It's nice, but Ana never wears a skirt.",
-     "EN: And that blue hat? Or those brown boots?",
-     "EN: How much are the boots?",
-     "EN: They cost ninety euros. They're too expensive.",
-     "EN: Look at this green scarf: it's pretty, perfect for Ana.",
-     "EN: Yes, I like it. How much is it?",
-     "EN: It costs twenty-five euros, but with the discount it costs eighteen. It's cheap!",
-     "EN: Perfect, I'll take it. And for me? That light blue shirt? And those white trousers?",
-     "EN: The shirt, yes, it's very nice. But not the white trousers: I prefer them black. Let's go in!"
+     "Джулия, в четверг день рождения Аны. Что мне купить?",
+     "Смотри, распродажа! Ане нравятся зелёные и синие вещи.",
+     "Тебе нравится та зелёная юбка?",
+     "Красивая, но Ана никогда не носит юбки.",
+     "А та синяя шляпа? Или те коричневые сапоги?",
+     "Сколько стоят сапоги?",
+     "Они стоят девяносто евро. Они слишком дорогие.",
+     "Посмотри на этот зелёный шарф: он красивый, идеально подходит для Аны.",
+     "Да, мне нравится. Сколько он стоит?",
+     "Он стоит двадцать пять евро, но со скидкой стоит восемнадцать. Это дёшево!",
+     "Отлично, я его беру. А для меня? Та голубая рубашка? И те белые брюки?",
+     "Рубашка — да, она очень красивая. А белые брюки — нет: я предпочитаю чёрные. Заходим!"
     ],
     "questions": [
      {
-      "en": "EN: When is Ana's birthday?"
+      "en": "Когда день рождения Аны?"
      },
      {
-      "en": "EN: Which colours does Ana like?"
+      "en": "Какие цвета нравятся Ане?"
      },
      {
-      "en": "EN: Why doesn't Giulia want the skirt for Ana?"
+      "en": "Почему Джулия не хочет юбку для Аны?"
      },
      {
-      "en": "EN: How much are the boots?"
+      "en": "Сколько стоят сапоги?"
      },
      {
-      "en": "EN: What colour are the boots?"
+      "en": "Какого цвета сапоги?"
      },
      {
-      "en": "EN: What is the scarf like?"
+      "en": "Какой этот шарф?"
      }
     ]
    },
    "drills": [
-    "EN: Those boots are comfortable.",
-    "EN: That friend is French.",
-    "EN: That blue hat is expensive.",
-    "EN: That yellow T-shirt is Chiara's.",
-    "EN: I like those black shoes.",
-    "EN: Those jeans are Marco's.",
-    "EN: That hotel in the square is new.",
-    "EN: Those students speak English.",
-    "EN: Who is that student?",
-    "EN: That shoe shop is new.",
-    "EN: This sweater is too loose.",
-    "EN: I like this light blue shirt.",
-    "EN: How much do these boots cost?",
-    "EN: These skirts are too short.",
-    "EN: Marco has a nice coat.",
-    "EN: Chiara's grandfather has grey hair.",
-    "EN: Sara buys a red bag.",
-    "EN: I like the red boots.",
-    "EN: Paola is looking for some red shoes.",
-    "EN: Tom has a black coat.",
-    "EN: Elena's skirt is black.",
-    "EN: Marco is wearing black trousers.",
-    "EN: These black shoes are comfortable.",
-    "EN: Franco is wearing a white hat.",
-    "EN: I'd like a white shirt.",
-    "EN: Ana has two white dresses.",
-    "EN: The white T-shirts are on offer.",
-    "EN: Chiara is wearing a green scarf.",
-    "EN: The green trousers are too tight.",
-    "EN: The blue shoes are Ana's.",
-    "EN: I'm looking for some brown boots.",
-    "EN: That purple skirt is nice: can I try it on?",
-    "EN: That scarf is nice: I'll take it.",
-    "EN: The brown boots? I never wear them.",
-    "EN: The pink T-shirts? I'll exchange them tomorrow.",
-    "EN: These skirts are nice: I want to try them on.",
-    "EN: Ana, will you call me tomorrow? (informal)",
-    "EN: Hi Laura, I'll wait for you at the bar. (informal)",
-    "EN: Marco and Paola are inviting us to the party.",
-    "EN: Guys, I'll call you (plural) tomorrow morning.",
-    "EN: Madam, I'll wait for you at the till. (formal)",
-    "EN: The black bag? Sara always carries it.",
-    "EN: The shoes are tight: can I exchange them?",
-    "EN: These boots are nice: can I try them on?",
-    "EN: I like these red shoes.",
-    "EN: Good morning, I wanted to see the black jacket in the window.",
-    "EN: Excuse me, I wanted to try on these brown shoes.",
-    "EN: Good evening, I wanted a pair of blue jeans.",
-    "EN: I wanted to see that grey hat, please.",
-    "EN: Good morning, I wanted to change this shirt: it's too tight.",
-    "EN: Excuse me, I wanted to know the price of that bag.",
-    "EN: Good morning, I wanted a red scarf for a present.",
-    "EN: Excuse me, I wanted to try size M.",
-    "EN: The jacket is nice, but I can't buy it: it's expensive.",
-    "EN: The blue jeans? I want to try them on straight away.",
-    "EN: Mrs Rossi, a gentleman is looking for you in the office. (formal)",
-    "EN: Marco, will you wait for me after the lesson? (informal)",
-    "EN: Madam, one moment: I'll serve you right away. (formal)",
-    "EN: Sir, the jacket is ready: we're waiting for you in the shop. (formal)",
-    "EN: Giulia and Sara, will I see you (plural) at the bar this evening?",
-    "EN: Madam, will we see you at the restaurant tomorrow? (formal)",
-    "EN: Good morning, madam. I'm calling you about the booking. (formal)",
-    "EN: Sara and Marco, will you (plural) wait for us in front of the school?",
-    "EN: Tom, I'll call you this evening after work. (informal)",
-    "EN: Madam, can I call you tomorrow? (formal)",
-    "EN: Professor, I'm inviting you to my party on Saturday. (formal)",
-    "EN: These grey trousers are comfortable, but a bit long.",
-    "EN: Laura has two pink bags.",
-    "EN: Do you like the purple bags? (informal)",
-    "EN: Roberto is buying two blue sweaters.",
-    "EN: What colour is Pablo's shirt? It's light blue.",
-    "EN: Luigi is wearing a pink hat.",
-    "EN: Elena's purple dress is very nice.",
-    "EN: I like these beige shoes, but they're a bit tight.",
-    "EN: I'll take this red jumper, thanks.",
-    "EN: This brown bag costs thirty euros.",
-    "EN: This green jacket suits you. (informal)",
-    "EN: The brown coat? I'm not buying it: it costs too much.",
-    "EN: I like this red dress: I'll take it.",
-    "EN: The grey jumper? Can I try it on in the fitting room?",
-    "EN: I like that black rucksack.",
-    "EN: How much is that yellow bag?",
-    "EN: Do you like those pink hats? (informal)",
-    "EN: Laura is buying those orange T-shirts."
+    "Те сапоги удобные.",
+    "Та подруга — француженка.",
+    "Та синяя шляпа дорогая.",
+    "Та жёлтая футболка принадлежит Кьяре.",
+    "Мне нравятся те чёрные туфли.",
+    "Те джинсы — Марко.",
+    "Тот отель на площади новый.",
+    "Те студенты говорят по-английски.",
+    "Кто тот студент?",
+    "Тот обувной магазин новый.",
+    "Этот свитер слишком свободный.",
+    "Мне нравится эта голубая рубашка.",
+    "Сколько стоят эти сапоги?",
+    "Эти юбки слишком короткие.",
+    "У Марко красивое пальто.",
+    "У дедушки Кьяры седые волосы.",
+    "Сара покупает красную сумку.",
+    "Мне нравятся красные сапоги.",
+    "Паола ищет красные туфли.",
+    "У Тома чёрное пальто.",
+    "Юбка Елены чёрная.",
+    "Марко носит чёрные брюки.",
+    "Эти чёрные туфли удобные.",
+    "Франко носит белую шляпу.",
+    "Я бы хотел(а) белую рубашку.",
+    "У Аны два белых платья.",
+    "Белые футболки продаются со скидкой.",
+    "Кьяра носит зелёный шарф.",
+    "Зелёные брюки слишком узкие.",
+    "Синие туфли принадлежат Ане.",
+    "Я ищу коричневые сапоги.",
+    "Та фиолетовая юбка красивая: можно её примерить?",
+    "Тот шарф красивый: я его возьму.",
+    "Коричневые сапоги? Я их никогда не ношу.",
+    "Розовые футболки? Я обменяю их завтра.",
+    "Эти юбки красивые: я хочу их примерить.",
+    "Ана, ты позвонишь мне завтра? (на «ты»)",
+    "Привет, Лаура, я подожду тебя в баре. (на «ты»)",
+    "Марко и Паола приглашают нас на вечеринку.",
+    "Ребята, я позвоню вам завтра утром. (мн. ч.)",
+    "Синьора, я подожду вас у кассы. (на «вы»)",
+    "Чёрная сумка? Сара всегда её носит.",
+    "Туфли тесные: можно их обменять?",
+    "Эти сапоги красивые: можно их примерить?",
+    "Мне нравятся эти красные туфли.",
+    "Добрый день, я хотел(а) посмотреть чёрную куртку на витрине.",
+    "Извините, я хотел(а) примерить эти коричневые туфли.",
+    "Добрый вечер, я хотел(а) синие джинсы.",
+    "Я хотел(а) посмотреть ту серую шляпу, пожалуйста.",
+    "Добрый день, я хотел(а) обменять эту рубашку: она слишком тесная.",
+    "Извините, я хотел(а) узнать цену той сумки.",
+    "Добрый день, я хотел(а) красный шарф в подарок.",
+    "Извините, я хотел(а) примерить размер M.",
+    "Куртка красивая, но я не могу её купить: она дорогая.",
+    "Синие джинсы? Я хочу сразу их примерить.",
+    "Синьора Росси, вас ищет один господин в секретариате. (на «вы»)",
+    "Марко, ты подождёшь меня после урока? (на «ты»)",
+    "Синьора, минуточку: я сейчас вас обслужу. (на «вы»)",
+    "Синьор, куртка готова: мы ждём вас в магазине. (на «вы»)",
+    "Джулия и Сара, увижу ли я вас сегодня вечером в баре? (мн. ч.)",
+    "Синьора, увидим ли мы вас завтра в ресторане? (на «вы»)",
+    "Добрый день, синьора. Я звоню вам по поводу бронирования. (на «вы»)",
+    "Сара и Марко, вы подождёте нас перед школой? (мн. ч.)",
+    "Том, я позвоню тебе сегодня вечером после работы. (на «ты»)",
+    "Синьора, могу я позвонить вам завтра? (на «вы»)",
+    "Профессор, я приглашаю вас на мою вечеринку в субботу. (на «вы»)",
+    "Эти серые брюки удобные, но немного длинные.",
+    "У Лауры две розовые сумки.",
+    "Тебе нравятся фиолетовые сумки? (на «ты»)",
+    "Роберто покупает два синих свитера.",
+    "Какого цвета рубашка Пабло? Голубая.",
+    "Луиджи носит розовую шляпу.",
+    "Фиолетовое платье Елены очень красивое.",
+    "Мне нравятся эти бежевые туфли, но они немного тесные.",
+    "Я возьму этот красный свитер, спасибо.",
+    "Эта коричневая сумка стоит тридцать евро.",
+    "Эта зелёная куртка тебе идёт. (на «ты»)",
+    "Коричневое пальто? Я его не куплю: оно стоит слишком дорого.",
+    "Мне нравится это красное платье: я его возьму.",
+    "Серый свитер? Можно его примерить в примерочной?",
+    "Мне нравится тот чёрный рюкзак.",
+    "Сколько стоит та жёлтая сумка?",
+    "Тебе нравятся те розовые шляпы? (на «ты»)",
+    "Лаура покупает те оранжевые футболки."
    ],
    "roleplay": {
-    "scenario": "EN: You are in a shoe shop. Ask for a pair of shoes you saw in the window, in your size, try them on, say they are too tight, and decide."
+    "scenario": "Вы в обувном магазине. Попросите пару туфель, которую вы видели на витрине, вашего размера, примерьте их, скажите, что они слишком узкие, и примите решение."
    },
-   "culture": "EN: In a small Italian shop you greet the assistant when you come in (Buongiorno or Buonasera) and say goodbye when you leave (Arrivederci, grazie), even if you buy nothing. If you only want to look around, say Do solo un'occhiata, grazie: it is the polite way to do it, and the assistant leaves you in peace. The sales, i saldi, run twice a year, in January and in July.",
+   "culture": "В маленьком итальянском магазине вы здороваетесь с продавцом, когда входите (Buongiorno или Buonasera), и прощаетесь, когда уходите (Arrivederci, grazie), даже если ничего не купили. Если вы хотите только посмотреть, скажите Do solo un'occhiata, grazie: так вежливо принято говорить, и продавец оставит вас в покое. Распродажи, i saldi, бывают дважды в год: в январе и в июле.",
    "reading": {
-    "en": "EN: A nice, comfortable denim jacket, perfect for every day. There are three colours: blue, black and white. Sizes: S, M, L and XL.\n\nPrice: 60 euros. In the sales: 42 euros! The jacket goes well with a white T-shirt, with a skirt or with black trousers. It arrives at your home in three days.\n\nPaola: I wear it all the time, it's very comfortable!\nFranco: It's nice, but size M is a bit tight for me.",
+    "en": "Красивая удобная джинсовая куртка, идеальная на каждый день. Есть три цвета: синий, чёрный и белый. Размеры: S, M, L и XL.\n\nЦена: 60 евро. На распродаже: 42 евро! Куртка хорошо сочетается с белой футболкой, с юбкой или с чёрными брюками. Её доставят вам домой за три дня.\n\nПаола: Я ношу её всё время, она очень удобная!\nФранко: Она красивая, но размер M мне немного тесен.",
     "questions": [
      {
-      "en": "EN: What is the jacket like?"
+      "en": "Какая эта куртка?"
      },
      {
-      "en": "EN: How many colours are there?"
+      "en": "Сколько есть цветов?"
      },
      {
-      "en": "EN: Which sizes are there?"
+      "en": "Какие есть размеры?"
      },
      {
-      "en": "EN: How much is the jacket without the sales?"
+      "en": "Сколько стоит куртка без распродажи?"
      },
      {
-      "en": "EN: How much is the jacket in the sales?"
+      "en": "Сколько стоит куртка на распродаже?"
      },
      {
-      "en": "EN: What does the jacket go well with?"
+      "en": "С чем хорошо сочетается куртка?"
      }
     ],
     "tf": [
-     "EN: The jacket is nice and comfortable.",
-     "EN: The jacket comes in four colours.",
-     "EN: The jacket also comes in red.",
-     "EN: There is also size XL.",
-     "EN: In the sales the jacket costs 42 euros.",
-     "EN: Without the sales the jacket costs 50 euros.",
-     "EN: The jacket arrives at your home in a week.",
-     "EN: For Franco size M is a bit loose."
+     "Куртка красивая и удобная.",
+     "Куртка бывает в четырёх цветах.",
+     "Куртка есть и красного цвета.",
+     "Есть также размер XL.",
+     "На распродаже куртка стоит 42 евро.",
+     "Без распродажи куртка стоит 50 евро.",
+     "Куртку доставят вам домой за неделю.",
+     "Франко размер M немного великоват."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Who says it: the customer or the shop assistant?",
+     "ask": "Кто это говорит: покупатель или продавец?",
      "bins": [
-      "EN: the customer",
-      "EN: the shop assistant"
+      "покупатель",
+      "продавец"
      ]
     },
     {
-     "ask": "EN: Which form of quello goes before the noun?",
+     "ask": "Какая форма quello стоит перед существительным?",
      "bins": [
-      "EN: quel",
-      "EN: quello",
-      "EN: quell'"
+      "quel",
+      "quello",
+      "quell'"
      ]
     },
     {
-     "en": "EN: Sara and Paola go shopping during the sales. Sara sees those black boots in the window: 'They're nice! I'll try them on right away.' Paola looks at a pink bag: 'That bag is nice, but it costs 80 euros.' Then she sees the 50% discount: 'It only costs 40 euros! I'll take it!'"
+     "en": "Сара и Паола ходят по магазинам во время распродажи. Сара видит на витрине те чёрные сапоги: «Красивые! Я их сейчас же примерю». Паола смотрит на розовую сумку: «Та сумка красивая, но она стоит 80 евро». Потом она видит скидку 50%: «Она стоит всего 40 евро! Беру!»"
     },
     {
-     "en": "EN: I can't try it on."
+     "en": "Я не могу это примерить."
     },
     {
-     "en": "EN: What size do you take? (formal)"
+     "en": "Какой у вас размер? (на «вы»)"
     },
     {
-     "en": "EN: Does the jacket fit you? (informal)"
+     "en": "Куртка тебе подходит? (на «ты»)"
     },
     {
-     "en": "EN: Do you want to try it on? (formal)"
+     "en": "Хотите примерить? (на «вы»)"
     },
     {
-     "en": "EN: These jackets are red."
+     "en": "Эти куртки красные."
     },
     {
-     "en": "EN: The boots? I'm not buying them."
+     "en": "Сапоги? Я их не покупаю."
     },
     {
-     "en": "EN: What shoe size do you take? (informal)"
+     "en": "Какой у тебя размер обуви? (на «ты»)"
     }
    ],
    "pratica": {
-    "setting": "EN: Inside the shop, Pablo buys the green scarf for Ana and tries on a shirt for himself.",
+    "setting": "В магазине Пабло покупает зелёный шарф для Аны и примеряет рубашку для себя.",
     "lines": [
-     "EN: Good morning, how can I help you?",
-     "EN: Good morning. I wanted to see the scarf in the window. It's a present.",
-     "EN: Here it is. There are three colours: green, blue and grey. Which do you prefer?",
-     "EN: Green, please. And that light blue shirt? Can I try it on?",
-     "EN: Of course, it's an L. The fitting room is there, on the left.",
-     "EN: Excuse me, the L is too big. Do you have size M?",
-     "EN: Yes, here's the M. Does it fit you?",
-     "EN: Yes, it's comfortable. How much is it with the discount?",
-     "EN: It costs forty euros, twenty-eight with the discount. With the scarf it's forty-six euros.",
-     "EN: Good, I'll take the shirt and the scarf and pay by card. Thank you!"
+     "Добрый день, чем могу вам помочь?",
+     "Добрый день. Я хотел посмотреть шарф на витрине. Это подарок.",
+     "Вот он. Есть три цвета: зелёный, синий и серый. Какой вы предпочитаете?",
+     "Зелёный, пожалуйста. А та голубая рубашка? Можно её примерить?",
+     "Конечно, это размер L. Примерочная вон там, слева.",
+     "Извините, L слишком большой. У вас есть размер M?",
+     "Да, вот M. Вам подходит?",
+     "Да, удобная. Сколько она стоит со скидкой?",
+     "Она стоит сорок евро, со скидкой двадцать восемь. Вместе с шарфом сорок шесть евро.",
+     "Хорошо, я беру рубашку и шарф и плачу картой. Спасибо!"
     ],
     "phrases": [
      [
-      "EN: Saying what you are looking for",
-      "EN: I wanted to see the green scarf in the window."
+      "Сказать, что вы ищете",
+      "Я хотел(а) посмотреть зелёный шарф на витрине."
      ],
      [
-      "EN: Saying you are just looking",
-      "EN: I'm just having a look, thanks."
+      "Сказать, что вы просто смотрите",
+      "Я просто смотрю, спасибо."
      ],
      [
-      "EN: Asking for a colour",
-      "EN: Do you have this jacket in grey?"
+      "Спросить про цвет",
+      "У вас есть эта куртка серого цвета?"
      ],
      [
-      "EN: Asking for a size",
-      "EN: Do you have a smaller size?"
+      "Спросить про размер",
+      "У вас есть размер поменьше?"
      ],
      [
-      "EN: Asking to try something on",
-      "EN: Can I try it on in the fitting room?"
+      "Попросить примерить",
+      "Можно примерить в примерочной?"
      ],
      [
-      "EN: Saying it is too tight or too big",
-      "EN: This shirt is too tight."
+      "Сказать, что вещь слишком тесная или слишком большая",
+      "Эта рубашка слишком тесная."
      ],
      [
-      "EN: Asking the price and the reduction",
-      "EN: How much is it? Is there a discount?"
+      "Спросить цену и скидку",
+      "Сколько это стоит? Есть скидка?"
      ],
      [
-      "EN: Saying you take it or leave it",
-      "EN: No, thanks, I won't take it."
+      "Сказать, что вы берёте вещь или не берёте",
+      "Нет, спасибо, я не возьму."
      ]
     ],
     "tf": [
-     "EN: Pablo wants to see the scarf in the window.",
-     "EN: The scarf is a present.",
-     "EN: The scarf comes in four colours.",
-     "EN: Pablo prefers the grey scarf.",
-     "EN: Pablo wants to try on a light blue shirt.",
-     "EN: The fitting room is on the right.",
-     "EN: The M shirt is uncomfortable.",
-     "EN: Pablo pays 40 euros in all."
+     "Пабло хочет посмотреть шарф на витрине.",
+     "Шарф — это подарок.",
+     "Шарф бывает в четырёх цветах.",
+     "Пабло предпочитает серый шарф.",
+     "Пабло хочет примерить голубую рубашку.",
+     "Примерочная справа.",
+     "Рубашка размера M неудобная.",
+     "В сумме Пабло платит 40 евро."
     ]
    },
    "realia": [
     {
-     "en": "EN: Sales in the window\nSALES! UP TO 30% OFF EVERYTHING\nJACKETS AND COATS: WAS 100 EUROS, NOW 70 EUROS\nSALES UNTIL 31 AUGUST\nSALE CLOTHES CANNOT BE EXCHANGED",
+     "en": "Распродажа на витрине\nРАСПРОДАЖА! СКИДКИ ДО 30% НА ВСЁ\nКУРТКИ И ПАЛЬТО: БЫЛО 100 ЕВРО, СТАЛО 70 ЕВРО\nРАСПРОДАЖА ДО 31 АВГУСТА\nВЕЩИ СО СКИДКОЙ ОБМЕНУ НЕ ПОДЛЕЖАТ",
      "tf": [
-      "EN: There are discounts of up to 30%.",
-      "EN: The discount is only on jackets.",
-      "EN: There is a 50% discount.",
-      "EN: Now the coats cost 70 euros.",
-      "EN: On the coats the discount is 30 euros.",
-      "EN: Now the jackets cost 30 euros.",
-      "EN: The sales end on 31 August.",
-      "EN: The sales end in July."
+      "Скидки доходят до 30%.",
+      "Скидка только на куртки.",
+      "Есть скидка 50%.",
+      "Теперь пальто стоят 70 евро.",
+      "На пальто скидка 30 евро.",
+      "Теперь куртки стоят 30 евро.",
+      "Распродажа заканчивается 31 августа.",
+      "Распродажа заканчивается в июле."
      ]
     },
     {
-     "en": "EN: Price and size\nSHIRT\nSize: M\nColour: light blue\nPrice: 40 euros\nSales: 28 euros\nWash at 30°",
+     "en": "Цена и размер\nРУБАШКА\nРазмер: M\nЦвет: голубой\nЦена: 40 евро\nРаспродажа: 28 евро\nСтирка при 30°",
      "tf": [
-      "EN: It is the price of a shirt.",
-      "EN: It is the price of a jacket.",
-      "EN: The size is M.",
-      "EN: The size is L.",
-      "EN: The shirt is light blue.",
-      "EN: The shirt is white.",
-      "EN: In the sales the shirt costs 40 euros.",
-      "EN: The shirt is washed at 60°."
+      "Это цена рубашки.",
+      "Это цена куртки.",
+      "Размер — M.",
+      "Размер — L.",
+      "Рубашка голубая.",
+      "Рубашка белая.",
+      "На распродаже рубашка стоит 40 евро.",
+      "Рубашку стирают при 60°."
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Describe what a person you can see or imagine is wearing today: four garments with their colours, and one thing you like (20-40 words)."
+    "prompt": "Опишите, во что сегодня одет человек, которого вы видите или представляете: четыре предмета одежды с их цветами и одну вещь, которая вам нравится (20–40 слов)."
    },
    "writing2": {
-    "prompt": "EN: Write a message to a shop: you saw a garment on its website. Ask if they have it in your size and in another colour, and how much it costs (15-30 words)."
+    "prompt": "Напишите сообщение в магазин: вы увидели вещь на его сайте. Спросите, есть ли она вашего размера и другого цвета и сколько она стоит (15–30 слов)."
    },
    "speaking": {
-    "prompt": "EN: Talk about your clothes.",
+    "prompt": "Расскажите о своей одежде.",
     "points": [
-     "EN: what you wear to work or school",
-     "EN: what you wear at the weekend",
-     "EN: your favourite colours",
-     "EN: where you buy clothes",
-     "EN: what you want to buy next"
+     "что вы носите на работу или в школу",
+     "что вы носите в выходные",
+     "ваши любимые цвета",
+     "где вы покупаете одежду",
+     "что вы хотите купить в следующий раз"
     ]
    }
   },
   "a1-16": {
-   "subtitle": "EN: Homes, rooms and renting",
+   "subtitle": "Дом, комнаты и аренда жилья",
    "goals": [
     "Описывать свой дом и комнаты",
-    "EN: Say where the furniture is",
-    "EN: Understand a rental advert and phone about it",
-    "EN: Say since when and what for",
-    "EN: Use the plurals that change spelling or do not change"
+    "Говорить, где стоит мебель",
+    "Понимать объявление об аренде и звонить по нему",
+    "Говорить, с какого времени и для чего",
+    "Использовать формы множественного числа, у которых меняется написание или которые не меняются"
    ],
    "vocab": [
     [
@@ -11320,16 +11320,16 @@ ITALIANO.addLanguage({
      "Я завтракаю на балконе."
     ],
     [
-     "EN: terrace",
-     "EN: The top-floor flat has a big terrace."
+     "терраса",
+     "В квартире на верхнем этаже большая терраса."
     ],
     [
-     "EN: hall, entrance hall",
-     "EN: In the hall there is a small wardrobe."
+     "прихожая",
+     "В прихожей стоит небольшой шкаф."
     ],
     [
-     "EN: garage",
-     "EN: The car is in the garage."
+     "гараж",
+     "Машина в гараже."
     ],
     [
      "дверь",
@@ -11368,28 +11368,28 @@ ITALIANO.addLanguage({
      "Кошка под кроватью."
     ],
     [
-     "EN: sink",
-     "EN: The sink in the bathroom is small."
+     "раковина",
+     "Раковина в ванной маленькая."
     ],
     [
-     "EN: shower",
-     "EN: The shower is next to the sink."
+     "душ",
+     "Душ рядом с раковиной."
     ],
     [
      "зеркало",
-     "EN: There is a mirror above the sink."
+     "Над раковиной есть зеркало."
     ],
     [
-     "EN: bookcase",
-     "EN: In the living room there is a white bookcase."
+     "книжный шкаф",
+     "В гостиной стоит белый книжный шкаф."
     ],
     [
-     "EN: washing machine",
-     "EN: I don't have a washing machine."
+     "стиральная машина",
+     "У меня нет стиральной машины."
     ],
     [
-     "EN: lamp",
-     "EN: There is a lamp on the table."
+     "лампа",
+     "На столе стоит лампа."
     ],
     [
      "квартира",
@@ -11400,207 +11400,207 @@ ITALIANO.addLanguage({
      "Из окна я вижу площадь."
     ],
     [
-     "EN: small detached house",
-     "EN: My parents live in a small detached house with a garden."
+     "небольшой отдельный дом",
+     "Мои родители живут в небольшом доме с садом."
     ],
     [
-     "EN: quiet",
-     "EN: My bedroom is very quiet."
+     "тихий",
+     "Моя спальня очень тихая."
     ],
     [
      "шумный",
-     "EN: My flat is noisy: there is a lot of traffic."
+     "Моя квартира шумная: там много машин."
     ],
     [
-     "EN: key",
-     "EN: Where are the house keys?"
+     "ключ",
+     "Где ключи от дома?"
     ],
     [
-     "EN: outskirts",
-     "EN: We live on the outskirts, far from the centre."
+     "окраина",
+     "Мы живём на окраине, далеко от центра."
     ],
     [
      "арендная плата, аренда",
-     "EN: The rent is six hundred euros a month."
+     "Арендная плата — шестьсот евро в месяц."
     ],
     [
-     "EN: advert",
-     "EN: This advert is interesting."
+     "объявление",
+     "Это объявление интересное."
     ],
     [
-     "EN: floor, storey",
-     "EN: I live on the third floor."
+     "этаж",
+     "Я живу на третьем этаже."
     ],
     [
-     "EN: furnished",
-     "EN: The flat is furnished: there is a washing machine too."
+     "с мебелью",
+     "Квартира с мебелью: есть и стиральная машина."
     ],
     [
-     "EN: lift",
-     "EN: The building has no lift."
+     "лифт",
+     "В доме нет лифта."
     ],
     [
      "владелец, хозяин (жилья)",
-     "EN: The owner lives on the first floor."
+     "Хозяин живёт на первом этаже."
     ]
    ],
    "fields": [
-    "EN: rooms",
-    "EN: furniture and appliances",
-    "EN: the building and renting"
+    "комнаты",
+    "мебель и бытовая техника",
+    "дом и аренда"
    ],
    "grammar": [
     {
-     "h": "EN: In cucina, in bagno, a casa: rooms without the article",
-     "body": "EN: To say where someone is or what they do in a room, Italian usually uses plain **in** with no article: **in cucina**, **in bagno**, **in camera**, **in giardino**. 'At home' is **a casa**.\n\nWhen you say more about the room (whose it is, or what it is like), the article comes back and joins **in**: **nella mia camera**, **nella cucina di Giulia**. So **Sono in cucina** (I'm in the kitchen), but **Sono nella cucina nuova** (I'm in the new kitchen).\n\nWith the living room both forms are common: **in soggiorno** and **nel soggiorno** mean the same.",
+     "h": "In cucina, in bagno, a casa: комнаты без артикля",
+     "body": "Чтобы сказать, где кто-то находится или что он делает в комнате, в итальянском обычно употребляют просто **in** без артикля: **in cucina**, **in bagno**, **in camera**, **in giardino**. «Дома» — **a casa**.\n\nКогда о комнате говорят подробнее (чья она или какая она), артикль возвращается и сливается с **in**: **nella mia camera**, **nella cucina di Giulia**. Так, **Sono in cucina** («Я на кухне»), но **Sono nella cucina nuova** («Я на новой кухне»).\n\nС гостиной возможны обе формы: **in soggiorno** и **nel soggiorno** значат одно и то же.",
      "table": [
       [
        "in cucina",
-       "EN: in the kitchen"
+       "на кухне"
       ],
       [
        "in bagno",
-       "EN: in the bathroom"
+       "в ванной"
       ],
       [
        "in camera",
-       "EN: in the bedroom"
+       "в спальне"
       ],
       [
        "in giardino",
-       "EN: in the garden"
+       "в саду"
       ],
       [
        "in soggiorno / nel soggiorno",
-       "EN: in the living room"
+       "в гостиной"
       ],
       [
        "a casa",
-       "EN: at home"
+       "дома"
       ],
       [
        "nella mia camera",
-       "EN: in my bedroom"
+       "в моей спальне"
       ]
      ],
      "examples": [
-      "EN: In the evening my family has dinner in the kitchen.",
+      "Вечером моя семья ужинает на кухне.",
       "Марко в ванной.",
-      "EN: In my bedroom there is a blue lamp."
+      "В моей спальне есть синяя лампа."
      ]
     },
     {
-     "h": "EN: The simple prepositions; da + time; per + infinitive",
-     "body": "EN: Italian has eight simple prepositions: **di**, **a**, **da**, **in**, **con**, **su**, **per** and **tra** / **fra**. Each has several uses; the table gives the main ones. **Tra** and **fra** are the same word: use either.\n\n**Da** with a verb in the present says since when or for how long something has been going on: **Abito qui da marzo** (I have lived here since March), **Studio italiano da due mesi** (I have been studying Italian for two months). English uses 'have lived' or 'have been studying'; Italian uses the present. To ask, say **Da quanto tempo ...?** (How long have you ...?) and answer with **da** + time: **Da quanto tempo abiti qui? Da due mesi.** (How long have you lived here? For two months.)\n\n**Per** with an infinitive says what something is for, or why you do it: **Sono a Bologna per lavorare** (I'm in Bologna to work).\n\nInside and outside: **dentro** (**dentro l'armadio**, inside the wardrobe) and **fuori** (**fuori dalla porta**, outside the door).",
+     "h": "Простые предлоги; da + время; per + инфинитив",
+     "body": "В итальянском восемь простых предлогов: **di**, **a**, **da**, **in**, **con**, **su**, **per** и **tra** / **fra**. У каждого несколько значений; в таблице даны основные. **Tra** и **fra** — одно и то же слово: можно употреблять любое.\n\n**Da** с глаголом в настоящем времени показывает, с какого момента или как долго что-то продолжается: **Abito qui da marzo** («Я живу здесь с марта»), **Studio italiano da due mesi** («Я изучаю итальянский уже два месяца»). По-русски мы тоже говорим «живу» и «изучаю», в настоящем времени: итальянский использует его так же. Чтобы спросить, скажите **Da quanto tempo ...?** («Как давно вы ...?») и ответьте с **da** + время: **Da quanto tempo abiti qui? Da due mesi.** («Как давно ты здесь живёшь? Два месяца.»)\n\n**Per** с инфинитивом показывает, для чего что-то нужно или зачем вы что-то делаете: **Sono a Bologna per lavorare** («Я в Болонье, чтобы работать»).\n\nВнутри и снаружи: **dentro** (**dentro l'armadio**, «внутри шкафа») и **fuori** (**fuori dalla porta**, «за дверью»).",
      "table": [
       [
        "di",
-       "EN: of; from (origin)",
+       "принадлежность; из (происхождение)",
        "la casa di Tom"
       ],
       [
        "a",
-       "EN: to, at; in (a city)",
+       "в, на; в (городе)",
        "Abito a Bologna."
       ],
       [
        "da",
-       "EN: from; since, for (time)",
+       "от, из; с, в течение (о времени)",
        "Abito qui da due mesi."
       ],
       [
        "in",
-       "EN: in, to (a country, a room)",
+       "в (страну, комнату)",
        "in Italia, in cucina"
       ],
       [
        "con",
-       "EN: with",
+       "с",
        "Abito con un'amica."
       ],
       [
        "su",
-       "EN: on",
+       "на",
        "Il gatto dorme sul divano."
       ],
       [
        "per",
-       "EN: for; in order to",
+       "для; чтобы",
        "Sono qui per studiare."
       ],
       [
        "tra / fra",
-       "EN: between; in (time)",
+       "между; через (о времени)",
        "tra la cucina e il bagno"
       ]
      ],
      "examples": [
-      "EN: Tom has lived in Bologna since March.",
-      "EN: Sara has worked at the hospital for five years.",
-      "EN: Pablo is in Italy to study.",
-      "EN: This is Tom's flat."
+      "Том живёт в Болонье с марта.",
+      "Сара работает в больнице пять лет.",
+      "Пабло в Италии, чтобы учиться.",
+      "Это квартира Тома."
      ]
     },
     {
-     "h": "EN: Plurals that change spelling or do not change",
-     "body": "EN: Words in **-go** almost always add an **h** in the plural, to keep the hard sound: **albergo**, **alberghi**; **largo**, **larghi**; **dialogo**, **dialoghi**.\n\nWith **-co** it depends on the stress. If the stress falls on the syllable just before **-co**, the plural is usually **-chi**: **tedeschi**, **bianchi**, **pochi**, **parchi**. If the stress falls earlier, it is usually **-ci**: **simpatici**, **medici**, **economici**. **Amico** gives **amici** and **greco** gives **greci**: they break the pattern, so learn each one.\n\nThe feminine **-ca** and **-ga** always give **-che** and **-ghe**: **amiche**, **banche**, **larghe**.\n\nSome nouns never change, and only the article shows the plural: nouns ending in an accented vowel (**le città**), nouns ending in a consonant (**gli autobus**, **gli sport**) and shortened nouns (**i cinema**). **L'uovo** is masculine, but its plural **le uova** is feminine.",
+     "h": "Множественное число: изменение написания и неизменяемые слова",
+     "body": "Слова на **-go** почти всегда получают в множественном числе букву **h**, чтобы сохранить твёрдый звук: **albergo**, **alberghi**; **largo**, **larghi**; **dialogo**, **dialoghi**.\n\nС окончанием **-co** всё зависит от ударения. Если ударение падает на слог перед **-co**, множественное число обычно оканчивается на **-chi**: **tedeschi**, **bianchi**, **pochi**, **parchi**. Если ударение падает раньше, обычно получается **-ci**: **simpatici**, **medici**, **economici**. **Amico** даёт **amici**, а **greco** даёт **greci**: они нарушают правило, поэтому каждое такое слово нужно запоминать отдельно.\n\nЖенские окончания **-ca** и **-ga** всегда дают **-che** и **-ghe**: **amiche**, **banche**, **larghe**.\n\nНекоторые существительные не меняются никогда, и множественное число показывает только артикль: существительные на ударную гласную (**le città**), существительные на согласную (**gli autobus**, **gli sport**) и сокращённые существительные (**i cinema**). **L'uovo** мужского рода, но его множественное число **le uova** женского рода.",
      "table": [
       [
        "l'amico",
        "gli amici",
-       "EN: friend / friends (m.)"
+       "друг / друзья (м. р.)"
       ],
       [
        "l'amica",
        "le amiche",
-       "EN: friend / friends (f.)"
+       "подруга / подруги (ж. р.)"
       ],
       [
        "la banca",
        "le banche",
-       "EN: bank / banks"
+       "банк / банки"
       ],
       [
        "l'albergo",
        "gli alberghi",
-       "EN: hotel / hotels"
+       "гостиница / гостиницы"
       ],
       [
        "largo, larga",
        "larghi, larghe",
-       "EN: wide"
+       "широкий"
       ],
       [
        "la città",
        "le città",
-       "EN: city / cities"
+       "город / города"
       ],
       [
        "il cinema",
        "i cinema",
-       "EN: cinema / cinemas"
+       "кинотеатр / кинотеатры"
       ],
       [
        "l'autobus",
        "gli autobus",
-       "EN: bus / buses"
+       "автобус / автобусы"
       ],
       [
        "lo sport",
        "gli sport",
-       "EN: sport / sports"
+       "спорт / виды спорта"
       ],
       [
        "l'uovo",
        "le uova",
-       "EN: egg / eggs"
+       "яйцо / яйца"
       ]
      ],
      "examples": [
-      "EN: In the centre there are two hotels and three banks.",
-      "EN: Marco has a lot of male friends and a lot of female friends.",
-      "EN: There are two cinemas in the neighbourhood.",
-      "EN: For the cake you need six eggs."
+      "В центре две гостиницы и три банка.",
+      "У Марко много друзей и много подруг.",
+      "В районе два кинотеатра.",
+      "Для торта нужно шесть яиц."
      ]
     }
    ],
@@ -11616,21 +11616,21 @@ ITALIANO.addLanguage({
     "На балконе три стула.",
     "Бабушка завтракает в саду.",
     "В моей квартире четыре комнаты.",
-    "EN: I have lived here for three months.",
-    "EN: My flat is on the second floor.",
-    "EN: Is there a lift in the building?",
-    "EN: How much is the rent a month?",
-    "EN: Is the flat furnished?",
-    "EN: The lamp is between the bed and the window.",
-    "EN: The mirror is behind the door.",
-    "EN: The stop is near my house.",
-    "EN: The supermarket is in front of the building.",
-    "EN: The bedroom is next to the bathroom.",
-    "EN: In the evening I have a bath, not a shower.",
-    "EN: How long have you been studying Italian?"
+    "Я живу здесь три месяца.",
+    "Моя квартира на втором этаже.",
+    "В доме есть лифт?",
+    "Сколько стоит аренда в месяц?",
+    "Квартира меблирована?",
+    "Лампа стоит между кроватью и окном.",
+    "Зеркало находится за дверью.",
+    "Остановка недалеко от моего дома.",
+    "Супермаркет находится перед домом.",
+    "Спальня рядом с ванной.",
+    "По вечерам я принимаю ванну, а не душ.",
+    "Как давно ты изучаешь итальянский?"
    ],
    "dialogue": {
-    "setting": "EN: Tom now lives in a flat of his own in via Cavour. Giulia comes to see it for the first time, and he shows her around.",
+    "setting": "Том теперь живёт в собственной квартире на via Cavour. Джулия приходит посмотреть её в первый раз, и он показывает ей квартиру.",
     "lines": [
      "Какая у тебя красивая квартира, Том! Сколько здесь комнат?",
      "Спасибо! Здесь три комнаты: гостиная, спальня и кухня.",
@@ -11639,7 +11639,7 @@ ITALIANO.addLanguage({
      "Гостиная очень большая. Мне нравится этот диван!",
      "Мне тоже! Мой кот всегда спит на диване.",
      "У тебя есть кот? Где он?",
-     "EN: It's in the bedroom, under the bed.",
+     "Он в спальне, под кроватью.",
      "А балкон тоже есть?",
      "Да, он перед кухней. По утрам я завтракаю на балконе.",
      "А из окна у тебя видна площадь!",
@@ -11647,271 +11647,271 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "en": "EN: How many rooms are there in Tom's flat?"
+      "en": "Сколько комнат в квартире Тома?"
      },
      {
-      "en": "EN: Where is the bathroom?"
+      "en": "Где ванная?"
      },
      {
-      "en": "EN: What is the living room like?"
+      "en": "Какая гостиная?"
      },
      {
-      "en": "EN: What does Giulia like in the living room?"
+      "en": "Что нравится Джулии в гостиной?"
      },
      {
-      "en": "EN: Where does Tom's cat always sleep?"
+      "en": "Где всегда спит кот Тома?"
      },
      {
-      "en": "EN: Where is the balcony?"
+      "en": "Где балкон?"
      }
     ]
    },
    "drills": [
-    "EN: Paola has a shower in the bathroom.",
-    "EN: The children play in grandma's garden.",
-    "EN: This evening I'm having dinner at home with my family.",
-    "EN: My brother is reading a book in his bedroom.",
-    "EN: The shoes are in my bedroom.",
-    "EN: The fridge in Giulia's kitchen is new.",
-    "EN: Tom watches television in the living room.",
-    "EN: On Sundays we have lunch in the garden.",
-    "EN: The children do their homework in the kitchen.",
-    "EN: There is a washing machine in the new bathroom.",
-    "EN: Today my father is working at home.",
-    "EN: The sofa in my living room is blue.",
-    "EN: My mother makes dinner in the kitchen.",
-    "EN: The boys play football in the garden.",
-    "EN: Roberto has lived in Germany for six years.",
-    "EN: I have been studying Italian since September.",
-    "EN: Marco is in Florence to work.",
-    "EN: I'm going to the supermarket to buy milk.",
-    "EN: My aunt lives in Venice.",
-    "EN: My brother works in Germany.",
-    "EN: I'm going to the cinema with Giulia.",
-    "EN: The mobile phone is on the bed.",
-    "EN: The bathroom is between the bedroom and the kitchen.",
-    "EN: The train leaves in ten minutes.",
-    "EN: Chiara has worked in this bar since May.",
-    "EN: I'm here to learn Italian.",
-    "EN: I'm from Milan, but I live in Rome.",
-    "EN: The keys are on the sofa.",
-    "EN: The lamp is between the sofa and the window.",
-    "EN: There are two hotels near the station.",
-    "EN: My (female) friends live in Rome.",
-    "EN: Tom has a lot of friends in Italy.",
-    "EN: There are two banks in this street.",
-    "EN: The streets in the centre are wide.",
-    "EN: Marco's trousers are loose.",
-    "EN: Bologna and Florence are two very beautiful cities.",
-    "EN: In this city there are four cinemas.",
-    "EN: The buses to the station leave from the square.",
-    "EN: My brother loves all sports.",
-    "EN: At the market I buy ten eggs.",
-    "EN: My German friends arrive tomorrow.",
-    "EN: Your parents are very nice. (informal)",
-    "EN: I have two white cats.",
-    "EN: These restaurants are cheap.",
-    "EN: These jackets are new.",
-    "EN: The keys are inside the bag.",
-    "EN: The cat sleeps inside the box.",
-    "EN: The milk is inside the fridge.",
-    "EN: Today we're not having lunch in the kitchen: we're having lunch outside, on the terrace.",
-    "EN: The passport is inside the rucksack.",
-    "EN: Sara isn't waiting outside: she's waiting inside.",
-    "EN: The bread is inside the bag.",
-    "EN: Tom's shoes are under the bed.",
-    "EN: The dog sleeps under the kitchen table.",
-    "EN: The lamp is on top of the table, next to the books.",
-    "EN: Emma's bag is under the chair.",
-    "EN: I put the boxes on top of the wardrobe, because there is no room inside.",
-    "EN: The bedroom is on the second floor and the kitchen is below, on the first.",
-    "EN: How long have you been playing football? (informal)",
-    "EN: Elena has been living in this neighbourhood for two years.",
-    "EN: Chiara has been working at the bank for ten years.",
-    "EN: Luigi has been waiting for the bus for twenty minutes.",
-    "EN: How long has the flat been closed?",
-    "EN: How long have you been going to the gym? (informal)",
-    "EN: How long have you been waiting for the train? (informal)",
-    "EN: Pablo, how long have you been living in via Zamboni? (informal)",
-    "EN: Madam, how long have you lived in Bologna? (formal)",
-    "EN: Laura, how long have you been a journalist? (informal)"
+    "Паола принимает душ в ванной.",
+    "Дети играют в саду у бабушки.",
+    "Сегодня вечером я ужинаю дома с семьёй.",
+    "Мой брат читает книгу в своей комнате.",
+    "Туфли в моей комнате.",
+    "Холодильник на кухне у Джулии новый.",
+    "Том смотрит телевизор в гостиной.",
+    "По воскресеньям мы обедаем в саду.",
+    "Дети делают уроки на кухне.",
+    "В новой ванной есть стиральная машина.",
+    "Сегодня мой отец работает дома.",
+    "Диван в моей гостиной синий.",
+    "Моя мама готовит ужин на кухне.",
+    "Ребята играют в футбол в саду.",
+    "Роберто живёт в Германии шесть лет.",
+    "Я изучаю итальянский с сентября.",
+    "Марко во Флоренции, чтобы работать.",
+    "Я иду в супермаркет, чтобы купить молоко.",
+    "Моя тётя живёт в Венеции.",
+    "Мой брат работает в Германии.",
+    "Я иду в кино с Джулией.",
+    "Мобильный телефон лежит на кровати.",
+    "Ванная находится между спальней и кухней.",
+    "Поезд отправляется через десять минут.",
+    "Кьяра работает в этом баре с мая.",
+    "Я здесь, чтобы выучить итальянский.",
+    "Я из Милана, но живу в Риме.",
+    "Ключи лежат на диване.",
+    "Лампа стоит между диваном и окном.",
+    "Рядом с вокзалом две гостиницы.",
+    "Мои подруги живут в Риме.",
+    "У Тома много друзей в Италии.",
+    "На этой улице два банка.",
+    "Улицы в центре широкие.",
+    "Брюки Марко широкие.",
+    "Болонья и Флоренция — два очень красивых города.",
+    "В этом городе четыре кинотеатра.",
+    "Автобусы до вокзала отправляются с площади.",
+    "Мой брат любит все виды спорта.",
+    "На рынке я покупаю десять яиц.",
+    "Мои немецкие друзья приезжают завтра.",
+    "Твои родители очень приятные. (на «ты»)",
+    "У меня два белых кота.",
+    "Эти рестораны недорогие.",
+    "Эти куртки новые.",
+    "Ключи лежат внутри сумки.",
+    "Кот спит внутри коробки.",
+    "Молоко находится внутри холодильника.",
+    "Сегодня мы обедаем не на кухне: мы обедаем снаружи, на террасе.",
+    "Паспорт лежит внутри рюкзака.",
+    "Сара ждёт не снаружи: она ждёт внутри.",
+    "Хлеб лежит внутри пакета.",
+    "Туфли Тома стоят под кроватью.",
+    "Собака спит под кухонным столом.",
+    "Лампа стоит на столе, рядом с книгами.",
+    "Сумка Эммы стоит под стулом.",
+    "Я ставлю коробки на шкаф, потому что внутри нет места.",
+    "Спальня на втором этаже, а кухня внизу, на первом.",
+    "Как давно ты играешь в футбол? (на «ты»)",
+    "Елена живёт в этом районе уже два года.",
+    "Кьяра работает в банке десять лет.",
+    "Луиджи ждёт автобус уже двадцать минут.",
+    "Как давно закрыта квартира?",
+    "Как давно ты ходишь в спортзал? (на «ты»)",
+    "Как давно ты ждёшь поезд? (на «ты»)",
+    "Пабло, как давно ты живёшь на via Zamboni? (на «ты»)",
+    "Синьора, как давно вы живёте в Болонье? (на «вы»)",
+    "Лаура, как давно ты работаешь журналисткой? (на «ты»)"
    ],
    "roleplay": {
     "scenario": "Итальянский друг хочет узнать, какой у вас дом. Опишите комнаты, скажите, где стоят некоторые предметы мебели, и расспросите о его доме."
    },
    "culture": "В итальянских домах нижний этаж называется il piano terra, поэтому il primo piano (буквально «первый этаж») находится на один пролёт выше — по-русски это второй этаж. В баре или ресторане вежливо спросить, где туалет, можно так: Scusi, dov'è il bagno?",
    "reading": {
-    "en": "EN: Dear Mr Harris,\n\nwelcome to via Cavour! Signora Carla lives on the first floor and has the keys. She is always at home after 17:00. The flat has been closed since July.\n\nThe washing machine is in the bathroom, next to the shower, and the fridge is in the kitchen, near the window. Paper and bottles go in the garage: there are two big boxes next to the door.\n\nYou must pay the rent on the first of the month. To speak to me, you can call 051 555 0188.\n\nSee you soon,\nPaola Ferri",
+    "en": "Уважаемый синьор Харрис,\n\nдобро пожаловать на via Cavour! Синьора Карла живёт на первом этаже, и ключи у неё. Она всегда дома после 17:00. Квартира закрыта с июля.\n\nСтиральная машина стоит в ванной, рядом с душем, а холодильник на кухне, возле окна. Бумагу и бутылки выносят в гараж: там рядом с дверью два больших ящика.\n\nАрендную плату нужно вносить первого числа каждого месяца. Чтобы поговорить со мной, вы можете позвонить по номеру 051 555 0188.\n\nДо скорой встречи,\nПаола Ферри",
     "questions": [
      {
-      "en": "EN: Who has the keys?"
+      "en": "У кого ключи?"
      },
      {
-      "en": "EN: Which floor does Signora Carla live on?"
+      "en": "На каком этаже живёт синьора Карла?"
      },
      {
-      "en": "EN: When is Signora Carla at home?"
+      "en": "Когда синьора Карла бывает дома?"
      },
      {
-      "en": "EN: Since when has the flat been closed?"
+      "en": "С каких пор квартира закрыта?"
      },
      {
-      "en": "EN: Where is the washing machine?"
+      "en": "Где стоит стиральная машина?"
      },
      {
-      "en": "EN: Where is the fridge?"
+      "en": "Где стоит холодильник?"
      }
     ],
     "tf": [
-     "EN: Signora Carla has the keys.",
-     "EN: Signora Carla lives on the second floor.",
-     "EN: Signora Carla is at home after 17:00.",
-     "EN: The flat has been closed since July.",
-     "EN: The washing machine is in the kitchen.",
-     "EN: Paper and bottles go in the kitchen.",
-     "EN: There are three boxes in the garage.",
-     "EN: Mr Harris must pay the rent on the tenth of the month."
+     "Ключи у синьоры Карлы.",
+     "Синьора Карла живёт на втором этаже.",
+     "Синьора Карла бывает дома после 17:00.",
+     "Квартира закрыта с июля.",
+     "Стиральная машина стоит на кухне.",
+     "Бумагу и бутылки выносят на кухню.",
+     "В гараже три ящика.",
+     "Синьор Харрис должен вносить арендную плату десятого числа месяца."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: A room, or a piece of furniture or an appliance?",
+     "ask": "Комната или предмет мебели, или бытовой прибор?",
      "bins": [
-      "EN: a room",
-      "EN: furniture or an appliance"
+      "комната",
+      "мебель или бытовой прибор"
      ]
     },
     {
-     "ask": "EN: Who says it on the phone: Tom or the owner?",
+     "ask": "Кто это говорит по телефону: Том или хозяйка?",
      "bins": [
-      "EN: Tom",
-      "EN: the owner"
+      "Том",
+      "хозяйка"
      ]
     },
     {
-     "en": "EN: I have lived in Bologna for two years. My flat is small but nice. In the morning I have breakfast in the kitchen and in the evening I read on the sofa. I'm here to study at the university."
+     "en": "Я живу в Болонье уже два года. Моя квартира маленькая, но приятная. Утром я завтракаю на кухне, а вечером читаю на диване. Я здесь, чтобы учиться в университете."
     },
     {
-     "en": "EN: The hotels are near the station."
+     "en": "Гостиницы находятся рядом с вокзалом."
     },
     {
-     "en": "EN: The banks are closed."
+     "en": "Банки закрыты."
     },
     {
-     "en": "EN: My friends are German."
+     "en": "Мои друзья — немцы."
     },
     {
-     "en": "EN: The buses are late."
+     "en": "Автобусы опаздывают."
     },
     {
-     "en": "EN: The cities are big."
+     "en": "Города большие."
     },
     {
-     "en": "EN: My (female) friend is nice."
+     "en": "Моя подруга приятная."
     },
     {
-     "en": "EN: Can you come on Thursday? (formal)"
+     "en": "Вы можете прийти в четверг? (на «вы»)"
     },
     {
-     "en": "EN: How long have you lived here? (formal)"
+     "en": "Как давно вы здесь живёте? (на «вы»)"
     }
    ],
    "pratica": {
-    "setting": "EN: In July Tom phones the owner about the advert for the flat in via Cavour.",
+    "setting": "В июле Том звонит хозяйке по поводу объявления о квартире на via Cavour.",
     "lines": [
-     "EN: Hello, good morning.",
-     "EN: Good morning, madam. I'm Tom Harris. I'm calling about the advert for the flat in via Cavour: is it free?",
-     "EN: Yes, it's free. Go ahead.",
-     "EN: How many rooms does it have? Which floor is it on? Is there a lift?",
-     "EN: It has three rooms: living room, bedroom and kitchen. There is a balcony too. It's on the second floor, but there is no lift.",
-     "EN: How much is the rent? And are there a washing machine and a fridge?",
-     "EN: It's 650 euros a month. Yes, the flat is furnished and everything is there.",
-     "EN: Good. From when is it free? Can I see the flat this week?",
-     "EN: It's free from August. Can you come on Wednesday at six? The address is via Cavour 8.",
-     "EN: Perfect: Wednesday at six, via Cavour 8. Thank you, goodbye!"
+     "Алло, доброе утро.",
+     "Доброе утро, синьора. Я Том Харрис. Я звоню по поводу объявления о квартире на via Cavour: она свободна?",
+     "Да, свободна. Слушаю вас.",
+     "Сколько в ней комнат? На каком она этаже? Есть ли лифт?",
+     "В ней три комнаты: гостиная, спальня и кухня. Есть ещё балкон. Она на втором этаже, но лифта нет.",
+     "Сколько стоит аренда? А стиральная машина и холодильник есть?",
+     "650 евро в месяц. Да, квартира с мебелью, всё есть.",
+     "Хорошо. С какого времени она свободна? Можно посмотреть квартиру на этой неделе?",
+     "Она свободна с августа. Вы можете прийти в среду в шесть? Адрес: via Cavour 8.",
+     "Отлично: в среду в шесть, via Cavour 8. Спасибо, до свидания!"
     ],
     "phrases": [
      [
-      "EN: Saying you are calling about an advert",
-      "EN: I'm calling about the advert for the flat."
+      "Сказать, что звоните по объявлению",
+      "Я звоню по поводу объявления о квартире."
      ],
      [
-      "EN: Asking whether it is still free",
-      "EN: Is the flat free?"
+      "Спросить, свободна ли ещё квартира",
+      "Квартира свободна?"
      ],
      [
-      "EN: Asking how many rooms",
-      "EN: How many rooms does the flat have?"
+      "Спросить, сколько комнат",
+      "Сколько в квартире комнат?"
      ],
      [
-      "EN: Asking which floor",
-      "EN: Which floor is the flat on?"
+      "Спросить, на каком этаже",
+      "На каком этаже квартира?"
      ],
      [
-      "EN: Asking the rent and what it includes",
-      "EN: How much is the rent? Is it furnished?"
+      "Спросить о стоимости аренды и о том, что в неё входит",
+      "Сколько стоит аренда? Квартира с мебелью?"
      ],
      [
-      "EN: Asking from when",
-      "EN: From when is the flat free?"
+      "Спросить, с какого времени",
+      "С какого времени квартира свободна?"
      ],
      [
-      "EN: Asking to see it",
-      "EN: Can I see the flat on Wednesday?"
+      "Попросить посмотреть квартиру",
+      "Могу ли я посмотреть квартиру в среду?"
      ],
      [
-      "EN: Confirming day, hour and address",
-      "EN: Wednesday at six in via Cavour, all right?"
+      "Подтвердить день, время и адрес",
+      "В среду в шесть, на via Cavour, хорошо?"
      ]
     ],
     "tf": [
-     "EN: Tom is calling about the advert for the flat in via Cavour.",
-     "EN: The flat is not free.",
-     "EN: The flat has four rooms.",
-     "EN: The flat has a balcony.",
-     "EN: The flat is on the third floor.",
-     "EN: There is a lift in the building.",
-     "EN: The rent is 650 euros a month.",
-     "EN: The flat is not furnished."
+     "Том звонит по объявлению о квартире на via Cavour.",
+     "Квартира не свободна.",
+     "В квартире четыре комнаты.",
+     "В квартире есть балкон.",
+     "Квартира находится на третьем этаже.",
+     "В доме есть лифт.",
+     "Арендная плата — 650 евро в месяц.",
+     "Квартира без мебели."
     ]
    },
    "realia": [
     {
-     "en": "EN: Adverts: flats to rent\nAn apartment in the centre\nLarge apartment in the centre, near the station. There are four rooms: a living room, a kitchen and two bedrooms. The bathroom is between the two bedrooms.\nIn the living room there are a sofa, a table and six chairs. In the kitchen there is a big fridge. In the bedrooms there are the beds and the wardrobes.\nIn front of the living room there is a balcony: from the balcony you can see the square. Behind the house there is a garden.\nThe supermarket is next to the house and the bus stop is in front of the door.\nFlat in via Cavour\nSecond floor, no lift, furnished. Three rooms: living room, bedroom and kitchen. Bathroom and balcony.\nNear the bus 25 stop and the supermarket. Rent: 650 euros a month.\nFree from August. Telephone: 051 555 0188\nRoom near the university\nA furnished room in a four-room flat, with two students. Third floor, with lift. Quiet area.\nRent: 380 euros a month. Free from September. Telephone: 348 555 0152",
+     "en": "Объявления: квартиры в аренду\nКвартира в центре\nБольшая квартира в центре, рядом с вокзалом. Четыре комнаты: гостиная, кухня и две спальни. Ванная находится между двумя спальнями.\nВ гостиной есть диван, стол и шесть стульев. На кухне большой холодильник. В спальнях есть кровати и шкафы.\nПеред гостиной есть балкон: с балкона видна площадь. За домом есть сад.\nСупермаркет рядом с домом, а автобусная остановка прямо напротив двери.\nКвартира на via Cavour\nВторой этаж, без лифта, с мебелью. Три комнаты: гостиная, спальня и кухня. Ванная и балкон.\nРядом остановка автобуса 25 и супермаркет. Арендная плата: 650 евро в месяц.\nСвободна с августа. Телефон: 051 555 0188\nКомната рядом с университетом\nКомната с мебелью в квартире из четырёх комнат, с двумя студентами. Третий этаж, есть лифт. Тихий район.\nАрендная плата: 380 евро в месяц. Свободна с сентября. Телефон: 348 555 0152",
      "tf": [
-      "EN: The flat in via Cavour is on the second floor.",
-      "EN: There is a lift in the building in via Cavour.",
-      "EN: The flat in via Cavour has a balcony.",
-      "EN: The rent of the flat in via Cavour is 650 euros a month.",
-      "EN: The flat in via Cavour is free from September.",
-      "EN: The room near the university is in a four-room flat.",
-      "EN: The room near the university is on the third floor.",
-      "EN: The room is in a noisy area."
+      "Квартира на via Cavour находится на втором этаже.",
+      "В доме на via Cavour есть лифт.",
+      "В квартире на via Cavour есть балкон.",
+      "Арендная плата за квартиру на via Cavour — 650 евро в месяц.",
+      "Квартира на via Cavour свободна с сентября.",
+      "Комната рядом с университетом находится в квартире из четырёх комнат.",
+      "Комната рядом с университетом находится на третьем этаже.",
+      "Комната находится в шумном районе."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Good morning, Mr Harris, this is Mrs Ferri, the owner of the flat in via Cavour. Unfortunately I can't on Wednesday. Can we see the flat on Thursday at six? The address is via Cavour 8, second floor. Can you call back to confirm? Thank you, goodbye!",
+     "en": "Добрый день, синьор Харрис, это синьора Ферри, хозяйка квартиры на via Cavour. К сожалению, в среду я не могу. Можем ли мы посмотреть квартиру в четверг в шесть? Адрес: via Cavour, 8, второй этаж. Можете перезвонить, чтобы подтвердить? Спасибо, до свидания!",
      "tf": [
-      "EN: Mrs Ferri is the owner of the flat.",
-      "EN: Mrs Ferri can't on Wednesday.",
-      "EN: Mrs Ferri can do Thursday at six.",
-      "EN: Mrs Ferri can do Thursday at eight.",
-      "EN: The address is via Cavour 8.",
-      "EN: The flat is on the first floor."
+      "Синьора Ферри — хозяйка квартиры.",
+      "В среду синьора Ферри не может.",
+      "Синьора Ферри может в четверг в шесть.",
+      "Синьора Ферри может в четверг в восемь.",
+      "Адрес: via Cavour, 8.",
+      "Квартира находится на первом этаже."
      ],
      "questions": [
       {
-       "en": "EN: Who is Mrs Ferri?"
+       "en": "Кто такая синьора Ферри?"
       },
       {
-       "en": "EN: Which day can't Mrs Ferri do?"
+       "en": "В какой день синьора Ферри не может?"
       },
       {
-       "en": "EN: When can they see the flat?"
+       "en": "Когда они могут посмотреть квартиру?"
       }
      ]
     }
@@ -11920,7 +11920,7 @@ ITALIANO.addLanguage({
     "prompt": "Напишите короткое электронное письмо итальянскому другу с описанием своего дома. Скажите, что это за жильё, какие в нём комнаты и где находятся одна-две вещи."
    },
    "writing2": {
-    "prompt": "EN: Reply to a rental advert: say who you are and since when you have been in the city, say what you are looking for, and ask to see the flat (15-30 words)."
+    "prompt": "Ответьте на объявление об аренде: скажите, кто вы и как давно вы в этом городе, скажите, что вы ищете, и попросите посмотреть квартиру (15–30 слов)."
    },
    "speaking": {
     "prompt": "Опишите свой дом.",
@@ -11933,315 +11933,315 @@ ITALIANO.addLanguage({
    }
   },
   "a1-17": {
-   "subtitle": "EN: Hotels, bookings and dates",
+   "subtitle": "Отели, бронирование и даты",
    "goals": [
-    "EN: Book a room by phone and say for which dates",
-    "EN: Check in and give your data",
-    "EN: Say that something is missing or does not work",
-    "EN: Say and write a date, a month and a year",
-    "EN: Understand the notices and rules of a hotel"
+    "Забронировать номер по телефону и назвать даты",
+    "Зарегистрироваться при заезде и сообщить свои данные",
+    "Сказать, что чего-то нет или что-то не работает",
+    "Сказать и написать дату, месяц и год",
+    "Понимать объявления и правила отеля"
    ],
    "vocab": [
     [
-     "EN: hotel",
-     "EN: The hotel is in the centre, near the station."
+     "отель",
+     "Отель находится в центре, рядом с вокзалом."
     ],
     [
-     "EN: air conditioning",
-     "EN: There is air conditioning in the room."
+     "кондиционер",
+     "В номере есть кондиционер."
     ],
     [
-     "EN: wi-fi",
-     "EN: The hotel's wi-fi is free."
+     "вай-фай",
+     "Вай-фай в отеле бесплатный."
     ],
     [
-     "EN: breakfast included",
-     "EN: It costs ninety euros a night, breakfast included."
+     "завтрак включён",
+     "Стоит девяносто евро за ночь, завтрак включён."
     ],
     [
-     "EN: twin room",
-     "EN: The twin room has two beds."
+     "двухместный номер (с двумя кроватями)",
+     "В двухместном номере две кровати."
     ],
     [
-     "EN: single room",
-     "EN: I'd like a single room with a bathroom."
+     "одноместный номер",
+     "Я хотел бы одноместный номер с ванной."
     ],
     [
-     "EN: double room",
-     "EN: We're taking a double room for two nights."
+     "номер с двуспальной кроватью",
+     "Мы берём номер с двуспальной кроватью на две ночи."
     ],
     [
-     "EN: accommodation",
-     "EN: We're looking for cheap accommodation in the centre."
+     "жильё / размещение",
+     "Мы ищем недорогое жильё в центре."
     ],
     [
-     "EN: bed and breakfast",
-     "EN: The bed and breakfast has four rooms."
+     "мини-гостиница с завтраком",
+     "В мини-гостинице с завтраком четыре номера."
     ],
     [
-     "EN: facilities",
-     "EN: The hotel has many facilities: wi-fi, car park and gym."
+     "услуги / удобства",
+     "В отеле много услуг: вай-фай, парковка и спортзал."
     ],
     [
-     "EN: reception (desk)",
-     "EN: The key is at reception."
+     "стойка регистрации",
+     "Ключ на стойке регистрации."
     ],
     [
-     "EN: receptionist",
-     "EN: The receptionist speaks English and French."
+     "администратор (на стойке регистрации)",
+     "Администратор говорит по-английски и по-французски."
     ],
     [
-     "EN: guest",
-     "EN: The guests have breakfast on the first floor."
+     "гость",
+     "Гости завтракают на первом этаже."
     ],
     [
-     "EN: to confirm",
-     "EN: I'm confirming the booking for three nights."
+     "подтверждать",
+     "Я подтверждаю бронирование на три ночи."
     ],
     [
      "чистый",
-     "EN: The rooms are clean and big."
+     "Номера чистые и большие."
     ],
     [
      "грязный",
-     "EN: The glass in the bathroom is dirty."
+     "Стакан в ванной грязный."
     ],
     [
-     "EN: broken",
-     "EN: The balcony chair is broken."
+     "сломанный",
+     "Стул на балконе сломан."
     ],
     [
-     "EN: technician",
-     "EN: The technician is coming tomorrow morning."
+     "техник / мастер",
+     "Мастер придёт завтра утром."
     ],
     [
-     "EN: password",
-     "EN: The receptionist gives me the password."
+     "пароль",
+     "Администратор даёт мне пароль."
     ],
     [
-     "EN: to work (of a thing)",
-     "EN: The shower works well."
+     "работать (о предмете)",
+     "Душ работает хорошо."
     ],
     [
-     "EN: to be missing",
-     "EN: A chair is missing in the room."
+     "не хватать / отсутствовать",
+     "В комнате не хватает стула."
     ],
     [
      "полотенце",
-     "EN: There are two clean towels on the bed."
+     "На кровати лежат два чистых полотенца."
     ],
     [
-     "EN: date",
-     "EN: I write the date on the form."
+     "дата",
+     "Я пишу дату в бланке."
     ],
     [
-     "EN: beginning, start",
-     "EN: The start of the course is the eighth of April."
+     "начало",
+     "Начало курса — восьмого апреля."
     ],
     [
-     "EN: end",
-     "EN: Lucy goes back to London at the end of June."
+     "конец",
+     "Люси возвращается в Лондон в конце июня."
     ],
     [
-     "EN: from ... to",
-     "EN: The café has tables outside from May to September."
+     "с ... по / с ... до",
+     "С мая по сентябрь у бара столики на улице."
     ],
     [
-     "EN: to last",
-     "EN: The lesson lasts an hour and a half."
+     "длиться",
+     "Урок длится полтора часа."
     ],
     [
-     "EN: period",
-     "EN: Giulia is studying a lot in this period."
+     "период",
+     "В этот период Джулия много учится."
     ]
    ],
    "fields": [
-    "EN: hotel and booking",
-    "EN: problems",
-    "EN: dates and periods"
+    "отель и бронирование",
+    "проблемы",
+    "даты и периоды"
    ],
    "grammar": [
     {
-     "h": "EN: Dates: il 3 maggio, dal ... al ..., a maggio, nel 2026",
-     "body": "EN: To say a date, use **il** + an ordinary number + the month: **il tre maggio**, **il quindici giugno**. Only the first of the month takes an ordinal: **il primo giugno**. Before **otto** and **undici**, which start with a vowel, **il** becomes **l'**: **l'otto marzo**, **l'undici luglio**. Dates are written day first (15/6 is **il quindici giugno**), and the months have a small letter: **gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre**.\n\nFor a stay, say **dal** ... **al** ...: **dal due al quattro agosto**. Before a vowel they become **dall'** and **all'**: **dall'otto all'undici agosto**. With months alone, use **da** ... **a** ... without the article: **da maggio a settembre**. With the weekday there is no article: **venerdì 2 agosto**.\n\nTo say *in* a month, use **a** (before a vowel **ad**) or **in**: **a maggio**, **ad agosto**, **in agosto**. For a year, use **nel**: **nel 2026**, and read the year as one number.\n\n**Che giorno è oggi?** is answered with the weekday (**È lunedì**) or with the date (**È il tre ottobre**). You will also hear **Quanti ne abbiamo?**, which asks only for the date.",
+     "h": "Даты: il 3 maggio, dal ... al ..., a maggio, nel 2026",
+     "body": "Чтобы назвать дату, используйте **il** + количественное числительное + месяц: **il tre maggio**, **il quindici giugno**. Порядковое числительное нужно только для первого числа месяца: **il primo giugno**. Перед **otto** и **undici**, которые начинаются с гласной, **il** превращается в **l'**: **l'otto marzo**, **l'undici luglio**. Даты пишутся в порядке «день, месяц» (15/6 — это **il quindici giugno**), а названия месяцев пишутся со строчной буквы: **gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre**.\n\nЧтобы назвать срок пребывания, говорят **dal** ... **al** ...: **dal due al quattro agosto**. Перед гласной они становятся **dall'** и **all'**: **dall'otto all'undici agosto**. Если названы только месяцы, используйте **da** ... **a** ... без артикля: **da maggio a settembre**. С днём недели артикля нет: **venerdì 2 agosto**.\n\nЧтобы сказать «в» каком-то месяце, используйте **a** (перед гласной **ad**) или **in**: **a maggio**, **ad agosto**, **in agosto**. Для года используйте **nel**: **nel 2026**, а год читайте как одно число.\n\nНа вопрос **Che giorno è oggi?** отвечают днём недели (**È lunedì**) или датой (**È il tre ottobre**). Вы также услышите **Quanti ne abbiamo?** — так спрашивают только о числе месяца.",
      "table": [
       [
        "il + number + month",
-       "EN: the date",
+       "дата",
        "il tre maggio"
       ],
       [
        "il primo + month",
-       "EN: the first of",
+       "первое число",
        "il primo giugno"
       ],
       [
        "l'otto, l'undici",
-       "EN: the 8th, the 11th",
+       "8-е, 11-е",
        "l'otto marzo, l'undici luglio"
       ],
       [
        "dal ... al ...",
-       "EN: from ... to ...",
+       "с ... по ...",
        "dal due al quattro agosto"
       ],
       [
        "a + month",
-       "EN: in a month",
+       "в месяце",
        "a maggio, ad agosto"
       ],
       [
        "nel + year",
-       "EN: in a year",
+       "в году",
        "nel 2026"
       ],
       [
        "Che giorno è oggi?",
-       "EN: What is the date today?",
+       "Какое сегодня число?",
        "È il tre ottobre."
       ]
      ],
      "examples": [
-      "EN: Ana's birthday is on the eighteenth of July.",
-      "EN: Lucy is in Bologna from the fourteenth to the twenty-eighth of June.",
-      "EN: In August the school is closed for two weeks.",
-      "EN: In 2027 Tom goes back to the United States."
+      "День рождения Аны — восемнадцатого июля.",
+      "Люси в Болонье с четырнадцатого по двадцать восьмое июня.",
+      "В августе школа закрыта на две недели.",
+      "В 2027 году Том возвращается в Соединённые Штаты."
      ]
     },
     {
-     "h": "EN: Niente, nessuno, qualcosa, qualcuno",
-     "body": "EN: **Qualcosa** means *something* and **qualcuno** means *someone*: **C'è qualcosa in frigorifero?** (*Is there something in the fridge?*), **C'è qualcuno alla reception?** (*Is there someone at reception?*).\n\nWhen **niente** (*nothing*) or **nessuno** (*nobody*) comes after the verb, the verb needs **non** before it: **Non c'è niente** (*There is nothing*), **Non c'è nessuno** (*There is nobody*), **Non funziona niente** (*Nothing works*).\n\nWhen **nessuno** starts the sentence, there is no **non**: **Nessuno risponde** (*Nobody answers*).\n\nFor *something to* do, use **qualcosa da** + infinitive: **qualcosa da bere** (*something to drink*), **qualcosa da mangiare** (*something to eat*).",
+     "h": "Niente, nessuno, qualcosa, qualcuno",
+     "body": "**Qualcosa** значит *что-нибудь / что-то*, а **qualcuno** — *кто-нибудь / кто-то*: **C'è qualcosa in frigorifero?** (*В холодильнике что-нибудь есть?*), **C'è qualcuno alla reception?** (*На ресепшене кто-нибудь есть?*).\n\nКогда **niente** (*ничего*) или **nessuno** (*никто*) стоит после глагола, перед глаголом нужно **non**: **Non c'è niente** (*Ничего нет*), **Non c'è nessuno** (*Никого нет*), **Non funziona niente** (*Ничего не работает*).\n\nКогда **nessuno** стоит в начале предложения, **non** не нужно: **Nessuno risponde** (*Никто не отвечает*).\n\nЧтобы сказать *что-нибудь, чтобы* сделать что-то, используйте **qualcosa da** + инфинитив: **qualcosa da bere** (*что-нибудь выпить*), **qualcosa da mangiare** (*что-нибудь поесть*).",
      "table": [
       [
        "qualcosa",
-       "EN: something",
+       "что-нибудь, что-то",
        "Vuole qualcosa da bere?"
       ],
       [
        "qualcuno",
-       "EN: someone",
+       "кто-нибудь, кто-то",
        "C'è qualcuno alla reception?"
       ],
       [
        "non ... niente",
-       "EN: nothing, not anything",
+       "ничего",
        "Non funziona niente."
       ],
       [
        "non ... nessuno",
-       "EN: nobody, not anyone",
+       "никто, никого",
        "Non c'è nessuno."
       ],
       [
        "Nessuno ...",
-       "EN: nobody (at the start)",
+       "никто (в начале предложения)",
        "Nessuno risponde."
       ]
      ],
      "examples": [
-      "EN: Are you having something to drink, Marco?",
-      "EN: Excuse me, does anyone here speak English?",
-      "EN: Today Giulia isn't eating anything.",
-      "EN: Nobody answers at reception."
+      "Ты возьмёшь что-нибудь выпить, Марко?",
+      "Извините, здесь кто-нибудь говорит по-английски?",
+      "Сегодня Джулия ничего не ест.",
+      "На ресепшене никто не отвечает."
      ]
     },
     {
-     "h": "EN: Reading notices: vietato, è permesso, non puoi, si prega di",
-     "body": "EN: Most public notices use the infinitive, not the imperative. **Vietato** + infinitive forbids something: **Vietato fumare**, **È vietato entrare**. **Non** + infinitive is a notice of its own: **Non toccare**, **Non fumare**. Some notices use the voi imperative: **Spegnete i cellulari**.\n\nWith a noun, **vietato** agrees with it like any adjective: **Vietato l'ingresso**, **Vietata la sosta**.\n\n**È permesso** + infinitive says that something is allowed, and **non è permesso** that it is not. **Si prega di** + infinitive is a polite written request, often to guests or customers: **Si prega di chiudere la porta**.\n\nIn speech the same rule sounds different: to a friend you say **Qui non puoi** + infinitive (**Qui non puoi fumare**), and for everybody **Non si può** + infinitive (**Non si può entrare**). You need to read the notices and to say the spoken kind.",
+     "h": "Как читать объявления: vietato, è permesso, non puoi, si prega di",
+     "body": "В большинстве общественных объявлений используется инфинитив, а не повелительное наклонение. **Vietato** + инфинитив означает запрет: **Vietato fumare**, **È vietato entrare**. Отдельный вид объявлений — **Non** + инфинитив: **Non toccare**, **Non fumare**. В некоторых объявлениях используется повелительное наклонение на «вы» (voi): **Spegnete i cellulari**.\n\nС существительным **vietato** согласуется, как любое прилагательное: **Vietato l'ingresso**, **Vietata la sosta**.\n\n**È permesso** + инфинитив говорит о том, что что-то разрешено, а **non è permesso** — что не разрешено. **Si prega di** + инфинитив — вежливая письменная просьба, часто к гостям или клиентам: **Si prega di chiudere la porta**.\n\nВ устной речи то же правило звучит иначе: другу вы скажете **Qui non puoi** + инфинитив (**Qui non puoi fumare**), а для всех сразу — **Non si può** + инфинитив (**Non si può entrare**). Вам нужно уметь читать объявления и говорить так, как говорят вслух.",
      "table": [
       [
        "vietato + infinitive",
-       "EN: it is forbidden to",
+       "запрещено",
        "Vietato fumare."
       ],
       [
        "è vietato + infinitive",
-       "EN: it is forbidden to",
+       "запрещено",
        "È vietato entrare."
       ],
       [
        "è permesso / non è permesso",
-       "EN: it is allowed / not allowed",
+       "разрешено / не разрешено",
        "Non è permesso portare animali."
       ],
       [
        "non puoi + infinitive",
-       "EN: you cannot",
+       "тебе нельзя",
        "Qui non puoi fumare."
       ],
       [
        "si prega di + infinitive",
-       "EN: please (written, formal)",
+       "просим (письменно, официально)",
        "Si prega di chiudere la porta."
       ]
      ],
      "examples": [
-      "EN: Smoking is forbidden in the whole hotel.",
-      "EN: In this restaurant you are allowed to bring dogs.",
-      "EN: Tom, you can't park the car here.",
-      "EN: Please have breakfast before ten."
+      "Курить во всём отеле запрещено.",
+      "В этом ресторане разрешено приходить с собаками.",
+      "Том, здесь ты не можешь парковать машину.",
+      "Просим завтракать до десяти часов."
      ]
     }
    ],
    "phrases": [
-    "EN: Do you have a free room for tonight?",
-    "EN: I'd like a single room for one night.",
-    "EN: How much is the twin room a night?",
-    "EN: Is breakfast included in the price?",
-    "EN: Can I pay by card?",
-    "EN: I can't open the window.",
-    "EN: I can't close the bathroom door.",
-    "EN: The bed in the room is broken.",
-    "EN: The towels are not clean.",
-    "EN: Excuse me, is anyone here?",
-    "EN: What is the wi-fi password?",
-    "EN: The wi-fi doesn't work in the room.",
-    "EN: When is the technician coming?",
-    "EN: We're here for the weekend.",
-    "EN: We're leaving on Sunday morning.",
-    "EN: I'm looking for accommodation for a week.",
-    "EN: The bed and breakfast is near the station.",
-    "EN: What facilities does the hotel have?",
-    "EN: There's nothing in the fridge.",
-    "EN: Nobody knows the wi-fi password.",
-    "EN: Excuse me, I have a problem with the room.",
-    "EN: No problem, madam.",
-    "EN: What year is it?"
+    "У вас есть свободный номер на сегодняшний вечер?",
+    "Я хотел бы одноместный номер на одну ночь.",
+    "Сколько стоит двухместный номер с двумя кроватями за ночь?",
+    "Завтрак включён в цену?",
+    "Можно заплатить картой?",
+    "Я не могу открыть окно.",
+    "Я не могу закрыть дверь в ванную.",
+    "Кровать в номере сломана.",
+    "Полотенца нечистые.",
+    "Извините, здесь кто-нибудь есть?",
+    "Какой пароль от вай-фая?",
+    "В номере не работает вай-фай.",
+    "Когда придёт мастер?",
+    "Мы здесь на выходные.",
+    "Мы уезжаем в воскресенье утром.",
+    "Я ищу жильё на неделю.",
+    "Мини-гостиница с завтраком находится рядом с вокзалом.",
+    "Какие услуги есть в отеле?",
+    "В холодильнике ничего нет.",
+    "Никто не знает пароль от вай-фая.",
+    "Извините, у меня проблема с номером.",
+    "Нет проблем, синьора.",
+    "Какой сейчас год?"
    ],
    "dialogue": {
-    "setting": "EN: Emma phones the Hotel Aurora from Bologna: she wants a room for the first weekend of August.",
+    "setting": "Эмма звонит из Болоньи в Hotel Aurora: ей нужен номер на первые выходные августа.",
     "lines": [
-     "EN: Hotel Aurora, good evening.",
-     "EN: Good evening. Do you have a free room from 2 to 4 August?",
-     "EN: For how many people?",
-     "EN: For two: my husband and me. A double room, please.",
-     "EN: For two nights, yes: there is a double room with a bathroom.",
-     "EN: How much is it? And is breakfast included?",
-     "EN: Yes, it's included. The room costs ninety-five euros a night.",
-     "EN: All right, I'll take it.",
-     "EN: Your name, please?",
-     "EN: My name is Emma Walker: W, A, L, K, E, R.",
-     "EN: Thank you, madam. You don't have to pay anything now: you pay here on arrival.",
-     "EN: Perfect. Will you confirm everything by e-mail? My address is emma.walker@example.com."
+     "Hotel Aurora, добрый вечер.",
+     "Добрый вечер. У вас есть свободный номер со 2 по 4 августа?",
+     "На сколько человек?",
+     "На двоих: я и мой муж. Номер с двуспальной кроватью, пожалуйста.",
+     "На две ночи — да: есть двухместный номер с двуспальной кроватью и ванной.",
+     "Сколько он стоит? А завтрак включён?",
+     "Да, включён. Номер стоит девяносто пять евро за ночь.",
+     "Хорошо, я беру его.",
+     "Ваше имя, пожалуйста?",
+     "Меня зовут Эмма Уокер: W, A, L, K, E, R.",
+     "Спасибо, синьора. Сейчас вам ничего не нужно платить: вы платите здесь по приезде.",
+     "Отлично. Вы подтвердите всё по электронной почте? Мой адрес: emma.walker@example.com."
     ],
     "questions": [
      {
-      "en": "EN: For which days is Emma looking for a room?"
+      "en": "На какие дни Эмма ищет номер?"
      },
      {
-      "en": "EN: How many people is the room for?"
+      "en": "На сколько человек номер?"
      },
      {
-      "en": "EN: What does the room have?"
+      "en": "Что есть в номере?"
      },
      {
-      "en": "EN: Is breakfast included?"
+      "en": "Завтрак включён?"
      },
      {
-      "en": "EN: How much does the room cost a night?"
+      "en": "Сколько стоит номер за ночь?"
      },
      {
-      "en": "EN: When does Emma pay?"
+      "en": "Когда Эмма платит?"
      }
     ]
    },
@@ -12250,273 +12250,273 @@ ITALIANO.addLanguage({
     "Вечеринка будет первого июня.",
     "Сегодня первое марта.",
     "Первый месяц года — январь.",
-    "EN: Laura's birthday is on the twentieth of April.",
-    "EN: Emma and Daniel are in Verona from the second to the fourth of August.",
-    "EN: The hotel is closed from the eleventh to the twentieth of January.",
-    "EN: The course is from the third to the eighth of October.",
-    "EN: In August many shops are closed.",
-    "EN: Chiara starts the new job in September.",
-    "EN: Elena finishes university in 2028.",
-    "EN: The bed and breakfast is open from April to October.",
-    "EN: Lucy leaves on the twenty-eighth of June.",
-    "EN: Today is the eleventh of November.",
-    "EN: We are in Rome from the first to the fifth of May.",
-    "EN: Ana finishes university in 2028.",
-    "EN: Do you want something to eat? (informal)",
-    "EN: Is there someone in the bathroom? The door is closed.",
-    "EN: There's nothing in the wardrobe.",
-    "EN: There's nobody at reception: let's wait.",
-    "EN: Nobody speaks German in this hotel.",
-    "EN: Excuse me, does anyone know where the station is?",
-    "EN: Daniel doesn't drink anything at breakfast.",
-    "EN: Nobody answers the phone.",
-    "EN: Shall we have something to drink at the bar?",
-    "EN: Nothing works in this room!",
-    "EN: I have something for you: it's a present!",
-    "EN: Nobody wants the single room: it's small and noisy.",
-    "EN: Is someone coming to dinner tonight?",
-    "EN: Thank you, I don't want anything.",
-    "EN: In the evening there's nobody in the park.",
-    "EN: I'm sorry, I can't buy anything today: the shop is closed.",
-    "EN: Playing football is allowed in the garden.",
-    "EN: Please pay at the till.",
-    "EN: Marco, you (informal) can't eat in the library.",
-    "EN: It is forbidden to go into the kitchen.",
-    "EN: No eating on the train.",
-    "EN: Parking is not allowed in front of the school.",
-    "EN: Please bring the key to reception.",
-    "EN: Franco, you (informal) can't smoke in this hotel.",
-    "EN: Parking at night is forbidden in this car park.",
-    "EN: No entry for dogs.",
-    "EN: Luca, you (informal) can't cross on a red light.",
-    "EN: Please do not open the windows.",
-    "EN: It is forbidden to come in with an ice cream.",
-    "EN: Please do not talk on the phone in the library.",
-    "EN: The yoga course starts in January.",
-    "EN: The library is closed for a week in December.",
-    "EN: The new supermarket opens in May.",
-    "EN: The new museum opens in 2027.",
-    "EN: Franco and Carla are going to Japan in 2028.",
-    "EN: Laura starts working at the hospital in 2027.",
-    "EN: Roberto is buying a house by the sea in 2029.",
-    "EN: Silvia is coming to Bologna in September.",
-    "EN: Tom and Pablo are going to Florence in August."
+    "День рождения Лауры — двадцатого апреля.",
+    "Эмма и Даниэль будут в Вероне со второго по четвёртое августа.",
+    "Отель закрыт с одиннадцатого по двадцатое января.",
+    "Курс идёт с третьего по восьмое октября.",
+    "В августе многие магазины закрыты.",
+    "Кьяра начинает новую работу в сентябре.",
+    "Елена заканчивает университет в 2028 году.",
+    "Мини-гостиница с завтраком открыта с апреля по октябрь.",
+    "Люси уезжает двадцать восьмого июня.",
+    "Сегодня одиннадцатое ноября.",
+    "Мы в Риме с первого по пятое мая.",
+    "Ана заканчивает университет в 2028 году.",
+    "Хочешь что-нибудь поесть? (на «ты»)",
+    "В ванной кто-нибудь есть? Дверь закрыта.",
+    "В шкафу ничего нет.",
+    "На ресепшене никого нет: подождём.",
+    "В этом отеле никто не говорит по-немецки.",
+    "Извините, кто-нибудь знает, где вокзал?",
+    "Даниэль ничего не пьёт на завтрак.",
+    "По телефону никто не отвечает.",
+    "Выпьем что-нибудь в баре?",
+    "В этом номере ничего не работает!",
+    "У меня есть кое-что для тебя: это подарок!",
+    "Никто не хочет одноместный номер: он маленький и шумный.",
+    "Сегодня вечером кто-нибудь придёт на ужин?",
+    "Спасибо, я ничего не хочу.",
+    "Вечером в парке никого нет.",
+    "Мне жаль, сегодня я ничего не могу купить: магазин закрыт.",
+    "В саду разрешено играть в футбол.",
+    "Просим платить в кассу.",
+    "Марко, в библиотеке тебе нельзя есть. (на «ты»)",
+    "Входить на кухню запрещено.",
+    "Есть в поезде запрещено.",
+    "Парковаться перед школой не разрешается.",
+    "Просим сдавать ключ на ресепшен.",
+    "Франко, в этом отеле тебе нельзя курить. (на «ты»)",
+    "На этой стоянке запрещено парковаться ночью.",
+    "Вход с собаками запрещён.",
+    "Лука, на красный свет тебе нельзя переходить дорогу. (на «ты»)",
+    "Просим не открывать окна.",
+    "Входить с мороженым запрещено.",
+    "Просим не разговаривать по телефону в библиотеке.",
+    "Курс йоги начинается в январе.",
+    "В декабре библиотека закрыта на неделю.",
+    "Новый супермаркет открывается в мае.",
+    "Новый музей открывается в 2027 году.",
+    "Франко и Карла поедут в Японию в 2028 году.",
+    "Лаура начинает работать в больнице в 2027 году.",
+    "Роберто покупает дом у моря в 2029 году.",
+    "Сильвия приезжает в Болонью в сентябре.",
+    "Том и Пабло едут во Флоренцию в августе."
    ],
    "roleplay": {
-    "scenario": "EN: You arrive at a small hotel without a booking. Ask for a room for two nights, the price and what it includes; then report one problem with the room you are given."
+    "scenario": "Вы приезжаете в небольшой отель без бронирования. Попросите номер на две ночи, узнайте цену и что в неё входит; затем сообщите об одной проблеме в номере, который вам дали."
    },
-   "culture": "EN: In Italy every guest shows a passport or identity card at check-in, not only the person who booked: hotels must register everybody who stays with them, so the receptionist may keep the documents for a few minutes. Many towns also add a small tourist tax, per person and per night, to the bill; it is often paid at the hotel at the end of the stay.",
+   "culture": "В Италии при заселении паспорт или удостоверение личности показывает каждый гость, а не только тот, кто бронировал: отели обязаны регистрировать всех, кто у них останавливается, поэтому администратор может подержать документы несколько минут. Во многих городах к счёту добавляется и небольшой туристический налог — с человека за ночь; его часто платят в отеле в конце проживания.",
    "reading": {
-    "en": "EN: Chiara, Rome - A nice, quiet hotel, ten minutes on foot from the old town. The rooms are big and clean and the wi-fi works well. Breakfast is good, with fresh pastries and fruit. There is always someone at reception, day and night. The price, 95 euros a night, is right.\n\nRoberto, Germany - The hotel is in a convenient area, but my room is small and noisy. The air conditioning in the room doesn't work, and in August the room is very hot. At breakfast there is nothing savoury, and I don't eat sweet things. And 95 euros a night is too much.",
+    "en": "Кьяра, Рим — Хороший тихий отель в десяти минутах пешком от старого города. Номера большие и чистые, вай-фай работает хорошо. Завтрак хороший, со свежей выпечкой и фруктами. На ресепшене всегда кто-нибудь есть, днём и ночью. Цена — 95 евро за ночь — разумная.\n\nРоберто, Германия — Отель расположен удобно, но мой номер маленький и шумный. Кондиционер в номере не работает, и в августе в номере очень жарко. На завтрак нет ничего солёного, а я не ем сладкое. И 95 евро за ночь — это слишком много.",
     "questions": [
      {
-      "en": "EN: How far is the hotel from the old town?"
+      "en": "Как далеко отель от старого города?"
      },
      {
-      "en": "EN: What are the rooms like for Chiara?"
+      "en": "Какие номера, по мнению Кьяры?"
      },
      {
-      "en": "EN: What is there at breakfast, for Chiara?"
+      "en": "Что есть на завтрак, по словам Кьяры?"
      },
      {
-      "en": "EN: When is there someone at reception?"
+      "en": "Когда на ресепшене кто-нибудь есть?"
      },
      {
-      "en": "EN: How much does one night cost?"
+      "en": "Сколько стоит одна ночь?"
      },
      {
-      "en": "EN: What is the hotel's area like for Roberto?"
+      "en": "Какой район у отеля, по мнению Роберто?"
      }
     ],
     "tf": [
-     "EN: For Chiara the hotel is nice and quiet.",
-     "EN: The hotel is ten minutes on foot from the old town.",
-     "EN: For Chiara the wi-fi doesn't work.",
-     "EN: At breakfast there are pastries and fruit.",
-     "EN: At night there is nobody at reception.",
-     "EN: Roberto's room is big and quiet.",
-     "EN: In Roberto's room the air conditioning works.",
-     "EN: For Roberto the price is right."
+     "По мнению Кьяры, отель хороший и тихий.",
+     "Отель находится в десяти минутах пешком от старого города.",
+     "По словам Кьяры, вай-фай не работает.",
+     "На завтрак есть выпечка и фрукты.",
+     "Ночью на ресепшене никого нет.",
+     "Номер Роберто большой и тихий.",
+     "В комнате Роберто работает кондиционер.",
+     "Роберто устраивает цена."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Who says it: the guest or the receptionist?",
+     "ask": "Кто это говорит: гость или администратор?",
      "bins": [
-      "EN: the guest",
-      "EN: the receptionist"
+      "гость",
+      "администратор"
      ]
     },
     {
-     "ask": "EN: Does it say a day, a month or a year?",
+     "ask": "Здесь названы день, месяц или год?",
      "bins": [
-      "EN: a day",
-      "EN: a month",
-      "EN: a year"
+      "день",
+      "месяц",
+      "год"
      ]
     },
     {
-     "en": "EN: Good morning, I'd like a single room from the tenth to the twelfth of March. I arrive on the tenth of March, in the evening. Is breakfast included? I'll pay on arrival by credit card. Thank you, Pablo García"
+     "en": "Добрый день, я хотел бы забронировать одноместный номер с десятого по двенадцатое марта. Я приеду десятого марта вечером. Завтрак включён? Я заплачу при заезде кредитной картой. Спасибо, Пабло Гарсия"
     },
     {
-     "en": "EN: You can change rooms, if you like. (formal)"
+     "en": "Вы можете поменять номер, если хотите. (на «вы»)"
     },
     {
-     "en": "EN: Do you want something to drink? (informal)"
+     "en": "Хочешь что-нибудь выпить? (на «ты»)"
     },
     {
-     "en": "EN: There is nobody at reception."
+     "en": "На ресепшене никого нет."
     },
     {
-     "en": "EN: Nobody answers the phone."
+     "en": "Никто не отвечает на телефон."
     },
     {
-     "en": "EN: Do you have the room key? (formal)"
+     "en": "У вас есть ключ от номера? (на «вы»)"
     },
     {
-     "en": "EN: You (plural) can pay on arrival."
+     "en": "Вы можете заплатить при заезде. (мн. ч.)"
     },
     {
-     "en": "EN: Excuse me, can you repeat the password? (informal)"
+     "en": "Извини, можешь повторить пароль? (на «ты»)"
     }
    ],
    "pratica": {
-    "setting": "EN: On Friday evening Emma and Daniel arrive at the Hotel Aurora in Verona, and Emma speaks at the desk. Twenty minutes later she comes back down: there is a problem in the room.",
+    "setting": "В пятницу вечером Эмма и Даниэль приезжают в Hotel Aurora в Вероне, и у стойки говорит Эмма. Через двадцать минут она снова спускается: в номере проблема.",
     "lines": [
-     "EN: Good evening, welcome to the Hotel Aurora.",
-     "EN: Good evening. We have a booking for two nights, in the name of Walker.",
-     "EN: Yes, a double room. Do you have an ID, please?",
-     "EN: Yes, here are our passports.",
-     "EN: Thank you. It's room 12, on the first floor. The lift is at the end, on the left.",
-     "EN: What time is breakfast?",
-     "EN: From seven to ten, here behind reception.",
-     "EN: Excuse me, in room 12 the air conditioning doesn't work, and there are no towels in the bathroom.",
-     "EN: I'm very sorry. If you like, you can change rooms: 14 is free.",
-     "EN: Yes, thank you, that's very kind."
+     "Добрый вечер, добро пожаловать в Hotel Aurora.",
+     "Добрый вечер. У нас забронирован номер на две ночи на фамилию Уокер.",
+     "Да, двухместный номер. Ваш документ, пожалуйста.",
+     "Да, вот наши паспорта.",
+     "Спасибо. Это номер 12, на первом этаже. Лифт в конце, слева.",
+     "Во сколько завтрак?",
+     "С семи до десяти, здесь, за стойкой.",
+     "Извините, в номере 12 не работает кондиционер, и в ванной нет полотенец.",
+     "Мне очень жаль. Если хотите, можете поменять номер: четырнадцатый свободен.",
+     "Да, спасибо, это очень любезно."
     ],
     "phrases": [
      [
-      "EN: Saying you have a booking",
-      "EN: I have a booking for two nights."
+      "Сказать, что у вас есть бронь",
+      "У меня бронь на две ночи."
      ],
      [
-      "EN: Asking what time breakfast is",
-      "EN: From what time is breakfast?"
+      "Спросить, во сколько завтрак",
+      "С какого времени завтрак?"
      ],
      [
-      "EN: Asking for the key",
-      "EN: Can I have the room key?"
+      "Попросить ключ",
+      "Можно мне ключ от номера?"
      ],
      [
-      "EN: Saying something does not work",
-      "EN: The shower doesn't work properly."
+      "Сказать, что что-то не работает",
+      "Душ работает плохо."
      ],
      [
-      "EN: Saying something is missing",
-      "EN: A towel is missing in the bathroom."
+      "Сказать, что чего-то не хватает",
+      "В ванной не хватает полотенца."
      ],
      [
-      "EN: Asking to change room",
-      "EN: I'd like to change rooms, please."
+      "Попросить поменять номер",
+      "Я хотел бы поменять номер, пожалуйста."
      ],
      [
-      "EN: Asking by what hour you have to leave the room",
-      "EN: Until what time can I stay in the room?"
+      "Спросить, до какого часа нужно освободить номер",
+      "До какого времени я могу оставаться в номере?"
      ],
      [
-      "EN: Asking for the bill",
-      "EN: I'd like to pay the bill, please."
+      "Попросить счёт",
+      "Я хотел бы оплатить счёт, пожалуйста."
      ]
     ],
     "tf": [
-     "EN: Emma has a booking for two nights.",
-     "EN: The booking is in the name of Walker.",
-     "EN: Emma's room is a single room.",
-     "EN: Emma gives the passports to the receptionist.",
-     "EN: Room 12 is on the second floor.",
-     "EN: The lift is at the end, on the right.",
-     "EN: Breakfast is in the room.",
-     "EN: In room 12 the air conditioning works well."
+     "У Эммы бронь на две ночи.",
+     "Бронь оформлена на фамилию Уокер.",
+     "Номер Эммы одноместный.",
+     "Эмма отдаёт паспорта администратору.",
+     "Номер 12 находится на втором этаже.",
+     "Лифт в конце, справа.",
+     "Завтрак подают в номере.",
+     "В номере 12 кондиционер работает хорошо."
     ]
    },
    "realia": [
     {
-     "en": "EN: Hotel Aurora - Booking confirmed\nGuest: Emma Walker\nRoom: double with bathroom\nArrival: Friday 2 August\nDeparture: Sunday 4 August\nNights: 2\nPrice per night: 95.00 euros\nTotal: 190.00 euros\nBreakfast: included",
+     "en": "Hotel Aurora — Бронирование подтверждено\nГость: Эмма Уокер\nНомер: двухместный с ванной\nЗаезд: пятница, 2 августа\nВыезд: воскресенье, 4 августа\nНочей: 2\nЦена за ночь: 95.00 евро\nИтого: 190.00 евро\nЗавтрак: включён",
      "tf": [
-      "EN: The booking is for Emma Walker.",
-      "EN: The room is a single.",
-      "EN: The room has a bathroom.",
-      "EN: Emma arrives on Friday 2 August.",
-      "EN: Emma arrives on Saturday.",
-      "EN: Emma leaves on Monday.",
-      "EN: Emma stays at the hotel three nights.",
-      "EN: The total is 200 euros."
+      "Бронь оформлена на Эмму Уокер.",
+      "Номер одноместный.",
+      "В номере есть ванная.",
+      "Эмма приезжает в пятницу, 2 августа.",
+      "Эмма приезжает в субботу.",
+      "Эмма уезжает в понедельник.",
+      "Эмма остаётся в отеле на три ночи.",
+      "Итого 200 евро."
      ]
     },
     {
-     "en": "EN: Hotel Aurora: for guests\nDEAR GUESTS\nNo smoking in the room or on the balcony.\nSmoking is allowed in the garden.\nAnimals are not allowed in the hotel.\nEating in the room is forbidden.\nPlease close the windows before going out.\nBreakfast: from 7:00 to 10:00.\nOn the day of departure the room must be free before 11:00.",
+     "en": "Hotel Aurora: для гостей\nУВАЖАЕМЫЕ ГОСТИ\nВ номере и на балконе курить запрещено.\nКурить разрешается в саду.\nЖивотных в отель приводить нельзя.\nЕсть в номере запрещено.\nПожалуйста, закрывайте окна перед выходом.\nЗавтрак: с 7:00 до 10:00.\nВ день выезда номер нужно освободить до 11:00.",
      "tf": [
-      "EN: Smoking is forbidden in the room.",
-      "EN: Smoking is allowed on the balcony.",
-      "EN: Guests can smoke in the garden.",
-      "EN: Guests can bring their dog into the hotel.",
-      "EN: Eating is allowed in the room.",
-      "EN: The hotel asks guests to close the windows before going out.",
-      "EN: Breakfast ends at eleven.",
-      "EN: On the day of departure guests can stay in the room until twelve."
+      "В номере курить запрещено.",
+      "На балконе курить разрешено.",
+      "Гости могут курить в саду.",
+      "Гости могут привести в отель свою собаку.",
+      "Есть в номере разрешено.",
+      "Отель просит гостей закрывать окна перед выходом.",
+      "Завтрак заканчивается в одиннадцать.",
+      "В день выезда гости могут оставаться в номере до двенадцати."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Hotel Aurora in Verona, good morning. Our reception is open day and night. Breakfast for guests is from seven to ten. To book a room, press one, or wait: a receptionist will answer in a moment.",
+     "en": "Hotel Aurora в Вероне, добрый день. Наша стойка регистрации работает круглосуточно. Завтрак для гостей с семи до десяти. Чтобы забронировать номер, нажмите один или подождите: администратор ответит через минуту.",
      "tf": [
-      "EN: The Hotel Aurora is in Verona.",
-      "EN: The Hotel Aurora is in Bologna.",
-      "EN: Reception is open day and night.",
-      "EN: At night reception is closed.",
-      "EN: Breakfast is for the hotel's guests.",
-      "EN: Guests have breakfast from seven to ten.",
-      "EN: To book a room, guests press two.",
-      "EN: Nobody answers the phone."
+      "Hotel Aurora находится в Вероне.",
+      "Hotel Aurora находится в Болонье.",
+      "Стойка регистрации работает круглосуточно.",
+      "Ночью стойка регистрации закрыта.",
+      "Завтрак предназначен для гостей отеля.",
+      "Гости завтракают с семи до десяти.",
+      "Чтобы забронировать номер, гости нажимают два.",
+      "Никто не отвечает на телефон."
      ],
      "questions": [
       {
-       "en": "EN: When is reception open?"
+       "en": "Когда работает стойка регистрации?"
       },
       {
-       "en": "EN: What time does breakfast start?"
+       "en": "Во сколько начинается завтрак?"
       },
       {
-       "en": "EN: Until what time is breakfast?"
+       "en": "До какого часа подают завтрак?"
       }
      ]
     }
    ],
    "writing2": {
-    "prompt": "EN: Write an e-mail to a hotel to book a room: say the kind of room, the dates (dal ... al ...) and how many people, and ask one question (15-30 words)."
+    "prompt": "Напишите письмо в отель, чтобы забронировать номер: укажите тип номера, даты (dal ... al ...) и количество человек и задайте один вопрос (15-30 слов)."
    },
    "speaking": {
-    "prompt": "EN: You arrive at a hotel where you have a booking. Check in.",
+    "prompt": "Вы приезжаете в отель, где у вас забронирован номер. Оформите заселение.",
     "points": [
-     "EN: say you have a booking and give your name",
-     "EN: give the dates of your stay",
-     "EN: ask about breakfast",
-     "EN: ask for the key",
-     "EN: ask by what time you must leave the room"
+     "сказать, что у вас есть бронь, и назвать своё имя",
+     "назвать даты проживания",
+     "спросить о завтраке",
+     "попросить ключ",
+     "спросить, до какого часа нужно освободить номер"
     ]
    }
   },
   "a1-18": {
-   "subtitle": "EN: The weekend and the post office",
+   "subtitle": "Выходные и почта",
    "goals": [
-    "EN: Say what you did yesterday and last weekend",
-    "EN: Ask someone about their weekend",
-    "EN: Choose avere or essere for the past",
-    "EN: Use the time words of the past",
-    "EN: Send a parcel and buy stamps at the post office"
+    "Рассказывать, что вы делали вчера и в прошлые выходные",
+    "Спрашивать собеседника о его выходных",
+    "Выбирать avere или essere для прошедшего времени",
+    "Использовать слова, обозначающие прошедшее время",
+    "Отправлять посылку и покупать марки на почте"
    ],
    "vocab": [
     [
@@ -12576,78 +12576,78 @@ ITALIANO.addLanguage({
      "Вечеринка была весёлой."
     ],
     [
-     "EN: yesterday morning",
-     "EN: Yesterday morning I went to the gym."
+     "вчера утром",
+     "Вчера утром я ходила в спортзал."
     ],
     [
-     "EN: this afternoon",
-     "EN: This afternoon I studied at the library."
+     "сегодня днём",
+     "Сегодня днём я занималась в библиотеке."
     ],
     [
      "в конце концов",
-     "EN: In the end we took a taxi."
+     "В конце концов мы взяли такси."
     ],
     [
-     "EN: the day before yesterday",
-     "EN: The day before yesterday I got home late."
+     "позавчера",
+     "Позавчера я поздно вернулся домой."
     ],
     [
      "веселиться, хорошо проводить время",
-     "EN: We always have fun at Giulia's parties."
+     "На вечеринках у Джулии мы всегда веселимся."
     ],
     [
-     "EN: to get to know, to meet",
-     "EN: I'd like to meet your family."
+     "узнавать (кого-то) / знакомиться",
+     "Я хотел бы познакомиться с твоей семьёй."
     ],
     [
-     "EN: sender",
-     "EN: The sender's name is on the parcel."
+     "отправитель",
+     "Имя отправителя указано на посылке."
     ],
     [
-     "EN: recipient",
-     "EN: Write the recipient's address here."
+     "получатель",
+     "Напиши здесь адрес получателя."
     ],
     [
-     "EN: contents",
-     "EN: You must write the contents on the form."
+     "содержимое",
+     "Вы должны указать содержимое в бланке."
     ],
     [
-     "EN: weight",
-     "EN: What is the weight of the parcel?"
+     "вес",
+     "Какой вес у посылки?"
     ],
     [
-     "EN: letter",
-     "EN: Yesterday I received a letter from my mother."
+     "письмо",
+     "Вчера я получил письмо от мамы."
     ],
     [
-     "EN: parcel",
-     "EN: I sent a parcel to my sister."
+     "посылка",
+     "Я отправил посылку сестре."
     ],
     [
-     "EN: stamp",
-     "EN: How much is a stamp for Spain?"
+     "почтовая марка",
+     "Сколько стоит марка для Испании?"
     ],
     [
-     "EN: to send",
-     "EN: I have to send this letter today."
+     "отправлять",
+     "Мне нужно отправить это письмо сегодня."
     ],
     [
-     "EN: counter, window",
-     "EN: There's a long queue at the counter."
+     "окошко, окно (в учреждении)",
+     "У окошка длинная очередь."
     ],
     [
-     "EN: post office",
-     "EN: The post office opens at half past eight."
+     "почтовое отделение, почта",
+     "Почта открывается в половине девятого."
     ]
    ],
    "fields": [
-    "EN: the past and travel",
-    "EN: weekend and post office"
+    "прошлое и путешествия",
+    "выходные и почта"
    ],
    "grammar": [
     {
      "h": "Passato prossimo с avere",
-     "body": "EN: The **passato prossimo** has two parts: the present of **avere** (**ho, hai, ha, abbiamo, avete, hanno**) and the past participle of the verb. Verbs in -are give **-ato** (mangiare, **mangiato**), verbs in -ere give **-uto** (ricevere, **ricevuto**) and verbs in -ire give **-ito** (dormire, **dormito**).\n\nItalian uses this one tense for both 'I ate' and 'I have eaten': **Ho mangiato** can mean either.\n\nFor the negative, put **non** before avere: **Non ho mangiato**. With avere the participle does not change: **Giulia ha mangiato**, **le ragazze hanno mangiato**.\n\nA verb followed by a direct object (it answers 'what?' or 'whom?') takes avere: **Ho mangiato una pizza**, **Ho visto Giulia**.",
+     "body": "**Passato prossimo** состоит из двух частей: настоящего времени глагола **avere** (**ho, hai, ha, abbiamo, avete, hanno**) и причастия прошедшего времени смыслового глагола. У глаголов на -are причастие оканчивается на **-ato** (mangiare, **mangiato**), у глаголов на -ere — на **-uto** (ricevere, **ricevuto**), а у глаголов на -ire — на **-ito** (dormire, **dormito**).\n\nВ итальянском это одно время передаёт и «я ел», и «я поел»: **Ho mangiato** может значить и то, и другое.\n\nДля отрицания **non** ставится перед avere: **Non ho mangiato**. С avere причастие не изменяется: **Giulia ha mangiato**, **le ragazze hanno mangiato**.\n\nГлагол с прямым дополнением (оно отвечает на вопрос «что?» или «кого?») образует время с avere: **Ho mangiato una pizza**, **Ho visto Giulia**.",
      "table": [
       [
        "io",
@@ -12681,15 +12681,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Yesterday Sara worked at the hospital.",
+      "Вчера Сара работала в больнице.",
       "Ты хорошо спал?",
-      "EN: We bought a present for Ana.",
-      "EN: Marco didn't have dinner at home."
+      "Мы купили подарок для Аны.",
+      "Марко не ужинал дома."
      ]
     },
     {
      "h": "Passato prossimo с essere",
-     "body": "EN: A group of verbs takes **essere** instead of avere. They are mostly verbs of movement or of staying: **andare, arrivare, partire, tornare, uscire, entrare, restare, stare, essere**. These verbs never have a direct object.\n\nWith essere the participle agrees with the subject, like an adjective: **Tom è andato**, **Giulia è andata**, **Tom e Pablo sono andati**, **Giulia e Marta sono andate**.\n\nA group of men and women takes the masculine plural: **Emma e Daniel sono andati** a Roma.",
+     "body": "Группа глаголов образует время с **essere**, а не с avere. Это в основном глаголы движения или пребывания: **andare, arrivare, partire, tornare, uscire, entrare, restare, stare, essere**. У этих глаголов никогда не бывает прямого дополнения.\n\nС essere причастие согласуется с подлежащим, как прилагательное: **Tom è andato**, **Giulia è andata**, **Tom e Pablo sono andati**, **Giulia e Marta sono andate**.\n\nГруппа из мужчин и женщин требует мужского рода множественного числа: **Emma e Daniel sono andati** a Roma.",
      "table": [
       [
        "io",
@@ -12723,15 +12723,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Pablo went to the library.",
-      "EN: Sara came home late.",
-      "EN: The students arrived at half past two.",
-      "EN: Emma and Lucy went out together."
+      "Пабло ходил в библиотеку.",
+      "Сара поздно вернулась домой.",
+      "Студенты приехали в половине третьего.",
+      "Эмма и Люси вышли вместе."
      ]
     },
     {
-     "h": "EN: Irregular participles, avuto, and past time words",
-     "body": "EN: Some verbs have an irregular participle. The first four rows of the table are irregular: **fatto** (fare), **visto** (vedere) and **preso** (prendere), all three with avere, and **stato / stata** (essere), which takes essere and agrees with the subject like an adjective. The last row of the table, **avuto** (avere), is regular (-ere gives -uto), and avere takes avere: **Ieri ho avuto un esame**.\n\nThe time words of the past: **ieri**, **ieri sera**, **stamattina**, **la settimana scorsa**, **il mese scorso**, **l'anno scorso**. **Fa** (ago) comes after a period of time: **due giorni fa**, **un mese fa**.\n\n**Già** (already) and **mai** (ever) go between the two parts of the verb: **Ho già mangiato**, **Sei mai stato a Roma?** For 'not yet', put **non** before the verb and **ancora** between the two parts: **Non ho ancora finito**.",
+     "h": "Неправильные причастия, avuto и слова, обозначающие прошедшее время",
+     "body": "У некоторых глаголов причастие неправильное. Первые четыре строки таблицы — неправильные: **fatto** (fare), **visto** (vedere) и **preso** (prendere), все три с avere, и **stato / stata** (essere), который образует время с essere и согласуется с подлежащим, как прилагательное. Последняя строка таблицы, **avuto** (avere), — правильная (-ere даёт -uto), а avere образует время с avere: **Ieri ho avuto un esame**.\n\nСлова, обозначающие прошедшее время: **ieri**, **ieri sera**, **stamattina**, **la settimana scorsa**, **il mese scorso**, **l'anno scorso**. **Fa** («назад») ставится после промежутка времени: **due giorni fa**, **un mese fa**.\n\n**Già** («уже») и **mai** («когда-нибудь») стоят между двумя частями глагольной формы: **Ho già mangiato**, **Sei mai stato a Roma?** Для «ещё не» **non** ставится перед глаголом, а **ancora** — между двумя частями: **Non ho ancora finito**.",
      "table": [
       [
        "fare",
@@ -12760,10 +12760,10 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: What did you do yesterday, Pablo?",
-      "EN: Last night we saw a French film.",
-      "EN: This morning I had a coffee with Marco.",
-      "EN: Have you ever been to Naples, Ana?"
+      "Что ты делал вчера, Пабло?",
+      "Вчера вечером мы смотрели французский фильм.",
+      "Сегодня утром я пил кофе с Марко.",
+      "Ты когда-нибудь была в Неаполе, Ана?"
      ]
     }
    ],
@@ -12782,20 +12782,20 @@ ITALIANO.addLanguage({
     "Они приехали на вокзал три дня назад.",
     "В прошлом году мы ездили во Францию.",
     "Вчера вечером моя мама ходила гулять с подругами.",
-    "EN: How did the weekend go?",
-    "EN: We left early and came back late.",
-    "EN: On Sunday evening we went to the cinema.",
-    "EN: Yesterday morning I sent a parcel.",
-    "EN: Have you already visited the museum?",
-    "EN: In the end we stayed at home.",
-    "EN: On Saturday we went for a stroll around the centre.",
-    "EN: I was in Rome two years ago.",
-    "EN: I started the course a month ago.",
-    "EN: I saw this film three weeks ago.",
-    "EN: We took a photo in front of the cathedral."
+    "Как прошли выходные?",
+    "Мы рано уехали и поздно вернулись.",
+    "В воскресенье вечером мы ходили в кино.",
+    "Вчера утром я отправил посылку.",
+    "Ты уже был в музее?",
+    "В конце концов мы остались дома.",
+    "В субботу мы погуляли по центру.",
+    "Два года назад я была в Риме.",
+    "Я начал курс месяц назад.",
+    "Я видел этот фильм три недели назад.",
+    "Мы сфотографировались перед собором."
    ],
    "dialogue": {
-    "setting": "EN: On Monday evening at the school Giulia, whose sister Marta is visiting from Napoli, asks Tom about his weekend.",
+    "setting": "В понедельник вечером в школе Джулия, у которой в гостях сестра Марта из Неаполя, спрашивает Тома о его выходных.",
     "lines": [
      "Привет, Том! Что ты делал в выходные?",
      "Я ездил во Флоренцию с Пабло.",
@@ -12812,72 +12812,72 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "en": "EN: Who did Tom go to Florence with?"
+      "en": "С кем Том ездил во Флоренцию?"
      },
      {
-      "en": "EN: When did Tom and Pablo leave?"
+      "en": "Когда Том и Пабло уехали?"
      },
      {
-      "en": "EN: What time did they leave?"
+      "en": "Во сколько они уехали?"
      },
      {
-      "en": "EN: What did they see in Florence?"
+      "en": "Что они увидели во Флоренции?"
      },
      {
-      "en": "EN: Who took lots of photos?"
+      "en": "Кто сделал много фотографий?"
      },
      {
-      "en": "EN: Where did they have dinner on Saturday evening?"
+      "en": "Где они ужинали в субботу вечером?"
      }
     ]
    },
    "drills": [
-    "EN: Yesterday I worked a lot at the office.",
-    "EN: Did you get Giulia's letter? (informal)",
-    "EN: We made lunch for the grandparents.",
-    "EN: Did you (plural) watch the football on television?",
-    "EN: Pablo and Tom bought a present for Giulia.",
-    "EN: Professor, did you sleep well? (formal)",
-    "EN: Excuse me, have you filled in the form? (formal)",
-    "EN: Did you pay by debit card? (formal)",
-    "EN: Last night I didn't have dinner with my family.",
-    "EN: Did you visit the museum with Pablo? (informal)",
-    "EN: Sara and Marta met Giulia at the station.",
-    "EN: Last year we studied Italian in Bologna.",
-    "EN: Guys, have you (plural) finished your homework?",
-    "EN: Yesterday afternoon I listened to Italian music.",
-    "EN: Emma and Daniel booked a double room.",
-    "EN: Last night Giulia went out with Marta.",
-    "EN: I'm Tom. This morning I got to work at seven.",
-    "EN: I'm Ana. On Sunday I stayed at home with a friend.",
-    "EN: Marco, when did you get back from London? (informal)",
-    "EN: Ana, what time did you go out last night? (informal)",
-    "EN: Guys, did you (plural) go to the station by taxi?",
-    "EN: Giulia and Marta, did you (plural) arrive in Rome by train?",
-    "EN: Pablo and I left for Florence on Saturday morning.",
-    "EN: I'm Giulia. My sister and I went to the cinema on Sunday evening.",
-    "EN: Pablo and I stayed in Florence for two days.",
-    "EN: The day before yesterday Daniel came back from work at ten.",
-    "EN: The students went into the classroom at nine.",
-    "EN: Carla and Laura left for London yesterday morning.",
-    "EN: The train arrived late.",
-    "EN: I'm Sara. Last week I went to London by plane.",
-    "EN: Marco, did you go to the gym this morning? (informal)",
-    "EN: Last night Marco saw a film on television.",
-    "EN: I saw Sara in the centre three days ago.",
-    "EN: This morning Ana went for a walk in the park.",
-    "EN: What did you (plural) do on Saturday evening, guys?",
-    "EN: Yesterday my mother made a cake for my father's birthday.",
-    "EN: This morning I took the seven o'clock bus.",
-    "EN: Emma and Daniel took a taxi to the airport.",
-    "EN: What did you (informal) have at the café, Chiara?",
-    "EN: Have you ever been to London, Pablo?",
-    "EN: Last year my sisters were in Spain.",
-    "EN: On Saturday Tom and Pablo were in Florence.",
-    "EN: On 6 July Ana was in Florence with Pablo.",
-    "EN: I arrived in Bologna two months ago.",
-    "EN: I've already bought the tickets for the concert.",
-    "EN: Marco hasn't finished the work yet."
+    "Вчера я много работал в офисе.",
+    "Ты получил письмо Джулии? (на «ты»)",
+    "Мы приготовили обед для бабушки и дедушки.",
+    "Вы смотрели футбол по телевизору? (мн. ч.)",
+    "Пабло и Том купили подарок для Джулии.",
+    "Профессор, вы хорошо спали? (на «вы»)",
+    "Извините, вы заполнили бланк? (на «вы»)",
+    "Вы заплатили дебетовой картой? (на «вы»)",
+    "Вчера вечером я не ужинал с семьёй.",
+    "Ты посетил музей с Пабло? (на «ты»)",
+    "Сара и Марта встретили Джулию на вокзале.",
+    "В прошлом году мы изучали итальянский в Болонье.",
+    "Ребята, вы закончили домашнее задание? (мн. ч.)",
+    "Вчера днём я слушал итальянскую музыку.",
+    "Эмма и Даниэль забронировали двухместный номер с двуспальной кроватью.",
+    "Вчера вечером Джулия вышла погулять с Мартой.",
+    "Я Том. Сегодня утром я пришёл на работу в семь.",
+    "Я Ана. В воскресенье я осталась дома с подругой.",
+    "Марко, когда ты вернулся из Лондона? (на «ты»)",
+    "Ана, во сколько ты вчера вечером вышла из дома? (на «ты»)",
+    "Ребята, вы поехали на вокзал на такси? (мн. ч.)",
+    "Джулия и Марта, вы приехали в Рим на поезде? (мн. ч.)",
+    "Мы с Пабло уехали во Флоренцию в субботу утром.",
+    "Я Джулия. В воскресенье вечером мы с сестрой ходили в кино.",
+    "Мы с Пабло пробыли во Флоренции два дня.",
+    "Позавчера Даниэль вернулся с работы в десять.",
+    "Студенты вошли в класс в девять.",
+    "Карла и Лаура вчера утром уехали в Лондон.",
+    "Поезд прибыл с опозданием.",
+    "Я Сара. На прошлой неделе я летала в Лондон на самолёте.",
+    "Марко, ты ходил сегодня утром в спортзал? (на «ты»)",
+    "Вчера вечером Марко посмотрел фильм по телевизору.",
+    "Я видел Сару в центре три дня назад.",
+    "Сегодня утром Ана погуляла в парке.",
+    "Что вы делали в субботу вечером, ребята? (мн. ч.)",
+    "Вчера моя мама испекла торт на день рождения моего отца.",
+    "Сегодня утром я сел на семичасовой автобус.",
+    "Эмма и Даниэль взяли такси до аэропорта.",
+    "Что ты взяла в баре, Кьяра? (на «ты»)",
+    "Ты когда-нибудь был в Лондоне, Пабло? (на «ты»)",
+    "В прошлом году мои сёстры были в Испании.",
+    "В субботу Том и Пабло были во Флоренции.",
+    "6 июля Ана была во Флоренции с Пабло.",
+    "Я приехала в Болонью два месяца назад.",
+    "Я уже купил билеты на концерт.",
+    "Марко ещё не закончил работу."
    ],
    "roleplay": {
     "scenario": "Сегодня понедельник, и итальянский друг спрашивает, как прошли ваши выходные. Расскажите, куда вы ездили, что делали и видели, с кем были, и спросите, что делал он."
@@ -12887,149 +12887,149 @@ ITALIANO.addLanguage({
     "en": "Дорогая Джулия,\n\nна прошлой неделе я была в Риме с мужем. Мы выехали в понедельник утром и поехали на поезде. Приехали мы в одиннадцать.\n\nМы посетили много музеев и увидели Колизей. Я сделала много фотографий! В среду я встретила подругу, и мы вместе поужинали в ресторане в центре.\n\nВчера мы вернулись домой. Поездка была увлекательной, но сегодня я очень устала!\n\nДо скорого,\nЭмма",
     "questions": [
      {
-      "en": "EN: Who did Emma go to Rome with?"
+      "en": "С кем Эмма ездила в Рим?"
      },
      {
-      "en": "EN: When did they leave?"
+      "en": "Когда они уехали?"
      },
      {
-      "en": "EN: How did they travel to Rome?"
+      "en": "Как они ехали в Рим?"
      },
      {
-      "en": "EN: What time did they arrive?"
+      "en": "Во сколько они приехали?"
      },
      {
-      "en": "EN: What did they see?"
+      "en": "Что они увидели?"
      },
      {
-      "en": "EN: Who did Emma meet on Wednesday?"
+      "en": "Кого Эмма встретила в среду?"
      }
     ],
     "tf": [
-     "EN: Emma was in Rome with her husband.",
-     "EN: Emma and her husband left on Saturday.",
-     "EN: They went to Rome by car.",
-     "EN: They arrived at eleven.",
-     "EN: They saw the Colosseum.",
-     "EN: Emma didn't take any photos.",
-     "EN: Emma and her friend had dinner at home.",
-     "EN: The trip was boring."
+     "Эмма была в Риме с мужем.",
+     "Эмма и её муж уехали в субботу.",
+     "Они поехали в Рим на машине.",
+     "Они приехали в одиннадцать.",
+     "Они видели Колизей.",
+     "Эмма не сделала ни одной фотографии.",
+     "Эмма и её подруга ужинали дома.",
+     "Поездка была скучной."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Which verb does it take in the passato prossimo: avere or essere?",
+     "ask": "С каким глаголом он образует passato prossimo: avere или essere?",
      "bins": [
-      "EN: avere",
-      "EN: essere"
+      "avere",
+      "essere"
      ]
     },
     {
-     "ask": "EN: Does it talk about the past, or about now and later?",
+     "ask": "Речь идёт о прошлом или о настоящем и будущем?",
      "bins": [
-      "EN: the past",
-      "EN: now or later"
+      "прошлое",
+      "настоящее или будущее"
      ]
     },
     {
-     "en": "EN: On Saturday morning Marco went to the gym. Then he had a coffee at the café with Pablo. In the afternoon he stayed at home and watched a film. In the evening he went out with his friends and came home late."
+     "en": "В субботу утром Марко ходил в спортзал. Потом он выпил кофе в баре с Пабло. После обеда он остался дома и смотрел фильм. Вечером он вышел погулять с друзьями и вернулся домой поздно."
     },
     {
-     "en": "EN: I didn't see the cathedral."
+     "en": "Я не видел собор."
     },
     {
-     "en": "EN: Marco didn't go to the cinema."
+     "en": "Марко не ходил в кино."
     },
     {
-     "en": "EN: Did you send the letter? (formal)"
+     "en": "Вы отправили письмо? (на «вы»)"
     },
     {
-     "en": "EN: Where did you buy the ticket? (informal)"
+     "en": "Где ты купил билет? (на «ты»)"
     },
     {
-     "en": "EN: The girls came home late."
+     "en": "Девушки вернулись домой поздно."
     },
     {
-     "en": "EN: Have you been to Rome? (formal)"
+     "en": "Вы были в Риме? (на «вы»)"
     }
    ],
    "pratica": {
-    "setting": "EN: At the post office, Tom sends a parcel to his sister in Boston and buys two stamps.",
+    "setting": "На почте Том отправляет посылку сестре в Бостон и покупает две марки.",
     "lines": [
-     "EN: Good morning. I'd like to send this parcel to the United States.",
-     "EN: Good morning. What's inside?",
-     "EN: A book and a T-shirt. I've already filled in the form.",
-     "EN: Good, it weighs one kilo. Ordinary or fast post?",
-     "EN: Ordinary, please. How many days does it take? And how much is it?",
-     "EN: It usually takes ten days. That's twenty-eight euros.",
-     "EN: All right. I'd also like two stamps for the United States.",
-     "EN: Here are the stamps. That's thirty-three euros altogether.",
-     "EN: I'll pay by debit card. Can you give me the receipt, please?",
-     "EN: Of course, here's the receipt. Thank you and have a good day!"
+     "Доброе утро. Я хотел бы отправить эту посылку в Соединённые Штаты.",
+     "Доброе утро. Что внутри?",
+     "Книга и футболка. Я уже заполнил бланк.",
+     "Хорошо, вес один килограмм. Обычной или срочной почтой?",
+     "Обычной, пожалуйста. Сколько дней это займёт? И сколько это стоит?",
+     "Обычно это занимает десять дней. С вас двадцать восемь евро.",
+     "Хорошо. И ещё две марки для США, пожалуйста.",
+     "Вот марки. Всего тридцать три евро.",
+     "Я заплачу дебетовой картой. Можно чек, пожалуйста?",
+     "Конечно, вот ваш чек. Спасибо и хорошего дня!"
     ],
     "phrases": [
      [
-      "EN: Saying you want to send something",
-      "EN: I'd like to send a parcel to my sister."
+      "Сказать, что хотите что-то отправить",
+      "Я хотел бы отправить посылку сестре."
      ],
      [
-      "EN: Saying where to",
-      "EN: The parcel is going to Boston, in the United States."
+      "Сказать, куда",
+      "Посылка идёт в Бостон, в США."
      ],
      [
-      "EN: Saying what is inside",
-      "EN: Inside there's a book and a T-shirt."
+      "Сказать, что внутри",
+      "Внутри книга и футболка."
      ],
      [
-      "EN: Asking how long it takes",
-      "EN: How many days does it take to Boston?"
+      "Спросить, сколько это занимает по времени",
+      "Сколько дней идёт посылка до Бостона?"
      ],
      [
-      "EN: Asking the price",
-      "EN: How much is fast post?"
+      "Спросить цену",
+      "Сколько стоит срочная почта?"
      ],
      [
-      "EN: Choosing the kind of post",
-      "EN: I prefer ordinary post."
+      "Выбрать вид почты",
+      "Я предпочитаю обычную почту."
      ],
      [
-      "EN: Asking for stamps",
-      "EN: I'd also like two stamps, please."
+      "Попросить марки",
+      "Мне ещё нужны две марки, пожалуйста."
      ],
      [
-      "EN: Saying you have filled in the form",
-      "EN: I've already filled in the form for the parcel."
+      "Сказать, что вы заполнили бланк",
+      "Я уже заполнил бланк для посылки."
      ],
      [
-      "EN: Asking for the receipt",
-      "EN: Can I have the receipt, please?"
+      "Попросить чек",
+      "Можно чек, пожалуйста?"
      ]
     ],
     "tf": [
-     "EN: Tom wants to send a parcel to the United States.",
-     "EN: There are two books in the parcel.",
-     "EN: Tom hasn't filled in the form yet.",
-     "EN: The parcel weighs one kilo.",
-     "EN: Tom chooses fast post.",
-     "EN: It usually takes ten days.",
-     "EN: The parcel costs 33 euros.",
-     "EN: Tom pays in cash."
+     "Том хочет отправить посылку в США.",
+     "В посылке две книги.",
+     "Том ещё не заполнил бланк.",
+     "Посылка весит один килограмм.",
+     "Том выбирает срочную почту.",
+     "Обычно это занимает десять дней.",
+     "Посылка стоит 33 евро.",
+     "Том платит наличными."
     ]
    },
    "realia": [
     {
-     "en": "EN: My name is Tom Harris and I live at via Cavour 8, 40124 Bologna. On Friday I bought a book and a T-shirt for my sister. My sister is called Kate Miller and she lives in Boston, in the United States. Her address is 45 Maple Street. Last night I filled in the form and this morning I went to the post office. I sent the parcel by ordinary post: it weighs one kilo.",
+     "en": "Меня зовут Том Харрис, я живу по адресу via Cavour 8, 40124 Bologna. В пятницу я купил книгу и футболку для сестры. Мою сестру зовут Кейт Миллер, она живёт в Бостоне, в США. Её адрес: 45 Maple Street. Вчера вечером я заполнил бланк, а сегодня утром пошёл на почту. Я отправил посылку обычной почтой: она весит один килограмм.",
      "tf": [
-      "EN: Tom lives in Florence.",
-      "EN: Tom bought a book and a T-shirt.",
-      "EN: Tom bought the presents on Sunday.",
-      "EN: Tom's sister is called Kate Miller.",
-      "EN: Kate lives in London.",
-      "EN: Kate's address is 45 Maple Street.",
-      "EN: Tom filled in the form this morning.",
-      "EN: The parcel weighs two kilos."
+      "Том живёт во Флоренции.",
+      "Том купил книгу и футболку.",
+      "Том купил подарки в воскресенье.",
+      "Сестру Тома зовут Кейт Миллер.",
+      "Кейт живёт в Лондоне.",
+      "Адрес Кейт: 45 Maple Street.",
+      "Том заполнил бланк сегодня утром.",
+      "Посылка весит два килограмма."
      ]
     }
    ],
@@ -13037,7 +13037,7 @@ ITALIANO.addLanguage({
     "prompt": "Напишите короткое электронное письмо итальянскому другу о своих прошлых выходных. Расскажите, куда вы ездили, на чём добирались и что делали, и спросите, как он провёл выходные."
    },
    "writing2": {
-    "prompt": "EN: Fill in the parcel form for a parcel you send to a friend abroad."
+    "prompt": "Заполните бланк посылки, которую вы отправляете другу за границу."
    },
    "speaking": {
     "prompt": "Расскажите, что вы делали вчера и в последнее время.",
@@ -13050,13 +13050,13 @@ ITALIANO.addLanguage({
    }
   },
   "a1-19": {
-   "subtitle": "EN: Holidays, the weather and a lost rucksack",
+   "subtitle": "Отпуск, погода и потерянный рюкзак",
    "goals": [
-    "EN: Tell someone about a trip",
-    "EN: Say what the weather is like and what it was like",
-    "EN: Say how a place or a holiday was",
-    "EN: Report a lost thing and describe it",
-    "EN: Write a postcard"
+    "Рассказывать о поездке",
+    "Говорить, какая погода и какая она была",
+    "Говорить, каким было место или отпуск",
+    "Сообщать о потерянной вещи и описывать её",
+    "Писать открытку"
    ],
    "vocab": [
     [
@@ -13068,40 +13068,40 @@ ITALIANO.addLanguage({
      "Сегодня идёт дождь."
     ],
     [
-     "EN: sun",
-     "EN: In summer there's always sun at the lake."
+     "солнце",
+     "Летом на озере всегда солнечно."
     ],
     [
-     "EN: to snow",
-     "EN: In winter it often snows in the mountains."
+     "идти (о снеге)",
+     "Зимой в горах часто идёт снег."
     ],
     [
-     "EN: wind",
-     "EN: Today it's very windy at the seaside."
+     "ветер",
+     "Сегодня на море очень ветрено."
     ],
     [
-     "EN: cloudy",
-     "EN: This morning it's cloudy, but it isn't raining."
+     "облачный",
+     "Сегодня утром облачно, но дождя нет."
     ],
     [
-     "EN: temperature",
-     "EN: Today the temperature is thirty degrees."
+     "температура",
+     "Сегодня температура тридцать градусов."
     ],
     [
-     "EN: clear, fine (of the sky)",
-     "EN: Today it's clear and the weather is fine."
+     "ясный (о небе)",
+     "Сегодня ясно, стоит хорошая погода."
     ],
     [
-     "EN: cloud",
-     "EN: There's a black cloud over the lake."
+     "облако / туча",
+     "Над озером чёрная туча."
     ],
     [
-     "EN: storm",
-     "EN: Yesterday evening there was a storm."
+     "гроза",
+     "Вчера вечером была гроза."
     ],
     [
-     "EN: degree",
-     "EN: This morning it's fifteen degrees in Trento."
+     "градус",
+     "Сегодня утром в Тренто пятнадцать градусов."
     ],
     [
      "лето",
@@ -13120,60 +13120,60 @@ ITALIANO.addLanguage({
      "Мы пробыли во Флоренции два дня."
     ],
     [
-     "EN: farm holiday",
-     "EN: We slept at a farm stay in the countryside."
+     "агротуризм (отдых на ферме)",
+     "Мы ночевали на агротуристической ферме за городом."
     ],
     [
-     "EN: spring",
-     "EN: In spring the park is very beautiful."
+     "весна",
+     "Весной парк очень красивый."
     ],
     [
-     "EN: autumn",
-     "EN: In autumn it often rains in Bologna."
+     "осень",
+     "Осенью в Болонье часто идут дожди."
     ],
     [
-     "EN: mountains",
-     "EN: In August I go to the mountains with my friends."
+     "горы",
+     "В августе я еду в горы с друзьями."
     ],
     [
-     "EN: beach",
-     "EN: The beach is full of tourists."
+     "пляж",
+     "Пляж полон туристов."
     ],
     [
-     "EN: guided tour",
-     "EN: The guided tour of the museum lasts an hour."
+     "экскурсия с гидом",
+     "Экскурсия по музею с гидом длится час."
     ],
     [
-     "EN: nature",
-     "EN: I like nature, and I often go to the mountains."
+     "природа",
+     "Мне нравится природа, и я часто езжу в горы."
     ],
     [
      "сельская местность, деревня",
-     "EN: My grandparents live in the countryside."
+     "Мои бабушка и дедушка живут за городом."
     ],
     [
-     "EN: campsite",
-     "EN: The campsite is near the lake."
+     "кемпинг",
+     "Кемпинг находится рядом с озером."
     ],
     [
-     "EN: to spend (time)",
-     "EN: We spent a week at the seaside."
+     "проводить (время)",
+     "Мы провели неделю на море."
     ],
     [
-     "EN: postcard",
-     "EN: I bought a postcard for my mother."
+     "открытка",
+     "Я купил(а) открытку для мамы."
     ],
     [
-     "EN: day trip",
-     "EN: On Sunday we're going on a day trip to Ferrara."
+     "экскурсия / поездка на один день",
+     "В воскресенье мы едем на экскурсию в Феррару."
     ],
     [
-     "EN: lake",
-     "EN: The water of the lake is cool."
+     "озеро",
+     "Вода в озере прохладная."
     ],
     [
-     "EN: island",
-     "EN: Sicily is a very big island."
+     "остров",
+     "Сицилия — очень большой остров."
     ],
     [
      "чемодан",
@@ -13184,63 +13184,63 @@ ITALIANO.addLanguage({
      "Я опоздал на восьмичасовой поезд."
     ],
     [
-     "EN: to be born",
-     "EN: Pablo was born in Madrid."
+     "родиться",
+     "Пабло родился в Мадриде."
     ],
     [
-     "EN: umbrella",
-     "EN: Take the umbrella, it's raining today!"
+     "зонт",
+     "Возьми зонт, сегодня дождь!"
     ],
     [
-     "EN: camera",
-     "EN: I have a new camera."
+     "фотоаппарат",
+     "У меня новый фотоаппарат."
     ],
     [
-     "EN: walking boots",
-     "EN: In the mountains I always wear walking boots."
+     "трекинговые ботинки",
+     "В горах я всегда ношу трекинговые ботинки."
     ],
     [
-     "EN: sun cream",
-     "EN: At the seaside I always put on sun cream."
+     "солнцезащитный крем",
+     "На море я всегда мажусь солнцезащитным кремом."
     ],
     [
-     "EN: guidebook",
-     "EN: I bought a guidebook to Verona."
+     "путеводитель",
+     "Я купил(а) путеводитель по Вероне."
     ],
     [
-     "EN: sunglasses",
-     "EN: I lost my sunglasses on the beach."
+     "солнцезащитные очки",
+     "Я потерял(а) солнцезащитные очки на пляже."
     ],
     [
-     "EN: swimsuit",
-     "EN: Put the swimsuit in the suitcase!"
+     "купальник / плавки",
+     "Положи купальник в чемодан!"
     ],
     [
-     "EN: luggage",
-     "EN: My luggage arrived late."
+     "багаж",
+     "Мой багаж прибыл с опозданием."
     ],
     [
-     "EN: lost property office",
-     "EN: The lost property office is in the station."
+     "бюро находок",
+     "Бюро находок находится на вокзале."
     ],
     [
-     "EN: full",
-     "EN: The train was full."
+     "полный",
+     "Поезд был полон."
     ],
     [
-     "EN: empty",
-     "EN: The fridge is empty."
+     "пустой",
+     "Холодильник пуст."
     ]
    ],
    "fields": [
-    "EN: weather",
-    "EN: seasons and holidays",
-    "EN: luggage and describing a thing"
+    "погода",
+    "времена года и отдых",
+    "багаж и описание предмета"
    ],
    "grammar": [
     {
-     "h": "EN: Nine more irregular participles",
-     "body": "EN: Many everyday verbs, most of them in **-ere**, have a participle that you learn by heart, together with the infinitive: **dire** gives **detto**, **leggere** gives **letto**, **chiudere** gives **chiuso**. The table has nine of these verbs.\n\nAll nine verbs in the table take **avere** in the passato prossimo: **Ho detto**, **Hai letto**, **Abbiamo bevuto**.",
+     "h": "Ещё девять неправильных причастий",
+     "body": "У многих повседневных глаголов, в основном на **-ere**, причастие нужно выучить наизусть вместе с инфинитивом: от **dire** образуется **detto**, от **leggere** — **letto**, от **chiudere** — **chiuso**. В таблице девять таких глаголов.\n\nВсе девять глаголов из таблицы в passato prossimo образуют время с **avere**: **Ho detto**, **Hai letto**, **Abbiamo bevuto**.",
      "table": [
       [
        "dire",
@@ -13280,7 +13280,7 @@ ITALIANO.addLanguage({
       [
        "perdere",
        "perso",
-       "EN: lost"
+       "потерял"
       ],
       [
        "bere",
@@ -13289,15 +13289,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Daniel lost the guidebook on the train.",
-      "EN: Tom wrote and sent a postcard to Kate.",
-      "EN: Emma read two books on the beach.",
-      "EN: Pablo asked for a form at the counter."
+      "Даниэль потерял путеводитель в поезде.",
+      "Том написал и отправил открытку Кейт.",
+      "Эмма прочитала две книги на пляже.",
+      "Пабло попросил бланк у окошка."
      ]
     },
     {
-     "h": "EN: Nato, rimasto, venuto; and ci for a place",
-     "body": "EN: Three more irregular participles take **essere**, so they agree with the subject: **nato / nata**, **rimasto / rimasta**, **venuto / venuta**, and **-i** or **-e** in the plural.\n\nTo say where and when you were born: **sono nato a** (a man) or **sono nata a** (a woman) + city, and **nel** + year. **Rimanere** means to stay: **Siamo rimasti tre giorni**.\n\n**Ci** stands for a place you have just named, so you do not repeat it. It goes before the verb: **Ci vado spesso** (I often go there), **Ci sono stato due volte** (I have been there twice), **Non ci sono mai stata** (I have never been there).",
+     "h": "Nato, rimasto, venuto; и ci для обозначения места",
+     "body": "Ещё три неправильных причастия образуют время с **essere**, поэтому они согласуются с подлежащим: **nato / nata**, **rimasto / rimasta**, **venuto / venuta**, а во множественном числе — **-i** или **-e**.\n\nЧтобы сказать, где и когда вы родились: **sono nato a** (мужчина) или **sono nata a** (женщина) + город и **nel** + год. **Rimanere** значит «оставаться»: **Siamo rimasti tre giorni**.\n\n**Ci** заменяет только что названное место, чтобы не повторять его. Оно стоит перед глаголом: **Ci vado spesso** (я часто туда хожу), **Ci sono stato due volte** (я был там два раза), **Non ci sono mai stata** (я никогда там не была).",
      "table": [
       [
        "nascere",
@@ -13316,180 +13316,180 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "EN: Tom was born in Boston in 2000.",
-      "EN: Emma and Daniel stayed in Verona for three days.",
-      "EN: Lake Garda? I go there every summer.",
-      "EN: Sicily? Roberto has never been there."
+      "Том родился в Бостоне в 2000 году.",
+      "Эмма и Даниэль пробыли в Вероне три дня.",
+      "Озеро Гарда? Я езжу туда каждое лето.",
+      "Сицилия? Роберто там никогда не был."
      ]
     },
     {
-     "h": "EN: Ero, eri, era: how it was; and the weather",
-     "body": "EN: The imperfetto of **essere** says how things were: what a place, a person or a feeling was like. **Il mare era bello**. **Eravamo stanchi**.\n\n**C'era** and **c'erano** are the past of **c'è** and **ci sono**: **C'era un bar**, **C'erano molti turisti**.\n\nThe weather now: **Che tempo fa?** **Fa caldo**, **fa freddo**, **fa bel tempo**, **fa brutto tempo**, **c'è il sole**, **c'è vento**, **piove**, **nevica**.\n\nThe weather then: **Che tempo ha fatto?** **Ha fatto caldo**, **ha fatto freddo**, **c'era il sole**, **era brutto**, **ha piovuto**.",
+     "h": "Ero, eri, era: как было; и погода",
+     "body": "Imperfetto глагола **essere** говорит о том, каким что-то было: какими были место, человек или чувство. **Il mare era bello**. **Eravamo stanchi**.\n\n**C'era** и **c'erano** — прошедшее время от **c'è** и **ci sono**: **C'era un bar**, **C'erano molti turisti**.\n\nПогода сейчас: **Che tempo fa?** **Fa caldo**, **fa freddo**, **fa bel tempo**, **fa brutto tempo**, **c'è il sole**, **c'è vento**, **piove**, **nevica**.\n\nПогода в прошлом: **Che tempo ha fatto?** **Ha fatto caldo**, **ha fatto freddo**, **c'era il sole**, **era brutto**, **ha piovuto**.",
      "table": [
       [
        "io",
        "ero",
-       "EN: I was"
+       "я был(а)"
       ],
       [
        "tu",
        "eri",
-       "EN: you were"
+       "ты был(а)"
       ],
       [
        "lui / lei / Lei",
        "era",
-       "EN: he / she was, you (formal) were"
+       "он был / она была, вы (на «вы») были"
       ],
       [
        "noi",
        "eravamo",
-       "EN: we were"
+       "мы были"
       ],
       [
        "voi",
        "eravate",
-       "EN: you (plural) were"
+       "вы (мн. ч.) были"
       ],
       [
        "loro",
        "erano",
-       "EN: they were"
+       "они были"
       ],
       [
        "c'era",
-       "EN: there was"
+       "был(а), было (о наличии)"
       ],
       [
        "c'erano",
-       "EN: there were"
+       "были (о наличии)"
       ]
      ],
      "examples": [
-      "EN: The hotel was old but clean.",
-      "EN: After the journey we were very tired.",
-      "EN: In the square there were lots of tourists.",
-      "EN: On Saturday it was sunny, but on Sunday it rained."
+      "Гостиница была старая, но чистая.",
+      "После поездки мы очень устали.",
+      "На площади было много туристов.",
+      "В субботу было солнечно, а в воскресенье шёл дождь."
      ]
     }
    ],
    "phrases": [
-    "EN: How did the journey go?",
-    "EN: What's the weather like where you are?",
-    "EN: It's a bit cold this morning.",
-    "EN: Yesterday it rained all day.",
-    "EN: The sea was clean and warm.",
-    "EN: We were tired but happy.",
-    "EN: We stayed in the countryside for three days.",
-    "EN: We often go there in spring.",
-    "EN: Have you ever been there?",
-    "EN: I was born in Bologna, and you?",
-    "EN: I wrote a postcard to my grandparents.",
-    "EN: We went on a day trip to the mountains.",
-    "EN: The guided tour was fun.",
-    "EN: They left last week.",
-    "EN: I came back a week ago.",
-    "EN: We spent two nights at a farm stay.",
-    "EN: We arrived in Bologna late.",
-    "EN: Look at the photos of the beach!",
-    "EN: Have you put on sun cream?",
-    "EN: I lost my umbrella on the bus.",
-    "EN: The weather's fine today: shall we go to the seaside?",
-    "EN: Best wishes from Lake Garda!",
-    "EN: A hug to everyone, see you soon!",
-    "EN: A kiss, and see you soon!",
-    "EN: In August I'm going on holiday to the mountains.",
-    "EN: At the seaside it's hot in the evening too.",
-    "EN: In the mountains it's cold in the evening.",
-    "EN: The weather's bad: let's stay at home.",
-    "EN: I'm hot: open the window, please.",
-    "EN: Are you cold? Here's my jumper."
+    "Как прошла поездка?",
+    "Какая у вас погода?",
+    "Сегодня утром немного холодно.",
+    "Вчера весь день шёл дождь.",
+    "Море было чистое и тёплое.",
+    "Мы были усталые, но счастливые.",
+    "Мы пробыли три дня в деревне.",
+    "Мы часто ездим туда весной.",
+    "Ты когда-нибудь там был?",
+    "Я родилась в Болонье, а ты?",
+    "Я написал(а) открытку своим бабушке и дедушке.",
+    "Мы съездили на экскурсию в горы.",
+    "Экскурсия с гидом была интересной.",
+    "Они уехали на прошлой неделе.",
+    "Я вернулась неделю назад.",
+    "Мы провели две ночи на агритуризме (на ферме).",
+    "Мы приехали в Болонью с опозданием.",
+    "Посмотри на фотографии пляжа!",
+    "Ты намазался солнцезащитным кремом?",
+    "Я потерял зонт в автобусе.",
+    "Сегодня хорошая погода: поедем на море?",
+    "Сердечный привет с озера Гарда!",
+    "Обнимаю всех, до скорой встречи!",
+    "Целую и до скорой встречи!",
+    "В августе я еду в отпуск в горы.",
+    "На море и вечером жарко.",
+    "В горах вечером холодно.",
+    "Погода плохая: давайте останемся дома.",
+    "Мне жарко: открой окно, пожалуйста.",
+    "Тебе холодно? Вот мой свитер."
    ],
    "dialogue": {
-    "setting": "EN: Sara and Pablo meet at the school café on the day the school opens again after the summer break.",
+    "setting": "Сара и Пабло встречаются в школьном кафе в день, когда школа снова открывается после летних каникул.",
     "lines": [
-     "EN: Pablo, hi! Are you already back from Spain?",
-     "EN: Yes, we arrived yesterday. We stayed two weeks: one in Madrid and one at the seaside.",
-     "EN: What was the weather like?",
-     "EN: It was hot, very hot! At the seaside it was sunny from morning to evening.",
-     "EN: I, on the other hand, went to Trentino, to the mountains, and it rained for three days.",
-     "EN: I'm sorry! But was the place nice?",
-     "EN: Yes, very. I've already been there three times.",
-     "EN: And what did you do on the days of bad weather?",
-     "EN: We wrote postcards and read a lot. And you two?",
-     "EN: We swam every day and drank litres of water!",
-     "EN: And the journey? Are you tired?",
-     "EN: A bit. And I lost my rucksack on the train from Milan: today I'm going to the lost property office."
+     "Пабло, привет! Ты уже вернулся из Испании?",
+     "Да, мы приехали вчера. Мы пробыли две недели: одну в Мадриде и одну на море.",
+     "Какая была погода?",
+     "Было жарко, очень жарко! На море с утра до вечера светило солнце.",
+     "А я поехала в Трентино, в горы, и три дня шёл дождь.",
+     "Мне жаль! А место было красивое?",
+     "Да, очень. Я там уже была три раза.",
+     "А что вы делали в дни плохой погоды?",
+     "Мы писали открытки и много читали. А вы?",
+     "А мы каждый день плавали и выпили литры воды!",
+     "А дорога? Вы устали?",
+     "Немного. А ещё я потерял свой рюкзак в поезде из Милана: сегодня иду в бюро находок."
     ],
     "questions": [
      {
-      "en": "EN: Where has Pablo come back from?"
+      "en": "Откуда вернулся Пабло?"
      },
      {
-      "en": "EN: When did Pablo arrive?"
+      "en": "Когда приехал Пабло?"
      },
      {
-      "en": "EN: How long did Pablo stay in Spain?"
+      "en": "Сколько времени Пабло пробыл в Испании?"
      },
      {
-      "en": "EN: What was the weather like at the seaside?"
+      "en": "Какая была погода на море?"
      },
      {
-      "en": "EN: Where did Sara go on holiday?"
+      "en": "Куда Сара ездила на каникулы?"
      },
      {
-      "en": "EN: What was the weather like in Trentino?"
+      "en": "Какая была погода в Трентино?"
      }
     ]
    },
    "drills": [
     "Куда ты положил ключи, Марко?",
-    "EN: Have you (plural) asked for the bill?",
+    "Вы (мн. ч.) попросили счёт?",
     "Я прочитал книгу за два дня.",
     "Кто закрыл дверь?",
     "Вчера вечером мы выпили хорошего красного вина.",
     "Ты открыл окно?",
-    "EN: Chiara wrote a postcard to her grandmother.",
-    "EN: Yesterday Luca lost his umbrella at the restaurant.",
-    "EN: What did you (plural) drink at the bar?",
-    "EN: Marco didn't say anything.",
-    "EN: The museum closed at six.",
-    "EN: I put the sunglasses in the rucksack.",
-    "EN: Yesterday at the restaurant Pablo asked for the menu in English.",
-    "EN: Have you read the museum guidebook?",
-    "EN: After the gym the boys drank a litre of water.",
-    "EN: My sister Ana was born in Madrid.",
-    "EN: My brother was born in 1998.",
-    "EN: My sisters were born in Bologna.",
-    "EN: Yesterday Paola stayed at home all day.",
-    "EN: Luigi and I stayed at the lake for a week.",
-    "EN: Carla and Laura stayed at the hotel for two nights.",
-    "EN: Tom, how long did you stay in Florence?",
-    "EN: Roberto came to the party too.",
-    "EN: Yesterday Emma came to school by bike.",
-    "EN: Did your friends come to the party?",
-    "EN: Verona? I go there every year.",
-    "EN: Sicily? Roberto went there last year.",
-    "EN: To the lake? Yes, we're going there on Sunday.",
-    "EN: Have you ever been to Florence? No, I've never been there.",
-    "EN: My grandparents were born in Italy in 1950.",
-    "EN: Where were you born? (formal)",
+    "Кьяра написала открытку бабушке.",
+    "Вчера Лука потерял зонт в ресторане.",
+    "Что вы (мн. ч.) пили в баре?",
+    "Марко ничего не сказал.",
+    "Музей закрылся в шесть.",
+    "Я положил солнцезащитные очки в рюкзак.",
+    "Вчера в ресторане Пабло попросил меню на английском.",
+    "Ты читал путеводитель по музею?",
+    "После спортзала ребята выпили литр воды.",
+    "Моя сестра Ана родилась в Мадриде.",
+    "Мой брат родился в 1998 году.",
+    "Мои сёстры родились в Болонье.",
+    "Вчера Паола весь день оставалась дома.",
+    "Мы с Луиджи пробыли на озере неделю.",
+    "Карла и Лаура пробыли в гостинице две ночи.",
+    "Том, сколько времени ты пробыл во Флоренции?",
+    "На вечеринку пришёл и Роберто.",
+    "Вчера Эмма приехала в школу на велосипеде.",
+    "Твои друзья приходили на вечеринку?",
+    "Верона? Я езжу туда каждый год.",
+    "Сицилия? Роберто ездил туда в прошлом году.",
+    "На озеро? Да, мы едем туда в воскресенье.",
+    "Ты когда-нибудь была во Флоренции? Нет, я там никогда не была.",
+    "Мои дедушка и бабушка родились в Италии в 1950 году.",
+    "Где вы родились? (на «вы»)",
     "В детстве Сара была очень застенчивой.",
     "В моей деревне было мало магазинов.",
-    "EN: Were you shy as a child? (informal)",
+    "Ты в детстве был застенчивым? (на «ты»)",
     "Когда я была маленькой, рядом с моим домом был кинотеатр.",
-    "EN: Yesterday I was very tired after work.",
-    "EN: Yesterday evening Luigi and I were at the cinema.",
-    "EN: Guys, where were you (plural) yesterday evening?",
-    "EN: The hotel rooms were small but clean.",
-    "EN: There were lots of people at the concert.",
-    "EN: There was a lot of wind on the beach.",
-    "EN: Mr Rossi, were you on holiday last week? (formal)",
-    "EN: The journey was long but interesting.",
-    "EN: On Sunday it was sunny in the mountains.",
-    "EN: At the end of the day trip Pablo and Tom were tired but happy.",
-    "EN: Were you (plural) tired after the journey?",
-    "EN: Sorry, weren't you at school yesterday? (informal)",
+    "Вчера после работы я очень устал.",
+    "Вчера вечером мы с Луиджи были в кино.",
+    "Ребята, где вы (мн. ч.) были вчера вечером?",
+    "Номера в гостинице были маленькие, но чистые.",
+    "На концерте было много людей.",
+    "На пляже был сильный ветер.",
+    "Синьор Росси, вы были в отпуске на прошлой неделе? (на «вы»)",
+    "Дорога была длинной, но интересной.",
+    "В воскресенье в горах было солнечно.",
+    "В конце экскурсии Пабло и Том были усталыми, но счастливыми.",
+    "Вы (мн. ч.) устали после дороги?",
+    "Извини, ты вчера не был в школе? (на «ты»)",
     "Сегодня жарко.",
     "Какая сегодня погода?",
     "Сегодня солнечно.",
@@ -13502,235 +13502,235 @@ ITALIANO.addLanguage({
     "Сегодня нет дождя: мы можем пойти погулять.",
     "Какая погода на море?",
     "Сегодня светит солнце: пойдёмте на море!",
-    "EN: Elena loves the seaside: she goes there every summer.",
-    "EN: The museum is near my house: I often go there on Saturdays.",
-    "EN: We were in Trentino last year and we're going back there this year too.",
-    "EN: Do you (informal) know Ferrara? Yes, I was there in June.",
-    "EN: At the party Giulia opened Tom's present.",
-    "EN: At the hotel Emma opened the suitcase and took her swimsuit.",
-    "EN: At seven the bar has already opened.",
-    "EN: What did the teacher say?",
-    "EN: Pablo told Sara that the journey was long.",
-    "EN: Did you say thank you to the clerk? (informal)",
-    "EN: Ana lost her train ticket.",
-    "EN: On Sunday I lost my sunglasses on the beach.",
-    "EN: Luigi and Carla missed the eight o'clock train.",
-    "EN: Yesterday Emma wrote an e-mail to Lucy.",
-    "EN: Who wrote this letter?",
-    "EN: Giulia wrote her address on the form."
+    "Елена любит море: она ездит туда каждое лето.",
+    "Музей рядом с моим домом: я часто хожу туда по субботам.",
+    "В прошлом году мы были в Трентино и в этом году тоже туда возвращаемся.",
+    "Ты знаешь Феррару? (на «ты») Да, я была там в июне.",
+    "На вечеринке Джулия открыла подарок Тома.",
+    "В гостинице Эмма открыла чемодан и взяла купальник.",
+    "В семь часов бар уже открылся.",
+    "Что сказал учитель?",
+    "Пабло сказал Саре, что поездка была долгой.",
+    "Ты сказал спасибо служащему? (на «ты»)",
+    "Ана потеряла билет на поезд.",
+    "В воскресенье я потерял солнечные очки на пляже.",
+    "Луиджи и Карла опоздали на поезд в восемь часов.",
+    "Вчера Эмма написала письмо (e-mail) Люси.",
+    "Кто написал это письмо?",
+    "Джулия написала свой адрес в бланке."
    ],
    "roleplay": {
-    "scenario": "EN: You are back from a holiday and meet an Italian friend in the street. Say where you were, what the weather was like and what you did, and say whether you want to go back there."
+    "scenario": "Вы вернулись из отпуска и встретили на улице итальянского друга. Скажите, где вы были, какая была погода и что вы делали, и скажите, хотите ли вы вернуться туда."
    },
-   "culture": "EN: In August many Italian shops, cafés and offices close for two or three weeks, and a sign on the door says 'chiuso per ferie' (closed for the holidays). On the beaches, most of the sand belongs to bathing establishments: you pay by the day and rent a beach umbrella and two sunbeds.",
+   "culture": "В августе многие итальянские магазины, кафе и учреждения закрываются на две-три недели, а на двери висит табличка «chiuso per ferie» (закрыто на время отпуска). На пляжах бо́льшая часть песка принадлежит платным пляжным заведениям: вы платите за день и берёте напрокат пляжный зонт и два шезлонга.",
    "reading": {
-    "en": "EN: Hi everyone!\n\nI've been at Lake Garda with my family for ten days. The weather here is fine: the sun is out and it's hot, but in the evening it's a bit windy.\n\nI've swum every day, I've read three books and I've written lots of postcards. On Thursday we went to Sirmione by coach: it's a small old town on the lake, very beautiful. The historic centre was full of tourists, but it was a fun day.\n\nI'm coming back to Bologna on Saturday. See you on Monday at school!\n\nMarco",
+    "en": "Всем привет!\n\nЯ уже десять дней на озере Гарда с семьёй. Погода здесь хорошая: светит солнце, жарко, но вечером немного ветрено.\n\nКаждый день я плавал, прочитал три книги и написал много открыток. В четверг мы ездили в Сирмионе на автобусе: это маленький старинный городок на озере, очень красивый. Исторический центр был полон туристов, но день получился весёлым.\n\nВ субботу я возвращаюсь в Болонью. Увидимся в понедельник в школе!\n\nМарко",
     "questions": [
      {
-      "en": "EN: Who is Marco with at Lake Garda?"
+      "en": "С кем Марко на озере Гарда?"
      },
      {
-      "en": "EN: How long has Marco been at the lake?"
+      "en": "Сколько времени Марко уже на озере?"
      },
      {
-      "en": "EN: What is the weather like in the evening?"
+      "en": "Какая погода вечером?"
      },
      {
-      "en": "EN: How many books has Marco read?"
+      "en": "Сколько книг прочитал Марко?"
      },
      {
-      "en": "EN: When did Marco go to Sirmione?"
+      "en": "Когда Марко ездил в Сирмионе?"
      },
      {
-      "en": "EN: How did they get to Sirmione?"
+      "en": "Как они добрались до Сирмионе?"
      }
     ],
     "tf": [
-     "EN: Marco is at Lake Garda with his family.",
-     "EN: Marco has been at the lake for a week.",
-     "EN: At the lake it rains every day.",
-     "EN: In the evening it's a bit windy.",
-     "EN: Marco has read three books.",
-     "EN: Marco hasn't written any postcards.",
-     "EN: On Thursday Marco went to Sirmione by train.",
-     "EN: Sirmione is a big modern town."
+     "Марко на озере Гарда с семьёй.",
+     "Марко на озере уже неделю.",
+     "На озере каждый день идёт дождь.",
+     "Вечером немного ветрено.",
+     "Марко прочитал три книги.",
+     "Марко не написал ни одной открытки.",
+     "В четверг Марко ездил в Сирмионе на поезде.",
+     "Сирмионе — большой современный город."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: A word for the weather, or a thing you pack?",
+     "ask": "Слово о погоде или вещь, которую берут с собой в дорогу?",
      "bins": [
-      "EN: the weather",
-      "EN: things you pack"
+      "погода",
+      "вещи в дорогу"
      ]
     },
     {
-     "ask": "EN: The weather now, or the weather in the past?",
+     "ask": "Погода сейчас или погода в прошлом?",
      "bins": [
-      "EN: the weather now",
-      "EN: the weather in the past"
+      "погода сейчас",
+      "погода в прошлом"
      ]
     },
     {
-     "en": "EN: Dear Paola, I'm in Sicily with Luigi. The weather here is fine and it's always sunny. Yesterday we visited the city museum: it was very interesting. In the evening we ate fish and drank a good white wine. We'll come back here next year! See you soon, Carla"
+     "en": "Дорогая Паола, я на Сицилии с Луиджи. Погода здесь хорошая, всегда солнечно. Вчера мы ходили в городской музей: было очень интересно. Вечером мы ели рыбу и пили хорошее белое вино. На следующий год мы вернёмся сюда! До скорой встречи, Карла"
     },
     {
-     "en": "EN: I was born in Bologna."
+     "en": "Я родился в Болонье."
     },
     {
-     "en": "EN: Have you read the guidebook to Verona? (informal)"
+     "en": "Ты читал путеводитель по Вероне? (на «ты»)"
     },
     {
-     "en": "EN: The boy came to the party."
+     "en": "Мальчик пришёл на вечеринку."
     },
     {
-     "en": "EN: The rooms were small."
+     "en": "Комнаты были маленькими."
     },
     {
-     "en": "EN: Were you on holiday? (informal)"
+     "en": "Ты был в отпуске? (на «ты»)"
     },
     {
-     "en": "EN: The museums were closed."
+     "en": "Музеи были закрыты."
     }
    ],
    "pratica": {
-    "setting": "EN: At the lost property office of Bologna station, Pablo reports the rucksack he lost on the train.",
+    "setting": "В бюро находок на вокзале Болоньи Пабло сообщает о рюкзаке, который он потерял в поезде.",
     "lines": [
-     "EN: Good morning, I've lost a rucksack.",
-     "EN: On which train, and when?",
-     "EN: On the 17:40 train from Milan to Bologna, yesterday, Sunday 25 August.",
-     "EN: What is the rucksack like? And what was in it?",
-     "EN: It's small and blue. In it there were a book, a pair of sunglasses and a bottle of water.",
-     "EN: Your name and your telephone number, please?",
-     "EN: Pablo García. My number is 320 555 0164.",
-     "EN: Nothing has arrived yet. You must fill in this form, and when the rucksack arrives we'll call you.",
-     "EN: Thank you very much, goodbye."
+     "Добрый день, я потерял рюкзак.",
+     "В каком поезде и когда?",
+     "В поезде в 17:40 из Милана в Болонью, вчера, в воскресенье 25 августа.",
+     "Какой он, этот рюкзак? И что в нём было?",
+     "Он маленький и синий. В нём были книга, солнечные очки и бутылка воды.",
+     "Ваше имя и номер телефона, пожалуйста?",
+     "Пабло Гарсия. Мой номер — 320 555 0164.",
+     "Пока ничего не поступило. Вам нужно заполнить этот бланк, и когда рюкзак поступит, мы вам позвоним.",
+     "Большое спасибо, до свидания."
     ],
     "phrases": [
      [
-      "EN: Saying you have lost something",
-      "EN: I've lost my rucksack."
+      "Сказать, что вы что-то потеряли",
+      "Я потерял рюкзак."
      ],
      [
-      "EN: Saying where you left it",
-      "EN: I lost my rucksack on the train from Milan."
+      "Сказать, где вы это оставили",
+      "Я потерял рюкзак в поезде из Милана."
      ],
      [
-      "EN: Saying when",
-      "EN: I lost my rucksack yesterday evening."
+      "Сказать, когда",
+      "Я потерял рюкзак вчера вечером."
      ],
      [
-      "EN: Describing its size and colour",
-      "EN: It's a small blue rucksack."
+      "Описать размер и цвет",
+      "Это маленький синий рюкзак."
      ],
      [
-      "EN: Saying what was in it",
-      "EN: In it there were a book and my sunglasses."
+      "Сказать, что в нём было",
+      "В нём были книга и мои солнечные очки."
      ],
      [
-      "EN: Asking whether someone has found it",
-      "EN: Has anyone brought a blue rucksack here?"
+      "Спросить, не нашёл ли его кто-нибудь",
+      "Кто-нибудь приносил сюда синий рюкзак?"
      ],
      [
-      "EN: Asking when you can come back",
-      "EN: When can I come back here?"
+      "Спросить, когда можно прийти снова",
+      "Когда я могу прийти сюда снова?"
      ],
      [
-      "EN: Giving your number",
-      "EN: I'll give you my mobile number."
+      "Назвать свой номер",
+      "Я дам вам номер своего мобильного."
      ]
     ],
     "tf": [
-     "EN: Pablo has lost a rucksack.",
-     "EN: Pablo lost the rucksack on a bus.",
-     "EN: The 17:40 train goes from Milan to Bologna.",
-     "EN: Pablo lost the rucksack on Saturday.",
-     "EN: The rucksack is big and red.",
-     "EN: In the rucksack there was a bottle of water.",
-     "EN: The rucksack has already arrived at the office.",
-     "EN: Pablo must call the office when the rucksack arrives."
+     "Пабло потерял рюкзак.",
+     "Пабло потерял рюкзак в автобусе.",
+     "Поезд в 17:40 идёт из Милана в Болонью.",
+     "Пабло потерял рюкзак в субботу.",
+     "Рюкзак большой и красный.",
+     "В рюкзаке была бутылка воды.",
+     "Рюкзак уже поступил в бюро.",
+     "Когда рюкзак поступит, Пабло должен позвонить в бюро."
     ]
    },
    "realia": [
     {
-     "en": "EN: My name is Pablo García and I live at via Zamboni 22, 40126 Bologna. My telephone number is 320 555 0164. On Sunday 25 August I lost a small rucksack, blue in colour, on the 17:40 train from Milan to Bologna. In it there were a book, a pair of sunglasses and a bottle of water.",
+     "en": "Меня зовут Пабло Гарсия, я живу по адресу via Zamboni 22, 40126 Болонья. Мой номер телефона — 320 555 0164. В воскресенье 25 августа я потерял маленький рюкзак синего цвета в поезде в 17:40 из Милана в Болонью. В нём были книга, солнечные очки и бутылка воды.",
      "tf": [
-      "EN: Pablo lives in Bologna.",
-      "EN: Pablo lives at via Zamboni 12.",
-      "EN: Pablo's postcode is 40126.",
-      "EN: Pablo lost the rucksack on Saturday 25 August.",
-      "EN: The rucksack is small.",
-      "EN: The rucksack is black.",
-      "EN: Pablo lost the rucksack on the train from Bologna to Milan.",
-      "EN: In the rucksack there were two books."
+      "Пабло живёт в Болонье.",
+      "Пабло живёт по адресу via Zamboni 12.",
+      "Почтовый индекс Пабло — 40126.",
+      "Пабло потерял рюкзак в субботу 25 августа.",
+      "Рюкзак маленький.",
+      "Рюкзак чёрный.",
+      "Пабло потерял рюкзак в поезде из Болоньи в Милан.",
+      "В рюкзаке были две книги."
      ]
     },
     {
-     "en": "EN: The weather in the next few days\nCity | Tuesday | Wednesday | Thursday\nBologna | clear, 32° | cloudy, 30° | storm, 26°\nRimini | sun, 30° | clear, 31° | wind, 27°\nTrento | cloudy, 25° | storm, 21° | clear, 23°",
+     "en": "Погода на ближайшие дни\nГород | Вторник | Среда | Четверг\nБолонья | ясно, 32° | облачно, 30° | гроза, 26°\nРимини | солнце, 30° | ясно, 31° | ветер, 27°\nТренто | облачно, 25° | гроза, 21° | ясно, 23°",
      "tf": [
-      "EN: On Tuesday it's clear in Bologna.",
-      "EN: On Wednesday it's thirty-two degrees in Bologna.",
-      "EN: On Thursday there's a storm in Bologna.",
-      "EN: On Tuesday it's thirty degrees in Rimini.",
-      "EN: On Wednesday it's twenty-seven degrees in Rimini.",
-      "EN: On Tuesday it's clear in Trento.",
-      "EN: On Thursday it's cloudy in Trento.",
-      "EN: On Thursday it's thirty-two degrees in Bologna."
+      "Во вторник в Болонье ясно.",
+      "В среду в Болонье тридцать два градуса.",
+      "В четверг в Болонье гроза.",
+      "Во вторник в Римини тридцать градусов.",
+      "В среду в Римини двадцать семь градусов.",
+      "Во вторник в Тренто ясно.",
+      "В четверг в Тренто облачно.",
+      "В четверг в Болонье тридцать два градуса."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Good evening. Here is tomorrow's weather. In the north there are a lot of clouds and it's raining in the mountains. In the centre the sun is out and it's very hot. In the south the weather is fine, but it's windy. In Bologna the temperature goes from eighteen to twenty-four degrees.",
+     "en": "Добрый вечер. Вот прогноз погоды на завтра. На севере много облаков, в горах идёт дождь. В центре светит солнце и очень жарко. На юге хорошая погода, но дует ветер. В Болонье температура от восемнадцати до двадцати четырёх градусов.",
      "tf": [
-      "EN: Tomorrow in the north there are a lot of clouds.",
-      "EN: Tomorrow it's snowing in the mountains.",
-      "EN: In the centre it's cold.",
-      "EN: In the centre the sun is out.",
-      "EN: In the south it's windy.",
-      "EN: In the south the weather is bad.",
-      "EN: In Bologna the temperature goes from twenty to thirty degrees.",
-      "EN: In Bologna the temperature reaches twenty-four degrees."
+      "Завтра на севере много облаков.",
+      "Завтра в горах идёт снег.",
+      "В центре холодно.",
+      "В центре светит солнце.",
+      "На юге дует ветер.",
+      "На юге плохая погода.",
+      "В Болонье температура от двадцати до тридцати градусов.",
+      "В Болонье температура достигает двадцати четырёх градусов."
      ],
      "questions": [
       {
-       "en": "EN: What will the weather be like in the mountains tomorrow?"
+       "en": "Какая завтра будет погода в горах?"
       },
       {
-       "en": "EN: What is the weather like in the centre?"
+       "en": "Какая погода в центре?"
       },
       {
-       "en": "EN: Where is it windy?"
+       "en": "Где дует ветер?"
       }
      ]
     }
    ],
    "writing": {
-    "prompt": "EN: Write a postcard to a friend from your holiday: where you are, what the weather is like, two things you have done and what the place is like."
+    "prompt": "Напишите другу открытку из отпуска: где вы находитесь, какая погода, две вещи, которые вы сделали, и какое это место."
    },
    "writing2": {
-    "prompt": "EN: Fill in the lost property form for something you have lost: describe it and say where and when you lost it."
+    "prompt": "Заполните бланк бюро находок для вещи, которую вы потеряли: опишите её и скажите, где и когда вы её потеряли."
    },
    "speaking": {
-    "prompt": "EN: Tell someone about a trip you have made.",
+    "prompt": "Расскажите кому-нибудь о поездке, которую вы совершили.",
     "points": [
-     "EN: where you went and who with",
-     "EN: how long you stayed",
-     "EN: what you did",
-     "EN: what the weather and the place were like"
+     "куда вы ездили и с кем",
+     "сколько времени вы там пробыли",
+     "что вы делали",
+     "какими были погода и место"
     ]
    }
   },
   "a1-20": {
-   "subtitle": "EN: Feeling ill and getting advice",
+   "subtitle": "Плохое самочувствие и советы",
    "goals": [
-    "EN: Name the parts of the body",
-    "EN: Say what hurts and how you feel",
-    "EN: Ask for a remedy at the pharmacy",
-    "EN: Give and follow advice and instructions",
-    "EN: Cancel an appointment or say you are not coming"
+    "Называть части тела",
+    "Говорить, что болит и как вы себя чувствуете",
+    "Просить лекарство в аптеке",
+    "Давать советы и инструкции и следовать им",
+    "Отменять приём или сообщать, что вы не придёте"
    ],
    "vocab": [
     [
@@ -13751,7 +13751,7 @@ ITALIANO.addLanguage({
     ],
     [
      "спина",
-     "EN: After the gym my back hurts."
+     "После спортзала у меня болит спина."
     ],
     [
      "рука (от плеча до кисти; множественное число: le braccia)",
@@ -13762,44 +13762,44 @@ ITALIANO.addLanguage({
      "После пробежки у меня болят ноги."
     ],
     [
-     "EN: hand",
-     "EN: Wash your hands before eating."
+     "рука (кисть)",
+     "Мой руки перед едой."
     ],
     [
-     "EN: finger",
-     "EN: This finger hurts."
+     "палец",
+     "У меня болит этот палец."
     ],
     [
-     "EN: ear",
-     "EN: The cat has one white ear and one black one."
+     "ухо",
+     "У кота одно ухо белое, а другое чёрное."
     ],
     [
-     "EN: knee",
-     "EN: Roberto isn't playing football on Saturday: his knee hurts."
+     "колено",
+     "Роберто не играет в футбол в субботу: у него болит колено."
     ],
     [
-     "EN: eye",
-     "EN: Chiara has blue eyes."
+     "глаз",
+     "У Кьяры голубые глаза."
     ],
     [
-     "EN: nose",
-     "EN: My nose is red because of my cold."
+     "нос",
+     "У меня красный нос из-за насморка."
     ],
     [
-     "EN: foot",
-     "EN: These shoes are tight: my feet hurt."
+     "нога (ступня)",
+     "Эти туфли тесные: у меня болят ноги."
     ],
     [
-     "EN: tooth",
-     "EN: I have toothache: I have to go to the dentist's."
+     "зуб",
+     "У меня болят зубы: мне нужно идти к стоматологу."
     ],
     [
-     "EN: neck",
-     "EN: I slept badly and my neck hurts."
+     "шея",
+     "Я плохо спал, и у меня болит шея."
     ],
     [
-     "EN: tummy, belly",
-     "EN: I ate too much: now my tummy hurts."
+     "живот",
+     "Я слишком много съел: теперь у меня болит живот."
     ],
     [
      "жар / температура",
@@ -13826,24 +13826,24 @@ ITALIANO.addLanguage({
      "Как ты себя чувствуешь сегодня?"
     ],
     [
-     "EN: flu",
-     "EN: Silvia has flu and is staying in bed."
+     "грипп",
+     "У Сильвии грипп, и она лежит в постели."
     ],
     [
      "дышать",
-     "EN: With this cold I don't breathe well."
+     "С этим насморком я плохо дышу."
     ],
     [
-     "EN: pain",
-     "EN: I have a bad pain in my back."
+     "боль",
+     "У меня сильная боль в спине."
     ],
     [
-     "EN: sore throat",
-     "EN: For a sore throat, drink a hot tea."
+     "боль в горле",
+     "При боли в горле пей горячий чай."
     ],
     [
-     "EN: nausea",
-     "EN: I'm not eating anything: I feel sick."
+     "тошнота",
+     "Я ничего не ем: меня тошнит."
     ],
     [
      "лекарство",
@@ -13863,521 +13863,521 @@ ITALIANO.addLanguage({
     ],
     [
      "выздоравливать, поправляться",
-     "EN: My grandmother got better in a week."
+     "Моя бабушка выздоровела за неделю."
     ],
     [
-     "EN: to advise, recommend",
-     "EN: The doctor advises me to sleep a lot."
+     "советовать, рекомендовать",
+     "Врач советует мне много спать."
     ],
     [
-     "EN: doctor",
-     "EN: Tomorrow I'm going to the doctor's at nine."
+     "врач",
+     "Завтра в девять я иду к врачу."
     ],
     [
-     "EN: pharmacist",
-     "EN: The pharmacist gave me a syrup."
+     "фармацевт",
+     "Фармацевт дал мне сироп."
     ],
     [
-     "EN: to rest",
-     "EN: After work I rest for an hour on the sofa."
+     "отдыхать",
+     "После работы я час отдыхаю на диване."
     ],
     [
-     "EN: strong",
-     "EN: This coffee is too strong for me."
+     "сильный / крепкий",
+     "Этот кофе слишком крепкий для меня."
     ],
     [
-     "EN: emergency",
-     "EN: This is an emergency: where is the hospital?"
+     "чрезвычайная ситуация",
+     "Это экстренный случай: где больница?"
     ],
     [
-     "EN: drops",
-     "EN: Take twenty drops before you go to sleep."
+     "капли",
+     "Принимай двадцать капель перед сном."
     ],
     [
-     "EN: antibiotic",
-     "EN: You don't need an antibiotic for a cold."
+     "антибиотик",
+     "От простуды антибиотик не нужен."
     ],
     [
-     "EN: to be right",
-     "EN: Paola is right: the museum is closed."
+     "быть правым",
+     "Паола права: музей закрыт."
     ],
     [
      "быть неправым, ошибаться",
-     "EN: Sorry, you're right and I'm wrong."
+     "Извини, ты прав(а), а я неправ(а)."
     ],
     [
-     "EN: to be in a hurry",
-     "EN: I can't talk now: I'm in a hurry."
+     "спешить / торопиться",
+     "Сейчас я не могу говорить: я спешу."
     ],
     [
-     "EN: to be sleepy",
-     "EN: After lunch I'm always sleepy."
+     "хотеть спать",
+     "После обеда мне всегда хочется спать."
     ],
     [
-     "EN: to need",
-     "EN: I need some medicine for my cough."
+     "нуждаться в",
+     "Мне нужно лекарство от кашля."
     ],
     [
-     "EN: to be afraid",
-     "EN: My cat is afraid of dogs."
+     "бояться",
+     "Мой кот боится собак."
     ],
     [
      "хотеть, иметь желание (что-то сделать)",
-     "EN: This evening I don't feel like going out."
+     "Сегодня вечером мне не хочется выходить."
     ]
    ],
    "fields": [
-    "EN: body",
-    "EN: ailments",
-    "EN: remedies and pharmacy",
-    "EN: expressions with avere"
+    "тело",
+    "недомогания",
+    "лекарства и аптека",
+    "выражения с avere"
    ],
    "grammar": [
     {
-     "h": "EN: Ho mal di ..., mi fa male; expressions with avere",
-     "body": "EN: To say that something aches, use **ho mal di** + the part of the body, with no article: **ho mal di testa**, **ho mal di gola**, **ho mal di denti**.\n\nOr use **fare male**, built like **mi piace**: the part of the body is the subject, and the verb agrees with it. Say **mi fa male** + a singular and **mi fanno male** + a plural. Use the article and no possessive: **mi fa male la schiena** (my back hurts), **ti fanno male i piedi?** (do your feet hurt?).\n\nItalian says many states with **avere** where English uses 'to be': **ho fame**, **ho freddo**, **ho sonno**, **ho fretta**, **hai ragione**. **Avere bisogno di** and **avere voglia di** take a noun or an infinitive: **ho bisogno di riposare**.\n\nTo say how you feel in general, use **mi sento bene** or **mi sento male**.",
+     "h": "Ho mal di ..., mi fa male; выражения с avere",
+     "body": "Чтобы сказать, что что-то болит, используйте **ho mal di** + часть тела без артикля: **ho mal di testa**, **ho mal di gola**, **ho mal di denti**.\n\nМожно также использовать **fare male**, построенный как **mi piace**: часть тела здесь подлежащее, и глагол согласуется с ней. Говорите **mi fa male** + существительное в единственном числе и **mi fanno male** + существительное во множественном. Нужен артикль, а притяжательного слова нет: **mi fa male la schiena** (у меня болит спина), **ti fanno male i piedi?** (у тебя болят ноги?).\n\nМногие состояния итальянский выражает через **avere**, там, где по-русски говорят иначе: **ho fame**, **ho freddo**, **ho sonno**, **ho fretta**, **hai ragione**. После **avere bisogno di** и **avere voglia di** идёт существительное или инфинитив: **ho bisogno di riposare**.\n\nЧтобы сказать о самочувствии в целом, используйте **mi sento bene** или **mi sento male**.",
      "table": [
       [
-       "EN: ho mal di (+ part)",
-       "EN: I have a ...ache",
+       "ho mal di (+ часть тела)",
+       "у меня болит ...",
        "Ho mal di testa."
       ],
       [
-       "EN: mi fa male (+ singular)",
-       "EN: my ... hurts",
+       "mi fa male (+ ед. ч.)",
+       "у меня болит ...",
        "Mi fa male la gola."
       ],
       [
-       "EN: mi fanno male (+ plural)",
-       "EN: my ... hurt",
+       "mi fanno male (+ мн. ч.)",
+       "у меня болят ...",
        "Mi fanno male le gambe."
       ],
       [
        "avere fame, avere sete",
-       "EN: to be hungry, thirsty",
+       "хотеть есть, хотеть пить",
        "Ho sete."
       ],
       [
        "avere caldo, avere freddo",
-       "EN: to be hot, cold",
+       "кому-то жарко, холодно",
        "Hai freddo?"
       ],
       [
        "avere sonno",
-       "EN: to be sleepy",
+       "хотеть спать",
        "Ho sonno."
       ],
       [
        "avere paura",
-       "EN: to be afraid",
+       "бояться",
        "Ha paura del medico."
       ],
       [
        "avere fretta",
-       "EN: to be in a hurry",
+       "спешить / торопиться",
        "Abbiamo fretta."
       ],
       [
        "avere ragione, avere torto",
-       "EN: to be right, to be wrong",
+       "быть правым, быть неправым",
        "Hai ragione."
       ],
       [
        "avere bisogno di, avere voglia di",
-       "EN: to need, to feel like",
+       "нуждаться в, хотеть / иметь желание",
        "Ho bisogno di dormire."
       ]
      ],
      "examples": [
-      "EN: Paola has toothache.",
-      "EN: Does your foot hurt?",
-      "EN: Carla's ears hurt.",
-      "EN: I need to drink a little water."
+      "У Паолы болят зубы.",
+      "У тебя болит нога?",
+      "У Карлы болят уши.",
+      "Мне нужно выпить немного воды."
      ]
     },
     {
-     "h": "EN: Body plurals: le mani, le braccia, le dita, le orecchie, le ginocchia",
-     "body": "EN: **La mano** is feminine although it ends in **-o**: **la mano**, **le mani**.\n\n**Il braccio**, **il dito** and **il ginocchio** are masculine in the singular, but their plurals are feminine and end in **-a**: **le braccia**, **le dita**, **le ginocchia**. You saw the same thing with **l'uovo**, **le uova** (Unit 16). An adjective with these plurals is feminine plural too: **le dita lunghe**.\n\n**L'orecchio** gives **le orecchie**: feminine, ending in **-e**.\n\nMost other parts of the body are regular: **l'occhio**, **gli occhi**; **il piede**, **i piedi**; **la gamba**, **le gambe**.",
+     "h": "Множественное число частей тела: le mani, le braccia, le dita, le orecchie, le ginocchia",
+     "body": "**La mano** женского рода, хотя оканчивается на **-o**: **la mano**, **le mani**.\n\n**Il braccio**, **il dito** и **il ginocchio** мужского рода в единственном числе, но их множественное число женского рода и оканчивается на **-a**: **le braccia**, **le dita**, **le ginocchia**. То же самое было с **l'uovo**, **le uova** (урок 16). Прилагательное при таких формах множественного числа тоже женского рода и множественного числа: **le dita lunghe**.\n\n**L'orecchio** даёт **le orecchie**: женский род, окончание **-e**.\n\nБольшинство других частей тела образуют множественное число по правилам: **l'occhio**, **gli occhi**; **il piede**, **i piedi**; **la gamba**, **le gambe**.",
      "table": [
       [
        "la mano",
        "le mani",
-       "EN: hand / hands"
+       "рука (кисть) / руки"
       ],
       [
        "il braccio",
        "le braccia",
-       "EN: arm / arms"
+       "рука (от плеча) / руки"
       ],
       [
        "il dito",
        "le dita",
-       "EN: finger / fingers"
+       "палец / пальцы"
       ],
       [
        "l'orecchio",
        "le orecchie",
-       "EN: ear / ears"
+       "ухо / уши"
       ],
       [
        "il ginocchio",
        "le ginocchia",
-       "EN: knee / knees"
+       "колено / колени"
       ]
      ],
      "examples": [
-      "EN: My hands are cold.",
-      "EN: After football my knees hurt.",
-      "EN: This evening my arms are very tired."
+      "У меня холодные руки.",
+      "После футбола у меня болят колени.",
+      "Сегодня вечером у меня очень устали руки."
      ]
     },
     {
-     "h": "EN: Cominciare a, continuare a, finire di, cercare di; dal medico; da ieri",
-     "body": "EN: Some verbs join a following infinitive with **a**: **cominciare a**, **continuare a**. Others use **di**: **finire di**, **cercare di**. The modal verbs **dovere**, **potere** and **volere** take nothing: **devo dormire**, **posso uscire**.\n\n**Da** + a person means at or to that person's place. With a name there is no article: **vado da Giulia**. With a common noun, **da** joins the article: **dal medico**, **dalla farmacista**, **dalla nonna**.\n\n**Da** + a time, with the present, says since when something has been going on, as in Unit 16: **ho la tosse da ieri**, **sto male da due giorni**. English uses 'have been' or 'have had' here.",
+     "h": "Cominciare a, continuare a, finire di, cercare di; dal medico; da ieri",
+     "body": "Одни глаголы присоединяют следующий инфинитив с помощью **a**: **cominciare a**, **continuare a**. Другие используют **di**: **finire di**, **cercare di**. Модальные глаголы **dovere**, **potere** и **volere** не требуют ничего: **devo dormire**, **posso uscire**.\n\n**Da** + человек значит «у этого человека» или «к этому человеку». С именем артикля нет: **vado da Giulia**. С нарицательным существительным **da** сливается с артиклем: **dal medico**, **dalla farmacista**, **dalla nonna**.\n\n**Da** + время при настоящем времени говорит о том, с какого момента что-то продолжается, как в уроке 16: **ho la tosse da ieri**, **sto male da due giorni**. По-русски здесь тоже ставится настоящее время: «у меня кашель со вчерашнего дня», «мне плохо уже два дня».",
      "table": [
       [
        "cominciare a + infinitive",
-       "EN: to start doing",
+       "начинать делать",
        "Comincio a lavorare alle sette."
       ],
       [
        "continuare a + infinitive",
-       "EN: to go on doing",
+       "продолжать делать",
        "Continua a prendere lo sciroppo."
       ],
       [
        "finire di + infinitive",
-       "EN: to finish doing",
+       "заканчивать делать",
        "Finisco di lavorare alle sei."
       ],
       [
        "cercare di + infinitive",
-       "EN: to try to",
+       "пытаться, стараться",
        "Cerca di dormire."
       ],
       [
        "da + person",
-       "EN: at, to someone's place",
+       "у кого-то, к кому-то",
        "Vado dal medico."
       ],
       [
        "da + time",
-       "EN: since, for",
+       "с (какого времени), в течение",
        "Ho la febbre da ieri."
       ]
      ],
      "examples": [
-      "EN: I'm starting to get hungry.",
-      "EN: Keep drinking lots of water!",
-      "EN: Tomorrow I'm going to the pharmacist's.",
-      "EN: Elena has had flu for three days."
+      "Мне начинает хотеться есть.",
+      "Продолжай пить много воды!",
+      "Завтра я иду к фармацевту.",
+      "Елена болеет гриппом уже три дня."
      ]
     }
    ],
    "phrases": [
-    "EN: I don't feel very well today.",
-    "EN: I've had a stomach ache since yesterday evening.",
-    "EN: My legs and feet hurt.",
-    "EN: I'm starting to get a headache.",
-    "EN: I'm cold and I'm sleepy.",
-    "EN: Stay in bed and drink a lot.",
-    "EN: Don't go to school tomorrow.",
-    "EN: Try to sleep a little.",
-    "EN: I'm going to the doctor's this morning.",
-    "EN: Can I have an appointment for tomorrow?",
-    "EN: I'm sorry, I can't come tomorrow.",
-    "EN: I'm not coming to class today.",
-    "EN: What do you recommend for a cold?",
-    "EN: You're right, I must rest.",
-    "EN: I need a throat tablet.",
-    "EN: I'm not hungry, but I'm thirsty.",
-    "EN: Rest and get well soon!",
-    "EN: Can you go to the pharmacy for me?",
-    "EN: I've had a temperature for two days.",
-    "EN: When are you going back to work?",
-    "EN: My nose is blocked.",
-    "EN: I have a sore throat and I can't talk."
+    "Сегодня я чувствую себя не очень хорошо.",
+    "У меня болит живот со вчерашнего вечера.",
+    "У меня болят ноги и ступни.",
+    "У меня начинает болеть голова.",
+    "Мне холодно, и я хочу спать.",
+    "Оставайся в постели и пей много.",
+    "Не ходи завтра в школу.",
+    "Постарайся немного поспать.",
+    "Сегодня утром я иду к врачу.",
+    "Можно записаться на приём на завтра?",
+    "Мне жаль, завтра я не могу прийти.",
+    "Сегодня я не приду на занятие.",
+    "Что вы мне посоветуете от простуды?",
+    "Ты прав(а), мне нужно отдохнуть.",
+    "Мне нужна таблетка для горла.",
+    "Мне не хочется есть, но хочется пить.",
+    "Отдыхай и скорее выздоравливай!",
+    "Можешь сходить в аптеку вместо меня?",
+    "У меня температура уже два дня.",
+    "Когда ты возвращаешься на работу?",
+    "У меня заложен нос.",
+    "У меня болит горло, и я не могу говорить."
    ],
    "dialogue": {
-    "setting": "EN: Sara phones Tom, who was not at the Bar Roma today.",
+    "setting": "Сара звонит Тому, которого сегодня не было в Bar Roma.",
     "lines": [
-     "EN: Hi Tom! You didn't come to the Bar Roma today. How do you feel?",
-     "EN: Not well, Sara. I have a cold and a sore throat.",
-     "EN: Since when?",
-     "EN: Since Sunday. And today my head hurts too.",
-     "EN: And do you have a temperature too?",
-     "EN: A little: thirty-seven point eight. And my eyes hurt.",
-     "EN: Stay at home today and tomorrow, and drink a lot of water.",
-     "EN: But tomorrow I have to go to work.",
-     "EN: No, don't go to work! Sleep and try to rest.",
-     "EN: You're right. I'm very tired.",
-     "EN: If the fever goes on, go to the doctor's. And get well soon!",
-     "EN: All right. Thanks, Sara, you're very kind."
+     "Привет, Том! Сегодня ты не пришёл в Bar Roma. Как ты себя чувствуешь?",
+     "Плохо, Сара. У меня простуда и болит горло.",
+     "С каких пор?",
+     "С воскресенья. А сегодня у меня ещё и голова болит.",
+     "А у тебя ещё и температура?",
+     "Небольшая: тридцать семь и восемь. И глаза болят.",
+     "Оставайся сегодня и завтра дома и пей много воды.",
+     "Но завтра мне нужно идти на работу.",
+     "Нет, не ходи на работу! Спи и постарайся отдохнуть.",
+     "Ты права. Я очень устал.",
+     "Если температура не спадёт, сходи к врачу. И скорее выздоравливай!",
+     "Хорошо. Спасибо, Сара, ты очень добра."
     ],
     "questions": [
      {
-      "en": "EN: Why does Sara phone Tom?"
+      "en": "Почему Сара звонит Тому?"
      },
      {
-      "en": "EN: What's wrong with Tom?"
+      "en": "Что с Томом?"
      },
      {
-      "en": "EN: Since when has Tom been ill?"
+      "en": "С каких пор Том болеет?"
      },
      {
-      "en": "EN: What hurts Tom today?"
+      "en": "Что болит у Тома сегодня?"
      },
      {
-      "en": "EN: How high is Tom's temperature?"
+      "en": "Какая у Тома температура?"
      },
      {
-      "en": "EN: What does Sara advise Tom?"
+      "en": "Что Сара советует Тому?"
      }
     ]
    },
    "drills": [
-    "EN: My stomach hurts.",
-    "EN: After the gym my legs hurt.",
-    "EN: I've had a sore throat since yesterday.",
-    "EN: I'm hungry: I'd like a sandwich.",
-    "EN: It's hot and I'm thirsty: I'd like a glass of water.",
-    "EN: Are you (informal) cold? I'll close the window.",
-    "EN: It's eleven in the evening and the children are sleepy: they're going to bed.",
-    "EN: Chiara is afraid of the dentist.",
-    "EN: Sorry, I can't talk: I'm in a hurry, the train leaves at eight.",
-    "EN: Yes, you're right: Rome is the capital of Italy.",
-    "EN: I'm very tired: I need to sleep.",
-    "EN: It's cold and I don't feel like going out.",
-    "EN: Before lunch the children wash their hands.",
-    "EN: Carla has small hands.",
-    "EN: Raise your arms, please. (informal)",
-    "EN: The musician has long fingers.",
-    "EN: My dog has long ears.",
-    "EN: When it rains, Grandpa's knees hurt.",
-    "EN: After swimming my arms are tired.",
-    "EN: My sister has very long fingers.",
-    "EN: My hand hurts.",
-    "EN: My brother has brown eyes.",
-    "EN: Tomorrow I start working in a new office.",
-    "EN: It keeps raining.",
-    "EN: Silvia is starting to study Italian.",
-    "EN: I keep taking the throat tablets.",
-    "EN: At six Franco finishes work and goes home.",
-    "EN: I try to eat little in the evening.",
-    "EN: We've finished eating: can we have the bill?",
-    "EN: Try to arrive early tomorrow! (plural)",
-    "EN: If the cough goes on, Elena goes to the doctor's.",
-    "EN: This evening we're having dinner at Giulia's.",
-    "EN: On Sunday we're going to our grandparents'.",
-    "EN: Tomorrow Paola is going to the pharmacist's for a syrup.",
-    "EN: I've had back pain since Saturday.",
-    "EN: Silvia has had a cough for a week.",
-    "EN: I've lived in this neighbourhood for two years.",
-    "EN: I haven't eaten anything since yesterday evening: I feel sick.",
-    "EN: After gymnastics my knees hurt.",
-    "EN: My daughter has small ears.",
-    "EN: After tennis my arms hurt.",
-    "EN: My fingers are cold."
+    "У меня болит живот.",
+    "После спортзала у меня болят ноги.",
+    "У меня болит горло со вчерашнего дня.",
+    "Я хочу есть: мне бы бутерброд.",
+    "Жарко, и я хочу пить: мне бы стакан воды.",
+    "Тебе холодно? Я закрою окно.",
+    "Одиннадцать вечера, и детям хочется спать: они идут в постель.",
+    "Кьяра боится зубного врача.",
+    "Извини, я не могу говорить: я спешу, поезд отправляется в восемь.",
+    "Да, ты прав: Рим — столица Италии.",
+    "Я очень устал: мне нужно поспать.",
+    "Холодно, и мне не хочется выходить.",
+    "Перед обедом дети моют руки.",
+    "У Карлы маленькие руки.",
+    "Подними руки, пожалуйста. (на «ты»)",
+    "У музыканта длинные пальцы.",
+    "У моей собаки длинные уши.",
+    "Когда идёт дождь, у дедушки болят колени.",
+    "После плавания у меня усталые руки.",
+    "У моей сестры очень длинные пальцы.",
+    "У меня болит рука.",
+    "У моего брата карие глаза.",
+    "Завтра я начинаю работать в новом офисе.",
+    "Дождь всё идёт.",
+    "Сильвия начинает изучать итальянский.",
+    "Я продолжаю принимать таблетки для горла.",
+    "В шесть Франко заканчивает работать и возвращается домой.",
+    "Я стараюсь мало есть вечером.",
+    "Мы закончили есть: можно счёт?",
+    "Постарайтесь прийти завтра пораньше! (мн. ч.)",
+    "Если кашель не проходит, Елена идёт к врачу.",
+    "Сегодня вечером мы ужинаем у Джулии.",
+    "В воскресенье мы идём к бабушке и дедушке.",
+    "Завтра Паола идёт к фармацевту за сиропом.",
+    "У меня болит спина с субботы.",
+    "У Сильвии кашель уже неделю.",
+    "Я живу в этом районе два года.",
+    "Я ничего не ем со вчерашнего вечера: меня тошнит.",
+    "После гимнастики у меня болят колени.",
+    "У моей дочери маленькие уши.",
+    "После тенниса у меня болят руки.",
+    "У меня холодные пальцы."
    ],
    "roleplay": {
-    "scenario": "EN: Your Italian friend looks ill. Ask how they feel and what hurts, give four pieces of advice with the imperative, and offer to go to the pharmacy for them."
+    "scenario": "Ваш итальянский друг выглядит больным. Спросите, как он себя чувствует и что у него болит, дайте четыре совета в повелительном наклонении и предложите сходить за него в аптеку."
    },
-   "culture": "EN: Everyone who lives in Italy chooses a family doctor, il medico di base, and the visits are free. At night and at weekends a duty doctor, la guardia medica, answers instead. In an emergency, call 112: it is the single emergency number.",
+   "culture": "Каждый, кто живёт в Италии, выбирает семейного врача, il medico di base, и приёмы бесплатны. Ночью и в выходные вместо него отвечает дежурный врач, la guardia medica. В экстренном случае звоните 112: это единый номер экстренных служб.",
    "reading": {
-    "en": "EN: Dear Professor,\n\ntoday and tomorrow I'm not coming to class because I'm ill. I've had a cold since Sunday: I have a cough, a sore throat and a slight temperature, and I'm very tired.\n\nYesterday I went to the pharmacy. The pharmacist gave me a syrup and some throat tablets. I have to stay at home and drink a lot of water.\n\nI've already done the homework for today. What is the homework for Thursday?\n\nThank you, and see you soon,\nTom Harris",
+    "en": "Уважаемый профессор!\n\nСегодня и завтра я не приду на занятие, потому что болею. Я простужен с воскресенья: я кашляю, у меня болит горло, небольшая температура, и я очень устал.\n\nВчера я ходил в аптеку. Фармацевт дал мне сироп и таблетки для горла. Мне нужно оставаться дома и пить много воды.\n\nДомашнее задание на сегодня я уже сделал. Что задано на четверг?\n\nСпасибо и до скорой встречи,\nТом Харрис",
     "questions": [
      {
-      "en": "EN: Who is Tom writing to?"
+      "en": "Кому пишет Том?"
      },
      {
-      "en": "EN: When isn't Tom going to class?"
+      "en": "Когда Том не придёт на занятие?"
      },
      {
-      "en": "EN: Since when has Tom had a cold?"
+      "en": "С каких пор Том простужен?"
      },
      {
-      "en": "EN: Does Tom have a temperature?"
+      "en": "У Тома есть температура?"
      },
      {
-      "en": "EN: Where did Tom go yesterday?"
+      "en": "Куда Том ходил вчера?"
      },
      {
-      "en": "EN: What did the pharmacist give Tom?"
+      "en": "Что дал Тому фармацевт?"
      }
     ],
     "tf": [
-     "EN: Tom isn't going to class today and tomorrow.",
-     "EN: Tom has had a cold since Monday.",
-     "EN: Tom has a sore throat.",
-     "EN: Tom doesn't have a temperature.",
-     "EN: Tom is very tired.",
-     "EN: Tom has to stay at home.",
-     "EN: The pharmacist gave Tom a syrup.",
-     "EN: Tom hasn't done the homework for today."
+     "Том не идёт на занятие сегодня и завтра.",
+     "Том простужен с понедельника.",
+     "У Тома болит горло.",
+     "У Тома нет температуры.",
+     "Том очень устал.",
+     "Тому нужно оставаться дома.",
+     "Фармацевт дал Тому сироп.",
+     "Том не сделал домашнее задание на сегодня."
     ]
    },
    "tasks": [
     {},
     {},
     {
-     "ask": "EN: Who says it: the customer or the pharmacist?",
+     "ask": "Кто это говорит: покупатель или фармацевт?",
      "bins": [
-      "EN: the customer",
-      "EN: the pharmacist"
+      "покупатель",
+      "фармацевт"
      ]
     },
     {
-     "ask": "EN: Singular or plural?",
+     "ask": "Единственное или множественное число?",
      "bins": [
-      "EN: singular",
-      "EN: plural"
+      "единственное число",
+      "множественное число"
      ]
     },
     {
-     "en": "EN: Today Elena isn't going to work because she's ill. She's had a temperature since yesterday evening and her head and throat hurt. This morning she went to the doctor's. The doctor told her that she must stay in bed and must drink a lot. Elena also needs to sleep."
+     "en": "Сегодня Елена не идёт на работу, потому что она больна. У неё температура со вчерашнего вечера, у неё болят голова и горло. Сегодня утром она ходила к врачу. Врач сказал ей, что она должна оставаться в постели и много пить. Елене также нужно спать."
     },
     {
-     "en": "EN: How do you feel? (formal)"
+     "en": "Как вы себя чувствуете? (на «вы»)"
     },
     {
-     "en": "EN: Do you need some medicine? (formal)"
+     "en": "Вам нужно лекарство? (на «вы»)"
     },
     {
-     "en": "EN: Do you have a temperature? (informal)"
+     "en": "У тебя температура? (на «ты»)"
     },
     {
-     "en": "EN: Are you (plural) cold?"
+     "en": "Вам (мн. ч.) холодно?"
     },
     {
-     "en": "EN: My arms hurt."
+     "en": "У меня болят руки."
     },
     {
-     "en": "EN: I'm not hungry."
+     "en": "Я не хочу есть."
     }
    ],
    "pratica": {
-    "setting": "EN: At the pharmacy in piazza della Pace, near his new flat, Tom asks for something for his cold.",
+    "setting": "В аптеке на piazza della Pace, рядом со своей новой квартирой, Том просит что-нибудь от простуды.",
     "lines": [
-     "EN: Good morning, how can I help?",
-     "EN: Good morning. I have a cough and my throat hurts.",
-     "EN: Since when? Do you have a temperature too?",
-     "EN: Since Sunday. Yes, I have a temperature of thirty-seven point eight.",
-     "EN: I recommend this syrup and these throat tablets. You must take one spoonful of syrup three times a day, after meals.",
-     "EN: And the tablets, how many a day?",
-     "EN: Six at most. And you mustn't go to work: if the fever goes on, you must go to the doctor's.",
-     "EN: All right. How much is it all? I'll pay by card.",
-     "EN: That's fourteen euros thirty. Here's the receipt. Get well soon!",
-     "EN: Thank you, goodbye!"
+     "Доброе утро, чем могу помочь?",
+     "Доброе утро. У меня кашель и болит горло.",
+     "С каких пор? И температура тоже есть?",
+     "С воскресенья. Да, у меня температура тридцать семь и восемь.",
+     "Советую этот сироп и эти таблетки для горла. Сироп нужно принимать по одной ложке три раза в день, после еды.",
+     "А таблетки, сколько в день?",
+     "Не больше шести. И вам нельзя ходить на работу: если жар не пройдёт, нужно идти к врачу.",
+     "Хорошо. Сколько всего? Я заплачу картой.",
+     "Четырнадцать евро тридцать. Вот чек. Выздоравливайте!",
+     "Спасибо, до свидания!"
     ],
     "phrases": [
      [
-      "EN: Saying what hurts",
-      "EN: My ears hurt."
+      "Сказать, что болит",
+      "У меня болят уши."
      ],
      [
-      "EN: Saying you have a temperature or a cough",
-      "EN: I have a temperature and a cough."
+      "Сказать, что у вас температура или кашель",
+      "У меня температура и кашель."
      ],
      [
-      "EN: Asking for something for an ailment",
-      "EN: Do you have something for a sore throat?"
+      "Попросить что-нибудь от недомогания",
+      "У вас есть что-нибудь от боли в горле?"
      ],
      [
-      "EN: Asking how many times a day",
-      "EN: How many times a day, at most?"
+      "Спросить, сколько раз в день",
+      "Сколько раз в день, самое большее?"
      ],
      [
-      "EN: Asking before or after meals",
-      "EN: Do I take it before or after meals?"
+      "Спросить, до еды или после еды",
+      "Принимать до еды или после еды?"
      ],
      [
-      "EN: Asking whether you need a prescription",
-      "EN: Is a prescription needed?"
+      "Спросить, нужен ли рецепт",
+      "Нужен рецепт?"
      ],
      [
-      "EN: Saying since when",
-      "EN: I've been ill for three days."
+      "Сказать, с каких пор",
+      "Я болею уже три дня."
      ],
      [
-      "EN: Asking whether to see a doctor",
-      "EN: Do I have to go to the doctor's?"
+      "Спросить, нужно ли идти к врачу",
+      "Мне нужно идти к врачу?"
      ]
     ],
     "tf": [
-     "EN: Tom has a cough.",
-     "EN: Tom has been ill since Saturday.",
-     "EN: Tom has a temperature.",
-     "EN: Tom must take the syrup before meals.",
-     "EN: The pharmacist recommends a syrup and some tablets.",
-     "EN: Tom can take ten tablets a day at most.",
-     "EN: Tom must take the syrup three times a day.",
-     "EN: The pharmacist says Tom can go to work."
+     "У Тома кашель.",
+     "Том болеет с субботы.",
+     "У Тома температура.",
+     "Том должен принимать сироп до еды.",
+     "Фармацевт советует сироп и таблетки.",
+     "Том может принимать самое большее десять таблеток в день.",
+     "Том должен принимать сироп три раза в день.",
+     "Фармацевт говорит, что Том может идти на работу."
     ]
    },
    "realia": [
     {
-     "en": "EN: Cough syrup\nFor coughs and colds.\nOne spoonful three times a day.\nTake after breakfast, lunch and dinner.\nTake for five days.\nDo not give to children under six.\nIf the cough goes on, go to the doctor.",
+     "en": "Сироп от кашля\nОт кашля и простуды.\nПо одной ложке три раза в день.\nПринимать после завтрака, обеда и ужина.\nПринимать пять дней.\nНе давать детям до шести лет.\nЕсли кашель не проходит, обратитесь к врачу.",
      "tf": [
-      "EN: The syrup is for coughs and colds.",
-      "EN: You must take the syrup twice a day.",
-      "EN: You must take one spoonful three times a day.",
-      "EN: You must take the syrup before meals.",
-      "EN: You must take the syrup after dinner too.",
-      "EN: You must take the syrup only in the evening.",
-      "EN: You must take the syrup for five days.",
-      "EN: You must take the syrup for two weeks."
+      "Это сироп от кашля и простуды.",
+      "Сироп нужно принимать два раза в день.",
+      "Нужно принимать по одной ложке три раза в день.",
+      "Сироп нужно принимать до еды.",
+      "Сироп нужно принимать и после ужина.",
+      "Сироп нужно принимать только вечером.",
+      "Сироп нужно принимать пять дней.",
+      "Сироп нужно принимать две недели."
      ]
     },
     {
-     "en": "EN: Dr Riva's surgery\nDay | Hours\nMonday | 8:30-12:30\nTuesday | 15:00-19:00\nWednesday | 8:30-12:30\nThursday | 15:00-19:00\nFriday | 8:30-12:30\nVisits | by appointment\nTelephone | 051 555 0155\nEmergencies | 112",
+     "en": "Кабинет доктора Рива\nДень | Часы\nПонедельник | 8:30-12:30\nВторник | 15:00-19:00\nСреда | 8:30-12:30\nЧетверг | 15:00-19:00\nПятница | 8:30-12:30\nПриём | по записи\nТелефон | 051 555 0155\nЭкстренные службы | 112",
      "tf": [
-      "EN: On Mondays the surgery opens at 8:30.",
-      "EN: On Tuesdays the surgery is open in the morning.",
-      "EN: On Thursdays the surgery closes at 19:00.",
-      "EN: On Wednesdays the surgery is open in the afternoon.",
-      "EN: On Fridays the surgery closes at 12:30.",
-      "EN: For emergencies the number is 118.",
-      "EN: For a visit you need an appointment.",
-      "EN: On Mondays the surgery closes at 19:00."
+      "По понедельникам кабинет открывается в 8:30.",
+      "По вторникам кабинет открыт утром.",
+      "По четвергам кабинет закрывается в 19:00.",
+      "По средам кабинет открыт после обеда.",
+      "По пятницам кабинет закрывается в 12:30.",
+      "В экстренных случаях номер 118.",
+      "Для приёма нужна запись.",
+      "По понедельникам кабинет закрывается в 19:00."
      ]
     }
    ],
    "listen": [
     {
-     "en": "EN: Dr Riva's surgery, good morning. The surgery is open on Mondays, Wednesdays and Fridays from half past eight to half past twelve, and on Tuesdays and Thursdays from three to seven p.m. For an appointment you can phone during these hours. For an emergency the number is one one two.",
+     "en": "Кабинет доктора Рива, добрый день. Кабинет открыт по понедельникам, средам и пятницам с половины девятого до половины первого, а по вторникам и четвергам с трёх до семи вечера. Для записи на приём можно звонить в эти часы. В экстренных случаях номер один один два.",
      "tf": [
-      "EN: The surgery is open on Tuesday afternoon.",
-      "EN: On Friday the surgery opens at three p.m.",
-      "EN: On Monday the surgery is open in the morning.",
-      "EN: On Thursday the surgery closes at seven p.m.",
-      "EN: For an emergency the number is 051 555 0155.",
-      "EN: On Wednesday the surgery is open in the afternoon.",
-      "EN: The surgery is open five days a week.",
-      "EN: On Tuesday the surgery opens at half past eight."
+      "Кабинет открыт во вторник после обеда.",
+      "В пятницу кабинет открывается в три часа дня.",
+      "В понедельник кабинет открыт утром.",
+      "В четверг кабинет закрывается в семь вечера.",
+      "В экстренных случаях номер 051 555 0155.",
+      "В среду кабинет открыт после обеда.",
+      "Кабинет открыт пять дней в неделю.",
+      "Во вторник кабинет открывается в половине девятого."
      ],
      "questions": [
       {
-       "en": "EN: Which days is the surgery open in the morning?"
+       "en": "В какие дни кабинет открыт утром?"
       },
       {
-       "en": "EN: What time does the surgery close on Fridays?"
+       "en": "Во сколько кабинет закрывается по пятницам?"
       },
       {
-       "en": "EN: What time does the surgery open on Thursdays?"
+       "en": "Во сколько кабинет открывается по четвергам?"
       }
      ]
     }
    ],
    "writing2": {
-    "prompt": "EN: Write a short message to your Italian teacher: say that you cannot come to the lesson tomorrow because you are ill, say how you feel, and ask what the homework is (15-30 words)."
+    "prompt": "Напишите короткое сообщение вашему учителю итальянского: скажите, что вы не можете прийти на урок завтра, потому что болеете, скажите, как вы себя чувствуете, и спросите, что задано на дом (15-30 слов)."
    },
    "speaking": {
-    "prompt": "EN: Say how you feel today and what you do when you have a cold.",
+    "prompt": "Расскажите, как вы себя чувствуете сегодня и что делаете, когда простужены.",
     "points": [
-     "EN: how you feel today",
-     "EN: what hurts when you have a cold",
-     "EN: what you take, eat and drink",
-     "EN: when you go to the doctor's"
+     "как вы себя чувствуете сегодня",
+     "что болит при простуде",
+     "что вы принимаете, едите и пьёте",
+     "когда вы идёте к врачу"
     ]
    }
   },
@@ -14544,8 +14544,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "EN: Common irregular participles",
-     "body": "EN: You met sixteen irregular participles in A1 (**fatto**, **visto**, **preso**, **detto**, **scritto** ...); many more everyday verbs, especially **-ere** verbs, have one. There is no shortcut: learn them in pairs, infinitive plus participle. The auxiliary follows the normal rule, so **rimasto**, **sceso**, **venuto**, **nato** and **stato** go with essere.",
+     "h": "Часто встречающиеся неправильные причастия",
+     "body": "В A1 вы познакомились с шестнадцатью неправильными причастиями (**fatto**, **visto**, **preso**, **detto**, **scritto** ...); у многих других повседневных глаголов, особенно на **-ere**, тоже есть такое причастие. Короткого пути нет: учите их парами, инфинитив и причастие. Вспомогательный глагол выбирается по обычному правилу, поэтому **rimasto**, **sceso**, **venuto**, **nato** и **stato** употребляются с essere.",
      "table": [
       [
        "fare",
@@ -14950,8 +14950,8 @@ ITALIANO.addLanguage({
    ],
    "grammar": [
     {
-     "h": "EN: Reflexive verbs in the present",
-     "body": "EN: You met reflexive verbs in the present in A1: a reflexive verb describes something you do to yourself, and its infinitive ends in **-si** (**alzarsi**, **mettersi**, **vestirsi**). Conjugate the verb as normal and put the matching pronoun **mi, ti, si, ci, vi, si** in front of it. Italian has many more reflexives than English: *I get up* is literally *I raise myself*.\n\nWith parts of the body and clothes, Italian uses the reflexive plus the article, not a possessive: **mi lavo le mani** (*I wash my hands*), **mi metto la giacca** (*I put on my jacket*).",
+     "h": "Возвратные глаголы в настоящем времени",
+     "body": "С возвратными глаголами в настоящем времени вы познакомились в A1: возвратный глагол описывает действие, которое вы совершаете над собой, а его инфинитив оканчивается на **-si** (**alzarsi**, **mettersi**, **vestirsi**). Спрягайте глагол как обычно и ставьте перед ним соответствующее местоимение **mi, ti, si, ci, vi, si**. В итальянском возвратных глаголов гораздо больше, чем в английском; в русском их тоже много: *я встаю* по-итальянски буквально *я поднимаю себя*.\n\nС частями тела и одеждой итальянский использует возвратный глагол с артиклем, а не притяжательное слово: **mi lavo le mani** (*я мою руки*), **mi metto la giacca** (*я надеваю куртку*).",
      "table": [
       [
        "io",
@@ -15398,8 +15398,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "EN: Irregular imperfetto: essere, fare, bere, dire",
-     "body": "EN: You met the imperfetto of **essere** in A1 (**ero, eri, era**), and only **essere** is truly irregular. **Fare**, **bere** and **dire** use a longer stem (**face-**, **beve-**, **dice-**) and then take the normal endings. **Avere** is completely regular: **avevo, avevi, aveva...**\n\n**C'era** (*there was*) and **c'erano** (*there were*) are the imperfetto of **c'è** and **ci sono**.",
+     "h": "Неправильное imperfetto: essere, fare, bere, dire",
+     "body": "С imperfetto глагола **essere** вы познакомились в A1 (**ero, eri, era**), и по-настоящему неправильный только **essere**. У **fare**, **bere** и **dire** более длинная основа (**face-**, **beve-**, **dice-**), а затем идут обычные окончания. **Avere** совершенно правильный: **avevo, avevi, aveva...**\n\n**C'era** (*был, была, было*) и **c'erano** (*были*) — это imperfetto от **c'è** и **ci sono**.",
      "table": [
       [
        "io",
@@ -16210,8 +16210,8 @@ ITALIANO.addLanguage({
    ],
    "grammar": [
     {
-     "h": "EN: Direct object pronouns: forms and position",
-     "body": "EN: You met **lo, la, li, le** in A1: a direct object pronoun replaces a noun that receives the action directly, with no preposition, so *I buy the jacket* becomes *I buy it*. Unlike English, the Italian pronoun goes **before** the conjugated verb: **la compro**. In the negative, **non** comes first: **non la compro**.\n\nWith an infinitive the pronoun attaches to its end (the final **-e** drops): **voglio provarla**. With a modal verb you may also put it before the modal: **la voglio provare**. The formal *you* is **La** for both men and women: **La aiuto, signore?**",
+     "h": "Местоимения прямого дополнения: формы и место",
+     "body": "С **lo, la, li, le** вы познакомились в A1: местоимение прямого дополнения заменяет существительное, на которое действие направлено непосредственно, без предлога, так что *я покупаю куртку* превращается в *я её покупаю*. В отличие от русского, где порядок слов свободнее, итальянское местоимение стоит **перед** спрягаемым глаголом: **la compro**. В отрицании сначала идёт **non**: **non la compro**.\n\nС инфинитивом местоимение присоединяется к его концу (конечное **-e** отпадает): **voglio provarla**. С модальным глаголом его можно поставить и перед модальным: **la voglio provare**. Вежливое *вы* — **La** и для мужчин, и для женщин: **La aiuto, signore?**",
      "table": [
       [
        "mi",
@@ -16648,8 +16648,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "EN: Piacere and verbs like it: servire, mancare, sembrare",
-     "body": "EN: You met **piacere** in A1; it and the verbs like it work backwards compared with English. The thing liked, needed or missed is the *subject*, and the person is an indirect object: **mi piace il vino** is literally *wine is pleasing to me*. So the verb is singular or plural according to the thing: **mi piace**, **mi piacciono**.\n\nWith a name or noun use **a**: **a Silvia piacciono i libri**. Do not double up: say **a me piace** or **mi piace**, never both together.",
+     "h": "Piacere и подобные глаголы: servire, mancare, sembrare",
+     "body": "С **piacere** вы познакомились в A1; он и подобные ему глаголы устроены наоборот по сравнению с английским, но так же, как русское «нравиться». То, что нравится, нужно или чего не хватает, — это *подлежащее*, а человек — косвенное дополнение: **mi piace il vino** буквально значит *вино нравится мне*. Поэтому глагол стоит в единственном или множественном числе в зависимости от предмета: **mi piace**, **mi piacciono**.\n\nС именем или существительным используйте **a**: **a Silvia piacciono i libri**. Не удваивайте: говорите **a me piace** или **mi piace**, но никогда оба сразу.",
      "table": [
       [
        "Mi piace la musica.",
@@ -17864,8 +17864,8 @@ ITALIANO.addLanguage({
    ],
    "grammar": [
     {
-     "h": "EN: The informal imperative: tu, noi, voi",
-     "body": "EN: You met the imperative in A1: it gives advice, instructions and orders to people you call **tu** or **voi**. The good news: the forms are the same as the present tense, with one exception. For **-are** verbs the **tu** form ends in **-a**: **parla!**, **aspetta!**, **mangia!**\n\nThe **noi** form means *let's...*: **andiamo!** A few very common verbs have short or irregular **tu** forms.",
+     "h": "Неформальный императив: tu, noi, voi",
+     "body": "С императивом вы познакомились в A1: он служит для советов, указаний и приказов людям, к которым вы обращаетесь на **tu** или **voi**. Хорошая новость: формы совпадают с формами настоящего времени, с одним исключением. У глаголов на **-are** форма **tu** оканчивается на **-a**: **parla!**, **aspetta!**, **mangia!**\n\nФорма **noi** значит *давайте...*: **andiamo!** У нескольких очень распространённых глаголов формы **tu** короткие или неправильные.",
      "table": [
       [
        "parlare",
@@ -17931,8 +17931,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "EN: The negative imperative",
-     "body": "EN: You met the negative imperative in A1: to tell one person (**tu**) not to do something, use **non** + the *infinitive*: **non uscire!**, **non mangiare troppo!** This surprises English speakers, but it is the only form used.\n\nFor **noi** and **voi** nothing special happens: just put **non** before the normal imperative.",
+     "h": "Отрицательный императив",
+     "body": "С отрицательным императивом вы познакомились в A1: чтобы сказать одному человеку (**tu**) не делать чего-то, используйте **non** + *инфинитив*: **non uscire!**, **non mangiare troppo!** Это удивляет тех, кто говорит по-русски, но другой формы для этого нет.\n\nДля **noi** и **voi** ничего особенного не происходит: просто поставьте **non** перед обычным императивом.",
      "table": [
       [
        "tu",
@@ -18329,8 +18329,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "EN: Ci: there",
-     "body": "EN: You already know **ci** in **c'è** and **ci sono**, and you met it for a place in A1. On its own, **ci** replaces a place you have just mentioned (**a Roma**, **in ufficio**, **al mercato**, **da Maria**) and means *there*. English often leaves *there* out; Italian keeps **ci**: **Vai al mercato? Sì, ci vado adesso.**\n\nIt follows the normal pronoun rules: before the verb, before the auxiliary in the past (**ci sono stato**), or attached to an infinitive (**voglio andarci**). A useful fixed phrase is **ci penso io** (*I'll take care of it*).",
+     "h": "Ci: туда, там",
+     "body": "Вы уже знаете **ci** в **c'è** и **ci sono**, а в A1 познакомились с ним в значении места. Сам по себе **ci** заменяет только что упомянутое место (**a Roma**, **in ufficio**, **al mercato**, **da Maria**) и значит *туда* или *там*. В русском такое слово часто опускается; итальянский сохраняет **ci**: **Vai al mercato? Sì, ci vado adesso.**\n\nОн подчиняется обычным правилам для местоимений: стоит перед глаголом, перед вспомогательным глаголом в прошедшем времени (**ci sono stato**) или присоединяется к инфинитиву (**voglio andarci**). Полезное устойчивое выражение — **ci penso io** (*я этим займусь*).",
      "table": [
       [
        "Vai spesso al mercato?",
