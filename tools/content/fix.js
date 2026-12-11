@@ -306,7 +306,22 @@ function ownerRule(id, y, u) {
   }
 }
 const rulingsFor = (id, f) => RULINGS.filter((r) => r.units.test(id) && (!r.where || r.where.test(String(f.where || ""))) && (!r.problem || r.problem.test(String(f.problem || "") + " " + String(f.quote || ""))));
-const OWN_ITEM_CHECKS = /^fixcheck[7-9]:/;
+// The alternative of a point (coverage.js `alternativesOf`) that replacing the drill at `path` with `nd` takes below two
+// drills: the refusal's text, or null. A drill counts as coverage.js counts it (on the point, answered with the alternative).
+function altLost(u, path, nd, list) {
+  const old = getAt(u, path); if (!old || !nd) return null;
+  const ctx = { nouns: COV.nounsOf(u) }, pts = (list || (S.targets.points || {}).list || []).filter((p) => p.unit === u.id);
+  for (const p of pts) {
+    if (!COV.onPoint(old, p, null, ctx)) continue;
+    for (const x of COV.alternativesOf(p)) {
+      if (!COV.answeredWith(old, x, p)) continue;
+      const n = (u.drills || []).filter((d) => COV.onPoint(d, p, null, ctx) && COV.answeredWith(d, x, p)).length;
+      if (n <= 2 && !(COV.onPoint(nd, p, null, ctx) && COV.answeredWith(nd, x, p))) return "the drill it replaces is one of the " + n + " drills answered `" + x + "` (the point \"" + p.label + "\" needs two): the replacement keeps the answer `" + x + "` on the point";
+    }
+  }
+  return null;
+}
+const OWN_ITEM_CHECKS = /^fixcheck([7-9]|1\d):/;
 // the cast-check clashes the user did not defer to the names task (deferred-names.json `castCandidates`, by unit and quote)
 function undeferred(list, def) {
   const key = (c) => c.unit + "\u0000" + String(c.quote || "").trim(), d = new Set(((def && def.castCandidates) || []).map(key));
@@ -346,8 +361,8 @@ const DIGIT_SPOKEN = /\b\d{1,2}[:.]\d{2}\b|\b\d+,\d{1,2}\b|\b\d+ (euro|€)|€ 
 // spelling aloud as bare capitals ("W, A, L, K", "H-A-R-R-I-S"), or with the letter names of another convention
 const SPELL_CAPS = /\b[A-Z]\b(?:[,.\-]? *\b[A-Z]\b){2,}/;
 const SPELL_OTHER = /\bvu doppia\b|\bkappa\b/i;
-// the level-read files: part1..9 (whole-level reads) and fixcheck1..9 (checks of each fix against its finding)
-const readFiles = () => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => "part" + n).concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => "fixcheck" + n)).map((n) => S.P("levelread", n + ".json")).filter(exists).map((f) => [path.basename(f, ".json"), readJ(f)]);
+// the level-read files: part1..9 (whole-level reads) and fixcheck1..19 (checks of each fix against its finding)
+const readFiles = () => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => "part" + n).concat(Array.from({ length: 19 }, (_, k) => "fixcheck" + (k + 1))).map((n) => S.P("levelread", n + ".json")).filter(exists).map((f) => [path.basename(f, ".json"), readJ(f)]);
 // the findings of a level-read file that concern one unit: [key, finding, level?]
 const findingsFor = (pn, j, id) => ((j.units || {})[id] || []).map((f, k) => [pn + ":" + id + ":" + k, f, false]).concat((j.level || []).map((f, k) => [pn + ":level:" + k, f, true]).filter(([, f]) => namesUnit(String(f.where), id)));
 function buildStep(units) {
@@ -622,6 +637,9 @@ const EXAM_RULINGS = {
   "fixcheck9:exam:1": { ruling: "owner, 2026-12-11 (ruling b): writing[2] becomes a task no unit sets: a note to a neighbour while you are away (what to do, when you are back, thanks); its model is near none of the units' sentences" },
   "fixcheck9:exam:2": { paths: ["exam.questions[0]", "exam.questions[1]", "exam.questions[3]", "exam.questions[9]"], ruling: "owner, 2026-12-11 (ruling b): the model answers of the examiner's questions are one consistent candidate who is not a person of the cast's stories or of the identity table: French, from Parigi, a nurse (infermiera), 32, who speaks French and English; every answer agrees with the others (the name: EXAM_OWNER_ITEMS, sixth pass)" },
   "fixcheck9:exam:3": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-10: `Il Natale è la mia festa preferita.`), nor follow one" },
+  // the fourth check of the fixes (fixcheck10, lead 2026-12-11): both notes are fixed
+  "fixcheck10:exam:0": { ruling: "lead, 2026-12-11: Chiara's identity (cast.json identities) does not fit a friend Laura invites in Bologna: use a name of the identity table's unused list, or one whose identity fits; keep the rest of the model" },
+  "fixcheck10:exam:1": { ruling: "lead, 2026-12-11: `dare da mangiare a` is not taught at A1 and is not allowed as an exam chunk: reword the request within A1's known words; the task stays the note to a neighbour" },
   "fixcheck9:exam:4": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-02: `Il Portogallo è piccolo, ma molto bello.`): another country or another opening" },
 };
 // The owner's items on the exam that no finding names (sixth pass, 2026-12-11; README section 7): `part` and the `quote`
@@ -1098,7 +1116,7 @@ function prepareStep(id) {
     (it.history || []).slice(-3).forEach((h) => { md += "- Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).join("; ") : "") + "\n"; });
     (it.aliases || []).forEach((a) => { const y = W.items.find((z) => z.id === a); ((y && y.history) || []).slice(-2).forEach((h) => { md += "- (" + a + ") Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).join("; ") : "") + "\n"; }); });
     md += "\n";
-    it.targets.forEach((t) => { const now = pieceOf(u, t.path); md += "Piece `" + t.path + "` (" + t.kind + "), as it stands:\n\n" + E.fence(JSON.stringify(now), "json") + "\n" + contextOf(u, t.path) + (t.kind === "drill" ? sectionDrills(u, (getAt(u, t.path) || {}).g, t.path) : "") + "\n\nShape of a replacement: `" + (SHAPES[t.kind] || SHAPES.text) + "`\n\n"; const deps = depsOf(u, t.path); if (deps.length) md += "Exercises on this text, checked again against your change (if your change makes one wrong, send its replacement or a drop under this item, with its path):\n\n" + deps.map((d) => "- `" + d.path + "` (" + d.kind + ", shape `" + (SHAPES[d.kind] || "") + "`): `" + JSON.stringify(d.item) + "`").join("\n") + "\n\n";
+    it.targets.forEach((t) => { const now = pieceOf(u, t.path); md += "Piece `" + t.path + "` (" + t.kind + "), as it stands:\n\n" + E.fence(JSON.stringify(now), "json") + "\n" + contextOf(u, t.path) + (t.kind === "drill" ? sectionDrills(u, (getAt(u, t.path) || {}).g, t.path) : "") + ((w) => (w ? "\n\n**Keep the answer:** " + w.replace(/^the drill it replaces is/, "this drill is") + " (else the change is refused)." : ""))(t.kind === "drill" ? altLost(u, t.path, { q: "", a: "", options: [], en: "" }) : null) + "\n\nShape of a replacement: `" + (SHAPES[t.kind] || SHAPES.text) + "`\n\n"; const deps = depsOf(u, t.path); if (deps.length) md += "Exercises on this text, checked again against your change (if your change makes one wrong, send its replacement or a drop under this item, with its path):\n\n" + deps.map((d) => "- `" + d.path + "` (" + d.kind + ", shape `" + (SHAPES[d.kind] || "") + "`): `" + JSON.stringify(d.item) + "`").join("\n") + "\n\n";
       const fx = ["line", "text", "useful", "setting", "model"].includes(t.kind) ? factsOf(textOfPiece(t.kind, now)) : [], dd = dependentsOf(u, t.path, fx);
       if (dd.length) md += "Pieces of this unit that quote the same facts (" + uniq(dd.flatMap((d) => d.facts)).join(", ") + "). If your change alters one of these facts (a day, a time, a price, a place), every piece below that states it must be brought into step under this item: send its replacement (or a drop) with its path, or `keep` it with its path and why (it is about something else). A change that takes a fact away while a piece below still states it is refused.\n\n" + dd.map((d) => "- `" + d.path + "` (" + d.facts.join(", ") + "): `" + JSON.stringify(d.value) + "`").join("\n") + "\n\n"; });
     if (it.kind === "add") {
@@ -1307,6 +1325,8 @@ function importStep(id) {
     gated.forEach((g) => { const d = g.gatedItem; if (g.kind === "drill" && d && (d.caseOptions || caseOnly(d))) { delete d.caseOptions; delete d.base; delete d.also; d.typed = false; } });
     // a drill on a named point must be on it; a kept drill keeps no `why`
     gated.forEach((g) => { if (g.kind === "drill" && g.point && !g.refused && !COV.onPoint(g.gatedItem || g.new, g.point, null, { nouns: COV.nounsOf(u0) })) g.refused = ["not on the point \"" + g.point.label + "\" (its rule: " + JSON.stringify(Object.assign({}, g.point, { id: undefined, unit: undefined, label: undefined })) + ")"]; });
+    // a drill replaced in place keeps an alternative of a point that needs it (each alternative the answer of two drills)
+    gated.forEach((g) => { if (g.kind !== "drill" || g.refused || !g.path || g.action === "add") return; const w = altLost(u0, g.path, g.gatedItem || g.new); if (w) g.refused = [w]; });
   }
   // decision (c): a restored piece wins over the new pieces of its unit it clashes with; those go on the list to replace
   gated.filter((g) => g.kept && g.refused).forEach((g) => {
@@ -1910,4 +1930,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
 };
 module.exports.sweepOf = sweepOf;
 module.exports.unanswered = unanswered;
-module.exports._internals = { EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { altLost, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

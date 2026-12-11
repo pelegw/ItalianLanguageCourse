@@ -894,6 +894,11 @@ function faulted(it, v) {
 }
 const faultText = (x) => x.rd + ": " + x.why + (x.note ? " (" + x.note + ")" : "");
 // both readers' files: valid, every plant caught. Returns { verdicts: Map key#n -> [why...] per reader } or lists refusals.
+// the exam pieces the readers refused in earlier rounds (exam/refused.rN.json), as lines for the next writer packet
+function examRefusedNote(S, pc) {
+  const fs0 = exists(S.P("exam")) ? E.listFiles(S.P("exam"), /^refused\.r\d+\.json$/).sort((a, b) => Number(/r(\d+)/.exec(a)[1]) - Number(/r(\d+)/.exec(b)[1])) : [];
+  return fs0.map((f) => [Number(/r(\d+)/.exec(f)[1]), (readJ(S.P("exam", f)) || {})[pc]]).filter(([, x]) => x).map(([n, x]) => "\n- Round " + n + ": refused by the readers: " + (x.faults.length ? x.faults.map((t) => (typeof t === "string" ? t : JSON.stringify(t))).join("; ") : "(no reason recorded)") + ". The refused piece: `" + JSON.stringify(x.piece) + "`").join("");
+}
 function readImport(S, name) {
   const pf = readJ(S.P("plants", "read-" + name + ".json"), "the read packets of " + name + " (run read-prepare)"), refused = [], faults = new Map();
   for (const rd of READERS) {
@@ -2330,7 +2335,7 @@ function examStep(S, sub) {
       "- Natural, simple Italian of the level's end; only words of the level (below); the cast and places of the rules below; faithful English; straight quotes.\n- Writing: `words: " + JSON.stringify(countsOf(S, last).task1) + "`, model " + countsOf(S, last).task1.join("-") + " words. Forms: 4-8 fields, every answer in the source, dates of birth in digits. Speaking: 3-4 points, model 3-5 sentences. Questions: [Italian question, English, model answer], about the learner's own life (name, origin, home, work, family, free time, daily routine). " + CLOCK_RULE + "\n" +
       "- Counts: " + Object.entries(ASK.exam).map(([k, v]) => v + " " + k).join(", ") + ".\n\n## Rules, cast sheet and storyline of the level\n\n" + readmeCore(S).replace(/^## /gm, "### ") + "\n\n## Words of the level\n\n" + S.ids.map((x) => unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n") + "\n\n## Output format\n\n" + E.fence(JSON.stringify(EXAM_EXAMPLE, null, 1), "json") + "\n";
     const fx = examFixes(S);
-    if (fx.length) md += "\n## Pieces to replace (fix round)\n\nThe exam is written. This round replaces only these pieces: answer `{ \"replace\": { \"<key>\": <the new piece, same shape> } }` (no `writing`, `forms`, `speaking` or `questions` arrays). A new piece must not repeat a unit's task (its prompt or model: the list below) nor use a telephone number a unit uses.\n\n" + [...new Set(fx.map((it) => it.piece))].map((pc) => { const its = fx.filter((it) => it.piece === pc); return "### `" + pc + "` (" + (its.some((it) => it.severity === "must") ? "must" : its[0].severity) + "; items " + its.map((it) => it.id).join(", ") + ": one replacement answers all)\n\nNow: `" + JSON.stringify(its[0].old) + "`\n\n" + its.flatMap((it) => it.finding).map((f) => "- " + f.problem + (f.fix ? " Suggested: " + f.fix : "")).join("\n"); }).join("\n\n") + "\n" +
+    if (fx.length) md += "\n## Pieces to replace (fix round)\n\nThe exam is written. This round replaces only these pieces: answer `{ \"replace\": { \"<key>\": <the new piece, same shape> } }` (no `writing`, `forms`, `speaking` or `questions` arrays). A new piece must not repeat a unit's task (its prompt or model: the list below) nor use a telephone number a unit uses.\n\n" + [...new Set(fx.map((it) => it.piece))].map((pc) => { const its = fx.filter((it) => it.piece === pc); return "### `" + pc + "` (" + (its.some((it) => it.severity === "must") ? "must" : its[0].severity) + "; items " + its.map((it) => it.id).join(", ") + ": one replacement answers all)\n\nNow: `" + JSON.stringify(its[0].old) + "`\n\n" + its.flatMap((it) => it.finding).map((f) => "- " + f.problem + (f.fix ? " Suggested: " + f.fix : "")).join("\n") + examRefusedNote(S, pc); }).join("\n\n") + "\n" +
       "\n## The units' writing, speaking and role-play tasks (stay away from these: a task on one of their topics whose model has a sentence near one of theirs, or a prompt or model sharing most of its content words with one, is refused)\n\nTopics the units already use: " + [...new Set(examUnitTasks(S).flatMap((t) => [...examTopic(t.prompt)]))].sort().join(", ") + "\n\n" + examUnitTasks(S).map((t) => "- " + t.at + " (topic: " + [...examTopic(t.prompt)].join(", ") + "): " + t.prompt + (t.model ? "\n  Model: " + t.model : "")).join("\n") + "\n";
     packet(me, md); NOTE("exam writer packet " + E.rel(me) + "; the answer goes to " + E.rel(out) + (fx.length ? " (" + new Set(fx.map((it) => it.piece)).size + " pieces to replace, " + fx.length + " items)" : ""));
   } else if (sub === "import") {
@@ -2377,6 +2382,9 @@ function examStep(S, sub) {
     const C = readJ(S.P("exam", "checked.r" + R + ".json")), by = readImport(S, name); if (!by) return;
     const acc = {}; Object.keys(C.pieces).forEach((k) => { if (!(by.get(k) || []).length) acc[k] = C.pieces[k]; });
     E.write(S.P("exam", "accepted.r" + R + ".json"), acc);
+    // what the readers refused, with their reasons: the next round's packet shows it under the piece
+    const ref = {}; Object.keys(C.pieces).forEach((k) => { if (!acc[k]) ref[k] = { piece: C.pieces[k], faults: by.get(k) || [] }; });
+    E.write(S.P("exam", "refused.r" + R + ".json"), ref);
     NOTE("exam round " + R + ": readers accepted " + Object.keys(acc).length + " of " + Object.keys(C.pieces).length + " (" + E.rel(S.P("exam", "accepted.r" + R + ".json")) + ")");
   } else if (sub === "merge") {
     const acc = Object.assign({}, ...E.listFiles(S.P("exam"), /^accepted\.r\d+\.json$/).sort((a, b) => Number(/r(\d+)/.exec(a)[1]) - Number(/r(\d+)/.exec(b)[1])).map((f) => readJ(S.P("exam", f))));

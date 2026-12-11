@@ -474,7 +474,8 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   (`sync-h`). A vocabulary addition (`add.list: "vocab"`) is placed at the end of its field. The mock exam has its own
   worklist (`fix/exam.work.json`, from level-read findings on `exam.<part>[n]`): `exam prepare` asks for `{ "replace":
   { "<key>": piece } }`, `exam import` gates each piece as before and refuses one that repeats a unit's task or uses a
-  unit's telephone number, and `exam merge` keeps the replaced key in its slot.
+  unit's telephone number, and `exam merge` keeps the replaced key in its slot. `exam read-import` records the pieces the readers
+  refused with their reasons (`exam/refused.rN.json`), and the next `exam prepare` shows them under the piece.
 - **Rules of the second 2026-12-11 pass.** (8) Point and pattern rules use Unicode word boundaries (`\b` beside `lì`,
   `è`: `uniRe` in coverage.js). (9) Items that name the same piece, the same text (an item on a line or the setting), or
   a quoted text held by one piece are one item at build: the lowest id carries every finding (each marked with its item)
@@ -518,7 +519,7 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   the user deferred to a later task are closed with that reason (`OWNER`); coverage.js prints the cast-check candidates
   listed in `<flow>/fix/deferred-names.json` as deferred, not as open work. (32) A change is not missing from the file when a later change replaced the piece that
   holds it or a piece inside it; build makes done an item a merge left open once nothing of it remains.
-- **Rules of the fifth 2026-12-11 pass.** (33) The findings of the third check of the fixes (`fixcheck7`-`9`) are items of their
+- **Rules of the fifth 2026-12-11 pass.** (33) The findings of the third and later checks of the fixes (`fixcheck7` on; build reads `fixcheck1`-`19`) are items of their
   own (`about` names the item each checks), each carrying the owner's ruling by its key (`OWNER`); the exam's carry theirs
   by finding key (`EXAM_RULINGS`, with `paths` where the finding's `where` names no piece). An owner's `paths` are added
   again by every build until a round has worked on the item. (34) The cast check reads a workplace (`lavora in questo bar`,
@@ -533,3 +534,5 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   (`supersedes`: the earlier decision finding is dropped) and drop the reader's suggestion (`noSuggestion`). (38) The
   exam has owner's items that no finding names (`EXAM_OWNER_ITEMS`: a part and a whole word its pieces must lose): build
   opens one on each piece holding the word and makes it done once none does.
+- **Rules of the seventh 2026-12-11 pass.** (39) A drill replaced in place keeps an alternative of its point when the point
+  has no more than two drills answered with it (`altLost`): import refuses the change, and the packet says so under the piece.

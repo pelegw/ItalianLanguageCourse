@@ -1106,7 +1106,7 @@ ITALIANO.register({
         ["il totale", "total", "Il totale è sei euro e venti.", "The total is six euros twenty."],
         ["lo scontrino", "receipt", "Scusi, lo scontrino, per favore.", "Excuse me, the receipt, please."],
         ["il bancomat", "debit card; cash machine", "Vorrei pagare con il bancomat.", "I'd like to pay by debit card."],
-        ["il centesimo", "cent (one hundredth of a euro)", "Ecco cinquanta centesimi di resto, signora.", "Here are fifty cents in change, madam."]
+        ["il centesimo", "cent (one hundredth of a euro)", "Scusi, il biscotto costa cinquanta centesimi?", "Excuse me, does the biscuit cost fifty cents?"]
       ],
       grammar: [
         {
@@ -2083,10 +2083,10 @@ ITALIANO.register({
           en: "Tom is a barista and Giulia is an office worker.",
           g: 1
         },
-        { q: "Marco aspetta ___ professore al bar.", a: "il", options: ["l'", "il", "lo"], en: "Marco is waiting for the teacher at the café.", g: 2 },
+        { q: "Paola parla con ___ cameriere in italiano.", a: "il", options: ["lo", "l'", "il"], en: "Paola talks to the waiter in Italian.", g: 2 },
         { q: "Il professore aspetta ___ studente spagnolo.", a: "lo", options: ["il", "l'", "lo"], en: "The teacher is waiting for the Spanish student.", g: 2 },
         { q: "Pablo paga ___ cornetti al bar.", a: "i", options: ["le", "i", "gli"], en: "Pablo pays for the croissants at the café.", g: 2 },
-        { q: "Sara aspetta ___ amici di Marco al bar.", a: "gli", options: ["i", "gli", "le"], en: "Sara is waiting for Marco's friends at the café.", g: 2 }
+        { q: "Sara cerca ___ amici di Marco in piazza.", a: "gli", options: ["le", "l'", "gli"], en: "Sara is looking for Marco's friends in the square.", g: 2 }
       ],
       pratica: {
         title: "Pronto, chi parla?",
@@ -3151,10 +3151,10 @@ ITALIANO.register({
         },
         { q: "Ragazzi, dove sono ___ zaini?", a: "i vostri", options: ["le vostre", "vostri", "i vostri"], en: "Guys, where are your (plural) rucksacks?", g: 0 },
         {
-          q: "Matteo e Valentina hanno un negozio. ___ negozio è molto bello.",
-          a: "Il loro",
-          options: ["Loro", "I loro", "Il loro"],
-          en: "Matteo and Valentina have a shop. Their shop is very nice.",
+          q: "Matteo e Valentina parlano con ___ amiche.",
+          a: "le loro",
+          options: ["loro", "le sue", "le loro"],
+          en: "Matteo and Valentina are talking with their friends.",
           g: 0
         },
         { q: "___ amiche abitano a Milano.", a: "Le tue", options: ["I tuoi", "Le tue", "Tue"], en: "Your (informal) friends live in Milan.", g: 0 },
@@ -8797,10 +8797,16 @@ ITALIANO.register({
         },
         { q: "Al mercato le zucchine costano ___.", a: "poco", options: ["poca", "poche", "poco"], en: "At the market courgettes cost little.", g: 2 },
         { q: "Questa mozzarella è ___ fresca.", a: "molto", options: ["molta", "molte", "molto"], en: "This mozzarella is very fresh.", g: 2 },
-        { q: "Abbiamo ___ farina per la torta.", a: "poca", options: ["poco", "poca", "poche"], en: "We have little flour for the cake.", g: 2 },
+        { q: "C'è ___ farina: non posso fare la torta.", a: "poca", options: ["poco", "poche", "poca"], en: "There's little flour: I can't make the cake.", g: 2 },
         { q: "Per la pasta ci vuole ___ acqua.", a: "molta", options: ["molti", "molto", "molta"], en: "For pasta you need a lot of water.", g: 2 },
         { q: "Sara beve ___ birra.", a: "poca", options: ["poche", "poca", "pochi"], en: "Sara drinks little beer.", g: 2 },
-        { q: "Emma compra ___ verdura al mercato.", a: "molta", options: ["molte", "molti", "molta"], en: "Emma buys a lot of vegetables at the market.", g: 2 }
+        {
+          q: "Daniel non mangia la carne, ma mangia ___ verdura.",
+          a: "molta",
+          options: ["molte", "molta", "molti"],
+          en: "Daniel doesn't eat meat, but he eats a lot of vegetables.",
+          g: 2
+        }
       ],
       pratica: {
         title: "Al banco dei salumi",
@@ -9547,10 +9553,10 @@ ITALIANO.register({
           g: 2
         },
         {
-          q: "Prendo ___ pantaloni grigi: sono comodi.",
-          a: "questi",
-          options: ["queste", "questi", "questa"],
-          en: "I'll take these grey trousers: they're comfortable.",
+          q: "___ pantaloni grigi sono comodi, ma un po' lunghi.",
+          a: "Questi",
+          options: ["Queste", "Questi", "Questa"],
+          en: "These grey trousers are comfortable, but a bit long.",
           g: 0,
           base: "questo",
           typed: true
@@ -10251,13 +10257,7 @@ ITALIANO.register({
         { q: "Luigi aspetta l'autobus ___ venti minuti.", a: "da", options: ["per", "da", "tra"], en: "Luigi has been waiting for the bus for twenty minutes.", g: 1 },
         { q: "Da ___ tempo è chiuso l'appartamento?", a: "quanto", options: ["che", "quanto", "quando"], en: "How long has the flat been closed?", g: 1 },
         { q: "___ quanto tempo vai in palestra?", a: "Da", options: ["Di", "Da", "Con"], en: "How long have you been going to the gym? (informal)", g: 1 },
-        {
-          q: "Da ___ tempo aspetti il treno?",
-          a: "quanto",
-          options: ["quale", "dove", "quanto"],
-          en: "How long have you been waiting for the train? (informal)",
-          g: 1
-        },
+        { q: "Da quanto ___ aspetti il treno?", a: "tempo", options: ["ora", "volta", "tempo"], en: "How long have you been waiting for the train? (informal)", g: 1 },
         {
           q: "Pablo, ___ tempo abiti in via Zamboni?",
           a: "da quanto",
@@ -13260,7 +13260,7 @@ ITALIANO.register({
       {
         prompt: "Write an e-mail to a friend inviting them to the cinema at the weekend: the day, the time, where you meet.",
         words: [20, 40],
-        model: "Ciao Chiara! Sabato sera vado al cinema con Franco: c'è un film italiano alle nove. Vuoi venire con noi? Ci vediamo alle otto e mezza davanti al cinema. A presto! Laura"
+        model: "Ciao Martina! Sabato sera vado al cinema con Matteo: c'è un film italiano alle nove. Vuoi venire con noi? Ci vediamo alle otto e mezza davanti al cinema. A presto! Laura"
       },
       {
         prompt: "Write a message to thank a friend for dinner at their home: say what you enjoyed and what you want to do next time.",

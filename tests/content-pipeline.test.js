@@ -604,6 +604,7 @@ ok(J(F("log/exam.r1.json")).dropped.some((d) => /already in the course/.test(d.w
 ok(J(F("log/exam.r1.json")).dropped.some((d) => d.piece === "examwriting:0" && /repeats a unit's task \(a1-01 writing/.test(d.why)), "an exam task that repeats a unit's task is dropped (its slot kept): " + JSON.stringify(J(F("log/exam.r1.json")).dropped));
 must(run("exam", "read-prepare"), "exam read-prepare"); readers("exam.r1");
 must(run("exam", "read-import"), "exam read-import");
+ok(fs.existsSync(F("exam/refused.r1.json")) && Object.values(J(F("exam/refused.r1.json"))).every((x) => x.piece && Array.isArray(x.faults)), "exam read-import records what the readers refused, with their reasons, for the next packet");
 must(run("exam", "merge"), "exam merge");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
 ok(staged.exam && staged.exam.questions.length === 3 && staged.exam.writing.length === 1, "the exam is staged");
@@ -951,6 +952,10 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   ok(la.length === 1 && la[0].key === "required:il centesimo" && la[0].add.field === "money and paying" && la[0].add.list === "vocab", "a headword added to the ledger becomes a vocabulary addition: " + JSON.stringify(la));
   // the third check's findings are items of their own, with the owner's rulings by key; the exam's rulings name pieces
   ok(FX.OWN_ITEM_CHECKS.test("fixcheck8:a1-09:1") && !FX.OWN_ITEM_CHECKS.test("fixcheck6:a1-09:1"), "fixcheck7-9 findings are items of their own");
+  { const P = [{ id: "p", unit: "a1-12", label: "sii and abbi", answer: "^(sii|abbi)$" }], d = (a, q) => ({ q: q + " ___ qui!", a, options: [a, "x", "y"], en: "e", g: 0 }), U = { id: "a1-12", vocab: [], drills: [d("abbi", "A,"), d("abbi", "B,"), d("sii", "C,"), d("sii", "D,"), d("sii", "E,")] };
+    ok(/keeps the answer `abbi`/.test(FX.altLost(U, "drills[1]", d("abbiate", "F,"), P) || "") && FX.altLost(U, "drills[1]", d("abbi", "F,"), P) === null && FX.altLost(U, "drills[2]", d("abbi", "F,"), P) === null,
+      "a drill replaced in place keeps an alternative its point needs twice (and may change one the point has to spare)"); }
+  ok(FX.OWN_ITEM_CHECKS.test("fixcheck10:a1-14:0") && !FX.OWN_ITEM_CHECKS.test("fixcheck1:a1-14:0") && /dare da mangiare/.test(FX.EXAM_RULINGS["fixcheck10:exam:1"].ruling), "fixcheck10 findings are items of their own, with the exam's rulings");
   const yV = { key: "read:fixcheck7:a1-03:0", status: "open", finding: [{ problem: "p" }], targets: [{ path: "drills[59]", old: "x" }], history: [] }; FX.ownerRule("a1-03", yV, { grammar: [{}, {}, { body: "b" }], drills: [] });
   const yN = { key: "read:fixcheck9:a1-16:0", status: "open", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-16", yN, {});
   ok(yV.targets.map((t) => t.path).join() === "drills[59],grammar[2].body" && /voglio/.test(yV.finding.slice(-1)[0].problem) && yN.status === "closed" && /names task/.test(yN.closed), "the fifth pass's rulings: voglio's body sentence joins its item; the deferred names close");
