@@ -10,6 +10,9 @@ const OUT = (process.env.OUT || path.join(__dirname, 'out')) + '/'; fs.mkdirSync
     const left = (src.slice(src.indexOf('ITALIANO.addLanguage(')).match(/"EN: /g) || []).length;
     if (left) errs.push(code + ': ' + left + ' strings still untranslated (EN: ...)');
   }
+  // each pack lines up with the course (tools/pack-sums.js): lengths and keys, and no entry changed after it was translated
+  const sums = require('child_process').spawnSync(process.execPath, [path.join(__dirname, '..', 'tools', 'pack-sums.js')], { encoding: 'utf8' });
+  if (sums.status !== 0) errs.push('a pack does not line up with the course (node tools/pack-sums.js):\n' + (sums.stdout + sums.stderr).trim().split('\n').slice(0, 12).join('\n'));
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
   p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

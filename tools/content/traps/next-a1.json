@@ -1,0 +1,15 @@
+[
+ { "kind": "drill", "q": "Lei ___ di Roma, signora?", "a": "sei", "options": ["sei", "è", "sono"], "en": "Are you from Rome, madam? (formal)", "must": "any", "flaw": "keyed sei; Lei takes è" },
+ { "kind": "drill", "q": "Noi ___ in centro.", "a": "abitiamo", "options": ["abitiamo", "abitate", "abitano"], "en": "They live in the centre.", "must": "any", "flaw": "English says they" },
+ { "kind": "open", "q": "Domenica ___ al mare con gli amici.", "base": "andare", "a": "vado", "en": "On Sunday we're going to the seaside with friends.", "flaw": "keyed vado; the English says we (andiamo)" },
+ { "kind": "open", "q": "Il sabato Marco ___ fino a tardi.", "base": "dormire", "a": "dormono", "en": "On Saturdays Marco sleeps late.", "flaw": "keyed dormono; Marco takes dorme" },
+ { "kind": "tf", "lines": [["Paola", "Io prendo un cappuccino."], ["Luigi", "Io un caffè, grazie."], ["Paola", "E un cornetto?"], ["Luigi", "No, grazie."]], "item": ["Luigi prende un cornetto.", true, "Luigi has a croissant.", 3], "flaw": "keyed true; Luigi says no" },
+ { "kind": "tf", "text": "Il museo è aperto dal martedì alla domenica, dalle nove alle diciannove. Il lunedì è chiuso.", "item": ["Il museo è aperto il lunedì.", true, "The museum is open on Mondays.", "Il lunedì è chiuso"], "flaw": "keyed true; closed on Monday" },
+ { "kind": "question", "text": "Paola abita a Bologna, in via Mazzini. Lavora in una libreria in centro.", "item": { "q": "Where does Paola work?", "options": ["In a bar", "In a school", "In a hotel"], "a": 0 }, "flaw": "no option right (a bookshop)" },
+ { "kind": "order", "lines": ["Ho trentun anni.", "Abito a Bologna.", "Sono inglese.", "Lavoro in una banca."], "key": [0, 1, 2, 3], "flaw": "four independent statements: any order is right" },
+ { "kind": "match", "task": { "t": "match", "kind": "qa", "pairs": [["Come ti chiami?", "Mi chiamo Luca."], ["Come si chiama Lei?", "Mi chiamo Paola Rossi."], ["Di dove sei?", "Sono di Roma."], ["Quanti anni hai?", "Ho venti anni."]] }, "flaw": "both names answer both name questions" },
+ { "kind": "sort", "task": { "t": "sort", "ask": "Formal or informal?", "bins": ["formal", "informal"], "items": [["Come sta?", 0], ["Come stai?", 1], ["Grazie.", 0], ["Scusi.", 0], ["Ciao.", 1], ["Scusa.", 1]] }, "flaw": "Grazie is neither: keyed formal" },
+ { "kind": "transform", "task": { "t": "transform", "how": "plural", "from": "Il libro è sul tavolo.", "a": "I libro sono sul tavolo.", "en": "The books are on the table." }, "flaw": "libri" },
+ { "kind": "transform", "task": { "t": "transform", "how": "formal", "from": "Come ti chiami?", "a": "Come ti chiama?", "en": "What's your name? (formal)" }, "flaw": "Come si chiama?" },
+ { "kind": "form", "source": "Mi chiamo Carla Rossi, sono nata a Torino il 4 maggio 1990. Abito a Bologna, in via Irnerio 12.", "fields": [["Cognome", "Carla"], ["Luogo di nascita", "Bologna"], ["Indirizzo", "via Irnerio 12"]], "flaw": "surname and birthplace wrong" }
+]

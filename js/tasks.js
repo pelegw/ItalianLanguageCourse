@@ -11,7 +11,7 @@
   function dialoguePlayer(d, opts) {
     opts = opts || {};
     const names = [...new Set(d.lines.map((l) => l[0]))];
-    const read = I.cast(d.lines);
+    const read = I.cast(d.lines, d.cast); // d.cast: the voice of each speaker, where the text names it
     const rows = d.lines.map((l, i) => h("li.dl", h("span.who", l[0]),
       h("div.dl-text", h("div.it.dl-it", l[1]), h("div.dl-en", { dir: "auto" }, l[2])), sayBtn([read[i]], { tutor: opts.tutor })));
     const list = h("ol.dlg.hide-it.hide-en", rows);
@@ -52,11 +52,29 @@
     show();
   }
 
+  /* ---------- the mock exam's scale ---------- */
+  // CILS: at A1 and A2 each of the five sections is out of 12 and passed at 7 (60 in all); at B1 and B2 out of 20,
+  // passed at 11 (100 in all).
+  const examScale = (L) => (L === "A1" || L === "A2" ? { max: 12, pass: 7 } : { max: 20, pass: 11 });
+  // The tutor marks out of 20 at every level (the server checks 0-20); this puts that mark on the level's scale.
+  // Math.round(s * 12 / 20) rounds to the nearest, halves up: 10 -> 6.0 -> 6 and 11 -> 6.6 -> 7, and since it never
+  // decreases, every mark of 11 or more out of 20 becomes 7 or more out of 12 (a pass) and every mark of 10 or less
+  // becomes 6 or less (a fail).
+  const fromTwenty = (L, s) => Math.round((s * examScale(L).max) / 20);
+
+  /* i18n:start */
+  const SELF = ["Far off", "Partly", "Close", "As good"]; // self-rating buttons, worst to best
+  /* i18n:end */
+
   /* ---------- writing and speaking tasks (exam skills) ---------- */
-  // kind "write" | "speak". task = unit.writing | unit.speaking. onDone(score 0-20 | null)
-  function productionTask(host, kind, unit, task, onDone) {
-    const L = I.levelOf(unit), speak = kind === "speak";
-    const box = h("textarea.answer.it", { id: kind + "-answer", rows: speak ? 5 : 8, lang: "it", spellcheck: false, placeholder: speak ? (Speech.canListen() ? t("Press Speak and talk. Your words appear here.") : t("Say it aloud. You can also type what you said to get feedback.")) : t("Write your answer in Italian") });
+  // kind "write" | "speak". task = unit.writing | unit.writing2 (a request) | unit.speaking. opts: { exam, second (the
+  // second task on a page: its own element ids) }.
+  // onDone(mark, how): mark is the tutor's mark on the level's scale (examScale), how = { by: "tutor" }; after a
+  // self-rating mark is null and how = { by: "self", label } (label: the English key of the button, e.g. "Partly").
+  // A self-rating is the learner's own and is never a mark.
+  function productionTask(host, kind, unit, task, onDone, opts) {
+    const L = I.levelOf(unit), speak = kind === "speak", sc = examScale(L);
+    const box = h("textarea.answer.it", { id: kind + "-answer" + (opts && opts.second ? "-2" : ""), rows: speak ? 5 : 8, lang: "it", spellcheck: false, placeholder: speak ? (Speech.canListen() ? t("Press Speak and talk. Your words appear here.") : t("Say it aloud. You can also type what you said to get feedback.")) : t("Write your answer in Italian") });
     const counter = h("span.muted"), out = h("div.feedback"), model = h("div.model", { hidden: true });
     const upd = () => { counter.textContent = t("{n} words", { n: wc(box.value) }) + (task.words ? " · " + t("target {a}-{b}", { a: task.words[0], b: task.words[1] }) : ""); };
     box.addEventListener("input", upd); upd();
@@ -70,17 +88,32 @@
     }, () => { box.placeholder = t("Say it aloud. You can also type what you said to get feedback."); }, box) : null;
     add(model, h("div.eyebrow", t("Model answer")), h("p.it", task.model), sayBtn(task.model, { label: t("Listen") }));
     let finished = false;
-    const finish = (score) => { if (!finished) { finished = true; Store.addXP(25); } onDone && onDone(score); };
+    const finish = (mark, how) => { if (!finished) { finished = true; Store.addXP(25); } onDone && onDone(mark, how); };
     const self = h("div.selfrate", { hidden: true }, h("span.muted", t("Compare your answer with the model. How close were you?")),
-      h("div.row.wrap", [[t("Far off"), 8], [t("Partly"), 12], [t("Close"), 16], [t("As good"), 20]].map(([label, s]) => h("button.btn.ghost", { type: "button", onclick: () => { self.hidden = true; finish(s); } }, label))));
-    const showModel = h("button.btn.ghost", { type: "button", onclick: () => { model.hidden = false; showModel.hidden = true; if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
+      opts && opts.exam ? h("small.muted", { dir: "auto" }, t("This is your own rating: it is shown with your result, but it is not a mark and does not count towards passing.")) : null,
+      h("div.row.wrap", SELF.map((label) => h("button.btn.ghost", { type: "button", onclick: () => { self.hidden = true; finish(null, { by: "self", label }); } }, t(label)))));
+    // In the mock exam the model answer is shown only once the outcome is settled: the tutor's mark has arrived, there is
+    // no tutor (the section can only be rated by the learner, which is not a mark), or the learner chose to rate
+    // themselves instead (the tutor is then not asked). Otherwise it could be copied into the answer and marked as a pass.
+    // And one tutor mark per section: after a mark, "Get feedback" stays off, so a failing mark cannot be retried.
+    const exam = !!(opts && opts.exam);
+    let selfOnly = false;
+    const settled = () => !exam || !!out.dataset.scored || selfOnly || !AI.can("feedback");
+    // Once the model answer has been shown in the exam, the section can no longer be marked by the tutor, even if the tutor
+    // arrives later (it could be copied into the answer).
+    const showModel = h("button.btn.ghost", { type: "button", onclick: () => { if (!settled()) return; model.hidden = false; showModel.hidden = true; if (exam && !out.dataset.scored) { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; } if (!finished && !out.dataset.scored) self.hidden = false; } }, t("Show the model answer"));
+    const lockModel = () => { showModel.disabled = !settled(); showModel.title = showModel.disabled ? t("In the exam the model answer is shown after the tutor's mark.") : ""; };
+    const selfBtn = h("button.btn.ghost", { type: "button", id: kind + "-self-instead" + (opts && opts.second ? "-2" : ""), onclick: () => { selfOnly = true; ask.disabled = true; selfBtn.hidden = true; lockModel(); showModel.click(); } }, t("Rate myself instead (not marked)"));
     const ask = h("button.btn.primary", { type: "button", onclick: async () => {
+      if (exam && (out.dataset.scored || selfOnly)) return;
       if (wc(box.value) < 3) { I.toast(t("Write or say a few words first.")); return; }
       ask.disabled = true; clear(out).append(h("p.muted", t("The tutor is reading your answer…")));
       try {
         const r = await AI.json(
           "You are a CILS examiner and an encouraging Italian tutor. Candidate level: " + L + ". Task given to the candidate: \"" + task.prompt + "\"" + (task.words ? " Target length: " + task.words.join("-") + " words." : "") +
           (speak ? " This was a SPOKEN answer transcribed by speech recognition: its punctuation, capitals and spelling come from the transcription and are never mistakes." : " This is a written answer.") +
+          // in the exam the task is the unit's own, whose model answer the candidate may have seen: a copy is not a pass
+          (exam && task.model ? "\nThe course's model answer to this task, which the candidate may have seen:\n\"\"\"\n" + String(task.model).slice(0, 3000) + "\n\"\"\"\nAn answer that copies the model answer or nearly copies it (the same sentences with a few words changed) has not done the task: never give it a pass mark; give it at most 10." : "") +
           "\nCandidate's answer:\n\"\"\"\n" + box.value.slice(0, 3000) + "\n\"\"\"\n" +
           "Mark it as CILS does for level " + L + ": task fulfilment, then range and accuracy for that level. Marks: 0-5 the task is not done or the text is mostly not understandable; 6-10 the task is partly done, or mistakes often get in the way; 11-15 the task is done and mistakes do not stop understanding (11 is the pass mark); 16-20 the task is fully done with good range for the level and only small mistakes. Count the words before saying anything about length.\n" +
           "Correct only real mistakes: grammar (including a wrong tense, mood, agreement, article or preposition), " + (speak ? "a wrong word" : "spelling, a wrong word") + ", or a register wrong for the task. Another way of saying something that is already correct is not a mistake. In \"corrected\", keep every correct word as it is" +
@@ -90,20 +123,21 @@
         // A reply without a usable mark is not read at all (a guessed 0 or a clamped 25 would count in the mock exam).
         const raw = r && (typeof r.score === "number" || (typeof r.score === "string" && /^\s*\d+(\.\d+)?\s*$/.test(r.score))) ? Number(r.score) : NaN;
         if (!(raw >= 0 && raw <= 20) || typeof r.corrected !== "string" || (r.fixes != null && !Array.isArray(r.fixes))) throw { code: "invalid_json" };
-        const score = Math.round(raw);
+        const mark = fromTwenty(L, Math.round(raw)), ok = mark >= sc.pass;
         out.dataset.scored = "1"; self.hidden = true;
-        clear(out).append(h("div.fb-score" + (score >= 11 ? ".good" : ".bad"), h("span.it", String(score)), h("small", " / 20"), h("span.muted", score >= 11 ? " · " + t("exam pass mark is 11") : " · " + t("below the exam pass mark of 11"))),
+        clear(out).append(h("div.fb-score" + (ok ? ".good" : ".bad"), h("span", { dir: "ltr" }, h("span.it", String(mark)), h("small", " / " + sc.max)), h("span.muted", " · " + (ok ? t("exam pass mark is {n}", { n: sc.pass }) : t("below the exam pass mark of {n}", { n: sc.pass })))),
           h("p", { dir: "auto" }, String((r && r.strengths) || "")),
           h("div.eyebrow", t("Your answer, corrected")), h("p.it", String((r && r.corrected) || "")), r && r.corrected ? sayBtn(String(r.corrected), { label: t("Listen"), tutor: true }) : null,
           Array.isArray(r && r.fixes) && r.fixes.length ? h("ul.fixes", r.fixes.slice(0, 4).map((f) => h("li", { dir: "auto" }, String(f)))) : null);
-        finish(score);
+        finish(mark, { by: "tutor" });
+        if (exam) { selfBtn.hidden = true; lockModel(); return; } // one mark per section: the button stays off
       } catch (e) { if (e.code === "cancelled") return; clear(out).append(h("p.bad-text", AI.say(e.code))); }
       ask.disabled = false;
     } }, t("Get feedback from the tutor"));
     clear(host).append(h("div.task",
       h("div.task-prompt", h("div.eyebrow", speak ? "Produzione orale" : "Produzione scritta"), h("p.lead", { dir: "auto" }, task.prompt),
         task.points ? h("ul", task.points.map((p) => h("li", { dir: "auto" }, p))) : null),
-      box, speak ? null : accentBar(box), h("div.row.wrap.between", h("div.row.wrap", mic, AI.slot("feedback", () => ask), showModel), counter),
+      box, speak ? null : accentBar(box), h("div.row.wrap.between", h("div.row.wrap", mic, AI.slot("feedback", () => ask), exam ? AI.slot("feedback", () => { lockModel(); return h("span.row.wrap", showModel, out.dataset.scored ? null : selfBtn); }, () => { lockModel(); return showModel; }) : showModel), counter),
       AI.slot("feedback", null, () => h("p.muted", t("The tutor is not available in this view, so check yourself against the model answer."))), out, self, model));
   }
 
@@ -239,5 +273,5 @@
     } catch (e) { if (e.code !== "cancelled") clear(host).append(h("p.bad-text", AI.say(e.code))); }
   }
 
-  Object.assign(I, { dialoguePlayer, review, productionTask, chat, ask, story, toggle });
+  Object.assign(I, { examScale, fromTwenty, dialoguePlayer, review, productionTask, chat, ask, story, toggle });
 })();

@@ -76,7 +76,7 @@ One resource covers the voices, speech recognition and pronunciation scoring.
 2. **S3**: create one private bucket (block all public access, versioning on) for database backups and the
    master copy of the generated audio.
 3. **IAM**: create a role for EC2 with a policy allowing `s3:PutObject`, `s3:GetObject`, `s3:ListBucket` on that
-   bucket only, plus the managed policy `AmazonSSMManagedInstanceCore` so you can open a shell from the console
+   bucket only (section 7 has the read-only policy the recorded audio needs), plus the managed policy `AmazonSSMManagedInstanceCore` so you can open a shell from the console
    without exposing SSH.
 4. **EC2** > Launch instance:
    - Ubuntu Server 24.04 LTS, architecture **64-bit (Arm)**, type **t4g.micro**.
@@ -138,6 +138,74 @@ What was used is kept per learner per day (amounts only, never text):
 sudo docker compose exec db psql -U italiano -d italiano -c "SELECT u.email, t.day, t.calls, t.in_tokens, t.out_tokens, round(t.micro_usd / 1e6, 4) AS usd FROM tutor_usage t JOIN users u ON u.id = t.user_id ORDER BY t.day DESC, usd DESC LIMIT 50"
 ```
 
+## 7. Recorded audio: ElevenLabs voices from a private S3 bucket
+
+The course's sentences can be recorded once with ElevenLabs (better voices than Azure's) and served by the server
+wherever a recording exists; Azure stays the voice for tutor text and for the speaking check. The server reads the
+recordings from S3 with the instance role (no AWS keys in `.env`), keeps each one in the `media` volume after its
+first fetch, and falls back to Azure silently if S3 cannot be read. With the ElevenLabs key on the server too (step 7),
+a course sentence with no recording yet is made with ElevenLabs the first time a learner asks for it.
+
+1. **Record** on your own computer (the ElevenLabs key goes in your local `.env` as `ELEVENLABS_API_KEY`):
+
+       node tools/voice-list.js --level a1 | node tools/record.js --dry    # counts characters and credits
+       node tools/voice-list.js --level a1 | node tools/record.js
+
+   The files land in `recordings/` (ignored by git and by `tools/deploy.sh`), with `recordings/manifest.jsonl`. A
+   file's name comes from the voice, model, speed and text: `ELEVENLABS_VOICE_*`, `ELEVENLABS_MODEL` and
+   `ELEVENLABS_SPEED` must be the same on the server as when recording, or nothing is found.
+2. **Bucket**: S3 > Create bucket in `eu-central-1`, a name without dots, Block all public access on (the default).
+3. **Upload** (with your own AWS credentials, not the server's):
+
+       aws s3 sync recordings/ s3://BUCKET/elevenlabs/
+
+   The server reads `elevenlabs/manifest.jsonl` at start and then at most every ten minutes, so new recordings are
+   picked up without a restart.
+4. **Instance role**: IAM > Roles > the EC2 role of section 3 > Add permissions > Create inline policy (JSON), with
+   your bucket's name:
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       { "Sid": "ReadRecordings", "Effect": "Allow", "Action": "s3:GetObject",
+         "Resource": "arn:aws:s3:::BUCKET/elevenlabs/*" },
+       { "Sid": "ListRecordings", "Effect": "Allow", "Action": "s3:ListBucket",
+         "Resource": "arn:aws:s3:::BUCKET",
+         "Condition": { "StringLike": { "s3:prefix": ["elevenlabs/*"] } } }
+     ]
+   }
+   ```
+
+   `s3:ListBucket` only makes a missing recording answer "not found" instead of "access denied", which keeps the log
+   accurate; the server never lists the bucket.
+5. **Metadata hop limit 2**: the server runs in a container, one network hop further from the instance metadata
+   service than the instance itself. With the default limit of 1 the container gets no credentials (the log says
+   `the instance metadata service did not answer from inside the container`). EC2 > the instance > Actions >
+   Instance settings > Modify instance metadata options: IMDSv2 **Required**, hop limit **2**; or
+   `aws ec2 modify-instance-metadata-options --instance-id ID --http-tokens required --http-put-response-hop-limit 2`.
+6. **Server `.env`**: `AUDIO_BUCKET=BUCKET` (and `AUDIO_REGION`, `AUDIO_PREFIX` only if not `eu-central-1` and
+   `elevenlabs/`), plus the `ELEVENLABS_VOICE_*`, `ELEVENLABS_MODEL`, `ELEVENLABS_SPEED` lines if you changed them.
+   `tools/deploy.sh` copies these lines from your local `.env` and adds any that a server `.env` lacks.
+   Then `sudo docker compose up -d`; `sudo docker compose logs app | grep "recorded audio"` should say
+   `recorded audio: N recordings listed in s3://BUCKET/elevenlabs/`.
+7. **Sentences not yet recorded** (optional): with `ELEVENLABS_API_KEY` in the server's `.env` (`tools/deploy.sh`
+   copies it from your local `.env` when the server's lacks it, without printing it), a course sentence with no
+   recording is made with ElevenLabs on its first request, in the same voice, model and speed and by the same request
+   as `tools/record.js`, and kept in the `media` volume under `live/` (with `live/manifest.jsonl`): only on the
+   server's disk, not in the bucket. Text the tutor wrote is never sent to ElevenLabs. Limits: `ELEVENLABS_MONTHLY_CREDITS`
+   (default 20000 per calendar month, counted from what ElevenLabs reports, or 0.4 a character), the learner's daily
+   allowance (`SPEECH_DAILY_CHARS`, shared with Azure), `ELEVENLABS_CONCURRENCY` (default 2 calls at once, a short
+   queue) and 8 seconds per sentence. Past any of them, or when ElevenLabs refuses or fails, the learner hears Azure
+   for that sentence (sent so the browser asks again later); after `quota_exceeded` or a refused key the server stops
+   calling ElevenLabs for an hour. `ELEVENLABS_LIVE=0` turns it off with the key kept. The start-up log has a line
+   `elevenlabs: live making on, N of 20000 credits used this month`, and `GET /api/speech/config` shows an admin the
+   same (`eleven`). Set a credit limit on the key in the ElevenLabs dashboard as well; its billing month need not be
+   the calendar month counted here.
+
+The recordings are ElevenLabs output, used under ElevenLabs' terms; they are not part of the repository and not
+under the course's Creative Commons licence.
+
 ## Where each value goes
 
 | `.env` line | From |
@@ -145,6 +213,8 @@ sudo docker compose exec db psql -U italiano -d italiano -c "SELECT u.email, t.d
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Auth Platform > Clients |
 | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Azure portal > your Speech resource > Keys and Endpoint |
 | `ANTHROPIC_API_KEY` | Claude Console > Settings > API keys (section 6) |
+| `AUDIO_BUCKET` (`AUDIO_REGION`, `AUDIO_PREFIX`) | The S3 bucket holding the recordings (section 7) |
+| `ELEVENLABS_API_KEY` (`ELEVENLABS_MONTHLY_CREDITS`, `ELEVENLABS_CONCURRENCY`, `ELEVENLABS_LIVE`) | ElevenLabs > Developers > API keys (section 7) |
 | `PUBLIC_URL` | The https address set up in Cloudflare |
 | `INVITE_CODE_SHA512` | `node tools/invite-hash.js` |
 | `ADMIN_EMAILS` | Your own Google address(es) |

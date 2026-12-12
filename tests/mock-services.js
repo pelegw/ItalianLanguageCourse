@@ -1,5 +1,7 @@
 // Stand-ins for the outside services, used only by tests/stack.sh: a pretend Google (sign-in page, token
-// exchange, signing keys), a pretend Azure Speech (voice and speaking check) and a pretend Claude API (the tutor).
+// exchange, signing keys), a pretend Azure Speech (voice and speaking check), a pretend Claude API (the tutor) and a
+// pretend S3 bucket of ElevenLabs recordings (its own SigV4 check, written apart from server/src/s3.js) and a pretend
+// ElevenLabs text-to-speech API (the server's live path for sentences with no recording).
 // The test says who the "next" person is or how Azure or Claude should answer, then drives the app normally.
 const http = require("node:http"), crypto = require("node:crypto");
 const { publicKey, privateKey } = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -15,8 +17,85 @@ const SILENT_MP3 = Buffer.concat(Array.from({ length: 20 }, () => frame));
 const body = (req) => new Promise((ok) => { let s = ""; req.on("data", (c) => { s += c; }); req.on("end", () => ok(s)); });
 const json = (res, code, obj) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); };
 
+// ---- the S3 bucket "mock-audio" (path-style: /s3/mock-audio/<key>) ----
+// The recordings it holds, named by the course's one id rule (server/src/voice-id.js, mounted beside this file) with
+// the default voices. A recording is 30 silent frames, so it is told apart from Azure's 20 by its length.
+const ID = require("./voice-id.js"), ELEVEN = ID.elevenSettings(() => "");
+const RECORDED_MP3 = Buffer.concat(Array.from({ length: 30 }, () => frame));
+const recIdOf = (t, g, alt) => ID.recordingId(ELEVEN, ELEVEN.voices[ID.slotOf(g, alt)], ID.tidy(t));
+const RECORDED = [ // [text, g, alt, in the bucket]
+  ["Registrazione di prova numero uno.", "f", false, true], ["Registrazione di prova numero due.", "m", true, true],
+  ["Registrazione di prova numero tre.", "f", false, true], ["Registrazione di prova numero quattro.", "m", false, true],
+  ["Registrazione che manca nel secchio.", "f", false, false], // listed in the manifest, but the object is not there
+];
+const objects = new Map();
+for (const [t, g, alt, there] of RECORDED) if (there) { const id = recIdOf(t, g, alt); objects.set("elevenlabs/" + id.slice(0, 2) + "/" + id + ".mp3", RECORDED_MP3); }
+objects.set("elevenlabs/manifest.jsonl", Buffer.from(RECORDED.map(([t, g, alt]) => JSON.stringify({ id: recIdOf(t, g, alt), slot: ID.slotOf(g, alt), text: t })).join("\n") + "\nnot json\n"));
+let s3 = {}; const s3seen = [];
+const S3_KEY = { id: "AKIAMOCKEXAMPLE00001", secret: "mock/secret+key", token: "mock-session-token", region: "eu-central-1" };
+const hmac = (k, d) => crypto.createHmac("sha256", k).update(d).digest();
+// The request's signature, checked the way S3 does: the canonical request rebuilt from what arrived.
+function s3signed(req, url) {
+  const m = /^AWS4-HMAC-SHA256 Credential=([^/]+)\/(\d{8})\/([^/]+)\/s3\/aws4_request, SignedHeaders=([a-z0-9;-]+), Signature=([0-9a-f]{64})$/.exec(req.headers.authorization || "");
+  if (!m || m[1] !== S3_KEY.id || m[3] !== S3_KEY.region) return "no or wrong credential scope";
+  const names = m[4].split(";"), date = req.headers["x-amz-date"] || "";
+  for (const h of ["host", "x-amz-date", "x-amz-content-sha256", "x-amz-security-token"]) if (!names.includes(h)) return h + " not signed";
+  if (req.headers["x-amz-security-token"] !== S3_KEY.token || !date.startsWith(m[2])) return "token or date";
+  const when = Date.parse(date.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, "$1-$2-$3T$4:$5:$6Z"));
+  if (!(Math.abs(Date.now() - when) < 15 * 60 * 1000)) return "x-amz-date too far from now";
+  if (req.headers["x-amz-content-sha256"] !== crypto.createHash("sha256").update("").digest("hex")) return "payload hash";
+  const canonical = [req.method, url.pathname, url.search.slice(1), names.map((n) => n + ":" + String(req.headers[n]).trim() + "\n").join(""), m[4], req.headers["x-amz-content-sha256"]].join("\n");
+  const toSign = ["AWS4-HMAC-SHA256", date, `${m[2]}/${m[3]}/s3/aws4_request`, crypto.createHash("sha256").update(canonical).digest("hex")].join("\n");
+  const key = hmac(hmac(hmac(hmac("AWS4" + S3_KEY.secret, m[2]), m[3]), "s3"), "aws4_request");
+  return crypto.createHmac("sha256", key).update(toSign).digest("hex") === m[5] ? "" : "signature does not match";
+}
+async function s3get(req, res, url) {
+  const key = decodeURIComponent(url.pathname.slice("/s3/mock-audio/".length)), why = s3signed(req, url);
+  s3seen.push({ key, signed: !why, why });
+  if (s3.fail === "drop") return req.socket.destroy();
+  if (s3.fail) return json(res, s3.fail, {});
+  if (why) { res.writeHead(403, { "Content-Type": "application/xml" }); return res.end("<Error><Code>SignatureDoesNotMatch</Code></Error>"); }
+  if (req.method !== "GET" || !objects.has(key)) { res.writeHead(404, { "Content-Type": "application/xml" }); return res.end("<Error><Code>NoSuchKey</Code></Error>"); }
+  const b = objects.get(key), etag = '"' + crypto.createHash("md5").update(b).digest("hex") + '"';
+  if (req.headers["if-none-match"] === etag) { res.writeHead(304, { ETag: etag }); return res.end(); }
+  res.writeHead(200, { "Content-Type": key.endsWith(".mp3") ? "audio/mpeg" : "application/octet-stream", "Content-Length": b.length, ETag: etag }); res.end(b);
+}
+
+// ---- ElevenLabs (POST /eleven/v1/text-to-speech/<voice>?output_format=...), for the server's live path ----
+// Checks the key header and the body shape tools/record.js sends (the course's voices, model and speed; a text of one
+// or two words sent with a full stop and the previous_text hint, a longer one without). Answers 40 silent frames (Azure
+// 20, a bucket recording 30) with a character-cost header. What the test wants next: { delayMs, status, detail
+// (e.g. "quota_exceeded"), cost (the header's value), noCost (no header) }; it holds until the next.
+let eleven = {}; const elevenSeen = [];
+const ELEVEN_MP3 = Buffer.concat(Array.from({ length: 40 }, () => frame));
+async function elevenTts(req, res, url) {
+  const text = (await raw(req)).toString("utf8"); let b = null; try { b = JSON.parse(text); } catch (e) { /* checked below */ }
+  const voice = decodeURIComponent(url.pathname.split("/").pop()), call = { voice, body: b, at: Date.now(), status: 0, why: "" };
+  elevenSeen.push(call);
+  const fail = (status, why, detail) => { call.status = status; call.why = why; json(res, status, { detail: detail || { status: "invalid_request", message: why } }); };
+  if (req.headers["xi-api-key"] !== "mock-eleven-key") return fail(401, "key", { status: "invalid_api_key", message: "Invalid API key" });
+  const words = b && typeof b.text === "string" ? b.text.split(" ").length : 0, short = words > 0 && words <= 2;
+  const why = !b ? "not JSON" : req.headers["content-type"] !== "application/json" ? "content type"
+    : url.searchParams.get("output_format") !== ID.ELEVEN_FORMAT ? "output_format"
+    : !Object.values(ELEVEN.voices).includes(voice) ? "voice " + voice
+    : b.model_id !== ELEVEN.model || !b.voice_settings || b.voice_settings.speed !== ELEVEN.speed ? "model or speed"
+    : Object.keys(b).some((k) => !["text", "model_id", "voice_settings", "previous_text"].includes(k)) || "next_text" in b ? "unexpected key"
+    : short && (b.previous_text !== ID.SHORT_HINT || !/[.!?…]$/.test(b.text)) ? "a short text needs previous_text and a full stop"
+    : !short && "previous_text" in b ? "previous_text on a longer text" : "";
+  if (why) return fail(400, why);
+  const c = eleven;
+  if (c.delayMs) { await new Promise((go) => setTimeout(go, c.delayMs)); if (res.destroyed) { call.why = "hung up"; return; } }
+  if (c.status) return fail(c.status, "asked", c.detail ? { status: c.detail, message: "the test asked for this" } : null);
+  call.status = 200;
+  res.writeHead(200, Object.assign({ "Content-Type": "audio/mpeg", "Content-Length": ELEVEN_MP3.length }, c.noCost ? {} : { "character-cost": String(c.cost != null ? c.cost : b.text.length) }));
+  res.end(ELEVEN_MP3);
+}
+
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://mock");
+  if (url.pathname === "/eleven/next") { eleven = JSON.parse((await raw(req)).toString() || "{}"); return json(res, 200, { ok: true }); }
+  if (url.pathname === "/eleven/seen") return json(res, 200, { calls: elevenSeen, bytes: ELEVEN_MP3.length });
+  if (url.pathname.startsWith("/eleven/v1/text-to-speech/") && req.method === "POST") return elevenTts(req, res, url);
   seen.push(req.method + " " + url.pathname);
   // test control: who signs in next, and what is wrong with their token (if anything)
   if (url.pathname === "/google/next") { next = JSON.parse((await body(req)) || "{}"); return json(res, 200, { ok: true }); }
@@ -44,6 +123,10 @@ http.createServer(async (req, res) => {
   }
   if (url.pathname === "/google/jwks") return json(res, 200, { keys: [jwk] });
 
+  // ---- S3: test control (fail: an HTTP status or "drop"; {} to recover), what was asked, and the bucket ----
+  if (url.pathname === "/s3/next") { s3 = JSON.parse((await raw(req)).toString() || "{}"); return json(res, 200, { ok: true }); }
+  if (url.pathname === "/s3/seen") return json(res, 200, { seen: s3seen, recorded: RECORDED.map(([t, g, alt]) => ({ t, g, alt, id: recIdOf(t, g, alt) })), bytes: RECORDED_MP3.length });
+  if (url.pathname.startsWith("/s3/mock-audio/")) return s3get(req, res, url);
   // ---- Azure Speech ----
   if (url.pathname === "/azure/next") { azure = JSON.parse((await raw(req)).toString() || "{}"); return json(res, 200, { ok: true }); }
   if (url.pathname === "/azure/seen") return json(res, 200, heard);

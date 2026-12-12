@@ -1,0 +1,14 @@
+[
+ { "it": "Io sei inglese e abito a Londra.", "en": "I am English and I live in London.", "flaw": "sei is the tu form" },
+ { "it": "Lei ha venti anni e sono di Milano.", "en": "She is twenty and she is from Milan.", "flaw": "sono: she is is è" },
+ { "it": "Vorrei un caffè e uno cornetto, per favore.", "en": "I'd like a coffee and a croissant, please.", "flaw": "un cornetto" },
+ { "it": "La mia sorella abita a Napoli.", "en": "My sister lives in Naples.", "flaw": "no article before a singular family noun" },
+ { "it": "Domani vado al cinema con Paola.", "en": "Yesterday I went to the cinema with Paola.", "flaw": "tense and time word changed" },
+ { "it": "Il treno parte alle otto e mezza.", "en": "The bus leaves at half past eight.", "flaw": "treno is train" },
+ { "it": "Ieri sono andato in centro con mia madre.", "en": "Yesterday I went to the centre with my father.", "flaw": "madre is mother" },
+ { "it": "Quanto costano le mele? Costa due euro al chilo.", "en": "How much are the apples? They are two euros a kilo.", "flaw": "costano" },
+ { "h": "Essere", "body": "**Essere** (to be) is regular: **io esso**, **tu essi**, **lui essa**. Italian always needs the subject pronoun." },
+ { "h": "Articles", "body": "Masculine nouns take **la** and feminine nouns take **il**: **la libro**, **il casa**." },
+ { "h": "The passato prossimo", "body": "Every verb forms the passato prossimo with **essere**, and the participle never changes: **ho andato**, **sono mangiato**." },
+ { "h": "Plurals", "body": "Italian makes the plural by adding **-s**: **libros**, **casas**." }
+]

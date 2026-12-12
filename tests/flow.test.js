@@ -34,10 +34,11 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       else if (kind === 'build') { const n = await p.$$('.bank .tile'); for (const t of n) await t.click(); await p.click('.q .btn.primary'); }
       else if (kind === 'speak') { await p.click('.selfrate .btn.primary'); }
       else if (kind === 'match') {
-        const pairs = await p.evaluate(() => window.ITALIANO.unitById('a1-02').vocab.map(v => [v[0], v[1]]));
+        // a word and its meaning, or a written match task (F3) of the unit
+        const pairs = await p.evaluate(() => { const u = window.ITALIANO.unitById('a1-02'); return u.vocab.map(v => [v[0], v[1]]).concat(...(u.tasks || []).filter(k => k.t === 'match').map(k => k.pairs)); });
         const left = await p.$$('.match .col:first-child .tile');
         for (const l of left) {
-          const txt = await l.textContent(); const en = pairs.find(x => x[0] === txt)[1]; await l.click();
+          const txt = await l.textContent(); const en = (pairs.find(x => x[0] === txt) || [])[1]; await l.click();
           const rights = await p.$$('.match .col:last-child .tile');
           for (const r of rights) if ((await r.textContent()) === en) await r.click();
         }

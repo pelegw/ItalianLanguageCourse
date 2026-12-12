@@ -6,11 +6,13 @@
    built. Text made on the spot (tutor replies, corrections) cannot be listed and is synthesised when first used.
 
      node tools/voice-list.js > voices.json
+     node tools/voice-list.js --level a1 > a1.json     only that level's units and its exam (no Le basi, no other pages)
      node tools/voice-list.js | docker compose exec -T app node src/prerecord.js */
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "..");
+const LEVEL = (() => { const i = process.argv.indexOf("--level"); return i < 0 ? "" : String(process.argv[i + 1] || "").toLowerCase(); })();
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 
 (async () => {
@@ -27,7 +29,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     const page = await browser.newPage();
     page.on("pageerror", (e) => { throw e; });
     await page.goto(base); await page.waitForFunction(() => window.ITALIANO && ITALIANO.allUnits && ITALIANO.allUnits().length);
-    const list = await page.evaluate(async () => {
+    const list = await page.evaluate(async (LEVEL) => {
       const I = ITALIANO, S = I.Speech, seen = new Map();
       // Pretend the course server's voice is there, and note what would be fetched instead of fetching it.
       S.remote = { voice: true, listen: false }; S.ttsOff = false;
@@ -35,12 +37,13 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
       if (!S.useRemote()) throw new Error("the app would not use the course voice; is the voice set to this device only?");
       const say = (x) => { if (x && (typeof x === "string" || x.length)) S.say(x); };
       const pause = (ms) => new Promise((go) => setTimeout(go, ms));
-      const blocks = ["", "w", "g", "p1", "d", "dt", "sh", "p2", "r", "wr", "or", "c", "q"];
+      const blocks = ["", "w", "g", "p1", "d", "dt", "sh", "p2", "tx", "pt", "p3", "r", "wr", "or", "c", "q"];
       const press = async (hash) => {
         location.hash = hash; await pause(40);
         document.querySelectorAll("#main button.say:not(.slow), #main .vcard, #main .hello").forEach((b) => b.click());
       };
       for (const u of I.allUnits()) {
+        if (LEVEL && !u.id.startsWith(LEVEL + "-")) continue;
         // every exercise the builders can make from this unit
         for (const v of u.vocab) { for (const dir of ["it-en", "listen", "en-it"]) { const q = I.Q.vocab(u, v, dir); say(q.audio); say(q.sayAfter); } say(I.Q.translate(u, v).answer); say(v[0]); say(v[2]); }
         for (const d of u.drills) say(I.Q.drill(u, d).sayAfter);
@@ -48,17 +51,29 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
         say(I.audioContext(u).lines);
         // sentences used one at a time (dictation, word order, shadowing, listen-and-choose, cloze) and verb forms
         for (const sn of I.Pool.sentences(u)) if (sn.dict || sn.build || sn.mean || sn.cloze) say(sn.it);
-        for (const f of I.Pool.forms(u)) say(I.Q.form(u, f).sayAfter);
+        for (const f of I.Pool.forms(u).concat(I.Pool.pairs(u))) say(I.Q.form(u, f).sayAfter);
+        // the written formats: only a transformation says something (its answer, after it)
+        (u.tasks || []).forEach((k, i) => { const q = I.Q.task(u, i); if (q && q.sayAfter) say(q.sayAfter); });
+        // In pratica: the transaction's lines in their cast's voices, its useful phrases, each monologue and a form's
+        // recorded source in its named voice, the gap-dictation sentences
+        if (u.pratica) { say(I.cast(u.pratica.lines, u.pratica.cast)); for (const l of I.cast(u.pratica.lines, u.pratica.cast)) say([l]); (u.pratica.phrases || []).forEach((x) => say(x[1])); }
+        for (const x of u.listen || []) say([{ text: x.text, g: x.voice }]);
+        for (const x of u.realia || []) if (x.type === "form" && x.voice && x.source) say([{ text: x.source, g: x.voice }]);
+        for (const i of Object.keys(I.Pool.gaps(u))) say(I.Pool.sentences(u)[i].it);
         // every Listen button on the unit's pages
         for (const b of blocks) await press(u.id + (b ? "-" + b : ""));
       }
       // Basics (js/basics.js): everything it can hand to a voice is a closed list, and its pages' Listen buttons
-      for (const x of I.Basics.sayable()) say(x);
-      for (const tp of I.Basics.topics()) { await press("basics-" + tp.id); for (let k = 1; k <= tp.steps.length; k++) await press("basics-" + tp.id + "-" + k); }
-      for (const r of ["", "basics", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
+      // (each text in its topic's one voice: sayable() gives { text, g })
+      if (!LEVEL) for (const x of I.Basics.sayable()) say([x]);
+      if (!LEVEL) for (const tp of I.Basics.topics()) { await press("basics-" + tp.id); for (let k = 1; k <= tp.steps.length; k++) await press("basics-" + tp.id + "-" + k); }
+      for (const r of LEVEL ? ["esame-" + LEVEL] : ["", "basics", "listen", "speak", "review", "options", "esame-a1", "esame-a2", "esame-b1", "esame-b2"]) await press(r);
+      // a level's own exam tasks: the examiner's questions and model answers, the model answers of writing and speaking
+      for (const L of I.order) { const ex = I.levels[L] && I.levels[L].exam; if (!ex || (LEVEL && L.toLowerCase() !== LEVEL)) continue;
+        (ex.questions || []).forEach((q) => { say(q[0]); say(q[2]); }); (ex.writing || []).concat(ex.speaking || []).forEach((w) => say(w.model)); (ex.forms || []).forEach((f) => { if (f.voice) say([{ text: f.source, g: f.voice }]); }); }
       await pause(100);
       return [...seen.values()];
-    });
+    }, LEVEL);
     const chars = list.reduce((n, l) => n + l.t.length, 0), by = {};
     for (const l of list) by[l.g + (l.alt ? "2" : "")] = (by[l.g + (l.alt ? "2" : "")] || 0) + 1;
     console.error(`${list.length} sentences, ${chars} characters; by voice: ${JSON.stringify(by)}`);

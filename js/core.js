@@ -1,11 +1,18 @@
 /* Italiano core: content registry, saved progress, speech, tutor access, helpers. */
 (function () {
   "use strict";
+  const backend = (() => { const m = document.querySelector('meta[name="italiano-backend"]'); return m ? m.content : ""; })();
   const I = (window.ITALIANO = {
     levels: {},
     order: ["A1", "A2", "B1", "B2"],
-    register(m) { this.levels[m.level] = m; },
+    register(m) {
+      if (m.next) return; // a staging file of a level being rebuilt (content/next/, tools/content/README.md) is never course content
+      this.levels[m.level] = m;
+    },
   });
+  // The admins' preview of the rebuilt A1 ended when it became content/a1.js: its switch and the progress made in it, if this
+  // browser still holds them, are dropped.
+  try { ["italiano.preview.v1", "italiano.preview.state.v1", "italiano.preview.srs.v1"].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage may be off */ }
 
   /* ---------- DOM helpers ---------- */
   // h("div.card.big#id", {onclick, title, ...}, child, child...) ; strings become text nodes.
@@ -120,7 +127,7 @@
 
   const strip = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
   function norm(s) {
-    return String(s || "").toLowerCase().replace(/[‘’`´]/g, "'")
+    return String(s || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'") // NFC: "e" + a combining accent is "è"
       .replace(/[.,!?;:"«»()\[\]…–—]/g, " ").replace(/\s+/g, " ").trim();
   }
   function lev(a, b) {
@@ -130,14 +137,67 @@
       d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     return d[a.length][b.length];
   }
-  // "ok" exact, "accent" right letters but an accent is off, "typo" one slip in a longer answer, "no".
+  // Every Italian word the course shows (accents off): vocab entries and examples, grammar tables' Italian cells and
+  // examples, drills (filled in), phrases and dialogue lines. Built once, on the first slip that needs it (a few ms).
+  // knownWords(true): the same, with accents kept and whole words ("c'è", "parlò"), for gradeForm.
+  let KNOWN = null, KNOWN_ACC = null;
+  const knownWords = (accents) => {
+    if (accents ? KNOWN_ACC : KNOWN) return accents ? KNOWN_ACC : KNOWN;
+    const set = new Set(), put = accents ? (s) => norm(s).split(" ").forEach((w) => { if (w) set.add(w); }) : (s) => strip(norm(s)).replace(/'/g, "' ").split(" ").forEach((w) => { if (w) set.add(w); });
+    allUnits().forEach((u) => {
+      u.vocab.forEach((v) => { put(v[0]); put(v[2]); });
+      u.grammar.forEach((g) => { (g.examples || []).forEach((e) => put(e[0])); (g.table || []).forEach((r, ri) => { const k = cellKinds(g, ri); r.forEach((c, j) => { if (k[j] === "i" || k[j] === "s") put(c); }); }); });
+      u.drills.forEach((d) => put(d.q.replace("___", d.a)));
+      u.phrases.forEach((p) => put(p[0])); u.dialogue.lines.forEach((l) => put(l[1]));
+    });
+    return accents ? (KNOWN_ACC = set) : (KNOWN = set);
+  };
+  // "ok" exact, "accent" right letters but an accent is off, "typo" one slip in a longer answer, "no". A slip is not
+  // forgiven when it makes another word the course uses ("parlato" typed for "parlano"): that is a wrong form, not a slip.
   function grade(given, expected) {
     const g = norm(given), e = norm(expected);
     if (!g) return "no";
     if (g === e) return "ok";
     if (strip(g) === strip(e)) return "accent";
-    if (e.length >= 7 && lev(strip(g), strip(e)) <= 1) return "typo";
+    if (e.length >= 7 && lev(strip(g), strip(e)) <= 1) {
+      const mine = words(e), other = words(g).filter((w) => { const at = mine.indexOf(w); if (at < 0) return true; mine.splice(at, 1); return false; });
+      return other.some((w) => knownWords().has(w)) ? "no" : "typo";
+    }
     return "no";
+  }
+  /* A typed form (a gap, a verb form, a word from its letters): strict. Before comparing: case, punctuation and spaces;
+     "e'" at the start is "è"; "l' amico" is "l'amico"; an apostrophe typed for a final accent ("perche'") counts as that
+     accent missing. "ok" the answer; "alt" one of `also` (right, shown with the course's form); "accent" the same letters
+     with accents off (right, with a note) unless that makes another word (ACCENTED: "e" for "è"; or any word the course
+     uses, accents kept: "parlo" for "parlò"): then "wrong". No
+     one-letter tolerance: one letter is all that tells "italiano" from "italiana". */
+  // words that an accent turns into another word, written without it (the plain form is a word too); beside APART in js/exercises.js
+  const ACCENTED = ["e", "da", "la", "li", "si", "ne", "te", "se", "di", "papa"];
+  // (an elision ends in a consonant: "l' amico", "dell' acqua"; after a vowel the apostrophe is an accent or "po'", never joined)
+  const formPrep = (s) => norm(s).replace(/^e' /, "è ").replace(/^e'$/, "è").replace(/([^\saeiouàèéìòù])' +(?=\p{L})/gu, "$1'");
+  function gradeForm(typed, answer, also) {
+    const g = formPrep(typed), a = formPrep(answer), alts = (also || []).map(formPrep);
+    if (!g) return "wrong";
+    if (g === a) return "ok";
+    if (alts.includes(g)) return "alt";
+    // word by word: the same letters, accents apart; an apostrophe typed after a final vowel stands for its accent
+    const near = (want) => {
+      const G = g.split(" "), W = want.split(" ");
+      if (G.length !== W.length) return false;
+      return G.every((x, i) => {
+        const w = W[i], meant = /[aeiou]'$/.test(x) && !/'$/.test(w), y = meant ? x.slice(0, -1) : x;
+        if (x === w) return true;
+        if (strip(y) !== strip(w)) return false;
+        // another word: the plain form typed for the accented one, or the reverse ("e" for "è", "dà" for "da", "e'" for "e")
+        if (meant) return !(w === strip(w) && ACCENTED.includes(w));
+        // the spelling typed is itself a word the course uses ("parlo" for "parlò", "parti" for "partì"): another word, wrong
+        if (knownWords(true).has(y)) return false;
+        return !(ACCENTED.includes(strip(w)) && (y === strip(y)) !== (w === strip(w)));
+      });
+    };
+    if (near(a)) return "accent";
+    if (alts.some(near)) return "alt";
+    return "wrong";
   }
   const words = (s) => strip(norm(s)).replace(/'/g, "' ").split(" ").filter(Boolean);
   // Which expected words were heard, in order (longest common subsequence). Returns {score, hits[]}.
@@ -161,11 +221,12 @@
   const MALE = /^(andrea|luca|nicola|mattia|elia|guida|barista|cameriere|venditore|fruttivendolo|signore|reed|tom)\b/i;
   const FEMALE = /^(irene|conti|beatrice|alice|rachele|adele|ester|carmen|signora|dottoressa|commessa|impiegata)\b/i;
   const genderOf = (name) => (MALE.test(name) ? "m" : FEMALE.test(name) ? "f" : /a$/i.test(name.trim()) ? "f" : "m");
-  // Dialogue lines [[speaker, italian, ...]] -> lines to read, each with its speaker's voice.
-  function cast(lines) {
-    const names = [...new Set(lines.map((l) => l[0]))];
-    const same = names.length > 1 && genderOf(names[0]) === genderOf(names[1]);
-    return lines.map((l) => ({ text: l[1], g: l[0] ? genderOf(l[0]) : undefined, alt: same && l[0] === names[1] }));
+  // Dialogue lines [[speaker, italian, ...]] -> lines to read, each with its speaker's voice. who: the text's `cast`
+  // ({ speaker: "m" | "f" }, tools/SCHEMA.md), which names the voice instead of guessing it from the name.
+  function cast(lines, who) {
+    const names = [...new Set(lines.map((l) => l[0]))], g = (n) => (who && (who[n] === "m" || who[n] === "f") ? who[n] : genderOf(n));
+    const same = names.length > 1 && g(names[0]) === g(names[1]);
+    return lines.map((l) => ({ text: l[1], g: l[0] ? g(l[0]) : undefined, alt: same && l[0] === names[1] }));
   }
 
   /* ---------- curriculum lookups ---------- */
@@ -173,27 +234,80 @@
   const unitById = (id) => allUnits().find((u) => u.id === id);
   const levelOf = (u) => u.id.slice(0, 2).toUpperCase();
 
+  /* ---------- content numbers: a level rebuilt so that saved progress no longer points at the same items ---------- */
+  // A level module may carry `epoch: N` (tools/SCHEMA.md; 1 without it). Each saved document keeps the number it last saw
+  // per level (`ep: { A1: 2 }`, only numbers above 1). When the loaded level's number is higher, that level's unit marks,
+  // deal records (with their misses) and mock-exam result go from the progress document and its flashcards from the cards
+  // document; XP, the streak, the days, settings, Le basi and the other levels stay. Between two copies of a document (one
+  // from the account, one in this browser) the level's part always comes from the copy with the higher number, whichever is
+  // newer, so a device still holding the old level can never bring it back.
+  const epochOf = (L) => { const m = I.levels[L]; return m && Number.isInteger(m.epoch) && m.epoch > 1 ? m.epoch : 1; };
+  const docEp = (doc, L) => { const e = doc && doc.ep && typeof doc.ep === "object" ? doc.ep[L] : 1; return Number.isInteger(e) && e > 1 ? e : 1; };
+  const nowEp = () => { const o = {}; I.order.forEach((L) => { if (epochOf(L) > 1) o[L] = epochOf(L); }); return o; };
+  const mine = (L) => (key) => String(key).slice(0, 3) === L.toLowerCase() + "-"; // "a1-03", "a1-03:7"
+  // doc's part of level L replaced by from's (from: {} wipes it)
+  function takeLevel(which, doc, from, L) {
+    const ofL = mine(L), move = (k) => {
+      const a = doc[k] && typeof doc[k] === "object" ? doc[k] : null, b = from[k] && typeof from[k] === "object" ? from[k] : {};
+      if (!a && !Object.keys(b).some(ofL)) return;
+      const o = {}; for (const x in a || {}) if (!ofL(x)) o[x] = a[x];
+      for (const x in b) if (ofL(x)) o[x] = JSON.parse(JSON.stringify(b[x]));
+      doc[k] = o;
+    };
+    if (which === "srs") return move("c");
+    move("units"); move("deal");
+    const tests = Object.assign({}, doc.tests); delete tests[L];
+    if (from.tests && from.tests[L] !== undefined) tests[L] = JSON.parse(JSON.stringify(from.tests[L]));
+    doc.tests = tests;
+  }
+  // Brings doc to the content's numbers, taking a level's part from other where other's number is higher (other: the copy
+  // doc replaces, or null). True when doc changed.
+  function epochs(which, doc, other) {
+    let moved = false;
+    for (const L of I.order) {
+      let e = docEp(doc, L);
+      if (other && docEp(other, L) > e) { takeLevel(which, doc, other, L); e = docEp(other, L); moved = true; }
+      if (epochOf(L) > e) { takeLevel(which, doc, {}, L); e = epochOf(L); moved = true; }
+      if (e !== docEp(doc, L)) { doc.ep = Object.assign({}, doc.ep, { [L]: e }); moved = true; }
+    }
+    return moved;
+  }
+  // other has a level at a lower number than doc: the account's copy still holds an old level and needs doc
+  const behind = (other, doc) => !!other && I.order.some((L) => docEp(other, L) < docEp(doc, L));
+
   /* ---------- saved progress ---------- */
   const K_STATE = "italiano.state.v1", K_SRS = "italiano.srs.v1", K_OWNER = "italiano.owner.v1", K_BASED = "italiano.based.v1";
-  const blank = () => ({ v: 1, t: 0, xp: 0, streak: { last: "", n: 0, best: 0 }, units: {}, tests: {}, days: {}, prefs: { rate: 0.9, voice: "claude", autoSpeak: true } });
+  const blank = () => ({ v: 1, t: 0, xp: 0, streak: { last: "", n: 0, best: 0 }, units: {}, tests: {}, days: {}, prefs: { rate: 0.9, voice: "claude", autoSpeak: true }, ep: nowEp() });
   const read = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : def; } catch (e) { return def; } };
   let state = Object.assign(blank(), read(K_STATE, {}));
   state.prefs = Object.assign(blank().prefs, state.prefs || {});
   let srs = Object.assign({ t: 0, c: {} }, read(K_SRS, {}));
+  const blankSrs = () => ({ t: 0, c: {}, ep: nowEp() });
 
   const cloud = { status: "checking", refs: null, pull: null, lost: false, ready: { state: false, srs: false }, busy: {}, dirty: {}, timer: {} };
   const listeners = new Set();
   const changed = () => listeners.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
 
-  function persist(which) {
+  // after: the time of a copy this one must be newer than (a merge with a copy from a device whose clock runs ahead)
+  function persist(which, after) {
     const obj = which === "srs" ? srs : state;
-    obj.t = Date.now();
+    obj.t = Math.max(Date.now(), (after || 0) + 1);
     try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(obj)); } catch (e) { /* storage may be off */ }
     pushSoon(which);
   }
+  // Nothing of this learner stays in the browser.
   function wipeLocal() {
-    state = blank(); srs = { t: 0, c: {} };
+    state = blank(); srs = blankSrs();
     try { [K_STATE, K_SRS, K_OWNER, K_BASED].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+  }
+  // At start, once the content has registered: this browser's copies brought to the content's numbers. Their time is left
+  // as it was, so a copy older than the account's still loses to it (newest wins); a wiped copy that is the newest is sent
+  // up after the first full load (arrive).
+  function localEpochs() {
+    for (const which of ["state", "srs"]) {
+      const doc = which === "srs" ? srs : state;
+      if (epochs(which, doc, null)) try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(doc)); } catch (e) { /* storage may be off */ }
+    }
   }
   function pushSoon(which) {
     if (!cloud.refs || !cloud.ready[which]) return;
@@ -230,15 +344,19 @@
   // documents have arrived in full) must not replace what the account has saved, however new its timestamp: it may be a blank copy
   // stamped "now" by a first save made before the load finished. Whatever such a copy held is dropped, including a language picked meanwhile.
   const basedOn = () => { try { return !Account.backend || (!!Account.me && localStorage.getItem(K_BASED) === Account.me.email); } catch (e) { return true; } };
+  // Content numbers (epochs above): a level's part comes from the copy with the higher number; if the kept copy had to change
+  // for that, or the account's copy is behind, the kept copy is saved anew (a newer time) and goes up.
   function arrive(which, remote, full) {
     let local = which === "srs" ? srs : state;
     if (remote && ((remote.t || 0) > (local.t || 0) || !basedOn())) {
       const copy = JSON.parse(JSON.stringify(remote));
+      const fixed = epochs(which, copy, basedOn() ? local : null); // a copy never in step with the account gives nothing
       if (which === "srs") srs = Object.assign({ t: 0, c: {} }, copy);
       else { state = Object.assign(blank(), copy); state.prefs = Object.assign(blank().prefs, state.prefs || {}); }
       try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(copy)); } catch (e) { /* ignore */ }
+      if (fixed) persist(which, remote.t);
       changed();
-    }
+    } else if (remote && (epochs(which, local, remote) || behind(remote, local))) { persist(which, remote.t); changed(); }
     if (full) {
       local = which === "srs" ? srs : state;
       const first = !cloud.ready[which];
@@ -298,8 +416,7 @@
   }
 
   /* ---------- account: who is signed in when the course runs on its own server ---------- */
-  // nginx adds <meta name="italiano-backend"> to the page it serves; the published artifact has none.
-  const backend = (() => { const m = document.querySelector('meta[name="italiano-backend"]'); return m ? m.content : ""; })();
+  // nginx adds <meta name="italiano-backend"> to the page it serves (read at the top, `backend`); the published artifact has none.
   const SIGNOUT_WAIT = 15000;
   const Account = {
     backend: !!backend, me: null,
@@ -408,7 +525,7 @@
       persist("srs");
     },
     card(key) { return srs.c[key]; },
-    reset() { state = blank(); srs = { t: 0, c: {} }; persist("state"); persist("srs"); changed(); },
+    reset() { state = blank(); srs = blankSrs(); persist("state"); persist("srs"); changed(); },
     // Before Refresh reloads the page: true when a reload cannot lose progress. Either everything waiting has reached the
     // server within ms, or this browser holds the newest copy of both documents (persist() writes it at once, and after the
     // reload initServer's first pull uploads a browser copy that is newer, as the italiano.based.v1 marker survives a reload).
@@ -576,7 +693,10 @@
     useRemote() { return !!(Speech.remote && Speech.remote.voice) && Speech.voiceMode() !== "device"; },
     // The course server's voices: one stored recording per sentence, played in order. Speed is set on playback,
     // so the server keeps a single copy of each sentence. Text the tutor wrote (opts.tutor) goes in a request body
-    // instead of the address, and the server makes it without keeping it (POST speech/say).
+    // instead of the address, and the server makes it without keeping it (POST speech/say). remote.recorded names the
+    // server's list of ElevenLabs recordings (it goes in the address, so a copy this browser kept from before a
+    // recording existed is not reused); remote.synth false means only recorded sentences can be had, so a line
+    // without one is read by the device and the next line tries the server again.
     async sayRemote(lines, rate, opts) {
       const mine = ++Speech.turn, a = Speech.audio || (Speech.audio = new Audio());
       if (Speech.settle) Speech.settle(null);
@@ -587,7 +707,7 @@
           if (mine !== Speech.turn) { if (src) URL.revokeObjectURL(src); return false; }
           if (Speech.blob) URL.revokeObjectURL(Speech.blob);
           Speech.blob = src; a.src = src || "";
-        } else a.src = backend + "speech/tts?" + new URLSearchParams({ t: l.text, g: l.g, alt: l.alt ? "1" : "0" });
+        } else a.src = backend + "speech/tts?" + new URLSearchParams(Object.assign({ t: l.text, g: l.g, alt: l.alt ? "1" : "0" }, Speech.remote && Speech.remote.recorded ? { r: Speech.remote.recorded } : {}));
         a.defaultPlaybackRate = rate; a.playbackRate = rate;
         opts.onLine && opts.onLine(i);
         const how = await new Promise((res) => {
@@ -597,6 +717,11 @@
         });
         Speech.settle = null;
         if (how === null || mine !== Speech.turn) return false; // stopped, or something else started speaking
+        if (!how && Speech.remote && Speech.remote.synth === false && window.speechSynthesis) { // not recorded: this line only
+          const said = await Speech.device([l], rate, { onLine: () => {} });
+          if (mine !== Speech.turn) return false;
+          if (said) continue;
+        }
         if (!how) { // could not get or play it: let the device read the rest
           if (!window.speechSynthesis) return false;
           if (!Speech.warned) { Speech.warned = true; toast(I.t("The course voice is not available right now. Using your device's Italian voice for now.")); }
@@ -950,8 +1075,9 @@
     return R;
   })();
 
-  Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, Refresh, levelGuide });
-  I.boot = function () { initCloud(); Speech.init(); AI.init(); };
+  Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, gradeForm, ACCENTED, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, Refresh, levelGuide });
+  I.boot = function () { localEpochs(); initCloud(); Speech.init(); AI.init(); };
+  I.epochs = epochs; // for the tests
   // Started here, not from I.boot: a tab whose later scripts failed to load in the middle of a deploy still heals.
   Refresh.start();
 })();

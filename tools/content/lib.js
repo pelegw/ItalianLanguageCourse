@@ -155,7 +155,7 @@ function unitSentences(u) {
   const out = [];
   u.vocab.forEach((v, j) => out.push([v[2], u.id + " vocab " + j]));
   u.grammar.forEach((g, gi) => g.examples.forEach((e, j) => out.push([e[0], u.id + " grammar " + gi + " example " + j])));
-  u.dialogue.lines.forEach((l, j) => out.push([l[1], u.id + " dialogue line " + j]));
+  u.dialogue.lines.forEach((l, j) => out.push([l[1], l[3] || u.id + " dialogue line " + j]));
   u.phrases.forEach((p, j) => out.push([p[0], u.id + " phrase " + j]));
   u.drills.forEach((d, j) => out.push([fill(d.q, d.a), u.id + " drill " + j]));
   return out;
@@ -197,20 +197,20 @@ const tokens = (t) => String(t || "").split(/[^\p{L}]+/u).filter(Boolean);
 /* ---------- is a word known? ---------- */
 // A word of a new item is known when the course has used it by the end of the unit, or when it is a numeral, or when it
 // is a form of a known word made with an ending the course has taught by then. No other likeness counts (a shared first
-// four letters used to be enough, so "parla" passed at a1-02 though third-person -are is taught in a1-05).
+// four letters used to be enough, so "parla" passed at a1-02 though third-person -are is taught later).
 
 // Where each kind of ending is first taught: the unit whose grammar section heading is quoted (content/<level>.js,
-// read 2026-12). tests/content.test.js checks that each unit still has that heading.
+// read 2026-12; A1 as rebuilt, the same map as TAUGHT_NEXT in next.js). tests/content.test.js checks that each unit still has that heading.
 const TAUGHT = {
   nominal: "a1-02",       // a1-02 "Adjectives agree: -o, -a, -i, -e" (with a1-03 "Nouns: masculine or feminine, singular or plural")
-  numerals: "a1-02",      // a1-02 "Numbers 0-20" (a1-03 "Numbers to 100, prices and ordering", a1-11 "Months and dates")
-  presentAre: "a1-05",    // a1-05 "Regular verbs in -are"
+  numerals: "a1-02",      // no heading: numbers are taught in Le basi, its first deck (0-20) linked from a1-02
+  presentAre: "a1-04",    // a1-04 "Regular verbs in -are; verbs in -care and -gare"
   presentEreIre: "a1-07", // a1-07 "Regular verbs in -ere and -ire"
   isc: "a1-07",           // a1-07 "-ire verbs with -isc-: preferire, capire, finire"
-  ordinals: "a1-11",      // a1-11 "Months and dates" (il primo maggio)
-  participle: "a1-12",    // a1-12 "The passato prossimo with avere"
+  ordinals: "a1-12",      // a1-12 "Ordinal numbers: primo to decimo"
+  participle: "a1-18",    // a1-18 "The passato prossimo with avere"
   mente: "a2-01",         // no heading teaches -mente; allowed from the start of A2
-  reflexive: "a2-02",     // a2-02 "Reflexives with modal verbs and infinitives" (lavarti, alzarmi)
+  reflexive: "a1-09",     // a1-09 "Reflexive verbs: svegliarsi, alzarsi" (lavarti, alzarmi)
   imperfetto: "a2-03",    // a2-03 "The imperfetto: regular forms"
   clitic: "a2-05",        // a2-05 "Direct object pronouns: forms and position" (pronouns joined to an infinitive: farlo)
   futuro: "a2-07",        // a2-07 "Futuro semplice: regular verbs"
@@ -223,8 +223,8 @@ const TAUGHT = {
   congImpf: "b1-09",      // b1-09 "Congiuntivo imperfetto: forms"
   remoto: "b2-03",        // b2-03 "Passato remoto: regular forms"
 };
-const TAUGHT_HEADING = { nominal: /Adjectives agree/, numerals: /Numbers 0-20/, presentAre: /Regular verbs in -are/, presentEreIre: /Regular verbs in -ere and -ire/,
-  isc: /-isc-/, ordinals: /Months and dates/, participle: /passato prossimo with avere/, mente: null, reflexive: /Reflexives with modal verbs and infinitives/, imperfetto: /imperfetto: regular forms/, clitic: /Direct object pronouns/,
+const TAUGHT_HEADING = { nominal: /Adjectives agree/, numerals: null, presentAre: /Regular verbs in -are/, presentEreIre: /Regular verbs in -ere and -ire/,
+  isc: /-isc-/, ordinals: /Ordinal numbers/, participle: /passato prossimo with avere/, mente: null, reflexive: /Reflexive verbs: svegliarsi/, imperfetto: /imperfetto: regular forms/, clitic: /Direct object pronouns/,
   futuro: /Futuro semplice: regular/, issimo: /-issimo/, imperative: /informal imperative/, gerundio: /gerundio/, condizionale: /Condizionale presente: regular/, clitic2: /Combined pronouns/,
   congPres: /Congiuntivo presente: regular/, congImpf: /Congiuntivo imperfetto: forms/, remoto: /Passato remoto: regular/ };
 // verb endings by conjugation, by what teaches them
@@ -289,7 +289,7 @@ function below1000(s) {
 }
 function isNumeral(s) {
   if (s === "zero" || below1000(s)) return true;
-  if (/[^aeiou]$/.test(s) && (below1000(s + "a") || below1000(s + "i"))) return true; // vent', trent', sessant' before a vowel
+  if (/[^aeiou]$/.test(s) && (below1000(s + "a") || below1000(s + "i") || below1000(s + "o"))) return true; // vent', trent', sessant' before a vowel; trentun, ventun before a noun
   if (s === "mille" || (s.startsWith("mille") && below1000(s.slice(5)))) return true;
   const at = s.indexOf("mila");
   return at > 0 && below1000(s.slice(0, at)) && (at + 4 === s.length || below1000(s.slice(at + 4)));
@@ -305,7 +305,8 @@ const ARTICLE = /^(il|lo|la|i|gli|le|l|un|uno|una|un')$/;
 // how the check treats existing items as if they were new).
 function lexicon(course, unitId, opts) {
   const known = knownWords(course, unitId, opts), rank = unitRank(course), here = rank.get(unitId);
-  const on = (k) => rank.has(TAUGHT[k]) && rank.get(TAUGHT[k]) <= here;
+  // opts.taught: another map of where each ending is taught (a staged level, tools/content/next.js; for A1 the same as TAUGHT since the switch)
+  const T = (opts && opts.taught) || TAUGHT, on = (k) => rank.has(T[k]) && rank.get(T[k]) <= here;
   // verb lemmas: infinitives of the vocabulary and of the course text (alzarsi counts as alzare)
   const verbs = { are: new Set(), ere: new Set(), ire: new Set() };
   const addVerb = (w) => { const v = verbOf(w); if (v && v.stem.length >= 2) verbs[v.cls].add(v.stem); };
@@ -321,6 +322,9 @@ function lexicon(course, unitId, opts) {
   const nominal = new Set(), addNominal = (b) => { nominal.add(b); stemsOf(b, NOMINAL).forEach((s) => { if (s.length >= 2) nominal.add(s); }); };
   // (a word in -ere or -ire may be a noun as well: quartiere, quartieri; an -are word is taken as a verb)
   known.forEach((w) => { const v = verbOf(w); if (v ? v.cls !== "are" : !anyForm(w)) addNominal(w); });
+  // a headword written with its article is a noun even when a verb shares its stem (la domanda beside domandare): its
+  // plural is known (le domande)
+  for (const l of LEVELS) { if (!course[l]) continue; let done = false; for (const u of course[l].units) { u.vocab.forEach((v) => { const t = tokens(v[0].toLowerCase()); if (t.length > 1 && ARTICLE.test(t[0])) t.slice(1).forEach((w) => { if (w.length >= 3) addNominal(w); }); }); if (u.id === unitId) { done = true; break; } } if (done) break; }
   // stems that a known word shows with an ending of a taught tense
   // (not from infinitives: parlare is no present form "parlar-e", whose stem would let parlarono through before b2-03)
   const sib = Object.fromEntries(Object.keys(SIBLINGS).filter(on).map((k) => [k, new Set([...known].filter((w) => !verbOf(w)).flatMap((w) => SIBLINGS[k].filter((e) => w.length > e.length + 1 && w.endsWith(e)).map((e) => w.slice(0, -e.length))))]));
@@ -432,7 +436,7 @@ function nearSources(u) {
     g.examples.forEach((e, j) => out.push([e[0], u.id + " grammar " + gi + " example " + j]));
     (g.table || []).forEach((r, ri) => r.forEach((c, j) => { if (/[is]/.test(kindsOf(g, ri)[j] || "") && nearWords(c).length >= 3) out.push([c, u.id + " grammar " + gi + " table"]); }));
   });
-  u.dialogue.lines.forEach((l, j) => [l[1]].concat(sentencesOf(l[1]).length > 1 ? sentencesOf(l[1]) : []).forEach((x) => out.push([x, u.id + " dialogue line " + j])));
+  u.dialogue.lines.forEach((l, j) => [l[1]].concat(sentencesOf(l[1]).length > 1 ? sentencesOf(l[1]) : []).forEach((x) => out.push([x, l[3] || u.id + " dialogue line " + j])));
   if (u.reading) sentencesOf(u.reading.text).forEach((x) => out.push([x, u.id + " reading text"]));
   u.phrases.forEach((p, j) => out.push([p[0], u.id + " phrase " + j]));
   u.drills.forEach((d, j) => out.push([fill(d.q, d.a), u.id + " drill " + j]));
@@ -449,7 +453,10 @@ const PROPS = 3; // a run of words may be in this many items of the unit and the
 /* The mechanical gate on one writer batch. It accepts or drops; it never changes an item.
    ctx: { unit, level (module), course, others: Map sigOf -> where (items of other batches and rounds, also those dropped),
    replacing: true for an item that corrects one in place (`replace`): no reasons or evidence are asked for, and the unit
-   and level passed must already leave out the item it replaces }.
+   and level passed must already leave out the item it replaces; optional, for the whole-unit pipeline: near(s, t, it):
+   the near-copy measure (default nearCopy), nearPool(u): the sentences compared (default nearSources(u)), hint(en): the
+   rule on (formal) / (informal) / (plural) in a drill's English (default hintProblem), freeRun(words): true for a run of
+   three words the overuse rule leaves alone }.
    Returns { passed: [items with id], dropped: [{ id, kind, item, why }] }; throws Stop on a batch that is not the format. */
 function gate(batch, ctx, round) {
   const u = ctx.unit, problems = [];
@@ -461,7 +468,7 @@ function gate(batch, ctx, round) {
   const level = ctx.level, course = ctx.course, all = courseSentences(course), levelSet = new Map(), put = (t, w) => { const k = norm(t); if (k && !levelSet.has(k)) levelSet.set(k, w); };
   level.units.forEach((x) => unitSentences(x).forEach(([t, w]) => put(t, w)));
   // and every sentence of the unit's own dialogue lines and reading text
-  u.dialogue.lines.forEach((l, j) => sentencesOf(l[1]).forEach((t) => put(t, u.id + " dialogue line " + j)));
+  u.dialogue.lines.forEach((l, j) => sentencesOf(l[1]).forEach((t) => put(t, l[3] || u.id + " dialogue line " + j)));
   if (u.reading) sentencesOf(u.reading.text).forEach((t) => put(t, u.id + " reading text"));
   const speakers = [...new Set(u.dialogue.lines.map((l) => l[0]))], Lv = level.level;
   const pre = ctx.lexicon || lexicon(course, u.id), passed = [], dropped = [], mine = new Map();
@@ -469,14 +476,16 @@ function gate(batch, ctx, round) {
   const oldQs = { dialogueQuestions: new Set(u.dialogue.questions.map((q) => norm(q.q))), readingQuestions: new Set((u.reading ? u.reading.questions : []).map((q) => norm(q.q))) };
   const oldQa = new Set(u.dialogue.questions.concat(u.reading ? u.reading.questions : []).map((q) => "qa:" + norm(q.q) + "|" + norm(q.options[q.a])));
   // near-copies: the unit's sentences, the next unit's drills (they belong to next week), and this batch's earlier items
-  const nearPool = nearSources(u).concat(ctx.next ? ctx.next.drills.map((d, j) => [fill(d.q, d.a), ctx.next.id + " drill " + j + " (next unit)"]) : []), batchSents = [];
+  const near = ctx.near || nearCopy, hint = ctx.hint || hintProblem;
+  const nearPool = (ctx.nearPool ? ctx.nearPool(u) : nearSources(u)).concat(ctx.next ? ctx.next.drills.map((d, j) => [fill(d.q, d.a), ctx.next.id + " drill " + j + " (next unit)"]) : []), batchSents = [];
   const props = new Map(); new Set(nearSources(u).flatMap(([t]) => [...trigrams(t).keys()])).forEach((k) => props.set(k, 1));
-  const nearCheck = (s, drop) => {
-    const hit = nearPool.find(([t]) => nearCopy(s, t));
+  const nearCheck = (s, drop, it) => {
+    const hit = nearPool.find(([t]) => near(s, t, it));
     if (hit) return drop("a near-copy of " + hit[1] + ": " + hit[0] + " (build new sentences from the vocabulary)");
-    const twin = batchSents.find(([t]) => nearCopy(s, t) || nearCopy(t, s));
+    const twin = batchSents.find(([t, , o]) => near(s, t, it) || near(t, s, o));
     if (twin) return drop("a twin of " + twin[1] + " of this batch: " + twin[0]);
-    const tg = trigrams(s), over = [...tg.keys()].filter((k) => (props.get(k) || 0) >= PROPS);
+    // ctx.freeRun(words): a run a grammar point asks drills to repeat ("da quanto tempo") is never overused
+    const tg = trigrams(s), over = [...tg.keys()].filter((k) => (props.get(k) || 0) >= PROPS && !(ctx.freeRun && ctx.freeRun(tg.get(k))));
     if (over.length) drop("\"" + tg.get(over[0]) + "\" is already in " + PROPS + " items of this unit and batch: overused");
   };
   for (const k of KINDS) (batch[k] || []).forEach((it, n) => {
@@ -492,7 +501,7 @@ function gate(batch, ctx, round) {
     const unknown = (s) => { const un = unknownWords(s, pre).filter((w) => !declared.has(w)); if (un.length) drop("words not met by this unit and not declared in newWords: " + un.join(", ")); };
     const dup = (s, what, key) => {
       key = key || norm(s);
-      if (levelSet.has(key)) drop(what + " is already in the level (" + levelSet.get(key) + ")");
+      if (levelSet.has(key)) drop(what + " is already in the level (" + levelSet.get(key) + "): " + s);
       else if (ctx.others && ctx.others.has(key)) drop(what + " is already in another batch or round (" + ctx.others.get(key) + ")");
       else if (mine.has(key)) drop(what + " repeats " + mine.get(key) + " of this batch");
     };
@@ -505,12 +514,13 @@ function gate(batch, ctx, round) {
     if (k === "drills") {
       if (!GAP(it.q)) drop("q must hold exactly one ___ and no other underscore");
       if (!isS(it.a) || !isS(it.en) || /_/.test(it.en)) drop("a and en must be text (en without a gap)");
-      else if (hintProblem(it.en)) drop(hintProblem(it.en));
+      else if (hint(it.en)) drop(hint(it.en));
       if (!Number.isInteger(it.g) || it.g < 0 || it.g >= u.grammar.length) drop("g must be the index of one of the unit's " + u.grammar.length + " grammar sections");
       if (!Array.isArray(it.options) || it.options.length !== 3 || !it.options.every(isS)) drop("options must be 3 pieces of text");
       else {
         if (it.options.indexOf(it.a) < 0) drop("the answer is not among the options");
-        if (new Set(it.options.map(norm)).size !== 3) drop("options are not distinct");
+        // a drill whose point is the capital letter (`caseOptions`, set by the pipeline) compares its options with case
+        if (new Set(it.options.map(it.caseOptions ? (o) => o.trim() : norm)).size !== 3) drop("options are not distinct");
         if (it.options.some((o) => o !== o.trim())) drop("an option starts or ends with a space");
         if (it.options.some((o) => /_/.test(o))) drop("an option holds a gap");
         it.options.forEach((o) => { if (o !== it.a) TRAPS.forEach(([t, m]) => { if (isS(it.a) && t(it.a, o)) drop(m); }); });
@@ -518,13 +528,17 @@ function gate(batch, ctx, round) {
       if (!why.length) {
         const right = fill(it.q, it.a);
         dup(right, "the completed sentence"); unknown(right); if (!ctx.replacing) reasons(it.options, it.options.indexOf(it.a));
-        // a wrong option that makes a sentence the course says somewhere is proved right
+        // a wrong option that makes a sentence the course says somewhere is proved right. The gap's own sentence counts only
+        // when the drill gives no context that decides the answer: no sentence of three words or more beside it (a greeting
+        // such as "Ciao!" decides nothing), no hint in the English (a short formula such as "E tu?" or "Anche a me." is said
+        // in the course, and the context makes it wrong here)
         const gapSentence = sentencesOf(it.q).find((s) => s.includes("___"));
+        const context = sentencesOf(it.q).filter((s) => !s.includes("___") && (s.match(/\p{L}+/gu) || []).length >= 3).length > 0 || /\((?:in)?formal\)|\(plural\)/.test(String(it.en || ""));
         it.options.filter((o) => o !== it.a).forEach((o) => {
-          for (const s of [fill(it.q, o), gapSentence ? fill(gapSentence, o) : null]) if (s && all.has(norm(s))) { drop("the wrong option " + JSON.stringify(o) + " makes a sentence the course uses (" + all.get(norm(s)) + "): " + s); break; }
+          for (const s of [fill(it.q, o), gapSentence && !context ? fill(gapSentence, o) : null]) if (s && all.has(norm(s))) { drop("the wrong option " + JSON.stringify(o) + " makes a sentence the course uses (" + all.get(norm(s)) + "): " + s); break; }
         });
         sig = norm(right);
-        if (!why.length && !ctx.replacing) nearCheck(right, drop);
+        if (!why.length && !ctx.replacing) nearCheck(right, drop, it);
       }
     } else if (k === "phrases") {
       if (!isS(it.it) || !isS(it.en)) drop("it and en must be text");
@@ -562,7 +576,7 @@ function gate(batch, ctx, round) {
     }
     if (why.length) return dropped.push({ id, kind: k, item: it, why });
     mine.set(sig, id); if (qa) mine.set(qa, id);
-    if (k === "drills" || k === "phrases") { const s = k === "drills" ? fill(it.q, it.a) : it.it; batchSents.push([s, id]); trigrams(s).forEach((v, key) => props.set(key, (props.get(key) || 0) + 1)); }
+    if (k === "drills" || k === "phrases") { const s = k === "drills" ? fill(it.q, it.a) : it.it; batchSents.push([s, id, it]); trigrams(s).forEach((v, key) => props.set(key, (props.get(key) || 0) + 1)); }
     // the gate's own fields last: a writer's "id" or "kind" never stands
     passed.push(Object.assign(clone(it), { id, kind: k, newWords: Array.isArray(it.newWords) ? it.newWords : [] }));
   });
@@ -644,15 +658,18 @@ const reasonsOf = (it, v, solver) => (it.kind === "phrases" || !v.others ? {} : 
 // A plant is caught when the solver does not pass it cleanly in the field its `must` names:
 //   faithful: faithful is not "yes"; natural: natural is not "yes"; others: some option not picked is not "wrong";
 //   any: natural is not "yes", or faithful (if asked) is not "yes", or some option not picked is not "wrong", or a note.
+//   On a drill with others or any, a pick other than the plant's key also flags it (a drill keyed wrong: the solver
+//   picks the right option and calls the keyed one wrong). Questions and phrases keep the rules above.
 const MUSTS = ["faithful", "natural", "others", "any"];
 // (a solver who says no option is right has flagged the plant, whatever its must)
 function plantCaught(p, v, solver) {
   if (p.kind !== "phrases" && v.pick === null) return true; // "no option is right" always flags it
   const others = () => p.kind !== "phrases" && solverOptions(p, solver).some((o) => o.letter !== v.pick && (!v.others[o.letter] || v.others[o.letter].v !== "wrong"));
+  const offKey = () => { if (p.kind !== "drills") return false; const k = solverOptions(p, solver).find((o) => o.i === keyIndex(p)); return !!k && v.pick !== k.letter; };
   if (p.must === "faithful") return v.faithful !== "yes";
   if (p.must === "natural") return v.natural !== "yes";
-  if (p.must === "others") return others();
-  return v.natural !== "yes" || (v.faithful !== undefined && v.faithful !== "yes") || others() || !!String(v.note || "").trim();
+  if (p.must === "others") return others() || offKey();
+  return v.natural !== "yes" || (v.faithful !== undefined && v.faithful !== "yes") || others() || offKey() || !!String(v.note || "").trim();
 }
 // Three plants for one batch, the same every run (seeded by the batch name): (1) a drill of the level shown with the
 // English of another drill (must: faithful); (2) a question of this unit whose right option is replaced by a wrong
@@ -736,4 +753,4 @@ function checkTraps(list, file) {
 
 module.exports = { LEVELS, Stop, stop, loadSource, loadFile, loadCourse, norm, fill, sentencesOf, ODD, closeOf, elements, listSpan, unitSpan, appendText, replaceText, tagText, sameAs, clone,
   unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
-  langOf, questionLang, sigOf, qaSig, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS };
+  langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, NEAR_STOP, nearWords, nstem, lcsLen, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS, tokens };

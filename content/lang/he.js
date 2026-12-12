@@ -25,6 +25,10 @@ ITALIANO.addLanguage({
   "That did not work. Check your connection and try again.": "זה לא הצליח. בדקו את החיבור ונסו שוב.",
   "The course has been updated.": "הקורס עודכן.",
   "Close this notice": "סגירת ההודעה",
+  "Mock exam": "מבחן דמה",
+  "Retake the mock exam": "לגשת שוב למבחן הדמה",
+  "Mock exam passed ({n} of {m} sections marked)": "מבחן הדמה עבר בהצלחה ({n} מתוך {m} חלקים קיבלו ציון)",
+  "Mock exam passed": "מבחן הדמה עבר בהצלחה",
   "Listen": "להאזין",
   "Italian from zero to B2, built around the CILS exam. One unit a week, three sessions a week, each made of short blocks you can stop between.": "איטלקית מאפס עד B2, בנויה סביב מבחן CILS. יחידה אחת בשבוע, שלושה מפגשים בשבוע, וכל מפגש בנוי מקטעים קצרים שאפשר לעצור ביניהם.",
   "{level}, week {n}: you are {p}% through this week's unit.": "{level}, שבוע {n}: השלמתם {p}% מיחידת השבוע.",
@@ -35,15 +39,14 @@ ITALIANO.addLanguage({
   "words to review": "מילים לחזרה",
   "{d} of {n} weeks done": "{d} מתוך {n} שבועות הושלמו",
   "about {n} weeks at 2-3 sessions a week": "כ-{n} שבועות, 2–3 מפגשים בשבוע",
-  "Mock exam passed": "מבחן הדמה עבר בהצלחה",
-  "Retake the mock exam": "לגשת שוב למבחן הדמה",
-  "Mock exam": "מבחן דמה",
   "Course": "הקורס",
   "Session {n}": "מפגש {n}",
   "about {n} min": "כ-{n} דק'",
   "Week complete. Repeat any block whenever you like: practice rounds change every time.": "השבוע הושלם. אפשר לחזור על כל קטע מתי שרוצים: סבבי התרגול משתנים בכל פעם.",
   "The week counts as complete when you score 70% or more in the weekly check.": "השבוע נחשב כמושלם כשמשיגים 70% ומעלה בבוחן השבועי.",
   "Good to know": "טוב לדעת",
+  "I can't listen right now: leave out the questions on what is heard": "אני לא יכול/ה להקשיב עכשיו: לדלג על השאלות על מה שנשמע",
+  "This device has no voice, so questions on what is heard are left out.": "אין קול במכשיר הזה, ולכן השאלות על מה שנשמע הושמטו.",
   "Next: {x}": "הבא: {x}",
   "Next week": "השבוע הבא",
   "Back to the week": "חזרה לשבוע",
@@ -53,29 +56,64 @@ ITALIANO.addLanguage({
   "Hide meanings": "להסתיר פירושים",
   "Play all words": "להשמיע את כל המילים",
   "Stop": "עצירה",
+  "Show this form": "הצגת הצורה הזאת",
+  "Beyond this level's exam: practised here, never asked in the mock exam": "מעבר למבחן של הרמה הזאת: מתרגלים כאן, אבל זה לא מופיע במבחן הניסיון",
+  "Hide the forms": "הסתרת הצורות",
   "Thinking…": "חושב…",
   "Explain more": "הסבר נוסף",
   "A round on this week's words and forms: matching, listening, meaning and gap fills. Anything you miss comes back once at the end.": "סבב על המילים והצורות של השבוע: התאמה, האזנה, פירושים והשלמת חסר. כל מה שטעיתם בו יחזור פעם אחת בסוף.",
   "Sentence building, gap fills and translation, with a few questions from earlier weeks mixed in.": "בניית משפטים, השלמת חסר ותרגום, בתוספת כמה שאלות משבועות קודמים.",
   "Start": "התחלה",
+  "{r} of {n} right.": "{r} מתוך {n} נכונות.",
+  "Useful phrases": "ביטויים שימושיים",
+  "Your part:": "התפקיד שלך:",
+  "Say each of your lines after the other person's: the app checks which words it heard.": "אמרו כל אחת מהשורות שלכם אחרי השורה של האדם השני: האפליקציה בודקת אילו מילים שמעה.",
+  "Say each of your lines after the other person's, then rate yourself.": "אמרו כל אחת מהשורות שלכם אחרי השורה של האדם השני, ואז דרגו את עצמכם.",
+  "Answer the questions": "ענו על השאלות",
+  "Play your part": "שחקו את התפקיד שלכם",
+  "Show translation": "להציג תרגום",
+  "This device has no voice: read the text instead. Questions on what is heard are left out.": "אין קול במכשיר הזה: קראו את הטקסט במקום. השאלות על מה שנשמע הושמטו.",
+  "Show the text": "הצגת הטקסט",
+  "This week's situation and texts in practice: replies, everyday texts, a form to fill in and, with sound, announcements and gap dictation.": "המצב והטקסטים של השבוע בתרגול: תשובות, טקסטים יומיומיים, טופס למילוי, ועם קול גם הודעות והכתבה עם חסרים.",
   "You hear six sentences. Type each one exactly. Use the slow button as often as you need.": "תשמעו שישה משפטים. הקלידו כל אחד בדיוק כפי שנשמע. אפשר להשתמש בכפתור ההשמעה האיטית כמה שצריך.",
   "You hear six sentences. Repeat each one aloud and the app checks which words it heard.": "תשמעו שישה משפטים. חזרו על כל אחד בקול, והאפליקציה תבדוק אילו מילים היא שמעה.",
   "You hear six sentences. Repeat each one aloud and rate yourself. (Automatic checking needs Chrome on a computer or the Claude desktop app.)": "תשמעו שישה משפטים. חזרו על כל אחד בקול ודרגו את עצמכם. (בדיקה אוטומטית דורשת Chrome במחשב או את אפליקציית Claude למחשב.)",
+  "Twenty questions, no second tries. Score 70% or more to complete the week.": "עשרים שאלות, בלי ניסיון שני. השיגו 70% ומעלה כדי להשלים את השבוע.",
   "Sixteen questions, no second tries. Score 70% or more to complete the week.": "שש-עשרה שאלות, בלי ניסיון שני. השיגו 70% ומעלה כדי להשלים את השבוע.",
   "Start the check": "להתחיל בבוחן",
   "Not there yet. Review the grammar and practice rounds, then try again.": "עוד לא. חזרו על הדקדוק ועל סבבי התרגול ונסו שוב.",
-  "{r} of {n} right.": "{r} מתוך {n} נכונות.",
-  "Answer the questions": "ענו על השאלות",
-  "Show translation": "להציג תרגום",
+  "Part {n} of {m}": "חלק {n} מתוך {m}",
+  "Fill in the form from the text.": "מלאו את הטופס לפי הטקסט.",
+  "Fill in the form": "מלאו את הטופס",
   "Four exchanges done: this block is complete. Keep talking as long as you like.": "ארבעה חילופי דברים הושלמו: הקטע הזה הושלם. אפשר להמשיך לדבר כמה שרוצים.",
+  "not marked · your own rating: {x}": "ללא ציון · ההערכה העצמית שלך: {x}",
+  "not marked · no sound": "לא נבדק · בלי קול",
+  "not marked": "ללא ציון",
+  "{n} of {m} sections marked": "{n} מתוך {m} חלקים קיבלו ציון",
+  "Leave this section unmarked": "להשאיר את החלק הזה ללא ציון",
   "Next section": "החלק הבא",
+  "Your own rating is not a mark: this section will be shown as not marked.": "הערכה עצמית אינה ציון: החלק הזה יוצג כחלק ללא ציון.",
+  "The examiner's questions": "שאלות הבוחן",
+  "Answer each question aloud. This part is practice and is not marked.": "ענו על כל שאלה בקול. החלק הזה הוא תרגול ואינו נבדק.",
+  "Show a model answer": "הצגת תשובה לדוגמה",
+  "I can't listen right now: leave this section unmarked": "אני לא יכול/ה להקשיב עכשיו: להשאיר את החלק בלי ציון",
   "Section {n} of 5": "חלק {n} מתוך 5",
+  "Each recording can be played twice.": "אפשר להשמיע כל הקלטה פעמיים.",
   "Start section": "להתחיל בחלק",
+  "This device has no voice, so the listening section cannot be done here: it is not marked.": "אין קול במכשיר הזה, ולכן אי אפשר לעשות כאן את חלק ההאזנה: הוא לא נבדק.",
+  "No section was marked, so the exam is not passed. Not marked: {list}.": "אף חלק לא קיבל ציון, ולכן הבחינה לא עברה. ללא ציון: {list}.",
+  "Passed on the marked sections only. Not marked: {list}.": "עבר רק לפי החלקים שקיבלו ציון. ללא ציון: {list}.",
+  "Not passed, on the marked sections only. Not marked: {list}.": "לא עבר, לפי החלקים שקיבלו ציון בלבד. ללא ציון: {list}.",
+  "You reached the pass mark in every section that was marked. In the real exam every section is marked, so sit the others with the tutor when you can.": "הגעתם לציון המעבר בכל חלק שקיבל ציון. במבחן האמיתי כל החלקים מקבלים ציון, אז כשתוכלו, עשו את השאר עם המורה.",
   "You reached the pass mark in every section. You are ready for the next level.": "השגתם ציון עובר בכל החלקים. אתם מוכנים לרמה הבאה.",
-  "In CILS you need 11 out of 20 in every section. Rework the sections below 11, then retake the exam: the questions change each time.": "ב-CILS צריך 11 מתוך 20 בכל חלק. חזרו על החלקים שבהם קיבלתם פחות מ-11 וגשו שוב למבחן: השאלות משתנות בכל פעם.",
+  "In CILS at this level you need {p} out of {m} in every section. Rework the sections below {p}, then retake the exam: the questions change each time.": "ב-CILS ברמה הזו צריך {p} מתוך {m} בכל חלק. חזרו על החלקים שבהם קיבלתם פחות מ-{p} וגשו שוב למבחן: השאלות משתנות בכל פעם.",
   "Back to the course": "חזרה לקורס",
-  "A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes. You pass with 11 out of 20 in every section.": "מבחן תרגול בחמשת החלקים של CILS: הבנת הנשמע, הבנת הנקרא, דקדוק, כתיבה ודיבור. הקצו 45 עד 60 דקות. עוברים עם 11 מתוך 20 בכל חלק.",
+  "The questions are in Italian, as in the exam. Writing and speaking use tasks you have not seen in the units.": "השאלות באיטלקית, כמו במבחן. בכתיבה ובדיבור יש משימות שלא הופיעו ביחידות.",
+  "A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes.": "מבחן תרגול בחמשת החלקים של CILS: הבנת הנשמע, הבנת הנקרא, דקדוק, כתיבה ודיבור. הקצו 45 עד 60 דקות.",
+  "At this level each section is out of {m} and you pass with {p} or more in every section (so at least {n} out of {t} in all).": "ברמה הזו כל חלק נבדק מתוך {m}, ועוברים עם {p} ומעלה בכל חלק (כלומר לפחות {n} מתוך {t} בסך הכול).",
+  "The tutor marks writing and speaking. Without it, a section you rate yourself or leave is shown as not marked, and the result is decided on the marked sections only.": "המורה נותן ציון על הכתיבה והדיבור. בלעדיו, חלק שהערכתם בעצמכם או השארתם מוצג כחלק ללא ציון, והתוצאה נקבעת רק לפי החלקים שקיבלו ציון.",
   "Your last result": "התוצאה האחרונה שלכם",
+  "This result was saved before the exam used the CILS scale for each level, when a writing or speaking section could count as passed without a mark. It no longer counts: retake the exam.": "התוצאה הזו נשמרה לפני שהמבחן עבר לסולם של CILS לכל רמה, כשחלק הכתיבה או הדיבור יכול היה להיחשב כעובר בלי ציון. היא כבר לא נחשבת: גשו שוב למבחן.",
   "You have not finished every week of this level yet. You can still sit the exam to see where you stand.": "עוד לא סיימתם את כל השבועות של הרמה הזאת. אפשר בכל זאת לגשת למבחן כדי לראות איפה אתם עומדים.",
   "Start the exam": "להתחיל במבחן",
   "Flashcards on a schedule: each word comes back just before you would forget it. {d} due today, {f} new, {t} in your deck.": "כרטיסיות לפי לוח זמנים: כל מילה חוזרת רגע לפני שתשכחו אותה. {d} לחזרה היום, {f} חדשות, {t} בחפיסה.",
@@ -195,7 +233,7 @@ ITALIANO.addLanguage({
   "Reset progress": "לאפס התקדמות",
   "{d} of {n} steps done": "{d} מתוך {n} שלבים הושלמו",
   "Mastered": "נלמד היטב",
-  "Numbers, days, dates and the time: short rounds you can play any time, beside the weekly units.": "מספרים, ימים, תאריכים ושעות: סבבים קצרים שאפשר לתרגל בכל זמן, לצד יחידות השבוע.",
+  "The alphabet, numbers, countries, days, dates and the time: short rounds you can play any time, beside the weekly units.": "האלפבית, מספרים, ארצות, ימים, תאריכים ושעות: סבבים קצרים שאפשר לתרגל בכל זמן, לצד יחידות השבוע.",
   "Practise this any time:": "אפשר לתרגל את זה בכל זמן:",
   "Mixed practice": "תרגול מעורב",
   "Ten questions from the steps you have passed. It brings back what you missed; it does not change a step's result.": "עשר שאלות מהשלבים שעברתם. הוא מחזיר את מה ששגיתם בו, ואינו משנה את התוצאה של שלב.",
@@ -206,7 +244,7 @@ ITALIANO.addLanguage({
   "Another mixed round": "עוד סבב מעורב",
   "All topics": "כל הנושאים",
   "Basics": "היסודות",
-  "Each step is a round of ten questions, from recognising to writing. You pass a step at 80%; what you miss comes back next time.": "כל שלב הוא סבב של עשר שאלות, מזיהוי ועד כתיבה. עוברים שלב ב־80%; מה שטעיתם בו יחזור בפעם הבאה.",
+  "Each step is a short round of questions, from recognising to writing. You pass a step at 80%; what you miss comes back next time.": "כל שלב הוא סבב קצר של שאלות, מזיהוי ועד כתיבה. עוברים שלב ב־80%; מה שטעיתם בו יחזור בפעם הבאה.",
   "Step {n}": "שלב {n}",
   "Up next": "הבא בתור",
   "Passed. Best: {p}%": "הושלם. התוצאה הטובה ביותר: {p}%",
@@ -224,6 +262,8 @@ ITALIANO.addLanguage({
   "Learn": "לומדים",
   "Ascolta e parla": "",
   "Listen and speak": "מקשיבים ומדברים",
+  "In pratica": "",
+  "In real life": "בחיים האמיתיים",
   "Verso l'esame": "",
   "Exam skills": "מיומנויות למבחן",
   "Parole": "",
@@ -240,6 +280,12 @@ ITALIANO.addLanguage({
   "Speaking: repeat aloud": "דיבור: חזרה בקול",
   "Pratica 2": "",
   "Practice: sentences": "תרגול: משפטים",
+  "Situazione": "",
+  "The situation: listen, then play a part": "המצב: האזינו, ואז שחקו תפקיד",
+  "Testi": "",
+  "Everyday texts and announcements": "טקסטים יומיומיים והודעות",
+  "Pratica 3": "",
+  "Practice: in real life": "תרגול: בחיים האמיתיים",
   "Lettura": "",
   "Reading": "קריאה",
   "Scrittura": "",
@@ -297,7 +343,9 @@ ITALIANO.addLanguage({
   "Unblock them if this was not intended.": "בטלו את החסימה אם זה לא היה מכוון.",
   "Turned away: no invite code is set, so nobody new can join": "נדחה: לא הוגדר קוד הזמנה, ולכן אף אחד חדש לא יכול להצטרף",
   "Set INVITE_CODE_SHA512 in the server settings.": "הגדירו את INVITE_CODE_SHA512 בהגדרות השרת.",
+  "The letters, and spelling a name or an e-mail address": "האותיות, ואיות של שם או של כתובת דוא\"ל",
   "Counting, prices, hundreds, thousands and years": "ספירה, מחירים, מאות, אלפים ושנים",
+  "Countries, nationalities, capitals and continents": "ארצות, לאומים, ערי בירה ויבשות",
   "The days of the week": "ימות השבוע",
   "The months and dates": "החודשים והתאריכים",
   "Telling the time, on a clock and in timetables": "מה השעה: בשעון ובלוחות זמנים",
@@ -312,6 +360,12 @@ ITALIANO.addLanguage({
   "Quarter past, half past, quarter to": "ורבע, וחצי, רבע ל־",
   "Every five minutes": "כל חמש דקות",
   "The 24-hour clock of timetables": "שעון 24 השעות של לוחות הזמנים",
+  "The names of the letters": "שמות האותיות",
+  "Spelling names, surnames and e-mail addresses": "איות של שמות פרטיים, שמות משפחה וכתובות דוא\"ל",
+  "Countries with their article": "ארצות עם התווית שלהן",
+  "Nationalities, for him and for her": "לאומים, לגבר ולאישה",
+  "Capitals, and di + the article": "ערי בירה, ו־di עם התווית",
+  "The continents": "היבשות",
   "Learn 0 to 20 by heart: every larger number is built from them.": "למדו בעל פה את 0 עד 20: כל מספר גדול יותר בנוי מהם.",
   "Watch the spelling: **quattro** has two t's, **cinque** ends in **-que**, **dieci** has an **i** before the **e**.": "שימו לב לכתיב: ב־**quattro** יש שתי t, **cinque** מסתיים ב־**-que**, וב־**dieci** יש **i** לפני ה־**e**.",
   "11 to 16 end in **-dici**; 17 to 19 begin with **dici-**: **diciassette**, **diciotto**, **diciannove**.": "המספרים 11 עד 16 מסתיימים ב־**-dici**, ו־17 עד 19 מתחילים ב־**dici-**: **diciassette**, **diciotto**, **diciannove**.",
@@ -320,12 +374,13 @@ ITALIANO.addLanguage({
   "A number that ends in **-tré** has an accent: **ventitré**. On its own, **tre** has none.": "מספר שמסתיים ב־**-tré** נכתב עם סימן טעם: **ventitré**. המילה **tre** לבדה נכתבת בלעדיו.",
   "The word **euro** never changes: **un euro**, **due euro**.": "המילה **euro** לא משתנה: **un euro**, **due euro**.",
   "Cents follow with **e**: **due euro e cinquanta** is **2,50 €**. Italian writes prices with a comma.": "הסנטים באים אחרי **e**: **due euro e cinquanta** הוא **2,50 €**. באיטלקית כותבים מחירים עם פסיק.",
+  "Under one euro people say **centesimi**: **cinquanta centesimi** is **0,50 €**. This step practises prices from one euro up.": "מתחת לאירו אחד אומרים **centesimi**: **cinquanta centesimi** הוא **0,50 €**. בשלב הזה מתרגלים מחירים מאירו אחד ומעלה.",
   "**cento** never changes: **duecento**, **trecento**, **novecento**.": "**cento** לא משתנה: **duecento**, **trecento**, **novecento**.",
   "The rest follows in the same word: **centoventi**, **duecentocinquanta**.": "השאר נכתב באותה מילה: **centoventi**, **duecentocinquanta**.",
   "Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.": "לפני **ottanta** בדרך כלל נופלת ה־**o** של **cento**: **centottanta**. לפני **uno** ו־**otto** היא נשארת: **centouno**, **centootto**.",
   "1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**.": "1000 הוא **mille**; מ־2000 והלאה **-mila**: **duemila**, **diecimila**.",
   "Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**.": "שנים נקראות כמו מספרים רגילים: **millenovecentonovanta**, **duemilaventisei**.",
-  "Italian writes a dot in large numbers: **10.000**. A million is **un milione**, two million **due milioni**.": "באיטלקית כותבים נקודה במספרים גדולים: **10.000**. מיליון הוא **un milione**, שני מיליון **due milioni**.",
+  "Italian writes a dot in large numbers: **10.000**. Four-digit numbers often go without it (**9900**), and years never take it (**2026**). A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "באיטלקית כותבים נקודה במספרים גדולים: **10.000**. מספרים בני ארבע ספרות נכתבים לעיתים קרובות בלעדיה (**9900**), ושנים אף פעם לא מקבלות אותה (**2026**). מיליון הוא **un milione**, שני מיליון **due milioni**; מיליארד הוא **un miliardo**.",
   "The week starts on Monday. Days take a small letter.": "השבוע מתחיל ביום שני. שמות הימים נכתבים באות קטנה.",
   "The five days in **-dì** have an accent on the last letter.": "לחמשת הימים שמסתיימים ב־**-dì** יש סימן טעם על האות האחרונה.",
   "**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.": "**sabato** הוא השבת הזאת; **il sabato** הוא כל שבת. כל הימים בלשון זכר, חוץ מ־**la domenica**.",
@@ -343,8 +398,31 @@ ITALIANO.addLanguage({
   "After that people often say the next hour **meno** the minutes left: **Sono le sette meno venti**. **Sono le sei e quaranta** is also right.": "אחרי חצי אומרים לרוב את השעה הבאה **meno** הדקות שנותרו: **Sono le sette meno venti**. גם **Sono le sei e quaranta** נכון.",
   "For *at* a time say **alle**: **alle otto**; but **all'una**, **a mezzogiorno**, **a mezzanotte**.": "ל״בשעה מסוימת״ אומרים **alle**: **alle otto**; אבל **all'una**, **a mezzogiorno**, **a mezzanotte**.",
   "Timetables, shops and television use the 24-hour clock: **18:30** is **le diciotto e trenta**.": "לוחות זמנים, חנויות וטלוויזיה משתמשים בשעון 24 שעות: **18:30** הוא **le diciotto e trenta**.",
-  "There the minutes are plain numbers: no **quarto**, **mezza** or **meno**.": "שם הדקות הן מספרים פשוטים: בלי **quarto**, **mezza** או **meno**.",
-  "In conversation the same time is **le sei e mezza**.": "בשיחה אותה שעה היא **le sei e mezza**.",
+  "A timetable gives the minutes as plain numbers, without **quarto**, **mezza** or **meno**: **le diciotto e quindici**.": "בלוח זמנים הדקות הן מספרים פשוטים, בלי **quarto**, **mezza** או **meno**: **le diciotto e quindici**.",
+  "In conversation **18:30** is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.": "בשיחה **18:30** היא **le sei e mezza**; אפשר לשמוע גם **le diciotto e mezza**, וגם זה מתקבל כאן.",
+  "Italian has 21 letters of its own. **j**, **k**, **w**, **x** and **y** appear in words from other languages.": "באיטלקית יש 21 אותיות משלה. **j**, **k**, **w**, **x** ו־**y** מופיעות במילים משפות אחרות.",
+  "Say a letter by its name: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).": "אומרים אות בשמה: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).",
+  "**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.": "**v** היא **vu** או **vi**; **w** היא **doppia vu**; **y** היא **ipsilon** או **i greca**; **j** היא **i lunga**.",
+  "To spell, say the letters one by one: **Rossi** is **erre, o, esse, esse, i**. For two the same you can also say **doppia esse**.": "כדי לאיית אומרים את האותיות אחת אחת: **Rossi** הוא **erre, o, esse, esse, i**. לשתי אותיות זהות אפשר לומר גם **doppia esse**.",
+  "On the phone people add a city to each letter: **erre come Roma**, **a come Ancona**.": "בטלפון מוסיפים לכל אות שם של עיר: **erre come Roma**, **a come Ancona**.",
+  "In an e-mail address **@** is **chiocciola**, **.** is **punto** and **-** is **trattino**; the part after **@** is read as words: **esempio punto it**.": "בכתובת דוא\"ל **@** היא **chiocciola**, **.** היא **punto** ו־**-** הוא **trattino**; את החלק שאחרי **@** קוראים כמילים: **esempio punto it**.",
+  "In a name **'** is **apostrofo** and a space is **spazio**. Say **maiuscola** for a capital letter inside the name: **D'Amico** is **di, apostrofo, a maiuscola, emme, i, ci, o**. The first letter needs nothing.": "בשם **'** הוא **apostrofo** ורווח הוא **spazio**. לאות גדולה בתוך השם אומרים **maiuscola**: **D'Amico** הוא **di, apostrofo, a maiuscola, emme, i, ci, o**. לאות הראשונה לא צריך להוסיף דבר.",
+  "A country takes the article: **la Germania**, **il Brasile**, **l'Italia**, **gli Stati Uniti**, **i Paesi Bassi**.": "שם של ארץ בא עם תווית: **la Germania**, **il Brasile**, **l'Italia**, **gli Stati Uniti**, **i Paesi Bassi**.",
+  "Most countries ending in **-a** are feminine: **la Francia**, **la Spagna**. Not all: **il Canada**.": "רוב הארצות שמסתיימות ב־**-a** הן בנקבה: **la Francia**, **la Spagna**. לא כולן: **il Canada**.",
+  "*In* a country is **in**, without the article: **in Italia**, **in Germania**; but **negli Stati Uniti**, **nei Paesi Bassi**.": "*ב־*ארץ זה **in**, בלי תווית: **in Italia**, **in Germania**; אבל **negli Stati Uniti**, **nei Paesi Bassi**.",
+  "Nationalities take a small letter: **tedesco**, **italiana**.": "לאומים נכתבים באות קטנה: **tedesco**, **italiana**.",
+  "Those in **-o** have a feminine in **-a**: **lui è russo**, **lei è russa**. Those in **-e** stay the same: **lui è francese**, **lei è francese**.": "למילים ב־**-o** יש צורת נקבה ב־**-a**: **lui è russo**, **lei è russa**. מילים ב־**-e** לא משתנות: **lui è francese**, **lei è francese**.",
+  "For the United States the exact word is **statunitense**; **americano** is also common. **belga** is the same for him and her.": "לארצות הברית המילה המדויקת היא **statunitense**; גם **americano** נפוצה. **belga** זהה לגבר ולאישה.",
+  "*From* a city is **di**: **Lui è di Berlino.** Of the cities here only **il Cairo** keeps its article: **Lei è del Cairo.**": "*מ*עיר אומרים **di**: **Lui è di Berlino.** מבין הערים כאן רק **il Cairo** שומרת על התווית: **Lei è del Cairo.**",
+  "**di** and the article make one word: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i).": "**di** והתווית מתחברות למילה אחת: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i).",
+  "For example: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**": "לדוגמה: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**",
+  "A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.": "לעיר אין תווית: **di Berlino**. יוצא דופן כאן הוא **il Cairo**: **del Cairo**.",
+  "The continents: **l'Europa**, **l'Africa**, **l'Asia**, **l'Oceania**, **il Nord America**, **il Sud America**.": "היבשות: **l'Europa**, **l'Africa**, **l'Asia**, **l'Oceania**, **il Nord America**, **il Sud America**.",
+  "You will also hear **l'America del Nord** and **l'America del Sud**.": "שומעים גם **l'America del Nord** ו־**l'America del Sud**.",
+  "*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**; with the two Americas **nel Nord America**, **nel Sud America**, or **in America del Nord**.": "*ב־*יבשת זה **in**: **in Europa**, **in Asia**, **in Africa**; עם שתי האמריקות **nel Nord America**, **nel Sud America**, או **in America del Nord**.",
+  "Each round asks every number from 0 to 20 once.": "כל סבב שואל על כל מספר מ־0 עד 20 פעם אחת.",
+  "You have practised all {total} numbers. This time round: {n} of {total}.": "תרגלתם את כל {total} המספרים. בסיבוב הנוכחי: {n} מתוך {total}.",
+  "Numbers practised so far: {n} of {total}. The rounds go through all of them before any comes back.": "מספרים שתרגלתם עד עכשיו: {n} מתוך {total}. הסבבים עוברים על כולם לפני שמספר כלשהו חוזר.",
   "Monday": "יום שני",
   "Tuesday": "יום שלישי",
   "Wednesday": "יום רביעי",
@@ -364,16 +442,53 @@ ITALIANO.addLanguage({
   "October": "אוקטובר",
   "November": "נובמבר",
   "December": "דצמבר",
+  "Argentina": "ארגנטינה",
+  "Australia": "אוסטרליה",
+  "Austria": "אוסטריה",
+  "Belgium": "בלגיה",
+  "Brazil": "ברזיל",
+  "Canada": "קנדה",
+  "China": "סין",
+  "Egypt": "מצרים",
+  "France": "צרפת",
+  "Germany": "גרמניה",
+  "Japan": "יפן",
+  "Greece": "יוון",
+  "India": "הודו",
+  "England": "אנגליה",
+  "Ireland": "אירלנד",
+  "Italy": "איטליה",
+  "Morocco": "מרוקו",
+  "Mexico": "מקסיקו",
+  "Peru": "פרו",
+  "Poland": "פולין",
+  "Portugal": "פורטוגל",
+  "Russia": "רוסיה",
+  "Spain": "ספרד",
+  "the United States": "ארצות הברית",
+  "Sweden": "שוודיה",
+  "Switzerland": "שווייץ",
+  "Tunisia": "תוניסיה",
+  "Turkey": "טורקיה",
+  "the Netherlands": "הולנד",
+  "Europe": "אירופה",
+  "Africa": "אפריקה",
+  "Asia": "אסיה",
+  "North America": "צפון אמריקה",
+  "South America": "דרום אמריקה",
+  "Oceania": "אוקיאניה",
   "Listen. Which number is it?": "הקשיבו. איזה מספר זה?",
   "Listen. Which price is it?": "הקשיבו. איזה מחיר זה?",
   "Listen. Which date is it?": "הקשיבו. איזה תאריך זה?",
   "Listen. Which time is it?": "הקשיבו. איזו שעה זו?",
   "Listen. What does it mean?": "הקשיבו. מה הפירוש?",
+  "Listen. Which letter is it?": "הקשיבו. איזו אות זו?",
   "Which number is this?": "איזה מספר זה?",
   "Which price is this?": "איזה מחיר זה?",
   "Which date is this?": "איזה תאריך זה?",
   "Which time is this?": "איזו שעה זו?",
   "What does this mean?": "מה הפירוש?",
+  "Which letter has this name?": "לאיזו אות יש השם הזה?",
   "Type the number you hear, in digits": "הקלידו בספרות את המספר שאתם שומעים",
   "Type the price you hear, in digits": "הקלידו בספרות את המחיר שאתם שומעים",
   "Type the time you hear, in digits": "הקלידו בספרות את השעה שאתם שומעים",
@@ -398,7 +513,22 @@ ITALIANO.addLanguage({
   "Put the months in order": "סדרו את החודשים לפי הסדר",
   "How do people usually say this time in conversation?": "איך אומרים את השעה הזאת בדרך כלל בשיחה?",
   "Here the timetable form is wanted (24-hour clock).": "כאן נדרשת הצורה של לוח הזמנים (שעון 24 שעות).",
+  "What is this letter called?": "איך קוראים לאות הזאת?",
+  "Which continent is it in?": "באיזו יבשת היא נמצאת?",
+  "Write the name of this letter": "כתבו את שם האות",
+  "Write it in Italian, with its article": "כתבו באיטלקית, עם התווית",
+  "Right nationality, but check the ending: is it a man or a woman?": "הלאום נכון, אבל בדקו את הסיומת: מדובר בגבר או באישה?",
+  "Write the missing word": "כתבו את המילה החסרה",
+  "Put **di** and the article together: **della**, **del**, **dell'**, **degli**, **dei**.": "חברו את **di** והתווית: **della**, **del**, **dell'**, **degli**, **dei**.",
+  "Write the missing words": "כתבו את המילים החסרות",
+  "Listen to the spelling and type the word": "הקשיבו לאיות והקלידו את המילה",
+  "Read the spelling and type the word": "קראו את האיות והקלידו את המילה",
+  "Listen. Which name is spelled?": "הקשיבו. איזה שם מאייתים?",
+  "Which name is spelled here?": "איזה שם מאוית כאן?",
+  "Which is the right spelling?": "מהו האיות הנכון?",
+  "Spell it: write the names of the letters, one by one": "אייתו: כתבו את שמות האותיות, אחת אחרי השנייה",
   "Match each time with its digits": "התאימו כל שעה לספרות שלה",
+  "Match each letter with its name": "התאימו כל אות לשמה",
   "Match each number with its digits": "התאימו כל מספר לספרות שלו",
   "Extra practice from": "תרגול נוסף מתוך",
   "Could not reach the server, so you are still signed in. Your progress on this device is kept.": "לא ניתן היה להגיע לשרת, ולכן אתם עדיין מחוברים. ההתקדמות שלכם במכשיר הזה נשמרה.",
@@ -424,22 +554,67 @@ ITALIANO.addLanguage({
   "Speech recognition is busy. Try again in a moment.": "זיהוי הדיבור עסוק. נסו שוב בעוד רגע.",
   "You have reached today's limit for the speaking check. Try again tomorrow.": "הגעתם למגבלה היומית של בדיקת הדיבור. נסו שוב מחר.",
   "Accented letters": "אותיות עם סימן טעם",
+  "Type the missing word": "הקלידו את המילה החסרה",
   "Type what you hear": "הקלידו את מה שאתם שומעים",
   "Choose the right answer": "בחרו בתשובה הנכונה",
+  "Streets": "רחובות",
+  "Places on the map, with the nearest street": "המקומות במפה, עם הרחוב הקרוב",
+  "Show the route": "הצגת המסלול",
+  "Hide the route": "הסתרת המסלול",
+  "True or false?": "נכון או לא נכון?",
+  "Put the lines of the conversation in order": "סדרו את שורות השיחה לפי הסדר",
+  "What do you answer?": "מה עונים?",
+  "Listen and type the missing word": "האזינו והקלידו את המילה החסרה",
   "Listen. What does the sentence mean?": "הקשיבו. מה פירוש המשפט?",
   "Complete the sentence so that it means what is written under it": "השלימו את המשפט כך שמשמעותו תהיה מה שכתוב מתחתיו",
+  "Type the past participle": "הקלידו את צורת הבינוני הפעול (participio passato)",
+  "Type the infinitive": "הקלידו את שם הפועל",
+  "Type the plural": "הקלידו את צורת הרבים",
+  "Type the singular": "הקלידו את צורת היחיד",
+  "Type the feminine": "הקלידו את צורת הנקבה",
+  "Type the masculine": "הקלידו את צורת הזכר",
+  "Type the opposite": "הקלידו את ההפך",
   "Choose the right form": "בחרו את הצורה הנכונה",
+  "Type the verb form": "הקלידו את צורת הפועל",
+  "Who? Choose the person": "מי? בחרו את הגוף",
+  "blank": "חסר",
+  "Complete the word: type all of it": "השלימו את המילה: הקלידו את כולה",
+  "Match each question with its answer": "התאימו כל שאלה לתשובה שלה",
+  "Join the two halves of each sentence": "חברו את שני החצאים של כל משפט",
+  "Match each verb with the words that go with it": "התאימו כל פועל למילים שהולכות איתו",
+  "Match each word with its opposite": "התאימו כל מילה להפך שלה",
+  "Match each sign with its meaning": "התאימו כל שלט למשמעות שלו",
+  "Complete the text": "השלימו את הטקסט",
+  "Say it formally, with Lei": "אמרו את זה בלשון רשמית, עם Lei",
+  "Say it informally, with tu": "אמרו את זה בלשון לא רשמית, עם tu",
+  "Put it in the plural": "העבירו לרבים",
+  "Put it in the singular": "העבירו ליחיד",
+  "Make it negative": "הפכו את המשפט לשלילי",
+  "Put it in the passato prossimo": "העבירו ל-passato prossimo",
+  "Put it in the imperfetto": "העבירו ל-imperfetto",
+  "Rewrite it with a pronoun": "כתבו מחדש עם כינוי גוף",
+  "Make it a question": "הפכו את זה לשאלה",
+  "Put the sentences in order": "סדרו את המשפטים לפי הסדר",
+  "Masculine or feminine? Sort each noun.": "זכר או נקבה? מיינו כל שם עצם.",
+  "Masculine": "זכר",
+  "Feminine": "נקבה",
+  "Who says it? Sort each line of the conversation.": "מי אומר את זה? מיינו כל שורה בשיחה.",
   "Leave this round": "לצאת מהסבב",
+  "Right": "נכון",
+  "Wrong": "לא נכון",
   "Why?": "למה?",
   "One more try": "ניסיון נוסף",
   "You missed this one earlier": "בשאלה הזאת טעיתם קודם",
   "Round complete": "הסבב הושלם",
+  "Play ({n} left)": "השמעה (נותרו {n})",
+  "No more plays": "לא נותרו השמעות",
   "Play": "להשמיע",
   "Play again": "להשמיע שוב",
+  "Check": "בדיקה",
+  "{r} of {n} fields right": "{r} מתוך {n} שדות נכונים",
   "Type the digits": "הקלידו ספרות",
   "Type in Italian": "הקלידו באיטלקית",
   "Your answer": "התשובה שלכם",
-  "Check": "בדיקה",
   "Right letters, but check the accents.": "האותיות נכונות, אבל בדקו את סימני הטעם.",
   "Almost: one small spelling slip.": "כמעט: טעות כתיב קטנה אחת.",
   "Right word. Learn it with its article.": "המילה נכונה. למדו אותה יחד עם התווית שלה.",
@@ -456,9 +631,36 @@ ITALIANO.addLanguage({
   "Say it aloud, compare with the recording, then rate yourself:": "אמרו בקול, השוו להקלטה ודרגו את עצמכם:",
   "Not yet": "עוד לא",
   "I said it well": "יצא טוב",
+  "Your turn: say your line aloud": "תורכם: אמרו את השורה שלכם בקול",
   "Listen, then say it aloud": "הקשיבו ואז אמרו בקול",
+  "Not a pair. Try again.": "זה לא זוג. נסו שוב.",
   "{n} slips": "{n} טעויות",
   "Match each Italian word with its meaning": "התאימו כל מילה באיטלקית לפירוש שלה",
+  "No slips": "בלי טעויות",
+  "Your order": "הסדר שלכם",
+  "Take back the last line": "החזירו את השורה האחרונה",
+  "Line {n} of {m}": "שורה {n} מתוך {m}",
+  "Taken back": "הוחזרה",
+  "Gap {n} of {m}": "חסר {n} מתוך {m}",
+  "{r} of {n} gaps right": "{r} מתוך {n} חסרים נכונים",
+  "Announcement": "הודעה ברמקול",
+  "Answering machine": "משיבון",
+  "Voicemail": "הודעה קולית",
+  "Weather forecast": "תחזית מזג האוויר",
+  "Message": "הודעה",
+  "Guide": "מדריך",
+  "Radio": "רדיו",
+  "Form": "טופס",
+  "Table": "טבלה",
+  "Card": "כרטיס",
+  "Ticket": "כרטיס נסיעה",
+  "Notice": "מודעה",
+  "Sign": "שלט",
+  "Signs": "שלטים",
+  "Advert": "פרסומת",
+  "Instructions": "הוראות",
+  "Poster": "כרזה",
+  "Street map": "מפת רחובות",
   "Week {n} of {m}": "שבוע {n} מתוך {m}",
   "Play the dialogue": "להשמיע את הדיאלוג",
   "Listen first without the text. Then show the Italian, and only then the translation.": "הקשיבו קודם בלי הטקסט. אחר כך הציגו את הטקסט באיטלקית, ורק אז את התרגום.",
@@ -477,15 +679,14 @@ ITALIANO.addLanguage({
   "target {a}-{b}": "יעד: {a}–{b}",
   "Model answer": "תשובה לדוגמה",
   "Compare your answer with the model. How close were you?": "השוו את התשובה שלכם לדוגמה. עד כמה הייתם קרובים?",
-  "Far off": "רחוק",
-  "Partly": "חלקית",
-  "Close": "קרוב",
-  "As good": "טוב באותה מידה",
+  "This is your own rating: it is shown with your result, but it is not a mark and does not count towards passing.": "זו ההערכה העצמית שלכם: היא מוצגת עם התוצאה, אבל היא אינה ציון ואינה נחשבת למעבר המבחן.",
   "Show the model answer": "להציג את התשובה לדוגמה",
+  "In the exam the model answer is shown after the tutor's mark.": "בבחינה תשובת הדוגמה מוצגת אחרי הציון של המורה.",
+  "Rate myself instead (not marked)": "אדרג את עצמי במקום (ללא ציון)",
   "Write or say a few words first.": "כתבו או אמרו קודם כמה מילים.",
   "The tutor is reading your answer…": "המורה קורא את התשובה שלכם…",
-  "exam pass mark is 11": "ציון המעבר במבחן הוא 11",
-  "below the exam pass mark of 11": "מתחת לציון המעבר במבחן (11)",
+  "exam pass mark is {n}": "ציון המעבר במבחן הוא {n}",
+  "below the exam pass mark of {n}": "מתחת לציון המעבר במבחן ({n})",
   "Your answer, corrected": "התשובה שלכם, מתוקנת",
   "Get feedback from the tutor": "לקבל משוב מהמורה",
   "The tutor is not available in this view, so check yourself against the model answer.": "המורה אינו זמין בתצוגה הזאת, אז בדקו את עצמכם מול התשובה לדוגמה.",
@@ -501,11 +702,77 @@ ITALIANO.addLanguage({
   "For example: when do I use essere and when avere in the past?": "למשל: מתי משתמשים ב-essere ומתי ב-avere בזמן עבר?",
   "Ask": "לשאול",
   "The tutor is writing a new text for you. This can take up to a minute…": "המורה כותב לכם טקסט חדש. זה עלול לקחת עד דקה…",
-  "Done. Ask for another text whenever you like.": "מוכן. אפשר לבקש טקסט נוסף מתי שרוצים."
+  "Done. Ask for another text whenever you like.": "מוכן. אפשר לבקש טקסט נוסף מתי שרוצים.",
+  "Far off": "רחוק",
+  "Partly": "חלקית",
+  "Close": "קרוב",
+  "As good": "טוב באותה מידה"
  },
  "levels": {
   "A1": {
-   "blurb": "בסיום הרמה הזאת תוכלו להציג את עצמכם, להזמין אוכל ושתייה, להתמצא בעיר, לדבר על המשפחה, הבית ושגרת היום, לתכנן תוכניות פשוטות ולספר מה עשיתם אתמול."
+   "blurb": "בסיום הרמה הזאת תוכלו להציג את עצמכם, להזמין אוכל ושתייה, להתמצא בעיר, לדבר על המשפחה, הבית ושגרת היום, לתכנן תוכניות פשוטות ולספר מה עשיתם אתמול.",
+   "exam": {
+    "writing": [
+     {
+      "prompt": "כתבו מייל לחבר או לחברה והזמינו אותם לקולנוע בסוף השבוע: היום, השעה, איפה נפגשים."
+     },
+     {
+      "prompt": "כתבו הודעה להודות לחבר או לחברה על ארוחת ערב בביתם: אמרו ממה נהניתם ומה אתם רוצים לעשות בפעם הבאה."
+     },
+     {
+      "prompt": "כתבו פתק לשכן או לשכנה: אתם נעדרים כמה ימים. בקשו מהם לעשות משהו בשבילכם, אמרו מתי אתם חוזרים והודו להם."
+     }
+    ],
+    "forms": [
+     {
+      "en": "בוקר טוב, אני לורה רינלדי ואני רוצה להוציא תעודת זהות. אני איטלקייה ונולדתי בנאפולי ב־21/10/1992. עכשיו אני גרה ועובדת בבולוניה: אני עיתונאית. כתובת המייל שלי היא laura.rinaldi@example.com."
+     },
+     {
+      "en": "ערב טוב, שמי קרלה קונטי. נולדתי במודנה ב־07/05/1990. אני רופאת שיניים ועובדת במרפאה במרכז. אני רוצה ללמוד צרפתית בערב. הנייד שלי הוא 348 555 0191 וכתובת המייל שלי היא carla.conti@example.com."
+     }
+    ],
+    "speaking": [
+     {
+      "prompt": "דברו על לימוד האיטלקית.",
+      "points": [
+       "כמה זמן אתם לומדים איטלקית ואיפה",
+       "מתי יש לכם שיעורים",
+       "ממה אתם נהנים ומה קשה לכם",
+       "מה אתם רוצים לעשות עם האיטלקית שלכם"
+      ]
+     },
+     {
+      "prompt": "דברו על המדינה שלכם.",
+      "points": [
+       "איפה היא נמצאת",
+       "הבירה והשפה",
+       "במה היא מפורסמת",
+       "איך הקיץ שם"
+      ]
+     },
+     {
+      "prompt": "דברו על חג שאתם חוגגים בכל שנה, למשל חג המולד או ראש השנה האזרחית.",
+      "points": [
+       "איזה חג זה",
+       "עם מי אתם חוגגים אותו",
+       "מה אתם אוכלים ומה אתם עושים",
+       "מה עשיתם בשנה שעברה"
+      ]
+     }
+    ],
+    "questions": [
+     "איך קוראים לך?",
+     "מאיפה אתה?",
+     "איפה אתה גר?",
+     "מה עיסוקך?",
+     "בן כמה אתה?",
+     "יש לך אחים או אחיות?",
+     "מה אתה עושה בזמן הפנוי?",
+     "באיזו שעה אתה קם בבוקר?",
+     "איך אתה מגיע לעבודה?",
+     "אילו שפות אתה מדבר?"
+    ]
+   }
   },
   "A2": {
    "blurb": "בסיום הרמה הזאת תוכלו לדבר על העבר ועל העתיד, לספר סיפורים פשוטים ולהסתדר בקניות, בנסיעות, בענייני בריאות ובהשוואות יומיומיות באיטלקית טבעית."
@@ -519,12 +786,13 @@ ITALIANO.addLanguage({
  },
  "units": {
   "a1-01": {
-   "subtitle": "ברכות והיכרות",
+   "subtitle": "ברכות, שמות, tu או Lei",
    "goals": [
-    "לברך לשלום ולהיפרד",
+    "לברך ולהיפרד בשעות שונות של היום",
     "לומר את שמכם ולשאול לשמו של מישהו אחר",
-    "להשתמש במילות נימוס בסיסיות",
-    "לבחור בין tu הלא רשמי ל-Lei הרשמי"
+    "לשאול מה שלום מישהו ולענות",
+    "לבחור בין tu ל־Lei",
+    "לבקש ממישהו לחזור על דבריו, ולאיית את השם שלכם"
    ],
    "vocab": [
     [
@@ -552,6 +820,22 @@ ITALIANO.addLanguage({
      "ביי, נתראה בקרוב!"
     ],
     [
+     "נעים מאוד",
+     "נעים מאוד, אני Giulia."
+    ],
+    [
+     "שלום",
+     "שלום! אני קיארה."
+    ],
+    [
+     "ברוך הבא",
+     "ברוך הבא, טום!"
+    ],
+    [
+     "להתראות",
+     "תודה, טום, להתראות!"
+    ],
+    [
      "כן",
      "כן, אני Paolo."
     ],
@@ -560,8 +844,12 @@ ITALIANO.addLanguage({
      "לא, אני לא Marco."
     ],
     [
+     "ו־ (וגם)",
+     "אני Anna והוא Marco."
+    ],
+    [
      "בבקשה (כשמבקשים משהו)",
-     "רגע אחד, בבקשה."
+     "איך קוראים לך, בבקשה?"
     ],
     [
      "תודה",
@@ -580,8 +868,24 @@ ITALIANO.addLanguage({
      "סליחה, אתה מר Bianchi?"
     ],
     [
-     "נעים מאוד",
-     "נעים מאוד, אני Giulia."
+     "שיעור",
+     "סליחה, השיעור הוא עם פאולו ביאנקי?"
+    ],
+    [
+     "כיתה",
+     "מארי בכיתה A1 עם אליס."
+    ],
+    [
+     "בוודאי",
+     "מרקו, נתראה בשיעור? - בוודאי, נתראה בקרוב!"
+    ],
+    [
+     "איך מאייתים את זה?",
+     "Walker? איך מאייתים את זה?"
+    ],
+    [
+     "אתה יכול לחזור על זה? (רשמי)",
+     "סליחה, גברתי, את יכולה לחזור על זה?"
     ],
     [
      "מה שלומך? (לא רשמי)",
@@ -601,25 +905,46 @@ ITALIANO.addLanguage({
     ],
     [
      "גברת, גב'",
-     "ערב טוב, גברת Bianchi!"
+     "ערב טוב, גברת רוסי!"
     ],
     [
      "חבר (זכר)",
-     "Paolo הוא חבר של Anna."
+     "מרקו הוא החבר של שרה."
     ],
     [
      "חברה (נקבה)",
      "Sara היא חברה של Marco."
     ],
     [
-     "ו־ (וגם)",
-     "אני Anna והוא Marco."
+     "טוב מאוד / מצוין",
+     "אני מרגיש מצוין, תודה!"
+    ],
+    [
+     "ככה-ככה",
+     "לוקה מרגיש ככה-ככה."
+    ],
+    [
+     "רע",
+     "קיארה לא מרגישה טוב."
+    ],
+    [
+     "אדם",
+     "האדם שעם שרה הוא לוקה."
+    ],
+    [
+     "עלמה, גברת צעירה",
+     "סליחה, העלמה, איך קוראים לך?"
     ]
+   ],
+   "fields": [
+    "ברכות והיכרות",
+    "ביטויי נימוס וביטויים בכיתה",
+    "אנשים ומה שלומם"
    ],
    "grammar": [
     {
-     "h": "כינויי הגוף והפועל essere (להיות): יחיד",
-     "body": "**Essere** פירושו *להיות*. בעברית אומרים \"אני מרקו\" בלי פועל, אבל באיטלקית הפועל הזה הכרחי. כמו כל פועל באיטלקית, צורתו משתנה בכל גוף. מכיוון שצורת הפועל כבר מראה מי מדבר, האיטלקים בדרך כלל משמיטים את כינוי הגוף: **Sono Marco** נכון בדיוק כמו **Io sono Marco**.\n\nכדי לשלול משפט, שימו **non** מיד לפני הפועל: **Non sono Marco**. כדי לשאול שאלה, שמרו על אותו סדר מילים ופשוט הרימו את הקול בסוף המשפט: **Sei Luca?**",
+     "h": "כינויי גוף (נושא) ו־essere: יחיד",
+     "body": "**Essere** (להיות) משתנה לפי הגוף: **io sono**, **tu sei**, **lui / lei è**, ו־**Lei è** כשפונים בצורה רשמית לאדם אחד.\n\nצורת הפועל כבר מראה למי הכוונה, ולכן בדרך כלל משמיטים את כינוי הגוף: **Sono Emma** מספיק. אומרים את הכינוי רק להדגשה או להבלטת ניגוד: **Io sono Marco, e tu?**\n\nכדי ליצור משפט שלילי, שימו את **non** ממש לפני הפועל: **Non sono Luca.**\n\nשאלת כן/לא שומרת על סדר המילים של המשפט החיובי; רק הקול עולה בסוף: **Sei Tom?**",
      "table": [
       [
        "io",
@@ -643,15 +968,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "אני Emma.",
-      "אתה Luca?",
-      "היא Sara.",
-      "אני לא Paolo."
+      "היי, אני שרה.",
+      "סליחה, אתה טום?",
+      "לא, אני לא ג'וליה.",
+      "הוא פבלו, החבר של טום."
      ]
     },
     {
      "h": "איך אומרים את השם: mi chiamo",
-     "body": "הדרך הרגילה לומר את שמכם היא **mi chiamo**, מילולית *אני קורא לעצמי*. למדו את שלוש הצורות שלמטה כביטויים מוכנים. כדי לשאול, אמרו **Come ti chiami?** לחבר או לאדם צעיר, ו-**Come si chiama?** למבוגר שאינכם מכירים.",
+     "body": "כדי לומר את שמכם, באיטלקית אומרים **mi chiamo** (ממש 'אני קורא לעצמי'). בינתיים למדו את שלוש הצורות כביטויים מוכנים: **mi chiamo**, **ti chiami**, **si chiama**.\n\nחבר או חבר לכיתה שואלים **Come ti chiami?** למורה או למבוגר שאינכם מכירים שואלים **Come si chiama?** אותו **si chiama** פירושו גם 'שמו' או 'שמה'.\n\nאפשר גם פשוט לומר **sono** ושמכם: **Sono Emma.**",
      "table": [
       [
        "(io) mi chiamo",
@@ -671,49 +996,87 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "קוראים לי Anna.",
-      "איך קוראים לך? (לא רשמי)",
-      "מה שמך, גברתי?"
+      "שמי טום, נעים מאוד.",
+      "היי! איך קוראים לך?",
+      "ערב טוב, גברתי, איך קוראים לך?"
      ]
     },
     {
      "h": "Tu או Lei?",
-     "body": "באיטלקית יש שתי מילים לפנייה לאדם אחד (*אתה / את*). השתמשו ב-**tu** עם חברים, בני משפחה, ילדים ובני גילכם במצבים לא רשמיים. השתמשו ב-**Lei** (נכתב ב-L גדולה) עם זרים, עם אנשים מבוגרים, ובחנויות או במשרדים. **Lei** מקבל את אותה צורת פועל כמו *הוא / היא*: **Lei è** פירושו גם *היא* וגם *אתה / את (רשמי)*.\n\nאותה חלוקה מופיעה בביטויים יומיומיים: **scusa** ו-**come stai?** הולכים עם *tu*; **scusi** ו-**come sta?** הולכים עם *Lei*.",
+     "body": "השתמשו ב־**tu** עם חברים, משפחה, חברים לכיתה וילדים. השתמשו ב־**Lei** עם מבוגרים שאינכם מכירים, עם עובדים במשרדים ובחנויות, ועם המורה שלכם.\n\n**Lei** (כאן נכתב באות גדולה) לוקח את אותה צורת פועל כמו **lui / lei**: **Lei è**, **come sta?**, **come si chiama?**\n\nביטויים יומיומיים רבים באים בזוגות, אחד ל־tu ואחד ל־Lei: **scusa / scusi**, **come stai? / come sta?**, **e tu? / e Lei?**\n\nכדי לבקש ממישהו לחזור על דבריו, אומרים **puoi ripetere?** עם tu ו־**può ripetere?** עם Lei. למדו אותם כביטויים קבועים, והוסיפו **per favore** כדי להישמע מנומסים יותר.\n\nעם **Lei** משתמשים לעתים קרובות בתואר: **signore**, **signora**, **signorina**. לפני שם משפחה **signore** מאבד את ה־e שבסופו: **il signor Rossi**, **Buonasera, signor Rossi!** לבדו הוא שומר עליה: **Grazie, signore.** **Signora** ו־**signorina** אינן משתנות: **la signora Rossi**.\n\nכדי לענות על **come stai?** או **come sta?**, אומרים **benissimo**, **molto bene**, **bene**, **così così** או **male**, לעתים קרובות עם **grazie**; ואז שואלים בחזרה עם **e tu?** או **e Lei?**",
+     "table": [
+      [
+       "scusa",
+       "scusi",
+       "סליחה, סלח לי"
+      ],
+      [
+       "come stai?",
+       "come sta?",
+       "מה שלומך?"
+      ],
+      [
+       "come ti chiami?",
+       "come si chiama?",
+       "איך קוראים לך?"
+      ],
+      [
+       "e tu?",
+       "e Lei?",
+       "ואתה?"
+      ],
+      [
+       "puoi ripetere?",
+       "può ripetere?",
+       "אתה יכול לחזור על זה?"
+      ]
+     ],
      "examples": [
-      "היי, Luca! מה שלומך?",
-      "בוקר טוב, גברתי. מה שלומך?",
-      "סליחה, אתה מר Rossi?"
+      "היי, אנה! מה שלומך?",
+      "בוקר טוב, אדוני, מה שלומך?",
+      "סליחה, אתה המורה?",
+      "המורה, אתה יכול לחזור על זה, בבקשה?"
      ]
     }
    ],
    "phrases": [
-    "היי, איך קוראים לך?",
-    "קוראים לי Anna, נעים מאוד.",
     "בוקר טוב, מה שמך?",
     "אני Marco, ואתה?",
     "שלומי טוב מאוד, תודה.",
     "את גברת Rossi?",
-    "לא, אני לא Paolo.",
     "הוא חבר של Sara.",
     "סליחה, את Giulia?",
     "תודה ולהתראות, גברתי!",
-    "תודה, Paolo, ולהתראות בקרוב!",
     "נעים להכיר, אני חברה של Marco.",
-    "קוראים לו Luca וקוראים לה Anna.",
-    "לילה טוב, Anna, להתראות בקרוב!",
     "כן, אני Giulia, נעים להכיר!",
-    "להתראות, מר Rossi, ותודה!"
+    "שלום, קוראים לי אמה ווקר.",
+    "סליחה, אנה, איך כותבים את זה?",
+    "סליחה, אתה יכול לחזור על זה?",
+    "היי, פבלו, ברוך הבא!",
+    "נתראה בשיעור, טום!",
+    "ערב טוב, העלמה, מה שלומך?",
+    "טוב מאוד, תודה, ואתה?",
+    "ככה-ככה, ואתה?",
+    "כן, כמובן, אני אמה ווקר.",
+    "ערב טוב, אדוני, וברוך הבא!",
+    "סליחה, המורה, איך כותבים את זה?",
+    "היי, מרקו! מה נשמע?",
+    "סליחה, מה? אתה יכול לחזור על זה?",
+    "תודה רבה, שרה! נתראה בקרוב!",
+    "ביי, לוקה! נתראה אחר כך!",
+    "היי, אני אלנה, ואיך קוראים לך?",
+    "בסדר, תודה. להתראות!"
    ],
    "dialogue": {
-    "setting": "שני סטודנטים נפגשים ביום הראשון בבית ספר לשפות בבולוניה.",
+    "setting": "מסדרון בית הספר ביום הראשון.",
     "lines": [
      "היי! אני Marco. ואת, איך קוראים לך?",
      "היי, Marco! קוראים לי Emma.",
      "נעים מאוד, Emma!",
      "נעים מאוד! מה שלומך?",
      "טוב, תודה. ואת?",
-     "טוב מאוד, תודה. סליחה, הוא Paolo?",
-     "לא, הוא לא Paolo. הוא Luca, חבר של Paolo.",
+     "טוב מאוד, תודה. סליחה, זה ג'ורג'ו?",
+     "לא, הוא לא ג'ורג'ו. הוא לוקה, החבר של ג'ורג'ו.",
      "והיא? היא Sara?",
      "כן, היא Sara, חברה של Luca.",
      "תודה, Marco. נתראה בקרוב!",
@@ -721,87 +1084,112 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "מה שלומה של Emma?",
+      "q": "מה שלום מרקו?",
       "options": [
-       "לא כל כך טוב",
+       "ככה-ככה",
+       "בסדר",
+       "לא טוב"
+      ]
+     },
+     {
+      "q": "מה שלום אמה?",
+      "options": [
+       "ככה-ככה",
        "טוב מאוד",
-       "היא לא אומרת"
+       "לא טוב"
       ]
      },
      {
-      "q": "מי זה Luca?",
+      "q": "לדעת אמה, מי הצעיר?",
       "options": [
-       "חבר של Paolo",
-       "חבר של Emma",
-       "המורה של Marco"
+       "מרקו",
+       "לוקה",
+       "ג'ורג'ו"
       ]
      },
      {
-      "q": "מי האישה שהם מדברים עליה?",
+      "q": "מהו שמו האמיתי של הצעיר?",
       "options": [
-       "Anna",
-       "Giulia",
-       "Sara"
+       "מרקו",
+       "ג'ורג'ו",
+       "לוקה"
       ]
      },
      {
-      "q": "מה שלום Marco?",
+      "q": "לפי מרקו, הצעיר הוא חבר של...",
       "options": [
-       "טוב",
-       "לא טוב",
-       "הוא לא אומר"
+       "ג'ורג'ו",
+       "אמה",
+       "פבלו"
       ]
      },
      {
-      "q": "לפי מה ש-Emma חושבת בהתחלה, מי הגבר?",
+      "q": "של מי שרה חברה?",
       "options": [
-       "Marco",
-       "Paolo",
-       "Luca"
-      ]
-     },
-     {
-      "q": "Sara היא החברה של מי?",
-      "options": [
-       "של Emma",
-       "של Paolo",
-       "של Luca"
+       "של אמה",
+       "של ג'ורג'ו",
+       "של לוקה"
       ]
      }
     ]
    },
    "drills": [
-    "אני Marco.",
-    "את Anna?",
-    "הוא Luca.",
-    "איך קוראים לך? (לא רשמי)",
-    "קוראים לי Giulia.",
-    "בוקר טוב, גברתי. מה שמך?",
-    "את גברת Rossi?",
-    "לא, אני לא Paolo.",
-    "אני Sara, ואתה?",
-    "סליחה, אתה מר Bianchi?",
-    "היי, Luca! מה שלומך?",
-    "קוראים לה Anna.",
-    "בוקר טוב, גברתי. מה שלומך?",
-    "היא Sara, חברה של Luca.",
-    "אתה חבר של Paolo?",
-    "הוא לא Marco.",
-    "איך קוראים לך? (לא רשמי)",
-    "קוראים לי Paolo.",
-    "אני לא Luca, אני Marco.",
-    "סליחה, את Giulia? (לא רשמי)",
-    "סליחה, את גברת Bianchi? (רשמי)",
-    "Sara היא חברה של Marco.",
-    "קוראים לו Marco ואותי קוראים Paolo.",
-    "היי, Anna! איך קוראים לו?",
-    "בוקר טוב, אדוני! אתה החבר של Marco? (פורמלי)",
-    "סליחה, גברתי, איך קוראים לך? (פורמלי)",
-    "סליחה, Marco, אתה החבר של Luca? (לא פורמלי)",
-    "ערב טוב, גברתי! את החברה של Giulia? (פורמלי)",
-    "סליחה, את Sara? (לא פורמלי)",
-    "ערב טוב, גברת Bianchi! מה שלומך? (פורמלי)",
-    "היי, Anna! את החברה של Luca? (לא פורמלי)"
+    "בוקר טוב, אני קיארה רוסי.",
+    "לא, אני לא שרה, אני ג'וליה.",
+    "היי, לוקה! אני החברה של אנה.",
+    "ערב טוב, גברתי, אני החבר של מרקו.",
+    "היי, את אנה?",
+    "סליחה, את החברה של ג'ורג'ו?",
+    "אתה בכיתה של פאולו ביאנקי? (לא רשמי)",
+    "ואתה, אתה החבר של לוקה?",
+    "הוא טום, החבר של אמה.",
+    "שרה היא החברה של קיארה.",
+    "אליס בכיתה A1.",
+    "סליחה, גברתי, את הגברת רוסי? (רשמי)",
+    "ערב טוב, העלמה, את אליס בראון?",
+    "ברוך הבא, אדוני! אתה החבר של פאולו? (רשמי)",
+    "בוקר טוב, קוראים לי מארי דובואה.",
+    "נעים מאוד, קוראים לי ג'ורג'ו.",
+    "שלום, גברתי, קוראים לי פבלו גרסיה.",
+    "קוראים לי לוקה, ואתה?",
+    "היי, אני טום. ואתה, איך קוראים לך?",
+    "סליחה, איך קוראים לך? את ג'וליה?",
+    "קוראים לך קיארה? (לא רשמי)",
+    "סליחה, קוראים לך פבלו? (לא רשמי)",
+    "קוראים לו ג'ורג'ו.",
+    "קוראים לחברה של מרקו שרה.",
+    "קוראים לה אליס; היא החברה של אמה.",
+    "סליחה, אדוני, איך קוראים לך?",
+    "ערב טוב! קוראים לך רוסי? (רשמי)",
+    "תודה, גברתי. ואת, איך קוראים לך?",
+    "העלמה, קוראים לך מארי דובואה? (רשמי)",
+    "סליחה, אמה, את בכיתה A1?",
+    "סליחה, גברתי, את מארי דובואה?",
+    "סליחה, המורה, אתה פאולו ביאנקי?",
+    "ערב טוב, מר רוסי, מה שלומך?",
+    "שלום, העלמה, מה שלומך? (רשמי)",
+    "היי! אני פבלו. ואתה, איך קוראים לך? (לא רשמי)",
+    "ככה ככה. ואתה, מרקו? (לא רשמי)",
+    "סליחה, גברת רוסי, את יכולה לחזור על זה? (רשמי)",
+    "סליחה, טום, אתה יכול לחזור על זה?",
+    "ג'ורג'ו, אתה יכול לחזור על זה, בבקשה? (לא רשמי)",
+    "היי, לוקה! אני בסדר. ואתה, מה שלומך?",
+    "בוקר טוב, העלמה! אני פאולו ביאנקי. ואת, איך קוראים לך?",
+    "סליחה, אדוני, אתה החבר של פאולו ביאנקי?",
+    "היי, פאולה! מה שלומך? - טוב, תודה. (לא רשמי)",
+    "קיארה, מה שלומך? - רע מאוד. (לא רשמי)",
+    "ערב טוב, גברתי. מה שלומך? - ככה ככה, תודה. ואתה? (רשמי)",
+    "סליחה, מה שלומה של לאורה? - היא בסדר, תודה.",
+    "בוקר טוב, מר קונטי! מה שלומך? (רשמי)",
+    "סליחה, אתה מר ריצ'י? (רשמי)",
+    "להתראות, מר מריני!",
+    "מר מורטי הוא החבר של פרנקו.",
+    "לואיג'י לא מרגיש טוב: הוא מרגיש רע.",
+    "בוקר טוב, המורה, מה שלומך? - טוב מאוד, תודה. ואתה? (רשמי)",
+    "תודה, אדוני, ולהתראות!",
+    "כן, אדוני, אני אמה ווקר. נעים להכיר!",
+    "סליחה, מר גאלי, אתה יכול לחזור על זה, בבקשה? (רשמי)",
+    "מה שלומו של טום? - הוא לא מרגיש רע: הוא מרגיש טוב מאוד."
    ],
    "roleplay": {
     "scenario": "אתם במסיבה של חבר ברומא, ומישהו שאינכם מכירים ניגש אליכם. ברכו אותו לשלום, אמרו את שמכם, שאלו לשמו ושאלו מה שלומו."
@@ -811,79 +1199,282 @@ ITALIANO.addLanguage({
     "en": "היי, Emma!\n\nקוראים לי Sara ואני חברה של Marco. נעים מאוד! מה שלומך? שלומי טוב מאוד, תודה.\n\nלמורה קוראים Paolo Bianchi. הוא לא מר Rossi! גברת Rossi היא המורה של Luca. Luca הוא חבר של Marco ושלומו טוב. ואת, את חברה של Giulia? Giulia מאוד נחמדה.\n\nסליחה, איך קוראים לחבר של Giulia? Luigi?\n\nתודה ונתראה בקרוב!\nSara",
     "questions": [
      {
-      "q": "מי זאת Sara?",
+      "q": "של מי שרה חברה?",
       "options": [
-       "המורה של Emma",
-       "חברה של Marco",
-       "אחותו של Luca"
+       "של לואיג'י",
+       "של לוקה",
+       "של מרקו"
+      ]
+     },
+     {
+      "q": "מה שלומה של Sara?",
+      "options": [
+       "לא טוב",
+       "ככה ככה",
+       "טוב מאוד"
       ]
      },
      {
       "q": "איך קוראים למורה?",
       "options": [
-       "Paolo Bianchi",
        "מר Rossi",
+       "Paolo Bianchi",
        "Luigi"
       ]
      },
      {
       "q": "מי זאת גברת Rossi?",
       "options": [
-       "חברה של Marco",
-       "חברה של Giulia",
-       "המורה של Luca"
-      ]
-     },
-     {
-      "q": "מה שלומה של Sara?",
-      "options": [
-       "טוב מאוד",
-       "לא טוב",
-       "היא לא אומרת"
+       "החבר של שרה",
+       "המורה של Luca",
+       "חברה של Giulia"
       ]
      },
      {
       "q": "מה שלום Luca?",
       "options": [
-       "ההודעה לא אומרת",
        "לא טוב",
-       "טוב"
+       "טוב",
+       "ככה ככה"
       ]
      },
      {
-      "q": "מה Sara אומרת על Giulia?",
+      "q": "מה שרה שואלת את אמה על ג'וליה?",
       "options": [
-       "היא חברה של Marco",
-       "היא המורה של Luca",
-       "היא נחמדה מאוד"
+       "איך מאייתים את השם ג'וליה",
+       "אם אמה היא חברה של ג'וליה",
+       "מה שלומה של ג'וליה"
       ]
      }
+    ],
+    "tf": [
+     "Sara היא חברה של Marco.",
+     "ג'וליה לא נחמדה.",
+     "לוקה הוא החבר של מרקו.",
+     "המורה הוא מר רוסי.",
+     "המורה של לוקה היא גברת רוסי.",
+     "לוקה לא מרגיש טוב.",
+     "ג'וליה נחמדה מאוד.",
+     "שם המורה הוא לואיג'י."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מה אומרים לחבר (tu) ומה למבוגר שאינכם מכירים (Lei)?",
+     "bins": [
+      "tu",
+      "Lei"
+     ]
+    },
+    {
+     "ask": "מה שלום האדם?",
+     "bins": [
+      "טוב",
+      "ככה ככה",
+      "לא טוב"
+     ]
+    },
+    {
+     "en": "היי! שמי טום ואני בכיתה A1. זה פבלו, החבר של אמה. ואתה, איך קוראים לך? אתה החבר של מרקו? מה שלומך? אני מרגיש טוב מאוד. נתראה בקרוב!"
+    },
+    {
+     "en": "סליחה, איך קוראים לך? (רשמי)"
+    },
+    {
+     "en": "מה שלומך? (רשמי)"
+    },
+    {
+     "en": "אתה החבר של מרקו? (רשמי)"
+    },
+    {
+     "en": "סליחה, אתה טום? (לא רשמי)"
+    },
+    {
+     "en": "טוב, תודה, ואתה? (לא רשמי)"
+    },
+    {
+     "en": "איך קוראים לך? (לא רשמי)"
+    },
+    {
+     "en": "אני לא ג'וליה."
+    },
+    {
+     "en": "הוא לא המורה."
+    }
+   ],
+   "pratica": {
+    "setting": "משרד בית הספר בבוקר הראשון. תלמידה חדשה אומרת את שמה ונשלחת לכיתה שלה.",
+    "lines": [
+     "בוקר טוב, במה אוכל לעזור?",
+     "בוקר טוב! כיתה A1, בבקשה?",
+     "בוודאי. איך קוראים לך?",
+     "שמי אמה ווקר.",
+     "סליחה, איך מאייתים Walker?",
+     "W, A, L, K, E, R.",
+     "תודה. כן, את בכיתה של פאולו ביאנקי, כיתה A1.",
+     "טוב, תודה! להתראות.",
+     "על לא דבר. להתראות, גברתי!"
+    ],
+    "phrases": [
+     [
+      "ברכה לפקיד",
+      "בוקר טוב, גברתי!"
+     ],
+     [
+      "מסירת שם פרטי ושם משפחה",
+      "אני אמה ווקר."
+     ],
+     [
+      "שאלה איך כותבים שם",
+      "סליחה, איך מאייתים את זה?"
+     ],
+     [
+      "בקשה לחזור על דבר מה (רשמי)",
+      "אפשר לחזור על זה, בבקשה?"
+     ],
+     [
+      "איות שם",
+      "Emma: E, M, M, A."
+     ],
+     [
+      "לומר שלא הבנתם",
+      "סליחה, מה?"
+     ],
+     [
+      "אישור שמדובר בכם",
+      "כן, בטח, זה אני."
+     ],
+     [
+      "להודות וללכת",
+      "תודה, להתראות!"
+     ]
+    ],
+    "tf": [
+     "אמה ווקר נמצאת בכיתה A1.",
+     "אמה נמצאת בכיתה B1.",
+     "Walker נכתב עם W.",
+     "שמה של אמה הוא אמה ביאנקי.",
+     "המורה של אמה הוא פאולו ביאנקי.",
+     "Walker נכתב עם L כפולה.",
+     "Walker נכתב עם K.",
+     "אמה לא נמצאת בכיתה A1."
+    ]
+   },
+   "realia": [
+    {
+     "en": "כיתה A1 - חדר 3 - מורה: פאולו ביאנקי\nשם | שם משפחה | כיתה\nאמה | ווקר | A1\nטום | האריס | A1\nפבלו | גרסיה | A1\nאנה | גרסיה | A1\nאליס | בראון | A1\nמארי | דובואה | A1",
+     "tf": [
+      "שמו של טום הוא טום האריס.",
+      "שמה של אליס הוא אליס דובואה.",
+      "כיתה A1 נמצאת בחדר 3.",
+      "שמו של פבלו הוא פבלו האריס.",
+      "שמה של מארי הוא מארי דובואה.",
+      "מארי נמצאת בכיתה B1.",
+      "אמה נמצאת בכיתה A1.",
+      "שמה של אמה הוא אמה בראון."
+     ]
+    },
+    {
+     "en": "שלום, שמי אנה גרסיה. אני בכיתה A1. המורה הוא פאולו ביאנקי.",
+     "tf": [
+      "אנה נמצאת בכיתה A1.",
+      "אנה נמצאת בכיתה B1.",
+      "שמה של אנה הוא אנה גרסיה.",
+      "שמה של אנה הוא אנה ווקר.",
+      "המורה של אנה הוא פאולו ביאנקי.",
+      "המורה של אנה הוא מר רוסי.",
+      "García נכתב עם K.",
+      "שמה של אנה הוא אנה ביאנקי."
+     ]
+    }
+   ],
    "writing": {
     "prompt": "כתבו הודעה קצרה לחבר חדש לכיתה. ברכו אותו לשלום, אמרו את שמכם, שאלו לשמו ומה שלומו, והיפרדו לשלום."
+   },
+   "writing2": {
+    "prompt": "מלאו את תג השם שלכם בבית הספר: שם, שם משפחה, כיתה ומורה."
    },
    "speaking": {
     "prompt": "אתם פוגשים בפעם הראשונה אדם מבוגר באירוע רשמי. הציגו את עצמכם בנימוס.",
     "points": [
      "ברכו את האדם באופן רשמי",
      "אמרו את שמכם",
-     "אמרו מה שלומכם",
+     "אמרו שנעים לכם להכיר אותם",
      "שאלו לשמו"
     ]
    }
   },
   "a1-02": {
-   "subtitle": "ארצות, לאומים והמספרים 0-20",
+   "subtitle": "מדינות, לאומים ושפות",
    "goals": [
-    "לומר מאיפה אתם",
-    "לומר מה הלאום שלכם ואילו שפות אתם מדברים",
-    "לספור מ-0 עד 20"
+    "לומר מאיפה אתם ולשאול אחרים",
+    "לומר מה הלאום שלכם",
+    "לומר באילו שפות אתם מדברים",
+    "לומר איפה אתם גרים",
+    "לומר מה אתם לא, עם non"
    ],
    "vocab": [
     [
      "איטליה",
      "איטליה יפה."
+    ],
+    [
+     "אנגליה",
+     "Emma מלונדון, באנגליה."
+    ],
+    [
+     "ארצות הברית",
+     "ארצות הברית גדולה."
+    ],
+    [
+     "צרפת",
+     "פריז נמצאת בצרפת."
+    ],
+    [
+     "ארץ, מדינה",
+     "מאיזו ארץ אתה?"
+    ],
+    [
+     "אוסטריה",
+     "אוסטריה קטנה, גרמניה גדולה."
+    ],
+    [
+     "ברזיל",
+     "ברזיל גדולה ויפה מאוד."
+    ],
+    [
+     "סין",
+     "אילריה איטלקייה, אבל היא גרה בסין."
+    ],
+    [
+     "גרמניה",
+     "רוברטו שוויצרי, אבל הוא גר בגרמניה."
+    ],
+    [
+     "יפן",
+     "אני מבולוניה, אבל אני גר ביפן."
+    ],
+    [
+     "פורטוגל",
+     "פורטוגל קטנה, אבל יפה מאוד."
+    ],
+    [
+     "ספרד",
+     "ספרד היא מדינה יפה מאוד."
+    ],
+    [
+     "שווייץ",
+     "שווייץ היא מדינה קטנה."
+    ],
+    [
+     "צפון",
+     "באיטליה, מילאנו בצפון ונאפולי בדרום."
+    ],
+    [
+     "דרום",
+     "הדרום יפה מאוד."
     ],
     [
      "איטלקי",
@@ -903,27 +1494,43 @@ ITALIANO.addLanguage({
     ],
     [
      "גרמני",
-     "Karl גרמני, מברלין."
+     "פרנקו הוא לא גרמני, הוא שווייצי."
     ],
     [
      "ספרדי",
-     "Carmen ספרדייה."
+     "פבלו ספרדי, אבל הוא גר בבולוניה."
     ],
     [
-     "אנגליה",
-     "Emma מלונדון, באנגליה."
+     "אוסטרי",
+     "אני לא גרמנייה: אני אוסטרית."
     ],
     [
-     "ארצות הברית",
-     "ארצות הברית גדולה."
+     "ברזילאי",
+     "אנחנו ברזילאים, לא פורטוגלים."
     ],
     [
-     "צרפת",
-     "פריז נמצאת בצרפת."
+     "סיני",
+     "אני מדבר קצת סינית."
     ],
     [
-     "ארץ, מדינה",
-     "מאיזו ארץ אתה?"
+     "יפני",
+     "אתם יפנים? לא, אנחנו סינים."
+    ],
+    [
+     "פורטוגלי",
+     "קרלה היא לא איטלקייה: היא פורטוגלייה."
+    ],
+    [
+     "שווייצי",
+     "פרנקו וסילביה הם שווייצים."
+    ],
+    [
+     "אירופי",
+     "אמה ופבלו אירופים, טום לא."
+    ],
+    [
+     "יבשת",
+     "ברזיל היא מדינה, לא יבשת."
     ],
     [
      "עיר",
@@ -964,12 +1571,41 @@ ITALIANO.addLanguage({
     [
      "קצת",
      "אני מדבר קצת איטלקית."
+    ],
+    [
+     "קטן",
+     "אנחנו כיתה קטנה."
+    ],
+    [
+     "בירה",
+     "רומא היא בירת איטליה."
+    ],
+    [
+     "עולם",
+     "העולם קטן!"
+    ],
+    [
+     "זר",
+     "כאן בבולוניה אני זר."
+    ],
+    [
+     "מפורסם",
+     "פירנצה היא עיר מפורסמת."
+    ],
+    [
+     "מילה",
+     "Ciao היא מילה איטלקית."
     ]
+   ],
+   "fields": [
+    "מדינות",
+    "לאומים",
+    "שפות ושמות תואר ראשונים"
    ],
    "grammar": [
     {
      "h": "Essere: כל שש הצורות",
-     "body": "לפניכם נטיית ההווה המלאה של **essere** (*להיות*). שימו לב ש-**sono** פירושו גם *אני* וגם *הם / הן*; ההקשר מבהיר למה הכוונה.\n\nכדי לומר מאיפה אתם, השתמשו ב-**essere di** + שם העיר שלכם: **Sono di Londra**. השאלה היא **Di dove sei?** (לא רשמי) או **Di dov'è?** (רשמי).",
+     "body": "**Essere** (להיות) הוא פועל חריג: למדו בעל פה את ששת צורותיו. באיטלקית בדרך כלל משמיטים את כינוי הגוף, כי הפועל כבר מראה מי מדבר: **Sono di Londra** פירושו אני מלונדון.\n\n**Sono** פירושו גם אני וגם הם: **sono inglese** (אני אנגלי), **sono inglesi** (הם אנגלים). שאר המשפט, או הנושא, מראה למה הכוונה.\n\nכדי לומר מאיזו עיר אתם, השתמשו ב־**essere di** + עיר: **Sono di Napoli**, **Siamo di Madrid**.\n\nכדי לשאול, אמרו **Di dove sei?** לחבר ו־**Di dov'è?** למי שאתם פונים אליו ב־Lei. **Dov'è** הוא קיצור של **dove è**.",
      "table": [
       [
        "io",
@@ -1003,15 +1639,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "מאיפה אתה? - אני מבוסטון.",
-      "אנחנו אנגלים.",
-      "אתם מרומא?",
-      "הם מפריז."
+      "מאיפה את, מארי? אני מפריז.",
+      "אמה ואני אנגלים.",
+      "פבלו, אנה, אתם ממדריד?",
+      "ג'וליה ומרקו איטלקים, אבל הם לא מבולוניה."
      ]
     },
     {
      "h": "התאמת שם התואר: -o, -a, -i, -e",
-     "body": "שם התואר באיטלקית משנה את סיומתו כדי להתאים לאדם או לדבר שהוא מתאר. לשמות תואר שמסתיימים ב-**-o** יש ארבע צורות: **-o** (זכר אחד), **-a** (נקבה אחת), **-i** (כמה זכרים או קבוצה מעורבת), **-e** (כמה נקבות). לשמות תואר שמסתיימים ב-**-e** יש רק שתיים: **-e** לאדם אחד, **-i** ליותר מאחד.\n\nשמות לאומים נכתבים באות קטנה. שם השפה הוא אותה מילה כמו הלאום בזכר יחיד: **Parlo italiano** (*אני מדבר איטלקית*), **Parli inglese?** (*אתה מדבר אנגלית?*).",
+     "body": "שם תואר מתאים לאדם או לדבר שהוא מתאר. לשמות תואר ב־**-o** יש ארבע צורות: **-o** לגבר אחד, **-a** לאישה אחת, **-i** לגברים, **-e** לנשים: **americano, americana, americani, americane**.\n\nלשמות תואר ב־**-e** יש רק שתי צורות, זהות לגברים ולנשים: **-e** ביחיד ו־**-i** ברבים: **inglese, inglesi**. קבוצה של גברים ונשים מקבלת את צורת הרבים בזכר: **Tom e Kate sono americani**.\n\nשמות לאום נכתבים באות קטנה: **italiano**, **francese**. שם השפה הוא צורת הזכר ביחיד של שם הלאום: **Parlo italiano**, **Parlo francese**.\n\nאותיות גדולות: שמות, ערים ומדינות נכתבים באות גדולה (**Emma**, **Londra**, **l'Inghilterra**); שמות לאום, שפות, ימים וחודשים לא. **Lei**, לשון הכבוד, נכתב לעתים קרובות באות גדולה.",
      "table": [
       [
        "italiano",
@@ -1039,55 +1675,48 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "Marco איטלקי ו-Giulia איטלקייה.",
-      "Tom ו-Kate אמריקאים.",
-      "Anna ו-Sara איטלקיות.",
-      "Emma אנגלייה."
+      "אמה ואנה אירופיות.",
+      "מארי צרפתייה ואליס אנגלייה.",
+      "פבלו ואנה ספרדים.",
+      "לוקה איטלקי וג'וליה איטלקייה."
      ]
     },
     {
-     "h": "המספרים 0-20",
-     "body": "למדו בעל פה את המספרים מאפס עד עשרים; כל מה שיבוא אחר כך בנוי עליהם. שימו לב לכתיב של **quattro**, **cinque** ו-**dieci**, ולכך ש-11-16 מסתיימים ב-**-dici** ואילו 17-19 מתחילים ב-**dici-**.",
+     "h": "Non, ו־di, a, in עם ערים ומדינות",
+     "body": "**Non** בא ישירות לפני הפועל: **Non sono inglese**, **Non parlo francese**. תשובה קצרה יכולה להתחיל ב־**no** ואז **non** לפני הפועל: **No, non sono di Roma**.\n\n**Di** + עיר אומר מאיפה אתם: **Sono di Madrid**. כדי לומר איפה אתם נמצאים או גרים, השתמשו ב־**a** + עיר וב־**in** + מדינה: **Abito a Bologna**, **Bologna è in Italia**.\n\nברחוב או בכיכר זה גם **in**, בלי תווית: **Abito in via Zamboni**, **in piazza Maggiore**. מספר הבית בא אחרי השם: **in via Zamboni 22**.\n\nלמדו את **abito** (אני גר), **abiti** (אתה גר) ו־**abita** (הוא גר או היא גרה; אתה גר, עם Lei) כצורות מוכנות, כמו **parlo** (אני מדבר) ו־**parli** (אתה מדבר). את הפועל כולו נלמד ביחידה מאוחרת יותר.",
      "table": [
       [
-       "0 zero",
-       "1 uno",
-       "2 due"
+       "non + פועל",
+       "Non sono inglese.",
+       "אני לא אנגלי."
       ],
       [
-       "3 tre",
-       "4 quattro",
-       "5 cinque"
+       "di + עיר",
+       "Sono di Madrid.",
+       "אני ממדריד."
       ],
       [
-       "6 sei",
-       "7 sette",
-       "8 otto"
+       "a + עיר",
+       "Abito a Bologna.",
+       "אני גר בבולוניה."
       ],
       [
-       "9 nove",
-       "10 dieci",
-       "11 undici"
+       "in + מדינה",
+       "Bologna è in Italia.",
+       "בולוניה נמצאת באיטליה."
       ],
       [
-       "12 dodici",
-       "13 tredici",
-       "14 quattordici"
-      ],
-      [
-       "15 quindici",
-       "16 sedici",
-       "17 diciassette"
-      ],
-      [
-       "18 diciotto",
-       "19 diciannove",
-       "20 venti"
+       "in + via / piazza (רחוב / כיכר)",
+       "Abito in via Zamboni.",
+       "אני גר ב־via Zamboni."
       ]
      ],
      "examples": [
-      "שלוש ארצות ושלוש שפות.",
-      "אנחנו חמישה עשר סטודנטים."
+      "טום לא אנגלי: הוא אמריקאי, מבוסטון.",
+      "אנה ממדריד, אבל היא גרה בבולוניה.",
+      "ג'וליה מנאפולי, אבל היא גרה בבולוניה.",
+      "אמה גרה ב־via Marconi 24.",
+      "אתה גר באנגליה? כן, אני גר בלונדון."
      ]
     }
    ],
@@ -1095,10 +1724,8 @@ ITALIANO.addLanguage({
     "סליחה, מאיפה אתה?",
     "אני מלונדון, אני אנגלי.",
     "אנחנו אמריקאים, מבוסטון.",
-    "אני מדבר קצת איטלקית.",
     "מאיפה את, גברתי?",
     "הם צרפתים, מפריז.",
-    "רומא היא עיר יפה מאוד.",
     "Anna ו-Sara איטלקיות.",
     "אני לא גרמני, אני אנגלי.",
     "אתם ספרדים? לא, אנחנו איטלקים.",
@@ -1107,7 +1734,13 @@ ITALIANO.addLanguage({
     "ארצות הברית היא מדינה גדולה.",
     "איפה Anna ו-Sara?",
     "קוראים לי Emma ואני אנגלייה.",
-    "אני מדבר אנגלית וקצת צרפתית."
+    "אני מדבר אנגלית וקצת צרפתית.",
+    "נעים להכיר, אני פבלו, ממדריד.",
+    "היי, מה שלומך? אתה מכאן?",
+    "סליחה, אתה שווייצרי?",
+    "החבר של מרקו אוסטרי.",
+    "החברה של שרה פורטוגזית.",
+    "תודה, אבל אני לא מדבר טוב מאוד."
    ],
    "dialogue": {
     "setting": "Giulia, סטודנטית איטלקייה, משוחחת עם Tom בהפסקה בבית הספר לשפות.",
@@ -1126,153 +1759,298 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "מאיפה Tom?",
+      "q": "האם טום אנגלי?",
       "options": [
+       "לא, הוא אמריקאי",
+       "לא, הוא ספרדי",
+       "כן, הוא אנגלי"
+      ]
+     },
+     {
+      "q": "מאיזו עיר טום?",
+      "options": [
+       "בוסטון",
        "לונדון",
-       "מדריד",
-       "בוסטון"
-      ]
-     },
-     {
-      "q": "מה Giulia אומרת על נאפולי?",
-      "options": [
-       "שהיא גדולה ויפה מאוד",
-       "שהיא קטנה",
-       "שהיא בצרפת"
-      ]
-     },
-     {
-      "q": "מה הלאום של Ana ו-Pablo?",
-      "options": [
-       "אמריקאים",
-       "ספרדים",
-       "איטלקים"
-      ]
-     },
-     {
-      "q": "מה הלאום של Tom?",
-      "options": [
-       "אנגלי",
-       "ספרדי",
-       "אמריקאי"
+       "מדריד"
       ]
      },
      {
       "q": "מאיזו עיר Giulia?",
       "options": [
-       "בוסטון",
-       "מדריד",
-       "נאפולי"
+       "נאפולי",
+       "מילאנו",
+       "רומא"
       ]
      },
      {
-      "q": "אילו שפות Tom אומר שהוא מדבר קצת?",
+      "q": "איך נאפולי, לדברי ג'וליה?",
       "options": [
-       "אנגלית וספרדית",
-       "איטלקית וצרפתית",
-       "גרמנית ואנגלית"
+       "קטנה אבל יפה",
+       "גדולה אבל לא יפה",
+       "גדולה ויפה מאוד"
+      ]
+     },
+     {
+      "q": "מה ג'וליה אומרת על האיטלקית של טום?",
+      "options": [
+       "הוא מדבר אותה רע",
+       "הוא לא מדבר אותה",
+       "הוא מדבר אותה טוב"
+      ]
+     },
+     {
+      "q": "אילו שפות טום מדבר קצת?",
+      "options": [
+       "איטלקית וספרדית",
+       "צרפתית וספרדית",
+       "איטלקית וצרפתית"
       ]
      }
     ]
    },
    "drills": [
-    "אנחנו איטלקים.",
-    "אתם מרומא?",
-    "Anna ו-Sara אנגליות.",
-    "Emma אנגלייה.",
-    "Giulia איטלקייה.",
-    "Tom ו-Bill אמריקאים.",
-    "Sara ו-Anna איטלקיות.",
-    "Paul ו-Marie צרפתים.",
-    "מאיפה אתה?",
-    "מאיפה אתה? - אני ממילאנו.",
-    "שלוש, ארבע, חמש, שש.",
-    "רומא היא עיר יפה.",
-    "אני מלונדון.",
-    "אתה אמריקאי?",
-    "היא צרפתייה, מפריז.",
-    "Tom ואני סטודנטים.",
-    "Carmen ספרדייה.",
-    "Karl גרמני.",
-    "רומא ופירנצה יפות.",
-    "מילאנו היא עיר גדולה.",
-    "שבע, שמונה, תשע, עשר.",
-    "שמונה עשרה, תשע עשרה, עשרים.",
-    "Marco הוא מנאפולי.",
-    "Karl ו-Hans הם גרמנים.",
-    "אתה ו-Paul צרפתים?",
-    "אני ו-Giulia מפירנצה.",
-    "נאפולי ומילאנו גדולות.",
-    "Carmen ו-Ana הן ספרדיות.",
-    "אנחנו עשרים: עשרה איטלקים ועשרה אמריקאים.",
-    "אחד עשר, שנים עשר, שלושה עשר, ארבעה עשר.",
-    "שתיים, ארבע, שש, שמונה.",
-    "אני מדבר שלוש שפות: איטלקית, אנגלית וצרפתית.",
-    "יש אחד עשר תלמידים.",
-    "אנחנו שישה חברים.",
-    "עשר, תשע, שמונה, שבע.",
-    "ארבעה עשר, חמישה עשר, שישה עשר.",
-    "מילאנו ורומא הן שתי ערים."
+    "אני מפירנצה, ואתה? (לא רשמי)",
+    "מארי, את צרפתייה? (לא רשמי)",
+    "סליחה, גברתי, את מרומא? (רשמי)",
+    "לאורה ואני בבולוניה.",
+    "אמה ואליס, אתן מלונדון? (רבים)",
+    "לואיג'י ורוברטו בברזיל.",
+    "מילאנו היא עיר גדולה מאוד.",
+    "מאיפה אתה, טום? (לא רשמי)",
+    "אנחנו מנאפולי, שבאיטליה.",
+    "אתם סטודנטים? (רבים)",
+    "אני אלנה ואני גרה באיטליה.",
+    "מר ביאנקי, אתה איטלקי? (רשמי)",
+    "שרה, את מכאן? (לא רשמי)",
+    "קרלה ולואיג'י הם חברים.",
+    "יפן היא מדינה גדולה.",
+    "אתה ומרקו ממילאנו? (לא רשמי)",
+    "שרה איטלקייה, מבולוניה.",
+    "מרקו ולוקה איטלקים.",
+    "לאורה וקיארה איטלקיות.",
+    "מרקו איטלקי, ממילאנו.",
+    "טום אמריקאי וגר בבולוניה.",
+    "אליס אנגלייה, מלונדון.",
+    "אנה ומארי אינן אנגליות.",
+    "אלנה צרפתייה, מפריז.",
+    "אלנה ומארי צרפתיות, מפריז.",
+    "פבלו אינו צרפתי, הוא ספרדי.",
+    "אנה אינה צרפתייה: היא ספרדייה.",
+    "נאפולי היא עיר יפה.",
+    "שווייץ ופורטוגל הן מדינות קטנות.",
+    "פרנקו גר בפירנצה.",
+    "אתה גר באוסטריה? (לא רשמי)",
+    "אני לא מדבר גרמנית, אני מדבר אנגלית.",
+    "טום מבוסטון, אבל הוא גר בבולוניה.",
+    "פבלו לא מרומא: הוא ממדריד.",
+    "אנה ופבלו אינם איטלקים.",
+    "סליחה, אתה גר במילאנו? (רשמי)",
+    "אלנה לא גרה בפריז: היא גרה באיטליה.",
+    "אני לא גר ברומא, אני גר בנאפולי.",
+    "לאורה גרה ב־via Dante 8.",
+    "נעים מאוד, אני קיארה, מרומא.",
+    "פורטוגל אינה מדינה גדולה.",
+    "אמה לא גרה בלונדון: היא גרה בבולוניה.",
+    "אתה גר ב־via Irnerio, טום? (לא רשמי)",
+    "פאולה גרה ב־piazza Garibaldi.",
+    "אני גר ב־piazza Verdi. ואתה? (לא רשמי)",
+    "אני מנאפולי, אבל אני גר כאן, ב־via Cavour.",
+    "שלום, רוברטו! אתה גר ב־piazza Garibaldi? (לא רשמי)",
+    "פרנקו אינו אוסטרי: הוא שווייצי.",
+    "אני מדבר פורטוגזית ואנגלית.",
+    "פבלו ממדריד, שבספרד.",
+    "ג'וליה ולאורה איטלקיות, מנאפולי.",
+    "אני סיני, אבל אני גר באיטליה.",
+    "סילביה שווייצרית וגרה בשווייץ.",
+    "אני גר בפריז, שבצרפת.",
+    "סליחה, אתה מדבר גרמנית? (לא רשמי)"
    ],
    "roleplay": {
     "scenario": "זה היום הראשון שלכם בבית ספר לאיטלקית בפירנצה. ספרו לחבר לכיתה מאיפה אתם, מה הלאום שלכם ואילו שפות אתם מדברים, ושאלו אותו את אותן שאלות."
    },
    "culture": "האיטלקים קשורים מאוד לעיר או לאזור שממנו באו, ולכן התשובה הטבעית לשאלה Di dove sei? היא שם של עיר (Sono di Napoli), ולא רק שם של מדינה. זכרו שבאיטלקית לאומים ושפות נכתבים באות קטנה: italiano, inglese.",
    "reading": {
-    "en": "שלום לכולם!\n\nקוראים לי Pablo ואני ספרדי, ממדריד. מדריד היא עיר גדולה מאוד ויפה מאוד. אני מדבר ספרדית, אנגלית וקצת איטלקית.\n\nAna ואני נמצאים כאן בבולוניה. Ana ספרדייה, ממדריד. אנחנו סטודנטים.\n\nכאן אנחנו שנים עשר סטודנטים מארבע ארצות. Tom אמריקאי, מבוסטון. Emma ו-Kate אנגליות, מלונדון. Marie צרפתייה, מפריז.\n\nואתם, מאיפה אתם? אתם איטלקים?\n\nנתראה בקרוב!\nPablo",
+    "en": "שלום לכולם!\n\nקוראים לי פבלו ואני ספרדי, ממדריד. מדריד היא עיר גדולה מאוד ויפה מאוד. אני מדבר ספרדית, אנגלית וקצת איטלקית.\n\nאנה ואני כאן בבולוניה. אנה ספרדייה, ממדריד. אנחנו סטודנטים.\n\nאנחנו כאן שנים עשר סטודנטים מארבע מדינות. טום אמריקאי, מבוסטון. אמה ואליס אנגליות, מלונדון. מארי צרפתייה, מפריז.\n\nואתם, מאיפה אתם? אתם איטלקים?\n\nנתראה בקרוב!\nפבלו",
     "questions": [
      {
-      "q": "מאיפה Pablo?",
+      "q": "מאיזו עיר פבלו?",
       "options": [
+       "מדריד",
        "בולוניה",
-       "פריז",
-       "מדריד"
+       "פריז"
       ]
      },
      {
-      "q": "אילו שפות Pablo מדבר?",
+      "q": "איך פבלו מתאר את מדריד?",
       "options": [
-       "ספרדית, אנגלית וקצת איטלקית",
-       "ספרדית וצרפתית",
-       "רק ספרדית"
+       "גדולה מאוד ויפה מאוד",
+       "קטנה אבל יפה",
+       "גדולה אבל לא יפה במיוחד"
       ]
      },
      {
-      "q": "כמה סטודנטים יש?",
+      "q": "כמה איטלקית פבלו מדבר?",
       "options": [
-       "ארבעה",
+       "בכלל לא",
+       "קצת",
+       "טוב מאוד"
+      ]
+     },
+     {
+      "q": "איפה פבלו ואנה עכשיו?",
+      "options": [
+       "בבולוניה",
+       "בלונדון",
+       "במדריד"
+      ]
+     },
+     {
+      "q": "מה הלאום של אנה?",
+      "options": [
+       "איטלקייה",
+       "ספרדייה",
+       "צרפתייה"
+      ]
+     },
+     {
+      "q": "כמה סטודנטים יש בכיתה?",
+      "options": [
+       "שלושה",
        "שנים עשר",
-       "עשרים"
-      ]
-     },
-     {
-      "q": "מי מלונדון?",
-      "options": [
-       "Tom",
-       "Marie",
-       "Emma ו-Kate"
-      ]
-     },
-     {
-      "q": "איפה Pablo ו-Ana עכשיו?",
-      "options": [
-       "במדריד",
-       "בבוסטון",
-       "בבולוניה"
-      ]
-     },
-     {
-      "q": "מכמה מדינות התלמידים?",
-      "options": [
-       "שתים עשרה",
-       "שתיים",
-       "ארבע"
+       "ארבעה"
       ]
      }
+    ],
+    "tf": [
+     "פבלו ממדריד.",
+     "מדריד היא עיר קטנה.",
+     "אנה ופבלו בבולוניה.",
+     "אנה איטלקייה.",
+     "טום מבוסטון.",
+     "הסטודנטים משלוש מדינות.",
+     "אליס אנגלייה.",
+     "אמה ואליס אמריקאיות."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "את מי המילה יכולה לתאר: רק גבר, רק אישה, או גבר או אישה?",
+     "bins": [
+      "רק גבר",
+      "רק אישה",
+      "גבר או אישה"
+     ]
+    },
+    {
+     "ask": "מדינה או עיר?",
+     "bins": [
+      "מדינה",
+      "עיר"
+     ]
+    },
+    {
+     "en": "היי! קוראים לי לאורה ואני איטלקייה, מנאפולי, אבל אני גרה בבולוניה. אמה ומרקו הם חברים של טום. טום אמריקאי, מבוסטון. אנה ופבלו, אתם ממדריד? ואתם, אתם מכאן?"
+    },
+    {
+     "en": "אני לא מדבר גרמנית."
+    },
+    {
+     "en": "מרקו לא ממילאנו."
+    },
+    {
+     "en": "אתה אנגלי? (לא רשמי)"
+    },
+    {
+     "en": "אני לא גר ברומא."
+    },
+    {
+     "en": "אתה לא מנאפולי. (לא רשמי)"
+    },
+    {
+     "en": "אנחנו לא מפירנצה."
+    }
+   ],
+   "pratica": {
+    "setting": "ליד הדלפק של משרד בית הספר, פבלו נרשם לשיעור איטלקית.",
+    "lines": [
+     "שלום! אפשר לעזור?",
+     "בוקר טוב. אני פבלו גרסיה, לשיעור האיטלקית.",
+     "איך מאייתים גרסיה?",
+     "G, A, R, C, I, A.",
+     "תודה. אתה ספרדי?",
+     "כן, אני ספרדי, ממדריד. אבל אני גר כאן בבולוניה.",
+     "ואיטלקית?",
+     "קצת. אבל אני מדבר ספרדית ואנגלית טוב.",
+     "מצוין. אתה בכיתה A1, עם פאולו ביאנקי.",
+     "תודה! להתראות בקרוב, גברתי."
+    ],
+    "phrases": [
+     [
+      "לשאול ולומר מה הלאום (רשמי)",
+      "אתה איטלקי? לא, אני ספרדי."
+     ],
+     [
+      "לשאול ולומר מה המוצא (רשמי)",
+      "סליחה, מאיפה אתה? אני ממדריד, שבספרד."
+     ],
+     [
+      "לומר איפה גרים",
+      "אני גר כאן, ב־Via Zamboni."
+     ],
+     [
+      "לומר אילו שפות מדברים",
+      "אני מדבר ספרדית, אנגלית ואיטלקית."
+     ],
+     [
+      "לומר 'קצת'",
+      "צרפתית? כן, קצת."
+     ],
+     [
+      "שלילה עם non",
+      "אני לא גר במדריד, אני גר בבולוניה."
+     ],
+     [
+      "לשאול 'ואתה?' בצורה רשמית",
+      "בסדר, תודה. ואתה?"
+     ],
+     [
+      "להודות",
+      "תודה ולהתראות, גברתי!"
+     ]
+    ],
+    "tf": [
+     "פבלו ספרדי, ממדריד.",
+     "פבלו גר במדריד.",
+     "פבלו בכיתה A1.",
+     "פבלו מבולוניה.",
+     "פבלו גר כאן בבולוניה.",
+     "פבלו כאן בשביל שיעור האנגלית.",
+     "פבלו בכיתה של פאולו ביאנקי.",
+     "פבלו בכיתה B1."
+    ]
+   },
+   "realia": [
+    {
+     "en": "קוראים לי פבלו גרסיה. אני ספרדי, ממדריד, שבספרד. אני מדבר ספרדית ואנגלית, וקצת איטלקית. אני בכיתת האיטלקית A1.",
+     "tf": [
+      "פבלו ספרדי.",
+      "פבלו מבולוניה.",
+      "מדריד נמצאת בספרד.",
+      "פבלו בכיתת הצרפתית.",
+      "פבלו בכיתה A1.",
+      "פבלו צרפתי, מפריז.",
+      "פבלו בכיתת האיטלקית.",
+      "מדריד נמצאת באיטליה."
+     ]
+    }
+   ],
    "writing": {
     "prompt": "כתבו פרופיל קצר לפורום המקוון של בית הספר לשפות שלכם. כתבו את שמכם, את העיר והלאום שלכם ואילו שפות אתם מדברים, ושאלו את הקורא שאלה אחת."
+   },
+   "writing2": {
+    "prompt": "מלאו את טופס ההרשמה של בית הספר עם הפרטים שלכם."
    },
    "speaking": {
     "prompt": "הציגו את עצמכם בפני הכיתה החדשה שלכם לאיטלקית.",
@@ -1285,17 +2063,15 @@ ITALIANO.addLanguage({
    }
   },
   "a1-03": {
-   "subtitle": "מזמינים קפה ומשהו קטן לאכול",
+   "subtitle": "הזמנה, מחירים ותשלום בבית הקפה",
    "goals": [
     "להזמין משהו לשתות ולאכול",
-    "לשאול כמה משהו עולה",
-    "להבין מחירים ומספרים עד 100"
+    "לשאול מה המחיר של דבר אחד ומה הסכום הכולל",
+    "לשלם ולהבין את הסכום",
+    "לומר מה רוצים עם או בלי",
+    "לקרוא מחירון וקבלה"
    ],
    "vocab": [
-    [
-     "בית קפה, בר",
-     "איפה בית הקפה?"
-    ],
     [
      "קפה (אספרסו)",
      "קפה, בבקשה."
@@ -1329,6 +2105,46 @@ ITALIANO.addLanguage({
      "כוס מים, בבקשה."
     ],
     [
+     "חם",
+     "התה חם מאוד."
+    ],
+    [
+     "קר",
+     "סליחה, הבירה קרה?"
+    ],
+    [
+     "מיץ תפוזים סחוט טרי",
+     "מיץ תפוזים סחוט טרי גדול, בבקשה."
+    ],
+    [
+     "לא מוגז (על מים)",
+     "מים לא מוגזים עולים אירו אחד."
+    ],
+    [
+     "מוגז",
+     "המים המוגזים קרים?"
+    ],
+    [
+     "ספל",
+     "תה בספל גדול, בבקשה."
+    ],
+    [
+     "משקה",
+     "תה הוא משקה חם."
+    ],
+    [
+     "אספרסו עם מעט חלב",
+     "בשבילי מקיאטו, בבקשה."
+    ],
+    [
+     "שוקו חם",
+     "אני לוקח שוקו חם וקרואסון."
+    ],
+    [
+     "בית קפה, בר",
+     "איפה בית הקפה?"
+    ],
+    [
      "קרואסון",
      "קרואסון וקפה, בבקשה."
     ],
@@ -1343,6 +2159,50 @@ ITALIANO.addLanguage({
     [
      "טוב, טעים",
      "הקפה טוב."
+    ],
+    [
+     "לאכול ארוחת בוקר",
+     "לארוחת בוקר אני שותה קפוצ'ינו ואוכל קרואסון."
+    ],
+    [
+     "ארוחת בוקר",
+     "לארוחת בוקר אני לוקח קפה ועוגייה."
+    ],
+    [
+     "עוגייה",
+     "קפה עם שתי עוגיות, בבקשה."
+    ],
+    [
+     "דגנים",
+     "לארוחת בוקר הייתי רוצה יוגורט עם דגנים."
+    ],
+    [
+     "חמאה",
+     "הייתי רוצה טוסט בלי חמאה, בבקשה."
+    ],
+    [
+     "בשר חזיר (פרושוטו)",
+     "הפרושוטו טעים מאוד."
+    ],
+    [
+     "יוגורט",
+     "יוגורט וקפה, בבקשה."
+    ],
+    [
+     "טוסט (כריך קלוי)",
+     "טוסט ותה, בבקשה."
+    ],
+    [
+     "מלוח",
+     "בשבילי קרואסון מלוח, בבקשה."
+    ],
+    [
+     "כריך (משולש של לחם רך)",
+     "כריך ומים מוגזים, בבקשה."
+    ],
+    [
+     "ריבה",
+     "קרואסון עם ריבה, בבקשה."
     ],
     [
      "הייתי רוצה",
@@ -1371,12 +2231,65 @@ ITALIANO.addLanguage({
     [
      "בלי",
      "קפה בלי סוכר."
+    ],
+    [
+     "לשלם",
+     "הייתי רוצה לשלם, בבקשה."
+    ],
+    [
+     "במזומן",
+     "הייתי רוצה לשלם במזומן."
+    ],
+    [
+     "מחירון",
+     "סליחה, איפה המחירון?"
+    ],
+    [
+     "כסף",
+     "הכסף כאן."
+    ],
+    [
+     "מיד",
+     "שני קפה? מיד!"
+    ],
+    [
+     "מחיר",
+     "שלושה אירו על מיץ תפוזים סחוט? זה מחיר טוב!"
+    ],
+    [
+     "עודף (כסף שמוחזר)",
+     "הנה העודף, גברתי."
+    ],
+    [
+     "כרטיס אשראי",
+     "הנה כרטיס האשראי."
+    ],
+    [
+     "סך הכול",
+     "סך הכול שישה אירו ועשרים."
+    ],
+    [
+     "קבלה",
+     "סליחה, את הקבלה, בבקשה."
+    ],
+    [
+     "כרטיס חיוב; כספומט",
+     "הייתי רוצה לשלם בכרטיס חיוב."
+    ],
+    [
+     "סנט (מאית של אירו)",
+     "סליחה, העוגייה עולה חמישים סנט?"
     ]
+   ],
+   "fields": [
+    "משקאות",
+    "ארוחת בוקר וחטיפים",
+    "כסף ותשלום"
    ],
    "grammar": [
     {
      "h": "שמות עצם: זכר או נקבה, יחיד או רבים",
-     "body": "כל שם עצם באיטלקית הוא זכר או נקבה. האות האחרונה בדרך כלל מגלה את המין: שמות עצם שמסתיימים ב-**-o** הם לרוב זכר, שמות עצם שמסתיימים ב-**-a** הם לרוב נקבה, ושמות עצם שמסתיימים ב-**-e** יכולים להיות זה או זה, ולכן כדאי ללמוד אותם יחד עם התווית שלהם. המילים **il, lo, la, l'** שברשימות אוצר המילים הן כולן תווית היידוע (*ה־*); הן מראות לכם את המין, ויחידה 6 מסבירה אותן במלואן.\n\nכדי ליצור את צורת הרבים משנים את התנועה הסופית: **-o** הופכת ל-**-i**, **-a** הופכת ל-**-e**, **-e** הופכת ל-**-i**. שמות עצם שמסתיימים בתנועה מוטעמת (עם סימן הטעמה) או בעיצור אינם משתנים: **un caffè, due caffè**; **un bar, due bar**.",
+     "body": "כל שם עצם באיטלקית הוא **זכר** או **נקבה**, והסיומת בדרך כלל מגלה איזה. שמות עצם ב־**-o** הם ברובם זכר (**panino**, **cornetto**); שמות עצם ב־**-a** הם ברובם נקבה (**birra**, **tazza**).\n\nשמות עצם ב־**-e** יכולים להיות זכר או נקבה: **il bicchiere** הוא זכר, **la chiave** ו־**la lezione** הן נקבה. למדו אותם יחד עם המין שלהם. שמות עצם ב־**-zione** וב־**-tà** הם נקבה (**la lezione**, **la città**).\n\nכדי ליצור רבים, **-o** הופך ל־**-i** (**panino**, **panini**), **-a** הופך ל־**-e** (**birra**, **birre**) ו־**-e** הופך ל־**-i** (**bicchiere**, **bicchieri**).\n\nשמות עצם שמסתיימים בתנועה מוטעמת או בעיצור אינם משתנים ברבים: **un caffè**, **due caffè**; **un bar**, **due bar**. גם המילה שמקבילה ל־'ה' (תווית היידוע) משתנה לפי המין והמספר; יחידה 4 מסבירה זאת בפירוט.",
      "table": [
       [
        "panino (m.)",
@@ -1402,17 +2315,29 @@ ITALIANO.addLanguage({
        "bar (m.)",
        "bar",
        "בית קפה / בתי קפה"
+      ],
+      [
+       "lezione (f.)",
+       "lezioni",
+       "שיעור / שיעורים"
+      ],
+      [
+       "classe (f.)",
+       "classi",
+       "כיתה / כיתות"
       ]
      ],
      "examples": [
       "שני קפוצ'ינו, בבקשה.",
-      "שלוש בירות ושני כריכים.",
-      "שני קפה, תודה."
+      "שלושה כריכים ושתי בירות, תודה.",
+      "ארבעה קפה ושני תה, בבקשה.",
+      "שיעור אחד באיטלקית ושני שיעורים באנגלית.",
+      "כוס מים אחת ושתי כוסות חלב."
      ]
     },
     {
      "h": "התווית הסתמית: un, uno, una, un'",
-     "body": "בעברית אין תווית סתמית (אומרים פשוט \"קפה\", \"חבר\"), אבל באיטלקית יש, וצורתה תלויה במין של שם העצם שבא אחריה ובאותיות הראשונות שלו. השתמשו ב-**un** עם רוב שמות העצם בזכר וב-**una** עם רוב שמות העצם בנקבה. **Uno** בא לפני שמות עצם בזכר שמתחילים ב-**s + עיצור** או ב-**z**, ו-**un'** לפני שמות עצם בנקבה שמתחילים בתנועה.",
+     "body": "**Un**, **uno**, **una** ו־**un'** הן התווית הסתמית (בערך 'אחד' / 'אחת'; בעברית אין לה מקבילה). הצורה תלויה במין של שם העצם ובאותיות הראשונות שלו.\n\nשמות עצם ממין זכר לוקחים **un**: **un caffè**, **un amico**. לפני **s** + עיצור, **z**, **ps**, **gn** ו־**y** הם לוקחים **uno**: **uno studente**, **uno zio**, **uno psicologo**, **uno yogurt**. **un** של זכר לעולם אינו מקבל גרש (אפוסטרוף).\n\nשמות עצם ממין נקבה לוקחים **una** לפני עיצור (**una birra**, **una signora**) ו־**un'** לפני תנועה (**un'acqua**, **un'amica**).\n\n**Buono** לפני שם עצם מתקצר כמו **un**: **buon caffè**, **buon appetito**. בנקבה הצורה נשארת **buona**: **buona giornata**.",
      "table": [
       [
        "un",
@@ -1421,8 +2346,8 @@ ITALIANO.addLanguage({
       ],
       [
        "uno",
-       "זכר לפני s + עיצור, z",
-       "uno studente, uno zucchero"
+       "זכר לפני s + עיצור, z, ps, gn, y",
+       "uno studente, uno yogurt"
       ],
       [
        "una",
@@ -1436,60 +2361,71 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "הייתי רוצה כריך ובירה.",
-      "מים ללא גזים, בבקשה.",
-      "Luca הוא סטודנט."
+      "קפה ומיץ תפוזים סחוט, בבקשה.",
+      "בשבילי מים מוגזים.",
+      "טומאזו הוא סטודנט שוויצרי."
      ]
     },
     {
-     "h": "מספרים עד 100, מחירים והזמנה",
-     "body": "אחרי **venti** (20) העשרות מופיעות בטבלה שלמטה. את האחדות מוסיפים ישר אחריהן: **ventidue** (22), **trentacinque** (35). העשרות מאבדות את התנועה הסופית שלהן לפני **uno** ו-**otto**: **ventuno** (21), **ventotto** (28). **-tré** בסוף המספר מקבל סימן הטעמה: **ventitré** (23).\n\nהמילה **euro** לעולם אינה משתנה ברבים: **due euro**. מחירים אומרים כך: **due euro e cinquanta** (2,50). כדי להזמין בנימוס אמרו **vorrei** + מה שאתם רוצים. כדי לשאול על מחיר אמרו **Quanto costa?**; כדי לשאול מה הסכום הכולל אמרו **Quant'è?** ייתכן שהבריסטה ישאל **Altro?** (*עוד משהו?*).",
+     "h": "הזמנה ותשלום",
+     "body": "יש שלוש דרכים קלות להזמין. **Vorrei** (הייתי רוצה) היא הדרך המנומסת: **Vorrei un cappuccino, per favore.** **Per me** (בשבילי) פשוט מציינת מה אתם רוצים: **Per me un caffè.** **Prendo** (אקח) היא צורה של הפועל **prendere**; לעת עתה השתמשו בה כמילה מוכנה. תשמעו גם **voglio** (אני רוצה), עוד צורה קבועה לעת עתה: היא ישירה מדי להזמנה, ולכן מזמינים עם **vorrei**, אבל אומרים **voglio** כשמסרבים או מתעקשים: **No, grazie, non voglio latte.**\n\nכדי לשאול על מחיר של דבר אחד, אמרו **Quanto costa?** או **Quanto costa un cornetto?** כדי לשאול על הסך הכול, אמרו **Quant'è?** התשובה מתחילה לעיתים קרובות ב־**Sono**: **Sono tre euro.**\n\n**Euro** אף פעם לא משתנה: **un euro**, **due euro**, **venti euro**. מחיר נאמר עם **e** בין האירו לסנטים: **due euro e cinquanta** (2,50 אירו; באיטלקית כותבים פסיק במקום נקודה).\n\n**Con** פירושו 'עם' ו־**senza** פירושו 'בלי': **un tè con latte**, **un caffè senza zucchero**.",
      "table": [
       [
-       "20 venti",
-       "30 trenta",
-       "40 quaranta"
+       "Vorrei un caffè.",
+       "הייתי רוצה קפה."
       ],
       [
-       "50 cinquanta",
-       "60 sessanta",
-       "70 settanta"
+       "Per me un tè.",
+       "בשבילי תה."
       ],
       [
-       "80 ottanta",
-       "90 novanta",
-       "100 cento"
+       "Prendo un cornetto.",
+       "אקח קרואסון."
       ],
       [
-       "21 ventuno",
-       "23 ventitré",
-       "28 ventotto"
+       "Quanto costa?",
+       "כמה זה עולה?"
+      ],
+      [
+       "Quant'è?",
+       "כמה זה יוצא בסך הכול?"
+      ],
+      [
+       "con / senza zucchero",
+       "עם / בלי סוכר"
       ]
      ],
      "examples": [
-      "כמה עולה קפוצ'ינו?",
-      "זה עולה אירו וחמישים.",
-      "כמה זה יוצא? - זה ארבעה אירו ועשרים."
+      "הייתי רוצה שוקו חם, בבקשה.",
+      "כמה עולה הטוסט? שלושה אירו וחמישים.",
+      "כמה זה יוצא בסך הכול? חמישה אירו ושישים.",
+      "בשבילי מקיאטו בלי סוכר."
      ]
     }
    ],
    "phrases": [
     "הייתי רוצה קפה, בבקשה.",
     "קפוצ'ינו וקרואסון, תודה.",
-    "כמה עולה כריך?",
     "זה עולה שלושה אירו וחמישים.",
     "שתי בירות ומים, בבקשה.",
-    "חשבון, בבקשה.",
     "הייתי רוצה תה בלי סוכר.",
     "הנה הקפוצ'ינו, גברתי.",
-    "כוס מים, בבקשה.",
     "הקפה טוב מאוד.",
     "מיץ תפוזים וקרואסון, תודה.",
     "כמה עולה כוס חלב?",
     "הנה החשבון, אדוני.",
     "קפוצ'ינו בלי סוכר, בבקשה.",
     "הנה שני קרואסונים ותה.",
-    "זה חמישה יורו ושמונים, גברתי."
+    "זה חמישה יורו ושמונים, גברתי.",
+    "סליחה, כמה עולה מיץ התפוזים הסחוט?",
+    "בשבילי מקיאטו ועוגייה.",
+    "הייתי רוצה קפוצ'ינו גדול, בבקשה.",
+    "סליחה, קצת חלב קר, בבקשה.",
+    "אקח טוסט ומים לא מוגזים.",
+    "סך הכול שמונה אירו וארבעים.",
+    "מיץ תפוזים סחוט וטוסט. כמה זה יוצא?",
+    "עליי! שני קפה, בבקשה.",
+    "בשבילי מיץ פירות, בבקשה."
    ],
    "dialogue": {
     "setting": "Emma מזמינה ארוחת בוקר ליד הדלפק בבית קפה בבולוניה.",
@@ -1509,93 +2445,120 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "מה Emma מזמינה לשתות קודם?",
+      "q": "מה אמה מזמינה קודם?",
       "options": [
-       "קפוצ'ינו",
        "תה",
-       "מיץ תפוזים"
+       "קפה",
+       "קפוצ'ינו"
+      ]
+     },
+     {
+      "q": "על המחיר של מה אמה שואלת?",
+      "options": [
+       "הקפוצ'ינו",
+       "הקרואסון",
+       "המים"
       ]
      },
      {
       "q": "כמה עולה הקרואסון?",
       "options": [
-       "1,00 אירו",
-       "1,50 אירו",
-       "1,20 אירו"
+       "שני אירו",
+       "אירו וחמישים",
+       "אירו ועשרים"
       ]
      },
      {
-      "q": "כמה Emma משלמת בסך הכול?",
+      "q": "מה עוד אמה מזמינה?",
       "options": [
-       "4,70 אירו",
-       "3,70 אירו",
-       "3,20 אירו"
-      ]
-     },
-     {
-      "q": "מה Emma מזמינה לאכול?",
-      "options": [
-       "כריך",
-       "קרואסון",
-       "עוגה"
-      ]
-     },
-     {
-      "q": "מה הברמן שואל אחרי ש-Emma מזמינה קפוצ'ינו?",
-      "options": [
-       "מאיפה היא",
-       "אם היא רוצה עוד משהו",
-       "אם היא רוצה סוכר"
-      ]
-     },
-     {
-      "q": "מה Emma מבקשת אחרי הקרואסון?",
-      "options": [
-       "כוס חלב",
        "כוס מים",
-       "קפה"
+       "מיץ תפוזים",
+       "כוס חלב"
+      ]
+     },
+     {
+      "q": "כמה זה עולה בסך הכול?",
+      "options": [
+       "שלושה אירו ושבעים",
+       "ארבעה אירו",
+       "שלושה אירו ועשרים"
+      ]
+     },
+     {
+      "q": "כמה כסף אמה נותנת?",
+      "options": [
+       "שלושה אירו",
+       "ארבעה אירו",
+       "חמישה אירו"
       ]
      }
     ]
    },
    "drills": [
-    "הייתי רוצה קפה.",
-    "הייתי רוצה בירה.",
-    "מים, בבקשה.",
-    "הייתי רוצה מיץ תפוזים.",
-    "Luca הוא סטודנט.",
-    "Sara היא חברה.",
-    "שני כריכים, בבקשה.",
-    "שלוש בירות, בבקשה.",
-    "שני קפה, בבקשה.",
-    "כמה עולה קפוצ'ינו?",
-    "שלושים, ארבעים, חמישים, שישים.",
-    "שתי כוסות מים, בבקשה.",
-    "הייתי רוצה קרואסון.",
-    "תה עם סוכר, בבקשה.",
-    "הייתי רוצה כוס מים.",
-    "Tom הוא חבר של Giulia.",
-    "שני קפוצ'ינו ותה, בבקשה.",
-    "שלושה קרואסונים, בבקשה.",
-    "הכריך עולה ארבעה אירו.",
-    "עשרים, עשרים ואחת, עשרים ושתיים, עשרים ושלוש.",
-    "שמונים, תשעים, מאה.",
-    "הייתי רוצה קפה, בבקשה.",
-    "הייתי רוצה שני תה עם סוכר.",
-    "Bar Roma ו-Bar Sole הם שני בתי קפה יפים מאוד.",
-    "הגברת Rossi היא איטלקייה.",
-    "Luca ו-Marco הם סטודנטים.",
-    "קפוצ'ינו ושני קרואסונים, בבקשה.",
-    "איטלקית וצרפתית הן שתי שפות יפות מאוד.",
-    "צרפתית היא שפה יפה מאוד.",
-    "הייתי רוצה מים וקרואסון.",
-    "עשר, עשרים, שלושים, ארבעים.",
-    "עשרים וחמש, עשרים ושש, עשרים ושבע, עשרים ושמונה.",
-    "כריך ומיץ תפוזים: זה שישה יורו ושישים.",
-    "כמה עולה תה?",
-    "תה עולה שני יורו ושמונים.",
-    "הנה החשבון: עשרים ואחד יורו.",
-    "זה שלושים ושלושה יורו, גברתי."
+    "שלושה קרואסונים ותה, בבקשה.",
+    "שתי בירות קרות, בבקשה.",
+    "הייתי רוצה שתי כוסות מים.",
+    "בשבילי שני קפה בלי סוכר.",
+    "Bar Roma ו־Bar Italia הם שני בתי קפה טובים מאוד.",
+    "הייתי רוצה שני כריכים ובירה.",
+    "שני מיצי תפוזים סחוטים טריים, בבקשה.",
+    "שתי כוסות תה, בבקשה.",
+    "לארוחת בוקר אני לוקח שתי עוגיות.",
+    "הייתי רוצה שלושה קפוצ'ינו ותה.",
+    "הייתי רוצה שני טוסטים ובירה.",
+    "שני שיעורים באיטלקית ואחד באנגלית.",
+    "הכיתות כאן קטנות.",
+    "הייתי רוצה שלושה כריכים, בבקשה.",
+    "אני לוקח מיץ תפוזים סחוט טרי.",
+    "לואיג'י הוא חבר של אמה.",
+    "הייתי רוצה כוס תה.",
+    "לארוחת בוקר אני לוקח קרואסון עם ריבה.",
+    "אני לוקח בירה קרה.",
+    "בשבילי טוסט ובירה.",
+    "הייתי רוצה משקה חם.",
+    "שוקו חם ושתי עוגיות, בבקשה.",
+    "הייתי רוצה תה קר, בבקשה.",
+    "תה עם חלב, בבקשה.",
+    "שוקו חם בלי סוכר, בבקשה.",
+    "כמה זה עולה בסך הכול? שישה אירו וחמישים.",
+    "שוקו חם עולה שני אירו וחמישים.",
+    "כמה זה עולה בסך הכול? שמונה אירו וארבעים.",
+    "כמה עולה כריך?",
+    "בשבילי מיץ תפוזים.",
+    "הנה הקפה, אדוני.",
+    "הייתי רוצה לשלם בכרטיס אשראי.",
+    "כריך בלי חמאה, בבקשה.",
+    "סליחה, כמה עולה הקפוצ'ינו?",
+    "בוקר טוב! בשבילי תה חם, בבקשה.",
+    "שני קפוצ'ינו? מיד!",
+    "מתאו הוא סטודנט מבולוניה.",
+    "אמה היא חברה של פאולה.",
+    "הייתי רוצה מים לא מוגזים וטוסט.",
+    "בשביל פאולה קפוצ'ינו גדול, בבקשה.",
+    "אני לוקח כריך ובירה.",
+    "השיעור יפה מאוד.",
+    "ארוחת הבוקר כאן טובה מאוד.",
+    "זה שיעור איטלקית.",
+    "בוקר טוב, גברתי. הייתי רוצה מיץ תפוזים סחוט טרי, בבקשה.",
+    "סליחה, הייתי רוצה טוסט ומים לא מוגזים.",
+    "הייתי רוצה שני קרואסונים וקפה, בבקשה.",
+    "הייתי רוצה לשלם במזומן, בבקשה.",
+    "הייתי רוצה מקיאטו בלי סוכר, בבקשה.",
+    "ערב טוב. הייתי רוצה בירה וכריך, בבקשה.",
+    "סליחה, הייתי רוצה כוס מים מוגזים.",
+    "ערב טוב. הייתי רוצה מים לא מוגזים, בבקשה.",
+    "סליחה, הייתי רוצה שוקו חם, בבקשה.",
+    "שלום. הייתי רוצה כריך ומיץ, בבקשה.",
+    "הייתי רוצה את החשבון, בבקשה.",
+    "סליחה, החלב חם?",
+    "בולוניה היא עיר יפה מאוד.",
+    "כאן השיעורים יפים מאוד.",
+    "רומא ונאפולי הן שתי ערים מפורסמות.",
+    "אני לא רוצה סוכר, תודה.",
+    "אני רוצה קפוצ'ינו, לא תה!",
+    "בוקר טוב, גברתי. הייתי רוצה כוס חלב חם, בבקשה.",
+    "בשבילי ארוחת בוקר איטלקית: מקיאטו ושתי עוגיות.",
+    "לארוחת בוקר אני לוקח יוגורט."
    ],
    "roleplay": {
     "scenario": "אתם נכנסים בבוקר לבית קפה ברומא. הזמינו משהו לשתות ומשהו לאכול, שאלו כמה זה עולה ושלמו."
@@ -1605,57 +2568,196 @@ ITALIANO.addLanguage({
     "en": "Bar Roma הוא בית קפה טוב מאוד, כאן בבולוניה. קפה עולה אירו ועשר וקפוצ'ינו עולה אירו וחמישים. הקפוצ'ינו טוב מאוד! תה עולה שני אירו.\n\nקרואסון עולה אירו ועשרים. כריך עולה ארבעה אירו, וכריך עם בירה עולה שבעה אירו.\n\nאני כאן עם חברה. הייתי רוצה תה בלי סוכר ושני קרואסונים. כמה זה יוצא? זה ארבעה אירו וארבעים. תודה ולהתראות!",
     "questions": [
      {
+      "q": "איפה נמצא Bar Roma?",
+      "options": [
+       "בפירנצה",
+       "ברומא",
+       "בבולוניה"
+      ]
+     },
+     {
+      "q": "כמה עולה קפה?",
+      "options": [
+       "שני אירו",
+       "אירו וחמישים",
+       "אירו ועשר"
+      ]
+     },
+     {
       "q": "כמה עולה קפוצ'ינו?",
       "options": [
-       "1,10 אירו",
-       "1,50 אירו",
-       "2 אירו"
+       "אירו וחמישים",
+       "שני אירו",
+       "אירו ועשר"
       ]
      },
      {
-      "q": "מה עולה ארבעה אירו?",
+      "q": "מה לדברי הכותב טעים מאוד?",
       "options": [
-       "כריך",
-       "כריך עם בירה",
-       "שני קרואסונים"
+       "הקפוצ'ינו",
+       "הכריך",
+       "התה"
       ]
      },
      {
-      "q": "עם מי נמצא הכותב?",
+      "q": "כמה עולה תה?",
       "options": [
-       "עם אף אחד",
-       "עם סטודנט",
-       "עם חברה"
+       "שני אירו",
+       "אירו ועשרים",
+       "ארבעה אירו"
       ]
      },
      {
-      "q": "כמה עולה ההזמנה של הכותב בסך הכול?",
+      "q": "כמה עולה קרואסון?",
       "options": [
-       "4,00 אירו",
-       "4,40 אירו",
-       "7,00 אירו"
-      ]
-     },
-     {
-      "q": "באיזו עיר נמצא ה-Bar Roma?",
-      "options": [
-       "רומא",
-       "פירנצה",
-       "בולוניה"
-      ]
-     },
-     {
-      "q": "כמה עולה קפה ב-Bar Roma?",
-      "options": [
-       "2 יורו",
-       "1,10 יורו",
-       "1,20 יורו"
+       "אירו ועשרים",
+       "אירו ועשר",
+       "שני אירו"
       ]
      }
+    ],
+    "tf": [
+     "Bar Roma נמצא בבולוניה.",
+     "Bar Roma נמצא ברומא.",
+     "קפה עולה אירו ועשר.",
+     "קפוצ'ינו עולה שני אירו.",
+     "תה עולה שני אירו.",
+     "קרואסון עולה אירו וחמישים.",
+     "כריך עם בירה עולה שבעה אירו.",
+     "כריך עולה חמישה אירו."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מי אומר את זה: הלקוח או הברמן?",
+     "bins": [
+      "הלקוח",
+      "הברמן"
+     ]
+    },
+    {
+     "ask": "זכר או נקבה?",
+     "bins": [
+      "זכר",
+      "נקבה"
+     ]
+    },
+    {
+     "en": "בוקר טוב! הייתי רוצה קפוצ'ינו ושני קרואסונים, בבקשה. את הקפוצ'ינו בלי סוכר, תודה. כמה זה עולה? זה ארבעה אירו."
+    },
+    {
+     "en": "הייתי רוצה שני כריכים."
+    },
+    {
+     "en": "שתי בירות קרות, בבקשה."
+    },
+    {
+     "en": "שני קפה ושני קרואסונים, תודה."
+    },
+    {
+     "en": "קפוצ'ינו, בבקשה."
+    },
+    {
+     "en": "מיץ תפוזים סחוט, תודה."
+    },
+    {
+     "en": "אני אקח טוסט."
+    }
+   ],
+   "pratica": {
+    "setting": "בוקר עמוס ב־Bar Roma: אמה משלמת קודם בקופה, ואחר כך לוקחת את הקבלה לדלפק.",
+    "lines": [
+     "בוקר טוב, גברתי. מה תרצי?",
+     "בוקר טוב. הייתי רוצה קפוצ'ינו וקרואסון, בבקשה.",
+     "קפוצ'ינו וקרואסון. עוד משהו?",
+     "לא, תודה, גברתי. כמה זה עולה?",
+     "זה שני אירו ושבעים.",
+     "הנה חמישה אירו. ואת הקבלה, בבקשה.",
+     "הנה הקבלה והעודף: שני אירו ושלושים.",
+     "תודה. ומה עם הקפוצ'ינו?",
+     "קחי את הקבלה לברמן, בבקשה.",
+     "תודה, יום נעים!"
+    ],
+    "phrases": [
+     [
+      "להזמין בנימוס",
+      "הייתי רוצה מיץ תפוזים סחוט, בבקשה."
+     ],
+     [
+      "להזמין לעצמי",
+      "קפה וקרואסון בשבילי."
+     ],
+     [
+      "להוסיף עוד דבר אחד",
+      "ומים מוגזים, בבקשה."
+     ],
+     [
+      "לומר שזה הכול",
+      "לא, תודה, גברתי."
+     ],
+     [
+      "לשאול מה הסכום הכולל",
+      "כמה זה עולה בסך הכול, בבקשה?"
+     ],
+     [
+      "למסור כסף",
+      "הנה עשרה אירו, גברתי."
+     ],
+     [
+      "לבקש את הקבלה",
+      "את הקבלה, בבקשה."
+     ],
+     [
+      "להודות ולאחל יום טוב",
+      "תודה ויום נעים!"
+     ]
+    ],
+    "tf": [
+     "קפוצ'ינו וקרואסון בשביל אמה.",
+     "תה וקרואסון בשביל אמה.",
+     "הסכום הכולל הוא 2.70 אירו.",
+     "הסכום הכולל הוא 5 אירו.",
+     "העודף הוא 2.30 אירו.",
+     "העודף הוא 2.70 אירו.",
+     "הקבלה מיועדת לברמן.",
+     "הקבלה מיועדת לקופאי."
+    ]
+   },
+   "realia": [
+    {
+     "en": "מחירון\nBar Roma | אירו\nקפה | 1.10\nקפוצ'ינו | 1.50\nתה | 2.00\nקרואסון | 1.20\nכריך | 4.00\nכריך עם בירה | 7.00\nכוס מים | 1.00\nמיץ תפוזים סחוט | 3.00\nטוסט | 3.50\nשוקו חם | 2.50",
+     "tf": [
+      "הקפוצ'ינו עולה 1.50 אירו.",
+      "התה עולה 1.50 אירו.",
+      "הכריך עולה 4.00 אירו.",
+      "הכריך עם הבירה עולה 4.00 אירו.",
+      "כוס מים עולה 1.00 אירו.",
+      "מיץ התפוזים הסחוט עולה 2.50 אירו.",
+      "הטוסט עולה 3.50 אירו.",
+      "השוקולד החם עולה 3.50 אירו."
+     ]
+    },
+    {
+     "en": "Bar Roma\nקפה: 1.10\nקרואסון: 1.20\nמיץ תפוזים סחוט: 3.00\nסך הכול: 5.30\nמזומן: 10.00\nעודף: 4.70",
+     "tf": [
+      "הסכום הכולל הוא 5.30 אירו.",
+      "הסכום הכולל הוא 4.70 אירו.",
+      "העודף הוא 4.70 אירו.",
+      "העודף הוא 5.30 אירו.",
+      "הקפה עולה 1.10 אירו.",
+      "הקרואסון עולה 3.00 אירו.",
+      "מיץ התפוזים הסחוט עולה 3.00 אירו.",
+      "הקפה עולה 1.20 אירו."
+     ]
+    }
+   ],
    "writing": {
     "prompt": "כתבו הודעה קצרה לחבר מבית קפה באיטליה. כתבו איפה אתם, מה טוב שם וכמה עולים שניים או שלושה דברים."
+   },
+   "writing2": {
+    "prompt": "כתבו פתק לבית הקפה עם ההזמנה של שלושה עמיתים לעבודה: כתבו מה כל אחד רוצה, עם משהו או בלי משהו, ושאלו על הסכום הכולל (15-30 מילים)."
    },
    "speaking": {
     "prompt": "אתם ליד הדלפק בבית קפה איטלקי. הזמינו בשבילכם ובשביל חבר.",
@@ -1663,16 +2765,1514 @@ ITALIANO.addLanguage({
      "ברכו את הבריסטה לשלום",
      "הזמינו שני משקאות",
      "שאלו כמה עולה משהו לאכול",
-     "בקשו את החשבון"
+     "לשאול כמה זה עולה בסך הכול"
     ]
    }
   },
   "a1-04": {
-   "subtitle": "משפחה, גיל וכינויי שייכות",
+   "subtitle": "מקצועות, מקומות עבודה ולימודים",
    "goals": [
-    "לדבר על בני המשפחה שלכם",
-    "לומר בן כמה מישהו",
-    "לומר שלי, שלך, שלו ושלה"
+    "לומר מה המקצוע שלכם ואיפה אתם עובדים",
+    "לשאול מישהו במה הוא עובד, עם tu ועם Lei",
+    "לומר מה אתם לומדים",
+    "להשתמש בפעלים סדירים ב־-are בכל הגופים",
+    "להשתמש ב־il, lo, la ובצורות הרבים שלהם"
+   ],
+   "vocab": [
+    [
+     "פועל מפעל (נקבה: l'operaia)",
+     "רוברטו הוא פועל במפעל בגרמניה."
+    ],
+    [
+     "מוכר בחנות (נקבה: la commessa)",
+     "המוכרת בחנות מדברת אנגלית וצרפתית."
+    ],
+    [
+     "פקיד במשרד (נקבה: l'impiegata)",
+     "הפקידים עובדים הרבה."
+    ],
+    [
+     "רופא (נקבה: la dottoressa)",
+     "הרופא נמצא בבית החולים."
+    ],
+    [
+     "מלצר (נקבה: la cameriera)",
+     "המלצר ספרדי ומדבר שלוש שפות."
+    ],
+    [
+     "אדריכל",
+     "האדריכל צרפתי, אבל גר בבולוניה."
+    ],
+    [
+     "מורה",
+     "המורה לספרדית הוא ממדריד."
+    ],
+    [
+     "טבח (נקבה: la cuoca)",
+     "הטבח עובד במסעדה."
+    ],
+    [
+     "אח סיעודי (נקבה: l'infermiera)",
+     "האח הסיעודי מדבר עם הרופא."
+    ],
+    [
+     "מזכיר (נקבה: la segretaria)",
+     "המזכירה נמצאת במשרד."
+    ],
+    [
+     "דוגמן (נקבה: la modella)",
+     "ולנטינה דוגמנית במילאנו."
+    ],
+    [
+     "זמר",
+     "הזמרת מפורסמת באיטליה."
+    ],
+    [
+     "מורה, פרופסור (נקבה: la professoressa)",
+     "המורה מלמד איטלקית בבולוניה."
+    ],
+    [
+     "מנהל",
+     "המנהל מדבר אנגלית וגרמנית."
+    ],
+    [
+     "גלידן (נקבה: la gelataia)",
+     "פרנקו גלידן בפירנצה."
+    ],
+    [
+     "בריסטה, ברמן",
+     "הבריסטה של Bar Roma טוב מאוד."
+    ],
+    [
+     "סופר (נקבה: la scrittrice)",
+     "הסופר גר בבית קטן."
+    ],
+    [
+     "שחקן (נקבה: l'attrice)",
+     "השחקנית אמריקנית, אבל היא מדברת איטלקית."
+    ],
+    [
+     "עיתונאי",
+     "לאורה עיתונאית ומדברת ארבע שפות."
+    ],
+    [
+     "מוזיקאי",
+     "המוזיקאים מחכים בבית הקפה."
+    ],
+    [
+     "גנן (נקבה: la giardiniera)",
+     "הגנן כאן, גברתי."
+    ],
+    [
+     "מתכנת",
+     "המתכנת עובד בחברה במילאנו."
+    ],
+    [
+     "רופא שיניים",
+     "קרלה רופאת שיניים בבולוניה."
+    ],
+    [
+     "מהנדס",
+     "דניאל עובד כמהנדס בחברה בבולוניה."
+    ],
+    [
+     "שוטר (נקבה: la poliziotta)",
+     "השוטר מדבר עם הזר."
+    ],
+    [
+     "משרד",
+     "אני עובד במשרד."
+    ],
+    [
+     "חנות",
+     "החנות קטנה אבל יפה."
+    ],
+    [
+     "מסעדה",
+     "יש שתי מסעדות בכיכר."
+    ],
+    [
+     "מפעל",
+     "המפעל מחפש פועלים עם ניסיון."
+    ],
+    [
+     "בית חולים",
+     "בית החולים מחפש שני אחים סיעודיים."
+    ],
+    [
+     "בית ספר",
+     "בית הספר לשפות גדול ויפה."
+    ],
+    [
+     "גלידרייה",
+     "פרנקו עובד בגלידרייה בפירנצה."
+    ],
+    [
+     "חברה",
+     "החברה של לואיג'י קטנה."
+    ],
+    [
+     "אוניברסיטה",
+     "האוניברסיטה של בולוניה מפורסמת מאוד."
+    ],
+    [
+     "מזכירות בית הספר",
+     "סליחה, איפה המזכירות?"
+    ],
+    [
+     "קליניקה, משרד (של רופא שיניים, אדריכל)",
+     "הקליניקה של רופא השיניים קטנה."
+    ],
+    [
+     "מרפאה",
+     "הרופאה עובדת במרפאה."
+    ],
+    [
+     "לעבוד",
+     "אני עובד בבית קפה."
+    ],
+    [
+     "ללמוד",
+     "אנחנו לומדים איטלקית בבית הספר."
+    ],
+    [
+     "לגור",
+     "אני גר בלונדון."
+    ],
+    [
+     "עבודה",
+     "פאולה מחפשת עבודה בחנות."
+    ],
+    [
+     "בית",
+     "אני בבית."
+    ],
+    [
+     "לעשות, להכין",
+     "מה אתם עושים כאן?"
+    ],
+    [
+     "לחפש",
+     "אני מחפש עבודה בבית קפה."
+    ],
+    [
+     "לחכות, לחכות ל־",
+     "אני מחכה למרקו בבית הקפה."
+    ],
+    [
+     "לשאול",
+     "אני שואל את הברמן את המחיר."
+    ],
+    [
+     "לחשוב",
+     "אני חושב הרבה על העבודה."
+    ],
+    [
+     "טוב, מוכשר",
+     "שרה היא אחות טובה מאוד."
+    ],
+    [
+     "ללמד",
+     "פאולו ביאנקי מלמד איטלקית."
+    ],
+    [
+     "קורס",
+     "הקורס לאיטלקית נחמד."
+    ],
+    [
+     "קל",
+     "השיעור קל."
+    ],
+    [
+     "קשה",
+     "העבודה של הרופא קשה."
+    ],
+    [
+     "עמית לעבודה",
+     "העמית של ג'וליה לעבודה הוא מנאפולי."
+    ],
+    [
+     "להרוויח",
+     "המלצר לא מרוויח הרבה."
+    ],
+    [
+     "הלו (בטלפון)",
+     "הלו? מדבר טום."
+    ],
+    [
+     "ניסיון",
+     "אנחנו מחפשים טבח עם ניסיון."
+    ],
+    [
+     "ללמוד (לרכוש ידע)",
+     "אני לומד איטלקית בבולוניה."
+    ],
+    [
+     "בחינה",
+     "האם הבחינה באנגלית קשה?"
+    ]
+   ],
+   "fields": [
+    "מקצועות",
+    "מקומות עבודה",
+    "עבודה ולימודים"
+   ],
+   "grammar": [
+    {
+     "h": "פעלים סדירים ב־-are; פעלים ב־-care ו־-gare",
+     "body": "רוב הפעלים באיטלקית מסתיימים ב־**-are** בצורת המילון (שם הפועל), כמו **lavorare** (לעבוד). כדי ליצור את זמן ההווה, מסירים את **-are** ומוסיפים את ששת הסיומות **-o, -i, -a, -iamo, -ate, -ano**: **lavoro, lavori, lavora, lavoriamo, lavorate, lavorano**.\n\nלאיטלקית יש זמן הווה אחד גם ל\"אני עובד\" וגם ל\"אני עובד כרגע\": **Lavoro in un bar** יכול להיות כל אחד מהם.\n\nפעלים ב־**-care** וב־**-gare**, כמו **cercare** (לחפש) ו־**pagare** (לשלם), מוסיפים **h** לפני **-i** ו־**-iamo** כדי לשמור על הצליל הקשה של c ושל g: **cerchi, cerchiamo**; **paghi, paghiamo**.",
+     "table": [
+      [
+       "io",
+       "lavoro",
+       "cerco",
+       "pago"
+      ],
+      [
+       "tu",
+       "lavori",
+       "cerchi",
+       "paghi"
+      ],
+      [
+       "lui / lei / Lei",
+       "lavora",
+       "cerca",
+       "paga"
+      ],
+      [
+       "noi",
+       "lavoriamo",
+       "cerchiamo",
+       "paghiamo"
+      ],
+      [
+       "voi",
+       "lavorate",
+       "cercate",
+       "pagate"
+      ],
+      [
+       "loro",
+       "lavorano",
+       "cercano",
+       "pagano"
+      ]
+     ],
+     "examples": [
+      "שרה עובדת בבית חולים.",
+      "אתה גר בבולוניה?",
+      "אנחנו משלמים במזומן.",
+      "התלמידים מחכים למורה."
+     ]
+    },
+    {
+     "h": "Fare, ואיך אומרים במה עוסקים",
+     "body": "**Fare** (לעשות) הוא פועל חריג, ולכן יש ללמוד את צורותיו בעל פה: **faccio, fai, fa, facciamo, fate, fanno**.\n\nכדי לשאול במה מישהו עובד, אומרים **Che lavoro fai?** (tu) או **Che lavoro fa?** (Lei). כדי לענות, משתמשים ב־**faccio** + התווית + המקצוע (**Faccio l'infermiera**) או ב־**sono** + המקצוע בלי תווית (**Sono infermiera**). כדי לשאול על לימודים, אומרים **Che cosa studi?**\n\nפעלים שגזעם מסתיים ב־**-i**, כמו **studiare**, **mangiare** ו־**cominciare**, שומרים רק **i** אחת: **tu studi**, **noi studiamo**.\n\nלשמות המקצוע יש דפוסים: **-o / -a** (**impiegato, impiegata**; **commesso, commessa**); **-iere / -iera** (**cameriere, cameriera**; **infermiere, infermiera**); **-tore / -trice** (**attore, attrice**); צורה אחת לשני המינים ב־**-ista** וב־**-ante** (**il barista, la barista**; **l'insegnante**; ברבים **-ista** שוב מתפצל לפי מין: **i giornalisti** ו־**le giornaliste**, ואילו **gli insegnanti** ו־**le insegnanti** נשארים זהים); **-essa** (**studente, studentessa**; **dottore, dottoressa**). **Medico** משמש גם לגברים וגם לנשים.",
+     "table": [
+      [
+       "io",
+       "faccio",
+       "studio",
+       "abito"
+      ],
+      [
+       "tu",
+       "fai",
+       "studi",
+       "abiti"
+      ],
+      [
+       "lui / lei / Lei",
+       "fa",
+       "studia",
+       "abita"
+      ],
+      [
+       "noi",
+       "facciamo",
+       "studiamo",
+       "abitiamo"
+      ],
+      [
+       "voi",
+       "fate",
+       "studiate",
+       "abitate"
+      ],
+      [
+       "loro",
+       "fanno",
+       "studiano",
+       "abitano"
+      ]
+     ],
+     "examples": [
+      "מה אתה עושה? - אני טבח.",
+      "לואיג'י הוא עובד משרד בחברה קטנה.",
+      "אנה לומדת אנגלית ואיטלקית.",
+      "גברתי, במה את עובדת?"
+     ]
+    },
+    {
+     "h": "תווית היידוע: il, lo, l', la, i, gli, le",
+     "body": "באיטלקית יש שבע מילים עבור *ה* היידוע. הצורה תלויה במין של שם העצם, במספרו (יחיד או רבים) ובאותיות הראשונות שלו.\n\nשמות עצם ממין זכר מקבלים **il** לפני רוב העיצורים ו־**l'** לפני תנועה. **Lo**, וברבים **gli**, באים לפני **s** + עיצור, **z**, **ps**, **gn** ו־**y**: **lo studente**, **lo zio**, **gli zii**, **lo psicologo**, **lo yogurt**, **gli gnocchi**. שמות עצם ממין נקבה מקבלים **la** לפני עיצור ו־**l'** לפני תנועה.\n\nברבים, **il** הופך ל־**i**, **lo** ו־**l'** הופכים ל־**gli**, ו־**la** ו־**l'** הופכים ל־**le**: **l'ufficio, gli uffici**; **l'amica, le amiche** (עם **h** כדי לשמור על הצליל הקשה).\n\nשמות מדינות מקבלים תווית: **L'Italia è bella**, **la Spagna**. אחרי **in** מדינה ביחיד בדרך כלל בלי תווית (**in Italia**, **in Brasile**). אחרי **di** התווית נשארת בדרך כלל: **la capitale della Francia**, **il nord della Spagna** (כמה צירופים קבועים מוותרים עליה: **la capitale d'Italia**). מדינה ברבים, כמו **gli Stati Uniti**, שומרת תמיד על התווית שלה. עם שם של שפה אחרי **parlare** ו־**studiare** התווית אופציונלית: **parlo inglese** או **parlo l'inglese**.",
+     "table": [
+      [
+       "il",
+       "i",
+       "il panino, i panini"
+      ],
+      [
+       "lo",
+       "gli",
+       "lo studente, gli studenti"
+      ],
+      [
+       "l' (זכר)",
+       "gli",
+       "l'ufficio, gli uffici"
+      ],
+      [
+       "la",
+       "le",
+       "la lingua, le lingue"
+      ],
+      [
+       "l' (נקבה)",
+       "le",
+       "l'amica, le amiche"
+      ]
+     ],
+     "examples": [
+      "המנהל במשרד.",
+      "המהנדסים עובדים במפעל.",
+      "הסטודנט מחכה במזכירות.",
+      "המוכרות מדברות אנגלית.",
+      "איטליה גדולה, אבל אני גר באנגליה."
+     ]
+    }
+   ],
+   "phrases": [
+    "סליחה, מה אתה עושה בחיים?",
+    "ואתה, במה אתה עובד?",
+    "אני פקיד בחברה.",
+    "אני אחות בבית חולים.",
+    "אני עובד בחנות כאן בעיר.",
+    "איפה אתה עובד?",
+    "מה אתה לומד כאן בבולוניה?",
+    "אני לומד אנגלית בבית ספר לשפות.",
+    "אני לא עובד, אני סטודנט.",
+    "אני מחפש עבודה כאן בבולוניה.",
+    "אני מדבר איטלקית וקצת צרפתית.",
+    "אתה מדבר אנגלית או ספרדית?",
+    "העבודה קשה, אבל יפה.",
+    "הקורס לאנגלית קל.",
+    "אני מלצר במסעדה.",
+    "העמית של אלנה לעבודה מוכשר.",
+    "אני מלמד אנגלית בבית ספר.",
+    "אתה מרוויח טוב בבית הקפה?",
+    "אנחנו לומדים איטלקית לקראת הבחינה.",
+    "אתה לומד או עובד?",
+    "פבלו, אתה מחפש עבודה כאן בעיר?",
+    "ואתה, איפה אתה עובד?"
+   ],
+   "dialogue": {
+    "setting": "הפסקה בבית הספר: ג'וליה וטום מדברים על העבודה והלימודים שלהם.",
+    "lines": [
+     "טום, אתה עובד או לומד?",
+     "אני עובד וגם לומד. אני בריסטה.",
+     "ואיפה אתה עובד?",
+     "בבית קפה, כאן בבולוניה. ואת, במה את עובדת?",
+     "אני פקידה ואני עובדת במשרד.",
+     "ומה את לומדת כאן בבית הספר?",
+     "אני לומדת אנגלית. ואתה לומד איטלקית, לא?",
+     "כן, אבל איטלקית קשה!",
+     "לא, אתה מצוין! אתה מדבר היטב.",
+     "תודה! בבית הקפה מחפשים מלצר. את מחפשת עבודה?",
+     "לא, תודה! העבודה במשרד יפה."
+    ],
+    "questions": [
+     {
+      "q": "מהי העבודה של טום?",
+      "options": [
+       "הוא פקיד במשרד",
+       "הוא בריסטה",
+       "הוא מלצר"
+      ]
+     },
+     {
+      "q": "איפה טום עובד?",
+      "options": [
+       "במשרד",
+       "בבית הספר",
+       "בבית קפה בבולוניה"
+      ]
+     },
+     {
+      "q": "מהי העבודה של ג'וליה?",
+      "options": [
+       "היא מלצרית",
+       "היא בריסטה",
+       "היא פקידה במשרד"
+      ]
+     },
+     {
+      "q": "מה ג'וליה לומדת בבית הספר?",
+      "options": [
+       "איטלקית",
+       "אנגלית",
+       "ספרדית"
+      ]
+     },
+     {
+      "q": "מה טום אומר על האיטלקית?",
+      "options": [
+       "היא קלה",
+       "היא יפה",
+       "היא קשה"
+      ]
+     },
+     {
+      "q": "מה ג'וליה חושבת על האיטלקית של טום?",
+      "options": [
+       "הוא מדבר היטב",
+       "הוא מדבר רע",
+       "הוא מדבר קצת"
+      ]
+     }
+    ]
+   },
+   "drills": [
+    "אני מחפש את המזכירות של בית הספר.",
+    "מרקו, אתה מחפש עבודה בחנות? (לא רשמי)",
+    "אנחנו מחפשים שני מלצרים למסעדה.",
+    "אתה משלם על הקפה, טום? (לא רשמי)",
+    "אנחנו משלמים בכרטיס אשראי.",
+    "הסטודנטים משלמים את החשבון בבית הקפה.",
+    "מר ווקר עובד בחברה בבולוניה.",
+    "אתם עובדים בבית חולים? (רבים)",
+    "אני עובד בגלידריה.",
+    "הסטודנטים גרים כאן בבולוניה.",
+    "אתם מחכים לאלנה בבית הקפה? (רבים)",
+    "את חושבת הרבה על העבודה, פאולה! (לא רשמי)",
+    "המורה מלמד אנגלית בלונדון.",
+    "אנחנו לומדים איטלקית בבית הספר.",
+    "המוכרים לא מרוויחים הרבה.",
+    "הסטודנט שואל מה מחיר הקורס.",
+    "גברתי, את מורה? (רשמי)",
+    "טום, במה אתה עובד? (לא רשמי)",
+    "אני אדריכל בבולוניה.",
+    "אנחנו אוכלים ארוחת בוקר בבית הקפה.",
+    "במה אתם עובדים? (רבים)",
+    "החברים של רוברטו הם פועלי מפעל.",
+    "קיארה רופאה ברומא.",
+    "אתה לומד אנגלית או צרפתית? (לא רשמי)",
+    "אנחנו לומדים ספרדית וצרפתית.",
+    "אני לומד גרמנית בבית הספר.",
+    "אנה לומדת איטלקית כאן בבולוניה.",
+    "אתם לומדים סינית או יפנית? (רבים)",
+    "פאולה וקיארה לומדות ספרדית בבית הספר.",
+    "גברתי, מה את לומדת? (רשמי)",
+    "שרה היא אחות בבית חולים.",
+    "פאולה היא טבחית במסעדה.",
+    "הסופרים מפורסמים.",
+    "המהנדס מדבר גרמנית.",
+    "החברה של אלנה גדולה.",
+    "המשרדים נמצאים ב־via Marconi.",
+    "בתי הספר לשפות גדולים.",
+    "בית החולים מחפש רופא.",
+    "הטבח הוא מנאפולי.",
+    "הגלידריה נמצאת בכיכר.",
+    "החנויות ב־via Irnerio קטנות.",
+    "הבחינה באיטלקית קלה.",
+    "המשרד של האדריכל גדול.",
+    "פועלי המפעל עובדים הרבה.",
+    "החברות של ג'וליה לומדות אנגלית.",
+    "המלצרית מדברת ספרדית.",
+    "בבית החולים האחיות עובדות הרבה.",
+    "החברה של פאולה מלצרית במסעדה.",
+    "לורנצו וריקרדו הם גננים.",
+    "בטריצ'ה שחקנית: היא מפורסמת מאוד.",
+    "סילביה היא מורה ומלמדת אנגלית.",
+    "לאורה וסימונה הם עיתונאים.",
+    "החברות של סילביה הן מוזיקאיות.",
+    "אנה היא סטודנטית ספרדייה.",
+    "אנה ומארי הן סטודנטיות בבולוניה.",
+    "ד\"ר נרי היא רופאת שיניים.",
+    "קיארה רופאה ועובדת בבית חולים.",
+    "שני רופאים עובדים במרפאה.",
+    "שרה מדברת עם שתי רופאות בבית החולים.",
+    "מרקו הוא סטודנט ממילאנו.",
+    "פבלו ואנה הם סטודנטים.",
+    "המורה לספרדית היא גברת ממדריד.",
+    "כאן עובדים שני מורים לאנגלית.",
+    "שרה היא אחות, לא רופאה.",
+    "טום הוא בריסטה וג'וליה היא פקידה.",
+    "פאולה מדברת עם המלצר באיטלקית.",
+    "סליחה, איפה הסוכר?",
+    "פבלו משלם על הקרואסונים בבית הקפה.",
+    "שרה מחפשת את החברים של מרקו בכיכר."
+   ],
+   "roleplay": {
+    "scenario": "אתם במסיבה. אורח איטלקי שואל מה אתם עושים. אמרו מה המקצוע שלכם ואיפה אתם עובדים, שאלו אותו על המקצוע שלו, ואמרו מה אתם לומדים."
+   },
+   "culture": "באיטליה פונים לעתים קרובות לבוגר אוניברסיטה בתואר dottore או dottoressa, גם כשהוא אינו רופא. תארים מקצועיים כמו ingegnere, avvocato ו־professore משמשים יחד עם שם המשפחה או במקומו: Buongiorno, ingegnere! עם זאת, בין עמיתים לעבודה האיטלקים משתמשים בדרך כלל בשמות פרטיים וב־tu.",
+   "reading": {
+    "en": "שרה פברי היא מבולוניה. היא אחות ועובדת בבית חולים כאן בעיר. בבית הספר היא לומדת ספרדית.\n\nמרקו קולומבו הוא ממילאנו. הוא סטודנט ולומד באוניברסיטת בולוניה. כאן הוא לומד אנגלית. בשביל מרקו אנגלית קלה.\n\nשמי אמה ווקר ואני אנגלייה. באנגליה אני מורה, אבל כאן בבולוניה אני לא עובדת. אני לומדת איטלקית: היא קשה, אבל הכיתה מאוד נחמדה!",
+    "questions": [
+     {
+      "q": "מה המקצוע של שרה?",
+      "options": [
+       "היא רופאה",
+       "היא מורה",
+       "היא אחות"
+      ]
+     },
+     {
+      "q": "מה שרה לומדת בבית הספר?",
+      "options": [
+       "אנגלית",
+       "ספרדית",
+       "איטלקית"
+      ]
+     },
+     {
+      "q": "מאיפה מרקו?",
+      "options": [
+       "אנגליה",
+       "מילאנו",
+       "בולוניה"
+      ]
+     },
+     {
+      "q": "איפה מרקו לומד?",
+      "options": [
+       "רק בבית הספר לשפות",
+       "באוניברסיטת מילאנו",
+       "באוניברסיטת בולוניה"
+      ]
+     },
+     {
+      "q": "מה מרקו חושב על האנגלית?",
+      "options": [
+       "משעממת",
+       "קלה",
+       "קשה"
+      ]
+     },
+     {
+      "q": "מה הלאום של אמה?",
+      "options": [
+       "אנגלייה",
+       "אמריקאית",
+       "איטלקייה"
+      ]
+     }
+    ],
+    "tf": [
+     "שרה עובדת בבית חולים.",
+     "שרה היא רופאה.",
+     "מרקו לומד באוניברסיטה.",
+     "בבית הספר שרה לומדת אנגלית.",
+     "Emma אנגלייה.",
+     "מרקו קולומבו הוא מבולוניה.",
+     "באנגליה אמה היא מורה.",
+     "בשביל מרקו אנגלית קשה."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "זה מקצוע או מקום עבודה?",
+     "bins": [
+      "מקצוע",
+      "מקום עבודה"
+     ]
+    },
+    {
+     "ask": "איזו תווית יידוע מתאימה לכל שם עצם ברבים?",
+     "bins": [
+      "i",
+      "gli",
+      "le"
+     ]
+    },
+    {
+     "en": "טום הוא בריסטה בבית קפה בבולוניה. ג'וליה עובדת במשרד. בבית הספר טום לומד איטלקית וג'וליה לומדת אנגלית. העמיתים של טום מחפשים מלצר, אבל ג'וליה לא מחפשת עבודה."
+    },
+    {
+     "en": "מה אתה עושה? (רשמי)"
+    },
+    {
+     "en": "איפה אתה עובד? (רשמי)"
+    },
+    {
+     "en": "אתה מדבר אנגלית? (לא רשמי)"
+    },
+    {
+     "en": "המלצרים מדברים ספרדית."
+    },
+    {
+     "en": "הסטודנטים מחפשים את המזכירות של בית הספר."
+    },
+    {
+     "en": "המהנדסים אוכלים ארוחת בוקר בבית הקפה."
+    },
+    {
+     "en": "המוכר עובד בחנות."
+    },
+    {
+     "en": "אני לא עובד במשרד."
+    }
+   ],
+   "pratica": {
+    "setting": "אמה מתקשרת ל־Meccanica Reno ומבקשת לדבר עם בעלה, דניאל ווקר; הוא במפעל.",
+    "lines": [
+     "Meccanica Reno, בוקר טוב.",
+     "בוקר טוב. אני מחפשת את מר ווקר, בבקשה.",
+     "מי מדבר, סליחה?",
+     "מדברת אמה ווקר.",
+     "בוקר טוב, גברתי. רגע אחד.",
+     "בוודאי, תודה.",
+     "גברתי, מר ווקר לא כאן: הוא במפעל.",
+     "תודה. אחכה לדניאל בבית.",
+     "בוודאי, גברתי, להתראות.",
+     "תודה, להתראות."
+    ],
+    "phrases": [
+     [
+      "עונים לטלפון",
+      "מזכירות בית הספר, בוקר טוב."
+     ],
+     [
+      "מבקשים לדבר עם אדם",
+      "הייתי רוצה לדבר עם לואיג'י, בבקשה."
+     ],
+     [
+      "אומרים בטלפון מי אתם",
+      "בוקר טוב, מדבר פרנקו, עמית לעבודה."
+     ],
+     [
+      "שואלים מי מדבר",
+      "הלו? מי מדבר?"
+     ],
+     [
+      "אומרים שמישהו לא נמצא",
+      "הרופא לא כאן, הוא בבית החולים."
+     ],
+     [
+      "מבקשים ממישהו להמתין רגע",
+      "רגע אחד, בבקשה."
+     ],
+     [
+      "אומרים איפה תחכו",
+      "תודה, אחכה ללואיג'י בבית."
+     ],
+     [
+      "נפרדים בטלפון",
+      "תודה ולהתראות, אדוני."
+     ]
+    ],
+    "tf": [
+     "שם החברה הוא Meccanica Reno.",
+     "אמה מחפשת את גברת ווקר.",
+     "אמה מחפשת את מר ווקר.",
+     "אמה שואלת מי מדבר.",
+     "פקיד המשרד שואל מי מדבר.",
+     "מר ווקר נמצא במשרד.",
+     "מר ווקר לא נמצא.",
+     "אמה מחכה לדניאל במשרד."
+    ]
+   },
+   "realia": [
+    {
+     "en": "עבודה\nמסעדה ב־via Dante מחפשת מלצר או מלצרית.\nשפות: איטלקית ואנגלית. דואר אלקטרוני: tommaso@example.com\nחנות ב־via Irnerio מחפשת מוכר עם ניסיון.\nדואר אלקטרוני: stefania@example.com\nחברה ב־via Marconi מחפשת מורה לאנגלית.\nשפות: אנגלית וגרמנית. דואר אלקטרוני: beatrice@example.com",
+     "tf": [
+      "המסעדה ב־via Dante מחפשת מלצר או מלצרית.",
+      "beatrice@example.com שייך למסעדה.",
+      "במסעדה השפות הן איטלקית ואנגלית.",
+      "המסעדה נמצאת ב־via Irnerio.",
+      "החנות מחפשת מוכר עם ניסיון.",
+      "החנות נמצאת ב־via Marconi.",
+      "stefania@example.com שייך לחנות.",
+      "החנות מחפשת אדם בלי ניסיון."
+     ]
+    },
+    {
+     "en": "Meccanica Reno\nשם: דניאל ווקר\nמקצוע: מהנדס\nחברה: Meccanica Reno S.r.l.\nעיר: בולוניה\nמשרד: 051 555 0162\nדואר אלקטרוני: d.walker@example.com",
+     "tf": [
+      "השם הוא דניאל ווקר.",
+      "השם הוא אמה ווקר.",
+      "דניאל ווקר הוא מהנדס.",
+      "דניאל ווקר הוא אדריכל.",
+      "דניאל עובד בחברה.",
+      "דניאל ווקר הוא מורה.",
+      "שם החברה של דניאל הוא Meccanica Reno.",
+      "דניאל עובד בבית חולים."
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "תארו אדם שאתם מכירים ואת עבודתו: מי הוא, מה הוא עושה, איפה הוא עובד ואיזו שפה הוא דובר (20-40 מילים)."
+   },
+   "writing2": {
+    "prompt": "ענו לאחת משלוש מודעות הדרושים: אמרו מי אתם, מה אתם עושים עכשיו ואילו שפות אתם דוברים (15-30 מילים)."
+   },
+   "speaking": {
+    "prompt": "ספרו על העבודה או על הלימודים שלכם.",
+    "points": [
+     "מה אתם עושים",
+     "איפה אתם עובדים או לומדים",
+     "מה אתם לומדים",
+     "אילו שפות אתם דוברים"
+    ]
+   }
+  },
+  "a1-05": {
+   "subtitle": "פרטים אישיים, טפסים ואיות",
+   "goals": [
+    "לומר את השם, שם המשפחה, הגיל, הכתובת, הטלפון והדואר האלקטרוני שלכם",
+    "לשאול מישהו את אותם הדברים, ב־tu וב־Lei",
+    "לאיית שם משפחה וכתובת דואר אלקטרוני",
+    "למלא טופס עם פרטים אישיים",
+    "להשתמש במילות השאלה"
+   ],
+   "vocab": [
+    [
+     "יש ל־ (להיות בעל משהו)",
+     "יש לי דרכון אנגלי."
+    ],
+    [
+     "שנה",
+     "אני בן שלושים ושתיים."
+    ],
+    [
+     "נשוי",
+     "דניאל נשוי לאמה."
+    ],
+    [
+     "שם משפחה",
+     "שם המשפחה של פבלו הוא גרסיה."
+    ],
+    [
+     "לאום",
+     "הלאום של אנה הוא ספרדי."
+    ],
+    [
+     "תעודת זהות",
+     "לג'וליה יש תעודת זהות איטלקית."
+    ],
+    [
+     "שם פרטי",
+     "טום הוא השם הפרטי, האריס הוא שם המשפחה."
+    ],
+    [
+     "מקצוע",
+     "מהו מקצועך?"
+    ],
+    [
+     "הרשמה",
+     "ההרשמה לקורס עולה חמישים אירו."
+    ],
+    [
+     "דרכון",
+     "לפבלו יש דרכון ספרדי."
+    ],
+    [
+     "מסמך, תעודה מזהה",
+     "תעודת הזהות נמצאת בתרמיל."
+    ],
+    [
+     "מקום מגורים (בטופס)",
+     "מקום המגורים של פבלו הוא בבולוניה."
+    ],
+    [
+     "פרטים אישיים",
+     "הפרטים האישיים נמצאים בטופס."
+    ],
+    [
+     "תאריך לידה",
+     "תאריך הלידה נמצא בתעודת הזהות."
+    ],
+    [
+     "חתימה",
+     "הנה החתימה של המורה."
+    ],
+    [
+     "טופס",
+     "טופס ההרשמה קל."
+    ],
+    [
+     "כרטיס חבר",
+     "הנה הכרטיס לקורס האיטלקית."
+    ],
+    [
+     "אזרחות",
+     "לפבלו יש אזרחות ספרדית."
+    ],
+    [
+     "מקום לידה",
+     "מקום הלידה של מרקו הוא מילאנו."
+    ],
+    [
+     "מצב משפחתי",
+     "האם המצב המשפחתי כתוב בטופס?"
+    ],
+    [
+     "כתובת",
+     "הכתובת של טום היא via Irnerio 15."
+    ],
+    [
+     "מספר טלפון",
+     "מספר הטלפון של בית הספר הוא 051 555 0130."
+    ],
+    [
+     "מיקוד",
+     "המיקוד של via Marconi הוא 40122."
+    ],
+    [
+     "כרטיס ביקור",
+     "לדניאל יש כרטיס ביקור."
+    ],
+    [
+     "טלפון קווי",
+     "לג'וליה אין טלפון קווי."
+    ],
+    [
+     "טלפון נייד",
+     "מספר הנייד של פבלו הוא 320 555 0164."
+    ],
+    [
+     "דוא\"ל",
+     "הדוא\"ל של ג'וליה הוא giulia.esposito@example.com."
+    ],
+    [
+     "אתר אינטרנט",
+     "לבית הספר יש אתר אינטרנט."
+    ],
+    [
+     "סימן שטרודל (@)",
+     "בכתובת הדוא\"ל יש שטרודל."
+    ],
+    [
+     "נקודה",
+     "בכתובת הדוא\"ל יש נקודה בין השם הפרטי לשם המשפחה."
+    ],
+    [
+     "רחוב (בכתובות)",
+     "ג'וליה גרה ב־via Saragozza."
+    ],
+    [
+     "מספר בית",
+     "מספר הבית של ג'וליה הוא 31."
+    ],
+    [
+     "מקף",
+     "האם יש מקף בשם המשפחה?"
+    ],
+    [
+     "מתי",
+     "מתי אתה לומד איטלקית?"
+    ],
+    [
+     "למה; כי",
+     "אני לומד איטלקית כי אני גר בבולוניה."
+    ],
+    [
+     "לכתוב",
+     "הייתי רוצה לכתוב דוא\"ל למורה."
+    ],
+    [
+     "מי",
+     "מי זה פבלו גרסיה?"
+    ],
+    [
+     "שאלה",
+     "השאלה קלה."
+    ],
+    [
+     "מה",
+     "מה מרקו לומד?"
+    ],
+    [
+     "איך",
+     "איך מאייתים Fabbri?"
+    ],
+    [
+     "כמה",
+     "כמה תלמידים יש בכיתה?"
+    ],
+    [
+     "נכון, תקין",
+     "מספר הטלפון נכון."
+    ],
+    [
+     "שגוי",
+     "הכתובת שגויה."
+    ],
+    [
+     "למלא (טופס)",
+     "אמה ממלאת את הטופס."
+    ],
+    [
+     "איזה",
+     "איזה עט הוא של אנה?"
+    ],
+    [
+     "לוח (בכיתה)",
+     "המורה נמצא ליד הלוח."
+    ],
+    [
+     "עט",
+     "העט נמצא בקלמר."
+    ],
+    [
+     "מחברת",
+     "יש לי מחברת לאיטלקית."
+    ],
+    [
+     "דף נייר",
+     "יש לך דף, בבקשה?"
+    ],
+    [
+     "תרמיל",
+     "התרמיל של טום גדול."
+    ],
+    [
+     "עיפרון",
+     "אין לי עיפרון."
+    ],
+    [
+     "מילון",
+     "פבלו מחפש מילון איטלקית."
+    ],
+    [
+     "יומן",
+     "המספר של שרה נמצא ביומן."
+    ],
+    [
+     "מרקר",
+     "לאמה יש מרקר ועט."
+    ],
+    [
+     "מחק",
+     "המחק נמצא על המחברת."
+    ],
+    [
+     "קלמר",
+     "בקלמר שלי יש לי מחק ושני עטים."
+    ]
+   ],
+   "fields": [
+    "פרטים אישיים ומסמכים",
+    "פרטי קשר",
+    "שאלות ותשובות",
+    "דברים לבית הספר"
+   ],
+   "grammar": [
+    {
+     "h": "Avere (יש ל־)",
+     "body": "**Avere** (\"יש ל־\") הוא הפועל החיוני השני אחרי **essere**. הוא חריג, ולכן יש ללמוד את כל שש הצורות: **ho**, **hai**, **ha**, **abbiamo**, **avete**, **hanno**.\n\nהאות **h** אינה נהגית לעולם באיטלקית: **ho** נשמע כמו *o*, **ha** כמו *a* ו־**hanno** כמו *anno*. ה־**h** קיימת רק בכתב, כדי להבדיל בין **ho** (יש לי) ל־**o** (או), בין **ha** ל־**a** (ל־, ב־) ובין **hanno** ל־**anno** (שנה).\n\nהשתמשו ב־**avere** לדברים שיש לכם: **Ho un passaporto**, **Hai un dizionario?** בשלילה מוסיפים **non** לפני הפועל: **Non ho il cellulare**.",
+     "table": [
+      [
+       "io",
+       "ho",
+       "יש לי"
+      ],
+      [
+       "tu",
+       "hai",
+       "יש לך"
+      ],
+      [
+       "lui / lei / Lei",
+       "ha",
+       "יש לו / לה, יש לך (רשמי)"
+      ],
+      [
+       "noi",
+       "abbiamo",
+       "יש לנו"
+      ],
+      [
+       "voi",
+       "avete",
+       "יש לכם / לכן"
+      ],
+      [
+       "loro",
+       "hanno",
+       "יש להם / להן"
+      ]
+     ],
+     "examples": [
+      "יש לי את תעודת הזהות בתרמיל.",
+      "יש לך כתובת דוא\"ל?",
+      "אין לנו טלפון קווי.",
+      "לפבלו ולאנה יש טלפון נייד איטלקי."
+     ]
+    },
+    {
+     "h": "גיל, ו־Qual è il tuo ...?",
+     "body": "באיטלקית אומרים שיש לכם שנים: הגיל נאמר ב־**avere** + מספר + **anni**: **Ho ventotto anni**. לעולם לא משתמשים ב־**essere** לגיל. מספר שמסתיים ב־uno מאבד את ה־o האחרונה לפני **anni**: **ventun anni**, **trentun anni**. השאלה היא **Quanti anni hai?** עם tu, ו־**Quanti anni ha?** עם Lei או על אדם אחר.\n\nכדי לשאול על פרט (שם משפחה, כתובת, מספר, לאום) משתמשים ב־**Qual è** + **il tuo** או **la tua** + שם העצם: **Qual è il tuo cognome?**, **Qual è la tua nazionalità?** כותבים **Qual è** בלי גרש. משתמשים ב־**il tuo** עם שם עצם ממין זכר וב־**la tua** עם שם עצם ממין נקבה.\n\nהתשובה מתחילה ב־**Il mio** או ב־**La mia** (שלי): **Il mio indirizzo è via Saragozza 31.** בשאלה על לאום התשובה הרגילה היא פשוט **Sono** + שם התואר: **Sono italiana.**\n\nכאן לומדים את **tuo** ו־**mio** רק בתוך השאלות והתשובות האלה; יחידה 6 נותנת את כל הצורות.",
+     "table": [
+      [
+       "Quanti anni hai?",
+       "Ho ventotto anni.",
+       "בן כמה אתה? - אני בן עשרים ושמונה."
+      ],
+      [
+       "Qual è il tuo cognome?",
+       "Il mio cognome è Esposito.",
+       "מה שם המשפחה שלך? - שם המשפחה שלי הוא אספוזיטו."
+      ],
+      [
+       "Qual è il tuo indirizzo?",
+       "Il mio indirizzo è via Saragozza 31.",
+       "מה הכתובת שלך? - הכתובת שלי היא via Saragozza 31."
+      ],
+      [
+       "Qual è il tuo numero di telefono?",
+       "Il mio numero è 339 555 0173.",
+       "מה מספר הטלפון שלך? - המספר שלי הוא 339 555 0173."
+      ],
+      [
+       "Qual è la tua nazionalità?",
+       "Sono italiana.",
+       "מה הלאום שלך? - אני איטלקייה."
+      ]
+     ],
+     "examples": [
+      "בן כמה אתה, מרקו? - אני בן עשרים וארבע.",
+      "מה כתובת הדוא\"ל שלך, שרה?",
+      "טום בן עשרים וחמש.",
+      "אנה בת עשרים ואחת ופבלו בן עשרים וארבע."
+     ]
+    },
+    {
+     "h": "מילות שאלה; מ־tu ל־Lei",
+     "body": "למדו את תשע מילות השאלה כקבוצה: **chi** (מי), **che cosa** (מה), **come** (איך), **dove** (איפה), **di dove** (מאיפה), **quando** (מתי), **perché** (למה), **quale** (איזה, מה) ו־**quanto** (כמה). מילת השאלה באה ראשונה: **Dove abita Giulia?**\n\n**Quale** הופך ל־**qual** לפני **è**, בלי גרש: **Qual è il tuo indirizzo?** צורת הרבים שלו היא **quali**: **Quali lingue parli?** כש־**quanto** פירושו \"כמה\" (במספר), הוא מתאים לשם העצם: **Quanti anni hai?**\n\n**Perché** פירושו גם \"כי\": **Perché studi italiano? - Perché abito a Bologna.** על כך יש עוד ביחידה 10.\n\nכדי להפוך שאלה ב־tu לשאלה ב־Lei, שמים את הפועל בצורת lui/lei ומשנים את **tuo** ל־**Suo** (ואת **tua** ל־**Sua**): **Dove abiti?** הופך ל־**Dove abita?**, ו־**Qual è il tuo cognome?** הופך ל־**Qual è il Suo cognome?** השתמשו ב־Lei ליד דלפק או אשנב ועם אנשים שאינכם מכירים.",
+     "table": [
+      [
+       "chi",
+       "מי",
+       "Chi è il professore?"
+      ],
+      [
+       "che cosa",
+       "מה",
+       "Che cosa studi?"
+      ],
+      [
+       "come",
+       "איך",
+       "Come si scrive?"
+      ],
+      [
+       "dove",
+       "איפה",
+       "Dove abiti?"
+      ],
+      [
+       "di dove",
+       "מאיפה",
+       "Di dove sei?"
+      ],
+      [
+       "quando",
+       "מתי",
+       "Quando lavori?"
+      ],
+      [
+       "perché",
+       "למה",
+       "Perché studi italiano?"
+      ],
+      [
+       "quale / quali",
+       "איזה, מה",
+       "Qual è il tuo indirizzo?"
+      ],
+      [
+       "quanto",
+       "כמה",
+       "Quanti anni hai?"
+      ]
+     ],
+     "examples": [
+      "איפה אתה עובד? - איפה את עובדת, גברתי?",
+      "בוקר טוב, מה מספר הטלפון הנייד שלך?",
+      "מי האדם שבדרכון?",
+      "למה אתה לומד איטלקית, טום? - כי אני עובד באיטליה."
+     ]
+    }
+   ],
+   "phrases": [
+    "סליחה, מה שם המשפחה שלך?",
+    "איך מאייתים את שמך?",
+    "האם כתובת הדוא\"ל שלך על כרטיס הביקור?",
+    "יש לך כרטיס ביקור?",
+    "הטלפון הקווי נמצא במשרד.",
+    "כרטיס הביקור נמצא ביומן.",
+    "המספר שגוי.",
+    "האם המיקוד נכון?",
+    "מה מספר הבית?",
+    "המקף או הנקודה?",
+    "מה פירוש המילה firma?",
+    "אני ממלא את הטופס בעט.",
+    "יש לך מחק ועיפרון?",
+    "המילון נמצא בתרמיל.",
+    "מה יש בקלמר?",
+    "יש לי שאלה, המורה.",
+    "השאלה נמצאת על הלוח.",
+    "כמה עולה המחברת?",
+    "יש לכם מילון איטלקית?",
+    "מאיזו ארץ אתה?",
+    "בן כמה אתה? אני בן עשרים ושש."
+   ],
+   "dialogue": {
+    "setting": "ליד שולחן ב־Biblioteca comunale, ג'וליה עוזרת לאמה עם טופס הבקשה.",
+    "lines": [
+     "ג'וליה, יש לך עט? יש לי עיפרון ומחברת, אבל אין לי עט.",
+     "כן, הנה עט. שם המשפחה: איך מאייתים Walker?",
+     "Walker נכתב doppia vu, a, elle, cappa, e, erre.",
+     "נכון. לאום: מאיפה את?",
+     "אני אנגלייה, מלונדון.",
+     "ובמה את עובדת?",
+     "אני מורה, אבל באיטליה אני לא עובדת. מה פירוש luogo di nascita?",
+     "זו העיר: לונדון, נכון?",
+     "כן, לונדון. ופה יש את תאריך הלידה.",
+     "בת כמה את, אמה?",
+     "אני בת שלושים ואחת. ואת?",
+     "אני בת עשרים ושמונה."
+    ],
+    "questions": [
+     {
+      "q": "מה אין לאמה?",
+      "options": [
+       "מחברת",
+       "עט",
+       "עיפרון"
+      ]
+     },
+     {
+      "q": "איך מאייתים את שם המשפחה של אמה?",
+      "options": [
+       "W-A-L-L-E-R",
+       "W-A-L-T-E-R",
+       "W-A-L-K-E-R"
+      ]
+     },
+     {
+      "q": "מה הלאום של אמה?",
+      "options": [
+       "אנגלייה",
+       "אמריקאית",
+       "איטלקייה"
+      ]
+     },
+     {
+      "q": "מה המקצוע של אמה?",
+      "options": [
+       "מורה",
+       "מזכירה",
+       "מלצרית"
+      ]
+     },
+     {
+      "q": "האם אמה עובדת באיטליה?",
+      "options": [
+       "כן, בבית ספר",
+       "לא, היא לא עובדת",
+       "כן, במשרד"
+      ]
+     },
+     {
+      "q": "איזה שדה בטופס אמה לא מבינה?",
+      "options": [
+       "Data di nascita",
+       "Nazionalità",
+       "Luogo di nascita"
+      ]
+     }
+    ]
+   },
+   "drills": [
+    "אמה, יש לך מחק? (לא רשמי)",
+    "לג'וליה יש את הנייד בתרמיל.",
+    "יש לנו טופס הרשמה.",
+    "טום ופבלו, יש לכם דף נייר, בבקשה? (רבים)",
+    "לפבלו ולאנה יש אזרחות ספרדית.",
+    "גברתי, יש לך תעודה מזהה, בבקשה? (רשמי)",
+    "אין לי טלפון קווי, אבל יש לי נייד.",
+    "לי ולג'וליה יש שני עטים ועיפרון.",
+    "לאמה ולדניאל אין טלפון קווי.",
+    "ג'וליה גרה בבולוניה.",
+    "למרקו ולשרה יש מילון לאנגלית.",
+    "שם המשפחה הוא Fabbri או Fabri?",
+    "לטום ולפבלו יש מחברת ועט.",
+    "אני בן עשרים ושתיים.",
+    "כמה שפות את מדברת, אנה? - שלוש. (לא רשמי)",
+    "מה הלאום שלך? - אני אמריקאי. (לא רשמי)",
+    "מה העיר שלך? - העיר שלי היא בולוניה. (לא רשמי)",
+    "בני כמה פבלו ואנה?",
+    "גברתי, בת כמה את? (רשמי)",
+    "אמה אנגלייה והיא בת שלושים ואחת.",
+    "מי הגברת שעומדת ליד הלוח? - זו שרה.",
+    "מה יש בתרמיל? - מילון ומחברת.",
+    "איך מאייתים את שם המשפחה שלך? - E, S, P, O, S, I, T, O. (לא רשמי)",
+    "איפה אתה גר, מרקו? - ב־via Irnerio. (לא רשמי)",
+    "מאיפה את, אנה? - אני ספרדייה, ממדריד. (לא רשמי)",
+    "מתי אתה ממלא את הטופס? - מיד. (לא רשמי)",
+    "למה אתה מחפש מילון? - כי יש לי בחינה באיטלקית. (לא רשמי)",
+    "מה המיקוד של via dei Mille? - 40121.",
+    "אילו מסמכים יש לך? - הדרכון ותעודת הזהות. (לא רשמי)",
+    "כמה עולה המילון? - עשרים אירו.",
+    "כמה תלמידים יש בכיתה? - שנים עשר.",
+    "מה כתובת הדוא\"ל שלך, מר ביאנקי? (רשמי)",
+    "מה את לומדת, גברתי? - אני לומדת גרמנית. (רשמי)",
+    "מאיפה אתה, מר גרסיה? - אני ספרדי. (רשמי)",
+    "מה הכתובת שלך, שרה? (לא רשמי)",
+    "מה הלאום שלך, טום? (לא רשמי)",
+    "מה שם המשפחה שלך? - שם המשפחה שלי הוא פאברי. (לא רשמי)",
+    "אני בן ארבעים ואחת.",
+    "בת כמה את, ג'וליה? (לא רשמי)",
+    "מה הכתובת שלך? - Via Saragozza 31. (לא רשמי)",
+    "מה תאריך הלידה שלך? (לא רשמי)",
+    "אילו שפות אתה מדבר? - אנגלית וצרפתית. (לא רשמי)",
+    "מה מספר הנייד שלך? - 347 555 0119. (לא רשמי)",
+    "איזה מסמך יש לך? - תעודת הזהות. (רשמי)",
+    "אילו תלמידים הם אנגלים? - אמה ואליס.",
+    "מה הלאום שלך? - אני ספרדי. (רשמי)",
+    "מה כתובת הדוא\"ל שלך, גברתי? (רשמי)",
+    "גברתי, מה הלאום שלך? (רשמי)",
+    "סליחה, מה מקום הלידה שלך? (רשמי)",
+    "המורה, מה כתובת הדוא\"ל שלך? (רשמי)",
+    "גברתי, מה מספר הנייד שלך? (רשמי)",
+    "סליחה, מה המיקוד שלך? (רשמי)",
+    "איזו שפה שרה לומדת? - ספרדית.",
+    "איזה תרמיל הוא של טום? - התרמיל הגדול."
+   ],
+   "roleplay": {
+    "scenario": "אתם נרשמים למועדון ספורט. העובד בדלפק ממלא את הטופס שלכם: ענו על כל שאלה ואייתו את מה שמבקשים מכם לאיית."
+   },
+   "culture": "בטפסים איטלקיים שם המשפחה (cognome) בא לפני השם הפרטי (nome), ואיטלקים אומרים לעיתים קרובות את שם המשפחה שלהם קודם, ליד הדלפק. כמעט בכל טופס מבקשים גם את ה־codice fiscale, קוד מס אישי של שש עשרה אותיות וספרות, שנוצר משמכם, מתאריך הלידה ומקום הלידה; גם זרים שגרים באיטליה מקבלים קוד כזה. חתימה (firma) חותמת כל טופס.",
+   "reading": {
+    "en": "בית הספר לשפות Due Torri\nכתובת: via dei Mille 12, 40121 בולוניה\nטלפון: 051 555 0130\n\nאנחנו בית ספר לשפות בבולוניה: איטלקית לזרים ושפות זרות לאיטלקים.\n\nמזכירות: segreteria@example.com, להרשמה ולמחירים.\nשאלות על הקורסים: corsi@example.com.\nמנהל הקורסים: פאולו ביאנקי, bianchi@example.com.\n\nלהרשמה: הטופס, מסמך ותמונה, בדוא\"ל אל segreteria@example.com.\nהטופס נמצא באתר של בית הספר.",
+    "questions": [
+     {
+      "q": "באיזו עיר נמצא בית הספר?",
+      "options": [
+       "בנאפולי",
+       "במילאנו",
+       "בבולוניה"
+      ]
+     },
+     {
+      "q": "מהי כתובת בית הספר (רחוב ומספר)?",
+      "options": [
+       "Via dei Mille 12",
+       "Via Irnerio 15",
+       "Via Marconi 24"
+      ]
+     },
+     {
+      "q": "למי מיועדים הקורסים של בית הספר?",
+      "options": [
+       "לזרים ולאיטלקים",
+       "רק לזרים",
+       "רק לאיטלקים"
+      ]
+     },
+     {
+      "q": "איזו כתובת דוא\"ל מיועדת למחירים?",
+      "options": [
+       "bianchi@example.com",
+       "segreteria@example.com",
+       "corsi@example.com"
+      ]
+     },
+     {
+      "q": "לאן כותבים עם שאלות על הקורסים?",
+      "options": [
+       "bianchi@example.com",
+       "segreteria@example.com",
+       "corsi@example.com"
+      ]
+     },
+     {
+      "q": "מיהו פאולו ביאנקי?",
+      "options": [
+       "מנהל הקורסים",
+       "סטודנט",
+       "המזכיר"
+      ]
+     }
+    ],
+    "tf": [
+     "המיקוד של בית הספר הוא 40121.",
+     "כתובת בית הספר היא via Marconi 24.",
+     "בבית הספר יש קורסי איטלקית לזרים.",
+     "בשביל מחירים יש את כתובת הדוא\"ל corsi@example.com.",
+     "מנהל הקורסים הוא פאולו ביאנקי.",
+     "לבית הספר אין מספר טלפון.",
+     "טופס ההרשמה נמצא באתר.",
+     "בשביל שאלות על הקורסים יש את כתובת הדוא\"ל bianchi@example.com."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "איזו תווית מתאימה לכל שם עצם: il או la?",
+     "bins": [
+      "il",
+      "la"
+     ]
+    },
+    {
+     "ask": "האם השאלה היא עם tu (לא רשמי) או עם Lei (רשמי)?",
+     "bins": [
+      "tu",
+      "Lei"
+     ]
+    },
+    {
+     "en": "טום בן עשרים וחמש. הוא אמריקאי, מבוסטון. הוא גר בבולוניה, ב־via Irnerio 15, ויש לו דרכון אמריקאי. טום ממלא את טופס ההרשמה. שם המשפחה מאוית H, A, R, R, I, S."
+    },
+    {
+     "en": "מהו שם המשפחה שלך? (רשמי)"
+    },
+    {
+     "en": "יש לך תעודה מזהה? (רשמי)"
+    },
+    {
+     "en": "אין לי טלפון קווי."
+    },
+    {
+     "en": "יש לי כרטיס ספרייה."
+    },
+    {
+     "en": "מהי כתובת הדוא\"ל שלך? (רשמי)"
+    },
+    {
+     "en": "יש לכם עט? (רבים)"
+    }
+   ],
+   "pratica": {
+    "setting": "בדלפק של ה־Biblioteca comunale, אמה מבקשת כרטיס ספרייה.",
+    "lines": [
+     "בוקר טוב, הייתי רוצה להוציא כרטיס ספרייה.",
+     "בוודאי. מהו שם המשפחה שלך?",
+     "Walker. מאייתים W-A-L-K-E-R.",
+     "תודה. הכתובת ומספר הטלפון שלך, בבקשה?",
+     "אני גרה ב־via Marconi 24, בבולוניה. המספר הוא שלוש שלוש שלוש, חמש חמש חמש, אפס אחת ארבע שבע.",
+     "מצוין. הדוא\"ל שלך ותעודה מזהה, בבקשה?",
+     "הדוא\"ל הוא emma נקודה walker, שטרודל, example נקודה com. הנה הדרכון שלי.",
+     "תודה. הנה הדרכון והכרטיס שלך.",
+     "תודה, להתראות!"
+    ],
+    "phrases": [
+     [
+      "לבקש להירשם",
+      "הייתי רוצה להירשם, בבקשה."
+     ],
+     [
+      "לבקש פרט מידע בלשון Lei",
+      "מהי הכתובת שלך, בבקשה?"
+     ],
+     [
+      "לאיית שם משפחה",
+      "מאייתים B, I, A, N, C, H, I."
+     ],
+     [
+      "לומר מספר טלפון",
+      "שלוש שלוש שלוש, חמש חמש חמש, אפס אחת, ארבעים ושבע."
+     ],
+     [
+      "לומר כתובת דוא\"ל",
+      "giulia נקודה esposito, שטרודל, example נקודה com."
+     ],
+     [
+      "לבקש מישהו לחזור על דבריו",
+      "סליחה, אפשר לחזור על זה, בבקשה?"
+     ],
+     [
+      "לשאול איפה לחתום",
+      "סליחה, החתימה כאן?"
+     ],
+     [
+      "למסור מסמך",
+      "הנה תעודת הזהות שלי."
+     ]
+    ],
+    "tf": [
+     "אמה בספרייה בשביל הכרטיס.",
+     "אמה גרה בלונדון.",
+     "שם המשפחה של אמה מאוית W-A-L-K-E-R.",
+     "מספר הבית של אמה הוא 42.",
+     "בכתובת הדוא\"ל של אמה יש שטרודל.",
+     "לאמה אין כתובת דוא\"ל.",
+     "הספרן שואל מה שם המשפחה של אמה.",
+     "אמה בספרייה בשביל מילון."
+    ]
+   },
+   "realia": [
+    {
+     "en": "ספרייה עירונית: טופס הרשמה. שמי אמה Walker: Walker הוא שם המשפחה. תאריך הלידה שלי הוא 12/03/1995 ומקום הלידה שלי הוא לונדון. אני אנגלייה. אני גרה ב־via Marconi 24, 40122 בולוניה. הנייד שלי הוא 333 555 0147 והדוא\"ל שלי הוא emma.walker@example.com.",
+     "tf": [
+      "שם המשפחה הוא Walker.",
+      "השם הפרטי הוא Walker ושם המשפחה הוא Emma.",
+      "מקום הלידה של אמה הוא לונדון.",
+      "אמה אמריקאית.",
+      "תאריך הלידה של אמה הוא 12/03/1995.",
+      "אמה גרה בלונדון.",
+      "מספר הבית של אמה הוא 24.",
+      "המיקוד של אמה הוא 40121."
+     ]
+    },
+    {
+     "en": "תעודת זהות\nשם משפחה: אספוזיטו\nשם פרטי: ג'וליה\nתאריך לידה: 15/06/1997\nמקום לידה: נאפולי\nאזרחות: איטלקית\nמען מגורים: בולוניה, via Saragozza 31\nמצב משפחתי: רווקה",
+     "tf": [
+      "מקום הלידה של ג'וליה הוא נאפולי.",
+      "ג'וליה גרה בנאפולי.",
+      "ג'וליה גרה ב־via Saragozza.",
+      "מספר הבית של ג'וליה הוא 13.",
+      "תאריך הלידה של ג'וליה הוא 15/06/1997.",
+      "תאריך הלידה של ג'וליה הוא 12/03/1995.",
+      "המצב המשפחתי מופיע בתעודת הזהות.",
+      "ג'וליה נשואה."
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "תארו את עצמכם בתיבת \"קצת עליי\" בטופס: השם, הגיל, הלאום, העבודה, מקום המגורים והשפות שאתם דוברים."
+   },
+   "writing2": {
+    "prompt": "מלאו את טופס ההרשמה לספרייה עם הפרטים שלכם."
+   },
+   "speaking": {
+    "prompt": "ענו על שאלות אישיות של הבוחן.",
+    "points": [
+     "השם שלכם, ואיות שם המשפחה שלכם",
+     "הגיל שלכם",
+     "הלאום שלכם",
+     "היכן אתם גרים",
+     "העבודה שלכם",
+     "מספר הטלפון שלכם"
+    ]
+   }
+  },
+  "a1-06": {
+   "subtitle": "משפחה, מראה ואופי",
+   "goals": [
+    "למנות את בני המשפחה שלכם",
+    "לומר של מי דבר או אדם",
+    "לומר בני כמה קרובי משפחה והאם הם נשואים",
+    "לתאר איך אדם נראה",
+    "לומר איזה אופי יש לאדם"
    ],
    "vocab": [
     [
@@ -1732,20 +4332,8 @@ ITALIANO.addLanguage({
      "דודה שלי אמריקאית."
     ],
     [
-     "נער, בחור; חבר (בן זוג)",
-     "החבר של Sara ספרדי."
-    ],
-    [
-     "יש ל־ (להיות בעל משהו)",
-     "יש לך אחים?"
-    ],
-    [
-     "שנה",
-     "אני בן שלושים ושתיים."
-    ],
-    [
-     "נשוי",
-     "אח שלי נשוי."
+     "בחור; חבר",
+     "לחבר שלי קוראים פרנקו והוא עובד בפירנצה."
     ],
     [
      "כלב",
@@ -1754,63 +4342,157 @@ ITALIANO.addLanguage({
     [
      "חתול",
      "יש לי שני חתולים."
+    ],
+    [
+     "אבא",
+     "אבא שלי הוא טבח."
+    ],
+    [
+     "אמא",
+     "אמא של מרקו היא ממילאנו."
+    ],
+    [
+     "אחיין, נכד",
+     "האחיין שלי בן חמש."
+    ],
+    [
+     "בן דוד",
+     "בן הדוד שלי לומד בבולוניה."
+    ],
+    [
+     "קרובי משפחה",
+     "קרובי המשפחה שלי גרים בספרד."
+    ],
+    [
+     "חיה",
+     "לסבתא שלי אין חיות."
+    ],
+    [
+     "ילד",
+     "הילד של פאולה בן שנתיים."
+    ],
+    [
+     "גיס",
+     "הגיס שלי הוא מהנדס."
+    ],
+    [
+     "חם",
+     "חמי הוא מאוד נחמד."
+    ],
+    [
+     "חבר, ארוס",
+     "החבר של אלנה הוא גרמני."
+    ],
+    [
+     "תאום",
+     "פרנקו ורוברטו הם תאומים."
+    ],
+    [
+     "לבן",
+     "לסבא שלי יש שיער לבן."
+    ],
+    [
+     "שחור",
+     "הכלב של קרלה שחור."
+    ],
+    [
+     "שיער",
+     "לאמה יש שיער קצר וחום."
+    ],
+    [
+     "משקפיים",
+     "ג'וליה מרכיבה משקפיים."
+    ],
+    [
+     "גבוה",
+     "מרקו גבוה מאוד."
+    ],
+    [
+     "צעיר",
+     "שרה צעירה: היא בת עשרים ושש."
+    ],
+    [
+     "קשיש",
+     "סבתה של ג'וליה קשישה: היא בת תשעים ושתיים."
+    ],
+    [
+     "בלונדיני, בהיר",
+     "לפדריקה יש שיער ארוך ובלונדיני."
+    ],
+    [
+     "נמוך (בגובה)",
+     "לואיג'י לא גבוה: הוא נמוך."
+    ],
+    [
+     "חום (בשיער)",
+     "ללאורה יש שיער חום."
+    ],
+    [
+     "רזה",
+     "מרקו גבוה ורזה."
+    ],
+    [
+     "כהה (בשיער)",
+     "לג'וליה יש שיער ארוך וכהה."
+    ],
+    [
+     "חסון",
+     "הדוד שלי נמוך וחסון."
+    ],
+    [
+     "ארוך",
+     "לאחותי יש שיער ארוך מאוד."
+    ],
+    [
+     "קצר (באורך)",
+     "לטום יש שיער קצר."
+    ],
+    [
+     "זקן",
+     "לאבא שלי יש זקן."
+    ],
+    [
+     "מתולתל",
+     "לקיארה יש שיער מתולתל."
+    ],
+    [
+     "ביישן",
+     "רוברטו הוא נער ביישן."
+    ],
+    [
+     "נחמד, ידידותי",
+     "המורה נחמד."
+    ],
+    [
+     "חברותי",
+     "אנה היא בחורה חברותית."
+    ],
+    [
+     "לא נעים",
+     "המלצר לא נעים."
+    ],
+    [
+     "מאושר",
+     "אלנה מאושרת מאוד בבולוניה."
+    ],
+    [
+     "עליז",
+     "הילדים של פאולה עליזים."
+    ],
+    [
+     "אדיב",
+     "מזכירת בית הספר אדיבה מאוד."
     ]
+   ],
+   "fields": [
+    "משפחה",
+    "מראה חיצוני",
+    "אופי"
    ],
    "grammar": [
     {
-     "h": "Avere (יש ל־)",
-     "body": "**Avere** הוא הפועל החיוני השני. הוא חריג, ולכן למדו את כל שש הצורות. האות **h** לעולם אינה נהגית באיטלקית: **ho** נשמע כמו *o* ו-**hanno** כמו *anno*.",
-     "table": [
-      [
-       "io",
-       "ho",
-       "יש לי"
-      ],
-      [
-       "tu",
-       "hai",
-       "יש לך"
-      ],
-      [
-       "lui / lei / Lei",
-       "ha",
-       "יש לו / לה, יש לך (רשמי)"
-      ],
-      [
-       "noi",
-       "abbiamo",
-       "יש לנו"
-      ],
-      [
-       "voi",
-       "avete",
-       "יש לכם / לכן"
-      ],
-      [
-       "loro",
-       "hanno",
-       "יש להם / להן"
-      ]
-     ],
-     "examples": [
-      "יש לי אחות.",
-      "יש לך כלב?",
-      "אין לנו ילדים.",
-      "לסבא ולסבתא שלי יש שני חתולים."
-     ]
-    },
-    {
-     "h": "גיל: ho 30 anni",
-     "body": "באיטלקית *יש* לכם שנים: לא אומרים \"אני בן שלושים\" אלא \"יש לי שלושים שנים\". השתמשו ב-**avere** + מספר + **anni**: **Ho trentadue anni**. לעולם אל תשתמשו ב-*essere* לציון גיל. השאלה היא **Quanti anni hai?** (לא רשמי) או **Quanti anni ha?** (רשמי, או על אדם אחר).\n\nבדיבור, מספרים שמסתיימים בתנועה מתקצרים לעיתים קרובות לפני **anni**: **vent'anni**, **trent'anni**.",
-     "examples": [
-      "בן כמה אתה?",
-      "אני בן עשרים ושש.",
-      "הבת שלי בת שלוש."
-     ]
-    },
-    {
      "h": "שלי, שלך, שלו, שלה: כינויי השייכות",
-     "body": "כינויי השייכות מתאימים ל*דבר השייך*, ולא לבעלים: **mio** לשם עצם בזכר, **mia** לשם עצם בנקבה. לכן, שלא כמו בעברית, **suo fratello** יכול להיות גם *אח שלו* וגם *אח שלה*. בדרך כלל כינוי השייכות בא יחד עם תווית היידוע: **il mio cane**, **la mia famiglia**, **i miei genitori**.\n\nיש יוצא מן הכלל חשוב אחד: עם בן משפחה *יחיד* משמיטים את התווית: **mio padre**, **mia sorella**, **tuo zio**. ברבים התווית חוזרת: **i miei fratelli**, **le mie sorelle**. (**Loro** תמיד שומר עליה: **il loro padre**.)",
+     "body": "כינוי שייכות מתאים ל*דבר שבבעלותו*, לא לבעלים. **Il mio zaino** הוא *התיק שלי* בין אם גבר אומר זאת ובין אם אישה; **la mia penna** היא *העט שלי*, כי **penna** הוא בנקבה. ברבים: **i miei amici**, **le mie amiche**.\n\nבדרך כלל כינוי השייכות בא יחד עם התווית: **il mio quaderno**, **la nostra classe**, **i vostri amici**.\n\n**Suo** פירושו גם *שלו* וגם *שלה*: **il suo cane** הוא הכלב שלו או הכלב שלה, והמצב מבהיר איזה מהם. **Loro** (שלהם) לעולם אינו משנה את סיומתו: **il loro gatto**, **la loro casa**, **i loro amici**.\n\nיש שישה גופים: **mio**, **tuo**, **suo**, **nostro**, **vostro**, **loro**. כשהוא נכתב באות גדולה, **il Suo** / **la Sua** הוא ה*שלך* הרשמי שפגשתם ביחידה 5: **Qual è il Suo cognome?**",
      "table": [
       [
        "il mio / la mia",
@@ -1844,30 +4526,124 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "לאבא שלי קוראים Paolo.",
-      "המשפחה שלי מנאפולי.",
-      "ההורים שלך איטלקים?",
-      "אחותו / אחותה בת עשרים."
+      "התיק שלי קטן.",
+      "שרה מחפשת את המחברת שלה.",
+      "החברות שלי ספרדיות.",
+      "הכלב שלכם יפה מאוד!"
+     ]
+    },
+    {
+     "h": "כינויי שייכות עם מילות משפחה",
+     "body": "עם בן משפחה *אחד* מוותרים על התווית: **mio padre**, **mia sorella**, **tuo zio**, **sua madre**.\n\nעם יותר מאחד, התווית חוזרת: **i miei fratelli**, **le mie sorelle**, **i suoi nonni**. **Loro** שומר עליה תמיד, גם עם אדם אחד: **il loro padre**, **la loro figlia**. לבדו, **i miei** יכול לציין *ההורים שלי*.\n\nהתווית נשארת גם עם **ragazzo** / **ragazza** ועם **fidanzato** / **fidanzata**: **il mio ragazzo**, ולעולם לא **mio ragazzo**. בדרך כלל היא נשארת גם כשלמילת המשפחה מצטרפים שם תואר או סיומת (**la mia sorella piccola**, **la mia sorellina**), ובדיבור עם **mamma** ו־**papà** (**la mia mamma**).",
+     "table": [
+      [
+       "mio padre",
+       "i miei genitori",
+       "אבא שלי / ההורים שלי"
+      ],
+      [
+       "mia sorella",
+       "le mie sorelle",
+       "אחותי / אחיותיי"
+      ],
+      [
+       "tuo fratello",
+       "i tuoi fratelli",
+       "האח שלך / האחים שלך"
+      ],
+      [
+       "sua madre",
+       "i suoi nonni",
+       "אמא שלו או שלה / סבא וסבתא שלו או שלה"
+      ],
+      [
+       "nostro zio",
+       "i nostri zii",
+       "הדוד שלנו / הדודים שלנו"
+      ],
+      [
+       "il loro padre",
+       "i loro figli",
+       "אבא שלהם / הילדים שלהם"
+      ]
+     ],
+     "examples": [
+      "אחי עובד במילאנו.",
+      "אחיי עובדים במילאנו.",
+      "איפה גרים ההורים שלך?",
+      "בנם לומד בבולוניה."
+     ]
+    },
+    {
+     "h": "תיאור אנשים",
+     "body": "כדי לתאר מבנה גוף ואופי, משתמשים ב־**essere** + שם תואר: **Marco è alto**, **Sara è simpatica**. כדי לתאר שיער, משתמשים ב־**avere** + **i capelli** + שם תואר: **Tom ha i capelli corti**.\n\nבשמות תואר ב־**-co** צריך להיזהר. הנקבה סדירה, והרבים שלה מסתיים תמיד ב־**-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. הרבים בזכר מסתיים ב־**-ci** בחלק מהמילים וב־**-chi** באחרות: **simpatico** נותן **simpatici**, אבל **tedesco** נותן **tedeschi** ו־**bianco** נותן **bianchi**. היחיד אינו מראה איזו סיומת המילה לוקחת, ולכן צריך ללמוד את הרבים בזכר יחד עם המילה. יחידה 16 מסבירה את הנטייה הכללית; עד אז, למדו כל רבים כשאתם פוגשים אותו. שמות תואר ב־**-go** מקבלים **h** ברבים: **lungo**, **lunghi**; **lunga**, **lunghe**.\n\n**Molto** לפני שם תואר אינו משתנה לעולם: **una ragazza molto alta**, **due amici molto simpatici**.\n\nשמות תואר באים בדרך כלל אחרי שם העצם: **una ragazza simpatica**, **un ragazzo alto**. כמה שמות תואר קצרים ונפוצים באים לרוב לפניו: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
+     "table": [
+      [
+       "alto",
+       "alti",
+       "גבוה (זכר)"
+      ],
+      [
+       "alta",
+       "alte",
+       "גבוהה (נקבה)"
+      ],
+      [
+       "simpatico",
+       "simpatici",
+       "נחמד (זכר)"
+      ],
+      [
+       "simpatica",
+       "simpatiche",
+       "נחמדה (נקבה)"
+      ],
+      [
+       "tedesco",
+       "tedeschi",
+       "גרמני (זכר)"
+      ],
+      [
+       "tedesca",
+       "tedesche",
+       "גרמנייה (נקבה)"
+      ],
+      [
+       "giovane",
+       "giovani",
+       "צעיר"
+      ]
+     ],
+     "examples": [
+      "טום גבוה ויש לו שיער קצר ובלונדיני.",
+      "אחיותיי גבוהות ורזות.",
+      "הדודה של קיארה אדיבה מאוד.",
+      "הסבא והסבתא של אלנה נחמדים מאוד."
      ]
     }
    ],
    "phrases": [
     "יש לי אח אחד ושתי אחיות.",
-    "בן כמה אתה?",
-    "אני בן שלושים ושתיים.",
-    "לאבא שלי קוראים Paolo.",
-    "המשפחה שלי מנאפולי.",
     "יש לך אחים או אחיות?",
     "ההורים שלי איטלקים.",
-    "לאחותי יש כלב.",
-    "יש לנו שני ילדים.",
     "אח שלי נשוי.",
-    "לסבתא שלי יש שני חתולים וכלב.",
     "הדוד שלי נשוי ויש לו שלושה ילדים.",
-    "יש לך כלב או חתול?",
-    "האחיות שלי בנות עשר ושתים עשרה.",
     "אמא שלי צרפתייה ואבא שלי גרמני.",
-    "בעלי בן ארבעים ושתיים."
+    "בעלי בן ארבעים ושתיים.",
+    "הבחור עם הזקן הוא בן דודי.",
+    "אחותי נשואה לגרמני.",
+    "יש לנו הרבה קרובי משפחה באיטליה.",
+    "סבא שלי מבוגר אבל עליז מאוד.",
+    "המשפחה שלי לא גדולה.",
+    "יש לי שיער קצר וחום.",
+    "לאמא שלי יש שיער ארוך ושחור.",
+    "בן דודי גבוה וחסון.",
+    "הכלב הוא של אחותי.",
+    "של מי החתול השחור?",
+    "החברה שלי לאורה נחמדה מאוד.",
+    "החבר שלי פרנקו קצת ביישן.",
+    "ההורים שלך עובדים?",
+    "סבא שלי בפנסיה."
    ],
    "dialogue": {
     "setting": "Giulia ו-Tom שותים קפה ומדברים על המשפחות שלהם.",
@@ -1886,152 +4662,296 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "בת כמה אחותו של Tom?",
+      "q": "כמה אחיות יש לטום?",
       "options": [
-       "שש עשרה",
+       "שתיים",
+       "אחת",
+       "אף אחת"
+      ]
+     },
+     {
+      "q": "מה שם אחותו של טום?",
+      "options": [
+       "ג'וליה",
+       "אנה",
+       "קייט"
+      ]
+     },
+     {
+      "q": "בת כמה קייט?",
+      "options": [
        "עשרים ושש",
-       "שלושים ושש"
+       "עשרים ושמונה",
+       "עשרים ושתיים"
       ]
      },
      {
-      "q": "מה הלאום של אמו של Tom?",
-      "options": [
-       "אנגלייה",
-       "אמריקאית",
-       "איטלקייה"
-      ]
-     },
-     {
-      "q": "אילו חיות מחמד יש למשפחה של Giulia?",
-      "options": [
-       "כלב",
-       "שני כלבים",
-       "שלושה חתולים"
-      ]
-     },
-     {
-      "q": "איך קוראים לאחותו של Tom?",
-      "options": [
-       "Kate",
-       "Anna",
-       "Giulia"
-      ]
-     },
-     {
-      "q": "מה Tom אומר על אחותו?",
+      "q": "מה אנחנו לומדים על המשפחה של קייט?",
       "options": [
        "היא נשואה ויש לה בן",
-       "יש לה שתי בנות",
-       "אין לה ילדים"
+       "היא נשואה אבל אין לה ילדים",
+       "היא לא נשואה"
       ]
      },
      {
-      "q": "מה הלאום של אביו של Tom?",
+      "q": "מאיפה אביו של טום?",
       "options": [
-       "אמריקני",
-       "אנגלי",
-       "איטלקי"
+       "איטליה",
+       "אמריקה",
+       "אנגליה"
+      ]
+     },
+     {
+      "q": "מאיפה אמא של טום?",
+      "options": [
+       "אנגליה",
+       "אמריקה",
+       "נאפולי"
       ]
      }
     ]
    },
    "drills": [
-    "יש לי שני אחים.",
-    "יש לך אחות?",
-    "אמא שלי בת חמישים ושתיים.",
-    "יש לנו כלב.",
-    "יש לכם ילדים? (רבים)",
-    "לסבא ולסבתא שלי יש שני חתולים.",
-    "היי, Marco! בן כמה אתה?",
-    "אבא שלי איטלקי.",
-    "המשפחה שלי גדולה.",
-    "לאחותי קוראים Anna.",
-    "ההורים שלי מרומא.",
-    "אני בן שלושים ושתיים.",
-    "לאח שלי יש כלב.",
-    "בת כמה אחותך?",
-    "ל-Tom ול-Kate יש חתול.",
-    "אין לי אחים.",
-    "אמא שלי אנגלייה.",
     "לכלב שלי קוראים Leo.",
+    "Marco ו-Sara, איך קוראים לכלב שלכם?",
+    "ללואיג'י ולקרלה יש בן. הבן שלהם בן שנתיים.",
     "האחיות שלי נשואות.",
-    "איך קוראים לאח שלך, Tom?",
-    "ל-Marco יש אחות. לאחותו קוראים Sara.",
-    "יש לנו שני ילדים. הילדים שלנו בני שש ושמונה.",
-    "לסבתא של Marco יש שני כלבים.",
-    "יש לך ול-Anna כלב?",
-    "להורים שלי אין כלב.",
-    "לי ולאחי יש שני חתולים.",
-    "סבא שלי בן שבעים ושמונה.",
-    "בני כמה ההורים שלך?",
-    "אני ואחותי בני חמש עשרה.",
-    "בני כמה אתם, בנים?",
-    "בן כמה אחיך?",
-    "היי, אני Sara ואני בת תשע.",
-    "אתם בני שש עשרה?",
-    "הבן שלי בן שנה.",
-    "ל-Anna ול-Paolo יש בן. הבן שלהם בן שנתיים.",
-    "Marco ו-Sara, איך קוראים לכלב שלכם?"
+    "ג'וליה, תיק הגב שלך קטן.",
+    "טום מחפש את המילון שלו.",
+    "לשרה יש כלב. הכלב שלה שחור.",
+    "גברתי, מהי הכתובת שלך? (רשמי)",
+    "אנחנו גרים ברומא. הבית שלנו קטן.",
+    "חבר'ה, איפה תיקי הגב שלכם? (רבים)",
+    "מתאו וולנטינה מדברים עם החברות שלהם.",
+    "החברות שלך גרות במילאנו. (לא רשמי)",
+    "הכיתה שלי גדולה.",
+    "החברים שלי נחמדים.",
+    "אלנה מחפשת את העטים שלה.",
+    "ההורים שלי גרים בבולוניה.",
+    "ג'וליה, אחותך עובדת?",
+    "אלנה, איך קוראים לחבר שלך? (לא רשמי)",
+    "הדוד שלנו גר בספרד.",
+    "לקיארה ולאלסנדרו יש בת. הבת שלהם בת שלוש.",
+    "שרה עם החבר שלה.",
+    "סילביה ולורנצו נשואים. הילדים שלהם עליזים.",
+    "יש לי אחות. אחותי גרה ברומא.",
+    "פדריקה גרה עם סבתא שלה.",
+    "האח שלי גבוה מאוד.",
+    "אשתו של לוקה גבוהה ורזה.",
+    "האחים שלי גבוהים.",
+    "הבנות של פאולה גבוהות.",
+    "סבא של טום נחמד מאוד.",
+    "העמיתים שלי נחמדים.",
+    "המורה שלי נחמדה.",
+    "החברות של שרה נחמדות.",
+    "סבא וסבתא של לורנצו גרמנים: הם גרים בגרמניה.",
+    "אביו של לורנצו גרמני, אבל הוא מדבר איטלקית היטב.",
+    "סבתא של פדריקה גרמנייה.",
+    "הדודות שלי גרמניות.",
+    "אמא שלי צעירה: היא בת שלושים ושמונה.",
+    "ההורים של מרקו צעירים.",
+    "לדוד שלי יש שיער לבן.",
+    "לבת שלי יש שיער ארוך.",
+    "פדריקה נוסעת לים עם סבא וסבתא שלה.",
+    "חמי עובד בבית חולים.",
+    "לג'וליה יש דודה. הדודה שלה גרה בנאפולי.",
+    "לפאולה יש חתול שחור.",
+    "מארי היא נערה צרפתייה.",
+    "פבלו הוא סטודנט ספרדי.",
+    "לאלנה יש בן דוד אנגלי.",
+    "לקרלה יש שני חתולים לבנים.",
+    "בעלה של פאולה הוא מהנדס גרמני."
    ],
    "roleplay": {
     "scenario": "חבר איטלקי חדש שואל אתכם על המשפחה שלכם. ספרו מי במשפחה שלכם, אמרו כמה שמות וגילים, ושאלו גם על המשפחה שלו."
    },
    "culture": "היזהרו ממילה מטעה: i parenti פירושו קרובי משפחה בכלל, ולא הורים (למרות הדמיון למילה האנגלית parents). הורים הם i genitori. בדיבור היומיומי האיטלקים אומרים mamma ו-papà הרבה יותר מאשר madre ו-padre.",
    "reading": {
-    "en": "היי! קוראים לי Giulia ואני בת עשרים ושמונה. המשפחה שלי גדולה.\n\nלאבא שלי קוראים Paolo והוא בן שישים ושתיים. לאמא שלי קוראים Anna והיא בת חמישים ותשע. ההורים שלי מנאפולי.\n\nיש לי שני אחים ואחות. אחי Luca נשוי ויש לו שני ילדים. אחותי Sara בת עשרים ושתיים. סבתא שלי בת תשעים ושתיים.\n\nאין לנו כלב, אבל יש לנו שלושה חתולים!",
+    "en": "שלום! קוראים לי ג'וליה ואני בת עשרים ושמונה. המשפחה שלי גדולה.\n\nלאבא שלי קוראים פאולו והוא בן שישים ושתיים. לאמא שלי קוראים אנה והיא בת חמישים ותשע. ההורים שלי מנאפולי.\n\nיש לי שני אחים ואחות. אחי לוקה נשוי ויש לו שני ילדים. אחותי מרתה בת עשרים ושתיים. סבתא שלי בת תשעים ושתיים.\n\nאין לנו כלב, אבל יש לנו שלושה חתולים!",
     "questions": [
      {
-      "q": "בת כמה Giulia?",
+      "q": "בת כמה ג'וליה?",
       "options": [
-       "עשרים ושמונה",
+       "עשרים ושש",
        "עשרים ושתיים",
-       "שמונה עשרה"
+       "עשרים ושמונה"
       ]
      },
      {
-      "q": "מאיפה ההורים שלה?",
+      "q": "איך קוראים לאבא של ג'וליה?",
       "options": [
-       "רומא",
-       "בולוניה",
-       "נאפולי"
+       "פאולו",
+       "מרקו",
+       "לוקה"
       ]
      },
      {
-      "q": "מי נשוי ויש לו שני ילדים?",
+      "q": "בת כמה אמא של ג'וליה?",
       "options": [
-       "אחותה Sara",
-       "אחיה Luca",
-       "Giulia"
-      ]
-     },
-     {
-      "q": "אילו חיות מחמד יש למשפחה?",
-      "options": [
-       "כלב",
-       "כלב וחתול",
-       "שלושה חתולים"
-      ]
-     },
-     {
-      "q": "איך קוראים לאביה של Giulia?",
-      "options": [
-       "Luca",
-       "Paolo",
-       "Marco"
-      ]
-     },
-     {
-      "q": "בת כמה אמה של Giulia?",
-      "options": [
-       "עשרים ושתיים",
+       "תשעים ושתיים",
        "חמישים ותשע",
        "שישים ושתיים"
       ]
+     },
+     {
+      "q": "מאיפה ההורים של ג'וליה?",
+      "options": [
+       "מילאנו",
+       "נאפולי",
+       "רומא"
+      ]
+     },
+     {
+      "q": "מי זה לוקה?",
+      "options": [
+       "אבא של ג'וליה",
+       "אחיה של ג'וליה",
+       "בנה של ג'וליה"
+      ]
+     },
+     {
+      "q": "כמה ילדים יש ללוקה?",
+      "options": [
+       "שניים",
+       "אחד",
+       "אף אחד"
+      ]
      }
+    ],
+    "tf": [
+     "ג'וליה בת עשרים ושמונה.",
+     "המשפחה של ג'וליה קטנה.",
+     "לאבא של ג'וליה קוראים פאולו.",
+     "אמא של ג'וליה בת שישים ושתיים.",
+     "ההורים של ג'וליה מנאפולי.",
+     "לג'וליה יש שתי אחיות.",
+     "לוקה נשוי.",
+     "ללוקה אין ילדים."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "האם המילה מתארת מראה או אופי?",
+     "bins": [
+      "מראה",
+      "אופי"
+     ]
+    },
+    {
+     "ask": "האם זה גבר או אישה?",
+     "bins": [
+      "גבר",
+      "אישה"
+     ]
+    },
+    {
+     "en": "שמי סילביה ואני בת שלושים וארבע. לבעלי קוראים לורנצו. הילדים שלנו קטנים: הם בני חמש ושלוש. הוריי גרים בשווייץ. אבי מבוגר ואמי נחמדה מאוד."
+    },
+    {
+     "en": "האחים שלי גבוהים."
+    },
+    {
+     "en": "האחיות שלי נחמדות."
+    },
+    {
+     "en": "הדודים שלי גרמנים."
+    },
+    {
+     "en": "החבר שלי גרמני."
+    },
+    {
+     "en": "הילדים שלך נחמדים. (רשמי)"
+    },
+    {
+     "en": "הדודה שלי מבוגרת."
+    },
+    {
+     "en": "הבנות שלך גבוהות."
+    },
+    {
+     "en": "האם אמא שלך איטלקייה? (רשמי)"
+    }
+   ],
+   "pratica": {
+    "setting": "טום מתקשר לפדריקה, בת השיח שמצא בלוח המודעות של בית הספר. הם מסכימים להיפגש ב־Bar Roma ואומרים איך הם נראים.",
+    "lines": [
+     "שלום, פדריקה? זה טום, הסטודנט האמריקאי. אני לומד איטלקית. נדבר איטלקית ואנגלית?",
+     "היי, טום! נעים להכיר. נפגש ב־Bar Roma?",
+     "כן, בטח. אבל איך אזהה אותך?",
+     "אני גבוהה, יש לי שיער בלונדיני ארוך ואני מרכיבה משקפיים. ואתה?",
+     "אני גבוה, עם שיער בלונדיני קצר.",
+     "טוב. אני מביאה גם את הכלב שלי. הוא קטן ושחור.",
+     "כלב קטן ושחור, נכון?",
+     "כן, בדיוק! להתראות בקרוב, טום.",
+     "ביי, פדריקה, להתראות בקרוב!"
+    ],
+    "phrases": [
+     [
+      "לומר מי אתם בטלפון",
+      "שלום, זה טום."
+     ],
+     [
+      "לשאול איך מישהו נראה",
+      "איך אזהה אותך?"
+     ],
+     [
+      "לומר מה הגובה שלכם",
+      "אני בחור גבוה."
+     ],
+     [
+      "לתאר את השיער שלכם",
+      "יש לי שיער בלונדיני קצר."
+     ],
+     [
+      "לומר שאתם מרכיבים משקפיים",
+      "אני מרכיב משקפיים."
+     ],
+     [
+      "לומר את מי או מה אתם מביאים",
+      "אני מביא גם את הכלב שלי."
+     ],
+     [
+      "לוודא שהבנתם",
+      "ב־Bar Roma, נכון?"
+     ],
+     [
+      "לסיים את השיחה",
+      "ביי, נתראה בקרוב!"
+     ]
+    ],
+    "tf": [
+     "טום הוא סטודנט אמריקאי.",
+     "פדריקה נמוכה.",
+     "פדריקה מרכיבה משקפיים.",
+     "לפדריקה יש שיער קצר.",
+     "טום גבוה.",
+     "לטום יש שיער ארוך.",
+     "לטום יש שיער בלונדיני.",
+     "הכלב של פדריקה גדול."
+    ]
+   },
+   "realia": [
+    {
+     "en": "הודעה\nאנחנו מחפשים את החתול שלנו!\nשמו רומיאו והוא בן שלוש.\nהוא לבן ושחור.\nהוא חברותי מאוד וידידותי.\nהוא החתול של קיארה ואלסנדרו.\nנייד: 348 555 0126\nתודה!",
+     "tf": [
+      "שם החתול הוא רומיאו.",
+      "החתול בן חמש.",
+      "החתול לבן ושחור.",
+      "שם החתול הוא רוברטו.",
+      "החתול ידידותי.",
+      "החתול ביישן.",
+      "החתול הוא של קיארה ואלסנדרו.",
+      "החתול הוא של פדריקה."
+     ]
+    }
+   ],
    "writing": {
-    "prompt": "כתבו אימייל קצר לחבר לעט איטלקי על המשפחה שלכם. כתבו מי במשפחה שלכם, ציינו שם אחד או שניים וגיל אחד, ושאלו שאלה."
+    "prompt": "תארו קרוב משפחה או חבר: מי הוא, בן כמה הוא, איך הוא נראה ואיך הוא באופיו (20-40 מילים)."
+   },
+   "writing2": {
+    "prompt": "כתבו מודעה קצרה ללוח מודעות: איבדתם חיית מחמד או מצאתם אחת. אמרו איך היא נראית ואיך אפשר ליצור אתכם קשר (15-30 מילים)."
    },
    "speaking": {
     "prompt": "דברו על עצמכם ועל המשפחה שלכם.",
@@ -2043,780 +4963,71 @@ ITALIANO.addLanguage({
     ]
    }
   },
-  "a1-05": {
-   "subtitle": "סדר היום ואמירת השעה",
+  "a1-07": {
+   "subtitle": "ארוחות, הזמנת מנות והזמנת שולחן",
    "goals": [
-    "לתאר יום טיפוסי",
-    "להשתמש בפעלים סדירים שמסתיימים ב--are בהווה",
-    "לשאול מה השעה ולומר אותה",
-    "לומר מתי אתם עושים דברים"
+    "לומר מה אוכלים ושותים בכל ארוחה",
+    "להזמין ארוחה ולשאול מה יש",
+    "לומר מה מעדיפים",
+    "להזמין שולחן בטלפון",
+    "לקרוא תפריט"
    ],
    "vocab": [
     [
-     "לעבוד",
-     "אני עובד בבית קפה."
+     "ארוחת צהריים",
+     "ארוחת הצהריים מוכנה."
     ],
     [
-     "ללמוד",
-     "אני לומד איטלקית בערב."
+     "ארוחת ערב",
+     "ארוחת הערב בבית של ג'וליה."
     ],
     [
-     "לגור",
-     "אני גר בלונדון."
+     "קינוח",
+     "ניקח קינוח?"
     ],
     [
      "לאכול",
      "אנחנו אוכלים בבית."
     ],
     [
-     "לאכול ארוחת צהריים",
-     "אני אוכל ארוחת צהריים באחת."
+     "ארוחת ארבע",
+     "לארוחת ארבע הבת שלי אוכלת יוגורט."
     ],
     [
-     "לאכול ארוחת ערב",
-     "אנחנו אוכלים ארוחת ערב בשמונה."
+     "מתאבן",
+     "המתאבן של היום הוא בשר חזיר (פרושוטו) עם גבינה."
     ],
     [
-     "לאכול ארוחת בוקר",
-     "אני אוכל ארוחת בוקר בשבע."
+     "מנה ראשונה",
+     "כמנה ראשונה אני לוקח את המרק."
     ],
     [
-     "לחזור, לשוב",
-     "אני חוזר הביתה בשש."
+     "מנה עיקרית",
+     "כמנה עיקרית אני לוקח את העוף."
     ],
     [
-     "לצפות, להסתכל",
-     "בערב אני צופה בטלוויזיה."
+     "תוספת",
+     "מה יש כתוספת?"
     ],
     [
-     "להתחיל",
-     "אני מתחיל בתשע."
+     "גלידה",
+     "הילדים מעדיפים גלידה."
     ],
     [
-     "עבודה",
-     "העבודה מתחילה בתשע."
+     "תפריט",
+     "התפריט גם באנגלית."
     ],
     [
-     "משרד",
-     "אני עובד במשרד."
+     "אופייני",
+     "הפיצה היא מנה אופיינית של נאפולי."
     ],
     [
-     "בית",
-     "אני בבית."
+     "נשנוש",
+     "בבית הקפה אני אוכל נשנוש."
     ],
     [
-     "בוקר",
-     "בבוקר אני עובד."
-    ],
-    [
-     "אחר הצהריים",
-     "אחר הצהריים אני לומד."
-    ],
-    [
-     "ערב",
-     "בערב אנחנו אוכלים ארוחת ערב בבית."
-    ],
-    [
-     "שעה (יחידת זמן; השעה בשעון)",
-     "מה השעה?"
-    ],
-    [
-     "היום",
-     "היום אני לא עובד."
-    ],
-    [
-     "מחר",
-     "מחר אני חוזר לרומא."
-    ],
-    [
-     "מוקדם",
-     "בבוקר אני מתחיל מוקדם."
-    ],
-    [
-     "מאוחר",
-     "אני חוזר הביתה מאוחר."
-    ],
-    [
-     "אחר כך, ואז",
-     "אני אוכל ארוחת ערב ואחר כך צופה בטלוויזיה."
-    ]
-   ],
-   "grammar": [
-    {
-     "h": "פעלים סדירים שמסתיימים ב--are",
-     "body": "רוב הפעלים באיטלקית מסתיימים ב-**-are** בצורה שמופיעה במילון (שם הפועל). כדי לומר מי עושה את הפעולה, מסירים את **-are** ומוסיפים את שש הסיומות **-o, -i, -a, -iamo, -ate, -ano**. כמו בעברית, יש זמן הווה אחד (*אני עובד*), והוא משמש לעיתים קרובות גם לעתיד הקרוב: **Domani lavoro** (*מחר אני עובד*).\n\nהערת כתיב: פעלים שהשורש שלהם מסתיים ב-**-i**, כמו **studiare**, **mangiare** ו-**cominciare**, אינם מכפילים את ה-**i**: **tu studi**, **noi mangiamo**. הביטוי **fare colazione** משתמש בפועל החריג *fare* (יחידה 8); בינתיים פשוט למדו את **faccio colazione**, *אני אוכל ארוחת בוקר*.",
-     "table": [
-      [
-       "io",
-       "lavoro",
-       "אני עובד / עובדת"
-      ],
-      [
-       "tu",
-       "lavori",
-       "אתה עובד / את עובדת"
-      ],
-      [
-       "lui / lei / Lei",
-       "lavora",
-       "הוא עובד / היא עובדת, אתה עובד / את עובדת (רשמי)"
-      ],
-      [
-       "noi",
-       "lavoriamo",
-       "אנחנו עובדים"
-      ],
-      [
-       "voi",
-       "lavorate",
-       "אתם עובדים"
-      ],
-      [
-       "loro",
-       "lavorano",
-       "הם עובדים"
-      ]
-     ],
-     "examples": [
-      "איפה אתה גר? - אני גר במילאנו.",
-      "Giulia עובדת במשרד.",
-      "אנחנו אוכלים ארוחת ערב בשמונה.",
-      "ההורים שלי חוזרים מחר."
-     ]
-    },
-    {
-     "h": "איך אומרים מה השעה",
-     "body": "שאלו **Che ora è?** או **Che ore sono?** (שתיהן פירושן *מה השעה?*). ענו ב-**Sono le** + המספר, כי השעות הן ברבים: **Sono le tre**. השעה אחת, צהריים וחצות הן ביחיד: **È l'una**, **È mezzogiorno**, **È mezzanotte**. דקות מוסיפים בעזרת **e** ומחסירים בעזרת **meno**.\n\nכדי לומר *ב־* שעה מסוימת, השתמשו ב-**alle** + מספר: **alle otto**. היוצאים מן הכלל הם **all'una**, **a mezzogiorno** ו-**a mezzanotte**. השאלה היא **A che ora?**",
-     "table": [
-      [
-       "Sono le due.",
-       "השעה שתיים."
-      ],
-      [
-       "È l'una.",
-       "השעה אחת."
-      ],
-      [
-       "Sono le sei e dieci.",
-       "השעה שש ועשרה."
-      ],
-      [
-       "Sono le sei e un quarto.",
-       "השעה שש ורבע."
-      ],
-      [
-       "Sono le sei e mezza.",
-       "השעה שש וחצי."
-      ],
-      [
-       "Sono le sette meno un quarto.",
-       "השעה רבע לשבע."
-      ],
-      [
-       "È mezzogiorno.",
-       "השעה שתים עשרה בצהריים."
-      ]
-     ],
-     "examples": [
-      "מה השעה? - השעה עשר.",
-      "באיזו שעה אתה מתחיל? - בתשע.",
-      "אנחנו אוכלים ארוחת צהריים באחת."
-     ]
-    },
-    {
-     "h": "חלקי היום",
-     "body": "כדי לומר *בבוקר*, *אחר הצהריים* או *בערב* כהרגל קבוע, האיטלקית משתמשת רק בתווית היידוע, בלי מילת יחס כמו *ב־*: **la mattina**, **il pomeriggio**, **la sera**. הביטויים האלה יכולים לבוא בתחילת המשפט או בסופו.",
-     "examples": [
-      "בבוקר אני עובד ואחר הצהריים אני לומד.",
-      "אנחנו צופים בטלוויזיה בערב.",
-      "היום אני חוזר הביתה מוקדם."
-     ]
-    }
-   ],
-   "phrases": [
-    "באיזו שעה מתחילה העבודה?",
-    "אני עובד בבית קפה בבולוניה.",
-    "אנחנו גרים ברומא עם הילדים שלנו.",
-    "מה השעה? השעה עשר.",
-    "בערב אנחנו צופים בטלוויזיה.",
-    "אני חוזר הביתה בשש וחצי.",
-    "סליחה, איפה אתה גר?",
-    "אני לומד איטלקית מוקדם בבוקר.",
-    "ההורים שלי אוכלים ארוחת ערב בשמונה.",
-    "היום אני אוכל בבית.",
-    "אחר הצהריים אחי לומד איטלקית.",
-    "בבוקר אני אוכל ארוחת בוקר עם אחותי.",
-    "היום אנחנו חוזרים בשלוש ורבע.",
-    "מחר מתחילים בשמונה וחצי.",
-    "החתול שלי אוכל בערב.",
-    "אמא שלי חוזרת הביתה מאוחר."
-   ],
-   "dialogue": {
-    "setting": "Giulia שואלת את Tom על סדר היום שלו בבולוניה.",
-    "lines": [
-     "Tom, אתה עובד או לומד?",
-     "אני עובד ולומד! בבוקר אני עובד בבית קפה.",
-     "באיזו שעה אתה מתחיל?",
-     "אני מתחיל מוקדם, בשבע. ואת?",
-     "אני מתחילה בתשע. אני עובדת במשרד.",
-     "ובאיזו שעה את חוזרת הביתה?",
-     "אני חוזרת בשש וחצי. אחר כך אני אוכלת ארוחת ערב וצופה בטלוויזיה.",
-     "אני לומד איטלקית אחר הצהריים, ובערב אני אוכל ארוחת ערב עם החברים שלי. אנחנו אוכלים מאוחר!",
-     "סליחה, מה השעה?",
-     "השעה שמונה ורבע.",
-     "מאוחר! ביי, Tom, נתראה מחר!"
-    ],
-    "questions": [
-     {
-      "q": "איפה Tom עובד בבוקר?",
-      "options": [
-       "במשרד",
-       "בבית ספר",
-       "בבית קפה"
-      ]
-     },
-     {
-      "q": "באיזו שעה Giulia מתחילה לעבוד?",
-      "options": [
-       "בתשע",
-       "בשבע",
-       "בשש וחצי"
-      ]
-     },
-     {
-      "q": "מה Tom עושה אחר הצהריים?",
-      "options": [
-       "צופה בטלוויזיה",
-       "לומד איטלקית",
-       "עובד"
-      ]
-     },
-     {
-      "q": "באיזו שעה Tom מתחיל לעבוד?",
-      "options": [
-       "בשמונה",
-       "בשבע",
-       "בתשע"
-      ]
-     },
-     {
-      "q": "איפה Giulia עובדת?",
-      "options": [
-       "בבית קפה",
-       "במשרד",
-       "בבית"
-      ]
-     },
-     {
-      "q": "באיזו שעה Giulia חוזרת הביתה?",
-      "options": [
-       "בשמונה ורבע",
-       "בשש וחצי",
-       "בשש"
-      ]
-     }
-    ]
-   },
-   "drills": [
-    "אני עובד במשרד.",
-    "איפה אתה גר?",
-    "Giulia מתחילה בתשע.",
-    "אנחנו אוכלים בבית.",
-    "אתם לומדים איטלקית? (רבים)",
-    "ההורים שלי אוכלים ארוחת ערב בשמונה.",
-    "אתה צופה בטלוויזיה בערב?",
-    "השעה עשר.",
-    "מה השעה? - השעה אחת.",
-    "אני חוזר הביתה בשש.",
-    "אנחנו אוכלים ארוחת צהריים באחת.",
-    "השעה שבע וחצי.",
-    "אני חוזר הביתה בשש.",
-    "Tom עובד בבית קפה.",
-    "אנחנו גרים בבולוניה.",
-    "אתה לומד איטלקית בערב?",
-    "באיזו שעה אתם אוכלים ארוחת צהריים? (רבים)",
-    "Giulia ו-Tom צופים בטלוויזיה.",
-    "אתה אוכל בשר?",
-    "השעה שתים עשרה בצהריים.",
-    "אנחנו אוכלים ארוחת ערב בשמונה.",
-    "בבוקר אני עובד במשרד.",
-    "אנחנו חוזרים בחמש פחות רבע.",
-    "השעה ארבע ועשר.",
-    "השעה שתיים ועשרים.",
-    "מאוחר, זה חצות!",
-    "אני מתחיל בתשע ורבע.",
-    "אחר הצהריים אנחנו לומדים איטלקית.",
-    "אחותי עובדת בערב.",
-    "בבוקר אני אוכל ארוחת בוקר עם אמא שלי.",
-    "אחר הצהריים אני צופה בטלוויזיה עם אחי.",
-    "אני לומד עם החברה שלי אחר הצהריים.",
-    "אנחנו אוכלים כריך אחר הצהריים.",
-    "החתול צופה איתנו בטלוויזיה בערב.",
-    "הכלב שלי אוכל בבוקר ובערב."
-   ],
-   "roleplay": {
-    "scenario": "עמית חדש לעבודה רוצה לשמוע על היום הטיפוסי שלכם. ספרו איפה אתם גרים ועובדים או לומדים, ובאילו שעות אתם מתחילים, אוכלים ארוחת צהריים וחוזרים הביתה; אחר כך שאלו אותו על היום שלו."
-   },
-   "culture": "לוחות הזמנים של הרכבות, שעות הפתיחה של החנויות ולוח שידורי הטלוויזיה משתמשים בשעון של 24 שעות (le diciotto e trenta = 18:30), אבל בשיחה אומרים le sei e mezza. ארוחת הצהריים היא בדרך כלל בסביבות 13:00, וארוחת הערב כמעט אף פעם לא לפני 20:00.",
-   "reading": {
-    "en": "היי! קוראים לי Tom ואני גר בבולוניה.\n\nבבוקר אני אוכל ארוחת בוקר מוקדם, בשש וחצי. אחר כך אני עובד בבית קפה. אני מתחיל בשבע.\n\nבאחת אני אוכל ארוחת צהריים עם Giulia. Giulia עובדת במשרד ומתחילה בתשע. אני חוזר הביתה בשתיים ואחר הצהריים אני לומד איטלקית.\n\nבערב אני אוכל ארוחת ערב מאוחר, בתשע, עם החברים שלי. אחר כך אנחנו צופים בטלוויזיה או מדברים. מחר אני לא עובד!",
-    "questions": [
-     {
-      "q": "באיזו שעה Tom אוכל ארוחת בוקר?",
-      "options": [
-       "בשבע",
-       "בשש וחצי",
-       "בתשע"
-      ]
-     },
-     {
-      "q": "עם מי הוא אוכל ארוחת צהריים?",
-      "options": [
-       "עם החברים שלו",
-       "עם אף אחד",
-       "עם Giulia"
-      ]
-     },
-     {
-      "q": "מה הוא עושה אחר הצהריים?",
-      "options": [
-       "לומד איטלקית",
-       "עובד במשרד",
-       "צופה בטלוויזיה"
-      ]
-     },
-     {
-      "q": "באיזו שעה הוא אוכל ארוחת ערב?",
-      "options": [
-       "בשמונה",
-       "בתשע",
-       "בשתיים"
-      ]
-     },
-     {
-      "q": "איפה Tom גר?",
-      "options": [
-       "במילאנו",
-       "ברומא",
-       "בבולוניה"
-      ]
-     },
-     {
-      "q": "באיזו שעה Tom חוזר הביתה?",
-      "options": [
-       "בשתיים",
-       "בתשע",
-       "באחת"
-      ]
-     }
-    ]
-   },
-   "writing": {
-    "prompt": "כתבו אימייל קצר לחבר איטלקי ותארו בו את היום הטיפוסי שלכם. כתבו איפה אתם גרים, מה אתם עושים ובאילו שעות."
-   },
-   "speaking": {
-    "prompt": "תארו את היום הטיפוסי שלכם.",
-    "points": [
-     "מתי אתם אוכלים ארוחת בוקר ומתחילים לעבוד או ללמוד",
-     "מתי אתם אוכלים ארוחת צהריים",
-     "מתי אתם חוזרים הביתה",
-     "מה אתם עושים בערב"
-    ]
-   }
-  },
-  "a1-06": {
-   "subtitle": "מקומות בעיר והוראות הגעה פשוטות",
-   "goals": [
-    "לנקוב בשמות של מקומות בעיר",
-    "לשאול איפה משהו נמצא ולהבין הוראות הגעה פשוטות",
-    "להשתמש בתווית היידוע הנכונה",
-    "לומר מה יש במקום מסוים"
-   ],
-   "vocab": [
-    [
-     "תחנה (תחנת רכבת)",
-     "סליחה, איפה התחנה?"
-    ],
-    [
-     "כיכר",
-     "הכיכר יפה מאוד."
-    ],
-    [
-     "מרכז העיר",
-     "אני גר במרכז העיר."
-    ],
-    [
-     "רחוב, דרך",
-     "זו הדרך למרכז העיר?"
-    ],
-    [
-     "מוזיאון",
-     "המוזיאון נמצא במרכז העיר."
-    ],
-    [
-     "בית מרקחת",
-     "יש בית מרקחת כאן בסביבה?"
-    ],
-    [
-     "סופרמרקט",
-     "איפה הסופרמרקט?"
-    ],
-    [
-     "בנק",
-     "אמא שלי עובדת בבנק."
-    ],
-    [
-     "מלון",
-     "המלון נמצא במרכז העיר."
-    ],
-    [
-     "מסעדה",
-     "יש שתי מסעדות בכיכר."
-    ],
-    [
-     "תחנה (של אוטובוס)",
-     "התחנה משמאל."
-    ],
-    [
-     "אוטובוס",
-     "האוטובוס למרכז העיר נמצא כאן."
-    ],
-    [
-     "רכבת",
-     "הרכבת לרומא בעשר."
-    ],
-    [
-     "מימין, ימינה",
-     "הבנק מימין."
-    ],
-    [
-     "משמאל, שמאלה",
-     "בית הקפה משמאל."
-    ],
-    [
-     "ישר, כל הזמן ישר",
-     "התחנה? כל הזמן ישר!"
-    ],
-    [
-     "קרוב",
-     "התחנה קרובה."
-    ],
-    [
-     "רחוק",
-     "המוזיאון רחוק?"
-    ],
-    [
-     "אחרי, מעבר ל־",
-     "בית המרקחת נמצא אחרי הבנק."
-    ],
-    [
-     "ברגל",
-     "אני חוזר הביתה ברגל."
-    ]
-   ],
-   "grammar": [
-    {
-     "h": "תווית היידוע: il, lo, l', la, i, gli, le",
-     "body": "בעברית יש תווית יידוע אחת, *ה־*; באיטלקית יש שבע. הבחירה ביניהן תלויה במין של שם העצם, בשאלה אם הוא ביחיד או ברבים, ובאותיות הראשונות שלו. לשמות עצם בזכר השתמשו ב-**il** לפני רוב העיצורים, ב-**lo** לפני **s + עיצור** או **z**, וב-**l'** לפני תנועה. לשמות עצם בנקבה השתמשו ב-**la** לפני עיצור וב-**l'** לפני תנועה.\n\nברבים, **il** הופך ל-**i**, ואילו **lo** ו-**l'** של הזכר הופכים שניהם ל-**gli**. כל שמות העצם בנקבה מקבלים **le**. (בחלק מצורות הרבים נוספת **h** כדי לשמור על צליל קשה: **albergo, alberghi**; **amica, amiche**.)",
-     "table": [
-      [
-       "il",
-       "i",
-       "il museo, i musei"
-      ],
-      [
-       "lo",
-       "gli",
-       "lo studente, gli studenti"
-      ],
-      [
-       "l' (זכר)",
-       "gli",
-       "l'albergo, gli alberghi"
-      ],
-      [
-       "la",
-       "le",
-       "la piazza, le piazze"
-      ],
-      [
-       "l' (נקבה)",
-       "le",
-       "l'amica, le amiche"
-      ]
-     ],
-     "examples": [
-      "המוזיאון נמצא בכיכר.",
-      "המלונות במרכז העיר יפים.",
-      "הסוכר כאן.",
-      "בתי המרקחת רחוקים."
-     ]
-    },
-    {
-     "h": "יש: c'è, ci sono",
-     "body": "בעברית אומרים *יש* גם ליחיד וגם לרבים; באיטלקית השתמשו ב-**c'è** + שם עצם ביחיד וב-**ci sono** + שם עצם ברבים. כדי לשאול שאלה, פשוט שנו את האינטונציה: **C'è una banca?** כדי לשלול, שימו **non** לפני הביטוי: **Non c'è**, **Non ci sono**.\n\nאל תבלבלו בין **c'è** ל-**è**. השתמשו ב-**c'è** כדי לומר שמשהו קיים במקום כלשהו; השתמשו ב-**è** כדי לומר איפה נמצא דבר ידוע: **C'è una farmacia?** - **Sì, è in piazza.**",
-     "table": [
-      [
-       "c'è",
-       "יש (יחיד)",
-       "C'è un bar."
-      ],
-      [
-       "ci sono",
-       "יש (רבים)",
-       "Ci sono due bar."
-      ],
-      [
-       "non c'è",
-       "אין (יחיד)",
-       "Non c'è un museo."
-      ],
-      [
-       "non ci sono",
-       "אין (רבים)",
-       "Non ci sono ristoranti."
-      ]
-     ],
-     "examples": [
-      "יש בית מרקחת כאן בסביבה?",
-      "במרכז העיר יש שני מוזיאונים.",
-      "אין כאן סופרמרקט."
-     ]
-    },
-    {
-     "h": "A או in עם מקומות",
-     "body": "האיטלקית משתמשת באותה מילת יחס גם כשנמצאים *ב־*מקום וגם כשהולכים *אל* המקום. עם ערים השתמשו ב-**a**: **Abito a Roma**. עם מדינות ואזורים השתמשו ב-**in**: **Abito in Italia**.\n\nעם מקומות יומיומיים אין כלל שאפשר להסיק, ולכן למדו אותם כביטויים קבועים: **a casa** (*בבית*) ו-**a scuola** (*בבית הספר*), אבל **in centro**, **in piazza**, **in banca**, **in ufficio**, **in farmacia**, **in albergo**.",
-     "table": [
-      [
-       "a + עיר",
-       "a Roma, a Milano",
-       "ברומא / לרומא, במילאנו / למילאנו"
-      ],
-      [
-       "in + מדינה",
-       "in Italia, in Francia",
-       "באיטליה / לאיטליה, בצרפת / לצרפת"
-      ],
-      [
-       "a + מקומות מסוימים",
-       "a casa, a scuola",
-       "בבית, בבית הספר"
-      ],
-      [
-       "in + מקומות רבים",
-       "in centro, in banca, in ufficio",
-       "במרכז העיר, בבנק, במשרד"
-      ]
-     ],
-     "examples": [
-      "אני גר בבולוניה, באיטליה.",
-      "היום אני עובד בבית.",
-      "נאכל ארוחת ערב במרכז העיר?"
-     ]
-    }
-   ],
-   "phrases": [
-    "סליחה, איפה התחנה?",
-    "יש בית מרקחת כאן בסביבה?",
-    "הבנק מימין, אחרי בית הקפה.",
-    "במרכז העיר יש שני מוזיאונים.",
-    "כל הזמן ישר, אחר כך שמאלה.",
-    "אני גר בבולוניה, במרכז העיר.",
-    "אין סופרמרקט כאן בסביבה.",
-    "המלון רחוק מכאן?",
-    "התחנה נמצאת בכיכר, משמאל.",
-    "אני חוזר למלון ברגל.",
-    "המוזיאון נמצא מימין, אחרי הכיכר.",
-    "בכיכר יש שני בתי מרקחת.",
-    "התחנה קרובה, ישר קדימה.",
-    "אמא שלי חוזרת הביתה ברגל.",
-    "אין בתי מלון במרכז.",
-    "היום אנחנו אוכלים ארוחת צהריים בכיכר עם הסבא והסבתא."
-   ],
-   "dialogue": {
-    "setting": "Emma, תיירת בוורונה, עוצרת אדם ברחוב כדי לשאול איך להגיע.",
-    "lines": [
-     "סליחה, יש בית מרקחת כאן בסביבה?",
-     "כן, יש בית מרקחת ב-Piazza Garibaldi.",
-     "הוא רחוק?",
-     "לא, הוא קרוב. כל הזמן ישר, אחר כך ימינה, אחרי הבנק.",
-     "תודה. ואיפה התחנה?",
-     "התחנה רחוקה מכאן. יש אוטובוס.",
-     "איפה תחנת האוטובוס?",
-     "היא כאן משמאל, אחרי הסופרמרקט.",
-     "ויש מסעדות טובות במרכז העיר?",
-     "כן, יש שתי מסעדות טובות מאוד בכיכר.",
-     "תודה רבה, אתה אדיב מאוד!",
-     "על לא דבר! יום נעים!"
-    ],
-    "questions": [
-     {
-      "q": "איפה בית המרקחת?",
-      "options": [
-       "בכיכר, אחרי הבנק",
-       "ליד התחנה",
-       "בסופרמרקט"
-      ]
-     },
-     {
-      "q": "איך כדאי ל-Emma להגיע לתחנה?",
-      "options": [
-       "ברגל",
-       "באוטובוס",
-       "ברכבת"
-      ]
-     },
-     {
-      "q": "כמה מסעדות טובות יש בכיכר?",
-      "options": [
-       "אחת",
-       "שלוש",
-       "שתיים"
-      ]
-     },
-     {
-      "q": "האם בית המרקחת רחוק?",
-      "options": [
-       "לא, הוא קרוב",
-       "כן, הוא רחוק",
-       "הוא בעיר אחרת"
-      ]
-     },
-     {
-      "q": "איפה תחנת האוטובוס?",
-      "options": [
-       "מימין, אחרי הבנק",
-       "מול התחנה",
-       "משמאל, אחרי הסופרמרקט"
-      ]
-     },
-     {
-      "q": "אחרי שהולכים ישר, לאן Emma פונה כדי להגיע לבית המרקחת?",
-      "options": [
-       "ימינה",
-       "שמאלה",
-       "אחורה"
-      ]
-     }
-    ]
-   },
-   "drills": [
-    "התחנה רחוקה.",
-    "המוזיאון נמצא במרכז העיר.",
-    "הסטודנט אנגלי.",
-    "המלון קרוב.",
-    "החברים של Marco איטלקים.",
-    "המסעדות נמצאות בכיכר.",
-    "הכיכרות של רומא יפות.",
-    "במרכז העיר יש בנק.",
-    "בכיכר יש שני בתי קפה.",
-    "אני גר במילאנו.",
-    "רומא נמצאת באיטליה.",
-    "אמא שלי עובדת בבנק.",
-    "הסוכר כאן.",
-    "האוטובוס נמצא בכיכר.",
-    "בית המרקחת מימין.",
-    "הסטודנטים נמצאים במרכז העיר.",
-    "החברות של Sara אנגליות.",
-    "אין בית מרקחת כאן בסביבה.",
-    "כאן בסביבה יש שלושה מלונות.",
-    "פריז נמצאת בצרפת.",
-    "הערב אנחנו אוכלים ארוחת ערב במרכז העיר.",
-    "מחר אני חוזר לרומא.",
-    "בוורונה יש שתי תחנות.",
-    "יש מסעדה אחרי בית המרקחת.",
-    "היום אין רכבות לרומא.",
-    "סליחה, יש בית קפה בכיכר?",
-    "יש מוזיאונים בבולוניה?",
-    "כאן אין מסעדות.",
-    "היום Luca בבית הספר."
-   ],
-   "roleplay": {
-    "scenario": "אתם תיירים בפירנצה, ואתם צריכים בית מרקחת ואחר כך את התחנה. עצרו בנימוס עובר אורח, שאלו איפה הם נמצאים ואם הם רחוקים, והודו לו."
-   },
-   "culture": "באוטובוסים העירוניים קונים בדרך כלל את הכרטיס לפני העלייה, ב-tabaccheria (חנות טבק), בדוכן עיתונים או במכונה אוטומטית, ומתקפים אותו במכשיר שבתוך האוטובוס. נסיעה עם כרטיס שלא תוקף עלולה לעלות לכם בקנס.",
-   "reading": {
-    "en": "בוקר טוב, גברת Smith!\n\nמלון Verdi נמצא במרכז העיר, ב-Via Roma. התחנה קרובה: עשר דקות ברגל. כל הזמן ישר, אחר כך שמאלה אחרי הבנק.\n\nכאן בסביבה יש שתי מסעדות ויש בית קפה טוב מאוד. ב-Piazza Garibaldi יש בית מרקחת. הסופרמרקט רחוק, אבל יש אוטובוס: התחנה נמצאת בכיכר, מימין.\n\nהמוזיאון קרוב, ב-Via Dante.\n\nנתראה מחר!\nLuca, מלון Verdi",
-    "questions": [
-     {
-      "q": "איפה נמצא המלון?",
-      "options": [
-       "ליד הסופרמרקט",
-       "ב-Via Roma, במרכז העיר",
-       "ב-Piazza Garibaldi"
-      ]
-     },
-     {
-      "q": "כמה רחוקה התחנה?",
-      "options": [
-       "עשר דקות ברגל",
-       "עשר דקות באוטובוס",
-       "רחוקה מאוד"
-      ]
-     },
-     {
-      "q": "מה יש ב-Piazza Garibaldi?",
-      "options": [
-       "מוזיאון",
-       "בנק",
-       "בית מרקחת"
-      ]
-     },
-     {
-      "q": "איזה מקום רחוק מהמלון?",
-      "options": [
-       "הסופרמרקט",
-       "המוזיאון",
-       "בית הקפה"
-      ]
-     },
-     {
-      "q": "איפה המוזיאון?",
-      "options": [
-       "ב-Via Roma",
-       "ב-Piazza Garibaldi",
-       "ב-Via Dante"
-      ]
-     },
-     {
-      "q": "איפה תחנת האוטובוס?",
-      "options": [
-       "בכיכר, מימין",
-       "בתחנה",
-       "בכיכר, משמאל"
-      ]
-     }
-    ]
-   },
-   "writing": {
-    "prompt": "חבר בא לבקר אתכם. כתבו הודעה קצרה שמתארת את האזור שבו אתם גרים: מה יש בסביבה ואיך למצוא את תחנת האוטובוס."
-   },
-   "speaking": {
-    "prompt": "תארו את העיר או היישוב שבו אתם גרים.",
-    "points": [
-     "איפה אתם גרים",
-     "מה יש במרכז העיר",
-     "מה קרוב ומה רחוק",
-     "איך אתם חוזרים הביתה"
-    ]
-   }
-  },
-  "a1-07": {
-   "subtitle": "אוכל, ארוחות ואכילה בחוץ",
-   "goals": [
-    "לדבר על אוכל ועל ארוחות",
-    "להזמין במסעדה",
-    "להשתמש בפעלים הסדירים בסיומות -ere ו- -ire",
-    "לומר מה אתם אוהבים ומה לא"
-   ],
-   "vocab": [
-    [
-     "ארוחת צהריים",
-     "ארוחת הצהריים באחת."
-    ],
-    [
-     "ארוחת ערב",
-     "ארוחת הערב בשמונה."
+     "מנה מיוחדת",
+     "מהי מנת הבית?"
     ],
     [
      "פסטה",
@@ -2840,23 +5051,127 @@ ITALIANO.addLanguage({
     ],
     [
      "גבינה",
-     "אני אוהב גבינה."
+     "פאולה לוקחת לחם עם גבינה."
     ],
     [
      "סלט",
      "אני לוקח סלט."
     ],
     [
-     "קינוח",
-     "ניקח קינוח?"
-    ],
-    [
      "יין",
      "כוס יין, בבקשה."
     ],
     [
+     "פרי",
+     "לקינוח אני לוקח פרי טרי."
+    ],
+    [
+     "אורז",
+     "אתה מעדיף אורז או פסטה?"
+    ],
+    [
+     "עוף",
+     "הילד אוכל עוף עם אורז."
+    ],
+    [
+     "פיצה",
+     "נאכל פיצה לארוחת ערב?"
+    ],
+    [
+     "סטייק",
+     "סטייק עם סלט, בבקשה."
+    ],
+    [
+     "מעורב",
+     "אני לוקח סלט מעורב."
+    ],
+    [
+     "אוכל",
+     "האוכל כאן טוב וטרי."
+    ],
+    [
+     "מרק",
+     "המרק חם מאוד."
+    ],
+    [
+     "רוטב לפסטה",
+     "סבתא מכינה רוטב טוב מאוד."
+    ],
+    [
      "שולחן",
      "שולחן לשניים, בבקשה."
+    ],
+    [
+     "להיות רעב",
+     "אני רעב!"
+    ],
+    [
+     "גם",
+     "אני לוקח גם קינוח."
+    ],
+    [
+     "היום",
+     "היום אני לא עובד."
+    ],
+    [
+     "בקבוק",
+     "בקבוק מים, בבקשה."
+    ],
+    [
+     "רע, מגעיל",
+     "הקפה כאן לא טוב."
+    ],
+    [
+     "סכין",
+     "סליחה, אין לי סכין."
+    ],
+    [
+     "מזלג",
+     "אפשר לקבל מזלג, בבקשה?"
+    ],
+    [
+     "כף",
+     "אני אוכל את המרק עם כף."
+    ],
+    [
+     "כפית",
+     "הכפית היא בשביל הקפה."
+    ],
+    [
+     "צלחת; מנה",
+     "הצלחת גדולה מאוד."
+    ],
+    [
+     "להיות צמא",
+     "אני צמא: כוס מים, בבקשה."
+    ],
+    [
+     "טרי",
+     "הדג טרי?"
+    ],
+    [
+     "צמחוני",
+     "אשתי צמחונית."
+    ],
+    [
+     "להזמין (מקום מראש)",
+     "אני מזמין שולחן לשישה."
+    ],
+    [
+     "הזמנה (מראש)",
+     "יש לי הזמנה לשני אנשים."
+    ],
+    [
+     "טרטוריה, מסעדה קטנה",
+     "אנחנו אוכלים בטרטוריה אופיינית."
+    ],
+    [
+     "מפית",
+     "מפית, בבקשה."
+    ],
+    [
+     "דמי שולחן",
+     "דמי השולחן הם שני אירו."
     ],
     [
      "לקחת; להזמין (אוכל, משקה)",
@@ -2865,10 +5180,6 @@ ITALIANO.addLanguage({
     [
      "לשתות",
      "מה אתה שותה?"
-    ],
-    [
-     "לקרוא",
-     "אני קורא את התפריט."
     ],
     [
      "להעדיף",
@@ -2880,29 +5191,39 @@ ITALIANO.addLanguage({
     ],
     [
      "לסיים, להסתיים",
-     "ארוחת הצהריים מסתיימת בשתיים."
+     "טום לא מסיים את הפיצה: היא גדולה מאוד."
     ],
     [
      "לישון",
-     "אני ישן שמונה שעות."
+     "הילד ישן ואנחנו אוכלים."
     ],
     [
-     "לפתוח, להיפתח",
-     "המסעדה נפתחת בשבע."
+     "לתת",
+     "המלצר נותן לטום את התפריט."
     ],
     [
-     "להיות רעב",
-     "אני רעב!"
+     "להזמין (מנה)",
+     "נזמין את היין?"
     ],
     [
-     "גם",
-     "אני לוקח גם קינוח."
+     "להגיש",
+     "המסעדה מגישה גם פיצה."
+    ],
+    [
+     "לבחור",
+     "מה אתה בוחר כמנה עיקרית?"
     ]
+   ],
+   "fields": [
+    "ארוחות ומנות",
+    "אוכל",
+    "ליד השולחן",
+    "הפעלים של היחידה"
    ],
    "grammar": [
     {
      "h": "פעלים סדירים בסיומות -ere ו- -ire",
-     "body": "פעלים שמסתיימים ב-**-ere** וב-**-ire** פועלים כמו פועלי *-are*: מסירים את הסיומת ומוסיפים סיומת חדשה. שתי הקבוצות כמעט זהות; רק צורת ה-*voi* שונה (**-ete** / **-ite**). בהשוואה לפועלי *-are*, השינויים הגדולים הם **-e** בצורת *lui/lei* ו-**-ono** בצורת *loro*. בטבלה מופיע **prendere** ואחריו **dormire**.\n\nהפועל **bere** (*לשתות*) נבנה מהגזע **bev-** עם הסיומות הרגילות: **bevo, bevi, beve, beviamo, bevete, bevono**.",
+     "body": "פעלים סדירים ב־**-ere** וב־**-ire** פועלים כמו פעלי ה־-are: מסירים את הסיומת משם הפועל ומוסיפים סיומת של הגוף. **Prendere** (לקחת, לאכול/לשתות) נותן **prendo, prendi, prende**; **dormire** (לישון) נותן **dormo, dormi, dorme**.\n\nשתי הקבוצות חולקות כמעט את כל הסיומות: **-o, -i, -e, -iamo, -ono**. רק **voi** שונה: **prendete** עם -ete, **dormite** עם -ite.\n\nשימו לב לגוף השלישי. ב־lui, lei ו־Lei הסיומת היא **-e** (**prende, dorme**), ולא -a כמו בפעלי ה־-are, וב־loro הסיומת היא **-ono** (**prendono, dormono**).",
      "table": [
       [
        "io",
@@ -2936,125 +5257,151 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "מה אתה לוקח? - אני לוקח את הדג.",
-      "אנחנו קוראים את התפריט.",
-      "המסעדה נפתחת בשבע.",
-      "הילדים שלי ישנים הרבה."
+      "מה אתה לוקח? אני לוקח את האורז עם הירקות.",
+      "חבר'ה, אתם ישנים טוב כאן בבולוניה?",
+      "במסעדה הזו מגישים פיצה טובה מאוד.",
+      "מה אתם לוקחים כמנה עיקרית?"
      ]
     },
     {
-     "h": "פועלי -ire עם -isc-: preferire, capire, finire",
-     "body": "פועלי *-ire* רבים מוסיפים **-isc-** בין הגזע לסיומת בארבע צורות: *io, tu, lui/lei* ו-*loro*. צורות ה-*noi* וה-*voi* נשארות סדירות. הנפוצים ביותר הם **preferire**, **capire** ו-**finire**; במילון תוכלו לבדוק אילו פעלים שייכים לקבוצה הזאת.\n\nהגייה: **sc** נשמע כמו *סק* לפני **o** (**capisco**) וכמו *ש* (כמו במילה \"שלום\") לפני **i** או **e** (**capisci**, **capisce**).",
+     "h": "פעלים ב־-ire עם -isc-: finire, preferire, capire",
+     "body": "חלק מהפעלים ב־-ire מוסיפים **-isc-** לפני הסיומת בארבעה גופים: io, tu, lui/lei/Lei ו־loro. כך **finire** (לסיים) נותן **finisco, finisci, finisce, finiscono**, ו־**preferire** (להעדיף) ו־**capire** (להבין) נוטים באותו אופן.\n\nב־**Noi** וב־**voi** אין -isc-: הם סדירים, כמו dormire: **finiamo, finite**; **preferiamo, preferite**; **capiamo, capite**.\n\nהקשיבו ל־**sc**. לפני **o** היא נשמעת כמו 'סק': **capisco**, **preferiscono**. לפני **i** ו־**e** היא נשמעת כמו 'ש': **capisci**, **capisce**.",
      "table": [
       [
        "io",
        "finisco",
-       "אני מסיים"
+       "preferisco",
+       "capisco"
       ],
       [
        "tu",
        "finisci",
-       "אתה מסיים"
+       "preferisci",
+       "capisci"
       ],
       [
        "lui / lei / Lei",
        "finisce",
-       "הוא מסיים / היא מסיימת"
+       "preferisce",
+       "capisce"
       ],
       [
        "noi",
        "finiamo",
-       "אנחנו מסיימים"
+       "preferiamo",
+       "capiamo"
       ],
       [
        "voi",
        "finite",
-       "אתם מסיימים"
+       "preferite",
+       "capite"
       ],
       [
        "loro",
        "finiscono",
-       "הם מסיימים"
+       "preferiscono",
+       "capiscono"
       ]
      ],
      "examples": [
-      "סליחה, אני לא מבין.",
-      "אתה מעדיף בשר או דג?",
-      "אנחנו מסיימים בשש."
+      "אני לא מבין היטב את התפריט האיטלקי.",
+      "אני מעדיף אורז, לא פסטה.",
+      "אנחנו מסיימים את ארוחת הערב ומשלמים את החשבון.",
+      "את מעדיפה דג או בשר, גברתי?"
      ]
     },
     {
-     "h": "Mi piace / mi piacciono",
-     "body": "כדי לומר שאוהבים משהו, באיטלקית אומרים שהדבר *מוצא חן בעיניי* – מבנה שמוכר לנו גם מהעברית. משתמשים ב-**mi piace** עם שם עצם ביחיד או עם פועל בצורת המקור, וב-**mi piacciono** עם שם עצם ברבים. שם העצם שומר על התווית שלו: **Mi piace il formaggio**.\n\nבשלילה שמים **non** בהתחלה: **Non mi piace**. כדי לשאול חבר, מחליפים את **mi** ב-**ti**: **Ti piace?** בפנייה ב-*Lei* משתמשים ב-**Le**: **Le piace?**",
+     "h": "Bere ו־dare",
+     "body": "**Bere** (לשתות) משתמש בגזע **bev-** ואחריו סיומות ה־-ere הרגילות: **bevo, bevi, beve, beviamo, bevete, bevono**.\n\n**Dare** (לתת) הוא פועל חריג. שתי צורות דורשות תשומת לב בכתיבה: **dà** (הוא נותן או היא נותנת; אתה נותן, בלשון רשמית) נכתב עם סימן הטעמה, שמבדיל אותו ממילת היחס **da**, ו־**danno** (הם נותנים) נכתב עם **n** כפולה.\n\nליד הדלפק או במסעדה, **Mi dà ...?** (מילולית 'האם אתה נותן לי ...?') היא דרך מנומסת לבקש משהו: **Mi dà un cucchiaio?**",
      "table": [
       [
-       "mi piace",
-       "+ שם עצם ביחיד או פועל",
-       "Mi piace il pesce. Mi piace cucinare."
+       "io",
+       "bevo",
+       "do"
       ],
       [
-       "mi piacciono",
-       "+ שם עצם ברבים",
-       "Mi piacciono i dolci."
+       "tu",
+       "bevi",
+       "dai"
       ],
       [
-       "ti piace / ti piacciono",
-       "אתה אוהב (לא רשמי)",
-       "Ti piace la pasta?"
+       "lui / lei / Lei",
+       "beve",
+       "dà"
       ],
       [
-       "Le piace / Le piacciono",
-       "אתה אוהב (רשמי)",
-       "Le piace il vino?"
+       "noi",
+       "beviamo",
+       "diamo"
+      ],
+      [
+       "voi",
+       "bevete",
+       "date"
+      ],
+      [
+       "loro",
+       "bevono",
+       "danno"
       ]
      ],
      "examples": [
-      "אני מאוד אוהב פסטה.",
-      "אני לא אוהב קינוחים.",
-      "אתה אוהב לאכול מאוחר?"
+      "בארוחת הצהריים ג'וליה שותה מים מוגזים.",
+      "סליחה, אפשר לקבל את התפריט?",
+      "בארוחת הערב אנחנו שותים בקבוק יין לבן.",
+      "שרה נותנת למרקו את הלחם."
      ]
     }
    ],
    "phrases": [
-    "שולחן לשניים, בבקשה.",
     "ומה אתה לוקח?",
     "אני לוקח את הדג עם סלט.",
-    "אני מאוד אוהב גבינה.",
-    "אני לא אוהב קינוחים.",
     "אתה מעדיף בשר או דג?",
     "סליחה, אני לא מבין את התפריט.",
     "נשתה כוס יין?",
-    "המסעדה נפתחת בשבע וחצי.",
-    "אני רעב, באיזו שעה אוכלים ארוחת ערב?",
     "בארוחת צהריים הבן שלי שותה חלב.",
     "אני רעב, אני לוקח כריך עם גבינה.",
-    "בערב אני קורא קצת עם אמא שלי.",
-    "אני מאוד אוהב לאכול ארוחת ערב עם המשפחה.",
-    "הסופרמרקט נפתח בשמונה.",
-    "סלט וכריך, בבקשה."
+    "סלט וכריך, בבקשה.",
+    "אני צמא, אקח בקבוק מים.",
+    "אקח את העוף בלי תוספת.",
+    "יש לכם מנה צמחונית?",
+    "אנחנו שותים מים לא מוגזים, תודה.",
+    "קפה בלי סוכר בשבילי.",
+    "ארוחת הערב מסתיימת בקפה.",
+    "אפשר לקבל כוס מים, בבקשה?",
+    "אתם מעדיפים יין לבן או בירה?",
+    "אשתי לוקחת את האורז עם הירקות.",
+    "בארוחת הארבע הילדים אוכלים פירות.",
+    "נזמין מתאבן מעורב לשניים?",
+    "המנה הראשונה טובה, אבל המנה העיקרית רעה.",
+    "מהי מנת היום?",
+    "על איזה שם ההזמנה?",
+    "לאיזה מועד ההזמנה?",
+    "נשתה קפה בבית הקפה?"
    ],
    "dialogue": {
-    "setting": "טום אוכל ארוחת ערב לבדו במסעדה קטנה בבולוניה.",
+    "setting": "מסעדה קטנה בבולוניה בערב.",
     "lines": [
      "ערב טוב! שולחן לאחד?",
      "ערב טוב. כן, תודה.",
      "בבקשה. הנה התפריט.",
      "תודה. מה יש היום?",
      "היום יש לנו פסטה ברוטב עגבניות ודג עם ירקות.",
-     "אני מאוד אוהב דג. אני לוקח את הדג.",
+     "אני מעדיף דג. אקח את הדג.",
      "יפה. ומה לשתות? אתה מעדיף יין או בירה?",
      "אני לוקח כוס יין וקצת מים.",
      "אתה לוקח גם קינוח?",
-     "לא, תודה, אני לא אוהב קינוחים. אני לוקח קפה.",
+     "לא, תודה, לא אקח קינוח. אקח קפה.",
      "מצוין. בתיאבון!"
     ],
     "questions": [
      {
       "q": "מה טום מזמין לאכול?",
       "options": [
+       "בשר",
        "פסטה ברוטב עגבניות",
-       "דג",
-       "בשר"
+       "דג"
       ]
      },
      {
@@ -3066,23 +5413,7 @@ ITALIANO.addLanguage({
       ]
      },
      {
-      "q": "למה הוא לא מזמין קינוח?",
-      "options": [
-       "הוא לא אוהב קינוחים",
-       "הוא לא רעב",
-       "מאוחר מדי"
-      ]
-     },
-     {
-      "q": "אילו מנות יש היום במסעדה?",
-      "options": [
-       "פסטה ברוטב עגבניות ודג עם ירקות",
-       "גבינה ולחם",
-       "בשר עם סלט"
-      ]
-     },
-     {
-      "q": "מה המלצר מציע ל-Tom לשתות?",
+      "q": "מה המלצר מציע לטום לשתות?",
       "options": [
        "יין או בירה",
        "מים או מיץ",
@@ -3090,129 +5421,329 @@ ITALIANO.addLanguage({
       ]
      },
      {
-      "q": "מה לוקח טום בסוף במקום קינוח?",
+      "q": "מה טום לוקח בסוף במקום קינוח?",
       "options": [
        "קפה",
        "כוס חלב",
        "תה"
       ]
+     },
+     {
+      "q": "לכמה אנשים השולחן של טום?",
+      "options": [
+       "שניים",
+       "ארבעה",
+       "אחד"
+      ]
+     },
+     {
+      "q": "מה המלצר נותן לטום לפני שהוא מזמין?",
+      "options": [
+       "החשבון",
+       "התפריט",
+       "כוס יין"
+      ]
      }
     ]
    },
    "drills": [
-    "אני לוקח את הפסטה.",
-    "ומה אתה לוקח?",
-    "אנחנו קוראים את התפריט.",
-    "הילדים שלי ישנים שמונה שעות.",
-    "אני לא מבין את התפריט.",
-    "אתה מעדיף בשר או דג?",
-    "אנחנו מסיימים בשש.",
-    "הם מסיימים את העבודה בחמש.",
-    "המסעדה נפתחת בשבע.",
-    "אני אוהב גבינה.",
-    "אני אוהב קינוחים.",
-    "אני לא אוהב לאכול מאוחר.",
-    "היא לוקחת סלט.",
-    "ומה אתם לוקחים? (רבים)",
-    "החברים שלי לוקחים את הבשר.",
-    "אתה קורא את התפריט?",
-    "אתם ישנים טוב? (רבים)",
-    "טום מעדיף דג.",
-    "אתם מבינים איטלקית? (רבים)",
-    "מה אתה שותה? - כוס יין.",
-    "אתה אוהב פסטה?",
-    "אני לא אוהב ירקות.",
-    "הכלב ישן אחרי ארוחת הצהריים.",
-    "אמא שלי מעדיפה סלט.",
-    "בארוחת הערב אני מעדיף מים.",
+    "אני לוקח קפה בלי סוכר.",
+    "אתה לוקח תה או קפה? (לא רשמי)",
+    "גברתי, מה את לוקחת למנה ראשונה? (רשמי)",
+    "אנחנו לוקחים את המרק ואת העוף.",
+    "חבר'ה, מה אתם לוקחים לשתות? (רבים)",
+    "אתם לוקחים דג או בשר? (רבים)",
+    "הילדים לוקחים גלידה.",
+    "אני לא ישן טוב.",
+    "אתה ישן בבית של מרקו? (לא רשמי)",
+    "החתול ישן עם הכלב.",
+    "אנחנו ישנים כאן טוב מאוד.",
+    "חבר'ה, אתם ישנים כאן טוב? (רבים)",
+    "הילדים ישנים ואמא עובדת.",
+    "אתם כותבים אימייל למורה? (רבים)",
+    "הטרטוריה מגישה גם ארוחת ערב.",
+    "אתם מגישים פיצה גם בארוחת הצהריים? (רבים)",
+    "אני מסיים את הקפה ומשלם את החשבון.",
+    "ארוחת הערב מסתיימת בקינוח.",
+    "היום אנחנו מסיימים את העבודה ואוכלים בטרטוריה.",
+    "הילדים מסיימים את הפסטה ולוקחים גלידה.",
+    "אני מעדיף מים מוגזים.",
+    "אתה מעדיף פיצה או כריך? (לא רשמי)",
+    "אחותי לא אוכלת בשר: היא מעדיפה דג.",
+    "אנחנו מעדיפים לאכול בבית.",
+    "אתם מעדיפים בשר או דג? (רבים)",
+    "ההורים שלי מעדיפים יין לבן.",
+    "סליחה, אני לא מבין את השאלה.",
     "האם אתה מבין אנגלית? (לא רשמי)",
-    "האדון לא מבין איטלקית.",
-    "אנחנו מבינים היטב את התפריט.",
-    "ארוחת הערב מסתיימת בתשע.",
-    "אדוני, האם אתה אוהב תה? (רשמי)",
-    "מרקו, האם אתה אוהב חלב? (לא רשמי)",
-    "בארוחת הצהריים אני אוהב כריכים.",
-    "אני אוהב לחם עם גבינה.",
-    "אני לא אוהב ללמוד בערב.",
-    "האם אתה אוהב כלבים וחתולים? (לא רשמי)"
+    "המלצר לא מבין גרמנית.",
+    "אנחנו לא מבינים את התפריט.",
+    "חבר'ה, אתם מבינים את השיעור? (רבים)",
+    "בארוחת ערב אני שותה כוס יין.",
+    "מה אתה שותה בארוחת הבוקר? (לא רשמי)",
+    "אבי שותה קפה בלי סוכר.",
+    "אשתי לא שותה יין: היא לוקחת מים.",
+    "אנחנו שותים תה חם.",
+    "מה אתם שותים, חבר'ה? (רבים)",
+    "הילדים שותים חלב בארוחת הארבע.",
+    "אני נותן את הלחם לילד.",
+    "תיתן לי את מספר הטלפון שלך? (לא רשמי)",
+    "סליחה, תוכל לתת לי מפית?",
+    "המלצר נותן לאמה את החשבון.",
+    "סבתא נותנת עוגייה לילד.",
+    "אנחנו נותנים קפה למרקו.",
+    "אתם נותנים לכלב לחם? (רבים)",
+    "סבא וסבתא נותנים גלידה לילדים.",
+    "מרקו ושרה נותנים לפאולה בקבוק יין."
    ],
    "roleplay": {
-    "scenario": "אתם אוכלים ארוחת ערב בטרטוריה בבולוניה. בקשו שולחן, בררו מה יש, הזמינו אוכל ומשקה, ואמרו מה אתם אוהבים ומה לא."
+    "scenario": "אתם אוכלים ארוחת ערב בטרטוריה בבולוניה. בקשו שולחן, גלו מה יש, הזמינו אוכל ומשקה, ואמרו מה אתם מעדיפים."
    },
    "culture": "ארוחה איטלקית מלאה כוללת primo (פסטה, אורז או מרק) ואחריו secondo (בשר או דג), ואת הירקות מזמינים בנפרד כ-contorno; אפשר בהחלט להזמין מנה אחת בלבד. מסעדות רבות מוסיפות לחשבון תשלום קטן לכל סועד, שנקרא il coperto.",
    "reading": {
-    "en": "Trattoria Da Anna היא מסעדה במרכז העיר. היא נפתחת בשבע וחצי.\n\nהתפריט טוב: יש פסטה, בשר, דג וירקות. אני לוקחת את הפסטה עם גבינה: אני מאוד אוהבת אותה! בעלי לא אוכל בשר ומעדיף את הדג עם סלט.\n\nאנחנו שותים כוס יין וקצת מים. אני אוהבת גם קינוחים, אבל בעלי לוקח קפה.\n\nהחשבון? חמישים אירו לשניים.",
+    "en": "Trattoria Da Anna היא מסעדה במרכז.\n\nהתפריט טוב: יש פסטה, בשר, דגים וירקות. אני אוכלת את הפסטה עם הגבינה: היא טעימה מאוד! בעלי לא אוכל בשר ומעדיף את הדג עם סלט.\n\nאנחנו שותים כוס יין וקצת מים. גם אני לוקחת קינוח, אבל בעלי לוקח קפה.\n\nהחשבון? חמישים אירו לשניים.",
     "questions": [
      {
-      "q": "באיזו שעה נפתחת המסעדה?",
+      "q": "איפה נמצאת ה־Trattoria Da Anna?",
       "options": [
-       "בשבע",
-       "בשבע וחצי",
-       "בשמונה"
+       "ליד התחנה",
+       "במרכז",
+       "בנאפולי"
       ]
      },
      {
-      "q": "מה אוכלת הכותבת?",
+      "q": "מה יש בתפריט?",
+      "options": [
+       "רק פיצה ופסטה",
+       "רק דגים",
+       "פסטה, בשר, דגים וירקות"
+      ]
+     },
+     {
+      "q": "מה לוקחת הכותבת?",
+      "options": [
+       "פסטה עם גבינה",
+       "דג עם סלט",
+       "עוף"
+      ]
+     },
+     {
+      "q": "מה הכותבת חושבת על הפסטה שלה?",
+      "options": [
+       "היא קרה",
+       "היא לא טובה",
+       "היא טעימה מאוד"
+      ]
+     },
+     {
+      "q": "מה בעלה לא אוכל?",
+      "options": [
+       "פסטה",
+       "בשר",
+       "דג"
+      ]
+     },
+     {
+      "q": "מה בעלה בוחר?",
       "options": [
        "דג עם סלט",
-       "בשר",
+       "אורז עם ירקות",
        "פסטה עם גבינה"
       ]
-     },
-     {
-      "q": "מה אנחנו לומדים על בעלה?",
-      "options": [
-       "הוא לא אוכל בשר",
-       "הוא לא אוהב דג",
-       "הוא אוהב מאוד קינוחים"
-      ]
-     },
-     {
-      "q": "כמה יוצא החשבון?",
-      "options": [
-       "חמישה עשר אירו לאדם",
-       "חמישים אירו לאדם",
-       "חמישים אירו לשניים"
-      ]
-     },
-     {
-      "q": "איפה נמצאת ה-Trattoria Da Anna?",
-      "options": [
-       "במרכז",
-       "ליד התחנה",
-       "רחוק מהמרכז"
-      ]
-     },
-     {
-      "q": "מה שותים הכותבת ובעלה?",
-      "options": [
-       "יין וקצת מים",
-       "מיץ",
-       "בירה"
-      ]
      }
+    ],
+    "tf": [
+     "הטרטוריה נמצאת במרכז.",
+     "אין דגים בתפריט.",
+     "הכותבת אוכלת את הפסטה עם הגבינה.",
+     "הפסטה לא טובה.",
+     "הבעל מעדיף את הדג עם סלט.",
+     "הבעל אוכל בשר.",
+     "הם שותים גם קצת מים.",
+     "הם שותים בקבוק יין."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מי אומר זאת: הלקוח או המלצר?",
+     "bins": [
+      "הלקוח",
+      "המלצר"
+     ]
+    },
+    {
+     "ask": "איזו מנה זו: primo, secondo או dolce?",
+     "bins": [
+      "primo",
+      "secondo",
+      "dolce"
+     ]
+    },
+    {
+     "en": "הערב אני ופאולה אוכלים בטרטוריה. פאולה לא אוכלת בשר ומעדיפה דגים. אני לוקח פסטה עם רוטב. אנחנו שותים בקבוק מים. המלצר נותן לפאולה את התפריט באנגלית, אבל אנחנו מבינים איטלקית היטב."
+    },
+    {
+     "en": "אתה מעדיף את המרק או את הסלט? (רשמי)"
+    },
+    {
+     "en": "תיתן לי כף, בבקשה? (לא רשמי)"
+    },
+    {
+     "en": "אתה מבין את התפריט? (לא רשמי)"
+    },
+    {
+     "en": "הילדים ישנים."
+    },
+    {
+     "en": "אתם מסיימים את ארוחת הצהריים. (רבים)"
+    },
+    {
+     "en": "הילדה מעדיפה פירות."
+    },
+    {
+     "en": "אני לא מבין גרמנית."
+    }
+   ],
+   "pratica": {
+    "setting": "אמה מתקשרת ל־Trattoria Da Anna כדי להזמין שולחן לארבעה להערב.",
+    "lines": [
+     "שלום, Trattoria Da Anna, במה אפשר לעזור?",
+     "ערב טוב, הייתי רוצה להזמין שולחן.",
+     "כן, בוודאי. כמה אנשים?",
+     "ארבעה אנשים: אני, בעלי ושני חברים. להערב, בשמונה.",
+     "בסדר, יש שולחן. השם, בבקשה?",
+     "ווקר: W, A, L, K, E, R.",
+     "תודה, גברת ווקר.",
+     "בעלי לא אוכל בשר: יש גם דגים?",
+     "כן, היום יש לנו דג טרי. מצוין: ארבעה אנשים בשמונה. נתראה הערב!",
+     "תודה, להתראות!"
+    ],
+    "phrases": [
+     [
+      "לבקש להזמין שולחן",
+      "הייתי רוצה להזמין שולחן להערב."
+     ],
+     [
+      "לומר לכמה אנשים",
+      "שולחן לארבעה אנשים, בבקשה."
+     ],
+     [
+      "לומר לאיזה זמן",
+      "אני מזמין שולחן להערב, בשמונה."
+     ],
+     [
+      "למסור את השם להזמנה",
+      "על שם ווקר, בבקשה."
+     ],
+     [
+      "לשאול אם יש שולחן פנוי",
+      "יש שולחן לארבעה להערב?"
+     ],
+     [
+      "לומר שמישהו לא אוכל משהו",
+      "החבר שלי לא אוכל בשר."
+     ],
+     [
+      "לשאול מה יש היום",
+      "מה יש לכם היום?"
+     ],
+     [
+      "לבקש את החשבון",
+      "סליחה, את החשבון, בבקשה."
+     ]
+    ],
+    "tf": [
+     "שם המשפחה של אמה הוא ווקר.",
+     "אמה מזמינה שולחן לשני אנשים.",
+     "בעלה של אמה לא אוכל בשר.",
+     "אין שולחן להערב.",
+     "הדג של היום טרי.",
+     "ההזמנה היא לשעה תשע.",
+     "עם אמה ובעלה יש שני חברים.",
+     "היום אין דג בטראטוריה."
+    ]
+   },
+   "realia": [
+    {
+     "en": "Trattoria Da Anna: תפריט\nמנות פתיחה | אירו\nבשר חזיר וגבינה | 8.00\nמנות ראשונות | \nפסטה עם גבינה | 10.00\nמנות עיקריות עם תוספת | \nדג עם סלט | 16.00\nעוף עם ירקות | 13.00\nקינוחים ומשקאות | \nקינוח הבית | 7.00\nיין הבית, כוס | 4.00\nמים, בקבוק | 3.00\nקפה | 2.00\nדמי כיסוי | 2.00",
+     "tf": [
+      "הדג עם סלט עולה שישה עשר אירו.",
+      "קינוח הבית עולה שמונה אירו.",
+      "העוף עם ירקות עולה שלושה עשר אירו.",
+      "הפסטה עם גבינה עולה תשעה אירו.",
+      "דמי הכיסוי הם שני אירו.",
+      "מנת הפתיחה של בשר חזיר וגבינה עולה שבעה אירו.",
+      "כוס יין הבית עולה ארבעה אירו.",
+      "הקפה עולה שלושה אירו."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "Trattoria Da Anna, ערב טוב. כרגע הטראטוריה סגורה ואנחנו לא עונים. אנחנו מגישים ארוחות צהריים וארוחות ערב, עם מאכלים אופייניים של בולוניה. להזמנת מקום: שם, מספר טלפון, מספר אנשים. תודה ולהתראות בקרוב!",
+     "tf": [
+      "כרגע הטראטוריה סגורה.",
+      "כרגע הטראטוריה עונה לטלפון.",
+      "הטראטוריה לא מגישה ארוחת צהריים.",
+      "הטראטוריה מגישה גם ארוחת ערב.",
+      "הטראטוריה מגישה מאכלים אופייניים.",
+      "המאכלים של הטראטוריה אופייניים לנאפולי.",
+      "כדי להזמין, הטראטוריה מבקשת את השם.",
+      "בטלפון הטראטוריה אומרת בוקר טוב."
+     ],
+     "questions": [
+      {
+       "q": "למה אף אחד לא עונה לטלפון?",
+       "options": [
+        "העובדים בחופשה",
+        "הקו תפוס",
+        "הטראטוריה סגורה כרגע"
+       ]
+      },
+      {
+       "q": "אילו ארוחות הטראטוריה מגישה?",
+       "options": [
+        "ארוחת צהריים וארוחת ערב",
+        "רק ארוחת ערב",
+        "רק ארוחת צהריים"
+       ]
+      },
+      {
+       "q": "איזה מאכלים הטראטוריה מגישה?",
+       "options": [
+        "מאכלים אופייניים של בולוניה",
+        "רק מאכלים צמחוניים",
+        "מאכלים אופייניים של נאפולי"
+       ]
+      }
+     ]
+    }
+   ],
    "writing": {
-    "prompt": "חברה איטלקייה הזמינה אתכם לארוחת ערב ושואלת מה אתם אוכלים. ענו בהודעה קצרה: כתבו מה אתם אוהבים, מה אתם לא אוהבים או לא אוכלים, ומה אתם שותים."
+    "prompt": "כתבו מה אתם אוכלים ושותים בארוחת הבוקר, בארוחת הצהריים ובארוחת הערב, ודבר אחד שאתם לא אוכלים (20-40 מילים)."
+   },
+   "writing2": {
+    "prompt": "כתבו הודעה לטראטוריה כדי להזמין שולחן: לכמה אנשים, לאיזה זמן (הערב או מחר), על איזה שם, ובקשה אחת (15-30 מילים)."
    },
    "speaking": {
-    "prompt": "ספרו מה אתם אוהבים לאכול ולשתות.",
+    "prompt": "ספרו על מה שאתם אוכלים ושותים.",
     "points": [
      "מה אתם אוכלים בצהריים",
      "מה אתם מעדיפים בערב",
-     "משהו שאתם לא אוהבים",
-     "משהו שאתם מאוד אוהבים"
+     "משהו שאתם לא אוכלים",
+     "מה אתם מעדיפים לשתות"
     ]
    }
   },
   "a1-08": {
-   "subtitle": "תחביבים, ספורט וימות השבוע",
+   "subtitle": "מה אוהבים, תחביבים ויציאות",
    "goals": [
-    "לספר מה אתם עושים בזמן הפנוי",
-    "להשתמש בפעלים החריגים andare, fare, uscire, stare ו-venire",
-    "לומר את שמות ימות השבוע",
-    "לומר באיזו תדירות אתם עושים דברים"
+    "לומר מה אתם אוהבים ומה לא, ולשאול אחרים",
+    "להסכים ולא להסכים עם הטעם של מישהו",
+    "לומר מה אתם עושים בזמן הפנוי",
+    "לומר לאן אתם הולכים ועם מי",
+    "להירשם לקורס"
    ],
    "vocab": [
     [
@@ -3229,15 +5760,11 @@ ITALIANO.addLanguage({
     ],
     [
      "לשחק (בספורט או במשחק)",
-     "אנחנו משחקים טניס בימי ראשון."
+     "היום לואיג'י ופרנקו משחקים טניס."
     ],
     [
      "להקשיב ל־, לשמוע",
      "אני שומע מוזיקה איטלקית."
-    ],
-    [
-     "קולנוע",
-     "נלך לקולנוע?"
     ],
     [
      "ספר",
@@ -3245,7 +5772,7 @@ ITALIANO.addLanguage({
     ],
     [
      "חדר כושר",
-     "אני הולך לחדר כושר בימי שני."
+     "היום קיארה הולכת לחדר כושר עם אחותה."
     ],
     [
      "לשחות",
@@ -3253,35 +5780,71 @@ ITALIANO.addLanguage({
     ],
     [
      "לצאת לטיול רגלי, לטייל",
-     "בערב אנחנו יוצאים לטייל."
+     "הערב אנחנו יוצאים לטייל במרכז."
+    ],
+    [
+     "לצפות, להסתכל",
+     "הערב אני רואה סרט בטלוויזיה."
+    ],
+    [
+     "לקרוא",
+     "אני קורא את התפריט."
+    ],
+    [
+     "לבשל",
+     "אני אוהב לבשל לחברים."
+    ],
+    [
+     "טלוויזיה",
+     "אבא שלי רואה הרבה טלוויזיה."
+    ],
+    [
+     "התעמלות, חדר כושר",
+     "אני מתעמל בחדר כושר."
+    ],
+    [
+     "מוזיקה",
+     "אתה אוהב מוזיקה איטלקית?"
+    ],
+    [
+     "טניס",
+     "אני משחק טניס עם אחי."
+    ],
+    [
+     "שחייה",
+     "שרה אוהבת שחייה."
+    ],
+    [
+     "ריצה",
+     "ריצה היא הספורט האהוב עליי."
+    ],
+    [
+     "יוגה",
+     "בשבילי יוגה היא קשה."
+    ],
+    [
+     "לרקוד",
+     "אלנה רוקדת טוב מאוד."
+    ],
+    [
+     "לנגן (בכלי נגינה)",
+     "החבר שלי מנגן במסעדה."
+    ],
+    [
+     "לצייר",
+     "לאורה מציירת בבית בזמנה הפנוי."
+    ],
+    [
+     "קולנוע",
+     "נלך לקולנוע?"
     ],
     [
      "ללכת, לנסוע",
      "אני הולך הביתה."
     ],
     [
-     "לעשות, להכין",
-     "אני עושה ספורט בשבתות."
-    ],
-    [
      "לצאת",
      "אני יוצא עם החברים."
-    ],
-    [
-     "לבוא",
-     "אתה בא איתנו?"
-    ],
-    [
-     "להישאר; להיות (בהקשר של הרגשה)",
-     "היום אני נשאר בבית."
-    ],
-    [
-     "יום",
-     "בשבוע יש שבעה ימים."
-    ],
-    [
-     "שבוע",
-     "השבוע מתחיל ביום שני."
     ],
     [
      "סוף שבוע",
@@ -3292,319 +5855,602 @@ ITALIANO.addLanguage({
      "מה אתה עושה הערב?"
     ],
     [
-     "לפעמים",
-     "לפעמים אני עובד גם בשבתות."
+     "מחר",
+     "מחר אנחנו הולכים למסעדה."
+    ],
+    [
+     "ים, חוף הים",
+     "הים יפה."
+    ],
+    [
+     "סוף שבוע (מאנגלית)",
+     "בסוף השבוע קרלה מבשלת למשפחה."
+    ],
+    [
+     "סרט",
+     "נראה סרט הערב?"
+    ],
+    [
+     "תיאטרון",
+     "נלך לתיאטרון מחר?"
+    ],
+    [
+     "קונצרט",
+     "הקונצרט הוא ביום שבת."
+    ],
+    [
+     "מופע",
+     "המופע טוב מאוד."
+    ],
+    [
+     "דיסקוטק",
+     "לאורה וסילביה הולכות לדיסקוטק."
+    ],
+    [
+     "תערוכה",
+     "התערוכה היא במרכז."
+    ],
+    [
+     "לאהוב",
+     "ג'וליה אוהבת את הקולנוע."
+    ],
+    [
+     "מעניין",
+     "הספר מעניין מאוד."
+    ],
+    [
+     "אהוב, מועדף",
+     "מה הסרט האהוב עליך?"
+    ],
+    [
+     "במקום זאת, לעומת זאת",
+     "אני הולך לקולנוע, וטום לעומת זאת משחק כדורגל."
+    ],
+    [
+     "לשנוא",
+     "אחי שונא כדורגל."
+    ],
+    [
+     "משעמם",
+     "בשבילי טניס משעמם."
+    ],
+    [
+     "הרבה",
+     "אני אוהב מאוד לרקוד."
+    ],
+    [
+     "בכלל לא",
+     "אני בכלל לא אוהב יוגה."
     ]
+   ],
+   "fields": [
+    "ספורט ותחביבים",
+    "יציאות",
+    "דעות"
    ],
    "grammar": [
     {
-     "h": "פעלים חריגים: andare ו-fare",
-     "body": "**Andare** (*ללכת*) ו-**fare** (*לעשות, להכין*) הם פעלים חריגים ונפוצים מאוד, ולכן כדאי ללמוד אותם בעל פה. בטבלה מופיע קודם **andare** ואחריו **fare**.\n\n**Fare** מופיע בהרבה ביטויים יומיומיים: **fare colazione** (*לאכול ארוחת בוקר*), **fare sport**, **fare una passeggiata** (*לצאת לטייל*), **fare la spesa** (*לקנות מצרכים*). עם **andare** זכרו את צירופי המקום: **a casa**, **in palestra**, **in centro**, **al cinema**, **al mare**.",
+     "h": "Mi piace, mi piacciono",
+     "body": "כדי לומר שאתם אוהבים משהו, באיטלקית אומרים שהדבר מוצא חן בעיניכם: הדבר שאוהבים הוא הנושא. השתמשו ב־**piace** עם שם עצם ביחיד או עם פועל בצורת שם הפועל (**Mi piace il teatro**, **Mi piace ballare**) וב־**piacciono** עם שם עצם ברבים (**Mi piacciono i film**).\n\nשם העצם שומר על התווית שלו: **Mi piace la musica**. שמות ערים באים בלי תווית: **Mi piace Bologna**. בשלילה, **non** בא לפני הכינוי: **Non mi piace il calcio**.\n\nהכינוי מראה מי אוהב: **mi** (אני), **ti** (אתה), **gli** (הוא), **le** (היא), **Le** (אתה, רשמי). עבור אנחנו ואתם (רבים) משתמשים ב־**ci piace** וב־**vi piace**. עבור הם משתמשים ב־**gli piace** (זה מוצא חן בעיניהם); בכתב מוצאים גם **a loro piace**.\n\nעם שם פרטי משתמשים ב־**a**: **A Tom piace leggere**, **A Giulia piacciono i film**.",
+     "table": [
+      [
+       "mi piace",
+       "mi piacciono",
+       "אני אוהב"
+      ],
+      [
+       "ti piace",
+       "ti piacciono",
+       "אתה אוהב"
+      ],
+      [
+       "gli piace",
+       "gli piacciono",
+       "הוא אוהב"
+      ],
+      [
+       "le piace",
+       "le piacciono",
+       "היא אוהבת"
+      ],
+      [
+       "Le piace",
+       "Le piacciono",
+       "אתה אוהב (רשמי)"
+      ],
+      [
+       "ci piace",
+       "ci piacciono",
+       "אנחנו אוהבים"
+      ],
+      [
+       "vi piace",
+       "vi piacciono",
+       "אתם אוהבים (רבים)"
+      ],
+      [
+       "gli piace (a loro)",
+       "gli piacciono (a loro)",
+       "הם אוהבים"
+      ]
+     ],
+     "examples": [
+      "אני אוהב לבשל פסטה.",
+      "אני לא אוהב סרטים משעממים.",
+      "אתה אוהב תיאטרון?",
+      "מרקו אוהב מאוד מוזיקה."
+     ]
+    },
+    {
+     "h": "A me, a te, a lui, a lei; anche a me, neanche a me",
+     "body": "אחרי **a** באיטלקית משתמשים בצורות המוטעמות **me**, **te**, **lui**, **lei**. משתמשים בהן להבלטת ניגוד ובתשובות קצרות: **A me piace il calcio, a lei no.** **E a te?**\n\nכדי להסכים עם משהו שמישהו אוהב אומרים **Anche a me** (גם אני); כדי להסכים עם משהו שמישהו לא אוהב אומרים **Neanche a me** (גם אני לא). כדי לא להסכים אומרים **A me no** אחרי \"אוהב\" ו־**A me sì** אחרי \"לא אוהב\". משתמשים בצורה אחת או בשנייה, אף פעם לא בשתיהן: אומרים **a me piace** או **mi piace**, לעולם לא \"a me mi piace\".\n\nאותן צורות באות גם אחרי מילות יחס אחרות: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** ו־**con loro** פועלות באותו אופן, כמו ב־**Vieni con noi?**\n\n**Anch'io** (גם אני) עונה על פועל אחר שאינו piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (לעומת זאת, דווקא) מציין ניגוד: **A me piace il calcio; a Giulia, invece, no.** **Anche** (גם) באה לפני המילה שהיא מוסיפה: **Gioco a tennis e anche a calcio.**",
+     "table": [
+      [
+       "a me",
+       "לי",
+       "A me piace il calcio."
+      ],
+      [
+       "a te",
+       "לך",
+       "E a te?"
+      ],
+      [
+       "a lui",
+       "לו",
+       "A lui non piace nuotare."
+      ],
+      [
+       "a lei",
+       "לה",
+       "A lei piacciono i libri."
+      ],
+      [
+       "anche a me",
+       "גם אני",
+       "Mi piace il cinema. - Anche a me."
+      ],
+      [
+       "neanche a me",
+       "גם אני לא",
+       "Non mi piace il calcio. - Neanche a me."
+      ],
+      [
+       "con me, con te, con lui, con lei",
+       "איתי, איתך, איתו, איתה",
+       "Giochi con me?"
+      ]
+     ],
+     "examples": [
+      "אני אוהב יוגה. - גם אני.",
+      "אני לא אוהב ריצה. - גם אני לא.",
+      "תבוא לטייל איתי?"
+     ]
+    },
+    {
+     "h": "Andare ו־uscire; לאן הולכים",
+     "body": "**Andare** (ללכת) ו־**uscire** (לצאת) הם פעלים חריגים: למדו בעל פה את הצורות שבטבלה.\n\nעם **andare** משתמשים ב־**a** + עיר (**Vado a Roma**) וב־**a casa** (**Vado a casa**), וב־**in** + מדינה (**Vado in Spagna**). למדו אותם כביטויים קבועים: **in palestra**, **in centro**, **al cinema**, **al mare**, **al ristorante**.\n\n**Uscire** פירושו לצאת. כדי לומר עם מי, משתמשים ב־**con** + האדם: **Esco con Marco**, **Esci con Giulia?**",
      "table": [
       [
        "io",
        "vado",
-       "faccio"
+       "esco"
       ],
       [
        "tu",
        "vai",
-       "fai"
+       "esci"
       ],
       [
        "lui / lei / Lei",
        "va",
-       "fa"
+       "esce"
       ],
       [
        "noi",
        "andiamo",
-       "facciamo"
+       "usciamo"
       ],
       [
        "voi",
        "andate",
-       "fate"
+       "uscite"
       ],
       [
        "loro",
        "vanno",
-       "fanno"
+       "escono"
       ]
      ],
      "examples": [
-      "לאן אתה הולך? - אני הולך לחדר כושר.",
-      "מה אתם עושים הערב?",
-      "החברים שלי הולכים לקולנוע.",
-      "נצא לטייל?"
-     ]
-    },
-    {
-     "h": "פעלים חריגים: uscire, venire, stare",
-     "body": "עוד שלושה פעלים חריגים, שמופיעים בטבלה בסדר הזה: **uscire** (*לצאת*), **venire** (*לבוא*), **stare** (*להישאר*). ב-**uscire** וב-**venire** צורות ה-*noi* וה-*voi* סדירות; בארבע הצורות האחרות הגזע משתנה.\n\n**Stare** פירושו *להישאר* (**Sto a casa**), וזה גם הפועל שבעזרתו מדברים על מה שלומנו: **Come stai?** - **Sto bene**.",
-     "table": [
-      [
-       "io",
-       "esco",
-       "vengo",
-       "sto"
-      ],
-      [
-       "tu",
-       "esci",
-       "vieni",
-       "stai"
-      ],
-      [
-       "lui / lei / Lei",
-       "esce",
-       "viene",
-       "sta"
-      ],
-      [
-       "noi",
-       "usciamo",
-       "veniamo",
-       "stiamo"
-      ],
-      [
-       "voi",
-       "uscite",
-       "venite",
-       "state"
-      ],
-      [
-       "loro",
-       "escono",
-       "vengono",
-       "stanno"
-      ]
-     ],
-     "examples": [
-      "אתה יוצא הערב?",
-      "אני בא איתכם!",
-      "אנחנו נשארים בבית ורואים סרט."
-     ]
-    },
-    {
-     "h": "ימות השבוע ותדירות",
-     "body": "הימים הם **lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica**. כותבים אותם באות קטנה, והשבוע באיטליה מתחיל ביום שני. בלי תווית יידוע הכוונה ליום מסוים אחד: **Sabato vado al cinema** (*בשבת הקרובה*). עם התווית הכוונה היא *כל*: **Il sabato vado al cinema** (*בשבתות*). כל הימים הם בזכר, חוץ מ-**la domenica**.\n\nמילים שמציינות *באיזו תדירות* באות בדרך כלל מיד אחרי הפועל: **Vado spesso al cinema**. כדי לומר *אף פעם לא* צריך באיטלקית שתי מילים, משני צידי הפועל: **non** ... **mai**.",
-     "table": [
-      [
-       "sempre",
-       "תמיד"
-      ],
-      [
-       "di solito",
-       "בדרך כלל"
-      ],
-      [
-       "spesso",
-       "לעיתים קרובות"
-      ],
-      [
-       "qualche volta",
-       "לפעמים"
-      ],
-      [
-       "raramente",
-       "לעיתים רחוקות"
-      ],
-      [
-       "non ... mai",
-       "אף פעם לא"
-      ]
-     ],
-     "examples": [
-      "בימי שני אני תמיד הולך לחדר כושר.",
-      "אנחנו יוצאים לעיתים קרובות בימי שישי בערב.",
-      "אני אף פעם לא משחק כדורגל.",
-      "ביום ראשון באים ההורים שלי."
+      "לאן את הולכת, פאולה? - אני הולכת למרכז.",
+      "הערב אני יוצא עם קרלה וסילביה.",
+      "ביום שבת נלך לים?",
+      "ההורים שלי נוסעים לספרד."
      ]
     }
    ],
    "phrases": [
-    "מה אתה עושה בסוף השבוע?",
-    "בשבתות אני הולך לעיתים קרובות לקולנוע.",
-    "אתה בא איתנו הערב?",
-    "אני אף פעם לא יוצא בימי שני.",
-    "נצא לטייל במרכז העיר?",
-    "אני משחק כדורגל עם החברים שלי.",
-    "מה שלומך? שלומי טוב, תודה.",
-    "בימי ראשון אנחנו תמיד נשארים בבית.",
-    "אנחנו הולכים לחדר כושר בימי שלישי ובימי חמישי.",
-    "לפעמים באים גם האחים שלי.",
-    "בערבי שישי אני יוצא עם אחותי.",
-    "אחי שוחה לעתים קרובות בימי רביעי.",
-    "בדרך כלל אני קורא ספר בערב.",
-    "אני אף פעם לא הולך לחדר כושר בימי ראשון.",
-    "הערב אנחנו נשארים בבית ומקשיבים למוזיקה.",
-    "הסבים והסבתות שלי באים לארוחת צהריים בימי ראשון."
+    "מה אתה אוהב לעשות?",
+    "אני אוהב מאוד להקשיב למוזיקה.",
+    "אני שונא סרטים ארוכים.",
+    "גם אני אוהב תיאטרון.",
+    "גם אני לא אוהב טלוויזיה.",
+    "אתה בא איתנו?",
+    "לאן אתה הולך הערב?",
+    "אתה יוצא איתנו הערב?",
+    "מהו הספורט האהוב עליך?",
+    "מה אתה עושה בזמן הפנוי?",
+    "נאכל היום במסעדה?",
+    "הערב אני מעדיף לבשל בבית.",
+    "אחי אוהב כדורגל.",
+    "אחותי עושה הרבה ספורט.",
+    "הסרט מעניין?",
+    "בשבילי זה משעמם מאוד.",
+    "אני כן, מאוד!",
+    "אני לא, אני מעדיף את התיאטרון.",
+    "נלך לקולנוע עם החברים?",
+    "אתה אוהב קונצרטים?",
+    "כדורגל? אני בכלל לא אוהב.",
+    "ביום ראשון אני לא יוצא מהבית.",
+    "שרה עושה ספורט: היא אוהבת לשחות.",
+    "ביום שבת מארי נוסעת לפריז.",
+    "בימי שבת ג'וליה הולכת לחדר כושר.",
+    "מחר אלנה נוסעת למקסיקו.",
+    "ביום ראשון אנחנו הולכים לים עם החברים.",
+    "הערב אנחנו הולכים למסעדה עם אחי.",
+    "היום אני הולך לבית הקפה עם אחותי.",
+    "מחר רוברטו לא הולך לעבודה.",
+    "אני אוהב לעשות התעמלות בחדר כושר."
    ],
    "dialogue": {
-    "setting": "ג'וליה וטום מדברים על הזמן הפנוי שלהם וקובעים תוכנית לערב.",
+    "setting": "בית הקפה של בית הספר: ג'וליה וטום מדברים על מה שהם אוהבים ועל סוף השבוע שלהם.",
     "lines": [
-     "טום, מה אתה עושה בסוף השבוע?",
-     "בשבתות אני משחק כדורגל עם החברים. ואת?",
-     "אני הולכת לעיתים קרובות לחדר כושר. אני אף פעם לא משחקת כדורגל!",
-     "ובערב? את יוצאת הרבה?",
-     "כן, אני תמיד יוצאת בימי שישי ובשבתות.",
-     "לאן את הולכת בדרך כלל?",
-     "אני הולכת לקולנוע או למסעדה עם החברות שלי.",
-     "אני לפעמים נשאר בבית וקורא ספר.",
-     "הערב אנחנו הולכים לקולנוע. אתה בא איתנו?",
-     "בשמחה! באיזו שעה?",
-     "הסרט מתחיל בתשע. גם אנה ופבלו באים.",
-     "מצוין! נתראה הערב!"
+     "טום, מה אתה עושה בשבת?",
+     "אני משחק כדורגל עם החברים. אתה אוהב כדורגל?",
+     "לא, אני בכלל לא אוהבת. בשבת אני הולכת לחדר כושר.",
+     "אני, לעומת זאת, לא הולך לחדר כושר. אני אוהב לקרוא ולראות טלוויזיה.",
+     "לראות טלוויזיה? אני לא. אני מעדיפה לצאת.",
+     "ביום ראשון אני לא יוצא עם חברים: אני קורא ספר בבית והולך לטייל. ואת?",
+     "ביום ראשון אני יוצאת עם חברים. ובשבת אני הולכת לקולנוע עם אנה: אני כל כך אוהבת קולנוע!",
+     "גם אני! ואני מאוד אוהב סרטים איטלקיים.",
+     "בשבת יש סרט איטלקי. אתה בא איתנו, טום?",
+     "כן, בטח! תודה, ג'וליה."
     ],
     "questions": [
      {
-      "q": "מה טום עושה בשבתות?",
+      "q": "מה טום עושה בשבת?",
       "options": [
        "הוא הולך לחדר כושר",
-       "הוא נשאר בבית",
-       "הוא משחק כדורגל"
+       "הוא משחק כדורגל עם חברים",
+       "הוא קורא ספר"
       ]
      },
      {
-      "q": "מתי ג'וליה תמיד יוצאת?",
+      "q": "ג'וליה אוהבת כדורגל?",
       "options": [
-       "בימי שישי ובשבתות",
-       "בימי ראשון",
-       "בימי שני"
+       "כן, מאוד",
+       "לא, בכלל לא",
+       "רק בטלוויזיה"
       ]
      },
      {
-      "q": "באיזו שעה מתחיל הסרט?",
+      "q": "עם מי ג'וליה הולכת לקולנוע?",
       "options": [
-       "בשמונה",
-       "בתשע",
-       "בעשר"
+       "מרקו",
+       "פבלו",
+       "אנה"
       ]
      },
      {
-      "q": "מה ג'וליה אף פעם לא עושה?",
+      "q": "מה טום אוהב לעשות?",
       "options": [
-       "הולכת לחדר כושר",
-       "יוצאת בימי שבת",
-       "משחקת כדורגל"
+       "לרקוד",
+       "ללכת לחדר כושר",
+       "לקרוא ולראות טלוויזיה"
       ]
      },
      {
-      "q": "עם מי ג'וליה הולכת לקולנוע או למסעדה?",
+      "q": "מה ג'וליה מעדיפה על פני צפייה בטלוויזיה?",
       "options": [
-       "עם אחיה",
-       "עם הוריה",
-       "עם החברים שלה"
+       "לקרוא",
+       "לצאת",
+       "לשחק כדורגל"
       ]
      },
      {
-      "q": "מה טום עושה לפעמים?",
+      "q": "מה טום אומר שהוא עושה ביום ראשון?",
       "options": [
-       "נשאר בבית וקורא ספר",
-       "הולך לחדר כושר",
-       "הולך למסעדה"
+       "קורא ספר בבית",
+       "משחק כדורגל",
+       "הולך לחדר כושר"
       ]
      }
     ]
    },
    "drills": [
-    "אני הולך לחדר כושר.",
-    "לאן אתה הולך הערב?",
-    "אנחנו הולכים לקולנוע.",
-    "מה אתה עושה בשבתות?",
-    "החברים שלי עושים ספורט.",
-    "אתם אוכלים ארוחת בוקר בבית? (רבים)",
-    "אני יוצא עם החברים.",
-    "הם יוצאים לעיתים קרובות בערב.",
-    "אתה בא איתנו?",
-    "אנה ופבלו באים בתשע.",
-    "מה שלומך, גברתי?",
-    "אני אף פעם לא יוצא בימי שני.",
-    "ג'וליה הולכת לעיתים קרובות לחדר כושר.",
+    "אני אוהב קינוחים.",
+    "אני לא אוהב ירקות.",
+    "אדוני, האם אתה אוהב תה? (רשמי)",
+    "מרקו, האם אתה אוהב חלב? (לא רשמי)",
+    "אני אוהב לחם עם גבינה.",
+    "האם אתה אוהב כלבים וחתולים? (לא רשמי)",
+    "אני לא אוהב ללמוד בסוף השבוע.",
+    "לואיג'י אוהב ספורט: הוא מאוד אוהב טניס.",
+    "שרה עושה הרבה ספורט: היא כל כך אוהבת ריצה.",
+    "מרקו ואני אוהבים מוזיקה: אנחנו אוהבים קונצרטים.",
+    "חבר'ה, אתם אוהבים את ההצגה? (רבים)",
+    "גברתי, את אוהבת תערוכות? (רשמי)",
+    "ג'וליה אוהבת לרקוד.",
+    "טום לא אוהב סרטים ארוכים.",
+    "ההורים שלי אוהבים את הים: הם אוהבים לשחות.",
+    "אני אוהב שחייה, הוא לא.",
+    "אני אוהב קולנוע. ואת, פאולה? (לא רשמי)",
+    "מרקו שונא טלוויזיה: הוא אוהב ספרים.",
+    "אלנה לא רוקדת: היא לא אוהבת דיסקוטקים.",
+    "אני הולך הערב לקולנוע. אתה בא איתי?",
+    "שרה הולכת לחדר כושר ואני הולך איתה.",
+    "טום משחק טניס: אני משחק איתו.",
+    "פאולה, מחר אני משחק איתך טניס. (לא רשמי)",
+    "אתה אוהב כדורגל? - אני לא, אני מעדיף טניס.",
+    "אני לא אוהב ריצה. - אני כן, זה ענף הספורט האהוב עליי.",
+    "מחר אני הולך לחדר כושר עם קיארה.",
+    "לאן את הולכת מחר, קרלה? (לא רשמי)",
+    "אחותי נוסעת לים עם בעלה.",
+    "הערב פאולה ואני הולכים לתיאטרון.",
     "לאן אתם הולכים בשבת? (רבים)",
-    "אני אוכל ארוחת בוקר בשבע.",
-    "טום עושה ספורט בשבתות.",
-    "ג'וליה יוצאת בימי שישי בערב.",
-    "אנחנו יוצאים בשמונה.",
-    "אני בא איתכם.",
-    "אתם באים איתנו לקולנוע? (רבים)",
-    "היום אני נשאר בבית.",
-    "החברים שלי נשארים בבית הערב.",
-    "הסבים והסבתות שלי הולכים למרכז בבוקר.",
-    "גברתי, האם את עושה קניות לבית בימי שבת? (רשמי)",
-    "האם אתם יוצאים הערב? (רבים)",
-    "בימי חמישי מרקו משחק כדורגל.",
-    "אנה הולכת לעתים קרובות למוזיאון.",
-    "אחותי אף פעם לא אוכלת בשר.",
-    "בימי שבת אני אוכל ארוחת צהריים עם הסבים והסבתות.",
-    "לפעמים אנחנו אוכלים ארוחת ערב במסעדה.",
-    "טום יוצא לעתים רחוקות בימי שני.",
-    "בערב שישי הזה אנחנו הולכים למסעדה.",
-    "בימי שבת אבא שלי צופה בכדורגל בטלוויזיה.",
-    "בימי שני אבא שלי תמיד הולך למשרד.",
-    "היום יום חמישי ומחר יום שישי.",
-    "בימי ראשון אני ישן הרבה."
+    "לאורה וסילביה הולכות מחר למסעדה.",
+    "הערב אני יוצא עם לאורה ורוברטו.",
+    "אתה יוצא מחר עם מרקו?",
+    "אבא שלי לא יוצא הערב: הוא רואה טלוויזיה.",
+    "ביום ראשון אנחנו יוצאים עם קרלה ופרנקו.",
+    "חבר'ה, אתם יוצאים הערב? (רבים)",
+    "בשבת מרקו נוסע למילאנו.",
+    "ביום ראשון אלנה נוסעת לרומא.",
+    "סבא וסבתא שלי נוסעים לצרפת.",
+    "בשבת ג'וליה הולכת לקולנוע עם אנה.",
+    "היום אמא שלי הולכת לחדר הכושר.",
+    "פאולה, הספר בשבילך. (לא רשמי)",
+    "מחר אני הולך לים. אתה בא איתי? (לא רשמי)",
+    "פבלו ואנה אוהבים קולנוע: הם אוהבים סרטים איטלקיים.",
+    "חבר'ה, אתם אוהבים לרקוד? (רבים)",
+    "שרה ואני עושים ספורט: אנחנו אוהבים מאוד לשחות.",
+    "ג'וליה אוהבת קולנוע, וגם אני.",
+    "טום לא אוהב דיסקוטקים, וגם אני לא.",
+    "אני אוהב קונצרטים. - גם אני!",
+    "אני לא אוהב לבשל. - גם אני לא.",
+    "אני לא אוהב יוגה. - גם אני לא: אני מעדיף ריצה.",
+    "אני אוהב מאוד לרקוד. - גם אני!",
+    "אני לא אוהב תערוכות. - גם אני לא: הן משעממות.",
+    "בעלי לא אוהב את הים וגם אני לא: אנחנו מעדיפים את העיר.",
+    "טום אוהב כדורגל. ג'וליה, לעומת זאת, לא אוהבת אותו בכלל.",
+    "מרקו אוהב מוזיקה, וגם אני.",
+    "אני הולך לחדר הכושר. אחותי, לעומת זאת, הולכת לשחות.",
+    "אתה אוהב טניס? אני אוהב אותו מאוד, ואני אוהב גם שחייה. (לא רשמי)",
+    "היום אני לא עובד; מחר, לעומת זאת, כן.",
+    "אחי אוכל בשר; אני, לעומת זאת, צמחוני.",
+    "לואיג'י משחק טניס וגם כדורגל.",
+    "קיארה אוהבת תיאטרון ואוהבת גם קונצרטים.",
+    "אני מעדיף את הקולנוע. לאורה, לעומת זאת, מעדיפה את התיאטרון.",
+    "הערב פבלו ואנה יוצאים עם מרקו.",
+    "פאולה, את יוצאת איתנו מחר? (לא רשמי)"
    ],
    "roleplay": {
-    "scenario": "חבר איטלקי שואל מה אתם עושים בזמן הפנוי. ספרו לו על התחביבים שלכם ובאיזו תדירות אתם עוסקים בהם, שאלו על התחביבים שלו, והיענו להזמנה לעשות משהו יחד."
+    "scenario": "חבר איטלקי שואל מה אתם עושים בשעות הפנאי. ספרו לו על התחביבים שלכם ואילו מהם אתם אוהבים יותר, שאלו אותו על התחביבים שלו, וקבלו הזמנה לעשות משהו יחד."
    },
    "culture": "בערים רבות באיטליה אנשים בכל הגילים יוצאים ל-la passeggiata, טיול איטי במרכז העיר בשעות הערב המוקדמות, כדי לפגוש חברים, לראות ולהיראות. וכשהאיטלקים אומרים calcio הם מתכוונים לכדורגל, התשוקה הלאומית.",
    "reading": {
-    "en": "היי פבלו!\n\nמה אתה עושה בשבת? אני בדרך כלל הולך בשבת בבוקר לחדר כושר ואחר הצהריים משחק כדורגל עם החברים. בערב אני תמיד יוצא: אנחנו הולכים לקולנוע או למסעדה.\n\nבימי ראשון אני נשאר בבית. אני קורא ספר, שומע מוזיקה ולפעמים יוצא לטייל במרכז העיר. אני אף פעם לא עובד בסוף השבוע!\n\nבשבת בערב באה גם ג'וליה. אתה בא איתנו? הסרט מתחיל בתשע.\n\nלהתראות בקרוב,\nטום",
+    "en": "היי פבלו!\n\nהיום שבת ואני לא עובד. אני משחק כדורגל עם החברים שלי: אני כל כך אוהב כדורגל! הערב, לעומת זאת, אני הולך לקולנוע עם ג'וליה. היא אוהבת סרטים איטלקיים, וגם אני.\n\nמחר, ביום ראשון, אני לא יוצא עם החברים שלי. אני קורא ספר, מקשיב למוזיקה והולך לטייל במרכז. אני בכלל לא אוהב מועדוני לילה: אני מעדיף ספרים ומוזיקה.\n\nואתה, מה אתה עושה הערב? אתה אוהב סרטים איטלקיים? אתה בא איתנו לקולנוע?\n\nנתראה בקרוב,\nטום",
     "questions": [
      {
-      "q": "מה טום עושה בדרך כלל בשבת בבוקר?",
+      "q": "באיזה יום טום כותב?",
       "options": [
-       "הוא הולך לחדר כושר",
-       "הוא משחק כדורגל",
-       "הוא נשאר בבית"
+       "יום ראשון",
+       "שבת",
+       "יום שני"
       ]
      },
      {
-      "q": "מה טום עושה בימי ראשון?",
+      "q": "מה טום משחק עם החברים שלו?",
       "options": [
-       "הוא עובד",
-       "הוא הולך לקולנוע",
-       "הוא נשאר בבית"
+       "טניס",
+       "כדורגל",
+       "כלום, הוא לא משחק"
       ]
      },
      {
-      "q": "מי עוד בא בשבת בערב?",
+      "q": "עם מי טום הולך הערב לקולנוע?",
       "options": [
-       "Ana",
-       "Giulia",
-       "האחים של טום"
+       "ג'וליה",
+       "החברים שלו מהכדורגל",
+       "פבלו"
       ]
      },
      {
-      "q": "באיזו שעה מתחיל הסרט?",
+      "q": "מה ג'וליה אוהבת?",
       "options": [
-       "בשמונה",
-       "בעשר",
-       "בתשע"
+       "טלוויזיה",
+       "כדורגל",
+       "סרטים איטלקיים"
       ]
      },
      {
-      "q": "מה טום עושה בדרך כלל בשבת אחר הצהריים?",
+      "q": "לאן טום הולך לטייל ביום ראשון?",
       "options": [
-       "הולך לחדר כושר",
-       "קורא ספר",
-       "משחק כדורגל עם חברים"
+       "לים",
+       "לחדר הכושר",
+       "במרכז"
       ]
      },
      {
-      "q": "מתי טום אף פעם לא עובד?",
+      "q": "מה עוד טום עושה ביום ראשון מלבד לקרוא?",
       "options": [
-       "בסוף השבוע",
-       "בימי שני",
-       "בימי שישי"
+       "הוא מבשל",
+       "הוא מקשיב למוזיקה",
+       "הוא משחק טניס"
       ]
      }
+    ],
+    "tf": [
+     "היום טום לא עובד.",
+     "היום יום ראשון.",
+     "טום אוהב מאוד כדורגל.",
+     "הערב טום הולך לקולנוע עם ג'וליה.",
+     "הערב טום הולך לתיאטרון.",
+     "ג'וליה אוהבת סרטים איטלקיים.",
+     "ביום ראשון טום יוצא עם החברים שלו."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "Mi piace או mi piacciono?",
+     "bins": [
+      "mi piace",
+      "mi piacciono"
+     ]
+    },
+    {
+     "ask": "אתם מסכימים. איזו תשובה?",
+     "bins": [
+      "Anche a me.",
+      "Neanche a me."
+     ]
+    },
+    {
+     "en": "שרה אוהבת מאוד ספורט. היום היא הולכת לחדר הכושר ומחר היא משחקת טניס עם אחיה. בסוף השבוע היא יוצאת עם החברים שלה: הם הולכים לקולנוע. שרה לא אוהבת סרטים משעממים."
+    },
+    {
+     "en": "אנחנו נוסעים לים."
+    },
+    {
+     "en": "אתם יוצאים הערב? (רבים)"
+    },
+    {
+     "en": "הילד הולך לחדר הכושר."
+    },
+    {
+     "en": "אתה יוצא עם מרקו? (לא רשמי)"
+    },
+    {
+     "en": "אני לא אוהב סרטים ארוכים."
+    },
+    {
+     "en": "אתה אוהב לרקוד? (רשמי)"
+    },
+    {
+     "en": "לאן אתה הולך הערב? (לא רשמי)"
+    },
+    {
+     "en": "פאולה לא אוהבת לשחות."
+    }
+   ],
+   "pratica": {
+    "setting": "הקבלה של Palestra Energia: טום רוצה להירשם לקורס.",
+    "lines": [
+     "בוקר טוב, במה אפשר לעזור?",
+     "בוקר טוב. הייתי רוצה להירשם לקורס.",
+     "בטח. מה אתה אוהב לעשות?",
+     "אני אוהב מאוד לשחות. יש קורס שחייה?",
+     "כן, הנה הקורסים: שחייה בימי שלישי וחמישי.",
+     "אני מעדיף את ימי חמישי. כמה זה עולה?",
+     "הקורס עולה ארבעים אירו לחודש. שם המשפחה ומספר הטלפון שלך, בבקשה?",
+     "Harris: H, A, R, R, I, S. המספר שלי הוא 347 555 0119.",
+     "תודה. הנה הכרטיס שלך. נתראה ביום חמישי!",
+     "בסדר, תודה. להתראות!"
+    ],
+    "phrases": [
+     [
+      "לומר שרוצים להירשם",
+      "הייתי רוצה להירשם לקורס היוגה."
+     ],
+     [
+      "לשאול אילו קורסים יש",
+      "אילו קורסים יש בחדר הכושר?"
+     ],
+     [
+      "לומר מה אוהבים לעשות",
+      "אני אוהב מאוד לשחות."
+     ],
+     [
+      "לשאול באיזה יום הקורס",
+      "באיזה יום קורס היוגה?"
+     ],
+     [
+      "לשאול מה המחיר לחודש",
+      "כמה עולה הקורס לחודש?"
+     ],
+     [
+      "לשאול מישהו באופן רשמי מה הוא אוהב",
+      "אתה אוהב יוגה?"
+     ],
+     [
+      "לומר שמעדיפים יום אחר",
+      "לא בימי שני, אני מעדיף את ימי חמישי."
+     ],
+     [
+      "לבקש את הטופס",
+      "אפשר לקבל ממך את הטופס, בבקשה?"
+     ]
+    ],
+    "tf": [
+     "טום אוהב מאוד לשחות.",
+     "טום נרשם לקורס יוגה.",
+     "קורס השחייה הוא בימי שלישי וחמישי.",
+     "קורס השחייה הוא בימי שני.",
+     "טום מעדיף את ימי חמישי.",
+     "שם המשפחה של טום הוא האריסון.",
+     "קורס השחייה עולה 40 אירו לחודש.",
+     "הפקיד נותן לטום את הכרטיס."
+    ]
+   },
+   "realia": [
+    {
+     "en": "Palestra Energia: הקורסים\nקורס | ימים | שעה | חדר\nיוגה | שני וחמישי | 18:30 | חדר 1\nהתעמלות | שלישי ושישי | 19:00 | חדר 2\nהתעמלות עדינה | רביעי | 10:00 | חדר 2\nשחייה | שלישי וחמישי | 20:00 | בריכה\nהתעמלות לילדים | שבת | 11:00 | חדר 1",
+     "tf": [
+      "קורס היוגה הוא בימי שני וחמישי.",
+      "קורס היוגה הוא בימי שלישי.",
+      "ההתעמלות היא בימי שלישי ושישי.",
+      "קורס היוגה הוא בחדר 2.",
+      "ההתעמלות העדינה היא בחדר 2.",
+      "ההתעמלות העדינה היא בימי שבת.",
+      "בימי רביעי יש קורס התעמלות.",
+      "קורס השחייה הוא בימי שני."
+     ]
+    },
+    {
+     "en": "שמי טום האריס. תאריך הלידה שלי הוא 23/09/2000 ומקום הלידה שלי הוא בוסטון. אני גר ב־via Irnerio 15, 40126 בולוניה. הנייד שלי הוא 347 555 0119 והדואר האלקטרוני שלי הוא tom.harris@example.com. אני אוהב לשחות: הייתי רוצה לעשות את קורס השחייה.",
+     "tf": [
+      "מקום הלידה של טום הוא בוסטון.",
+      "השם הפרטי של טום הוא האריס.",
+      "תאריך הלידה של טום הוא 23/09/2000.",
+      "טום גר בבוסטון.",
+      "טום גר ב־via Irnerio.",
+      "מספר הבית של טום הוא 50.",
+      "המיקוד של טום הוא 40126.",
+      "לטום אין דואר אלקטרוני."
+     ]
+    },
+    {
+     "en": "קונצרט\nקונצרט של מוזיקה איטלקית\nמנגנים מוזיקאים מאוניברסיטת בולוניה.\nשבת, 21:00\nPiazza Maggiore\nהכניסה חופשית\nאתם אוהבים מוזיקה? מחכים לכם!",
+     "tf": [
+      "הקונצרט הוא של מוזיקה איטלקית.",
+      "הקונצרט הוא של מוזיקה אמריקאית.",
+      "המוזיקאים הם מאוניברסיטת בולוניה.",
+      "המוזיקאים הם מאוניברסיטת רומא.",
+      "הקונצרט הוא בשעה 21:00.",
+      "הקונצרט הוא ביום ראשון.",
+      "הקונצרט הוא ב־Piazza Maggiore.",
+      "הקונצרט הוא בשעה 12:00."
+     ]
+    }
+   ],
    "writing": {
-    "prompt": "כתבו הודעה קצרה לחברה איטלקייה חדשה על הזמן הפנוי שלכם. ספרו מה אתם עושים בימים שונים ובאיזו תדירות, ושאלו מה היא עושה."
+    "prompt": "כתבו הודעה קצרה לחבר איטלקי חדש על שעות הפנאי שלכם. ספרו מה אתם אוהבים לעשות, לאן אתם הולכים ועם מי, ושאלו מה הוא עושה."
+   },
+   "writing2": {
+    "prompt": "מלאו את טופס ההרשמה של חדר הכושר עם הפרטים שלכם ועם הקורס שתבחרו מלוח הזמנים."
    },
    "speaking": {
     "prompt": "ספרו מה אתם עושים בסוף השבוע.",
@@ -3612,820 +6458,780 @@ ITALIANO.addLanguage({
      "ענפי ספורט או פעילויות שאתם עוסקים בהם",
      "האם אתם יוצאים ועם מי",
      "מה אתם עושים בימי ראשון",
-     "משהו שאתם אף פעם לא עושים"
+     "משהו שאינכם אוהבים"
     ]
    }
   },
   "a1-09": {
-   "subtitle": "קניות של אוכל ובגדים",
+   "subtitle": "סדר יום, שעות ותדירות",
    "goals": [
-    "לקנות אוכל בשוק ובגדים בחנות",
-    "לבקש כמויות ולשאול על מחירים",
-    "להצביע על דברים בעזרת questo ו-quello",
-    "לומר \"קצת\" או \"כמה\" בעזרת del, della, dei"
+    "לתאר את היום שלכם מהבוקר עד הערב",
+    "לומר באיזו שעה וממתי עד מתי",
+    "לומר באיזו תדירות אתם עושים דברים",
+    "לסדר פעולות לפי סדר",
+    "לקבוע פגישה בטלפון"
    ],
    "vocab": [
     [
-     "חנות",
-     "החנות נפתחת בתשע."
+     "לחזור, לשוב",
+     "אני חוזר הביתה בשש."
     ],
     [
-     "שוק",
-     "בשבתות אני הולך לשוק."
+     "להתחיל",
+     "אני מתחיל בתשע."
     ],
     [
-     "לעשות קניות (של מצרכים)",
-     "אני עושה קניות בסופרמרקט."
+     "לאכול ארוחת צהריים",
+     "אני אוכל ארוחת צהריים באחת."
     ],
     [
-     "לקנות",
-     "אני קונה את הלחם."
+     "לאכול ארוחת ערב",
+     "אנחנו אוכלים ארוחת ערב בשמונה."
     ],
     [
-     "לשלם",
-     "אני משלם!"
+     "לפתוח, להיפתח",
+     "המסעדה נפתחת בשבע."
     ],
     [
-     "כרטיס (אשראי)",
-     "אני משלם בכרטיס."
+     "להתעורר",
+     "אני מתעורר בשבע כל יום."
     ],
     [
-     "קילו",
-     "הייתי רוצה קילו תפוחים."
+     "לקום",
+     "בימי ראשון אני קם מאוחר."
     ],
     [
-     "בקבוק",
-     "בקבוק מים, בבקשה."
+     "להתרחץ / לרחוץ (את עצמך)",
+     "בבוקר אני מתרחץ ואחר כך אוכל ארוחת בוקר."
     ],
     [
-     "תפוח",
-     "התפוחים טובים."
+     "להתלבש",
+     "הילדים מתלבשים לבד."
     ],
     [
-     "עגבנייה",
-     "אני אוהב עגבניות."
+     "להתקלח",
+     "אני מתקלח בערב."
     ],
     [
-     "בגדים",
-     "אני קונה בגדים במרכז העיר."
+     "להירדם",
+     "הילדים נרדמים בשעה תשע."
     ],
     [
-     "חולצת טריקו",
-     "חולצת הטריקו הזאת יפה."
+     "לסגור",
+     "חדר הכושר נסגר בעשר."
     ],
     [
-     "מכנסיים",
-     "המכנסיים האלה גדולים."
+     "ללכת לישון",
+     "הערב אני הולך לישון מוקדם."
     ],
     [
-     "נעליים",
-     "כמה עולות הנעליים האלה?"
+     "שיעורי בית",
+     "אחר הצהריים אני עושה שיעורי בית באיטלקית."
     ],
     [
-     "ז'קט",
-     "הז'קט ההוא יקר."
+     "להתכונן / להתארגן",
+     "אני מתארגן תוך עשר דקות."
     ],
     [
-     "יקר",
-     "היין הזה יקר."
+     "להתעצבן",
+     "למה אתה מתעצבן?"
     ],
     [
-     "זול, לא יקר",
-     "השוק זול."
+     "להירגע",
+     "בערב אני נרגע עם ספר."
     ],
     [
-     "אדום",
-     "הייתי רוצה כמה תפוחים אדומים."
+     "להסתרק",
+     "אני מסרק את השיער אחרי המקלחת."
     ],
     [
-     "לבן",
-     "יש לך חולצת טריקו לבנה?"
+     "בוקר",
+     "בבוקר אני עובד."
     ],
     [
-     "שחור",
-     "הנעליים שחורות."
+     "אחר הצהריים",
+     "אחר הצהריים אני לומד."
     ],
     [
-     "ירוק",
-     "אני מעדיף את הז'קט הירוק."
+     "ערב",
+     "בערב אנחנו אוכלים ארוחת ערב בבית."
     ],
     [
-     "כחול",
-     "יש לי שתי חולצות טריקו כחולות."
+     "שעה (יחידת זמן; השעה בשעון)",
+     "מה השעה?"
+    ],
+    [
+     "מוקדם",
+     "בבוקר אני מתחיל מוקדם."
+    ],
+    [
+     "מאוחר",
+     "אני חוזר הביתה מאוחר."
+    ],
+    [
+     "יום",
+     "בשבוע יש שבעה ימים."
+    ],
+    [
+     "שבוע",
+     "ג'וליה עובדת חמישה ימים בשבוע."
+    ],
+    [
+     "לילה",
+     "שרה עובדת בלילה בבית החולים."
+    ],
+    [
+     "דקה",
+     "בשעה יש שישים דקות."
+    ],
+    [
+     "פגישה, תור",
+     "מחר יש לי פגישה בארבע."
+    ],
+    [
+     "יום (היום כולו)",
+     "היום שלי מתחיל מוקדם."
+    ],
+    [
+     "רגע",
+     "סליחה, יש לך רגע?"
+    ],
+    [
+     "אחר כך, ואז",
+     "אני אוכל ארוחת ערב ואחר כך צופה בטלוויזיה."
+    ],
+    [
+     "אחרי, מעבר ל־",
+     "אחרי העבודה אני הולך לחדר הכושר."
+    ],
+    [
+     "לפעמים",
+     "לפעמים אני אוכל ארוחת צהריים בבית הקפה עם הקולגות."
+    ],
+    [
+     "בדרך כלל",
+     "בדרך כלל אני אוכל ארוחת בוקר בבית הקפה."
+    ],
+    [
+     "קודם, לפני",
+     "קודם אני לומד, ואחר כך אני יוצא עם חברים."
+    ],
+    [
+     "במהלך",
+     "במהלך השיעור אני לא מדבר אנגלית."
+    ],
+    [
+     "תמיד",
+     "מרקו תמיד מקשיב למוזיקה."
+    ],
+    [
+     "לעיתים קרובות",
+     "שרה שוחה לעתים קרובות בערב."
+    ],
+    [
+     "אף פעם",
+     "טום אף פעם לא אוכל ארוחת ערב מוקדם."
+    ],
+    [
+     "פעם ביום",
+     "אני שותה קפה פעם ביום."
+    ],
+    [
+     "לעיתים רחוקות",
+     "אני אוכל בשר רק לעתים רחוקות."
+    ],
+    [
+     "מדי פעם",
+     "מדי פעם אני אוכל ארוחת צהריים בבית הקפה עם קולגה."
+    ],
+    [
+     "לבסוף",
+     "קודם אני מתרחץ, אחר כך אני מתלבש ולבסוף אוכל ארוחת בוקר."
+    ],
+    [
+     "כל יום",
+     "אני לומד איטלקית כל יום."
     ]
+   ],
+   "fields": [
+    "פעולות יומיומיות",
+    "חלקי היום",
+    "סדר ותדירות"
    ],
    "grammar": [
     {
-     "h": "הזה וההוא: questo, quello",
-     "body": "**Questo** (*הזה*) הוא שם תואר רגיל בעל ארבע צורות: **questo, questa, questi, queste**. שלא כמו בעברית, הוא בא לפני שם העצם: **questa giacca**, **questi pantaloni**.\n\n**Quello** (*ההוא*) קצת יותר מסובך: לפני שם עצם הסיומות שלו מחקות את תווית היידוע. אם אומרים **il negozio**, אומרים **quel negozio**; אם אומרים **lo studente**, אומרים **quello studente**, וכן הלאה, כמו בטבלה. צבעים מתאימים לשם העצם כמו שאר שמות התואר (**rosso, rossa, rossi, rosse**; **verde, verdi**) ובאים אחרי שם העצם; **blu** לא משתנה אף פעם.",
+     "h": "פעלים חוזרים: svegliarsi, alzarsi",
+     "body": "יש פעלים שמתארים משהו שעושים לעצמנו. שם הפועל שלהם מסתיים ב־**-si**: **svegliarsi** (להתעורר), **alzarsi** (לקום), **lavarsi** (להתרחץ). אחד מהם כבר מוכר לכם: **mi chiamo** (פשוטו כמשמעו *אני קורא לעצמי*).\n\nמטים את הפועל כרגיל ומציבים לפניו את כינוי הגוף המתאים **mi, ti, si, ci, vi, si**: **mi alzo**, **ti alzi**, **si alza**. גם פעלים ב־-ere וב־-ire פועלים כך: **vestirsi** נותן **mi vesto, ti vesti, si veste**.\n\nבמשפט שלילי **non** בא לפני הכינוי: **Non mi sveglio presto.** **Lei** (פנייה רשמית) מקבל את אותה צורה כמו **lui** ו־**lei**: **A che ora si alza?**\n\nהעמודה האחרונה בטבלה היא **aprire** (לפתוח): פועל סדיר ב־-ire, לא פועל חוזר, ולכן אין לו כינוי: **apro, apri, apre, apriamo, aprite, aprono**. **Il negozio apre alle nove.**",
      "table": [
       [
-       "il negozio",
-       "quel negozio",
-       "quei negozi"
+       "io",
+       "mi sveglio",
+       "mi alzo",
+       "apro"
       ],
       [
-       "lo studente",
-       "quello studente",
-       "quegli studenti"
+       "tu",
+       "ti svegli",
+       "ti alzi",
+       "apri"
       ],
       [
-       "l'albergo",
-       "quell'albergo",
-       "quegli alberghi"
+       "lui / lei / Lei",
+       "si sveglia",
+       "si alza",
+       "apre"
       ],
       [
-       "la giacca",
-       "quella giacca",
-       "quelle giacche"
+       "noi",
+       "ci svegliamo",
+       "ci alziamo",
+       "apriamo"
       ],
       [
-       "l'amica",
-       "quell'amica",
-       "quelle amiche"
+       "voi",
+       "vi svegliate",
+       "vi alzate",
+       "aprite"
+      ],
+      [
+       "loro",
+       "si svegliano",
+       "si alzano",
+       "aprono"
       ]
      ],
      "examples": [
-      "חולצת הטריקו הזאת יפה מאוד.",
-      "אני מעדיף את המכנסיים השחורים ההם.",
-      "החנות ההיא יקרה.",
-      "הנעליים האלה זולות."
+      "אמה מתעוררת בשבע.",
+      "באיזו שעה אתה קם מחר?",
+      "היום אני לא קם מוקדם.",
+      "אנחנו מתלבשים ויוצאים."
      ]
     },
     {
-     "h": "Quanto costa? Quanto costano?",
-     "body": "אתם כבר מכירים את **Quanto costa?** לגבי דבר אחד. כששואלים על יותר מדבר אחד, או על דבר שבאיטלקית הוא ברבים, כמו **i pantaloni** או **le scarpe**, גם הפועל עובר לרבים: **Quanto costano?** התשובה בנויה באותו אופן: **Costa dieci euro** / **Costano dieci euro**.",
+     "h": "באיזו שעה? חלקי היום",
+     "body": "שואלים **A che ora?** כדי לדעת מתי משהו קורה. עונים עם **alle** + השעה, כי השעות הן ברבים: **alle otto**, **alle nove e mezza**. אחת, צהריים וחצות הם ביחיד: **all'una**, **a mezzogiorno**, **a mezzanotte**.\n\nלטווח זמן אומרים **dalle ... alle ...**: **dalle nove alle sei**. למדו את **dal lunedì al venerdì** כביטוי מוכן, באותו אופן. לשעה בקירוב מוסיפים **verso** לפני: **verso le sette**, **verso l'una**.\n\nלמשהו שעושים באופן קבוע בחלק מסוים של היום משתמשים ב־**la mattina**, **il pomeriggio** או **la sera** בלי מילת יחס: **La mattina lavoro.** את אמירת השעה עצמה מתרגלים ב־Le basi.",
      "table": [
       [
-       "Quanto costa ...?",
-       "דבר אחד",
-       "Quanto costa questa giacca?"
+       "A che ora?",
+       "באיזו שעה?",
+       "A che ora cominci?"
       ],
       [
-       "Quanto costano ...?",
-       "יותר מדבר אחד",
-       "Quanto costano queste scarpe?"
+       "alle + hour",
+       "ב־",
+       "Comincio alle nove."
+      ],
+      [
+       "all'una, a mezzogiorno, a mezzanotte",
+       "באחת, בצהריים, בחצות",
+       "Pranzo all'una."
+      ],
+      [
+       "dalle ... alle ...",
+       "מ־... עד ...",
+       "Lavoro dalle nove alle sei."
+      ],
+      [
+       "dal lunedì al venerdì",
+       "מיום שני עד יום שישי",
+       "Lo studio è aperto dal lunedì al venerdì."
+      ],
+      [
+       "verso le ...",
+       "בסביבות",
+       "Torno verso le sette."
+      ],
+      [
+       "la mattina, il pomeriggio, la sera",
+       "בבוקר, אחר הצהריים, בערב",
+       "La sera guardo la TV."
       ]
      ],
      "examples": [
-      "כמה עולה חולצת הטריקו ההיא?",
-      "כמה עולות העגבניות?",
-      "הן עולות שלושה אירו לקילו."
+      "באיזו שעה מתחיל השיעור? בשתיים וחצי.",
+      "ג'וליה עובדת מתשע עד שש.",
+      "בערב אני יוצא בסביבות שמונה."
      ]
     },
     {
-     "h": "קצת, כמה: del, della, dei ... וגם un po' di",
-     "body": "כדי לומר *קצת*, *כמה* או כמות לא מוגדרת, האיטלקית מחברת את **di** עם תווית היידוע: **di + il = del**, **di + la = della**, וכן הלאה. כך **Compro del pane** פירושו *אני קונה קצת לחם*. עם דברים שאי אפשר לספור אפשר להשתמש גם ב-**un po' di** (*מעט, קצת*): **un po' di formaggio**.\n\nאחרי כמות מדויקת משתמשים ב-**di** לבדו, בלי תווית: **un chilo di mele**, **una bottiglia di vino**, **un bicchiere d'acqua**.",
+     "h": "באיזו תדירות, ובאיזה סדר",
+     "body": "**Sempre**, **spesso** ו־**mai** באים בדרך כלל מיד אחרי הפועל: **Vado spesso in palestra.** בשביל *אף פעם* האיטלקית שמה **non ... mai** משני צדי הפועל: **Non ceno mai tardi.** ביטויים ארוכים יותר כמו **di solito**, **qualche volta**, **ogni tanto**, **raramente**, **ogni giorno**, **tutti i giorni** ו־**una volta alla settimana** פותחים או סוגרים בדרך כלל את המשפט.\n\nאחרי **Ogni** בא שם עצם ביחיד, והמילה אינה משתנה: **ogni giorno**, **ogni settimana**. אחרי **Tutti i** ו־**tutte le** בא רבים: **tutti i giorni**, **tutte le sere**. כדי לומר כמה פעמים משתמשים ב־**volta / volte**: **una volta alla settimana**, **due volte al mese**.\n\n**Prima**, **poi** ו־**dopo** מסדרים פעולות לפי סדר: **Prima studio, poi esco.** כדי לומר לפני או אחרי משהו משתמשים ב־**prima di** + שם עצם (**prima di cena**) וב־**dopo** + שם עצם או תווית + שם עצם (**dopo cena**, **dopo il lavoro**).",
      "table": [
       [
-       "di + il",
-       "del",
-       "del pane"
+       "sempre",
+       "תמיד",
+       "Faccio sempre colazione a casa."
       ],
       [
-       "di + lo",
-       "dello",
-       "dello zucchero"
+       "di solito",
+       "בדרך כלל",
+       "Di solito pranzo all'una."
       ],
       [
-       "di + l'",
-       "dell'",
-       "dell'acqua"
+       "spesso",
+       "לעתים קרובות",
+       "Vado spesso in palestra."
       ],
       [
-       "di + la",
-       "della",
-       "della pasta"
+       "qualche volta, ogni tanto",
+       "לפעמים, מדי פעם",
+       "Qualche volta ceno tardi."
       ],
       [
-       "di + i",
-       "dei",
-       "dei pomodori"
+       "raramente",
+       "לעתים רחוקות",
+       "Vado raramente al cinema."
       ],
       [
-       "di + gli",
-       "degli",
-       "degli amici"
+       "non ... mai",
+       "אף פעם",
+       "Non mi alzo mai presto."
       ],
       [
-       "di + le",
-       "delle",
-       "delle mele"
+       "ogni giorno, tutti i giorni",
+       "כל יום",
+       "Lavoro tutti i giorni."
+      ],
+      [
+       "una volta alla settimana",
+       "פעם בשבוע",
+       "Gioco a calcio una volta alla settimana."
+      ],
+      [
+       "prima, poi, dopo",
+       "קודם, אחר כך, לאחר מכן",
+       "Prima ceno, poi leggo. Dopo cena esco."
       ]
      ],
      "examples": [
-      "הייתי רוצה קצת גבינה וכמה תפוחים.",
-      "נקנה מים?",
-      "אני לוקח קצת סלט.",
-      "קילו עגבניות, בבקשה."
+      "ג'וליה בדרך כלל הולכת לחדר הכושר אחרי העבודה.",
+      "אמה אף פעם לא רואה טלוויזיה בבוקר.",
+      "קודם אני מתקלח, אחר כך אני אוכל ארוחת בוקר. אחרי ארוחת הבוקר אני הולך לעבודה."
      ]
     }
    ],
    "phrases": [
-    "כמה עולה חולצת הטריקו הזאת?",
-    "כמה עולות הנעליים השחורות ההן?",
-    "הייתי רוצה קילו תפוחים, בבקשה.",
-    "אני קונה קצת לחם וקצת גבינה.",
-    "הז'קט הזה יקר מאוד.",
-    "אני מעדיף את המכנסיים הכחולים ההם.",
-    "הייתי רוצה קצת גבינה.",
-    "אני עושה קניות בשבת בבוקר.",
-    "יש לכם חולצות טריקו לבנות?",
-    "בסדר, אני משלם בכרטיס.",
-    "כמה עולים התפוחים הירוקים האלה?",
-    "בימי שבת אני עושה קניות לבית עם אמא שלי.",
-    "הז'קט הירוק ההוא זול מאוד.",
-    "הייתי רוצה בקבוק מים וקצת לחם.",
-    "העגבניות האדומות האלה טובות מאוד.",
-    "אני אוהב את חולצות הטי הכחולות ההן."
+    "באיזו שעה אתה מתעורר בבוקר?",
+    "אני קם מוקדם כל יום.",
+    "אני אוכל ארוחת בוקר בשבע וחצי.",
+    "במשרד אני מתחיל בתשע.",
+    "אני עובד מתשע עד חמש.",
+    "אני אוכל ארוחת צהריים בסביבות אחת.",
+    "אני חוזר הביתה מאוחר בערב.",
+    "קודם אני אוכל ארוחת ערב, אחר כך אני רואה סרט.",
+    "אחרי ארוחת הערב אני נרגע קצת.",
+    "בדרך כלל אני הולך לישון בחצות.",
+    "אתה הולך לעיתים קרובות לחדר כושר?",
+    "אני יוצא עם חברים פעם בשבוע.",
+    "אני אף פעם לא כועס.",
+    "מה אתה עושה אחר הצהריים?",
+    "היום אני יוצא מוקדם מהמשרד.",
+    "מחר אני קם מאוחר.",
+    "במהלך השבוע אני לומד הרבה.",
+    "אני תמיד אוכל בבית.",
+    "מדי פעם אני עושה שיעורי בית בבית הקפה.",
+    "יש לי פגישה בעשר.",
+    "אני מצחצח שיניים אחרי ארוחת הבוקר.",
+    "בערב אני הולך לישון באחת עשרה."
    ],
    "dialogue": {
-    "setting": "אמה קונה פירות וירקות בדוכן בשוק בבולוניה.",
+    "setting": "ג'וליה וטום נפגשים בערב בבית הקפה של בית הספר ומשווים את הימים שלהם.",
     "lines": [
-     "בוקר טוב, גברתי! מה בשבילך?",
-     "בוקר טוב. הייתי רוצה כמה תפוחים. כמה הם עולים?",
-     "התפוחים האדומים האלה עולים שני אירו לקילו.",
-     "והירוקים ההם?",
-     "ההם עולים שני אירו וחמישים. הם טובים מאוד.",
-     "טוב, אני לוקחת קילו תפוחים אדומים.",
-     "בבקשה. עוד משהו?",
-     "כן, הייתי רוצה גם כמה עגבניות וקצת חסה.",
-     "חצי קילו עגבניות, בסדר?",
-     "כן, בסדר. כמה זה יוצא?",
-     "זה יוצא חמישה אירו ושמונים.",
-     "בבקשה. תודה ויום טוב!"
+     "היי ג'וליה! גם את בבית הספר הערב?",
+     "כן, יש לי שיעור אנגלית. ואתה?",
+     "אני עושה שיעורי בית באיטלקית.",
+     "טום, באיזו שעה אתה קם בבוקר?",
+     "אני קם בשש ואוכל ארוחת בוקר בשש וחצי.",
+     "מוקדם מאוד! אני קמה בשבע וחצי.",
+     "ואת עובדת במשרד מתשע עד שש?",
+     "כן, ואני חוזרת הביתה בשש וחצי.",
+     "ואחרי העבודה את הולכת לחדר כושר?",
+     "כן, לעיתים קרובות. אבל היום לא, היום אני לומדת אנגלית.",
+     "אני יוצא הערב עם חברים. אנחנו אוכלים ארוחת ערב בתשע.",
+     "בתשע? אני בדרך כלל אוכלת ארוחת ערב בשמונה!"
     ],
     "questions": [
      {
-      "q": "כמה עולים התפוחים האדומים?",
+      "q": "איפה טום וג'וליה הערב?",
       "options": [
-       "2,50 אירו לקילו",
-       "2 אירו לקילו",
-       "5,80 אירו לקילו"
+       "בחדר כושר",
+       "במשרד",
+       "בבית הספר"
       ]
      },
      {
-      "q": "אילו תפוחים אמה קונה?",
+      "q": "מה יש לג'וליה הערב?",
       "options": [
-       "את האדומים",
-       "את הירוקים",
-       "את שני הסוגים"
+       "פגישה",
+       "שיעור אנגלית",
+       "שיעור איטלקית"
       ]
      },
      {
-      "q": "מה עוד היא קונה?",
+      "q": "מה טום עושה בבית הספר?",
       "options": [
-       "לחם וגבינה",
-       "רק עגבניות",
-       "עגבניות וחסה"
+       "שיעורי הבית שלו באיטלקית",
+       "עובד",
+       "לומד אנגלית"
       ]
      },
      {
-      "q": "כמה עולים התפוחים הירוקים?",
+      "q": "באיזו שעה טום קם?",
       "options": [
-       "חמישה יורו ושמונים",
-       "שני יורו",
-       "שני יורו וחמישים"
+       "בשש",
+       "בשבע וחצי",
+       "בשש וחצי"
       ]
      },
      {
-      "q": "מה המוכר אומר על התפוחים הירוקים?",
+      "q": "באיזו שעה ג'וליה קמה?",
       "options": [
-       "הם טובים מאוד",
-       "הם עדיין לא מוכנים",
-       "הם זולים"
+       "בשבע",
+       "בשש",
+       "בשבע וחצי"
       ]
      },
      {
-      "q": "כמה עגבניות המוכר מציע?",
+      "q": "מתי טום אוכל ארוחת בוקר?",
       "options": [
-       "חצי קילו",
-       "קילו אחד",
-       "שני קילו"
+       "בשש",
+       "בשבע",
+       "בשש וחצי"
       ]
      }
     ]
    },
    "drills": [
-    "חולצת הטריקו הזאת יפה.",
-    "המכנסיים האלה יקרים.",
-    "החנות ההיא יקרה.",
-    "הנעליים ההן יפות.",
-    "כמה עולה הז'קט הזה?",
-    "כמה עולות הנעליים?",
-    "הייתי רוצה קצת לחם.",
-    "אני קונה כמה תפוחים.",
-    "הייתי רוצה קצת מים.",
-    "אני לוקח כמה עגבניות.",
-    "הייתי רוצה קילו תפוחים.",
-    "הנעליים שחורות.",
-    "הנעליים האלה יקרות.",
-    "הז'קט ההוא יפה.",
-    "המכנסיים ההם זולים.",
-    "הסטודנטים ההם אמריקאים.",
-    "המלון ההוא יקר.",
-    "כמה עולים המכנסיים האלה?",
-    "הייתי רוצה קצת סוכר.",
-    "הייתי רוצה מעט לחם.",
-    "הז'קט אדום.",
-    "יש לי שתי חולצות טריקו ירוקות.",
-    "הנעליים? הן עולות ארבעים יורו.",
-    "בקבוק המים הזה עולה יורו אחד.",
-    "כמה עולה קילו תפוחים?",
-    "כמה עולים הבגדים בשוק?",
-    "היום העגבניות עולות ארבעה יורו לקילו.",
-    "הלחם עולה שלושה יורו לקילו.",
-    "גברתי, כמה עולה הגבינה הזאת?",
-    "התפוחים הירוקים עולים שני יורו וחמישים.",
-    "קרואסון עולה יורו ועשרים.",
-    "בשוק אני קונה קצת ירקות.",
-    "אני קונה שני קילו עגבניות.",
-    "היום אני אוכל קצת סלט.",
-    "יש לנו קצת חלב?",
-    "הערב באים כמה חברים לארוחת ערב."
+    "בדרך כלל אני מתעורר בשש וחצי.",
+    "אתה תמיד מתעורר מוקדם? (לא רשמי)",
+    "גברת נרי, באיזו שעה את מתעוררת בבוקר? (רשמי)",
+    "אמא שלי מתעוררת בחמש וחצי.",
+    "אנחנו מתעוררים מאוחר כשאנחנו לא עובדים.",
+    "חבר'ה, באיזו שעה אתם מתעוררים בדרך כלל? (רבים)",
+    "פאולה ולואיג'י מתעוררים בשש.",
+    "היום אני קם בשמונה, אין לי שיעור.",
+    "מרקו, למה אתה קם בחמש? היום יום ראשון! (לא רשמי)",
+    "המורה, באיזו שעה אתה קם בדרך כלל? (רשמי)",
+    "כשהוא לא עובד, אבא שלי קם מאוחר.",
+    "אחותי ואני קמים בשבע.",
+    "גם מחר אתם קמים מוקדם? (רבים)",
+    "הילדים קמים בשבע ואוכלים ארוחת בוקר.",
+    "דוקטור, אתה מתעורר מוקדם בבוקר? (רשמי)",
+    "גברת ווקר, את קמה מוקדם בבוקר? (רשמי)",
+    "באיזו שעה מתחיל שיעור האנגלית?",
+    "היום מרקו אוכל ארוחת צהריים באחת עם שרה.",
+    "בית הקפה נפתח בשבע.",
+    "בדרך כלל אנחנו אוכלים ארוחת ערב בשמונה.",
+    "שרה חוזרת הביתה בחצות.",
+    "ג'וליה וטום אוכלים ארוחת צהריים בשתים עשרה בצהריים.",
+    "השיעור מתחיל באחת וחצי.",
+    "אני עובד משמונה עד שתיים.",
+    "החנות פתוחה מתשע עד שבע.",
+    "בית הספר פתוח מיום שני עד יום שישי.",
+    "לאמה יש שיעור מיום שני עד יום חמישי.",
+    "ג'וליה עובדת מיום שני עד יום שישי.",
+    "אנחנו חוזרים בסביבות אחת.",
+    "בבוקר אני אוכל ארוחת בוקר בבית הקפה.",
+    "בערב פרנקו עובד בגלידריה.",
+    "אחר הצהריים אנה לומדת איטלקית.",
+    "ג'וליה אף פעם לא אוכלת ארוחת צהריים בבית הקפה.",
+    "טום אף פעם לא שותה חלב.",
+    "שרה ואני אף פעם לא כועסים.",
+    "בימי ראשון אני אף פעם לא מתעורר מוקדם.",
+    "מרקו הולך לעיתים קרובות לחדר הכושר: ארבע פעמים בשבוע.",
+    "אמה תמיד שותה קפה אחרי ארוחת הצהריים.",
+    "בדרך כלל אני אוכל ארוחת צהריים באחת, אבל היום אני אוכל בשתיים.",
+    "מדי פעם טום אוכל ארוחת ערב במסעדה.",
+    "לפעמים אני עובד גם בימי ראשון.",
+    "שרה הולכת לעיתים רחוקות לתיאטרון: פעם בשנה.",
+    "אני לומד איטלקית כל יום.",
+    "פבלו ואנה מדברים איטלקית כל יום.",
+    "קודם אני מתקלח, אחר כך אני מתלבש.",
+    "טום אוכל ארוחת בוקר כל יום.",
+    "ג'וליה הולכת לחדר הכושר כל שבוע.",
+    "אלנה הולכת לחדר הכושר בכל בוקר.",
+    "מרקו מקשיב למוזיקה בכל ערב.",
+    "פבלו ואנה לומדים כל יום.",
+    "טום לומד איטלקית בכל אחר צהריים.",
+    "שרה שוחה אחרי העבודה.",
+    "אני עושה שיעורי בית לפני ארוחת הערב.",
+    "מרקו קורא ספר אחרי ארוחת הערב.",
+    "פבלו מתקלח לפני ארוחת הבוקר.",
+    "אנה קוראת אחרי השיעור.",
+    "מרקו חוזר למילאנו פעם בחודש.",
+    "לאורה שוחה פעמיים בשבוע.",
+    "ג'וליה הולכת לחדר הכושר שלוש פעמים בשבוע.",
+    "אמה ודניאל אוכלים במסעדה פעמיים בחודש.",
+    "אני מתקלח פעם ביום.",
+    "אני אף פעם לא הולך לדיסקוטק.",
+    "פבלו תמיד מבשל: כל יום.",
+    "מרקו מקשיב למוזיקה כל יום, אבל הולך לעיתים רחוקות לקונצרטים.",
+    "שרה עובדת הרבה ולעיתים קרובות חוזרת הביתה מאוחר: שלוש או ארבע פעמים בשבוע.",
+    "בכיתה אמה תמיד מדברת איטלקית: כל יום, עם כולם.",
+    "ג'וליה הולכת לעיתים רחוקות לנאפולי: פעם או פעמיים בשנה.",
+    "אמה ודניאל הולכים לטייל לפני ארוחת הערב.",
+    "הערב קרלה אוכלת פיצה אחרי הקולנוע.",
+    "סילביה משחקת טניס פעמיים בחודש.",
+    "לאורה הולכת לים פעם בחודש.",
+    "ג'וליה מתלבשת אחרי המקלחת.",
+    "במהלך השיעור טום לא מדבר אנגלית.",
+    "קודם אני קם, אחר כך אני אוכל ארוחת בוקר.",
+    "אחרי ארוחת הערב אני רואה טלוויזיה.",
+    "אחרי חדר הכושר ג'וליה מתרחצת וחוזרת הביתה.",
+    "פאולה מבשלת במסעדה בכל ערב.",
+    "קודם פבלו עושה שיעורי בית, אחר כך הוא יוצא עם טום.",
+    "פבלו אוכל ארוחת צהריים באחת, אחר כך הוא ישן קצת.",
+    "טום וג'וליה מדברים הרבה במהלך ארוחת הצהריים.",
+    "סילביה עובדת גם בסוף השבוע.",
+    "פרנקו ואני פותחים את הגלידריה בעשר.",
+    "קרלה, באיזו שעה את פותחת את הקליניקה בבוקר? (לא רשמי)",
+    "בימי ראשון החנויות נפתחות מאוחר."
    ],
    "roleplay": {
-    "scenario": "אתם בשוק פתוח באיטליה. קנו פירות וירקות: שאלו על המחירים, אמרו כמה אתם רוצים ושלמו."
+    "scenario": "עמית חדש לעבודה רוצה לשמוע על היום הטיפוסי שלכם. ספרו איפה אתם גרים ועובדים או לומדים, ובאילו שעות אתם מתחילים, אוכלים ארוחת צהריים וחוזרים הביתה; אחר כך שאלו אותו על היום שלו."
    },
-   "culture": "בדלפק המעדנייה האיטלקים מזמינים ב-etti: un etto הוא 100 גרם, ולכן due etti di prosciutto הם 200 גרם פרושוטו. Fare la spesa פירושו קניות של מצרכי מזון בלבד; קניית בגדים היא fare shopping. בדוכני השוק תנו למוכר לבחור את הפירות, ואל תיגעו בהם בעצמכם.",
+   "culture": "לוחות הזמנים של הרכבות, שעות הפתיחה של החנויות ולוח שידורי הטלוויזיה משתמשים בשעון של 24 שעות (le diciotto e trenta = 18:30), אבל בשיחה אומרים le sei e mezza. ארוחת הצהריים היא בדרך כלל בסביבות 13:00, וארוחת הערב כמעט אף פעם לא לפני 20:00.",
    "reading": {
-    "en": "היי שרה!\n\nהיום אני עושה קניות בשוק שבכיכר. הוא זול מאוד! התפוחים האדומים עולים שני אירו לקילו והעגבניות שלושה אירו. אני קונה גם קצת לחם, קצת גבינה ובקבוק יין.\n\nבשוק יש גם בגדים. חולצת הטריקו הלבנה הזאת עולה עשרה אירו, והמכנסיים השחורים ההם עולים עשרים אירו. אני מאוד אוהבת אותם! הנעליים הירוקות ההן יפות, אבל הן יקרות: תשעים אירו!\n\nגם את באה?\nאמה",
+    "en": "היי! קוראים לי Tom ואני גר בבולוניה.\n\nבבוקר אני אוכל ארוחת בוקר מוקדם, בשש וחצי. אחר כך אני עובד בבית קפה. אני מתחיל בשבע.\n\nבאחת אני אוכל ארוחת צהריים עם Giulia. Giulia עובדת במשרד ומתחילה בתשע. אני חוזר הביתה בשתיים ואחר הצהריים אני לומד איטלקית.\n\nבערב אני אוכל ארוחת ערב מאוחר, בתשע, עם החברים שלי. אחר כך אנחנו צופים בטלוויזיה או מדברים. מחר אני לא עובד!",
     "questions": [
      {
-      "q": "כמה עולים התפוחים האדומים?",
+      "q": "איפה Tom גר?",
       "options": [
-       "שלושה אירו לקילו",
-       "שני אירו לקילו",
-       "עשרה אירו לקילו"
+       "ברומא",
+       "בלונדון",
+       "בבולוניה"
       ]
      },
      {
-      "q": "מה עוד אמה קונה לאכול ולשתות?",
+      "q": "באיזו שעה Tom אוכל ארוחת בוקר?",
       "options": [
-       "לחם, גבינה ויין",
-       "פסטה ומים",
-       "רק עגבניות"
+       "בשבע",
+       "בשש",
+       "בשש וחצי"
       ]
      },
      {
-      "q": "כמה עולה חולצת הטריקו הלבנה?",
+      "q": "איפה טום עובד?",
       "options": [
-       "עשרים אירו",
-       "תשעים אירו",
-       "עשרה אירו"
+       "בבית ספר",
+       "בבית קפה",
+       "במשרד"
       ]
      },
      {
-      "q": "מה אמה חושבת על הנעליים הירוקות?",
+      "q": "באיזו שעה טום מתחיל לעבוד?",
       "options": [
-       "הן זולות",
-       "הן יפות אבל יקרות",
-       "הן לא מוצאות חן בעיניה"
+       "בתשע",
+       "בשבע",
+       "בשש וחצי"
       ]
      },
      {
-      "q": "כמה עולות העגבניות?",
+      "q": "עם מי טום אוכל ארוחת צהריים?",
       "options": [
-       "שני יורו",
-       "עשרים יורו",
-       "שלושה יורו"
+       "עם החברים שלו",
+       "עם המשפחה שלו",
+       "עם ג'וליה"
       ]
      },
      {
-      "q": "כמה עולים המכנסיים השחורים?",
+      "q": "איפה ג'וליה עובדת?",
       "options": [
-       "תשעים יורו",
-       "עשרים יורו",
-       "עשרה יורו"
+       "בבית קפה",
+       "במשרד",
+       "בחנות"
       ]
      }
+    ],
+    "tf": [
+     "טום גר בבולוניה.",
+     "טום אוכל ארוחת בוקר בשבע.",
+     "Tom עובד בבית קפה.",
+     "טום מתחיל לעבוד בבית הקפה בתשע.",
+     "טום אוכל ארוחת צהריים עם ג'וליה.",
+     "ג'וליה עובדת בבית קפה.",
+     "Giulia מתחילה בתשע.",
+     "טום חוזר הביתה בשלוש."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מתי אתם עושים את זה בדרך כלל: בבוקר או בערב?",
+     "bins": [
+      "la mattina",
+      "la sera"
+     ]
+    },
+    {
+     "ask": "האם הפועל חוזר?",
+     "bins": [
+      "פועל חוזר",
+      "לא חוזר"
+     ]
+    },
+    {
+     "en": "קיארה מתעוררת בשבע. קודם היא מתקלחת, ואז אוכלת ארוחת בוקר. היא עובדת בבית החולים מתשע עד חמש ואוכלת ארוחת צהריים בשתים עשרה בצהריים. בערב היא חוזרת הביתה בסביבות שש."
+    },
+    {
+     "en": "באיזו שעה אתה קם? (רשמי)"
+    },
+    {
+     "en": "באיזו שעה אתה מתעורר בבוקר? (לא רשמי)"
+    },
+    {
+     "en": "האם אתה נרגע בערב? (רשמי)"
+    },
+    {
+     "en": "אנחנו קמים בשבע."
+    },
+    {
+     "en": "האם אתם מתלבשים תוך חמש דקות? (רבים)"
+    },
+    {
+     "en": "אני לא מתעורר מוקדם בימי ראשון."
+    }
+   ],
+   "pratica": {
+    "setting": "אמה מטלפנת למרפאת השיניים כדי לקבוע תור.",
+    "lines": [
+     "מרפאת נרי, בוקר טוב.",
+     "בוקר טוב. הייתי רוצה לקבוע תור, בבקשה.",
+     "בטח. ביום שלישי בשלוש?",
+     "יום שלישי בשלוש לא מתאים לי, יש לי שיעור. יש לכם משהו מאוחר יותר?",
+     "מתאים ביום חמישי בארבע וחצי?",
+     "כן, יום חמישי בארבע וחצי מתאים.",
+     "אפשר לקבל את שמך ומספר טלפון?",
+     "אמה ווקר. הנייד שלי הוא 333 555 0147.",
+     "תודה, גברת ווקר. נתראה ביום חמישי בארבע וחצי.",
+     "כן, יום חמישי בארבע וחצי. להתראות!"
+    ],
+    "phrases": [
+     [
+      "לבקש תור",
+      "הייתי רוצה לקבוע תור אצל רופא השיניים."
+     ],
+     [
+      "לשאול מתי יש זמן פנוי",
+      "מתי רופא השיניים פנוי?"
+     ],
+     [
+      "לומר יום ושעה",
+      "האם יום חמישי בעשר מתאים לך?"
+     ],
+     [
+      "לומר ששעה לא מתאימה",
+      "אני מצטער, יום שלישי לא מתאים לי."
+     ],
+     [
+      "לבקש מועד מאוחר יותר",
+      "יש משהו מאוחר יותר?"
+     ],
+     [
+      "לאשר יום ושעה",
+      "בסדר, יום רביעי בחמש."
+     ],
+     [
+      "למסור שם ומספר",
+      "מדברת אמה ווקר. אתן לך את מספר הנייד שלי."
+     ],
+     [
+      "להודות בטלפון",
+      "מצוין, תודה. להתראות!"
+     ]
+    ],
+    "tf": [
+     "לאמה יש תור ביום חמישי.",
+     "ביום שלישי בשלוש יש לאמה שיעור.",
+     "המרפאה נקראת Studio Neri.",
+     "אמה נותנת למזכירה את מספר הנייד שלה.",
+     "הנייד של אמה הוא 333 555 0158.",
+     "יום שלישי בשלוש מתאים לאמה."
+    ]
+   },
+   "realia": [
+    {
+     "en": "מרפאת שיניים\nד\"ר נרי - רופא שיניים\nמיום שני עד יום שישי\nבוקר: 9:00 - 13:00\nאחר הצהריים: 15:00 - 19:00\nשבת וראשון: סגור\nטל' 051 555 0158",
+     "tf": [
+      "שם רופא השיניים הוא נרי.",
+      "המרפאה פתוחה בשבת.",
+      "בימי ראשון המרפאה סגורה.",
+      "בבוקר המרפאה נסגרת ב־12:00.",
+      "המרפאה פתוחה מיום שני עד יום שישי.",
+      "אחר הצהריים המרפאה נפתחת ב־14:00.",
+      "בבוקר המרפאה נפתחת ב־9:00.",
+      "מספר הטלפון של המרפאה הוא 051 555 0147."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "מרפאת השיניים של ד\"ר נרי, via Dante 10. המרפאה פתוחה מיום שני עד יום שישי, מתשע עד אחת ומשלוש עד שבע. בשבת ובראשון היא סגורה. לקביעת תור: טלפון 051 555 0158, בבוקר, מתשע עד אחת. תודה.",
+     "tf": [
+      "המרפאה נמצאת ב־via Dante.",
+      "המרפאה פתוחה בימי שני.",
+      "בבוקר המרפאה נפתחת בתשע.",
+      "בימי ראשון המרפאה פתוחה.",
+      "בימי שבת המרפאה פתוחה בבוקר.",
+      "בבוקר המרפאה נסגרת בשתים עשרה בצהריים.",
+      "אחר הצהריים המרפאה נסגרת בשמונה.",
+      "המרפאה פתוחה שישה ימים בשבוע."
+     ],
+     "questions": [
+      {
+       "q": "באילו ימים המרפאה פתוחה?",
+       "options": [
+        "כל יום",
+        "מיום שני עד יום שישי",
+        "מיום שני עד שבת"
+       ]
+      },
+      {
+       "q": "מתי המרפאה פתוחה אחר הצהריים?",
+       "options": [
+        "מארבע עד שמונה",
+        "משלוש עד שבע",
+        "משתיים עד שש"
+       ]
+      },
+      {
+       "q": "מתי המרפאה סגורה?",
+       "options": [
+        "בשבת ובראשון",
+        "רק ביום ראשון",
+        "ביום שני"
+       ]
+      }
+     ]
+    }
+   ],
    "writing": {
-    "prompt": "השותף שלכם לדירה הולך לסופרמרקט. כתבו לו פתק קצר: ציינו מה הייתם רוצים, כולל כמויות, ושאלו על המחיר של דבר אחד."
+    "prompt": "כתבו אימייל קצר לחבר איטלקי ותארו בו את היום הטיפוסי שלכם. כתבו איפה אתם גרים, מה אתם עושים ובאילו שעות."
+   },
+   "writing2": {
+    "prompt": "כתבו הודעה למרפאת השיניים כדי לשנות את מועד התור שלכם: אמרו איזה תור יש לכם, מדוע אינכם יכולים להגיע, ובקשו יום ושעה חדשים (15-30 מילים)."
    },
    "speaking": {
-    "prompt": "ספרו על הרגלי הקניות שלכם.",
+    "prompt": "תארו את היום הטיפוסי שלכם.",
     "points": [
-     "מתי ואיפה אתם קונים אוכל",
-     "מה אתם קונים בדרך כלל",
-     "איפה אתם קונים בגדים",
-     "בגדים וצבעים שאתם אוהבים"
+     "מתי אתם אוכלים ארוחת בוקר ומתחילים לעבוד או ללמוד",
+     "מתי אתם אוכלים ארוחת צהריים",
+     "מתי אתם חוזרים הביתה",
+     "מה אתם עושים בערב"
     ]
    }
   },
   "a1-10": {
-   "subtitle": "הבית, החדרים והרהיטים",
+   "subtitle": "הזמנות, תוכניות וברכות",
    "goals": [
-    "לתאר את הבית שלכם ואת החדרים שבו",
-    "לומר איפה דברים נמצאים",
-    "לצרף מילות יחס לתווית היידוע (nel, sul, al, dal, del)"
-   ],
-   "vocab": [
-    [
-     "דירה",
-     "אני גר בדירה במרכז העיר."
-    ],
-    [
-     "חדר",
-     "בבית שלי יש חמישה חדרים."
-    ],
-    [
-     "מטבח",
-     "אנחנו אוכלים במטבח."
-    ],
-    [
-     "חדר אמבטיה, שירותים",
-     "סליחה, איפה השירותים?"
-    ],
-    [
-     "חדר שינה",
-     "חדר השינה גדול."
-    ],
-    [
-     "סלון",
-     "הספה בסלון."
-    ],
-    [
-     "גינה",
-     "הכלב בגינה."
-    ],
-    [
-     "מרפסת",
-     "אני אוכל ארוחת בוקר במרפסת."
-    ],
-    [
-     "דלת",
-     "הנעליים קרוב לדלת."
-    ],
-    [
-     "חלון",
-     "אני פותח את החלון."
-    ],
-    [
-     "מיטה",
-     "החתול ישן על המיטה."
-    ],
-    [
-     "ספה",
-     "אני קורא ספר על הספה."
-    ],
-    [
-     "כיסא",
-     "במטבח יש ארבעה כיסאות."
-    ],
-    [
-     "ארון בגדים",
-     "הבגדים בארון."
-    ],
-    [
-     "מקרר",
-     "החלב במקרר."
-    ],
-    [
-     "לראות",
-     "מהחלון אני רואה את הכיכר."
-    ],
-    [
-     "מעל, על גבי",
-     "הספר מונח על השולחן."
-    ],
-    [
-     "מתחת ל־",
-     "החתול מתחת למיטה."
-    ],
-    [
-     "ליד, לצד",
-     "חדר האמבטיה ליד המטבח."
-    ],
-    [
-     "מול, לפני",
-     "הספה מול החלון."
-    ],
-    [
-     "מאחורי",
-     "הגינה מאחורי הבית."
-    ],
-    [
-     "בין",
-     "חדר האמבטיה בין המטבח לחדר השינה."
-    ]
-   ],
-   "grammar": [
-    {
-     "h": "מילת יחס + תווית יידוע: al, dal, del, nel, sul",
-     "body": "כשמילות היחס **a** (*ל־, ב־*), **da** (*מ־*), **di** (*של*), **in** (*ב־, בתוך*) ו-**su** (*על*) באות לפני תווית יידוע, השתיים מתמזגות למילה אחת – בדומה לעברית, שבה אומרים \"בבית\" ולא \"בהבית\". כבר פגשתם את זה עם **di** ביחידה 9 (**del pane**) ובביטויי השעה **alle otto** ו-**all'una**. שימו לב ש-**in** הופך ל-**ne-** ו-**di** הופך ל-**de-**.\n\nהסיומת היא תמיד התווית שהייתם משתמשים בה בכל מקרה: מ-**il tavolo** מקבלים **sul tavolo**, מ-**l'armadio** מקבלים **nell'armadio**, ומ-**la finestra** מקבלים **dalla finestra**. מילות היחס **con**, **per** ו-**tra** נשארות נפרדות: **con il cane**.",
-     "table": [
-      [
-       "a",
-       "al, allo, all', alla",
-       "ai, agli, alle"
-      ],
-      [
-       "da",
-       "dal, dallo, dall', dalla",
-       "dai, dagli, dalle"
-      ],
-      [
-       "di",
-       "del, dello, dell', della",
-       "dei, degli, delle"
-      ],
-      [
-       "in",
-       "nel, nello, nell', nella",
-       "nei, negli, nelle"
-      ],
-      [
-       "su",
-       "sul, sullo, sull', sulla",
-       "sui, sugli, sulle"
-      ]
-     ],
-     "examples": [
-      "החתול ישן על הספה.",
-      "הבגדים בארון.",
-      "אני חוזר מהמשרד בשש.",
-      "חדר השינה של הילדים שלי גדול."
-     ]
-    },
-    {
-     "h": "איך אומרים איפה דברים נמצאים",
-     "body": "אחרי חלק ממילות המקום בא שם העצם ישירות: **sopra il tavolo**, **sotto il letto**, **dietro la casa**. אחרות דורשות **a**, שמתמזגת עם התווית: **accanto al divano**, **davanti alla finestra**, **vicino alla porta**.\n\n**Su** פירושו *על* (במגע עם המשטח), ו-**tra** פירושו *בין*.",
-     "table": [
-      [
-       "su",
-       "על",
-       "sul tavolo"
-      ],
-      [
-       "sopra",
-       "מעל, על גבי",
-       "sopra il letto"
-      ],
-      [
-       "sotto",
-       "מתחת ל־",
-       "sotto la sedia"
-      ],
-      [
-       "dietro",
-       "מאחורי",
-       "dietro la porta"
-      ],
-      [
-       "accanto a",
-       "ליד, לצד",
-       "accanto al frigorifero"
-      ],
-      [
-       "davanti a",
-       "מול, לפני",
-       "davanti alla casa"
-      ],
-      [
-       "vicino a",
-       "קרוב ל־",
-       "vicino alla stazione"
-      ],
-      [
-       "tra",
-       "בין",
-       "tra la porta e la finestra"
-      ]
-     ],
-     "examples": [
-      "חדר האמבטיה ליד חדר השינה.",
-      "הנעליים מתחת למיטה.",
-      "יש כיסא מול החלון."
-     ]
-    },
-    {
-     "h": "In cucina, in bagno: חדרים בלי תווית יידוע",
-     "body": "עם חדרי הבית האיטלקים משתמשים לעיתים קרובות ב-**in** לבדו, בלי תווית: **in cucina**, **in bagno**, **in camera**, **in giardino**. בצורה המחוברת משתמשים כשהחדר מתואר באופן מדויק יותר: **nella mia camera**, **nel bagno grande**. עם **soggiorno** נפוצות שתי הצורות, **in soggiorno** וגם **nel soggiorno**.",
-     "examples": [
-      "אנחנו תמיד אוכלים במטבח.",
-      "מרקו בחדר האמבטיה.",
-      "בחדר השינה שלי יש שני חלונות."
-     ]
-    }
-   ],
-   "phrases": [
-    "החתול ישן על הספה.",
-    "הספרים על השולחן.",
-    "חדר האמבטיה ליד חדר השינה.",
-    "אני גר בדירה במרכז העיר.",
-    "החלב במקרר.",
-    "בסלון יש שני חלונות.",
-    "הגינה מאחורי הבית.",
-    "הבגדים בארון.",
-    "אני חוזר מהמשרד בשש.",
-    "יש כיסא מול החלון.",
-    "הכלב ישן מתחת לשולחן.",
-    "אחותי לומדת בחדר השינה.",
-    "המטבח נמצא ליד הסלון.",
-    "יש שלושה כיסאות במרפסת.",
-    "סבתא אוכלת ארוחת בוקר בגינה.",
-    "בדירה שלי יש ארבעה חדרים."
-   ],
-   "dialogue": {
-    "setting": "טום מראה לג'וליה את הדירה החדשה שלו בבולוניה.",
-    "lines": [
-     "איזו דירה יפה יש לך, טום! כמה חדרים יש כאן?",
-     "תודה! יש שלושה חדרים: הסלון, חדר השינה והמטבח.",
-     "ואיפה חדר האמבטיה?",
-     "הוא ליד חדר השינה, מימין.",
-     "הסלון גדול מאוד. הספה ההיא מוצאת חן בעיניי!",
-     "גם בעיניי! החתול שלי תמיד ישן על הספה.",
-     "יש לך חתול? איפה הוא?",
-     "הוא בחדר השינה, מתחת למיטה.",
-     "יש גם מרפסת?",
-     "כן, היא מול המטבח. בבוקר אני אוכל ארוחת בוקר במרפסת.",
-     "ומהחלון אתה רואה את הכיכר!",
-     "כן, היא יפה! נשתה קפה במטבח?"
-    ],
-    "questions": [
-     {
-      "q": "איפה נמצא חדר האמבטיה?",
-      "options": [
-       "ליד חדר השינה",
-       "ליד המטבח",
-       "מול הסלון"
-      ]
-     },
-     {
-      "q": "איפה החתול נמצא עכשיו?",
-      "options": [
-       "על הספה",
-       "במרפסת",
-       "מתחת למיטה"
-      ]
-     },
-     {
-      "q": "איפה טום אוכל ארוחת בוקר?",
-      "options": [
-       "במטבח",
-       "במרפסת",
-       "בסלון"
-      ]
-     },
-     {
-      "q": "כמה חדרים יש בדירה של טום, לדבריו?",
-      "options": [
-       "שניים",
-       "ארבעה",
-       "שלושה"
-      ]
-     },
-     {
-      "q": "איפה המרפסת?",
-      "options": [
-       "ליד הסלון",
-       "מאחורי חדר השינה",
-       "מול המטבח"
-      ]
-     },
-     {
-      "q": "איזה רהיט בסלון מוצא חן בעיני ג'וליה?",
-      "options": [
-       "הכיסאות",
-       "השולחן",
-       "הספה"
-      ]
-     }
-    ]
-   },
-   "drills": [
-    "החתול על הספה.",
-    "החלב במקרר.",
-    "הבגדים בארון.",
-    "הערב אני הולך לקולנוע.",
-    "חדר האמבטיה ליד המטבח.",
-    "אני חוזר מהמשרד בשש.",
-    "חדר השינה של הילדים שלי גדול.",
-    "הספרים על הכיסאות.",
-    "הספר של הסטודנט על השולחן.",
-    "החלון של הסלון גדול.",
-    "החתול ישן מתחת למיטה.",
-    "אנחנו אוכלים במטבח.",
-    "אני אוכל ארוחת בוקר במרפסת.",
-    "הספה בסלון.",
-    "חדר האמבטיה קרוב לחדר השינה.",
-    "השולחן מול הספה.",
-    "מהחלון אני רואה את הגינה.",
-    "הדלת של חדר האמבטיה מימין.",
-    "הספרים של הסטודנטים כאן.",
-    "הבגדים בארונות.",
-    "הגינה מאחורי הבית.",
-    "חדר האמבטיה בין המטבח לחדר השינה.",
-    "הנעליים מתחת לכיסא.",
-    "הכלב ישן מול הדלת.",
-    "המקרר ליד החלון.",
-    "בית המרקחת קרוב לתחנה.",
-    "החתול ישן על גבי הארון.",
-    "הלחם על השולחן.",
-    "הכלב ליד סבתא.",
-    "החתול משחק מתחת לשולחן.",
-    "הספר על הכיסא.",
-    "בבוקר אבא שלי תמיד בחדר האמבטיה.",
-    "אני קורא ספר בחדר השינה.",
-    "בחדר השינה שלי יש מיטה גדולה.",
-    "בגינה שלנו יש שולחן.",
-    "אחרי ארוחת הערב אני הולך לחדר השינה.",
-    "סבתא בגינה עם הכלב.",
-    "בדירה שלי יש שלושה חדרים."
-   ],
-   "roleplay": {
-    "scenario": "חבר איטלקי רוצה לדעת איך נראה הבית שלכם. תארו את החדרים, אמרו איפה נמצאים כמה מהרהיטים, ושאלו על הבית שלו."
-   },
-   "culture": "בבניינים באיטליה קומת הקרקע נקראת il piano terra, ולכן il primo piano (הקומה הראשונה) נמצאת קומה אחת מעליה, כמו שמקובל בישראל. בבר או במסעדה, הדרך המנומסת לשאול איפה השירותים היא Scusi, dov'è il bagno?",
-   "reading": {
-    "en": "דירה גדולה במרכז העיר, קרוב לתחנה. יש בה ארבעה חדרים: סלון, מטבח ושני חדרי שינה. חדר האמבטיה נמצא בין שני חדרי השינה.\n\nבסלון יש ספה, שולחן ושישה כיסאות. במטבח יש מקרר גדול. בחדרי השינה יש מיטות וארונות.\n\nמול הסלון יש מרפסת: מהמרפסת רואים את הכיכר. מאחורי הבית יש גינה.\n\nהסופרמרקט ליד הבית, ותחנת האוטובוס מול הדלת.",
-    "questions": [
-     {
-      "q": "כמה חדרי שינה יש?",
-      "options": [
-       "שניים",
-       "שלושה",
-       "ארבעה"
-      ]
-     },
-     {
-      "q": "איפה נמצא חדר האמבטיה?",
-      "options": [
-       "ליד המטבח",
-       "מול הסלון",
-       "בין שני חדרי השינה"
-      ]
-     },
-     {
-      "q": "מה רואים מהמרפסת?",
-      "options": [
-       "את הגינה",
-       "את הכיכר",
-       "את התחנה"
-      ]
-     },
-     {
-      "q": "מה נמצא ליד הבית?",
-      "options": [
-       "תחנת האוטובוס",
-       "התחנה",
-       "הסופרמרקט"
-      ]
-     },
-     {
-      "q": "איפה הגינה?",
-      "options": [
-       "מאחורי הבית",
-       "ליד התחנה",
-       "מול הסלון"
-      ]
-     },
-     {
-      "q": "איפה הדירה?",
-      "options": [
-       "במרכז, ליד המוזיאון",
-       "מחוץ לעיר, ליד התחנה",
-       "במרכז, ליד התחנה"
-      ]
-     }
-    ]
-   },
-   "writing": {
-    "prompt": "כתבו מייל קצר לחבר איטלקי ותארו בו את הבית שלכם. ספרו איזה סוג בית זה, אילו חדרים יש בו ואיפה נמצאים דבר אחד או שניים."
-   },
-   "speaking": {
-    "prompt": "תארו את הבית שלכם.",
-    "points": [
-     "בית או דירה",
-     "החדרים",
-     "חדר שאתם אוהבים ומה יש בו",
-     "איפה נמצא חדר האמבטיה"
-    ]
-   }
-  },
-  "a1-11": {
-   "subtitle": "תוכניות, הזמנות, תאריכים ומזג אוויר",
-   "goals": [
-    "לומר מה אתם צריכים, יכולים ורוצים לעשות",
     "להזמין מישהו, ולהיענות או לסרב בנימוס",
-    "לומר את התאריך ואת שמות החודשים",
-    "לדבר על מזג האוויר"
+    "לומר מה אתם צריכים, יכולים ורוצים לעשות",
+    "לקבוע יום ולהזיז פגישה",
+    "לומר מדוע, עם perché",
+    "לברך ליום הולדת או לחג"
    ],
    "vocab": [
-    [
-     "להיות צריך, להיות חייב",
-     "אני צריך לעבוד מחר."
-    ],
-    [
-     "יכול, להיות מסוגל",
-     "אני יכול לפתוח את החלון?"
-    ],
-    [
-     "לרצות",
-     "אני רוצה לדבר איטלקית טוב."
-    ],
     [
      "מסיבה",
      "בשבת יש מסיבה אצלי בבית."
@@ -4443,40 +7249,104 @@ ITALIANO.addLanguage({
      "אני מביא בקבוק יין."
     ],
     [
+     "לבוא",
+     "אתה בא איתנו?"
+    ],
+    [
+     "לקנות",
+     "אני קונה את הלחם."
+    ],
+    [
+     "עוגה",
+     "אמא שלי תמיד מכינה עוגה ליום ההולדת שלי."
+    ],
+    [
+     "לקבל",
+     "בחג המולד אני מקבל הרבה מתנות."
+    ],
+    [
+     "לכבות את נרות יום ההולדת",
+     "ג'וליה מכבה את הנרות על העוגה."
+    ],
+    [
+     "לחגוג",
+     "אנחנו חוגגים את יום ההולדת של שרה במסעדה."
+    ],
+    [
+     "להכין",
+     "ביום שבת אני מכין ארוחת ערב לחברים שלי."
+    ],
+    [
+     "להזמין",
+     "אני מזמין את החברים שלי לארוחת ערב."
+    ],
+    [
+     "הזמנה",
+     "תודה על ההזמנה!"
+    ],
+    [
      "חודש",
      "בשנה יש שנים־עשר חודשים."
     ],
     [
-     "קיץ",
-     "בקיץ אנחנו נוסעים לים."
+     "ברכת לחיים, כוסית לכבוד מישהו",
+     "בואו נרים כוסית לכבוד ג'וליה!"
     ],
     [
-     "חורף",
-     "בחורף אני נשאר הרבה בבית."
+     "ראש השנה האזרחי",
+     "בראש השנה האזרחי אני לא עובד."
     ],
     [
-     "מזג אוויר",
-     "איזה מזג אוויר היום?"
+     "חג ההתגלות",
+     "חג ההתגלות הוא חג איטלקי מסורתי."
     ],
     [
-     "לרדת (גשם)",
-     "היום יורד גשם."
+     "חג הפסחא",
+     "בחג הפסחא אנחנו אוכלים ארוחת צהריים עם הסבא והסבתא."
     ],
     [
-     "חם",
-     "היום חם."
+     "חג ה־15 באוגוסט",
+     "בפרגוסטו הרבה אנשים נוסעים לים."
     ],
     [
-     "קר",
-     "בחורף קר."
+     "חג המולד",
+     "חג המולד הוא החג האהוב עליי."
     ],
     [
-     "ים, חוף הים",
-     "הים יפה."
+     "איחולים / ברכות",
+     "המון איחולים ליום ההולדת שלך!"
     ],
     [
-     "חופשה, חופש",
-     "באוגוסט אני בחופשה."
+     "מסורתי",
+     "בחג המולד אנחנו אוכלים קינוח מסורתי."
+    ],
+    [
+     "הקרנבל",
+     "הקרנבל הוא חג עליז."
+    ],
+    [
+     "מסורת",
+     "לאכול ארוחת ערב יחד בחג המולד זו מסורת משפחתית."
+    ],
+    [
+     "יום הולדת שמח",
+     "יום הולדת שמח, ג'וליה!"
+    ],
+    [
+     "לחיים",
+     "לחיים, ויום הולדת שמח!"
+    ],
+    [
+     "להיות צריך, להיות חייב",
+     "אני צריך לעבוד מחר."
+    ],
+    [
+     "יכול, להיות מסוגל",
+     "אפשר לבוא עם אחותי?"
+    ],
+    [
+     "לרצות",
+     "אני רוצה לדבר איטלקית טוב."
     ],
     [
      "פנוי",
@@ -4501,12 +7371,37 @@ ITALIANO.addLanguage({
     [
      "בסדר, מוסכם",
      "בסדר, נתראה בשבת!"
+    ],
+    [
+     "להישאר; להיות (בהקשר של הרגשה)",
+     "היום אני נשאר בבית."
+    ],
+    [
+     "הבא",
+     "בשבת הבאה אנחנו נוסעים לים."
+    ],
+    [
+     "תוכנית",
+     "מה התוכנית להערב?"
+    ],
+    [
+     "לצערי / למרבה הצער",
+     "לצערי אני צריך לעבוד בשבת."
+    ],
+    [
+     "מושלם",
+     "ביום שישי בשש? מושלם!"
     ]
+   ],
+   "fields": [
+    "מסיבות והזמנות",
+    "איחולים, חגים ולוח השנה",
+    "תוכניות ותשובות"
    ],
    "grammar": [
     {
      "h": "Dovere, potere, volere + צורת המקור",
-     "body": "שלושת הפעלים האלה מביעים שאתם *צריכים*, *יכולים* או *רוצים* לעשות משהו. הם חריגים, ומיד אחריהם בא פועל שני בצורת המקור, בלי שום דבר באמצע – כמו בעברית: **Devo lavorare**, **Posso venire**, **Voglio dormire**. בטבלה מופיעים **dovere**, **potere** ו-**volere**, בסדר הזה.\n\nכדי לבקש משהו בנימוס, **vorrei** (*הייתי רוצה*) עדין יותר מ-**voglio**. השתמשו ב-**Posso ...?** כדי לבקש רשות וב-**Vuoi ...?** כדי להזמין חבר. **Non devo** פירושו בדרך כלל *אני לא חייב*.",
+     "body": "**Dovere** (*להיות חייב, צריך*), **potere** (*יכול, להיות מסוגל*) ו־**volere** (*לרצות*) הם שלושה פעלים חריגים. שם פועל שני בא אחריהם ישירות, בלי מילה באמצע: **Devo lavorare**, **Puoi venire**, **Vogliamo mangiare**.\n\n**Posso ...?** מבקש רשות: **Posso pagare con la carta di credito?** **Vuoi ...?** מזמין: **Vuoi venire a cena?**\n\n**Non devo** פירושו לרוב *אני לא חייב*: **Domani non devo lavorare** (*מחר אני לא חייב לעבוד*). בכלל או בחוק פירושו *אסור*: **Non devi parlare durante l'esame** (*אסור לך לדבר בזמן הבחינה*). המצב מראה לכם איזו משמעות מתאימה.\n\n**Volere** יכול לבוא גם עם שם עצם: **Voglio un gelato**. אבל כשמזמינים אומרים **vorrei** (*הייתי רוצה*): זה עדין ואדיב יותר מ־**voglio**: **Vorrei un cappuccino, per favore.**",
      "table": [
       [
        "io",
@@ -4546,114 +7441,142 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "אתה רוצה לבוא לקולנוע הערב?",
-      "אני מצטער, אני לא יכול: אני צריך ללמוד.",
-      "אנחנו יכולים לאכול ארוחת ערב ביחד מחר.",
-      "החברים שלי רוצים לנסוע לים."
+      "רוצה לבוא למסיבה של ג'וליה?",
+      "אני לא יכול לצאת הערב: אני צריך ללמוד.",
+      "אנחנו יכולים ללכת מחר לקולנוע.",
+      "פבלו ואנה רוצים לחגוג את חג המולד באיטליה."
      ]
     },
     {
-     "h": "חודשים ותאריכים",
-     "body": "שמות החודשים נכתבים באות קטנה. בתאריכים האיטלקית משתמשת ב-**il** + מספר רגיל + שם החודש: **il cinque maggio** (*החמישה במאי*). רק הראשון בחודש שונה: **il primo maggio**. לפני **otto** ו-**undici** התווית היא **l'**: **l'otto marzo**, **l'undici giugno**.\n\nכדי לומר *ב*חודש מסוים משתמשים ב-**a** (או ב-**in**): **a maggio**, **ad agosto**. בתאריך כותבים קודם את היום, כמו בישראל: 15/6 הוא **il quindici giugno**.",
+     "h": "Venire ו־stare",
+     "body": "**Venire** (*לבוא*) ו־**stare** (*להישאר, להימצא*) הם שני פעלים חריגים: למדו את ששת צורותיהם בעל פה. העמודה השלישית בטבלה, **sentire** (*לשמוע, להרגיש*), היא פועל סדיר ב־**-ire** כמו **dormire**: היא שם להשוואה, כדי שתראו עד כמה **vengo**, **vieni**, **vengono** רחוקות מהצורות הסדירות.\n\nעם מקום, **venire** לוקח אותן מילים קטנות כמו **andare**: **a** עם עיר או אירוע (**Vengo a Bologna**, **Vieni alla festa?**), **in** עם מדינה (**Vengo in Italia**). כדי לומר עם מי באים, משתמשים ב־**con**: **Vengo con mia sorella**.\n\n**Stare** פירושו *להישאר*, להיות במקום מסוים זמן מה: **Sto a casa**. זה גם הפועל של **Come stai?** - **Sto bene**, שאותו אתם מכירים מיחידה 1.",
      "table": [
       [
-       "gennaio",
-       "febbraio",
-       "marzo"
+       "io",
+       "vengo",
+       "sto",
+       "sento"
       ],
       [
-       "aprile",
-       "maggio",
-       "giugno"
+       "tu",
+       "vieni",
+       "stai",
+       "senti"
       ],
       [
-       "luglio",
-       "agosto",
-       "settembre"
+       "lui / lei / Lei",
+       "viene",
+       "sta",
+       "sente"
       ],
       [
-       "ottobre",
-       "novembre",
-       "dicembre"
+       "noi",
+       "veniamo",
+       "stiamo",
+       "sentiamo"
+      ],
+      [
+       "voi",
+       "venite",
+       "state",
+       "sentite"
+      ],
+      [
+       "loro",
+       "vengono",
+       "stanno",
+       "sentono"
       ]
      ],
      "examples": [
-      "איזה תאריך היום? - היום השלושה באוקטובר.",
-      "יום ההולדת שלי בשנים־עשר במרץ.",
-      "ביולי אנחנו יוצאים לחופשה.",
-      "המסיבה בראשון ביוני."
+      "שבת? כן, אשמח לבוא!",
+      "מי בא למסיבה?",
+      "ביום ראשון אנחנו נשארים בבית עם הילדים.",
+      "אתם באים איתנו לקולנוע הערב?"
      ]
     },
     {
-     "h": "מזג האוויר",
-     "body": "כדי לשאול על מזג האוויר אומרים **Che tempo fa?** בתשובות רבות משתמשים ב-**fa** (מהפועל *fare*): **Fa caldo**, **Fa freddo**, **Fa bel tempo**. באחרות משתמשים ב-**c'è**: **C'è il sole**, **C'è vento**. לגשם ולשלג יש פעלים משלהם, שמשמשים רק בצורת *lui/lei*: **piove**, **nevica**.",
+     "h": "מתי ולמה: sabato או il sabato, fra due giorni, perché",
+     "body": "יום בלי תווית היידוע מציין יום מסוים אחד, בדרך כלל הקרוב: **Sabato faccio una festa** (*בשבת הקרובה*). עם התווית הוא מציין כל שבוע: **Il sabato gioco a calcio** (*בימי שבת*). כל הימים הם ממין זכר חוץ מ־**la domenica**.\n\nמילות זמן אחרות פועלות באותו אופן, עם זמן הווה: **stasera** (*הערב*), **domani** (*מחר*), **dopodomani** (*מחרתיים*), ו־**fra** + זמן: **fra due giorni** (*בעוד יומיים*). ההווה עם אחת המילים האלה אומר מה עומד לקרות.\n\n**Perché?** שואל *למה?*, והתשובה מתחילה באותה מילה, **perché** (*כי*): **Perché stai a casa? - Perché devo lavorare.**\n\nתאריך של אירוע הוא **il** + מספר + חודש: **il quindici giugno**. כללי התאריכים ביחידה 17.",
      "table": [
       [
-       "Fa caldo.",
-       "חם."
+       "sabato",
+       "בשבת (הקרובה)",
+       "Sabato faccio una festa."
       ],
       [
-       "Fa freddo.",
-       "קר."
+       "il sabato",
+       "בימי שבת",
+       "Il sabato gioco a calcio."
       ],
       [
-       "Fa bel tempo.",
-       "מזג האוויר יפה."
+       "stasera",
+       "הערב",
+       "Stasera sto a casa."
       ],
       [
-       "Fa brutto tempo.",
-       "מזג האוויר גרוע."
+       "domani",
+       "מחר",
+       "Domani devo lavorare."
       ],
       [
-       "C'è il sole.",
-       "יש שמש."
+       "fra due giorni",
+       "בעוד יומיים",
+       "La festa è fra due giorni."
       ],
       [
-       "C'è vento.",
-       "יש רוח."
-      ],
-      [
-       "Piove.",
-       "יורד גשם."
-      ],
-      [
-       "Nevica.",
-       "יורד שלג."
+       "Perché? - Perché ...",
+       "למה? - כי ...",
+       "Perché non vieni? - Perché devo studiare."
       ]
      ],
      "examples": [
-      "איזה מזג אוויר ברומא?",
-      "היום קר ויורד גשם.",
-      "בקיץ חם מאוד."
+      "בשבת הקרובה אני נוסע לים, אבל בימי שבת בדרך כלל אני עובד.",
+      "מחר בערב אנחנו יוצאים עם מרקו.",
+      "בעוד שלושה ימים חג המולד.",
+      "למה אתה נשאר הערב בבית? - כי אני לא מרגיש טוב."
      ]
     }
    ],
    "phrases": [
     "אתה רוצה לבוא לקולנוע הערב?",
-    "אני מצטער, אני לא יכול.",
     "הערב אני צריך לעבוד.",
     "אנחנו יכולים לאכול ארוחת ערב ביחד בשבת?",
-    "איזה מזג אוויר היום?",
-    "היום קר ויורד גשם.",
     "יום ההולדת שלי בשנים־עשר במרץ.",
-    "באוגוסט אנחנו נוסעים לים.",
-    "אתם רוצים לבוא למסיבה שלי?",
     "אתה פנוי ביום ראשון אחר הצהריים?",
     "אני צריך ללמוד, אבל מחר אני פנוי.",
     "רוצה ללכת לטייל ביחד?",
     "בשבת אני עסוקה, אני מצטערת.",
-    "בדצמבר קר ויורד שלג.",
-    "יום ההולדת של אבא שלי במאי.",
-    "היום יש רוח ומזג האוויר גרוע."
+    "חג מולד שמח ושנה טובה!",
+    "יש לך תוכנית לסוף השבוע?",
+    "תודה על ההזמנה, אשמח לבוא!",
+    "לצערי בערב יום שישי אני לא יכול לצאת.",
+    "מה אתה עושה מחרתיים?",
+    "באיזו שעה מתחילה המסיבה?",
+    "להביא את היין או את הקינוח?",
+    "למה אתה לא בא איתנו לים?",
+    "אני יכול לבוא, אבל קצת באיחור.",
+    "בואו נרים כוסית! לחיים!",
+    "מחר אני יוצא עם אחותי.",
+    "נפגש ביום שישי בשש?",
+    "כוסית לכבוד ג'וליה: לחיים!",
+    "ביום שישי אני לא יכול. נקבע ליום שבת?",
+    "אני צריך להביא מתנה למסיבה?",
+    "חג פסחא שמח לך ולמשפחתך!",
+    "מחר אני עובד: אני לא יכול להישאר בחוץ עד מאוחר.",
+    "תודה, גם לך!",
+    "נצא הערב אחרי השיעור?",
+    "באהבה, חברתך ג'וליה.",
+    "איחולים לחג מולד שמח!"
    ],
    "dialogue": {
-    "setting": "ג'וליה מזמינה את טום למסיבת יום ההולדת שלה.",
+    "setting": "ג'וליה פוגשת את טום בבית הספר.",
     "lines": [
      "היי, טום! אתה פנוי בשבת בערב?",
-     "שבת... איזה תאריך זה? הארבעה־עשר?",
-     "לא, זה החמישה־עשר ביוני. זה יום ההולדת שלי ואני עושה מסיבה!",
+     "כן, אני פנוי. למה?",
+     "ביום שבת, 15 ביוני, יש לי יום הולדת ואני עורכת מסיבה!",
      "איזה יופי! אני בא בשמחה. איפה המסיבה?",
-     "אצלי בבית, בגינה. ביוני חם בערב.",
+     "אצלי בבית, בגינה.",
      "באיזו שעה אני צריך לבוא?",
      "אתה יכול לבוא בשמונה. אתה רוצה להביא חבר?",
      "כן, תודה! אני יכול להביא גם בקבוק יין?",
@@ -4680,7 +7603,7 @@ ITALIANO.addLanguage({
       ]
      },
      {
-      "q": "מה טום רוצה לעשות לכבוד המסיבה?",
+      "q": "מה טום רוצה לעשות בשביל המסיבה?",
       "options": [
        "להכין קינוח",
        "לקנות מתנה",
@@ -4688,132 +7611,328 @@ ITALIANO.addLanguage({
       ]
      },
      {
-      "q": "באיזה תאריך טום חושב בהתחלה שחל יום שבת?",
-      "options": [
-       "החמישה עשר",
-       "השנים עשר",
-       "הארבעה עשר"
-      ]
-     },
-     {
-      "q": "מה Giulia אומרת על הערבים ביוני?",
-      "options": [
-       "יורד גשם לעתים קרובות",
-       "קר",
-       "חם"
-      ]
-     },
-     {
-      "q": "באיזו שעה Tom יכול להגיע למסיבה?",
+      "q": "באיזו שעה טום יכול לבוא למסיבה?",
       "options": [
        "בשבע",
        "בשמונה",
        "בתשע"
       ]
+     },
+     {
+      "q": "את מי ג'וליה אומרת שטום יכול להביא למסיבה?",
+      "options": [
+       "את מרקו",
+       "חבר",
+       "את אחותו"
+      ]
+     },
+     {
+      "q": "מה טום שואל אם הוא יכול להביא?",
+      "options": [
+       "מתנה",
+       "את אחותו",
+       "בקבוק יין"
+      ]
      }
     ]
    },
    "drills": [
-    "אני צריך לעבוד מחר.",
-    "אתה יכול לבוא למסיבה?",
-    "מרקו לא יכול לצאת הערב.",
-    "אנחנו רוצים לנסוע לים.",
-    "אתם צריכים ללמוד הרבה. (רבים)",
-    "החברים שלי יכולים לבוא בשבת.",
-    "מה אתה רוצה לעשות הערב?",
-    "הם רוצים לקנות מתנה.",
-    "אני רוצה לדבר איטלקית טוב.",
-    "יום ההולדת שלי בשמונה במאי.",
-    "היום חם.",
-    "אנחנו יוצאים לחופשה באוגוסט.",
-    "אתה צריך ללמוד הערב?",
-    "ג'וליה צריכה לעבוד בשבת.",
-    "אנחנו צריכים לקנות מתנה.",
-    "אני לא יכול לבוא, אני מצטער.",
-    "אנחנו יכולים לאכול ארוחת ערב ביחד מחר.",
-    "אני רוצה לעשות מסיבה.",
-    "ג'וליה רוצה לצאת לחופשה.",
-    "המסיבה בראשון ביוני.",
-    "איזה מזג אוויר היום?",
-    "היום יש שמש.",
-    "יום ההולדת של אחותי הוא ב-20 באפריל.",
-    "היום הוא הראשון במרץ.",
-    "החופשה מתחילה ביולי.",
-    "החודש הראשון של השנה הוא ינואר.",
-    "ביולי באיטליה חם מאוד.",
-    "יום ההולדת של Marco הוא ב-9 בנובמבר.",
-    "המסיבה של Luca היא ב-30 בספטמבר.",
-    "שבת היא ה-2 ביוני.",
-    "דצמבר הוא חודש קר.",
-    "בינואר קר.",
-    "באנגליה יורד הרבה גשם.",
-    "מזג האוויר היום יפה: יש שמש.",
-    "יורד גשם ויש רוח: מזג האוויר גרוע.",
-    "באוגוסט חם מאוד.",
-    "בקיץ חם, בחורף קר.",
-    "היום לא יורד גשם: אפשר ללכת לטייל.",
-    "איזה מזג אוויר יש בים?",
-    "היום יש שמש: בואו נלך לים!"
+    "מחר אני צריך ללכת למשרד בשמונה.",
+    "טום, אתה צריך לסיים את שיעורי הבית לפני ארוחת הערב. (לא רשמי)",
+    "הרופא צריך לעבוד גם בימי ראשון.",
+    "אנחנו לא צריכים לעבוד מחר: זה חג המולד.",
+    "אמא, אפשר לצאת עם מרקו הערב?",
+    "שרה, את יכולה להביא את הקינוח למסיבה? (לא רשמי)",
+    "פבלו לא יכול לבוא לים ביום ראשון.",
+    "גברת רוסי, תוכלי לבוא בעשר? (רשמי)",
+    "ביום שבת אנחנו יכולים לחגוג את יום ההולדת של לאורה במסעדה.",
+    "חבר'ה, אתם יכולים לבוא למסיבה בשמונה? (רבים)",
+    "אני רוצה לקנות מתנה לאבא שלי.",
+    "אמה, את רוצה ללכת איתי לטייל? (לא רשמי)",
+    "מר ביאנקי, האם אתה רוצה לשתות קפה? (רשמי)",
+    "אחי רוצה ללמוד באיטליה.",
+    "מה אתם רוצים לאכול הערב? (רבים)",
+    "מרקו וג'וליה רוצים ללכת לתיאטרון ביום שבת.",
+    "מחר אני בא לבולוניה עם אמא שלי.",
+    "אנה, גם את באה למסיבה של ג'וליה? (לא רשמי)",
+    "אתה בא לאיטליה בחג המולד? (לא רשמי)",
+    "מי בא לים ביום ראשון?",
+    "גברתי, האם תבואי למסיבה ביום שבת? (רשמי)",
+    "אנחנו באים אליך הביתה בשמונה.",
+    "אתם באים לקונצרט הערב? (רבים)",
+    "ההורים שלי באים לרומא בפסחא.",
+    "ביום ראשון אני נשאר בבית עם החתול שלי.",
+    "היי פבלו, מה שלומך? (לא רשמי)",
+    "סבא בסדר, תודה.",
+    "בפרגוסטו אנחנו נשארים בים עם החברים.",
+    "חבר'ה, מה שלומכם? (רבים)",
+    "פבלו ואנה נשארים באיטליה שנה.",
+    "בשבת הקרובה אני הולך לקולנוע עם אמה.",
+    "בשבת הקרובה המסיבה של ג'וליה: אתה בא? (לא רשמי)",
+    "בימי שלישי ג'וליה משחקת טניס.",
+    "בימי שני אני הולך לחדר כושר.",
+    "בימי ראשון אני בדרך כלל אוכל ארוחת ערב עם המשפחה שלי.",
+    "הערב אני נשאר בבית: מחר יש לי בחינה.",
+    "נאכל ארוחת ערב יחד במסעדה הערב? - כן, בשמונה!",
+    "היום אני עסוק, אבל מחר אני פנוי.",
+    "מחר יום ההולדת של ג'וליה: היום אני קונה מתנה.",
+    "יום ההולדת של שרה בעוד שלושה ימים.",
+    "הקונצרט בעוד שבוע.",
+    "אני חוזר הביתה בעוד שעתיים.",
+    "ביום שישי הבא אנחנו הולכים לתיאטרון.",
+    "למה אתה לומד איטלקית? - כי אני רוצה ללמוד באיטליה.",
+    "אני לא בא לים, כי אני לא מרגיש טוב.",
+    "אנה רוצה גלידה.",
+    "הילדים רוצים את העוגה!",
+    "הערב אנחנו רוצים פיצה.",
+    "חבר'ה, אתם רוצים קפה? (רבים)",
+    "ג'וליה רוצה קינוח למסיבה.",
+    "טום, אתה רוצה יין או בירה? (לא רשמי)",
+    "בשבת הקרובה אני הולך לקולנוע עם שרה: אתה רוצה לבוא? (לא רשמי)",
+    "פבלו, אתה פנוי השבת בערב? (לא רשמי)",
+    "אמה, ביום ראשון הקרוב את באה לים איתי ועם טום?",
+    "שרה תמיד הולכת לחדר כושר בימי ראשון.",
+    "חבר'ה, מחר אתם צריכים ללמוד למבחן? (רבים)",
+    "פבלו ואנה צריכים ללכת מחר בבוקר לאוניברסיטה.",
+    "טום ומרקו, באיזו שעה אתם צריכים לחזור הביתה? (רבים)"
    ],
    "roleplay": {
     "scenario": "חבר איטלקי מזמין אתכם לארוחת ערב. אתם לא יכולים להגיע ביום הראשון שהוא מציע, אז הסבירו למה, הציעו יום אחר וקבעו שעה."
    },
    "culture": "החמישה־עשר באוגוסט הוא Ferragosto, שיא חופשת הקיץ האיטלקית: חנויות, משרדים ומסעדות רבים בערים נסגרים, וחצי מדינה נמצאת בחוף הים. כשמוזמנים לארוחת ערב, נהוג להביא יין או קינוח.",
    "reading": {
-    "en": "היי אמה!\n\nבשבת, החמישה־עשר ביוני, יש לי יום הולדת ואני רוצה לעשות מסיבה אצלי בבית, בגינה. את רוצה לבוא? את יכולה להביא גם את אחותך.\n\nהמסיבה מתחילה בשמונה. את לא חייבת להביא מתנה, אבל את יכולה להביא קינוח או בקבוק יין. ביוני חם מאוד, אבל המסיבה בערב.\n\nביום ראשון אני רוצה לנסוע לים עם טום. את פנויה? אנחנו יכולים לנסוע ביחד.\n\nלהתראות בקרוב,\nג'וליה",
+    "en": "היי אמה!\n\nביום שבת, ה־15 ביוני, יש לי יום הולדת ואני רוצה לעשות מסיבה אצלי, בגינה. את רוצה לבוא? אפשר להביא גם את אחותך.\n\nהמסיבה מתחילה בשמונה. אין צורך להביא מתנה, אבל אפשר להביא קינוח או בקבוק יין. גם טום ומרקו באים.\n\nביום ראשון אני רוצה ללכת לים עם טום. את פנויה? אפשר ללכת ביחד.\n\nלהתראות בקרוב,\nג'וליה",
     "questions": [
+     {
+      "q": "למה ג'וליה כותבת לאמה?",
+      "options": [
+       "כדי להזיז פגישה",
+       "כדי להזמין אותה למסיבה",
+       "כדי לבקש מתנה"
+      ]
+     },
      {
       "q": "מתי יום ההולדת של ג'וליה?",
       "options": [
-       "15 ביוני",
-       "15 ביולי",
-       "16 ביוני"
+       "ביום שבת, ה־15 ביוני",
+       "ביום שבת, ה־5 ביוני",
+       "ביום ראשון, ה־15 ביוני"
+      ]
+     },
+     {
+      "q": "איפה בדיוק המסיבה?",
+      "options": [
+       "בגינה אצל ג'וליה",
+       "במסעדה",
+       "בים"
       ]
      },
      {
       "q": "את מי אמה יכולה להביא למסיבה?",
       "options": [
-       "Tom",
-       "חבר",
+       "את אחיה",
+       "את אמא שלה",
        "את אחותה"
+      ]
+     },
+     {
+      "q": "באיזו שעה מתחילה המסיבה?",
+      "options": [
+       "בתשע",
+       "בשבע",
+       "בשמונה"
       ]
      },
      {
       "q": "מה אמה יכולה להביא?",
       "options": [
-       "מתנה",
-       "קינוח או בקבוק יין",
-       "שום דבר"
-      ]
-     },
-     {
-      "q": "מה ג'וליה רוצה לעשות ביום ראשון?",
-      "options": [
-       "לנסוע לים",
-       "להישאר בבית",
-       "לעשות עוד מסיבה"
-      ]
-     },
-     {
-      "q": "באיזו שעה המסיבה מתחילה?",
-      "options": [
-       "בשמונה",
-       "בשבע",
-       "בעשר"
-      ]
-     },
-     {
-      "q": "עם מי Giulia רוצה ללכת לים ביום ראשון?",
-      "options": [
-       "אמא שלה",
-       "Tom",
-       "האחות של Emma"
+       "קצת לחם",
+       "קפה",
+       "קינוח או בקבוק יין"
       ]
      }
+    ],
+    "tf": [
+     "יום ההולדת של ג'וליה ביום שבת, ה־15 ביוני.",
+     "המסיבה במסעדה.",
+     "המסיבה בגינה.",
+     "המסיבה מתחילה בתשע.",
+     "אמה יכולה להביא גם את אחותה.",
+     "אמה צריכה להביא מתנה.",
+     "אמה יכולה להביא קינוח או בקבוק יין.",
+     "טום ומרקו לא באים למסיבה."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "האם הדובר מקבל את ההזמנה או דוחה אותה?",
+     "bins": [
+      "מקבל",
+      "דוחה"
+     ]
+    },
+    {
+     "ask": "מדובר בכל שבוע או ביום מסוים אחד?",
+     "bins": [
+      "כל שבוע",
+      "יום מסוים אחד"
+     ]
+    },
+    {
+     "en": "היי קרלה! את פנויה ביום שישי בערב? אני עושה מסיבה ליום ההולדת שלי. את רוצה לבוא? המסיבה מתחילה בתשע. אפשר להביא גם חבר! להתראות בקרוב, לאורה"
+    },
+    {
+     "en": "אתה יכול לבוא בעשר? (רשמי)"
+    },
+    {
+     "en": "אתה רוצה קפה? (רשמי)"
+    },
+    {
+     "en": "מה שלומך? (לא רשמי)"
+    },
+    {
+     "en": "אתה בא למסיבה בשבת? (לא רשמי)"
+    },
+    {
+     "en": "אתם באים איתנו לים? (רבים)"
+    },
+    {
+     "en": "מחר אני לא צריך לעבוד."
+    }
+   ],
+   "pratica": {
+    "setting": "אמה לא שמעה את ההודעה הקולית של מרקו, ולכן בערב הוא מתקשר אליה שוב. הם היו אמורים להיפגש ביום חמישי כדי לתרגל אנגלית ואיטלקית, ועכשיו הם מעבירים את הפגישה ליום שישי.",
+    "lines": [
+     "היי אמה, זה מרקו. אני מתקשר בקשר לפגישה של יום חמישי.",
+     "היי, מרקו! מה קורה?",
+     "אני לא יכול ביום חמישי, כי אני צריך ללמוד למבחן. אפשר ביום שישי בחמש?",
+     "ביום שישי בחמש אני לא יכולה, כי אני צריכה ללכת לאסוף את אחותי. אתה פנוי בעשר בבוקר?",
+     "כן, אני פנוי בעשר. נפגש ב־Bar Roma, בסדר?",
+     "מצוין, ב־Bar Roma בעשר. ואתה בא למסיבה של ג'וליה בשבת?",
+     "ברור, אני בא! את באה עם אחותך?",
+     "כן, אנחנו באות ביחד. נתראה ביום שישי, מרקו!",
+     "נתראה ביום שישי, ביי!"
+    ],
+    "phrases": [
+     [
+      "לומר שאי אפשר להגיע",
+      "אני לא יכול לבוא ביום חמישי."
+     ],
+     [
+      "לתת סיבה",
+      "אני לא יכול, כי יש לי מבחן."
+     ],
+     [
+      "להציע יום אחר",
+      "אפשר ביום שישי במקום?"
+     ],
+     [
+      "לשאול אם מישהו פנוי",
+      "אתה פנוי ביום שישי בבוקר?"
+     ],
+     [
+      "להסכים",
+      "בסדר, זה מתאים לי."
+     ],
+     [
+      "לסרב בצער",
+      "אני מצטער, ביום שישי אחר הצהריים אני עסוק."
+     ],
+     [
+      "לקבוע שעה ומקום",
+      "ניפגש בעשר בבית הקפה."
+     ],
+     [
+      "לומר נתראה ביום מסוים",
+      "ביי, נתראה ביום שישי!"
+     ]
+    ],
+    "tf": [
+     "מרקו מתקשר בעניין הפגישה של יום חמישי.",
+     "אמה מתקשרת למרקו.",
+     "ביום חמישי מרקו צריך ללמוד למבחן.",
+     "אמה פנויה ביום שישי בחמש.",
+     "ביום שישי בחמש אמה צריכה ללכת לאסוף את אחותה.",
+     "הפגישה ביום שישי בעשר בערב.",
+     "הפגישה ב־Bar Roma.",
+     "המסיבה של ג'וליה ביום ראשון."
+    ]
+   },
+   "realia": [
+    {
+     "en": "מסיבת יום הולדת\nמתי: שבת 15 ביוני, בשמונה בערב\nאיפה: Via Saragozza 31, בולוניה\nמה להביא: קינוח או בקבוק יין\nטלפון: 339 555 0173, אני מחכה לתשובה שלכם!",
+     "tf": [
+      "זו מסיבת יום הולדת.",
+      "זו מסיבה לחג המולד.",
+      "המסיבה ביום שבת.",
+      "המסיבה ביום ראשון.",
+      "המסיבה ב־15 ביוני.",
+      "המסיבה מתחילה בשמונה בבוקר.",
+      "המסיבה בבולוניה.",
+      "המסיבה ברומא."
+     ]
+    },
+    {
+     "en": "יום הולדת שמח!\nל: ג'וליה\nברכות: איחולים לרגל יום הולדתך ה־29!\nבשבילך: מסיבה עליזה ושנה שמחה!\nחתימות: אמה, טום, פבלו ואנה",
+     "tf": [
+      "אלה ברכות ליום הולדת.",
+      "אלה ברכות לחג המולד.",
+      "הברכות הן בשביל ג'וליה.",
+      "הברכות הן בשביל אמה.",
+      "ג'וליה בת 29.",
+      "ג'וליה בת 19.",
+      "בשביל ג'וליה: מסיבה עליזה ושנה שמחה.",
+      "מופיעה החתימה של מרקו."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "היי אמה, זה מרקו. אני מצטער, אני לא יכול לבוא ביום חמישי, כי יש לי מבחן באוניברסיטה ואני צריך ללמוד. אפשר לקבוע ליום שישי בחמש, כמו ביום חמישי? את יכולה להתקשר הערב? תודה, ביי!",
+     "tf": [
+      "מרקו לא יכול לבוא ביום חמישי.",
+      "מרקו יכול לבוא ביום חמישי.",
+      "למרקו יש מבחן באוניברסיטה.",
+      "מרקו צריך ללמוד.",
+      "מרקו רוצה לקבוע ליום שישי בארבע.",
+      "מרקו מבקש מאמה להתקשר הערב.",
+      "מרקו מבקש מאמה להתקשר מחר."
+     ],
+     "questions": [
+      {
+       "q": "באיזה יום מרקו לא יכול לבוא?",
+       "options": [
+        "שבת",
+        "יום חמישי",
+        "יום שישי"
+       ]
+      },
+      {
+       "q": "למה מרקו לא יכול לבוא?",
+       "options": [
+        "הוא צריך לעבוד",
+        "הוא נוסע לים",
+        "יש לו מבחן באוניברסיטה"
+       ]
+      },
+      {
+       "q": "איזה יום מרקו מציע במקום זאת?",
+       "options": [
+        "יום ראשון",
+        "יום רביעי",
+        "יום שישי"
+       ]
+      }
+     ]
+    }
+   ],
    "writing": {
     "prompt": "חברה איטלקייה הזמינה אתכם למסיבה בשבת, אבל אתם לא יכולים לבוא. כתבו תשובה קצרה: הודו לה, הסבירו למה אתם לא יכולים לבוא והציעו לעשות משהו יחד ביום אחר."
+   },
+   "writing2": {
+    "prompt": "כתבו הזמנה למסיבה או לארוחת ערב: אמרו מה האירוע, באיזה יום ובאיזו שעה, איפה, ודבר אחד שהאורח יכול להביא (15-30 מילים)."
    },
    "speaking": {
     "prompt": "ספרו על יום ההולדת שלכם ועל התוכניות שלכם.",
@@ -4821,16 +7940,4625 @@ ITALIANO.addLanguage({
      "התאריך של יום ההולדת שלכם",
      "מה אתם רוצים לעשות לכבודו",
      "מה אתם צריכים ומה אתם יכולים לעשות בסוף השבוע הזה",
-     "התוכניות שלכם לקיץ"
+     "מה אתם רוצים לעשות בסוף השבוע הבא"
+    ]
+   }
+  },
+  "a1-11": {
+   "subtitle": "מקומות בעיר: מה יש ואיפה",
+   "goals": [
+    "לנקוב בשמות של מקומות בעיר",
+    "לומר מה יש ומה אין באזור",
+    "לומר היכן נמצא מקום ביחס למקום אחר",
+    "לומר אם יש הרבה או מעט מדבר מסוים",
+    "לבקש מידע במשרד תיירות"
+   ],
+   "vocab": [
+    [
+     "תחנה (תחנת רכבת)",
+     "סליחה, איפה התחנה?"
+    ],
+    [
+     "כיכר",
+     "הכיכר יפה מאוד."
+    ],
+    [
+     "מרכז העיר",
+     "אני גר במרכז העיר."
+    ],
+    [
+     "מוזיאון",
+     "המוזיאון נמצא במרכז העיר."
+    ],
+    [
+     "בית מרקחת",
+     "יש בית מרקחת כאן בסביבה?"
+    ],
+    [
+     "סופרמרקט",
+     "איפה הסופרמרקט?"
+    ],
+    [
+     "בנק",
+     "אמא שלי עובדת בבנק."
+    ],
+    [
+     "מלון",
+     "המלון נמצא במרכז העיר."
+    ],
+    [
+     "תחנה (של אוטובוס)",
+     "התחנה משמאל."
+    ],
+    [
+     "אוטובוס",
+     "האוטובוס למרכז העיר נמצא כאן."
+    ],
+    [
+     "אצטדיון",
+     "האצטדיון גדול ומודרני."
+    ],
+    [
+     "כנסייה",
+     "בכיכר יש כנסייה עתיקה."
+    ],
+    [
+     "חניון",
+     "החניון נמצא מאחורי הסופרמרקט."
+    ],
+    [
+     "בניין, ארמון",
+     "המשרד שלי נמצא בבניין מודרני."
+    ],
+    [
+     "גורד שחקים",
+     "במילאנו יש הרבה גורדי שחקים."
+    ],
+    [
+     "גשר",
+     "הגשר ישן, אבל הוא יפה."
+    ],
+    [
+     "שכונה",
+     "אני גר בשכונה ישנה."
+    ],
+    [
+     "העיר העתיקה",
+     "העיר העתיקה של בולוניה יפה מאוד."
+    ],
+    [
+     "פארק",
+     "בימי ראשון אני יוצא לטיול בפארק."
+    ],
+    [
+     "ספרייה",
+     "אני לומד בספרייה אחר הצהריים."
+    ],
+    [
+     "עירייה",
+     "העירייה נמצאת בכיכר, מול הכנסייה."
+    ],
+    [
+     "קרוב",
+     "התחנה קרובה."
+    ],
+    [
+     "רחוק",
+     "המוזיאון רחוק?"
+    ],
+    [
+     "ברגל",
+     "אני חוזר הביתה ברגל."
+    ],
+    [
+     "חדש",
+     "הסופרמרקט חדש וגדול מאוד."
+    ],
+    [
+     "ישן",
+     "סבא שלי גר בבית ישן."
+    ],
+    [
+     "מכוער",
+     "גורד השחקים גבוה ומכוער."
+    ],
+    [
+     "אזור",
+     "באזור יש שני בתי מרקחת."
+    ],
+    [
+     "עתיק, ישן",
+     "הגשר עתיק מאוד."
+    ],
+    [
+     "מודרני",
+     "התחנה חדשה ומודרנית."
+    ],
+    [
+     "תנועה (בכבישים)",
+     "במרכז תמיד יש עומס תנועה."
+    ],
+    [
+     "שקט, רגוע",
+     "בערב הפארק שקט."
+    ],
+    [
+     "מלא חיים / תוסס",
+     "השכונה תוססת: יש בה הרבה בתי קפה."
+    ],
+    [
+     "מימין, ימינה",
+     "הבנק מימין."
+    ],
+    [
+     "משמאל, שמאלה",
+     "בית הקפה משמאל."
+    ],
+    [
+     "ליד, לצד",
+     "בית המרקחת נמצא ליד הסופרמרקט."
+    ],
+    [
+     "מול, לפני",
+     "אני מחכה לקיארה מול הקולנוע."
+    ],
+    [
+     "מאחורי",
+     "הגינה מאחורי הבית."
+    ],
+    [
+     "בין",
+     "הבנק נמצא בין בית הקפה לבית המרקחת."
+    ],
+    [
+     "מול",
+     "התחנה נמצאת מול בית החולים."
+    ],
+    [
+     "בפנים",
+     "בתוך המוזיאון אין בית קפה."
+    ],
+    [
+     "שם",
+     "חדר הכושר שם, מימין."
+    ],
+    [
+     "בחוץ",
+     "הכלב מחכה בחוץ."
+    ],
+    [
+     "באמצע",
+     "באמצע הכיכר יש בית קפה קטן."
+    ]
+   ],
+   "fields": [
+    "מקומות",
+    "תיאור מקום",
+    "מיקום"
+   ],
+   "grammar": [
+    {
+     "h": "יש: c'è, ci sono; molti, pochi",
+     "body": "משתמשים ב־**c'è** + שם עצם ביחיד כדי לומר *יש* (אחד), וב־**ci sono** + שם עצם ברבים כדי לומר *יש* (כמה). בשאלה פשוט משנים את האינטונציה: **C'è una banca?** בשלילה מוסיפים **non** לפני: **non c'è**, **non ci sono**.\n\nאל תבלבלו בין **c'è** ל־**è**. **C'è** אומר שמשהו קיים במקום כלשהו; **è** אומר איפה נמצא דבר מוכר: **C'è un parco?** - **Sì, è lì, a destra.**\n\nכדי לומר *הרבה* או *מעט*, שמים **molti** או **pochi** לפני שם העצם. הם מתאימים לו: **molti negozi**, **molte chiese**, **pochi bar**, **poche farmacie**. ביחידה 14 תמצאו את כל משפחת המילים האלה.",
+     "table": [
+      [
+       "c'è",
+       "יש (יחיד)",
+       "C'è un bar."
+      ],
+      [
+       "ci sono",
+       "יש (רבים)",
+       "Ci sono due bar."
+      ],
+      [
+       "non c'è",
+       "אין (יחיד)",
+       "Non c'è un museo."
+      ],
+      [
+       "non ci sono",
+       "אין (רבים)",
+       "Non ci sono ristoranti."
+      ],
+      [
+       "ci sono molti / molte",
+       "יש הרבה",
+       "Ci sono molti negozi."
+      ],
+      [
+       "ci sono pochi / poche",
+       "יש מעט",
+       "Ci sono poche farmacie."
+      ]
+     ],
+     "examples": [
+      "סליחה, יש בית מרקחת באזור?",
+      "במרכז יש הרבה חנויות ושני מוזיאונים.",
+      "כאן אין חניון.",
+      "יש סופרמרקט? כן, הוא ליד הבנק."
+     ]
+    },
+    {
+     "h": "a + תווית: al, allo, all', alla, ai, agli, alle; וגם in centro, in banca",
+     "body": "**A** מתחברת לתווית שאחריה: **a + il** הופך ל־**al**, **a + la** הופך ל־**alla**, וכן הלאה. אתם כבר אומרים **alle otto**, **all'una** ו־**al cinema**.\n\nעם מקומות יומיומיים אין כלל שאפשר להסיק. רבים מהם לוקחים **in** בלי תווית: **in centro**, **in piazza**, **in banca**, **in farmacia**, **in ufficio**, **in albergo**. כמה לוקחים **a** לבדה: **a casa**, **a scuola**. אחרים לוקחים **a** + תווית: **al supermercato**, **al bar**, **alla stazione**. למדו כל מקום יחד עם המילית הקטנה שלו.\n\nכשהמקום מוזכר בשמו או מתואר, התווית חוזרת: **in banca**, אבל **alla banca di piazza della Pace**; **in albergo**, אבל **all'albergo Verdi**.",
+     "table": [
+      [
+       "a + il",
+       "al",
+       "al museo"
+      ],
+      [
+       "a + lo",
+       "allo",
+       "allo stadio"
+      ],
+      [
+       "a + l'",
+       "all'",
+       "all'ufficio turistico"
+      ],
+      [
+       "a + la",
+       "alla",
+       "alla stazione"
+      ],
+      [
+       "a + i",
+       "ai",
+       "ai musei"
+      ],
+      [
+       "a + gli",
+       "agli",
+       "agli studenti"
+      ],
+      [
+       "a + le",
+       "alle",
+       "alle fermate"
+      ]
+     ],
+     "examples": [
+      "בימי שבת אני הולך לסופרמרקט.",
+      "מחר אני הולך לבית המרקחת.",
+      "פאולה בבית, אבל לואיג'י במשרד.",
+      "בימי ראשון קיארה הולכת לקונצרטים בכיכר."
+     ]
+    },
+    {
+     "h": "איפה דברים נמצאים: davanti a, dietro, accanto a, di fronte a, vicino a, lontano da, tra",
+     "body": "אחרי כמה מילות מיקום בא שם העצם ישירות: **dietro la banca**, **dentro il museo** (*בתוך המוזיאון*). אחרות צריכות **a**, שמתחברת לתווית: **accanto al bar**, **davanti alla stazione**, **di fronte al museo**, **vicino alla piazza**.\n\n**Lontano** לוקח **da**: **lontano da qui**, **lontano da via Roma**. **Tra** משמשת עם שני מקומות המחוברים ב־**e**: **tra la banca e il bar**.\n\n**Vicino** ו־**lontano** הם גם שמות תואר. אחרי **è** הם יכולים להתאים לשם העצם: **La stazione è vicina.** **La mia casa è lontana da qui.** הם יכולים גם להישאר ללא שינוי: **La farmacia è vicino alla piazza.** שתי האפשרויות נכונות.\n\n**A destra** ו־**a sinistra** אומרים באיזה צד: **La farmacia è a sinistra.** **Qui** פירושו *כאן* ו־**lì** פירושו *שם*.",
+     "table": [
+      [
+       "davanti a",
+       "לפני (מקדימה)",
+       "davanti alla stazione"
+      ],
+      [
+       "dietro",
+       "מאחורי",
+       "dietro la banca"
+      ],
+      [
+       "accanto a",
+       "ליד",
+       "accanto al bar"
+      ],
+      [
+       "di fronte a",
+       "מול",
+       "di fronte al museo"
+      ],
+      [
+       "vicino a",
+       "קרוב ל־",
+       "vicino alla piazza"
+      ],
+      [
+       "lontano da",
+       "רחוק מ־",
+       "lontano da qui"
+      ],
+      [
+       "tra",
+       "בין",
+       "tra la banca e il bar"
+      ],
+      [
+       "a destra, a sinistra",
+       "מימין, משמאל",
+       "La fermata è a destra."
+      ]
+     ],
+     "examples": [
+      "החנות של אלנה נמצאת ליד בית המרקחת.",
+      "בית הקפה נמצא מול העירייה.",
+      "החניון נמצא בין הכנסייה לפארק.",
+      "חדר הכושר קרוב לביתי, אבל המשרד רחוק מכאן."
+     ]
+    }
+   ],
+   "phrases": [
+    "אני גר בשכונה שקטה מאוד.",
+    "יש כספומט קרוב לכאן?",
+    "יש הרבה מסעדות במרכז.",
+    "כאן יש מעט חנויות.",
+    "התחנה נמצאת מול הכנסייה.",
+    "בית המרקחת נסגר בשבע וחצי.",
+    "סליחה, העיר העתיקה רחוקה?",
+    "לא, זה קרוב: חמש דקות ברגל.",
+    "אני הולך לחדר הכושר כל יום.",
+    "השכונה שלי יפה ותוססת.",
+    "בערב אין עומס תנועה.",
+    "הפארק גדול ויפה מאוד.",
+    "אתה גר קרוב לתחנה?",
+    "הבית שלי רחוק מכאן.",
+    "המסעדה נמצאת בין הבנק לקולנוע.",
+    "בתוך התחנה יש בית קפה.",
+    "נפגשים מול המוזיאון?",
+    "הולכים לפארק ברגל?",
+    "הבניין שממול עתיק מאוד.",
+    "החנות פתוחה גם בימי ראשון.",
+    "אחרי השיעור אני הולך הביתה.",
+    "הולכים ברגל? זה קרוב.",
+    "כדי להגיע למוזיאון צריך ללכת ימינה.",
+    "אחרי הבנק צריך ללכת שמאלה.",
+    "נלך הערב למרכז?"
+   ],
+   "dialogue": {
+    "setting": "ביום שבת, 8 ביוני, שבוע לפני המסיבה שלה, ג'וליה מראה לטום את via Saragozza, הרחוב שבו היא גרה: טום מחפש מקום מגורים חדש.",
+    "lines": [
+     "טום, אתה מחפש בית? הנה השכונה שלי: via Saragozza.",
+     "כאן שקט! יש כאן פארק?",
+     "כן, יש פארק גדול, ליד הבית שלי.",
+     "ויש חנויות?",
+     "מעטות, אבל יש סופרמרקט: הוא שם, ליד הבנק.",
+     "ואיפה התחנה?",
+     "בכיכר, ליד בית המרקחת. לבית הספר אני לוקחת את קו 25.",
+     "וה־Palestra Energia קרוב לכאן, נכון?",
+     "היא ב־via Mazzini, מימין: אני הולכת לחדר הכושר ברגל.",
+     "ואיפה הבית שלך?",
+     "הנה, זה מספר 31. ה־Bar Sole ממול: הוא טוב מאוד ותמיד יש בו הרבה אנשים.",
+     "איזה יופי! השכונה מאוד מוצאת חן בעיניי."
+    ],
+    "questions": [
+     {
+      "en": "איך נראית השכונה של ג'וליה?"
+     },
+     {
+      "en": "איפה הפארק?"
+     },
+     {
+      "en": "יש הרבה חנויות?"
+     },
+     {
+      "en": "איפה הסופרמרקט?"
+     },
+     {
+      "en": "איפה התחנה?"
+     },
+     {
+      "en": "איזה אוטובוס ג'וליה לוקחת לבית הספר?"
+     }
+    ]
+   },
+   "drills": [
+    "במרכז העיר יש בנק.",
+    "בוורונה יש שתי תחנות.",
+    "אין בית מרקחת כאן בסביבה.",
+    "סליחה, יש בית קפה בכיכר?",
+    "יש מוזיאונים בבולוניה?",
+    "אין כאן מסעדות: בואו נלך למרכז.",
+    "ליד התחנה יש מלון מודרני.",
+    "במילאנו יש הרבה בניינים מודרניים.",
+    "ברומא יש הרבה כנסיות עתיקות.",
+    "ב־via Dante יש מעט חנויות.",
+    "בערב יש מעט אנשים בכיכר.",
+    "סליחה, איפה הבנק? - הוא שם, מימין.",
+    "הספרייה נמצאת ב־via Mazzini.",
+    "איפה החניון? - הוא מאחורי הכנסייה.",
+    "איפה העירייה? - היא בכיכר, ליד הבנק.",
+    "אין כאן גורדי שחקים: הבניינים ישנים.",
+    "בימי שבת מרקו הולך לאצטדיון.",
+    "ביום ראשון אני הולך למוזיאון עם אחותי.",
+    "ניפגש בתחנה בשמונה?",
+    "אני לומד באוניברסיטת בולוניה.",
+    "אני נותן את העוגיות לילדים.",
+    "המורה נותן את שיעורי הבית לתלמידים.",
+    "הספרייה נפתחת בתשע.",
+    "החנות נסגרת בשבע וחצי.",
+    "ניפגש בכיכר בשש?",
+    "הערב אנחנו אוכלים ארוחת ערב במרכז העיר.",
+    "אבא שלי עובד בבנק.",
+    "אני חוזר הביתה בשבע.",
+    "אני קונה לחם בסופרמרקט.",
+    "נלך לבית הקפה? אקח קפה.",
+    "אחותי מחכה בתחנה.",
+    "התחנה נמצאת מול הבנק.",
+    "החניון נמצא מאחורי המוזיאון.",
+    "בית המרקחת נמצא ליד התחנה.",
+    "בית הקפה נמצא מול המוזיאון.",
+    "האצטדיון רחוק מכאן.",
+    "בית הקפה נמצא בין בית המרקחת לבנק.",
+    "הכנסייה נמצאת קרוב לפארק.",
+    "סליחה, התחנה נמצאת מימין? - לא, היא משמאל.",
+    "אני מחכה ללאורה מול הכנסייה.",
+    "בית המרקחת נמצא ליד המסעדה.",
+    "בית החולים רחוק מכאן: אני לוקח את האוטובוס.",
+    "אני גר מול בית הספר.",
+    "העירייה נמצאת בין הכנסייה למוזיאון.",
+    "התחנה נמצאת קרוב לכיכר.",
+    "הקולנוע מימין, התיאטרון משמאל.",
+    "אני כאן, מול התחנה. איפה אתה? (לא רשמי)",
+    "סליחה, יש סופרמרקט קרוב לכאן?",
+    "הנה הבית שלי: אני גר כאן.",
+    "סליחה, החניון רחוק? - כן, מכאן זה שלושים דקות ברגל.",
+    "אנחנו בפארק. גם אתה בא לכאן? (לא רשמי)",
+    "אני גר בבולוניה, אבל אחי גר בנאפולי: שם יש ים.",
+    "בית הקפה לא כאן: הוא שם, מאחורי הכנסייה.",
+    "אתה בקולנוע? אני כאן בכיכר: אבוא לשם מיד. (לא רשמי)",
+    "אחר הצהריים אני הולך לספרייה ולומד שם עם מרקו."
+   ],
+   "roleplay": {
+    "scenario": "שכן חדש בדיוק עבר לדירה הסמוכה. הוא שואל אתכם מה יש בשכונה ואיפה זה נמצא. ענו, והמליצו על מקום אחד שאתם אוהבים."
+   },
+   "culture": "בשכונה איטלקית חפשו T גדולה על שלט מחוץ לחנות קטנה: היא מסמנת את ה־tabaccheria. היא מוכרת הרבה יותר מטבק: כרטיסי אוטובוס, בולים, טעינות לטלפון והרבה דברים קטנים לשימוש יומיומי. יחד עם בית הקפה וקיוסק העיתונים, היא אחד המקומות שבהם השכונה נפגשת: אנשים עוצרים בדרך לעבודה, קונים כרטיס ומחליפים כמה מילים עם הבעלים.",
+   "reading": {
+    "en": "בוקר טוב, גברת סמית!\n\nה־Hotel Verdi נמצא במרכז, ב־Via Roma. התחנה קרובה: עשר דקות ברגל. היא מאחורי הבנק.\n\nלידנו יש שתי מסעדות ויש בית קפה טוב מאוד. ב־Piazza Garibaldi יש בית מרקחת. הסופרמרקט רחוק, אבל יש אוטובוס: התחנה בכיכר, מימין.\n\nהמוזיאון קרוב, ב־Via Dante.\n\nנתראה מחר!\nסטפנו, Hotel Verdi",
+    "questions": [
+     {
+      "en": "מי כותב את ההודעה?"
+     },
+     {
+      "en": "איפה נמצא ה־Hotel Verdi?"
+     },
+     {
+      "en": "האם התחנה רחוקה?"
+     },
+     {
+      "en": "איפה התחנה?"
+     },
+     {
+      "en": "כמה מסעדות יש ליד המלון?"
+     },
+     {
+      "en": "איך בית הקפה?"
+     }
+    ],
+    "tf": [
+     "ה־Hotel Verdi נמצא ב־via Roma.",
+     "התחנה רחוקה.",
+     "ליד המלון יש שתי מסעדות.",
+     "התחנה נמצאת מול הבנק.",
+     "בית המרקחת נמצא ב־piazza Garibaldi.",
+     "ליד המלון יש שלושה בתי קפה.",
+     "המוזיאון נמצא ב־via Dante.",
+     "הסופרמרקט קרוב."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "c'è או ci sono?",
+     "bins": [
+      "c'è",
+      "ci sono"
+     ]
+    },
+    {
+     "en": "אני גר בשכונה שקטה. כאן יש פארק גדול ויש שני בתי קפה. אין בית מרקחת, אבל יש סופרמרקט: הוא ליד הבנק. בערב אני הולך לפארק ברגל."
+    },
+    {
+     "en": "אתה גר רחוק מכאן? (לא רשמי)"
+    },
+    {
+     "en": "אתה הולך למרכז ברגל? (רשמי)"
+    },
+    {
+     "ask": "a + תווית היידוע: al, alla או allo?",
+     "bins": [
+      "al",
+      "alla",
+      "allo"
+     ]
+    },
+    {
+     "en": "אתה גר ליד הפארק? (לא רשמי)"
+    },
+    {
+     "en": "אתה עובד ליד התחנה? (רשמי)"
+    },
+    {
+     "en": "הכנסיות עתיקות."
+    },
+    {
+     "en": "הבניין מודרני."
+    }
+   ],
+   "pratica": {
+    "setting": "אמה הולכת ללשכת התיירות ב־piazza Maggiore כדי לשאול מה יש לאחותה לעשות במרכז.",
+    "lines": [
+     "בוקר טוב. מה יש במרכז שמעניין לראות? זה בשביל אחותי.",
+     "העיר העתיקה יפה מאוד: יש בה בניינים עתיקים, הרבה כנסיות וה־Museo civico.",
+     "איפה המוזיאון? הוא פתוח גם בימי שני?",
+     "הוא ב־via Dante, במספר ארבע. לא בימי שני: הוא נפתח מיום שלישי עד יום ראשון, בעשר, ונסגר בשש בערב.",
+     "כמה עולה הכרטיס לאדם אחד?",
+     "שמונה אירו, אבל סטודנטים משלמים חמישה אירו.",
+     "יש לכם גם מפה? אחותי מתאכסנת ב־Hotel Verdi, ב־via Roma. המוזיאון רחוק מ־via Roma?",
+     "הנה מפה. לא, המוזיאון קרוב: חמש עשרה דקות ברגל.",
+     "מצוין! תודה, זה מאוד אדיב מצדך.",
+     "על לא דבר, שיהיה לך יום נעים."
+    ],
+    "phrases": [
+     [
+      "לשאול מה יש לראות",
+      "מה יש יפה בעיר?"
+     ],
+     [
+      "לשאול איפה משהו נמצא",
+      "סליחה, איפה ה־Museo civico?"
+     ],
+     [
+      "לשאול מתי מקום פתוח",
+      "המוזיאון פתוח גם בימי ראשון?"
+     ],
+     [
+      "לשאול כמה עולה כרטיס",
+      "כמה עולה כרטיס למוזיאון?"
+     ],
+     [
+      "לשאול על כרטיס מוזל",
+      "כמה זה עולה לסטודנטים?"
+     ],
+     [
+      "לבקש מפה",
+      "אפשר לקבל ממך מפה?"
+     ],
+     [
+      "לשאול אם זה רחוק",
+      "המוזיאון רחוק מכאן?"
+     ],
+     [
+      "להודות על המידע",
+      "תודה, אתה מאוד אדיב."
+     ]
+    ],
+    "tf": [
+     "אמה שואלת מה יש במרכז שמעניין לראות.",
+     "המוזיאון נמצא ב־via Roma.",
+     "בעיר העתיקה יש הרבה כנסיות.",
+     "בימי שני אמה ואחותה יכולות ללכת למוזיאון.",
+     "בשבע בערב המוזיאון סגור.",
+     "מ־via Roma למוזיאון זה שלושים דקות ברגל.",
+     "הפקיד נותן לאמה מפה.",
+     "סטודנטים משלמים 8 אירו."
+    ]
+   },
+   "realia": [
+    {
+     "en": "Museo civico\nכתובת | via Dante 4\nמיום שלישי עד יום ראשון | 10:00-18:00\nיום שני | סגור\nמחיר | 8 אירו\nסטודנטים ואזרחים ותיקים | 5 אירו\nילדים ובני נוער | אינם משלמים",
+     "tf": [
+      "בימי שני המוזיאון סגור.",
+      "אזרחים ותיקים משלמים 5 אירו.",
+      "המוזיאון פתוח גם בימי ראשון.",
+      "בימי שלישי המוזיאון סגור.",
+      "בני נוער משלמים 8 אירו.",
+      "סטודנט משלם 8 אירו על הכרטיס.",
+      "המוזיאון נפתח בעשר.",
+      "ילדים משלמים 5 אירו."
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "חבר בא לבקר אתכם. כתבו הודעה קצרה שמתארת את האזור שבו אתם גרים: מה יש בסביבה ואיך למצוא את תחנת האוטובוס."
+   },
+   "writing2": {
+    "prompt": "כתבו מייל ללשכת התיירות: שאלו מה יש לראות בעיר, מתי ה־Museo civico פתוח וכמה זה עולה (15-30 מילים)."
+   },
+   "speaking": {
+    "prompt": "תארו את העיר או היישוב שבו אתם גרים.",
+    "points": [
+     "איפה אתם גרים",
+     "מה יש במרכז העיר",
+     "מה קרוב ומה רחוק",
+     "איך אתם חוזרים הביתה"
     ]
    }
   },
   "a1-12": {
-   "subtitle": "מדברים על העבר",
+   "subtitle": "לשאול איך מגיעים ולהסביר כיוונים",
    "goals": [
-    "לספר מה עשיתם אתמול או בשבוע שעבר",
-    "לבנות את ה-passato prossimo עם avere ועם essere",
-    "להשתמש בביטויי זמן נפוצים לעבר"
+    "לשאול בנימוס איך מגיעים",
+    "להסביר כיוונים לחבר",
+    "לעקוב אחר הוראות הגעה על מפה",
+    "לומר למישהו מה לא לעשות",
+    "להבין שלטי רחוב נפוצים"
+   ],
+   "vocab": [
+    [
+     "ישר, כל הזמן ישר",
+     "התחנה? כל הזמן ישר!"
+    ],
+    [
+     "להמשיך",
+     "המשיכו עד הכיכר ואז פנו ימינה."
+    ],
+    [
+     "לפנות",
+     "בצומת השני אני פונה שמאלה."
+    ],
+    [
+     "עכשיו",
+     "עכשיו אני בתחנת האוטובוס."
+    ],
+    [
+     "לחצות",
+     "אנחנו חוצים את הכביש ברמזור."
+    ],
+    [
+     "עד",
+     "לך ישר עד בית המרקחת."
+    ],
+    [
+     "אחורה, חזרה",
+     "הבנק סגור: אנחנו חוזרים אחורה."
+    ],
+    [
+     "ללכת אחרי, לעקוב",
+     "לכו אחרי המורה, חבר'ה!"
+    ],
+    [
+     "בקצה של",
+     "בית הקפה נמצא בקצה הרחוב, מימין."
+    ],
+    [
+     "לעבור, לחלוף על פני",
+     "עבור את הכנסייה ופנה שמאלה."
+    ],
+    [
+     "לעצור",
+     "האוטובוס עוצר מול התחנה."
+    ],
+    [
+     "כיוון",
+     "סליחה, זה הכיוון הנכון למרכז?"
+    ],
+    [
+     "לכיוון",
+     "אנחנו הולכים לכיוון הפארק."
+    ],
+    [
+     "רחוב, דרך",
+     "זו הדרך למרכז העיר?"
+    ],
+    [
+     "צומת",
+     "בצומת יש רמזור."
+    ],
+    [
+     "רמזור",
+     "חכה ברמזור!"
+    ],
+    [
+     "תייר",
+     "התייר מחפש את התחנה."
+    ],
+    [
+     "פינה",
+     "הבנק נמצא בפינה, משמאל."
+    ],
+    [
+     "מעבר חצייה",
+     "תמיד חצה במעבר החצייה."
+    ],
+    [
+     "מדרכה",
+     "הילדים משחקים על המדרכה."
+    ],
+    [
+     "כיכר תנועה",
+     "בכיכר קח את הרחוב השני."
+    ],
+    [
+     "סגור",
+     "הספרייה סגורה בימי ראשון."
+    ],
+    [
+     "פתוח",
+     "הסופרמרקט פתוח עד תשע בערב."
+    ],
+    [
+     "כניסה",
+     "הכניסה למוזיאון נמצאת בכיכר."
+    ],
+    [
+     "בחינם",
+     "לילדים המוזיאון בחינם."
+    ],
+    [
+     "אסור",
+     "אסור לעשן בספרייה."
+    ],
+    [
+     "מותר",
+     "מותר לעשן כאן?"
+    ],
+    [
+     "לחנות (עם רכב)",
+     "אני לא יכול לחנות במרכז."
+    ],
+    [
+     "לעשן",
+     "אבא שלי לא מעשן."
+    ],
+    [
+     "להיכנס",
+     "ניכנס למוזיאון?"
+    ],
+    [
+     "יציאה",
+     "היציאה מהתחנה נמצאת משמאל."
+    ],
+    [
+     "רחוב חד־סטרי",
+     "במרכז יש הרבה רחובות חד־סטריים."
+    ],
+    [
+     "ראשון",
+     "זה היום הראשון שלי בבולוניה."
+    ],
+    [
+     "שני",
+     "השיעור השני מתחיל בשלוש."
+    ],
+    [
+     "שלישי",
+     "הבחינה השלישית קלה."
+    ],
+    [
+     "רביעי",
+     "אפריל הוא החודש הרביעי בשנה."
+    ],
+    [
+     "חמישי",
+     "היום אני בקפה החמישי שלי!"
+    ],
+    [
+     "שישי",
+     "שבת היא היום השישי בשבוע."
+    ],
+    [
+     "שביעי",
+     "יולי הוא החודש השביעי בשנה."
+    ],
+    [
+     "שמיני",
+     "התחנה השמינית היא תחנת הרכבת."
+    ],
+    [
+     "תשיעי",
+     "אנחנו בשיעור התשיעי."
+    ],
+    [
+     "עשירי",
+     "פאולה חוגגת את יום ההולדת העשירי של בתה."
+    ],
+    [
+     "אחרון",
+     "האוטובוס האחרון הוא באחת עשרה וחצי."
+    ],
+    [
+     "פעם",
+     "זו הפעם הראשונה שאני מגיע לפרארה."
+    ]
+   ],
+   "fields": [
+    "כיוונים",
+    "מילים ברחוב",
+    "שלטים",
+    "מספרים סודרים"
+   ],
+   "grammar": [
+    {
+     "h": "ציווי (imperativo): tu ו־voi",
+     "body": "הציווי (imperativo) משמש למתן הוראות והכוונה. השתמשו בצורת **tu** כשפונים לאדם אחד שאומרים לו tu, ובצורת **voi** כשפונים לכמה אנשים (קבוצה, כיתה).\n\nפעלים סדירים, צורת tu: פעלים ב־**-are** מסתיימים ב־**-a** (**guarda!**); פעלים ב־**-ere** וב־**-ire** הם באותה צורה כמו בהווה (**prendi!**, **apri!**, **finisci!**). פעלים סדירים, צורת voi: אותה צורה כמו בהווה (**guardate!**, **prendete!**, **aprite!**, **finite!**).\n\nל־**Andare**, **fare**, **dare** ול־**stare** יש צורת tu קצרה לצד צורת ההווה (**vai!** או **va'!**); ל־**dire** יש **di'!**. **Essere** ו־**avere** חריגים בשני הגופים, כפי שהטבלה מראה: **sii!**, **siate!**; **abbi!**, **abbiate!**.\n\nצורת השלילה ל־tu היא **non** + שם הפועל (ראו סעיף 2).\n\nעם אנשים שאומרים להם **Lei**, ברמה הזו משתמשים ב־**deve** או ב־**può** + שם הפועל (**Deve girare a destra.**, **Può prendere l'autobus.**). **Scusi** ו־**senta** הן צורות Lei שלומדים עכשיו כמילים קבועות למשיכת תשומת לב; שאר צורות ה־Lei יבואו בהמשך.",
+     "table": [
+      [
+       "guardare",
+       "guarda!",
+       "guardate!"
+      ],
+      [
+       "prendere",
+       "prendi!",
+       "prendete!"
+      ],
+      [
+       "aprire",
+       "apri!",
+       "aprite!"
+      ],
+      [
+       "finire",
+       "finisci!",
+       "finite!"
+      ],
+      [
+       "andare",
+       "vai! / va'!",
+       "andate!"
+      ],
+      [
+       "fare",
+       "fai! / fa'!",
+       "fate!"
+      ],
+      [
+       "dare",
+       "dai! / da'!",
+       "date!"
+      ],
+      [
+       "stare",
+       "stai! / sta'!",
+       "state!"
+      ],
+      [
+       "dire",
+       "di'!",
+       "dite!"
+      ],
+      [
+       "essere",
+       "sii!",
+       "siate!"
+      ],
+      [
+       "avere",
+       "abbi!",
+       "abbiate!"
+      ],
+      [
+       "rimanere",
+       "rimani!",
+       "rimanete!"
+      ],
+      [
+       "leggere",
+       "leggi!",
+       "leggete!"
+      ]
+     ],
+     "examples": [
+      "פנה ימינה אחרי בית המרקחת.",
+      "חבר'ה, פתחו את הספר והביטו בלוח!",
+      "לך ישר עד הגשר.",
+      "היה ילד טוב בבית הספר!"
+     ]
+    },
+    {
+     "h": "הציווי בשלילה",
+     "body": "כדי לומר לאדם אחד שאומרים לו **tu** לא לעשות משהו, משתמשים ב־**non** + שם הפועל: **Non girare!**, **Non attraversare qui!** זה אולי מפתיע, אבל זו הצורה היחידה.\n\nב־**voi** לא קורה שום דבר מיוחד: מוסיפים **non** לפני הצורה הרגילה: **Non girate!**, **Non andate a piedi!**\n\nלצורות הקצרות אין שלילה משלהן: **va'!** הופך ל־**non andare!**, **fa'!** הופך ל־**non fare!**",
+     "table": [
+      [
+       "tu",
+       "Parla!",
+       "Non parlare!"
+      ],
+      [
+       "voi",
+       "Parlate!",
+       "Non parlate!"
+      ],
+      [
+       "tu",
+       "Vai!",
+       "Non andare!"
+      ],
+      [
+       "voi",
+       "Andate!",
+       "Non andate!"
+      ]
+     ],
+     "examples": [
+      "אל תיקח את via Cavour, זה הרחוב הלא נכון!",
+      "חבר'ה, אל תדברו במהלך הבחינה!",
+      "פנה ימינה, אל תפנה שמאלה!"
+     ]
+    },
+    {
+     "h": "מספרים סודרים: מ־primo עד decimo",
+     "body": "מספרים סודרים מציינים את המקום בסדר: ראשון, שני, שלישי. הם פועלים כמו שמות תואר ב־**-o** ומתאימים לשם העצם: **primo**, **prima**, **primi**, **prime**. הם באים לפני שם העצם: **la prima strada**, **il secondo semaforo**, **la terza fermata**.\n\nבהוראות דרך משמיטים לעיתים קרובות את שם העצם כשהוא ברור: **la seconda a destra** (הרחוב השני מימין), **la terza a sinistra**.\n\nבספרות כותבים אותם עם אות קטנה מורמת: **1º** ל־**primo**, **1ª** ל־**prima**. **Ultimo** (אחרון) פועל באותו אופן: **l'ultima fermata**.",
+     "table": [
+      [
+       "1º",
+       "primo",
+       "ראשון"
+      ],
+      [
+       "2º",
+       "secondo",
+       "שני"
+      ],
+      [
+       "3º",
+       "terzo",
+       "שלישי"
+      ],
+      [
+       "4º",
+       "quarto",
+       "רביעי"
+      ],
+      [
+       "5º",
+       "quinto",
+       "חמישי"
+      ],
+      [
+       "6º",
+       "sesto",
+       "שישי"
+      ],
+      [
+       "7º",
+       "settimo",
+       "שביעי"
+      ],
+      [
+       "8º",
+       "ottavo",
+       "שמיני"
+      ],
+      [
+       "9º",
+       "nono",
+       "תשיעי"
+      ],
+      [
+       "10º",
+       "decimo",
+       "עשירי"
+      ]
+     ],
+     "examples": [
+      "בית המרקחת נמצא ברחוב הראשון מימין.",
+      "התחנה שלנו היא השלישית.",
+      "המוזיאון? הוא ברחוב השני משמאל.",
+      "המלון הוא הבניין השני משמאל."
+     ]
+    }
+   ],
+   "phrases": [
+    "סליחה, איפה התחנה?",
+    "יש בית מרקחת כאן בסביבה?",
+    "הבנק מימין, אחרי בית הקפה.",
+    "כל הזמן ישר, אחר כך שמאלה.",
+    "המלון רחוק מכאן?",
+    "התחנה נמצאת בכיכר, משמאל.",
+    "המוזיאון נמצא מימין, אחרי הכיכר.",
+    "התחנה קרובה, ישר קדימה.",
+    "פנה שמאלה ברמזור השני.",
+    "חצו את הכביש במעבר החצייה!",
+    "אל תחנה על מעבר החצייה!",
+    "סליחה, המוזיאון פתוח היום?",
+    "בית המרקחת פתוח גם בימי ראשון.",
+    "הכניסה חינם לסטודנטים.",
+    "המשך עד הכיכר, ואז פנה ימינה.",
+    "חזור אחורה עד הכיכר.",
+    "יש גלידריה בפינה.",
+    "אל תעשנו מול בית הספר!",
+    "החניון נמצא בקצה הרחוב.",
+    "הישאר על המדרכה, יש תנועה!",
+    "סליחה, יש בנק קרוב לכאן?"
+   ],
+   "dialogue": {
+    "setting": "רחוב בפרארה, שבת 22 ביוני. אמה מבלה את היום בפרארה עם אחותה לוסי ועוצרת אדם ברחוב כדי לשאול על הדרך.",
+    "lines": [
+     "סליחה, יש בית מרקחת כאן בסביבה?",
+     "כן, יש בית מרקחת ב-Piazza Garibaldi.",
+     "הוא רחוק?",
+     "לא, זה קרוב. צריך להמשיך ישר ואז לפנות לרחוב הראשון מימין, אחרי הבנק.",
+     "תודה. ואיפה התחנה?",
+     "התחנה רחוקה מכאן. יש אוטובוס.",
+     "איפה תחנת האוטובוס?",
+     "אפשר לחצות כאן וללכת שמאלה: התחנה אחרי הסופרמרקט.",
+     "ויש מסעדות טובות במרכז העיר?",
+     "כן, יש שתי מסעדות טובות מאוד בכיכר.",
+     "תודה רבה, אתה אדיב מאוד!",
+     "על לא דבר! יום נעים!"
+    ],
+    "questions": [
+     {
+      "en": "מה אמה מחפשת קודם?"
+     },
+     {
+      "en": "איפה בית המרקחת?"
+     },
+     {
+      "en": "בית המרקחת רחוק?"
+     },
+     {
+      "en": "איפה אמה צריכה לפנות כדי להגיע לבית המרקחת?"
+     },
+     {
+      "en": "איפה תחנת האוטובוס?"
+     },
+     {
+      "en": "כמה מסעדות טובות יש בכיכר?"
+     }
+    ]
+   },
+   "drills": [
+    "פאולה, קחי את הרחוב השני מימין! (לא רשמי)",
+    "לאורה, סיימי את שיעורי הבית לפני ארוחת הערב! (לא רשמי)",
+    "שרה, צאי לטייל במרכז! (לא רשמי)",
+    "אמה, תני את הספר לאחותך! (לא רשמי)",
+    "טום, אמור לג'וליה איפה אתה! (לא רשמי)",
+    "פרנקו, הסתכל על הרמזור ואז חצה! (לא רשמי)",
+    "אמה, אל תפני בכיכר: המשיכי ישר! (לא רשמי)",
+    "אבא, אל תחנה על המדרכה! (לא רשמי)",
+    "שרה, אל תלכי ברגל: קחי את האוטובוס! (לא רשמי)",
+    "טום, אל תלך שמאלה: לך ימינה! (לא רשמי)",
+    "רוברטו, אל תדבר בספרייה! (לא רשמי)",
+    "פאולה, אל תחצי כאן: יש הרבה תנועה! (לא רשמי)",
+    "פאולה, אל תדברי אנגלית בכיתה: דברי איטלקית! (לא רשמי)",
+    "ה־Bar Roma? הוא אחרי הרמזור השני.",
+    "זו הפעם השלישית שאני לוקח את האוטובוס הזה היום!",
+    "הבית של לאורה הוא הרביעי מימין, אחרי הבנק.",
+    "המוזיאון נמצא בתחנה החמישית של אוטובוס 25.",
+    "זו הבחינה השישית שלי באיטלקית.",
+    "היום הוא היום השביעי של הקורס.",
+    "היום יש את שיעור היוגה השמיני.",
+    "מחר הבן של פרנקו חוגג את יום ההולדת התשיעי שלו.",
+    "זה הקפה העשירי שלי היום!",
+    "בית הספר הוא השני משמאל, אחרי בית הקפה.",
+    "פרנקו, התחנה שלך היא הראשונה אחרי תחנת הרכבת. (לא רשמי)",
+    "הימים הראשונים של הקורס קשים.",
+    "שתי התחנות הראשונות נמצאות במרכז.",
+    "הפארק נמצא בתחנה האחרונה של האוטובוס.",
+    "המלון שלנו הוא הבניין החמישי אחרי הגשר.",
+    "חבר'ה, פתחו את המילון וחפשו את המילה! (רבים)",
+    "ילדים, הישארו על המדרכה: יש הרבה תנועה! (רבים)",
+    "חבר'ה, היו אדיבים כלפי התיירים! (רבים)",
+    "חבר'ה, אמרו למורה את שמכם! (רבים)",
+    "חבר'ה, קחו את אוטובוס 12 למרכז! (רבים)",
+    "חבר'ה, תאכלו איתנו ארוחת בוקר מחר! (רבים)",
+    "מרקו, המשך עד הרמזור ואז פנה ימינה! (לא רשמי)",
+    "חבר'ה, חצו את הכיכר ופנו ימינה! (רבים)",
+    "חבר'ה, לכו לספרייה ולמדו! (רבים)",
+    "חבר'ה, אל תפנו ל־via Mazzini! (רבים)",
+    "ילדים, אל תשחקו ברחוב: יש הרבה תנועה! (רבים)",
+    "חבר'ה, אל תלכו ברגל: זה רחוק! (רבים)",
+    "טום, אל תיקח את אוטובוס 25: זה הכיוון הלא נכון! (לא רשמי)",
+    "סבא, אל תעשן בבית! (לא רשמי)",
+    "חבר'ה, אל תחצו כאן: חצו ברמזור! (רבים)",
+    "חבר'ה, אל תדברו אנגלית במהלך השיעור! (רבים)",
+    "קיארה, תהיי נחמדה לסבתא שלך! (לא רשמי)",
+    "ילדים, היו ילדים טובים בכיתה היום! (רבים)",
+    "סילביה, הערב קראי ספר ואל תצפי בטלוויזיה! (לא רשמי)",
+    "ילדים, עכשיו קראו את השאלות ואחר כך כתבו! (רבים)",
+    "קרלה, הישארי בבית היום ותישני! (לא רשמי)",
+    "ילדים, הישארו בכיכר: אני הולך לבית המרקחת וחוזר מיד! (רבים)",
+    "אלנה, קודם קראי את התפריט ואחר כך הזמיני! (לא רשמי)",
+    "לאורה, פני ימינה אחרי הרמזור! (לא רשמי)",
+    "ילדים, הסתכלו שמאלה: הנה האוטובוס! (רבים)",
+    "קיארה, חצי את הכביש כאן, מול בית הספר! (לא רשמי)",
+    "פבלו, תמיד תחזיק את הדרכון אצלך! (לא רשמי)",
+    "סילביה, תמיד שמרי קצת כסף אצלך! (לא רשמי)",
+    "פבלו, היה מוכן בשבע וחצי: ההצגה מתחילה בשמונה! (לא רשמי)",
+    "אנה, תהיי רגועה: התחנה קרובה! (לא רשמי)"
+   ],
+   "roleplay": {
+    "scenario": "אתם תיירים בפירנצה, ואתם צריכים בית מרקחת ואחר כך את התחנה. עצרו בנימוס עובר אורח, שאלו איפה הם נמצאים ואם הם רחוקים, והודו לו."
+   },
+   "culture": "בכתובת איטלקית המספר בא אחרי שם הרחוב: via Saragozza 31, via dei Mille 12. המילה שלפני השם מגלה איזה סוג רחוב זה: via הוא רחוב רגיל, viale שדרה רחבה, לעיתים עם עצים, corso רחוב ראשי, בדרך כלל במרכז, piazza כיכר, ו־vicolo סמטה צרה. במרכזי ערים עתיקים רבים תראו שלט ZTL (zona a traffico limitato, אזור תנועה מוגבלת): רק תושבים ורכבים מורשים רשאים לנסוע שם, ולכן רכבים של מבקרים אינם מורשים ומצלמות קונסות את מי שנכנס.",
+   "reading": {
+    "en": "ברוכים הבאים ל־Scuola di lingue Due Torri! בית הספר נמצא ב־via dei Mille 12.\n\nבאוטובוס: בתחנת הרכבת קחו את אוטובוס 25. התחנה שלכם היא השלישית. מהתחנה זה שתי דקות ברגל: חצו את הכביש ברמזור ופנו ימינה. הכניסה נמצאת ליד ה־Bar Roma.\n\nברגל: זה חמש עשרה דקות. צאו מתחנת הרכבת ופנו שמאלה. המשיכו ישר עד הכיכר עם הכנסייה. אחרי הכנסייה פנו ימינה: אתם ב־via dei Mille. אל תחצו הרחק ממעברי החצייה: יש הרבה תנועה!",
+    "questions": [
+     {
+      "en": "איפה בית הספר?"
+     },
+     {
+      "en": "איזה אוטובוס לוקחים התלמידים בתחנת הרכבת?"
+     },
+     {
+      "en": "איזו תחנה היא הנכונה?"
+     },
+     {
+      "en": "כמה דקות ברגל מהתחנה עד בית הספר?"
+     },
+     {
+      "en": "היכן חוצים את הכביש מהתחנה?"
+     },
+     {
+      "en": "איפה הכניסה לבית הספר?"
+     }
+    ],
+    "tf": [
+     "בית הספר נמצא ב־via dei Mille.",
+     "בתחנת הרכבת אתם (רבים) לוקחים את אוטובוס 12.",
+     "הכניסה נמצאת ליד ה־Bar Roma.",
+     "התחנה של בית הספר היא הרביעית.",
+     "מתחנת הרכבת זה חמש עשרה דקות ברגל.",
+     "מהתחנה לבית הספר זה עשר דקות ברגל.",
+     "יש כנסייה בכיכר.",
+     "זה בית ספר למוזיקה."
+    ]
+   },
+   "tasks": [
+    {
+     "right": [
+      "Entra da qui.",
+      "Esci da qui.",
+      "Qui non puoi fumare.",
+      "Oggi non puoi entrare.",
+      "Non devi pagare."
+     ]
+    },
+    {},
+    {
+     "ask": "מספר סודר או מספר מונה?",
+     "bins": [
+      "מספר סודר",
+      "מספר מונה"
+     ]
+    },
+    {
+     "ask": "מי אומר זאת: מי ששואל את הדרך או מי שנותן הוראות הגעה?",
+     "bins": [
+      "שואלים את הדרך",
+      "נותנים הוראות הגעה"
+     ]
+    },
+    {
+     "en": "היי חבר'ה! המסיבה אצלי בבית, ב־via Verdi 8. מהכיכר לכו ב־via Roma והמשיכו ישר. ברמזור השני פנו שמאלה. אל תחצו את הכביש הרחק ממעבר החצייה: יש תנועה! הבית שלי הוא השלישי מימין, ליד חנות הגלידה."
+    },
+    {
+     "en": "אל תפנה ימינה! (לא רשמי)"
+    },
+    {
+     "en": "אל תחצו כאן! (רבים)"
+    },
+    {
+     "en": "אל תלך למרכז! (לא רשמי)"
+    },
+    {
+     "en": "אל תיקח את הדרך הזאת! (לא רשמי)"
+    },
+    {
+     "en": "המשיכו עד הכיכר! (רבים)"
+    },
+    {
+     "en": "אל תחנו כאן! (רבים)"
+    },
+    {
+     "en": "לך לאורך via Roma! (לא רשמי)"
+    },
+    {
+     "en": "אל תעשן מול הכניסה! (לא רשמי)"
+    }
+   ],
+   "pratica": {
+    "setting": "שבת 15 ביוני, ערב המסיבה של ג'וליה. טום מגיע באוטובוס לבדו בפעם הראשונה, יורד ב־Piazza della Pace ואינו בטוח שהוא זוכר את הדרך, ולכן הוא מתקשר לג'וליה והיא מכוונת אותו עד הדלת שלה.",
+    "lines": [
+     "היי טום! איפה אתה?",
+     "אני ב־Piazza della Pace. יש כאן תחנה של אוטובוס 25 ובית מרקחת.",
+     "מצוין. לך לאורך via Saragozza, ישר.",
+     "בסדר. ואיפה אני פונה?",
+     "המשך ישר ועבור על פני הבנק והסופרמרקט.",
+     "ומה עם via Mazzini? זה ליד הרמזור, נכון?",
+     "כן, אבל אל תפנה ל־via Mazzini! חצה ברמזור והמשך.",
+     "ואז? איפה הבית שלך?",
+     "הבית שלי הוא השלישי משמאל, מול ה־Bar Sole.",
+     "יופי: הבית השלישי משמאל. אני רואה את ה־Bar Sole! ואני רואה גם אותך!"
+    ],
+    "phrases": [
+     [
+      "לומר איפה אתם נמצאים",
+      "אני בתחנת האוטובוס, ליד תחנת הרכבת."
+     ],
+     [
+      "לשאול לאן ללכת",
+      "סליחה, איפה אני פונה?"
+     ],
+     [
+      "לומר למישהו ללכת ישר",
+      "המשך ישר עד סוף הרחוב."
+     ],
+     [
+      "לומר למישהו לפנות",
+      "ברמזור פנה שמאלה."
+     ],
+     [
+      "לומר למישהו לא לקחת רחוב",
+      "אל תיקח את הרחוב השני מימין."
+     ],
+     [
+      "לומר למישהו לחצות",
+      "חצה בצומת, ליד בית הקפה."
+     ],
+     [
+      "לומר איזו דלת או איזה בניין זה",
+      "הבית שלי מול הכנסייה."
+     ],
+     [
+      "לוודא שהבנת",
+      "אני פונה לרחוב השלישי מימין, נכון?"
+     ]
+    ],
+    "tf": [
+     "טום נמצא ב־Piazza della Pace.",
+     "ב־Piazza della Pace יש תחנה של קו 25 ובנק.",
+     "טום צריך לעבור על פני הבנק והסופרמרקט.",
+     "הבית של ג'וליה הוא השני משמאל.",
+     "טום צריך לחצות ליד הרמזור.",
+     "טום נמצא בתחנה.",
+     "הבית של ג'וליה מול Bar Sole.",
+     "טום רואה את Bar Sole."
+    ]
+   },
+   "realia": [
+    {
+     "en": "האזור של ג'וליה. Via Saragozza עוברת מ־piazza della Pace אל viale del Parco. Via Cavour, via Mazzini ו־via della Chiesa יוצאות מ־via Saragozza. מקומות: תחנת האוטובוס, בית המרקחת, הבנק, הסופרמרקט, הכנסייה, חדר הכושר, הבית של ג'וליה, Bar Sole והפארק.",
+     "tf": [
+      "יש באזור תחנת אוטובוס.",
+      "כדי להגיע ל־via Mazzini, פונים שמאלה ליד הרמזור.",
+      "חדר הכושר נמצא ב־via Mazzini.",
+      "Via della Chiesa נמצאת לפני הסופרמרקט.",
+      "יש באזור שדרה.",
+      "בית הקפה באזור הוא Bar Roma.",
+      "Piazza Garibaldi נמצאת באזור.",
+      "השדרה באזור היא viale della Pace."
+     ],
+     "routes": [
+      "קח את via Saragozza והמשך ישר. חצה ליד הרמזור: זה משמאל, מול Bar Sole.",
+      "המשך ישר לאורך via Saragozza. ליד הרמזור פנה ימינה אל via Mazzini. זה משמאל.",
+      "קח את via Saragozza. אחרי הסופרמרקט פנה שמאלה אל via della Chiesa והמשך ישר. זה משמאל.",
+      "לך לאורך via Saragozza עד הסוף וחצה: זה מולך."
+     ]
+    },
+    {
+     "en": "שלטים בעיר\nסגור בימי שני\nכניסה\nיציאה\nאסור לעשן\nרחוב חד־סטרי\nמוזיאון העיר: כניסה חופשית ביום ראשון הראשון של החודש",
+     "tf": [
+      "הכניסה ל־Museo civico חופשית ביום ראשון הראשון של החודש.",
+      "הכניסה ל־Museo civico חופשית בכל יום ראשון.",
+      "מותר לעשן כאן.",
+      "זה סגור בימי שני.",
+      "פעם בחודש הכניסה ל־Museo civico חופשית.",
+      "אין כאן יציאה.",
+      "הרחוב הזה חד־סטרי.",
+      "הכניסה ל־Museo civico אף פעם לא חופשית."
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "כתבו הוראות הגעה לחבר, מתחנת אוטובוס או מתחנת רכבת אל הבית שלכם: שלושה או ארבעה שלבים עם ציווי ב־tu ואבן דרך אחת (20-40 מילים)."
+   },
+   "speaking": {
+    "prompt": "הסתכלו במפה של האזור של ג'וליה והסבירו את הדרך מתחנת האוטובוס לשני מקומות, שלב אחר שלב.",
+    "points": [
+     "מאיפה אתם מתחילים",
+     "איזה רחוב לקחת ואיפה לפנות",
+     "על מה אתם עוברים בדרך",
+     "איפה נמצא כל מקום"
+    ]
+   }
+  },
+  "a1-13": {
+   "subtitle": "רכבות, כרטיסים ולוחות זמנים",
+   "goals": [
+    "לקנות כרטיס רכבת ולשאול מה השעה ואיזה רציף",
+    "לקרוא לוח יציאות וכרטיס",
+    "להבין הודעה בתחנת רכבת",
+    "לומר כמה זמן נמשכת נסיעה",
+    "לבקש מידע מאדם זר בעזרת Sa ...?"
+   ],
+   "vocab": [
+    [
+     "רכבת",
+     "הרכבת לרומא בעשר."
+    ],
+    [
+     "טיול, נסיעה",
+     "הנסיעה באוטובוס בין־עירוני ארוכה אך שקטה."
+    ],
+    [
+     "מכונית",
+     "פאולה נוסעת לעבודה במכונית."
+    ],
+    [
+     "ספינה",
+     "בנאפולי אני לוקח את הספינה לקאפרי."
+    ],
+    [
+     "רכבת תחתית",
+     "במילאנו אני לוקח לעתים קרובות את הרכבת התחתית."
+    ],
+    [
+     "חשמלית",
+     "החשמלית עוצרת מול תחנת הרכבת."
+    ],
+    [
+     "מטוס",
+     "רוברטו מגיע מלונדון במטוס."
+    ],
+    [
+     "אופניים",
+     "קיארה נוסעת לעבודה באופניים."
+    ],
+    [
+     "קטנוע",
+     "בן הדוד שלי נוסע לבית הספר בקטנוע."
+    ],
+    [
+     "שדה תעופה",
+     "שדה התעופה רחוק מהמרכז."
+    ],
+    [
+     "מונית",
+     "בלילה אני לוקח מונית."
+    ],
+    [
+     "אוטובוס בין־עירוני",
+     "האוטובוס לפירנצה עולה שמונה אירו."
+    ],
+    [
+     "אופנוע",
+     "לרוברטו יש אופנוע חדש."
+    ],
+    [
+     "כרטיס",
+     "יש לי כרטיס לרכבת של שמונה."
+    ],
+    [
+     "משרד מידע",
+     "משרד המידע נמצא ליד הקופה."
+    ],
+    [
+     "קופה (לכרטיסים)",
+     "הקופה נפתחת בשש."
+    ],
+    [
+     "לוח זמנים; שעות פתיחה",
+     "אני מסתכל בלוח הזמנים של הרכבות."
+    ],
+    [
+     "במחיר מלא, לגבי כרטיס",
+     "הכרטיס במחיר מלא עולה תשעה אירו."
+    ],
+    [
+     "מוזל, על כרטיס",
+     "לילדים יש כרטיס מוזל."
+    ],
+    [
+     "מבוגר",
+     "שני מבוגרים וילד, בבקשה."
+    ],
+    [
+     "קרון (של רכבת)",
+     "הקרון שלנו הוא האחרון."
+    ],
+    [
+     "רציף",
+     "הרכבת לראוונה יוצאת מרציף שלוש."
+    ],
+    [
+     "יציאה (לדרך)",
+     "היציאה היא בשמונה ועשר."
+    ],
+    [
+     "הגעה",
+     "ההגעה לרומא היא באחת עשרה."
+    ],
+    [
+     "איחור",
+     "הרכבת ממילאנו מאחרת."
+    ],
+    [
+     "מקום (ישיבה)",
+     "המקום שלי נמצא לצד המקום שלך."
+    ],
+    [
+     "לצאת לדרך, לעזוב",
+     "האוטובוס הבין־עירוני יוצא בשבע."
+    ],
+    [
+     "להגיע",
+     "האוטובוס הבין־עירוני מגיע לפירנצה בעשר."
+    ],
+    [
+     "לומר, להגיד",
+     "סליחה, מה אתה אומר? אני לא מבין."
+    ],
+    [
+     "לדעת",
+     "שרה יודעת לשחות טוב מאוד."
+    ],
+    [
+     "לבקש, לשאול",
+     "אני מבקש את לוח הזמנים במשרד המידע."
+    ],
+    [
+     "לרדת",
+     "אמה יורדת מהאוטובוס בכיכר."
+    ],
+    [
+     "לעלות",
+     "אנחנו עולים על הרכבת ברציף שבע."
+    ],
+    [
+     "לתקף (כרטיס)",
+     "באוטובוס צריך לתקף את הכרטיס."
+    ],
+    [
+     "אם",
+     "אם מאוחר, אני חוזר הביתה במונית."
+    ]
+   ],
+   "fields": [
+    "תחבורה",
+    "בתחנה",
+    "פעלי נסיעה והפעלים של היחידה"
+   ],
+   "grammar": [
+    {
+     "h": "מילת יחס + תווית: al, dal, del, nel, sul",
+     "body": "מילות היחס **a** (ל־, ב־), **da** (מ־), **di** (של), **in** (ב־) ו־**su** (על) מתחברות לתווית היידוע שבאה אחריהן ונהפכות למילה אחת: **da** + **il** נותן **dal**, **su** + **il** נותן **sul**. את השורה של **a** אתם כבר מכירים מיחידה 11: **al bar**, **alla stazione**.\n\nהסיומת היא תמיד התווית שהייתם משתמשים בה בכל מקרה: **il binario** נותן **dal binario**, **lo zaino** נותן **nello zaino**, **l'aeroporto** נותן **all'aeroporto**, **le otto** נותן **delle otto**. שימו לב ש־**in** נהפך ל־**ne-** ו־**di** נהפך ל־**de-**: **in** + **la** נותן **nella**, **di** + **i** נותן **dei**.\n\nמילות היחס **con**, **per** ו־**tra** נשארות נפרדות: **con il treno**, **per la stazione**.\n\nברוב המדינות משתמשים ב־**in** בלי תווית (**in Italia**, **in Spagna**), אבל מדינה ששמה ברבים לוקחת **in** + תווית: **negli Stati Uniti**, **nei Paesi Bassi**. עם עיר משתמשים בדרך כלל ב־**a** לבדה, בלי תווית: **a Boston**, **a Firenze**.",
+     "table": [
+      [
+       "a",
+       "al, allo, all', alla",
+       "ai, agli, alle"
+      ],
+      [
+       "da",
+       "dal, dallo, dall', dalla",
+       "dai, dagli, dalle"
+      ],
+      [
+       "di",
+       "del, dello, dell', della",
+       "dei, degli, delle"
+      ],
+      [
+       "in",
+       "nel, nello, nell', nella",
+       "nei, negli, nelle"
+      ],
+      [
+       "su",
+       "sul, sullo, sull', sulla",
+       "sui, sugli, sulle"
+      ]
+     ],
+     "examples": [
+      "הרכבת לפירנצה יוצאת מרציף שבע.",
+      "אנחנו לוקחים את הרכבת של שמונה ועשר.",
+      "הכרטיסים נמצאים בתרמיל.",
+      "אחותו של טום גרה בארצות הברית, בבוסטון."
+     ]
+    },
+    {
+     "h": "Dire ו־sapere",
+     "body": "**Dire** (לומר, להגיד) ו־**sapere** (לדעת) הם פעלים חריגים: הצורות שלהם אינן לפי התבנית הסדירה, ולכן לומדים אותן מהטבלה. ל־**dire** יש **dic-** בכל הצורות מלבד **voi dite**. הטבלה כוללת גם את **partire** (לצאת, לעזוב): זהו פועל סדיר ב־**-ire**, כמו **dormire** (**parto, parti, parte** ...), ותזדקקו לו בחלק 3.\n\n**Sa ...?** ו־**Sai ...?** פותחות שאלה למי שאולי יודע את התשובה. את **Sa ...?** אומרים למי שפונים אליו ב־Lei: **Scusi, sa dov'è il binario 7?** היא הדרך המנומסת לשאול אדם זר. את **Sai ...?** אומרים לחבר שפונים אליו ב־tu: **Sai dov'è la fermata?**\n\nאם אינכם יודעים, התשובה היא **Non lo so** (אני לא יודע): למדו אותה כמקשה אחת.\n\n**Sapere** + שם הפועל פירושו לדעת איך לעשות משהו: **So cucinare** (אני יודע לבשל).\n\nכדי לשאול על מילה באיטלקית, אומרים **Come si dice ...?** (איך אומרים ...?): **Come si dice 'ticket' in italiano?**",
+     "table": [
+      [
+       "io",
+       "dico",
+       "so",
+       "parto"
+      ],
+      [
+       "tu",
+       "dici",
+       "sai",
+       "parti"
+      ],
+      [
+       "lui / lei / Lei",
+       "dice",
+       "sa",
+       "parte"
+      ],
+      [
+       "noi",
+       "diciamo",
+       "sappiamo",
+       "partiamo"
+      ],
+      [
+       "voi",
+       "dite",
+       "sapete",
+       "partite"
+      ],
+      [
+       "loro",
+       "dicono",
+       "sanno",
+       "partono"
+      ]
+     ],
+     "examples": [
+      "סליחה, אתה יודע איפה הקופה?",
+      "אני לא יודע, אני צריך לשאול את שרה.",
+      "מה המורה אומר?",
+      "פבלו יודע לדבר ספרדית ואנגלית."
+     ]
+    },
+    {
+     "h": "Ci vuole, ci vogliono; da ... a; partire per",
+     "body": "**Ci vuole** ו־**ci vogliono** אומרות כמה זמן משהו לוקח: **ci vuole** באה עם יחיד (**ci vuole un'ora**), **ci vogliono** עם רבים (**ci vogliono due ore**). השאלה היא **Quanto tempo ci vuole?** אותן שתי צורות אומרות גם מה נדרש: **Per il treno ci vuole il biglietto** (לרכבת צריך כרטיס), **Per due persone ci vogliono due biglietti** (לשני אנשים צריך שני כרטיסים).\n\nלמסלול משתמשים ב־**da** ... **a** ...: **da Bologna a Firenze**. אומרים **partire per** ליעד (**parto per Roma**) ו־**partire da** ממקום או מרציף (**parte dal binario 3**). אומרים **arrivare a** לעיר (**arrivo a Firenze**), **arrivare in** למדינה או לאזור (**arrivare in Toscana**), וגם **arrivare alla stazione**.\n\nלאמצעי תחבורה משתמשים ב־**in** בלי תווית: **in treno**, **in autobus**, **in macchina**. כשמתכוונים לאמצעי מסוים, משתמשים ב־**con** + תווית: **con il treno delle 8:10**, **con l'autobus 25**. ברגל זה **a piedi**.\n\n**Se** (אם) נלמדת כאן כתבנית קבועה אחת, מקשה שלמה ללמוד: **Se è tardi, torno a casa in taxi.** (אם מאוחר, אני חוזר הביתה במונית.)",
+     "table": [
+      [
+       "ci vuole (+ יחיד)",
+       "זה לוקח",
+       "Ci vuole un'ora."
+      ],
+      [
+       "ci vogliono (+ רבים)",
+       "זה לוקח",
+       "Ci vogliono trentotto minuti."
+      ],
+      [
+       "Quanto tempo ci vuole?",
+       "כמה זמן זה לוקח?",
+       "Quanto tempo ci vuole in treno?"
+      ],
+      [
+       "da ... a ...",
+       "מ־... ל־...",
+       "da Bologna a Firenze"
+      ],
+      [
+       "partire per",
+       "לצאת ל־",
+       "Parto per Firenze."
+      ],
+      [
+       "partire da",
+       "לצאת מ־",
+       "Il treno parte dal binario 5."
+      ],
+      [
+       "arrivare a",
+       "להגיע ל־",
+       "Arriviamo a Firenze alle nove."
+      ],
+      [
+       "in treno, in autobus, a piedi",
+       "ברכבת, באוטובוס, ברגל",
+       "Vado a Firenze in treno."
+      ]
+     ],
+     "examples": [
+      "מחר אני הולך לעבודה באופניים, לא ברגל.",
+      "מבולוניה למודנה לוקח שלושים דקות ברכבת.",
+      "הרכבת לוונציה יוצאת מרציף שמונה.",
+      "כמה זמן לוקח ללכת ברגל עד התחנה?"
+     ]
+    }
+   ],
+   "phrases": [
+    "כרטיס לפירנצה, בבקשה.",
+    "באיזו שעה יוצאת הרכבת הבאה?",
+    "מאיזה רציף יוצאת הרכבת?",
+    "כמה זמן לוקח באוטובוס בין־עירוני?",
+    "ברכבת התחתית זה לוקח עשר דקות.",
+    "הרכבת מאחרת?",
+    "סליחה, אתה יודע איפה משרד המידע?",
+    "אני צריך לתקף את הכרטיס?",
+    "באיזו תחנה אני צריך לרדת?",
+    "אפשר לשלם בכרטיס אשראי?",
+    "סליחה, המקום פנוי?",
+    "עלה לרכבת, מאוחר!",
+    "מחר אני לוקח את הרכבת של שמונה.",
+    "אני נוסע לתחנה באוטובוס.",
+    "איפה אפשר לקנות את כרטיס האוטובוס?",
+    "באיזו שעה הרכבת מגיעה לראוונה?",
+    "אנחנו צריכים לצאת מוקדם מחר.",
+    "אני רוצה לנסוע לפירנצה ביום שבת.",
+    "אתה יודע באיזו שעה יוצא האוטובוס?",
+    "ברגל זה לוקח רבע שעה.",
+    "מחר אנחנו נוסעים לראוונה ברכבת.",
+    "איפה אפשר להוציא כרטיס?",
+    "אתה יכול להגיד לי באיזו שעה יוצאת הרכבת?",
+    "אני לא יודע: שאל במשרד המידע.",
+    "אני מעדיף לנסוע באופניים, לא במכונית."
+   ],
+   "dialogue": {
+    "setting": "בבית הקפה של בית הספר, פבלו שואל את שרה מה הדרך הטובה ביותר להגיע לפירנצה.",
+    "lines": [
+     "היי שרה! ביום שבת אנה ואני יוצאים לפירנצה.",
+     "איזה יופי! אתם נוסעים ברכבת או באוטובוס?",
+     "אני לא יודע. את יודעת כמה זמן זה לוקח ברכבת?",
+     "כן, ברכבת זה לוקח שלושים ושמונה דקות.",
+     "ובאוטובוס?",
+     "באוטובוס זה לוקח שעתיים.",
+     "שעתיים? זה הרבה! וכמה עולה הכרטיס?",
+     "הרכבת עולה 15 אירו, האוטובוס 8.",
+     "בסדר, ניקח את הרכבת. באיזו שעה היא יוצאת?",
+     "יש רכבת בשמונה ועשר.",
+     "ובערב, כדי לחזור?",
+     "יש רכבת ב־19:20. קנו את הכרטיסים בתחנה!"
+    ],
+    "questions": [
+     {
+      "en": "מתי פבלו ואנה יוצאים?"
+     },
+     {
+      "en": "לאן פבלו ואנה נוסעים?"
+     },
+     {
+      "en": "כמה זמן זה לוקח ברכבת?"
+     },
+     {
+      "en": "כמה זמן זה לוקח באוטובוס?"
+     },
+     {
+      "en": "כמה עולה הכרטיס לרכבת?"
+     },
+     {
+      "en": "כמה עולה הכרטיס לאוטובוס?"
+     }
+    ]
+   },
+   "drills": [
+    "הערב אני הולך לקולנוע.",
+    "אני חוזר מהמשרד בשש.",
+    "הספר של הסטודנט על השולחן.",
+    "הספרים של הסטודנטים כאן.",
+    "אמה יורדת מהמכונית מול בית הספר.",
+    "הדרכון נמצא בתרמיל.",
+    "אנחנו עולים על האוטובוס של תשע.",
+    "אני לוקח את האוטובוס של שבע.",
+    "מספר הטלפון נמצא ביומן.",
+    "רוברטו נוסע לשדה התעופה במכונית.",
+    "החתול ישן על המכונית.",
+    "האיחור של הרכבת הוא עשר דקות.",
+    "דודתי גרה בארצות הברית.",
+    "המורה מדבר אל התלמידים.",
+    "אני יורד מהחשמלית מול המוזיאון.",
+    "סליחה, אתה יודע באיזו שעה יוצאת הרכבת למודנה? (רשמי)",
+    "מרקו, אתה יודע איפה תחנת האוטובוס? (לא רשמי)",
+    "אני לא יודע לשחות.",
+    "אנחנו לא יודעים איפה רציף שלוש.",
+    "ההורים שלי לא יודעים לדבר אנגלית.",
+    "ג'וליה יודעת לבשל מאוד טוב.",
+    "אני תמיד אומר תודה.",
+    "מה אתה אומר, מרקו? רכבת או אוטובוס? (לא רשמי)",
+    "המורה תמיד אומר בוקר טוב לתלמידים.",
+    "אנחנו תמיד אומרים בוקר טוב לברמן.",
+    "חבר'ה, מה אתם אומרים? ניסע ברכבת? (רבים)",
+    "האיטלקים אומרים 'ciao' לחברים שלהם.",
+    "סליחה, מה אתה אומר? אני לא מבין. (רשמי)",
+    "אנה, את יודעת באיזו שעה נפתחת קופת הכרטיסים? (לא רשמי)",
+    "המורה, אתה יודע כמה עולה הכרטיס לראוונה? (רשמי)",
+    "מהבית שלי לאוניברסיטה זה לוקח עשרים דקות.",
+    "במטוס זה לוקח שעה.",
+    "מהתחנה למוזיאון זה לוקח חמש דקות ברגל.",
+    "בקטנוע זה לוקח רבע שעה.",
+    "מחר פאולה יוצאת לרומא.",
+    "האוטובוס לראוונה יוצא מהתחנה בשבע.",
+    "מרומא לנאפולי זה לוקח שעתיים ברכבת.",
+    "ממילאנו לוונציה זה לוקח שלוש שעות במכונית.",
+    "אני נוסע לעבודה ברכבת התחתית.",
+    "אמא שלי הולכת למרכז העיר ברגל.",
+    "פאולה מגיעה לוונציה בעשר.",
+    "סילביה מגיעה לאיטליה מחר.",
+    "כמה זמן זה לוקח מכאן לשדה התעופה?",
+    "כדי להגיע לים זה לוקח שעתיים.",
+    "אני נוסע לפירנצה ברכבת של תשע.",
+    "אתם יוצאים לקאפרי מחר? (רבים)",
+    "הנה הכרטיסים של הילדים.",
+    "אני יורד בתחנה הבאה.",
+    "אסור לעשן ברכבות.",
+    "התחנה נמצאת במרכז העיר.",
+    "קיארה ואלסנדרו נוסעים להולנד במטוס.",
+    "יש הרבה רכבות באיטליה?",
+    "בחג המולד טום חוזר לארצות הברית, לבוסטון.",
+    "באיזו שפה מדברים בגרמניה?",
+    "אמה אנגלייה, אבל יש לה הרבה חברים בצרפת.",
+    "סבא וסבתא שלי גרים בהולנד, בעיר קטנה.",
+    "שרה נוסעת לבית החולים באוטובוס.",
+    "פאולה חוזרת לנאפולי באוטובוס של שבע.",
+    "התחנה קרובה: אנחנו הולכים ברגל.",
+    "מרקו נוסע לאוניברסיטה בחשמלית מספר שש.",
+    "ביום שבת אני יוצא מוקדם: הרכבת היא בשמונה ועשר.",
+    "פבלו ואנה יוצאים לפירנצה בשבת בבוקר.",
+    "חבר'ה, באיזו שעה אתם יוצאים מחר? (רבים)"
+   ],
+   "roleplay": {
+    "scenario": "אתם בתחנה קטנה והרכבת שלכם לא מופיעה בלוח. שאלו את העובד אם היא מאחרת, מאיזה רציף היא יוצאת וכמה זמן נמשכת הנסיעה."
+   },
+   "culture": "באוטובוסים העירוניים קונים בדרך כלל את הכרטיס לפני העלייה, ב-tabaccheria (חנות טבק), בדוכן עיתונים או במכונה אוטומטית, ומתקפים אותו במכשיר שבתוך האוטובוס. נסיעה עם כרטיס שלא תוקף עלולה לעלות לכם בקנס.",
+   "reading": {
+    "en": "שלום לכולם!\n\nביום שישי אנחנו נוסעים לראוונה ברכבת. ניפגש בשעה 8:15 בתחנה, מול הקופה. הרכבת יוצאת ב־8:36 מרציף 3 ומגיעה לראוונה ב־9:50: הנסיעה נמשכת שעה ורבע.\n\nהכרטיס עולה 9 אירו. צריך לקנות את הכרטיס מראש ולהביא בקבוק מים. בדרך חזרה אנחנו נוסעים ברכבת של 18:05.\n\nאם יש לכם שאלות, כתבו לי או למזכירות בית הספר.\n\nנתראה בקרוב!\nפאולו ביאנקי",
+    "questions": [
+     {
+      "en": "מתי הצעירים נוסעים לראוונה?"
+     },
+     {
+      "en": "איך הם נוסעים לראוונה?"
+     },
+     {
+      "en": "באיזו שעה הם נפגשים בתחנה?"
+     },
+     {
+      "en": "איפה הם נפגשים?"
+     },
+     {
+      "en": "מאיזה רציף יוצאת הרכבת?"
+     },
+     {
+      "en": "כמה זמן נמשכת הנסיעה לראוונה?"
+     }
+    ],
+    "tf": [
+     "הצעירים נוסעים לראוונה ביום שישי.",
+     "הצעירים נוסעים לראוונה באוטובוס.",
+     "נקודת המפגש היא מול הקופה.",
+     "המפגש הוא בשעה 8:36.",
+     "הרכבת יוצאת מרציף 3.",
+     "הרכבת מגיעה לראוונה בשעה 9:15.",
+     "הנסיעה לראוונה נמשכת שעתיים.",
+     "הרכבת יוצאת בשעה 8:15."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "Ci vuole או ci vogliono?",
+     "bins": [
+      "ci vuole",
+      "ci vogliono"
+     ]
+    },
+    {
+     "ask": "הדובר משתמש ב־tu או ב־Lei?",
+     "bins": [
+      "tu",
+      "Lei"
+     ]
+    },
+    {
+     "en": "בשבת אמה יוצאת לוונציה. היא נוסעת לתחנה באוטובוס וקונה את הכרטיס בקופה. הרכבת יוצאת מרציף שמונה בשעה 8:22. מבולוניה לוונציה הנסיעה נמשכת שעתיים."
+    },
+    {
+     "en": "אתה יודע איפה הקופה? (רשמי)"
+    },
+    {
+     "en": "אתם יודעים איך אומרים 'binario' באנגלית? (רבים)"
+    },
+    {
+     "en": "אתם יוצאים מחר לרומא? (רבים)"
+    },
+    {
+     "en": "אנחנו תמיד אומרים תודה."
+    },
+    {
+     "en": "הילד לא יודע לשחות."
+    },
+    {
+     "en": "התלמיד אומר בוקר טוב למורה."
+    },
+    {
+     "en": "אני לא יודע באיזו שעה יוצא האוטובוס."
+    }
+   ],
+   "pratica": {
+    "setting": "בקופה של תחנת Bologna Centrale פבלו קונה כרטיסי הלוך ושוב לפירנצה לעצמו ולאחותו.",
+    "lines": [
+     "בוקר טוב. בשבת אני נוסע לפירנצה עם אחותי: הייתי רוצה שני כרטיסים.",
+     "הלוך או הלוך ושוב?",
+     "הלוך ושוב: אנחנו חוזרים לבולוניה בשבת בערב, ברכבת של 19:20.",
+     "בסדר. ובאיזו שעה אתם רוצים לצאת בשבת בבוקר?",
+     "ברכבת של 8:10. כמה זה עולה במחלקה שנייה?",
+     "חמישה עשר אירו לאדם בהלוך וחמישה עשר בחזור.",
+     "ומאיזה רציף היא יוצאת? כמה זמן נמשכת הנסיעה?",
+     "מרציף חמש. היא מגיעה לפירנצה בשמונה וארבעים ושמונה: הנסיעה נמשכת שלושים ושמונה דקות. לשני אנשים, הסך הכול הוא שישים אירו.",
+     "אני משלם במזומן: הנה 60 אירו. תודה ולהתראות!"
+    ],
+    "phrases": [
+     [
+      "לבקש כרטיס למקום מסוים",
+      "הייתי רוצה כרטיס לראוונה."
+     ],
+     [
+      "הלוך או הלוך ושוב",
+      "הלוך ושוב למודנה, בבקשה."
+     ],
+     [
+      "לשאול מתי יוצאת הרכבת הבאה",
+      "מתי יוצאת הרכבת הבאה לוונציה?"
+     ],
+     [
+      "לשאול איזה רציף",
+      "מאיזה רציף יוצאת הרכבת לרימיני?"
+     ],
+     [
+      "לשאול כמה זמן נמשכת הנסיעה",
+      "כמה זמן נמשכת הנסיעה לפירנצה?"
+     ],
+     [
+      "לשאול אם צריך להחליף רכבת",
+      "לראוונה, צריך לקחת רכבת נוספת?"
+     ],
+     [
+      "לשאול על המחיר",
+      "כמה עולה כרטיס למודנה?"
+     ],
+     [
+      "לשאול נוסע אחר",
+      "סליחה, אתה יודע באיזו שעה הרכבת מגיעה?"
+     ]
+    ],
+    "tf": [
+     "פבלו נוסע לפירנצה עם אחותו.",
+     "פבלו רוצה שלושה כרטיסים.",
+     "פבלו ואחותו חוזרים לבולוניה ביום ראשון.",
+     "פבלו ואחותו חוזרים ברכבת של 19:20.",
+     "פבלו רוצה לצאת ברכבת של 8:10.",
+     "פבלו שואל על המחיר במחלקה ראשונה.",
+     "הרכבת יוצאת מרציף 8.",
+     "הסך הכול הוא 30 אירו."
+    ]
+   },
+   "realia": [
+    {
+     "en": "יציאות\nשעה | יעד | רכבת | רציף | דקות איחור\n7:52 | Milano Centrale | מהירה | 6 | 0\n8:05 | רימיני | אזורית | 2 | 5\n8:10 | פירנצה | מהירה | 5 | 0\n8:22 | ונציה | מהירה | 8 | 10\n8:36 | ראוונה | אזורית | 3 | 0\n8:50 | מודנה | אזורית | 4 | 0",
+     "tf": [
+      "הרכבת ל־Milano Centrale יוצאת בשעה 7:52.",
+      "הרכבת ל־Milano Centrale יוצאת מרציף 2.",
+      "הרכבת לרימיני מאחרת בחמש דקות.",
+      "הרכבת לרימיני יוצאת בשעה 8:50.",
+      "הרכבת לפירנצה מאחרת.",
+      "הרכבת של 8:22 נוסעת לוונציה.",
+      "הרכבת לוונציה יוצאת מרציף 6.",
+      "הרכבת לראוונה מאחרת."
+     ]
+    },
+    {
+     "en": "כרטיס\nמ: Bologna Centrale\nאל: פירנצה\nיום: 06/07\nיציאה: 8:10\nהגעה: 8:48\nמחלקה: שנייה\nקרון ומושב: 4, 12A\nמחיר: 15.00 אירו",
+     "tf": [
+      "הרכבת יוצאת מ־Bologna Centrale.",
+      "הרכבת יוצאת מפירנצה.",
+      "הכרטיס הוא לוונציה.",
+      "הכרטיס הוא ל־06/07.",
+      "הרכבת יוצאת ב־8:10.",
+      "הרכבת יוצאת ב־8:48.",
+      "הרכבת מגיעה לפירנצה ב־9:48.",
+      "הכרטיס הוא במחלקה ראשונה."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "גבירותיי ורבותיי, בוקר טוב. הרכבת של שמונה ועשר לפירנצה לא יוצאת היום מרציף חמש. הרכבת יוצאת מרציף שבע. הרכבת של שמונה ועשר לפירנצה נמצאת ברציף שבע, לא ברציף חמש. תודה.",
+     "tf": [
+      "הרכבת נוסעת לפירנצה.",
+      "הרכבת נוסעת לוונציה.",
+      "הרכבת יוצאת בשמונה ועשר.",
+      "הרכבת יוצאת בשבע ועשר.",
+      "היום הרכבת יוצאת מרציף שבע.",
+      "היום הרכבת יוצאת מרציף חמש.",
+      "הרכבת נמצאת ברציף שמונה."
+     ],
+     "questions": [
+      {
+       "en": "לאן נוסעת הרכבת?"
+      },
+      {
+       "en": "באיזו שעה יוצאת הרכבת?"
+      },
+      {
+       "en": "מאיזה רציף יוצאת הרכבת היום?"
+      }
+     ]
+    },
+    {
+     "en": "גבירותיי ורבותיי, ערב טוב. הרכבת של 18:15 ממודנה מגיעה באיחור של עשר דקות, ב־18:25. הרכבת מגיעה לרציף ארבע. סליחה על האיחור.",
+     "tf": [
+      "הרכבת מגיעה ממודנה.",
+      "הרכבת מגיעה מפירנצה.",
+      "הרכבת מאחרת.",
+      "הרכבת מאחרת בחמש דקות.",
+      "הרכבת מגיעה ב־18:25.",
+      "הרכבת מגיעה ב־18:15.",
+      "הרכבת מגיעה לרציף ארבע.",
+      "הרכבת מגיעה לרציף חמש."
+     ],
+     "questions": [
+      {
+       "en": "מאיפה מגיעה הרכבת?"
+      },
+      {
+       "en": "בכמה דקות מאחרת הרכבת?"
+      },
+      {
+       "en": "באיזו שעה מגיעה הרכבת?"
+      }
+     ]
+    }
+   ],
+   "writing2": {
+    "prompt": "כתבו הודעת דואר אלקטרוני לחברת אוטובוסים או לחברת רכבות (15-30 מילים): אתם רוצים לנסוע מעיר אחת לעיר אחרת ביום מסוים. שאלו מהן שעות היציאה ומהו המחיר של כרטיס הלוך ושוב."
+   },
+   "speaking": {
+    "prompt": "אתם בקופת כרטיסים. אמרו לאן אתם רוצים לנסוע, מתי ואיזה כרטיס אתם רוצים; אחר כך שאלו שלוש שאלות.",
+    "points": [
+     "לאן אתם רוצים לנסוע",
+     "מתי אתם רוצים לצאת",
+     "איזה כרטיס אתם רוצים",
+     "שלוש שאלות: המחיר, הרציף וכמה זמן הנסיעה נמשכת"
+    ]
+   }
+  },
+  "a1-14": {
+   "subtitle": "שוק, סופרמרקט וכמויות",
+   "goals": [
+    "לבקש כמות של משהו ולומר כמה אתם רוצים",
+    "לשאול מה מחירו של דבר אחד ושל כמה דברים",
+    "לקנות בדוכן בשוק ובדלפק",
+    "לומר שיש הרבה, מעט או יותר מדי ממשהו",
+    "לעקוב אחר מתכון פשוט"
+   ],
+   "vocab": [
+    [
+     "שוק",
+     "בשבתות אני הולך לשוק."
+    ],
+    [
+     "לעשות קניות (של מצרכים)",
+     "אני עושה קניות בסופרמרקט."
+    ],
+    [
+     "יקר",
+     "היין הזה יקר."
+    ],
+    [
+     "זול, לא יקר",
+     "השוק זול."
+    ],
+    [
+     "לעשות שופינג",
+     "בשבתות ג'וליה עושה שופינג במרכז."
+    ],
+    [
+     "קצבייה",
+     "בקצבייה אני קונה עוף."
+    ],
+    [
+     "מאפייה; תנור",
+     "אני קונה לחם במאפייה ליד הבית."
+    ],
+    [
+     "מאפייה",
+     "המאפייה נפתחת בשבע."
+    ],
+    [
+     "ירקן",
+     "לירקן יש תפוזים טובים מאוד."
+    ],
+    [
+     "מכולת",
+     "המכולת נסגרת בשמונה."
+    ],
+    [
+     "לקוח",
+     "הלקוח מחכה ליד הקופה."
+    ],
+    [
+     "קניון",
+     "אנחנו נוסעים לקניון במכונית."
+    ],
+    [
+     "לעלות (מחיר)",
+     "בננות לא עולות הרבה."
+    ],
+    [
+     "מבצע; in offerta: במבצע",
+     "היום הגבינה במבצע."
+    ],
+    [
+     "חנות דגים",
+     "בימי שישי אני קונה דגים בחנות הדגים."
+    ],
+    [
+     "מעדנייה",
+     "במעדנייה שבכיכר יש נקניקים טובים מאוד."
+    ],
+    [
+     "תפוח",
+     "התפוחים טובים."
+    ],
+    [
+     "עגבנייה",
+     "אני אוהב עגבניות."
+    ],
+    [
+     "תפוח אדמה",
+     "אני קונה קילו תפוחי אדמה."
+    ],
+    [
+     "פטרייה",
+     "אני לא אוהב פטריות."
+    ],
+    [
+     "גזר",
+     "חתוך את הגזר, בבקשה."
+    ],
+    [
+     "קישוא",
+     "קישואים עולים שלושה אירו לקילו."
+    ],
+    [
+     "בצל",
+     "אני לא שם בצל ברוטב."
+    ],
+    [
+     "שום",
+     "מרקו לא אוכל שום."
+    ],
+    [
+     "תפוז",
+     "אני אוכל תפוז כל יום."
+    ],
+    [
+     "בננה",
+     "טום אוכל בננה בארוחת הבוקר."
+    ],
+    [
+     "אגס",
+     "האגסים קצת יקרים."
+    ],
+    [
+     "זית",
+     "שים כמה זיתים בסלט."
+    ],
+    [
+     "תות",
+     "תותים טעימים מאוד במאי."
+    ],
+    [
+     "לימון",
+     "הייתי רוצה תה עם לימון."
+    ],
+    [
+     "קילו",
+     "הייתי רוצה קילו תפוחים."
+    ],
+    [
+     "100 גרם",
+     "מאה גרם זיתים, בבקשה."
+    ],
+    [
+     "פרוסה",
+     "אפשר לקבל פרוסת עוגה?"
+    ],
+    [
+     "ביצה",
+     "בארוחת הבוקר אני אוכל ביצה."
+    ],
+    [
+     "סלמי",
+     "הסלמי מלוח מדי בשבילי."
+    ],
+    [
+     "גרם",
+     "etto אחד הוא מאה גרם."
+    ],
+    [
+     "חצי קילו",
+     "אני קונה חצי קילו לחם."
+    ],
+    [
+     "ליטר",
+     "אני שותה ליטר מים ביום."
+    ],
+    [
+     "שמן",
+     "השמן האיטלקי טוב אבל יקר."
+    ],
+    [
+     "מלח",
+     "אני לא שם הרבה מלח בפסטה."
+    ],
+    [
+     "פלפל",
+     "רוצה קצת פלפל על הפסטה?"
+    ],
+    [
+     "מוצרלה",
+     "אני קונה מוצרלה בשביל הפיצה."
+    ],
+    [
+     "אריזה",
+     "אריזה של עוגיות עולה שני אירו."
+    ],
+    [
+     "לשקול",
+     "הירקן שוקל את התפוחים."
+    ],
+    [
+     "נקניקים",
+     "בעלי לא אוכל נקניקים."
+    ],
+    [
+     "קמח",
+     "בשביל העוגה צריך חצי קילו קמח."
+    ],
+    [
+     "קופסה, פחית",
+     "אני קונה קופסת עגבניות."
+    ],
+    [
+     "כרטיס (אשראי)",
+     "אני משלם בכרטיס."
+    ],
+    [
+     "לשים",
+     "אני שם חלב בקפה שלי."
+    ],
+    [
+     "תיבול",
+     "בסלט התיבול הוא שמן ומלח."
+    ],
+    [
+     "סיר",
+     "שים את המים בסיר."
+    ],
+    [
+     "מחבת",
+     "אני מבשל את הפטריות במחבת."
+    ],
+    [
+     "עגלה",
+     "אני לוקח עגלה בכניסה."
+    ],
+    [
+     "שקית (מפלסטיק או מנייר)",
+     "תרצי שקית, גברתי?"
+    ],
+    [
+     "קופה",
+     "אנחנו משלמים בקופה."
+    ],
+    [
+     "לטעום",
+     "אפשר לטעום את הגבינה?"
+    ],
+    [
+     "מרכיב",
+     "אילו מרכיבים צריך?"
+    ],
+    [
+     "לחתוך",
+     "אני חותך את הלחם לארוחת הבוקר."
+    ],
+    [
+     "תור",
+     "בסופרמרקט תמיד יש תור."
+    ],
+    [
+     "רשימת קניות",
+     "אני כותב את רשימת הקניות."
+    ],
+    [
+     "להוסיף",
+     "אני מוסיף קצת מלח."
+    ],
+    [
+     "לערבב",
+     "ערבב את הרוטב בכף."
+    ],
+    [
+     "לבשל (אוכל במחבת או בסיר)",
+     "בשל את הקישואים במחבת במשך עשר דקות."
+    ]
+   ],
+   "fields": [
+    "חנויות",
+    "פירות וירקות",
+    "מצרכים וכמויות",
+    "סופרמרקט ובישול"
+   ],
+   "grammar": [
+    {
+     "h": "קצת, כמה: del, della, dei ... וגם un po' di",
+     "body": "כפי שהראתה הטבלה ביחידה 13, **di** מתחבר לתווית היידוע: **di + il = del**, **di + la = della**, **di + i = dei**, וכן הלאה. לפני שם עצם הצורות האלה משמען גם *קצת, כמה*, כמות שלא אומרים במדויק: **Compro del pane** פירושו *אני קונה קצת לחם*, ו־**Vorrei delle mele** פירושו *הייתי רוצה כמה תפוחים*.\n\nעם דברים שאי אפשר לספור, כמו חלב, מלח או גבינה, אפשר לומר גם **un po' di** (*קצת*): **un po' di latte**, **un po' di sale**.\n\nאחרי כמות מדויקת משתמשים ב־**di** רגיל, בלי תווית: **un chilo di mele**, **una bottiglia di vino**, **due etti di prosciutto**. לפני תנועה **di** הופך לעיתים קרובות ל־**d'**: **un bicchiere d'acqua**.",
+     "table": [
+      [
+       "di + il",
+       "del",
+       "del pane"
+      ],
+      [
+       "di + lo",
+       "dello",
+       "dello zucchero"
+      ],
+      [
+       "di + l'",
+       "dell'",
+       "dell'acqua"
+      ],
+      [
+       "di + la",
+       "della",
+       "della pasta"
+      ],
+      [
+       "di + i",
+       "dei",
+       "dei pomodori"
+      ],
+      [
+       "di + gli",
+       "degli",
+       "degli amici"
+      ],
+      [
+       "di + le",
+       "delle",
+       "delle mele"
+      ]
+     ],
+     "examples": [
+      "הייתי רוצה קצת לחם וכמה זיתים.",
+      "אני שותה קצת חלב בבוקר.",
+      "אני קונה חצי קילו פטריות.",
+      "תשתה קצת מים או קצת בירה?"
+     ]
+    },
+    {
+     "h": "כמה: quanto, quanta, quanti, quante; ו־Quanto costa, quanto costano?",
+     "body": "לפני שם עצם, **quanto** פירושו *כמה* (בכמות או במספר) והוא מתאים לשם העצם כמו שם תואר: **Quanto pane?**, **Quanta pasta?**, **Quanti pomodori?**, **Quante mele?**\n\nכדי לשאול על מחיר משתמשים ב־**quanto** עם **costare**. כאן **quanto** אינו משתנה, והפועל מתאים לדבר שעליו שואלים: **Quanto costa il formaggio?** לדבר אחד, **Quanto costano le pere?** לכמה דברים.\n\nאחרי כמות בא **di** רגיל: **un chilo di**, **mezzo chilo di**, **un etto di** (100 גרם, ולכן **due etti** הם 200 גרם), **un litro di**. המחיר לקילו הוא **al chilo**: **Le mele costano due euro al chilo.**",
+     "table": [
+      [
+       "quanto",
+       "כמה (כמות, זכר)",
+       "Quanto pane vuole?"
+      ],
+      [
+       "quanta",
+       "כמה (כמות, נקבה)",
+       "Quanta pasta compro?"
+      ],
+      [
+       "quanti",
+       "כמה (מספר, זכר)",
+       "Quanti pomodori vuole?"
+      ],
+      [
+       "quante",
+       "כמה (מספר, נקבה)",
+       "Quante mele prende?"
+      ],
+      [
+       "un chilo di, mezzo chilo di",
+       "קילו של, חצי קילו של",
+       "un chilo di mele"
+      ],
+      [
+       "un etto di",
+       "100 גרם של",
+       "due etti di formaggio"
+      ],
+      [
+       "un litro di",
+       "ליטר של",
+       "un litro di latte"
+      ],
+      [
+       "Quanto costa? / Quanto costano?",
+       "כמה זה עולה? / כמה הם עולים?",
+       "Quanto costano i pomodori?"
+      ]
+     ],
+     "examples": [
+      "כמה תפוזים תרצי, גברתי?",
+      "כמה עולים הקישואים? שני אירו לקילו.",
+      "הייתי רוצה שלוש מאות גרם סלמי.",
+      "כמה קמח צריך?"
+     ]
+    },
+    {
+     "h": "Molto, poco, tanto, troppo, tutto",
+     "body": "לפני שם עצם, **molto**, **poco**, **tanto**, **troppo** ו־**tutto** מתאימים לו כמו שמות תואר: **molta frutta** (הרבה פירות), **pochi soldi** (מעט כסף), **troppe cose** (יותר מדי דברים).\n\nעם פועל, או לפני שם תואר, **molto**, **poco**, **tanto** ו־**troppo** הם תוארי פועל ואינם משתנים: **mangio molto** (אני אוכל הרבה), **è troppo caro** (זה יקר מדי), **la pasta è molto buona** (הפסטה טובה מאוד).\n\nלבדו, **tutto** פירושו *הכול*: **Mangio tutto.** לפני שם עצם, **tutto** לוקח גם את התווית: **tutto il giorno** (כל היום), **tutta la settimana** (כל השבוע), **tutti i giorni** (כל יום).",
+     "table": [
+      [
+       "molto",
+       "molta",
+       "molti",
+       "molte"
+      ],
+      [
+       "poco",
+       "poca",
+       "pochi",
+       "poche"
+      ],
+      [
+       "tanto",
+       "tanta",
+       "tanti",
+       "tante"
+      ],
+      [
+       "troppo",
+       "troppa",
+       "troppi",
+       "troppe"
+      ],
+      [
+       "tutto",
+       "tutta",
+       "tutti",
+       "tutte"
+      ]
+     ],
+     "examples": [
+      "ג'וליה אוכלת הרבה פירות.",
+      "היום יש לירקן מעט תותים.",
+      "האגסים יקרים מדי.",
+      "שרה לומדת כל אחר הצהריים."
+     ]
+    }
+   ],
+   "phrases": [
+    "הייתי רוצה קילו תפוחים, בבקשה.",
+    "אני קונה קצת לחם וקצת גבינה.",
+    "הייתי רוצה קצת גבינה.",
+    "אני עושה קניות בשבת בבוקר.",
+    "בסדר, אני משלם בכרטיס.",
+    "אפשר לקבל את החשבון, בבקשה?",
+    "הייתי רוצה בקבוק מים וקצת לחם.",
+    "כמה עולים התפוזים לקילו?",
+    "אפשר לקבל חצי קילו פטריות?",
+    "כמה עגבניות צריך בשביל הרוטב?",
+    "היום התותים עולים יותר מדי.",
+    "יש לנו מעט פסטה ומעט חלב.",
+    "בשוק יש הרבה פירות.",
+    "הקישואים במבצע היום.",
+    "הלחם מהמאפייה טוב מאוד.",
+    "אני אוכל הכול, גם שום.",
+    "אני עושה קניות כל שבוע.",
+    "כמה עולה ליטר חלב?",
+    "קח את העגלה, אני אקח את הרשימה.",
+    "יש יותר מדי לקוחות בקופה.",
+    "בוקר טוב, גברתי, במה אוכל לעזור?",
+    "סליחה, כמה זה עולה לקילו?",
+    "סליחה, כמה שוקלת המוצרלה?"
+   ],
+   "dialogue": {
+    "setting": "דוכן פירות וירקות בשוק שבכיכר.",
+    "lines": [
+     "בוקר טוב, גברתי! מה בשבילך?",
+     "בוקר טוב. הייתי רוצה כמה תפוחים. כמה הם עולים?",
+     "התפוחים עולים שני אירו לקילו.",
+     "והאגסים, כמה הם עולים?",
+     "האגסים עולים שלושה אירו וחמישים לקילו, אבל הם טובים מאוד.",
+     "טוב, אני לוקחת קילו תפוחים.",
+     "בבקשה. עוד משהו?",
+     "כן, הייתי רוצה גם כמה עגבניות וקצת חסה.",
+     "חצי קילו עגבניות, בסדר?",
+     "כן, בסדר. כמה זה יוצא?",
+     "זה יוצא חמישה אירו ושמונים.",
+     "בבקשה. תודה ויום טוב!"
+    ],
+    "questions": [
+     {
+      "en": "כמה עולים התפוחים?"
+     },
+     {
+      "en": "כמה עולים האגסים?"
+     },
+     {
+      "en": "איך האגסים, לפי המוכר?"
+     },
+     {
+      "en": "כמה תפוחים אמה לוקחת?"
+     },
+     {
+      "en": "מה עוד אמה רוצה?"
+     },
+     {
+      "en": "כמה עגבניות אמה לוקחת?"
+     }
+    ]
+   },
+   "drills": [
+    "אני קונה כמה תפוחים.",
+    "הייתי רוצה קצת מים.",
+    "אני לוקח כמה עגבניות.",
+    "הייתי רוצה קצת סוכר.",
+    "בשוק אני קונה קצת ירקות.",
+    "אני קונה שני קילו עגבניות.",
+    "היום אני אוכל קצת סלט.",
+    "יש לנו קצת חלב?",
+    "הערב באים כמה חברים לארוחת ערב.",
+    "הייתי רוצה קילו תפוזים.",
+    "אפשר לקבל שלוש מאות גרם סלמי?",
+    "אני שם קצת פלפל על הפסטה.",
+    "בעגלה יש כמה בננות.",
+    "בשביל העוגה אני קונה קצת קמח.",
+    "במאפייה אני לוקח קצת לחם.",
+    "לירקן יש כמה לימונים.",
+    "כמה לחם לקנות?",
+    "כמה קמח תרצי, גברתי?",
+    "כמה תפוחי אדמה לקחת?",
+    "כמה פטריות מרקו רוצה?",
+    "כמה עולים הגזרים?",
+    "כמה עולה המוצרלה?",
+    "כמה עולים התותים היום?",
+    "כמה עולה הפסטה?",
+    "הלימונים עולים שלושה אירו לקילו.",
+    "הייתי רוצה חצי קילו עגבניות.",
+    "אני קונה ליטר חלב.",
+    "אפשר לקבל 200 גרם בשר חזיר (פרושוטו)?",
+    "כמה בקבוקי יין לקנות?",
+    "כמה שמן לשים במחבת?",
+    "כמה מים אתה שותה ביום? (לא רשמי)",
+    "כמה עולה קילו תפוזים?",
+    "בשוק יש הרבה לקוחות.",
+    "פאולה קונה הרבה פירות.",
+    "הלימונים האלה טובים מאוד.",
+    "בשר החזיר (פרושוטו) יקר מדי בשבילי.",
+    "ברוטב אני שם מעט מלח.",
+    "בחנות יש היום מעט בננות.",
+    "יש לנו מעט עגבניות בשביל הרוטב.",
+    "יש יותר מדי דברים בעגלה!",
+    "מרקו אוכל יותר מדי עוגיות.",
+    "אני הולך לשוק כל יום.",
+    "אני עובד כל השבוע.",
+    "כל התפוחים טובים.",
+    "הכלב אוכל הרבה.",
+    "הפסטה מלוחה מדי.",
+    "אמה קונה הרבה תפוזים.",
+    "יש כל כך הרבה תותים בשוק!",
+    "התותים יקרים מאוד: שישה אירו לקילו!",
+    "בבוקר טום אוכל מעט ושותה קפה.",
+    "בשוק הקישואים עולים מעט.",
+    "המוצרלה הזאת טרייה מאוד.",
+    "יש מעט קמח: אני לא יכול להכין את העוגה.",
+    "בשביל פסטה צריך הרבה מים.",
+    "שרה שותה מעט בירה.",
+    "דניאל לא אוכל בשר, אבל הוא אוכל הרבה ירקות."
+   ],
+   "roleplay": {
+    "scenario": "אתם בשוק פתוח באיטליה. קנו פירות וירקות: שאלו על המחירים, אמרו כמה אתם רוצים ושלמו."
+   },
+   "culture": "בדלפק המעדנייה האיטלקים מזמינים ב-etti: un etto הוא 100 גרם, ולכן due etti di prosciutto הם 200 גרם פרושוטו. Fare la spesa פירושו קניות של מצרכי מזון בלבד; קניית בגדים היא fare shopping. בדוכני השוק תנו למוכר לבחור את הפירות, ואל תיגעו בהם בעצמכם.",
+   "reading": {
+    "en": "היי שרה!\n\nהיום אני עושה קניות בשוק שבכיכר. זה זול מאוד! התפוחים עולים שני אירו לקילו והעגבניות שלושה אירו. אני קונה גם קצת לחם, קצת גבינה ובקבוק יין.\n\nבשוק יש גם הרבה ירקות: תפוחי אדמה, גזר, קישואים ופטריות. התותים טובים מאוד, אבל הם עולים יותר מדי: שישה אירו לקילו! היום יש מעט אגסים.\n\nגם את באה?\nאמה",
+    "questions": [
+     {
+      "en": "איפה אמה עושה היום קניות?"
+     },
+     {
+      "en": "איך השוק, לפי אמה?"
+     },
+     {
+      "en": "כמה עולות העגבניות?"
+     },
+     {
+      "en": "מה אמה קונה לשתייה?"
+     },
+     {
+      "en": "אילו ירקות יש בשוק?"
+     },
+     {
+      "en": "איך התותים?"
+     }
+    ],
+    "tf": [
+     "אמה עושה קניות בסופרמרקט.",
+     "לפי אמה, השוק זול מאוד.",
+     "התפוחים עולים שני אירו לקילו.",
+     "העגבניות עולות ארבעה אירו.",
+     "אמה קונה בקבוק יין.",
+     "התותים לא עולים הרבה.",
+     "התותים לא טובים.",
+     "היום יש הרבה אגסים."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "איפה קונים את זה?",
+     "bins": [
+      "al forno",
+      "dal fruttivendolo",
+      "in macelleria"
+     ]
+    },
+    {
+     "ask": "איזו מילה שואלת כמה (בכמות או במספר)?",
+     "bins": [
+      "Quanta ...?",
+      "Quanti ...?",
+      "Quante ...?"
+     ]
+    },
+    {
+     "en": "בשבתות אמה עושה קניות בשוק. היא קונה קילו תפוחים וקצת עגבניות. התותים טובים, אבל הם עולים יותר מדי. אמה משלמת וחוזרת הביתה."
+    },
+    {
+     "en": "כמה עולים התפוחים?"
+    },
+    {
+     "en": "האגסים טובים מאוד."
+    },
+    {
+     "en": "התפוזים יקרים."
+    },
+    {
+     "en": "העגבנייה עולה יותר מדי."
+    },
+    {
+     "en": "אני אקח קצת לחם."
+    },
+    {
+     "en": "אתה משלם בכרטיס? (לא רשמי)"
+    },
+    {
+     "en": "אני לא קונה דגים בשוק."
+    }
+   ],
+   "pratica": {
+    "setting": "דלפק הנקניקים והגבינות של סופרמרקט: אמה לוקחת מספר וממתינה לתורה.",
+    "lines": [
+     "בוקר טוב! מספר שלושים ושש?",
+     "כן, זו אני. הייתי רוצה 200 גרם בשר חזיר, בבקשה.",
+     "בבקשה. זה בסדר, או קצת יותר?",
+     "קצת יותר. הייתי רוצה גם קצת גבינה: כמה היא עולה לקילו?",
+     "שמונה עשר אירו לקילו. כמה גבינה תרצי?",
+     "200 גרם, בבקשה.",
+     "בבקשה. עוד משהו?",
+     "לא, תודה, זה הכול. אפשר לשלם בכרטיס חיוב?",
+     "כן, בוודאי. צריך לשלם בקופה.",
+     "בסדר. תודה, יום נעים!"
+    ],
+    "phrases": [
+     [
+      "לומר שזה התור שלכם",
+      "זו אני, בוקר טוב."
+     ],
+     [
+      "לבקש כמות ב־etti",
+      "הייתי רוצה שלוש מאות גרם בשר חזיר."
+     ],
+     [
+      "לומר שרוצים קצת יותר",
+      "קצת יותר, בבקשה."
+     ],
+     [
+      "לומר שזה יותר מדי",
+      "לא, זה יותר מדי."
+     ],
+     [
+      "לשאול מה המחיר לקילו",
+      "כמה עולה הסלמי לקילו?"
+     ],
+     [
+      "לבקש כמה פרוסות",
+      "אפשר לקבל שש פרוסות סלמי?"
+     ],
+     [
+      "לומר שזה הכול",
+      "זה הכול, תודה."
+     ],
+     [
+      "לשאול אם אפשר לשלם בכרטיס",
+      "אפשר לשלם בכרטיס?"
+     ],
+     [
+      "לשאול את הלקוח אם הוא רוצה עוד משהו",
+      "עוד משהו, גברתי?"
+     ]
+    ],
+    "tf": [
+     "לאמה יש מספר שלושים ושש.",
+     "המוכר שואל אם זה בסדר.",
+     "אמה רוצה גם קצת גבינה.",
+     "הגבינה עולה שמונה עשר אירו לקילו.",
+     "אמה רוצה שלוש מאות גרם גבינה.",
+     "המוכר שואל את אמה אם היא רוצה עוד משהו.",
+     "אמה רוצה לשלם במזומן.",
+     "המוכר אומר שאמה לא יכולה לשלם בכרטיס חיוב."
+    ]
+   },
+   "realia": [
+    {
+     "en": "סופרמרקט: מבצעי השבוע\nמ־8 עד 14 ביולי\nבשר חזיר (פרושוטו), etto אחד (100 גרם): 2.20 אירו\nמוצרלה, חבילה אחת: 1.10 אירו\nפסטה, קילו אחד: 1.60 אירו\nשמן, ליטר אחד: 6.90 אירו, במקום 8.50 אירו\nעגבניות, קילו אחד: 2.40 אירו\nתפוזים, 2 קילו: 2.90 אירו, במקום 3.80 אירו",
+     "tf": [
+      "המבצעים הם של סופרמרקט.",
+      "המבצעים הם מ־8 עד 14 ביולי.",
+      "100 גרם בשר חזיר עולים 2.20 אירו.",
+      "חבילת מוצרלה עולה 1.60 אירו.",
+      "היום ליטר שמן עולה 8.50 אירו.",
+      "קילו עגבניות עולה 2.90 אירו.",
+      "שני קילו תפוזים עולים 3.80 אירו.",
+      "המבצעים הם לכל החודש."
+     ]
+    },
+    {
+     "en": "קבלה\nבשר חזיר (פרושוטו), 2 etti וחצי (250 גרם): 5.50 אירו\nגבינה, 2 etti (200 גרם): 3.60 אירו\nמוצרלה, חבילה אחת: 1.10 אירו\nפסטה, קילו אחד: 1.60 אירו\nחלב, ליטר אחד: 1.30 אירו\nלחם, חצי קילו: 1.90 אירו\nשמן, ליטר אחד: 6.90 אירו\nסך הכול: 21.90 אירו\nתשלום: כרטיס חיוב",
+     "tf": [
+      "הלקוח קונה 250 גרם בשר חזיר.",
+      "200 גרם גבינה עולים 5.50 אירו.",
+      "הלקוח קונה חבילת מוצרלה.",
+      "הלקוח קונה שני קילו פסטה.",
+      "הלקוח קונה שני ליטר חלב.",
+      "הלקוח קונה קילו לחם.",
+      "חצי קילו לחם עולה 1.90 אירו.",
+      "הלקוח משלם במזומן."
+     ]
+    },
+    {
+     "en": "פסטה עם עגבניות\nמרכיבים ל־4 אנשים\n4 etti (400 גרם) פסטה\nקילו עגבניות\nבצל אחד\n4 כפות שמן\netto אחד (100 גרם) גבינה\nמעט מלח\n1. חותכים את הבצל ואת העגבניות.\n2. שמים את השמן במחבת ומבשלים את הבצל שתי דקות.\n3. מוסיפים את העגבניות ואת המלח. מבשלים את הרוטב חמש עשרה דקות.\n4. מבשלים את הפסטה בסיר עם הרבה מים מומלחים.\n5. שמים את הפסטה במחבת עם הרוטב, מערבבים ומוסיפים את הגבינה.",
+     "tf": [
+      "המרכיבים הם לארבעה אנשים.",
+      "צריך 400 גרם פסטה.",
+      "צריך שני קילו עגבניות.",
+      "צריך שני בצלים.",
+      "צריך מעט מלח.",
+      "קודם חותכים את הבצל ואת העגבניות.",
+      "שמים את השמן בסיר.",
+      "מבשלים את הרוטב חמש דקות."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "לקוחות יקרים, בוקר טוב! היום בדלפק הנקניקים יש מבצע: הסלמי עולה חמישה עשר אירו לקילו, במקום שמונה עשר. גם המוצרלה במבצע. היום הסופרמרקט נסגר ב־20:00. תודה וקנייה נעימה!",
+     "tf": [
+      "היום יש מבצע בדלפק הנקניקים.",
+      "היום הסלמי עולה חמישה עשר אירו לקילו.",
+      "היום הסלמי עולה שמונה עשר אירו לקילו.",
+      "בלי המבצע הסלמי עולה שמונה עשר אירו לקילו.",
+      "הסלמי עולה חמישה עשר אירו ל־100 גרם.",
+      "המוצרלה לא במבצע.",
+      "היום הסופרמרקט נסגר ב־18:00.",
+      "היום הסופרמרקט נסגר ב־22:00."
+     ],
+     "questions": [
+      {
+       "en": "איפה יש היום מבצע?"
+      },
+      {
+       "en": "כמה עולה היום הסלמי?"
+      },
+      {
+       "en": "כמה עולה הסלמי בלי המבצע?"
+      }
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "השותף שלכם לדירה הולך לסופרמרקט. כתבו לו פתק קצר: ציינו מה הייתם רוצים, כולל כמויות, ושאלו על המחיר של דבר אחד."
+   },
+   "writing2": {
+    "prompt": "חבר הולך לחנות לקנות לארוחת הערב שאתם עורכים הערב לארבעה אנשים. שלחו הודעה עם רשימת קניות עם כמויות, ושאלו על מחיר אחד (15-30 מילים)."
+   },
+   "speaking": {
+    "prompt": "ספרו על הרגלי הקניות שלכם.",
+    "points": [
+     "מתי ואיפה אתם קונים אוכל",
+     "מה אתם קונים בדרך כלל",
+     "כמה אתם קונים",
+     "מה יקר במקום שבו אתם גרים"
+    ]
+   }
+  },
+  "a1-15": {
+   "subtitle": "בגדים, צבעים ומידות",
+   "goals": [
+    "לומר את שמות הבגדים ומה מישהו לובש",
+    "לומר מה הצבע של משהו",
+    "להצביע על דברים בעזרת questo ו-quello",
+    "לבקש מידה, למדוד משהו ולשאול על המחיר",
+    "לומר 'אותו/אותה' ו'אותם/אותן' עם lo, la, li, le"
+   ],
+   "vocab": [
+    [
+     "בגדים",
+     "אני קונה בגדים במרכז."
+    ],
+    [
+     "חולצת טריקו",
+     "חולצת הטריקו הזאת יפה."
+    ],
+    [
+     "מכנסיים",
+     "המכנסיים האלה גדולים."
+    ],
+    [
+     "נעליים",
+     "כמה עולות הנעליים האלה?"
+    ],
+    [
+     "ז'קט",
+     "הז'קט ההוא יקר."
+    ],
+    [
+     "חולצה (מכופתרת)",
+     "החולצה הלבנה? אני אלבש אותה מחר."
+    ],
+    [
+     "סוודר",
+     "הסוודר האדום חם מאוד."
+    ],
+    [
+     "חצאית",
+     "החצאית הזאת קצרה מדי."
+    ],
+    [
+     "מגפיים",
+     "המגפיים החומים האלה נוחים."
+    ],
+    [
+     "צעיף",
+     "הצעיף הזה הוא מתנה לאנה."
+    ],
+    [
+     "כובע",
+     "טום חובש כובע כחול."
+    ],
+    [
+     "שמלה",
+     "ג'וליה לובשת שמלה אדומה למסיבה."
+    ],
+    [
+     "תיק",
+     "התיק של שרה שחור."
+    ],
+    [
+     "זוג",
+     "הייתי רוצה זוג נעליים שחורות."
+    ],
+    [
+     "ג'ינס",
+     "בשבתות מרקו תמיד לובש ג'ינס."
+    ],
+    [
+     "ביגוד",
+     "ברחוב הזה יש שלוש חנויות בגדים."
+    ],
+    [
+     "חגורה",
+     "החגורה הזאת ארוכה מדי."
+    ],
+    [
+     "מעיל",
+     "המעיל האפור עולה תשעים אירו."
+    ],
+    [
+     "אדום",
+     "הייתי רוצה כמה תפוחים אדומים."
+    ],
+    [
+     "ירוק",
+     "אני מעדיף את הז'קט הירוק."
+    ],
+    [
+     "כחול",
+     "יש לי שתי חולצות טריקו כחולות."
+    ],
+    [
+     "ורוד",
+     "ללאורה יש תיק ורוד."
+    ],
+    [
+     "חום",
+     "לדניאל יש מעיל חום."
+    ],
+    [
+     "צהוב",
+     "קיארה לובשת חולצת טי צהובה."
+    ],
+    [
+     "סגול",
+     "אלנה לובשת חצאית סגולה."
+    ],
+    [
+     "אפור",
+     "פרנקו מחפש מכנסיים אפורים."
+    ],
+    [
+     "כתום",
+     "הז'קט הכתום הזה יפה, אבל יקר."
+    ],
+    [
+     "תכלת",
+     "פבלו מודד חולצה תכלת."
+    ],
+    [
+     "צבע",
+     "באיזה צבע התיק שלך?"
+    ],
+    [
+     "בז'",
+     "סילביה לובשת מעיל בז'."
+    ],
+    [
+     "מידה (בגדים)",
+     "איזו מידה את לובשת, גברתי?"
+    ],
+    [
+     "תא מדידה",
+     "תא המדידה נמצא בקצה, מצד ימין."
+    ],
+    [
+     "למדוד (בגד)",
+     "אפשר למדוד את המכנסיים האלה?"
+    ],
+    [
+     "צר / הדוק",
+     "המכנסיים האלה קצת צרים."
+    ],
+    [
+     "רחב / רפוי",
+     "הסוודר רחב מדי."
+    ],
+    [
+     "הנחה",
+     "יש הנחה של עשרים אחוז."
+    ],
+    [
+     "נוח",
+     "הנעליים האלה נוחות מאוד."
+    ],
+    [
+     "לא נוח",
+     "המגפיים השחורים לא נוחים."
+    ],
+    [
+     "לשנות, להחליף",
+     "הסוודר צר: אני מחליף אותו."
+    ],
+    [
+     "להוציא (כסף)",
+     "אני לא רוצה להוציא הרבה על מתנה."
+    ],
+    [
+     "מידה (של נעליים)",
+     "בנעליים אני נועל מידה ארבעים."
+    ],
+    [
+     "המבצעים (סוף העונה)",
+     "המבצעים מתחילים ביולי."
+    ],
+    [
+     "להתאים, לשבת טוב (על בגדים)",
+     "הז'קט הזה מתאים לך מאוד."
+    ]
+   ],
+   "fields": [
+    "בגדים",
+    "צבעים",
+    "מידה והתאמה"
+   ],
+   "grammar": [
+    {
+     "h": "הזה וההוא: questo, quello",
+     "body": "**Questo** (*זה, הזה*) הוא שם תואר רגיל בארבע צורות: **questo, questa, questi, queste**. הוא בא לפני שם העצם: **questa giacca**, **questi pantaloni**. לפני תנועה אפשר לכתוב גם **quest'**: **quest'anno**.\n\n**Quello** (*ההוא*) מסובך יותר: לפני שם עצם הסיומות שלו חוזרות על צורת המילה *ה* (תווית היידוע). אם הייתם אומרים **il negozio**, אומרים **quel negozio**; אם הייתם אומרים **lo studente**, אומרים **quello studente**, וכן הלאה, כמו בטבלה. לכן ל־**quello** יש שבע צורות לפני שם עצם: **quel, quello, quell', quella, quei, quegli, quelle**.\n\n**Bello** לפני שם עצם מקבל אותן סיומות כמו **quello**: **bel tempo**, **bei pantaloni**, **un bell'albergo**. אחרי שם העצם או אחרי **è** הוא שם תואר רגיל: **la giacca è bella**.\n\nבחנויות שומעים גם **volevo** + שם הפועל או שם עצם: **Volevo vedere la sciarpa verde in vetrina**. זו צורת עבר שמשמשת כביטוי קבוע, והיא מנומסת כמו **vorrei**.",
+     "table": [
+      [
+       "il negozio",
+       "quel negozio",
+       "quei negozi"
+      ],
+      [
+       "lo studente",
+       "quello studente",
+       "quegli studenti"
+      ],
+      [
+       "l'albergo",
+       "quell'albergo",
+       "quegli alberghi"
+      ],
+      [
+       "la giacca",
+       "quella giacca",
+       "quelle giacche"
+      ],
+      [
+       "l'amica",
+       "quell'amica",
+       "quelle amiche"
+      ]
+     ],
+     "examples": [
+      "החולצה הזאת יפה, אבל הז'קט ההוא יקר.",
+      "הג'ינס ההוא צר מדי.",
+      "המגפיים ההם של ג'וליה.",
+      "הנעליים האדומות האלה עולות יותר מדי."
+     ]
+    },
+    {
+     "h": "צבעים",
+     "body": "צבעים מתאימים כמו שמות תואר אחרים (**rosso, rossa, rossi, rosse**; **verde, verdi**) ובאים אחרי שם העצם; **blu** אף פעם לא משתנה.\n\nיש שלושה סוגי צבעים. ארבע צורות, כמו **rosso**: **bianco**, **nero**, **giallo**, **grigio** ו־**azzurro** (מ־**bianco** נקבל **bianchi, bianche**, ומ־**grigio** נקבל **grigi, grigie**). שתי צורות, כמו **verde**: **marrone** ו־**arancione**, עם **-e** ביחיד ו־**-i** ברבים: **le scarpe marroni**. צורה אחת, כמו **blu**: **rosa**, **viola** וגם **beige** אף פעם לא משתנים: **due borse rosa**.\n\nכדי לשאול מה הצבע, אומרים **Di che colore è?** על דבר אחד ו־**Di che colore sono?** על יותר מאחד.\n\nחלק מהבגדים הם ברבים באיטלקית, כמו **i pantaloni** ו־**le scarpe**, ולכן שואלים **Quanto costano?** ולא **Quanto costa?**: **Quanto costano le scarpe nere?**",
+     "table": [
+      [
+       "rosso",
+       "rossa",
+       "rossi",
+       "rosse"
+      ],
+      [
+       "nero",
+       "nera",
+       "neri",
+       "nere"
+      ],
+      [
+       "bianco",
+       "bianca",
+       "bianchi",
+       "bianche"
+      ],
+      [
+       "verde",
+       "verde",
+       "verdi",
+       "verdi"
+      ],
+      [
+       "blu",
+       "blu",
+       "blu",
+       "blu"
+      ]
+     ],
+     "examples": [
+      "לאורה לובשת חצאית צהובה.",
+      "אני מחפש נעליים חומות.",
+      "הייתי רוצה את הג'ינס הכחול ההוא.",
+      "מה צבע המגפיים שלך?"
+     ]
+    },
+    {
+     "h": "אותו ואותם: lo, la, li, le",
+     "body": "**Lo**, **la**, **li** ו־**le** מחליפים שם עצם שכבר הוזכר, ובאים **לפני** הפועל: **Il maglione? Lo prendo.** **Lo** ו־**li** הם לשמות עצם ממין זכר, **la** ו־**le** לנקבה. בשלילה **non** בא לפני כינוי המושא: **non la compro**.\n\nעם **potere**, **volere** ו־**dovere** + שם הפועל, כינוי המושא יכול להתחבר לסוף שם הפועל, שמאבד את ה־**-e** שלו: **posso provarlo**. או שהוא בא לפני הפועל המודאלי: **lo posso provare**. שתי הדרכים משמעותן זהה. עכשיו **Non lo so** ברור: *אני לא יודע (את זה)*.\n\n**Mi** (*אותי*), **ti** (*אותך*), **ci** (*אותנו*) ו־**vi** (*אתכם*) באים גם הם לפני הפועל: **Mi chiami stasera?**, **Ti vedo domani**. בפנייה רשמית, *אתה* הוא **La**, כלומר **la** באות גדולה: **La chiamo domani**. כבר פגשתם את המילים הקטנות האלה בביטויים קבועים (**Mi dica**, **Ci vediamo domani**, **Vi aspettiamo**); עם **piacere** הן אומרות *לי, לך*, ושם צורת הכבוד של *לך* היא **Le**, לא **La**: **Mi piace**, **Ti piace?**, **Le piace?**",
+     "table": [
+      [
+       "lo",
+       "אותו (זכר)",
+       "Il maglione? Lo prendo."
+      ],
+      [
+       "la",
+       "אותה (נקבה)",
+       "La giacca? La provo."
+      ],
+      [
+       "li",
+       "אותם (זכר)",
+       "I pantaloni? Li compro."
+      ],
+      [
+       "le",
+       "אותן (נקבה)",
+       "Le scarpe? Le prendo."
+      ],
+      [
+       "provarlo, provarla, provarli, provarle",
+       "למדוד אותו, אותם",
+       "La gonna? Posso provarla?"
+      ],
+      [
+       "mi, ti, ci, vi",
+       "אותי, אותך, אותנו, אתכם",
+       "Mi chiami stasera? Ti vedo domani."
+      ]
+     ],
+     "examples": [
+      "המעיל הזה יפה: אפשר למדוד אותו?",
+      "הנעליים הצהובות? לא, אני לא קונה אותן.",
+      "היי מרקו, אני מתקשר אליך מחר בבוקר."
+     ]
+    }
+   ],
+   "phrases": [
+    "סליחה, איפה חדר ההלבשה?",
+    "יש לכם את החולצה הזאת בכחול?",
+    "איזו מידת נעליים אתה נועל, אדוני?",
+    "אפשר למדוד את הנעליים האלה?",
+    "הז'קט הזה צר מדי.",
+    "המעיל קצת רחב.",
+    "כמה עולים המכנסיים האפורים ההם?",
+    "יש הנחה על הנעליים?",
+    "אני אוהב אותה, אני לוקח אותה.",
+    "אני מצטער, זה יקר מדי.",
+    "מה הצבע של הצעיף?",
+    "הצבע הזה מתאים לך.",
+    "אפשר לשלם בכרטיס?",
+    "הג'ינס הזה צר ולא נוח.",
+    "אני מעדיף את התיק הלבן ההוא.",
+    "אני מחפש זוג מגפיים שחורים.",
+    "מה אתה לובש הערב?",
+    "הג'ינס ההוא יקר מדי.",
+    "בזמן המבצעים אני תמיד מוציא יותר מדי.",
+    "התיק הזה זול ויפה.",
+    "איזו מידה אתה לובש, אדוני?",
+    "הנעליים האלה? איזו מידה יש לך?"
+   ],
+   "dialogue": {
+    "setting": "פבלו וג'וליה עוצרים מול חלון ראווה במרכז: ביום חמישי יום ההולדת של אנה.",
+    "lines": [
+     "ג'וליה, ביום חמישי יום ההולדת של אנה. מה אקנה?",
+     "תראה, יש מבצעים! אנה אוהבת דברים ירוקים וכחולים.",
+     "את אוהבת את החצאית הירוקה ההיא?",
+     "היא יפה, אבל אנה אף פעם לא לובשת חצאית.",
+     "ומה עם הכובע הכחול ההוא? או המגפיים החומים ההם?",
+     "כמה עולים המגפיים?",
+     "הם עולים תשעים אירו. הם יקרים מדי.",
+     "תסתכל על הצעיף הירוק הזה: הוא יפה, מושלם לאנה.",
+     "כן, אני אוהב אותו. כמה הוא עולה?",
+     "הוא עולה עשרים וחמישה אירו, אבל עם ההנחה הוא עולה שמונה עשר. הוא זול!",
+     "מצוין, אני לוקח אותו. ומה איתי? החולצה התכולה ההיא? והמכנסיים הלבנים ההם?",
+     "החולצה כן, היא יפה מאוד. אבל המכנסיים הלבנים לא: אני מעדיפה אותם שחורים. בוא ניכנס!"
+    ],
+    "questions": [
+     {
+      "en": "מתי יום ההולדת של אנה?"
+     },
+     {
+      "en": "אילו צבעים אנה אוהבת?"
+     },
+     {
+      "en": "למה ג'וליה לא רוצה את החצאית לאנה?"
+     },
+     {
+      "en": "כמה עולים המגפיים?"
+     },
+     {
+      "en": "מה צבע המגפיים?"
+     },
+     {
+      "en": "איך הצעיף?"
+     }
+    ]
+   },
+   "drills": [
+    "המגפיים ההם נוחים.",
+    "החברה ההיא צרפתייה.",
+    "הכובע הכחול ההוא יקר.",
+    "החולצה הצהובה ההיא של קיארה.",
+    "אני אוהב את הנעליים השחורות ההן.",
+    "הג'ינסים ההם של מרקו.",
+    "המלון ההוא בכיכר חדש.",
+    "הסטודנטים ההם מדברים אנגלית.",
+    "מי הסטודנט ההוא?",
+    "חנות הנעליים ההיא חדשה.",
+    "הסוודר הזה רחב מדי.",
+    "אני אוהב את החולצה התכולה הזאת.",
+    "כמה עולים המגפיים האלה?",
+    "החצאיות האלה קצרות מדי.",
+    "למרקו יש מעיל יפה.",
+    "לסבא של קיארה יש שיער אפור.",
+    "שרה קונה תיק אדום.",
+    "אני אוהב את המגפיים האדומים.",
+    "פאולה מחפשת נעליים אדומות.",
+    "לטום יש מעיל שחור.",
+    "החצאית של אלנה שחורה.",
+    "מרקו לובש מכנסיים שחורים.",
+    "הנעליים השחורות האלה נוחות.",
+    "פרנקו חובש כובע לבן.",
+    "הייתי רוצה חולצה לבנה.",
+    "לאנה יש שתי שמלות לבנות.",
+    "החולצות הלבנות במבצע.",
+    "קיארה עונדת צעיף ירוק.",
+    "המכנסיים הירוקים צרים מדי.",
+    "הנעליים הכחולות של אנה.",
+    "אני מחפש מגפיים חומים.",
+    "החצאית הסגולה ההיא יפה: אפשר למדוד אותה?",
+    "הצעיף ההוא יפה: אני לוקח אותו.",
+    "המגפיים החומים? אני אף פעם לא נועל אותם.",
+    "החולצות הוורודות? אני מחליף אותן מחר.",
+    "החצאיות האלה יפות: אני רוצה למדוד אותן.",
+    "אנה, את מתקשרת אליי מחר? (לא רשמי)",
+    "היי לאורה, אני מחכה לך בבית הקפה. (לא רשמי)",
+    "מרקו ופאולה מזמינים אותנו למסיבה.",
+    "חבר'ה, אני מתקשר אליכם מחר בבוקר. (רבים)",
+    "גברתי, אני מחכה לך ליד הקופה. (רשמי)",
+    "התיק השחור? שרה תמיד נושאת אותו.",
+    "הנעליים צרות: אפשר להחליף אותן?",
+    "המגפיים האלה יפים: אפשר למדוד אותם?",
+    "אני אוהב את הנעליים האדומות האלה.",
+    "בוקר טוב, רציתי לראות את הז'קט השחור שבחלון הראווה.",
+    "סליחה, רציתי למדוד את הנעליים החומות האלה.",
+    "ערב טוב, רציתי ג'ינס כחול.",
+    "רציתי לראות את הכובע האפור ההוא, בבקשה.",
+    "בוקר טוב, רציתי להחליף את החולצה הזאת: היא צרה מדי.",
+    "סליחה, רציתי לדעת את המחיר של התיק ההוא.",
+    "בוקר טוב, רציתי צעיף אדום למתנה.",
+    "סליחה, רציתי למדוד את מידה M.",
+    "הז'קט יפה, אבל אני לא יכול לקנות אותו: הוא יקר.",
+    "הג'ינס הכחול? אני רוצה למדוד אותו מיד.",
+    "גברת רוסי, אדון מחפש אותך במזכירות. (רשמי)",
+    "מרקו, אתה מחכה לי אחרי השיעור? (לא רשמי)",
+    "גברתי, רגע אחד: אני מיד מטפל בך. (רשמי)",
+    "אדוני, הז'קט מוכן: אנחנו מחכים לך בחנות. (רשמי)",
+    "ג'וליה ושרה, אני אראה אתכן הערב בבית הקפה? (רבים)",
+    "גברתי, נראה אותך מחר במסעדה? (רשמי)",
+    "בוקר טוב, גברתי. אני מתקשר אלייך בעניין ההזמנה. (רשמי)",
+    "שרה ומרקו, אתם מחכים לנו מול בית הספר? (רבים)",
+    "טום, אני מתקשר אליך הערב אחרי העבודה. (לא רשמי)",
+    "גברתי, אפשר להתקשר אלייך מחר? (רשמי)",
+    "המורה, אני מזמין אותך למסיבה שלי ביום שבת. (רשמי)",
+    "המכנסיים האפורים האלה נוחים, אבל קצת ארוכים.",
+    "ללאורה יש שני תיקים ורודים.",
+    "אתה אוהב את התיקים הסגולים? (לא רשמי)",
+    "רוברטו קונה שני סוודרים כחולים.",
+    "באיזה צבע החולצה של פבלו? היא תכולה.",
+    "לואיג'י חובש כובע ורוד.",
+    "השמלה הסגולה של אלנה יפה מאוד.",
+    "אני אוהב את הנעליים הבז' האלה, אבל הן קצת צרות.",
+    "אני לוקח את הסוודר האדום הזה, תודה.",
+    "התיק החום הזה עולה שלושים אירו.",
+    "הז'קט הירוק הזה מתאים לך. (לא רשמי)",
+    "המעיל החום? אני לא קונה אותו: הוא עולה יותר מדי.",
+    "אני אוהב את השמלה האדומה הזאת: אני לוקח אותה.",
+    "הסוודר האפור? אפשר למדוד אותו בתא המדידה?",
+    "אני אוהב את התרמיל השחור ההוא.",
+    "כמה עולה התיק הצהוב ההוא?",
+    "אתה אוהב את הכובעים הוורודים ההם? (לא רשמי)",
+    "לאורה קונה את החולצות הכתומות ההן."
+   ],
+   "roleplay": {
+    "scenario": "אתם בחנות נעליים. בקשו זוג נעליים שראיתם בחלון הראווה, במידה שלכם, מדדו אותן, אמרו שהן צרות מדי והחליטו."
+   },
+   "culture": "בחנות איטלקית קטנה מברכים את המוכר כשנכנסים (Buongiorno או Buonasera) ונפרדים כשיוצאים (Arrivederci, grazie), גם אם לא קונים כלום. אם רוצים רק להסתכל, אומרים Do solo un'occhiata, grazie: זו הדרך המנומסת, והמוכר משאיר אתכם בשקט. מבצעי סוף העונה, i saldi, מתקיימים פעמיים בשנה, בינואר וביולי.",
+   "reading": {
+    "en": "ז'קט ג'ינס יפה ונוח, מושלם לכל יום. יש שלושה צבעים: כחול, שחור ולבן. מידות: S, M, L ו־XL.\n\nמחיר: 60 אירו. במבצע: 42 אירו! הז'קט הולם חולצת טי לבנה, חצאית או מכנסיים שחורים. הוא מגיע אליכם הביתה בעוד שלושה ימים.\n\nפאולה: אני לובשת אותו כל הזמן, הוא נוח מאוד!\nפרנקו: הוא יפה, אבל מידה M קצת צרה עליי.",
+    "questions": [
+     {
+      "en": "איך הז'קט?"
+     },
+     {
+      "en": "כמה צבעים יש?"
+     },
+     {
+      "en": "אילו מידות יש?"
+     },
+     {
+      "en": "כמה עולה הז'קט בלי המבצע?"
+     },
+     {
+      "en": "כמה עולה הז'קט במבצע?"
+     },
+     {
+      "en": "עם מה הז'קט הולם?"
+     }
+    ],
+    "tf": [
+     "הז'קט יפה ונוח.",
+     "הז'קט קיים בארבעה צבעים.",
+     "הז'קט קיים גם באדום.",
+     "יש גם מידה XL.",
+     "במבצע הז'קט עולה 42 אירו.",
+     "בלי המבצע הז'קט עולה 50 אירו.",
+     "הז'קט מגיע אליכם הביתה בעוד שבוע.",
+     "עבור פרנקו מידה M קצת רחבה."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מי אומר זאת: הלקוח או המוכר?",
+     "bins": [
+      "הלקוח",
+      "המוכר"
+     ]
+    },
+    {
+     "ask": "איזו צורה של quello באה לפני שם העצם?",
+     "bins": [
+      "quel",
+      "quello",
+      "quell'"
+     ]
+    },
+    {
+     "en": "שרה ופאולה הולכות לקניות בתקופת מבצעי סוף העונה. שרה רואה בחלון הראווה את המגפיים השחורים ההם: 'הם יפים! אני מודדת אותם מיד.' פאולה מסתכלת על תיק ורוד: 'התיק ההוא יפה, אבל הוא עולה 80 אירו.' אחר כך היא רואה את ההנחה של 50%: 'הוא עולה רק 40 אירו! אני לוקחת אותו!'"
+    },
+    {
+     "en": "אני לא יכול למדוד אותו."
+    },
+    {
+     "en": "איזו מידה אתה לובש? (רשמי)"
+    },
+    {
+     "en": "הז'קט מתאים לך? (לא רשמי)"
+    },
+    {
+     "en": "אתה רוצה למדוד אותו? (רשמי)"
+    },
+    {
+     "en": "הז'קטים האלה אדומים."
+    },
+    {
+     "en": "המגפיים? אני לא קונה אותם."
+    },
+    {
+     "en": "איזה מספר נעליים אתה נועל? (לא רשמי)"
+    }
+   ],
+   "pratica": {
+    "setting": "בתוך החנות פבלו קונה את הצעיף הירוק עבור אנה ומודד חולצה לעצמו.",
+    "lines": [
+     "בוקר טוב, במה אפשר לעזור?",
+     "בוקר טוב. רציתי לראות את הצעיף שבחלון. זו מתנה.",
+     "הנה הוא. יש שלושה צבעים: ירוק, כחול ואפור. איזה אתה מעדיף?",
+     "ירוק, בבקשה. ואת החולצה התכולה ההיא? אפשר למדוד אותה?",
+     "בוודאי, זו מידה L. תא המדידה שם, משמאל.",
+     "סליחה, ה־L גדולה עליי מדי. יש לכם מידה M?",
+     "כן, הנה ה־M. היא מתאימה לך?",
+     "כן, היא נוחה. כמה היא עולה עם ההנחה?",
+     "היא עולה ארבעים אירו, עשרים ושמונה עם ההנחה. עם הצעיף זה ארבעים ושישה אירו.",
+     "יופי, אני לוקח את החולצה ואת הצעיף ומשלם בכרטיס. תודה!"
+    ],
+    "phrases": [
+     [
+      "לומר מה מחפשים",
+      "רציתי לראות את הצעיף הירוק שבחלון."
+     ],
+     [
+      "לומר שרק מסתכלים",
+      "אני רק מסתכל, תודה."
+     ],
+     [
+      "לבקש צבע",
+      "יש לכם את הז'קט הזה באפור?"
+     ],
+     [
+      "לבקש מידה",
+      "יש לכם מידה קטנה יותר?"
+     ],
+     [
+      "לבקש למדוד משהו",
+      "אפשר למדוד את זה בתא המדידה?"
+     ],
+     [
+      "לומר שזה צר מדי או גדול מדי",
+      "החולצה הזאת צרה מדי."
+     ],
+     [
+      "לשאול על המחיר ועל ההנחה",
+      "כמה זה עולה? יש הנחה?"
+     ],
+     [
+      "לומר שלוקחים או לא לוקחים",
+      "לא, תודה, אני לא לוקח את זה."
+     ]
+    ],
+    "tf": [
+     "פבלו רוצה לראות את הצעיף שבחלון.",
+     "הצעיף הוא מתנה.",
+     "הצעיף קיים בארבעה צבעים.",
+     "פבלו מעדיף את הצעיף האפור.",
+     "פבלו רוצה למדוד חולצה תכולה.",
+     "תא המדידה נמצא מימין.",
+     "החולצה במידה M לא נוחה.",
+     "פבלו משלם 40 אירו בסך הכול."
+    ]
+   },
+   "realia": [
+    {
+     "en": "מבצעים בחלון הראווה\nמבצע! עד 30% הנחה על הכול\nז'קטים ומעילים: היה 100 אירו, עכשיו 70 אירו\nהמבצע עד 31 באוגוסט\nאין החלפה על בגדי מבצע",
+     "tf": [
+      "יש הנחות של עד 30%.",
+      "ההנחה היא רק על ז'קטים.",
+      "יש הנחה של 50%.",
+      "עכשיו המעילים עולים 70 אירו.",
+      "על המעילים ההנחה היא 30 אירו.",
+      "עכשיו הז'קטים עולים 30 אירו.",
+      "המבצע מסתיים ב־31 באוגוסט.",
+      "המבצע מסתיים ביולי."
+     ]
+    },
+    {
+     "en": "מחיר ומידה\nחולצה\nמידה: M\nצבע: תכלת\nמחיר: 40 אירו\nמבצע: 28 אירו\nכביסה ב־30°",
+     "tf": [
+      "זה המחיר של חולצה.",
+      "זה המחיר של ז'קט.",
+      "המידה היא M.",
+      "המידה היא L.",
+      "החולצה תכלת.",
+      "החולצה לבנה.",
+      "במבצע החולצה עולה 40 אירו.",
+      "את החולצה מכבסים ב־60°."
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "תארו מה לובש היום אדם שאתם רואים או מדמיינים: ארבעה פריטי לבוש עם הצבעים שלהם, ודבר אחד שאתם אוהבים (20-40 מילים)."
+   },
+   "writing2": {
+    "prompt": "כתבו הודעה לחנות: ראיתם פריט לבוש באתר שלה. שאלו אם יש להם אותו במידה שלכם ובצבע אחר, וכמה הוא עולה (15-30 מילים)."
+   },
+   "speaking": {
+    "prompt": "ספרו על הבגדים שלכם.",
+    "points": [
+     "מה אתם לובשים לעבודה או לבית הספר",
+     "מה אתם לובשים בסוף השבוע",
+     "הצבעים האהובים עליכם",
+     "איפה אתם קונים בגדים",
+     "מה אתם רוצים לקנות בפעם הבאה"
+    ]
+   }
+  },
+  "a1-16": {
+   "subtitle": "בתים, חדרים ושכירות",
+   "goals": [
+    "לתאר את הבית שלכם ואת החדרים שבו",
+    "לומר איפה הרהיטים",
+    "להבין מודעת השכרה ולהתקשר בעניינה",
+    "לומר מאז מתי ולשם מה",
+    "להשתמש בצורות רבים שמשנות את האיות או שאינן משתנות"
+   ],
+   "vocab": [
+    [
+     "חדר",
+     "בבית שלי יש חמישה חדרים."
+    ],
+    [
+     "מטבח",
+     "אנחנו אוכלים במטבח."
+    ],
+    [
+     "חדר אמבטיה, שירותים",
+     "סליחה, איפה השירותים?"
+    ],
+    [
+     "חדר שינה",
+     "חדר השינה גדול."
+    ],
+    [
+     "סלון",
+     "הספה בסלון."
+    ],
+    [
+     "גינה",
+     "הכלב בגינה."
+    ],
+    [
+     "מרפסת",
+     "אני אוכל ארוחת בוקר במרפסת."
+    ],
+    [
+     "מרפסת",
+     "בדירה בקומה העליונה יש מרפסת גדולה."
+    ],
+    [
+     "מבואה, כניסה",
+     "במבואה יש ארון קטן."
+    ],
+    [
+     "מוסך",
+     "המכונית במוסך."
+    ],
+    [
+     "דלת",
+     "הנעליים קרוב לדלת."
+    ],
+    [
+     "חלון",
+     "אני פותח את החלון."
+    ],
+    [
+     "מיטה",
+     "החתול ישן על המיטה."
+    ],
+    [
+     "ספה",
+     "אני קורא ספר על הספה."
+    ],
+    [
+     "כיסא",
+     "במטבח יש ארבעה כיסאות."
+    ],
+    [
+     "ארון בגדים",
+     "הבגדים בארון."
+    ],
+    [
+     "מקרר",
+     "החלב במקרר."
+    ],
+    [
+     "מעל, על גבי",
+     "הספר מונח על השולחן."
+    ],
+    [
+     "מתחת ל־",
+     "החתול מתחת למיטה."
+    ],
+    [
+     "כיור",
+     "הכיור בחדר האמבטיה קטן."
+    ],
+    [
+     "מקלחת",
+     "המקלחת ליד הכיור."
+    ],
+    [
+     "מראה",
+     "יש מראה מעל הכיור."
+    ],
+    [
+     "ספרייה",
+     "בסלון יש ספרייה לבנה."
+    ],
+    [
+     "מכונת כביסה",
+     "אין לי מכונת כביסה."
+    ],
+    [
+     "מנורה",
+     "יש מנורה על השולחן."
+    ],
+    [
+     "דירה",
+     "אני גר בדירה במרכז העיר."
+    ],
+    [
+     "לראות",
+     "מהחלון אני רואה את הכיכר."
+    ],
+    [
+     "וילה קטנה",
+     "ההורים שלי גרים בווילה קטנה עם גינה."
+    ],
+    [
+     "שקט",
+     "חדר השינה שלי שקט מאוד."
+    ],
+    [
+     "רועש",
+     "הדירה שלי רועשת: יש הרבה תנועה."
+    ],
+    [
+     "מפתח",
+     "איפה מפתחות הבית?"
+    ],
+    [
+     "פרברים",
+     "אנחנו גרים בפרברים, רחוק מהמרכז."
+    ],
+    [
+     "שכר דירה",
+     "השכירות היא שש מאות אירו לחודש."
+    ],
+    [
+     "מודעה",
+     "המודעה הזאת מעניינת."
+    ],
+    [
+     "קומה",
+     "אני גר בקומה השלישית."
+    ],
+    [
+     "מרוהט",
+     "הדירה מרוהטת: יש גם מכונת כביסה."
+    ],
+    [
+     "מעלית",
+     "בבניין אין מעלית."
+    ],
+    [
+     "בעלים, בעל דירה",
+     "בעל הבית גר בקומה הראשונה."
+    ]
+   ],
+   "fields": [
+    "חדרים",
+    "רהיטים ומכשירי חשמל",
+    "הבניין והשכירות"
+   ],
+   "grammar": [
+    {
+     "h": "In cucina, in bagno, a casa: חדרים בלי תווית",
+     "body": "כדי לומר איפה מישהו נמצא או מה הוא עושה בחדר, באיטלקית משתמשים בדרך כלל ב־**in** פשוט, בלי תווית: **in cucina**, **in bagno**, **in camera**, **in giardino**. 'בבית' הוא **a casa**.\n\nכשאומרים עוד על החדר (של מי הוא, או איך הוא), התווית חוזרת ומתחברת ל־**in**: **nella mia camera**, **nella cucina di Giulia**. לכן **Sono in cucina** (אני במטבח), אבל **Sono nella cucina nuova** (אני במטבח החדש).\n\nעם הסלון שתי הצורות נפוצות: **in soggiorno** ו־**nel soggiorno** פירושן אותו דבר.",
+     "table": [
+      [
+       "in cucina",
+       "במטבח"
+      ],
+      [
+       "in bagno",
+       "בחדר האמבטיה"
+      ],
+      [
+       "in camera",
+       "בחדר השינה"
+      ],
+      [
+       "in giardino",
+       "בגינה"
+      ],
+      [
+       "in soggiorno / nel soggiorno",
+       "בסלון"
+      ],
+      [
+       "a casa",
+       "בבית"
+      ],
+      [
+       "nella mia camera",
+       "בחדר השינה שלי"
+      ]
+     ],
+     "examples": [
+      "בערב המשפחה שלי אוכלת ארוחת ערב במטבח.",
+      "מרקו בחדר האמבטיה.",
+      "בחדר השינה שלי יש מנורה כחולה."
+     ]
+    },
+    {
+     "h": "מילות היחס הפשוטות; da + זמן; per + שם פועל",
+     "body": "באיטלקית יש שמונה מילות יחס פשוטות: **di**, **a**, **da**, **in**, **con**, **su**, **per** ו־**tra** / **fra**. לכל אחת כמה שימושים; הטבלה מציגה את העיקריים. **Tra** ו־**fra** הן אותה מילה: אפשר להשתמש בכל אחת.\n\n**Da** עם פועל בהווה אומרת מאז מתי או כמה זמן משהו נמשך: **Abito qui da marzo** (אני גר כאן מאז מרץ), **Studio italiano da due mesi** (אני לומד איטלקית כבר חודשיים). בעברית אומרים 'גר' או 'לומד' עם 'מאז' או 'כבר', ובאיטלקית משתמשים בהווה. כדי לשאול, אומרים **Da quanto tempo ...?** (כמה זמן אתה ...?) ועונים עם **da** + זמן: **Da quanto tempo abiti qui? Da due mesi.** (כמה זמן אתה גר כאן? חודשיים.)\n\n**Per** עם שם פועל אומרת למה משהו משמש, או למה עושים אותו: **Sono a Bologna per lavorare** (אני בבולוניה כדי לעבוד).\n\nבפנים ובחוץ: **dentro** (**dentro l'armadio**, בתוך הארון) ו־**fuori** (**fuori dalla porta**, מחוץ לדלת).",
+     "table": [
+      [
+       "di",
+       "של; מ־ (מוצא)",
+       "la casa di Tom"
+      ],
+      [
+       "a",
+       "ל־, ב־; ב־ (עיר)",
+       "Abito a Bologna."
+      ],
+      [
+       "da",
+       "מ־; מאז, במשך (זמן)",
+       "Abito qui da due mesi."
+      ],
+      [
+       "in",
+       "ב־, ל־ (מדינה, חדר)",
+       "in Italia, in cucina"
+      ],
+      [
+       "con",
+       "עם",
+       "Abito con un'amica."
+      ],
+      [
+       "su",
+       "על",
+       "Il gatto dorme sul divano."
+      ],
+      [
+       "per",
+       "בשביל; כדי",
+       "Sono qui per studiare."
+      ],
+      [
+       "tra / fra",
+       "בין; בעוד (זמן)",
+       "tra la cucina e il bagno"
+      ]
+     ],
+     "examples": [
+      "טום גר בבולוניה מאז מרץ.",
+      "שרה עובדת בבית החולים כבר חמש שנים.",
+      "פבלו נמצא באיטליה כדי ללמוד.",
+      "זו הדירה של טום."
+     ]
+    },
+    {
+     "h": "צורות רבים שמשנות את האיות או שאינן משתנות",
+     "body": "מילים המסתיימות ב־**-go** מוסיפות כמעט תמיד **h** ברבים, כדי לשמור על הצליל הקשה: **albergo**, **alberghi**; **largo**, **larghi**; **dialogo**, **dialoghi**.\n\nב־**-co** זה תלוי בהטעמה. אם ההטעמה נופלת על ההברה שלפני **-co** ממש, הרבים הוא בדרך כלל **-chi**: **tedeschi**, **bianchi**, **pochi**, **parchi**. אם ההטעמה נופלת מוקדם יותר, הרבים הוא בדרך כלל **-ci**: **simpatici**, **medici**, **economici**. **Amico** נותן **amici** ו־**greco** נותן **greci**: הם חורגים מהכלל, ולכן צריך ללמוד כל אחד מהם.\n\nהסיומות הנקביות **-ca** ו־**-ga** נותנות תמיד **-che** ו־**-ghe**: **amiche**, **banche**, **larghe**.\n\nיש שמות עצם שאינם משתנים לעולם, ורק התווית מראה את הרבים: שמות עצם המסתיימים בתנועה מוטעמת (**le città**), שמות עצם המסתיימים בעיצור (**gli autobus**, **gli sport**) ושמות עצם מקוצרים (**i cinema**). **L'uovo** הוא זכר, אבל הרבים שלו **le uova** הוא נקבה.",
+     "table": [
+      [
+       "il parco",
+       "i parchi",
+       "פארק / פארקים"
+      ],
+      [
+       "il medico",
+       "i medici",
+       "רופא / רופאים"
+      ],
+      [
+       "l'amico",
+       "gli amici",
+       "חבר / חברים (זכר)"
+      ],
+      [
+       "l'amica",
+       "le amiche",
+       "חברה / חברות (נקבה)"
+      ],
+      [
+       "la banca",
+       "le banche",
+       "בנק / בנקים"
+      ],
+      [
+       "l'albergo",
+       "gli alberghi",
+       "מלון / מלונות"
+      ],
+      [
+       "largo, larga",
+       "larghi, larghe",
+       "רחב"
+      ],
+      [
+       "simpatico, simpatica",
+       "simpatici, simpatiche",
+       "נחמד"
+      ],
+      [
+       "la città",
+       "le città",
+       "עיר / ערים"
+      ],
+      [
+       "il cinema",
+       "i cinema",
+       "קולנוע / בתי קולנוע"
+      ],
+      [
+       "l'autobus",
+       "gli autobus",
+       "אוטובוס / אוטובוסים"
+      ],
+      [
+       "lo sport",
+       "gli sport",
+       "ספורט / ענפי ספורט"
+      ],
+      [
+       "l'uovo",
+       "le uova",
+       "ביצה / ביצים"
+      ]
+     ],
+     "examples": [
+      "במרכז יש שני מלונות ושלושה בנקים.",
+      "למרקו יש הרבה חברים והרבה חברות.",
+      "בשכונה יש שני בתי קולנוע.",
+      "לעוגה צריך שש ביצים.",
+      "בבולוניה יש הרבה פארקים.",
+      "הרופאים בבית החולים הזה נחמדים מאוד."
+     ]
+    }
+   ],
+   "phrases": [
+    "הספרים על השולחן.",
+    "חדר האמבטיה ליד חדר השינה.",
+    "בסלון יש שני חלונות.",
+    "הגינה מאחורי הבית.",
+    "יש כיסא מול החלון.",
+    "הכלב ישן מתחת לשולחן.",
+    "אחותי לומדת בחדר השינה.",
+    "המטבח נמצא ליד הסלון.",
+    "יש שלושה כיסאות במרפסת.",
+    "סבתא אוכלת ארוחת בוקר בגינה.",
+    "בדירה שלי יש ארבעה חדרים.",
+    "אני גר כאן כבר שלושה חודשים.",
+    "הדירה שלי בקומה השנייה.",
+    "יש מעלית בבניין?",
+    "כמה עולה השכירות לחודש?",
+    "הדירה מרוהטת?",
+    "המנורה בין המיטה לחלון.",
+    "המראה מאחורי הדלת.",
+    "התחנה קרובה לבית שלי.",
+    "הסופרמרקט מול הבניין.",
+    "חדר השינה ליד חדר האמבטיה.",
+    "בערב אני עושה אמבטיה, לא מקלחת.",
+    "כמה זמן אתה לומד איטלקית?"
+   ],
+   "dialogue": {
+    "setting": "טום גר עכשיו בדירה משלו ב־via Cavour. ג'וליה באה לראות אותה בפעם הראשונה, והוא מראה לה את הדירה.",
+    "lines": [
+     "איזו דירה יפה יש לך, טום! כמה חדרים יש כאן?",
+     "תודה! יש שלושה חדרים: הסלון, חדר השינה והמטבח.",
+     "ואיפה חדר האמבטיה?",
+     "הוא ליד חדר השינה, מימין.",
+     "הסלון גדול מאוד. הספה ההיא מוצאת חן בעיניי!",
+     "גם בעיניי! החתול שלי תמיד ישן על הספה.",
+     "יש לך חתול? איפה הוא?",
+     "זה בחדר השינה, מתחת למיטה.",
+     "יש גם מרפסת?",
+     "כן, היא מול המטבח. בבוקר אני אוכל ארוחת בוקר במרפסת.",
+     "ומהחלון אתה רואה את הכיכר!",
+     "כן, היא יפה! נשתה קפה במטבח?"
+    ],
+    "questions": [
+     {
+      "en": "כמה חדרים יש בדירה של טום?"
+     },
+     {
+      "en": "איפה חדר האמבטיה?"
+     },
+     {
+      "en": "איך הסלון?"
+     },
+     {
+      "en": "מה ג'וליה אוהבת בסלון?"
+     },
+     {
+      "en": "איפה החתול של טום ישן תמיד?"
+     },
+     {
+      "en": "איפה המרפסת?"
+     }
+    ]
+   },
+   "drills": [
+    "פאולה מתקלחת בחדר האמבטיה.",
+    "הילדים משחקים בגינה של סבתא.",
+    "הערב אני אוכל ארוחת ערב בבית עם המשפחה שלי.",
+    "אחי קורא ספר בחדר השינה שלו.",
+    "הנעליים בחדר השינה שלי.",
+    "המקרר במטבח של ג'וליה חדש.",
+    "טום רואה טלוויזיה בסלון.",
+    "בימי ראשון אנחנו אוכלים ארוחת צהריים בגינה.",
+    "הילדים עושים שיעורי בית במטבח.",
+    "יש מכונת כביסה בחדר האמבטיה החדש.",
+    "היום אבא שלי עובד בבית.",
+    "הספה בסלון שלי כחולה.",
+    "אמא שלי מכינה ארוחת ערב במטבח.",
+    "הנערים משחקים כדורגל בגינה.",
+    "רוברטו גר בגרמניה כבר שש שנים.",
+    "אני לומד איטלקית מאז ספטמבר.",
+    "מרקו בפירנצה כדי לעבוד.",
+    "אני הולך לסופרמרקט כדי לקנות חלב.",
+    "הדודה שלי גרה בוונציה.",
+    "אחי עובד בגרמניה.",
+    "אני הולך לקולנוע עם ג'וליה.",
+    "הטלפון הנייד על המיטה.",
+    "חדר האמבטיה בין חדר השינה למטבח.",
+    "הרכבת יוצאת בעוד עשר דקות.",
+    "סטפניה עובדת בבית הקפה הזה מאז מאי.",
+    "אני כאן כדי ללמוד איטלקית.",
+    "אני ממילאנו, אבל גר ברומא.",
+    "המפתחות על הספה.",
+    "המנורה בין הספה לחלון.",
+    "ליד תחנת הרכבת יש שני מלונות.",
+    "החברות שלי גרות ברומא. (נקבה)",
+    "לטום יש הרבה חברים באיטליה.",
+    "ברחוב הזה יש שני בנקים.",
+    "הרחובות במרכז רחבים.",
+    "המכנסיים של מרקו רחבים.",
+    "בולוניה ופירנצה הן שתי ערים יפות מאוד.",
+    "בעיר הזאת יש ארבעה בתי קולנוע.",
+    "האוטובוסים לתחנת הרכבת יוצאים מהכיכר.",
+    "אח שלי אוהב את כל סוגי הספורט.",
+    "בשוק אני קונה עשר ביצים.",
+    "החברים הגרמנים שלי מגיעים מחר.",
+    "ההורים שלך נחמדים מאוד. (לא רשמי)",
+    "יש לי שני חתולים לבנים.",
+    "המסעדות האלה זולות.",
+    "הז'קטים האלה חדשים.",
+    "המפתחות נמצאים בתוך התיק.",
+    "החתול ישן בתוך הקופסה.",
+    "החלב נמצא בתוך המקרר.",
+    "היום אנחנו לא אוכלים ארוחת צהריים במטבח: אנחנו אוכלים בחוץ, במרפסת.",
+    "הדרכון נמצא בתוך התרמיל.",
+    "שרה לא מחכה בחוץ: היא מחכה בפנים.",
+    "הלחם נמצא בתוך השקית.",
+    "הנעליים של טום נמצאות מתחת למיטה.",
+    "הכלב ישן מתחת לשולחן המטבח.",
+    "המנורה נמצאת על השולחן, ליד הספרים.",
+    "התיק של אמה נמצא מתחת לכיסא.",
+    "אני שם את הקופסאות על הארון, כי בפנים אין מקום.",
+    "חדר השינה נמצא בקומה השנייה והמטבח נמצא למטה, בקומה הראשונה.",
+    "כמה זמן אתה משחק כדורגל? (לא רשמי)",
+    "אלנה גרה בשכונה הזאת כבר שנתיים.",
+    "אלנה עובדת בבנק כבר עשר שנים.",
+    "לואיג'י מחכה לאוטובוס כבר עשרים דקות.",
+    "כמה זמן הדירה סגורה?",
+    "כמה זמן אתה הולך לחדר הכושר? (לא רשמי)",
+    "כמה זמן אתה מחכה לרכבת? (לא רשמי)",
+    "פבלו, כמה זמן אתה גר ב־via Zamboni? (לא רשמי)",
+    "גברתי, כמה זמן את גרה בבולוניה? (רשמי)",
+    "לאורה, כמה זמן את עובדת כעיתונאית? (לא רשמי)"
+   ],
+   "roleplay": {
+    "scenario": "חבר איטלקי רוצה לדעת איך נראה הבית שלכם. תארו את החדרים, אמרו איפה נמצאים כמה מהרהיטים, ושאלו על הבית שלו."
+   },
+   "culture": "בבניינים באיטליה קומת הקרקע נקראת il piano terra, ולכן il primo piano (הקומה הראשונה) נמצאת קומה אחת מעליה, כמו שמקובל בישראל. בבר או במסעדה, הדרך המנומסת לשאול איפה השירותים היא Scusi, dov'è il bagno?",
+   "reading": {
+    "en": "מר האריס היקר,\n\nברוך הבא ל־via Cavour! הגברת קרלה גרה בקומה הראשונה ויש לה את המפתחות. היא תמיד בבית אחרי 17:00. הדירה סגורה מאז יולי.\n\nמכונת הכביסה נמצאת בחדר האמבטיה, ליד המקלחת, והמקרר נמצא במטבח, ליד החלון. נייר ובקבוקים הולכים למוסך: יש שם שתי קופסאות גדולות ליד הדלת.\n\nעליך לשלם את השכירות ב־1 בחודש. כדי לדבר איתי, אפשר להתקשר למספר 051 555 0188.\n\nנתראה בקרוב,\nפאולה פרי",
+    "questions": [
+     {
+      "en": "למי יש את המפתחות?"
+     },
+     {
+      "en": "באיזו קומה גרה הגברת קרלה?"
+     },
+     {
+      "en": "מתי הגברת קרלה בבית?"
+     },
+     {
+      "en": "מאז מתי הדירה סגורה?"
+     },
+     {
+      "en": "איפה מכונת הכביסה?"
+     },
+     {
+      "en": "איפה המקרר?"
+     }
+    ],
+    "tf": [
+     "לגברת קרלה יש את המפתחות.",
+     "הגברת קרלה גרה בקומה השנייה.",
+     "הגברת קרלה בבית אחרי 17:00.",
+     "הדירה סגורה מאז יולי.",
+     "מכונת הכביסה נמצאת במטבח.",
+     "נייר ובקבוקים הולכים למטבח.",
+     "יש שלוש קופסאות במוסך.",
+     "מר האריס צריך לשלם את השכירות ב־10 בחודש."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "חדר, או רהיט או מכשיר חשמלי?",
+     "bins": [
+      "חדר",
+      "רהיט או מכשיר חשמלי"
+     ]
+    },
+    {
+     "ask": "מי אומר זאת בטלפון: טום או בעלת הדירה?",
+     "bins": [
+      "טום",
+      "בעלת הדירה"
+     ]
+    },
+    {
+     "en": "אני גר בבולוניה כבר שנתיים. הדירה שלי קטנה אבל נחמדה. בבוקר אני אוכל ארוחת בוקר במטבח ובערב אני קורא על הספה. אני כאן כדי ללמוד באוניברסיטה."
+    },
+    {
+     "en": "המלונות נמצאים ליד תחנת הרכבת."
+    },
+    {
+     "en": "הבנקים סגורים."
+    },
+    {
+     "en": "החברים שלי גרמנים."
+    },
+    {
+     "en": "האוטובוסים מאחרים."
+    },
+    {
+     "en": "הערים גדולות."
+    },
+    {
+     "en": "החברה שלי נחמדה. (נקבה)"
+    },
+    {
+     "en": "תוכל לבוא ביום חמישי? (רשמי)"
+    },
+    {
+     "en": "כמה זמן אתה גר כאן? (רשמי)"
+    }
+   ],
+   "pratica": {
+    "setting": "ביולי טום מתקשר לבעלת הדירה בעניין המודעה לדירה ב־via Cavour.",
+    "lines": [
+     "הלו, בוקר טוב.",
+     "בוקר טוב, גברתי. אני טום האריס. אני מתקשר בעניין המודעה לדירה ב־via Cavour: היא פנויה?",
+     "כן, היא פנויה. אני מקשיבה.",
+     "כמה חדרים יש בה? באיזו קומה היא? יש מעלית?",
+     "יש בה שלושה חדרים: סלון, חדר שינה ומטבח. יש גם מרפסת. היא בקומה השנייה, אבל אין מעלית.",
+     "כמה עולה השכירות? ויש מכונת כביסה ומקרר?",
+     "650 אירו לחודש. כן, הדירה מרוהטת והכול נמצא בה.",
+     "טוב. מאיזה תאריך היא פנויה? אפשר לראות את הדירה השבוע?",
+     "היא פנויה מאוגוסט. אפשר לבוא ביום רביעי בשש? הכתובת היא via Cavour 8.",
+     "מצוין: ביום רביעי בשש, via Cavour 8. תודה, להתראות!"
+    ],
+    "phrases": [
+     [
+      "לומר שמתקשרים בעניין מודעה",
+      "אני מתקשר בעניין המודעה לדירה."
+     ],
+     [
+      "לשאול אם היא עדיין פנויה",
+      "הדירה פנויה?"
+     ],
+     [
+      "לשאול כמה חדרים יש",
+      "כמה חדרים יש בדירה?"
+     ],
+     [
+      "לשאול באיזו קומה",
+      "באיזו קומה הדירה?"
+     ],
+     [
+      "לשאול מה גובה השכירות ומה היא כוללת",
+      "כמה עולה השכירות? הדירה מרוהטת?"
+     ],
+     [
+      "לשאול מאיזה תאריך",
+      "מאיזה תאריך הדירה פנויה?"
+     ],
+     [
+      "לבקש לראות אותה",
+      "אפשר לראות את הדירה ביום רביעי?"
+     ],
+     [
+      "לאשר יום, שעה וכתובת",
+      "ביום רביעי בשש ב־via Cavour, בסדר?"
+     ]
+    ],
+    "tf": [
+     "טום מתקשר בנוגע למודעה על הדירה ב־via Cavour.",
+     "הדירה אינה פנויה.",
+     "בדירה יש ארבעה חדרים.",
+     "בדירה יש מרפסת.",
+     "הדירה בקומה השלישית.",
+     "יש מעלית בבניין.",
+     "השכירות היא 650 אירו לחודש.",
+     "הדירה אינה מרוהטת."
+    ]
+   },
+   "realia": [
+    {
+     "en": "מודעות: דירות להשכרה\nדירה במרכז\nדירה גדולה במרכז, ליד תחנת הרכבת. יש ארבעה חדרים: סלון, מטבח ושני חדרי שינה. חדר האמבטיה נמצא בין שני חדרי השינה.\nבסלון יש ספה, שולחן ושישה כיסאות. במטבח יש מקרר גדול. בחדרי השינה יש מיטות וארונות.\nמול הסלון יש מרפסת: מהמרפסת רואים את הכיכר. מאחורי הבית יש גינה.\nהסופרמרקט ליד הבית ותחנת האוטובוס מול הדלת.\nדירה ב־via Cavour\nקומה שנייה, בלי מעלית, מרוהטת. שלושה חדרים: סלון, חדר שינה ומטבח. חדר אמבטיה ומרפסת.\nליד תחנת אוטובוס 25 והסופרמרקט. שכירות: 650 אירו לחודש.\nפנויה מאוגוסט. טלפון: 051 555 0188\nחדר ליד האוניברסיטה\nחדר מרוהט בדירת ארבעה חדרים, עם שני סטודנטים. קומה שלישית, עם מעלית. אזור שקט.\nשכירות: 380 אירו לחודש. פנוי מספטמבר. טלפון: 348 555 0152",
+     "tf": [
+      "הדירה ב־via Cavour בקומה השנייה.",
+      "יש מעלית בבניין ב־via Cavour.",
+      "בדירה ב־via Cavour יש מרפסת.",
+      "השכירות של הדירה ב־via Cavour היא 650 אירו לחודש.",
+      "הדירה ב־via Cavour פנויה מספטמבר.",
+      "החדר ליד האוניברסיטה נמצא בדירת ארבעה חדרים.",
+      "החדר ליד האוניברסיטה בקומה השלישית.",
+      "החדר נמצא באזור רועש."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "בוקר טוב, מר האריס, מדברת גברת פרי, בעלת הדירה ב־via Cavour. למרבה הצער ביום רביעי אני לא יכולה. אפשר לראות את הדירה ביום חמישי בשש? הכתובת היא via Cavour 8, קומה שנייה. אפשר להתקשר בחזרה כדי לאשר? תודה, להתראות!",
+     "tf": [
+      "גברת פרי היא בעלת הדירה.",
+      "גברת פרי לא יכולה ביום רביעי.",
+      "גברת פרי יכולה ביום חמישי בשש.",
+      "גברת פרי יכולה ביום חמישי בשמונה.",
+      "הכתובת היא via Cavour 8.",
+      "הדירה בקומה הראשונה."
+     ],
+     "questions": [
+      {
+       "en": "מי זו גברת פרי?"
+      },
+      {
+       "en": "באיזה יום גברת פרי לא יכולה?"
+      },
+      {
+       "en": "מתי הם יכולים לראות את הדירה?"
+      }
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "כתבו מייל קצר לחבר איטלקי ותארו בו את הבית שלכם. ספרו איזה סוג בית זה, אילו חדרים יש בו ואיפה נמצאים דבר אחד או שניים."
+   },
+   "writing2": {
+    "prompt": "הגיבו למודעת השכרה: אמרו מי אתם וממתי אתם בעיר, אמרו מה אתם מחפשים, ובקשו לראות את הדירה (15-30 מילים)."
+   },
+   "speaking": {
+    "prompt": "תארו את הבית שלכם.",
+    "points": [
+     "בית או דירה",
+     "החדרים",
+     "חדר שאתם אוהבים ומה יש בו",
+     "איפה נמצא חדר האמבטיה"
+    ]
+   }
+  },
+  "a1-17": {
+   "subtitle": "מלונות, הזמנות ותאריכים",
+   "goals": [
+    "להזמין חדר בטלפון ולומר לאילו תאריכים",
+    "להיכנס למלון (צ'ק־אין) ולמסור את הפרטים שלכם",
+    "לומר שמשהו חסר או לא עובד",
+    "לומר ולכתוב תאריך, חודש ושנה",
+    "להבין את ההודעות והכללים של מלון"
+   ],
+   "vocab": [
+    [
+     "מלון",
+     "המלון במרכז, ליד תחנת הרכבת."
+    ],
+    [
+     "מיזוג אוויר",
+     "בחדר יש מיזוג אוויר."
+    ],
+    [
+     "ווייפיי",
+     "הווייפיי של המלון חינם."
+    ],
+    [
+     "ארוחת בוקר כלולה",
+     "זה עולה תשעים אירו ללילה, ארוחת בוקר כלולה."
+    ],
+    [
+     "חדר זוגי עם שתי מיטות",
+     "בחדר הזוגי יש שתי מיטות."
+    ],
+    [
+     "חדר ליחיד",
+     "הייתי רוצה חדר ליחיד עם חדר רחצה."
+    ],
+    [
+     "חדר עם מיטה זוגית",
+     "אנחנו לוקחים חדר עם מיטה זוגית לשני לילות."
+    ],
+    [
+     "מקום לינה",
+     "אנחנו מחפשים מקום לינה זול במרכז."
+    ],
+    [
+     "צימר (לינה וארוחת בוקר)",
+     "בצימר יש ארבעה חדרים."
+    ],
+    [
+     "שירותים (מתקנים)",
+     "במלון יש הרבה שירותים: ווייפיי, חניה וחדר כושר."
+    ],
+    [
+     "דלפק קבלה",
+     "המפתח בדלפק הקבלה."
+    ],
+    [
+     "פקיד קבלה",
+     "פקיד הקבלה מדבר אנגלית וצרפתית."
+    ],
+    [
+     "אורח",
+     "האורחים אוכלים ארוחת בוקר בקומה הראשונה."
+    ],
+    [
+     "לאשר",
+     "אני מאשר את ההזמנה לשלושה לילות."
+    ],
+    [
+     "נקי",
+     "החדרים נקיים וגדולים."
+    ],
+    [
+     "מלוכלך",
+     "הכוס בחדר הרחצה מלוכלכת."
+    ],
+    [
+     "שבור",
+     "הכיסא של המרפסת שבור."
+    ],
+    [
+     "טכנאי",
+     "הטכנאי מגיע מחר בבוקר."
+    ],
+    [
+     "סיסמה",
+     "פקיד הקבלה נותן לי את הסיסמה."
+    ],
+    [
+     "לעבוד (על חפץ), לפעול",
+     "המקלחת עובדת טוב."
+    ],
+    [
+     "להיות חסר, לחסור",
+     "בחדר חסר כיסא."
+    ],
+    [
+     "מגבת",
+     "על המיטה יש שתי מגבות נקיות."
+    ],
+    [
+     "תאריך",
+     "אני כותב את התאריך על הטופס."
+    ],
+    [
+     "התחלה, פתיחה",
+     "תחילת הקורס היא ב־8 באפריל."
+    ],
+    [
+     "סוף",
+     "לוסי חוזרת ללונדון בסוף יוני."
+    ],
+    [
+     "מ... עד",
+     "בבית הקפה יש שולחנות בחוץ ממאי עד ספטמבר."
+    ],
+    [
+     "להימשך",
+     "השיעור נמשך שעה וחצי."
+    ],
+    [
+     "תקופה",
+     "בתקופה הזו ג'וליה לומדת הרבה."
+    ]
+   ],
+   "fields": [
+    "מלון והזמנה",
+    "בעיות",
+    "תאריכים ותקופות"
+   ],
+   "grammar": [
+    {
+     "h": "תאריכים: il 3 maggio, dal ... al ..., a maggio, nel 2026",
+     "body": "כדי לומר תאריך, משתמשים ב־**il** + מספר רגיל + החודש: **il tre maggio**, **il quindici giugno**. רק היום הראשון בחודש מקבל מספר סודר: **il primo giugno**. לפני **otto** ו־**undici**, שמתחילות בתנועה, **il** הופך ל־**l'**: **l'otto marzo**, **l'undici luglio**. כותבים את התאריך כשהיום בא ראשון (15/6 הוא **il quindici giugno**), ושמות החודשים נכתבים באות קטנה: **gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre**.\n\nכדי לדבר על שהייה אומרים **dal** ... **al** ...: **dal due al quattro agosto**. לפני תנועה הן הופכות ל־**dall'** ו־**all'**: **dall'otto all'undici agosto**. עם חודשים בלבד משתמשים ב־**da** ... **a** ... בלי תווית היידוע: **da maggio a settembre**. עם יום בשבוע אין תווית יידוע: **venerdì 2 agosto**.\n\nכדי לומר *ב־* חודש משתמשים ב־**a** (לפני תנועה **ad**) או ב־**in**: **a maggio**, **ad agosto**, **in agosto**. לפני שנה משתמשים ב־**nel**: **nel 2026**, וקוראים את השנה כמספר אחד.\n\nעל **Che giorno è oggi?** עונים עם היום בשבוע (**È lunedì**) או עם התאריך (**È il tre ottobre**). תשמעו גם **Quanti ne abbiamo?**, ששואלת רק על התאריך.",
+     "table": [
+      [
+       "il + number + month",
+       "התאריך",
+       "il tre maggio"
+      ],
+      [
+       "il primo + month",
+       "הראשון ב־",
+       "il primo giugno"
+      ],
+      [
+       "l'otto, l'undici",
+       "ה־8, ה־11",
+       "l'otto marzo, l'undici luglio"
+      ],
+      [
+       "dal ... al ...",
+       "מ... עד...",
+       "dal due al quattro agosto"
+      ],
+      [
+       "a + month",
+       "בחודש",
+       "a maggio, ad agosto"
+      ],
+      [
+       "nel + year",
+       "בשנה",
+       "nel 2026"
+      ],
+      [
+       "Che giorno è oggi?",
+       "מה התאריך היום?",
+       "È il tre ottobre."
+      ]
+     ],
+     "examples": [
+      "יום ההולדת של אנה הוא ב־18 ביולי.",
+      "לוסי בבולוניה מה־14 עד ה־28 ביוני.",
+      "באוגוסט בית הספר סגור לשבועיים.",
+      "ב־2027 טום חוזר לארצות הברית."
+     ]
+    },
+    {
+     "h": "Niente, nessuno, qualcosa, qualcuno",
+     "body": "**Qualcosa** פירושו *משהו* ו־**qualcuno** פירושו *מישהו*: **C'è qualcosa in frigorifero?** (*יש משהו במקרר?*), **C'è qualcuno alla reception?** (*יש מישהו בקבלה?*).\n\nכש־**niente** (*שום דבר*) או **nessuno** (*אף אחד*) באים אחרי הפועל, הפועל צריך **non** לפניו: **Non c'è niente** (*אין שום דבר*), **Non c'è nessuno** (*אין אף אחד*), **Non funziona niente** (*שום דבר לא עובד*).\n\nכש־**nessuno** פותח את המשפט, אין **non**: **Nessuno risponde** (*אף אחד לא עונה*).\n\nכדי לומר *משהו ל...* (משהו לעשות), משתמשים ב־**qualcosa da** + שם הפועל: **qualcosa da bere** (*משהו לשתות*), **qualcosa da mangiare** (*משהו לאכול*).",
+     "table": [
+      [
+       "qualcosa",
+       "משהו",
+       "Vuole qualcosa da bere?"
+      ],
+      [
+       "qualcuno",
+       "מישהו",
+       "C'è qualcuno alla reception?"
+      ],
+      [
+       "non ... niente",
+       "שום דבר, לא... כלום",
+       "Non funziona niente."
+      ],
+      [
+       "non ... nessuno",
+       "אף אחד, לא... אף אחד",
+       "Non c'è nessuno."
+      ],
+      [
+       "Nessuno ...",
+       "אף אחד (בתחילת המשפט)",
+       "Nessuno risponde."
+      ]
+     ],
+     "examples": [
+      "אתה לוקח משהו לשתות, מרקו?",
+      "סליחה, מישהו כאן מדבר אנגלית?",
+      "היום ג'וליה לא אוכלת כלום.",
+      "בקבלה אף אחד לא עונה."
+     ]
+    },
+    {
+     "h": "קריאת שלטים: vietato, è permesso, non puoi, si prega di",
+     "body": "רוב השלטים הציבוריים משתמשים בשם הפועל ולא בציווי. **Vietato** + שם הפועל אוסר משהו: **Vietato fumare**, **È vietato entrare**. גם **Non** + שם הפועל הוא שלט בפני עצמו: **Non toccare**, **Non fumare**. יש שלטים שמשתמשים בציווי של voi: **Spegnete i cellulari**.\n\nעם שם עצם, **vietato** מתאים לו כמו כל שם תואר: **Vietato l'ingresso**, **Vietata la sosta**.\n\n**È permesso** + שם הפועל אומר שמשהו מותר, ו־**non è permesso** שהוא אסור. **Si prega di** + שם הפועל היא בקשה מנומסת בכתב, לרוב לאורחים או ללקוחות: **Si prega di chiudere la porta**.\n\nבדיבור אותו כלל נשמע אחרת: לחבר אומרים **Qui non puoi** + שם הפועל (**Qui non puoi fumare**), ולכולם אומרים **Non si può** + שם הפועל (**Non si può entrare**). צריך לדעת לקרוא את השלטים וגם לומר את הנוסח המדובר.",
+     "table": [
+      [
+       "vietato + infinitive",
+       "אסור ל־",
+       "Vietato fumare."
+      ],
+      [
+       "è vietato + infinitive",
+       "אסור ל־",
+       "È vietato entrare."
+      ],
+      [
+       "è permesso / non è permesso",
+       "מותר / אסור",
+       "Non è permesso portare animali."
+      ],
+      [
+       "non puoi + infinitive",
+       "אתה לא יכול",
+       "Qui non puoi fumare."
+      ],
+      [
+       "non si può + infinitive",
+       "אי אפשר, אסור (לכולם)",
+       "Non si può entrare."
+      ],
+      [
+       "si prega di + infinitive",
+       "נא (בכתב, רשמי)",
+       "Si prega di chiudere la porta."
+      ]
+     ],
+     "examples": [
+      "אסור לעשן בכל המלון.",
+      "במסעדה הזו מותר להביא כלבים.",
+      "טום, כאן אתה לא יכול להחנות את המכונית.",
+      "נא לאכול ארוחת בוקר לפני עשר.",
+      "סליחה, אי אפשר לחנות כאן.",
+      "החניה מול בית הספר אסורה."
+     ]
+    }
+   ],
+   "phrases": [
+    "יש לכם חדר פנוי להערב?",
+    "הייתי רוצה חדר יחיד ללילה אחד.",
+    "כמה עולה חדר זוגי עם שתי מיטות ללילה?",
+    "ארוחת הבוקר כלולה במחיר?",
+    "אפשר לשלם בכרטיס?",
+    "אני לא יכול לפתוח את החלון.",
+    "אני לא יכול לסגור את דלת השירותים.",
+    "המיטה בחדר שבורה.",
+    "המגבות לא נקיות.",
+    "סליחה, יש כאן מישהו?",
+    "מהי הסיסמה של ה־wi-fi?",
+    "ה־wi-fi לא עובד בחדר.",
+    "מתי הטכנאי מגיע?",
+    "אנחנו כאן לסוף השבוע.",
+    "אנחנו עוזבים ביום ראשון בבוקר.",
+    "אני מחפש מקום לינה לשבוע.",
+    "הצימר קרוב לתחנת הרכבת.",
+    "אילו שירותים יש במלון?",
+    "אין שום דבר במקרר.",
+    "אף אחד לא יודע את הסיסמה של ה־wi-fi.",
+    "סליחה, יש לי בעיה עם החדר.",
+    "אין בעיה, גברתי.",
+    "באיזו שנה אנחנו?"
+   ],
+   "dialogue": {
+    "setting": "אמה מתקשרת מבולוניה למלון Aurora: היא רוצה חדר לסוף השבוע הראשון של אוגוסט.",
+    "lines": [
+     "מלון Aurora, ערב טוב.",
+     "ערב טוב. יש לכם חדר פנוי מה־2 עד ה־4 באוגוסט?",
+     "לכמה אנשים?",
+     "לשניים: אני ובעלי. חדר עם מיטה זוגית, בבקשה.",
+     "לשני לילות, כן: יש חדר עם מיטה זוגית ועם חדר רחצה.",
+     "כמה זה עולה? והאם ארוחת הבוקר כלולה?",
+     "כן, היא כלולה. החדר עולה תשעים וחמישה אירו ללילה.",
+     "בסדר, אני לוקחת אותו.",
+     "שמך, בבקשה?",
+     "שמי אמה ווקר: W, A, L, K, E, R.",
+     "תודה, גברתי. עכשיו אין צורך לשלם כלום: משלמים כאן בהגעה.",
+     "מצוין. תאשרו לי הכול בדואר אלקטרוני? הכתובת שלי היא emma.walker@example.com."
+    ],
+    "questions": [
+     {
+      "en": "לאילו ימים אמה מחפשת חדר?"
+     },
+     {
+      "en": "לכמה אנשים החדר מיועד?"
+     },
+     {
+      "en": "מה יש בחדר?"
+     },
+     {
+      "en": "האם ארוחת הבוקר כלולה?"
+     },
+     {
+      "en": "כמה עולה החדר ללילה?"
+     },
+     {
+      "en": "מתי אמה משלמת?"
+     }
+    ]
+   },
+   "drills": [
+    "יום ההולדת שלי בשמונה במאי.",
+    "המסיבה בראשון ביוני.",
+    "היום הוא הראשון במרץ.",
+    "החודש הראשון של השנה הוא ינואר.",
+    "יום ההולדת של לאורה הוא ב־20 באפריל.",
+    "אמה ודניאל בוורונה מה־2 עד ה־4 באוגוסט.",
+    "המלון סגור מה־11 עד ה־20 בינואר.",
+    "הקורס הוא מה־3 עד ה־8 באוקטובר.",
+    "באוגוסט הרבה חנויות סגורות.",
+    "קיארה מתחילה את העבודה החדשה בספטמבר.",
+    "מתאו לומד באוניברסיטה בארצות הברית וחוזר לאיטליה ב־2028.",
+    "הצימר פתוח מאפריל עד אוקטובר.",
+    "לוסי נוסעת ב־28 ביוני.",
+    "היום הוא ה־11 בנובמבר.",
+    "אנחנו ברומא מה־1 עד ה־5 במאי.",
+    "אנה מסיימת את האוניברסיטה בשנת 2028.",
+    "אתה רוצה משהו לאכול? (לא רשמי)",
+    "יש מישהו בחדר הרחצה? הדלת סגורה.",
+    "אין שום דבר בארון.",
+    "אין אף אחד בקבלה: בואו נחכה.",
+    "אף אחד לא מדבר גרמנית במלון הזה.",
+    "סליחה, מישהו יודע איפה תחנת הרכבת?",
+    "דניאל לא שותה כלום בארוחת הבוקר.",
+    "אף אחד לא עונה בטלפון.",
+    "ניקח משהו לשתות בבית הקפה?",
+    "שום דבר לא עובד בחדר הזה!",
+    "יש לי משהו בשבילך: זו מתנה!",
+    "אף אחד לא רוצה את החדר ליחיד: הוא קטן ורועש.",
+    "מישהו בא לארוחת ערב הערב?",
+    "תודה, אני לא רוצה כלום.",
+    "בערב אין אף אחד בפארק.",
+    "אני מצטער, היום אני לא יכול לקנות כלום: החנות סגורה.",
+    "בגינה מותר לשחק כדורגל.",
+    "נא לשלם בקופה.",
+    "מרקו, אתה לא יכול לאכול בספרייה. (לא רשמי)",
+    "אסור להיכנס למטבח.",
+    "אסור לאכול ברכבת.",
+    "אסור לחנות מול בית הספר.",
+    "נא להביא את המפתח לקבלה.",
+    "אסור לאכול בספרייה.",
+    "החניה מול המוסך אסורה.",
+    "הכניסה לכלבים אסורה.",
+    "לוקה, ברמזור אדום אתה לא יכול לחצות. (לא רשמי)",
+    "נא לא לפתוח את החלונות.",
+    "אסור להיכנס עם גלידה.",
+    "אי אפשר לעשן כאן: זה אסור.",
+    "קורס היוגה מתחיל בינואר.",
+    "הספרייה סגורה שבוע בדצמבר.",
+    "הסופרמרקט החדש נפתח במאי.",
+    "המוזיאון החדש נפתח בשנת 2027.",
+    "פרנקו וקרלה נוסעים ליפן בשנת 2028.",
+    "לאורה מתחילה עבודה חדשה כעיתונאית ב־2027.",
+    "רוברטו קונה בית על שפת הים בשנת 2029.",
+    "סילביה באה לבולוניה בספטמבר.",
+    "טום ופבלו נוסעים לפירנצה באוגוסט."
+   ],
+   "roleplay": {
+    "scenario": "אתם מגיעים למלון קטן בלי הזמנה. בקשו חדר לשני לילות, שאלו על המחיר ועל מה שכלול בו; אחר כך דווחו על בעיה אחת בחדר שקיבלתם."
+   },
+   "culture": "באיטליה כל אורח מציג דרכון או תעודת זהות בעת הצ'ק־אין, לא רק מי שהזמין: על המלונות לרשום את כל מי ששוהה אצלם, ולכן פקיד הקבלה עשוי לשמור את המסמכים כמה דקות. ערים רבות גם מוסיפות לחשבון מס תיירים קטן, לאדם וללילה; לרוב משלמים אותו במלון בסוף השהות.",
+   "reading": {
+    "en": "קיארה, רומא - מלון נחמד ושקט, במרחק עשר דקות הליכה מהעיר העתיקה. החדרים גדולים ונקיים וה־wi-fi עובד היטב. ארוחת הבוקר טובה, עם מאפים טריים ופירות. תמיד יש מישהו בקבלה, יום ולילה. המחיר, 95 אירו ללילה, מתאים.\n\nרוברטו, גרמניה - המלון נמצא באזור נוח, אבל החדר שלי קטן ורועש. המזגן בחדר לא עובד, ובאוגוסט החדר חם מאוד. בארוחת הבוקר אין שום דבר מלוח, ואני לא אוכל דברים מתוקים. ו־95 אירו ללילה זה יותר מדי.",
+    "questions": [
+     {
+      "en": "כמה רחוק המלון מהעיר העתיקה?"
+     },
+     {
+      "en": "איך החדרים לפי קיארה?"
+     },
+     {
+      "en": "מה יש בארוחת הבוקר, לפי קיארה?"
+     },
+     {
+      "en": "מתי יש מישהו בקבלה?"
+     },
+     {
+      "en": "כמה עולה לילה אחד?"
+     },
+     {
+      "en": "איך האזור של המלון לפי רוברטו?"
+     }
+    ],
+    "tf": [
+     "לפי קיארה המלון נחמד ושקט.",
+     "המלון נמצא במרחק עשר דקות הליכה מהעיר העתיקה.",
+     "לפי קיארה ה־wi-fi לא עובד.",
+     "בארוחת הבוקר יש מאפים ופירות.",
+     "בלילה אין אף אחד בקבלה.",
+     "החדר של רוברטו גדול ושקט.",
+     "בחדר של רוברטו המזגן עובד.",
+     "בעיני רוברטו המחיר הוגן."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מי אומר את זה: האורח או פקיד הקבלה?",
+     "bins": [
+      "האורח",
+      "פקיד הקבלה"
+     ]
+    },
+    {
+     "ask": "האם כתוב יום, חודש או שנה?",
+     "bins": [
+      "יום",
+      "חודש",
+      "שנה"
+     ]
+    },
+    {
+     "en": "בוקר טוב, הייתי רוצה חדר יחיד מה־10 עד ה־12 במרץ. אני מגיע ב־10 במרץ, בערב. האם ארוחת הבוקר כלולה? אשלם בהגעה בכרטיס אשראי. תודה, פבלו גרסיה"
+    },
+    {
+     "en": "אפשר להחליף חדר, אם תרצה. (רשמי)"
+    },
+    {
+     "en": "רוצה משהו לשתות? (לא רשמי)"
+    },
+    {
+     "en": "אין אף אחד בקבלה."
+    },
+    {
+     "en": "אף אחד לא עונה לטלפון."
+    },
+    {
+     "en": "יש לך את מפתח החדר? (רשמי)"
+    },
+    {
+     "en": "אתם יכולים לשלם בהגעה. (רבים)"
+    },
+    {
+     "en": "סליחה, אתה יכול לחזור על הסיסמה? (לא רשמי)"
+    }
+   ],
+   "pratica": {
+    "setting": "בערב יום שישי אמה ודניאל מגיעים למלון Aurora בוורונה, ואמה מדברת בדלפק. עשרים דקות אחר כך היא יורדת שוב: יש בעיה בחדר.",
+    "lines": [
+     "ערב טוב, ברוכים הבאים למלון Aurora.",
+     "ערב טוב. יש לנו הזמנה לשני לילות, על שם ווקר.",
+     "כן, חדר עם מיטה זוגית. יש לכם תעודה מזהה, בבקשה?",
+     "כן, הנה הדרכונים שלנו.",
+     "תודה. זה חדר 12, בקומה הראשונה. המעלית בסוף, משמאל.",
+     "באיזו שעה ארוחת הבוקר?",
+     "משבע עד עשר, כאן מאחורי הקבלה.",
+     "סליחה, בחדר 12 המזגן לא עובד, ואין מגבות בחדר האמבטיה.",
+     "אני מצטער מאוד. אם תרצו, אפשר להחליף חדר: חדר 14 פנוי.",
+     "כן, תודה, זה מאוד אדיב מצדכם."
+    ],
+    "phrases": [
+     [
+      "לומר שיש לכם הזמנה",
+      "יש לי הזמנה לשני לילות."
+     ],
+     [
+      "לשאול באיזו שעה ארוחת הבוקר",
+      "מאיזו שעה ארוחת הבוקר?"
+     ],
+     [
+      "לבקש את המפתח",
+      "אפשר לקבל את מפתח החדר?"
+     ],
+     [
+      "לומר שמשהו לא עובד",
+      "המקלחת לא עובדת כמו שצריך."
+     ],
+     [
+      "לומר שמשהו חסר",
+      "חסרה מגבת בחדר האמבטיה."
+     ],
+     [
+      "לבקש להחליף חדר",
+      "הייתי רוצה להחליף חדר, בבקשה."
+     ],
+     [
+      "לשאול עד איזו שעה צריך לפנות את החדר",
+      "עד איזו שעה אפשר להישאר בחדר?"
+     ],
+     [
+      "לבקש את החשבון",
+      "הייתי רוצה לשלם את החשבון, בבקשה."
+     ]
+    ],
+    "tf": [
+     "לאמה יש הזמנה לשני לילות.",
+     "ההזמנה על שם ווקר.",
+     "החדר של אמה הוא חדר יחיד.",
+     "אמה נותנת את הדרכונים לפקיד הקבלה.",
+     "חדר 12 נמצא בקומה השנייה.",
+     "המעלית בסוף, מימין.",
+     "ארוחת הבוקר בחדר.",
+     "בחדר 12 המזגן עובד היטב."
+    ]
+   },
+   "realia": [
+    {
+     "en": "Hotel Aurora - ההזמנה אושרה\nאורחת: אמה ווקר\nחדר: זוגי עם חדר רחצה\nהגעה: יום שישי, 2 באוגוסט\nעזיבה: יום ראשון, 4 באוגוסט\nלילות: 2\nמחיר ללילה: 95.00 אירו\nסך הכול: 190.00 אירו\nארוחת בוקר: כלולה",
+     "tf": [
+      "ההזמנה היא על שם אמה ווקר.",
+      "החדר הוא חדר יחיד.",
+      "בחדר יש חדר רחצה.",
+      "אמה מגיעה ביום שישי, 2 באוגוסט.",
+      "אמה מגיעה ביום שבת.",
+      "אמה עוזבת ביום שני.",
+      "אמה שוהה במלון שלושה לילות.",
+      "סך הכול הוא 200 אירו."
+     ]
+    },
+    {
+     "en": "Hotel Aurora: לאורחים\nאורחים יקרים\nאסור לעשן בחדר או במרפסת.\nמותר לעשן בגינה.\nאסור להכניס בעלי חיים למלון.\nאסור לאכול בחדר.\nנא לסגור את החלונות לפני היציאה.\nארוחת בוקר: מ־7:00 עד 10:00.\nביום העזיבה יש לפנות את החדר לפני 11:00.",
+     "tf": [
+      "אסור לעשן בחדר.",
+      "מותר לעשן במרפסת.",
+      "האורחים יכולים לעשן בגינה.",
+      "האורחים יכולים להכניס את הכלב שלהם למלון.",
+      "מותר לאכול בחדר.",
+      "המלון מבקש מהאורחים לסגור את החלונות לפני היציאה.",
+      "ארוחת הבוקר מסתיימת בשעה אחת עשרה.",
+      "ביום העזיבה האורחים יכולים להישאר בחדר עד שתים עשרה."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "מלון Aurora בוורונה, בוקר טוב. הקבלה שלנו פתוחה יום ולילה. ארוחת הבוקר לאורחים היא משבע עד עשר. כדי להזמין חדר, הקישו אחת, או המתינו: פקיד קבלה יענה בעוד רגע.",
+     "tf": [
+      "מלון Aurora נמצא בוורונה.",
+      "מלון Aurora נמצא בבולוניה.",
+      "הקבלה פתוחה יום ולילה.",
+      "בלילה הקבלה סגורה.",
+      "ארוחת הבוקר היא לאורחי המלון.",
+      "האורחים אוכלים ארוחת בוקר משבע עד עשר.",
+      "כדי להזמין חדר, האורחים מקישים שתיים.",
+      "אף אחד לא עונה לטלפון."
+     ],
+     "questions": [
+      {
+       "en": "מתי הקבלה פתוחה?"
+      },
+      {
+       "en": "באיזו שעה מתחילה ארוחת הבוקר?"
+      },
+      {
+       "en": "עד איזו שעה מגישים ארוחת בוקר?"
+      }
+     ]
+    }
+   ],
+   "writing2": {
+    "prompt": "כתבו מייל למלון כדי להזמין חדר: ציינו את סוג החדר, את התאריכים (dal ... al ...) ואת מספר האנשים, ושאלו שאלה אחת (15-30 מילים)."
+   },
+   "speaking": {
+    "prompt": "אתם מגיעים למלון שבו יש לכם הזמנה. בצעו צ'ק-אין.",
+    "points": [
+     "אמרו שיש לכם הזמנה וציינו את שמכם",
+     "ציינו את תאריכי השהות שלכם",
+     "שאלו על ארוחת הבוקר",
+     "בקשו את המפתח",
+     "שאלו עד איזו שעה צריך לפנות את החדר"
+    ]
+   }
+  },
+  "a1-18": {
+   "subtitle": "סוף השבוע ובית הדואר",
+   "goals": [
+    "לומר מה עשיתם אתמול ובסוף השבוע שעבר",
+    "לשאול מישהו על סוף השבוע שלו",
+    "לבחור בין avere ל־essere בעבר",
+    "להשתמש במילות הזמן של העבר",
+    "לשלוח חבילה ולקנות בולים בבית הדואר"
    ],
    "vocab": [
     [
@@ -4866,14 +12594,6 @@ ITALIANO.addLanguage({
      "עדיין לא סיימתי."
     ],
     [
-     "לצאת לדרך, לעזוב",
-     "הרכבת יצאה בשמונה."
-    ],
-    [
-     "להגיע",
-     "הגענו אתמול."
-    ],
-    [
      "להישאר",
      "נשארתי בבית."
     ],
@@ -4884,14 +12604,6 @@ ITALIANO.addLanguage({
     [
      "לפגוש",
      "פגשתי חברה במרכז העיר."
-    ],
-    [
-     "טיול, נסיעה",
-     "עשיתי טיול בצרפת."
-    ],
-    [
-     "כרטיס",
-     "קניתי את הכרטיסים."
     ],
     [
      "תמונה, צילום",
@@ -4906,18 +12618,78 @@ ITALIANO.addLanguage({
      "המסיבה הייתה מהנה."
     ],
     [
-     "מתי",
-     "מתי הגעת?"
+     "אתמול בבוקר",
+     "אתמול בבוקר הלכתי לחדר כושר."
     ],
     [
-     "למה; כי",
-     "למה נשארת בבית?"
+     "היום אחר הצהריים",
+     "היום אחר הצהריים למדתי בספרייה."
+    ],
+    [
+     "בסוף",
+     "בסוף לקחנו מונית."
+    ],
+    [
+     "שלשום",
+     "שלשום חזרתי הביתה מאוחר."
+    ],
+    [
+     "ליהנות / לבלות",
+     "במסיבות של ג'וליה אנחנו תמיד נהנים."
+    ],
+    [
+     "להכיר, לפגוש",
+     "הייתי רוצה להכיר את המשפחה שלך."
+    ],
+    [
+     "שולח",
+     "שם השולח כתוב על החבילה."
+    ],
+    [
+     "נמען",
+     "כתוב כאן את כתובת הנמען."
+    ],
+    [
+     "תוכן",
+     "עליך לכתוב את התוכן בטופס."
+    ],
+    [
+     "משקל",
+     "מה משקל החבילה?"
+    ],
+    [
+     "מכתב",
+     "אתמול קיבלתי מכתב מאמא שלי."
+    ],
+    [
+     "חבילה",
+     "שלחתי חבילה לאחותי."
+    ],
+    [
+     "בול",
+     "כמה עולה בול לספרד?"
+    ],
+    [
+     "לשלוח",
+     "אני צריך לשלוח את המכתב הזה היום."
+    ],
+    [
+     "דלפק, חלון שירות",
+     "יש תור ארוך ליד הדלפק."
+    ],
+    [
+     "סניף דואר",
+     "סניף הדואר נפתח בשמונה וחצי."
     ]
+   ],
+   "fields": [
+    "עבר ונסיעות",
+    "סוף שבוע ובית דואר"
    ],
    "grammar": [
     {
      "h": "ה-passato prossimo עם avere",
-     "body": "כדי לדבר על פעולות שהסתיימו בעבר, האיטלקית משתמשת ב-**passato prossimo**. הוא בנוי משני חלקים: ההווה של **avere** + *צורת הבינוני* (participio passato) של הפועל העיקרי. את הבינוני יוצרים כך: **-are** הופך ל-**-ato**, **-ere** הופך ל-**-uto** ו-**-ire** הופך ל-**-ito**: **parlare, parlato**; **avere, avuto**; **dormire, dormito**.\n\nבעברית מתרגמים את הזמן הזה פשוט בזמן עבר: *אכלתי*. בשלילה, **non** בא לפני *avere*: **Non ho mangiato**. עם *avere* הבינוני לא משתנה אף פעם.",
+     "body": "ה־**passato prossimo** (עבר מורכב) מורכב משני חלקים: ההווה של **avere** (**ho, hai, ha, abbiamo, avete, hanno**) והבינוני הפעול (participio passato) של הפועל. פעלים ב־-are מקבלים **-ato** (mangiare, **mangiato**), פעלים ב־-ere מקבלים **-uto** (ricevere, **ricevuto**) ופעלים ב־-ire מקבלים **-ito** (dormire, **dormito**).\n\nבאיטלקית משתמשים בזמן אחד זה גם בשביל 'אכלתי' וגם בשביל 'אכלתי כבר / אכלתי זה עתה': **Ho mangiato** יכול להתכוון לשניהם.\n\nבשלילה שמים **non** לפני avere: **Non ho mangiato**. עם avere הבינוני אינו משתנה: **Giulia ha mangiato**, **le ragazze hanno mangiato**.\n\nפועל שאחריו מושא ישיר (הוא עונה על 'מה?' או 'את מי?') לוקח avere: **Ho mangiato una pizza**, **Ho visto Giulia**.",
      "table": [
       [
        "io",
@@ -4951,15 +12723,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "אתמול למדתי הרבה.",
+      "אתמול שרה עבדה בבית החולים.",
       "ישנת טוב?",
-      "קנינו את הכרטיסים.",
-      "לא הבנתי."
+      "קנינו מתנה בשביל אנה.",
+      "קיבלתי הודעה ממרקו."
      ]
     },
     {
      "h": "ה-passato prossimo עם essere",
-     "body": "קבוצה של פעלים בונה את העבר עם **essere** במקום *avere*. אלה בעיקר פעלים של תנועה או של הישארות במקום: **andare, arrivare, partire, tornare, uscire, restare, stare** וגם **essere** עצמו.\n\nעם *essere* הבינוני מתנהג כמו שם תואר ומתאים לנושא: **-o** לגבר אחד, **-a** לאישה אחת, **-i** לכמה אנשים, **-e** לכמה נשים. לכן גבר אומר **sono andato** ואישה אומרת **sono andata**.",
+     "body": "קבוצת פעלים לוקחת **essere** במקום avere. אלה בדרך כלל פעלי תנועה או שהייה: **andare, arrivare, partire, tornare, uscire, entrare, restare, stare, essere**. לפעלים אלה אף פעם אין מושא ישיר.\n\nעם essere הבינוני מתאים לנושא, כמו שם תואר: **Tom è andato**, **Giulia è andata**, **Tom e Pablo sono andati**, **Giulia e Marta sono andate**.\n\nקבוצה של גברים ונשים מקבלת זכר רבים: **Emma e Daniel sono andati** a Roma.",
      "table": [
       [
        "io",
@@ -4993,15 +12765,15 @@ ITALIANO.addLanguage({
       ]
      ],
      "examples": [
-      "אתמול הלכתי לקולנוע. (הדובר גבר)",
-      "ג'וליה חזרה הביתה מאוחר.",
-      "הגענו לרומא בעשר.",
-      "אנה ושרה יצאו ביחד."
+      "פבלו הלך לספרייה.",
+      "שרה חזרה הביתה מאוחר.",
+      "הסטודנטים הגיעו בשתיים וחצי.",
+      "אמה ולוסי יצאו יחד."
      ]
     },
     {
-     "h": "ארבע צורות בינוני חריגות ומילות זמן לעבר",
-     "body": "לכמה פעלים נפוצים מאוד יש צורת בינוני חריגה, שפשוט צריך ללמוד. התחילו בארבע האלה: **fare, fatto**; **vedere, visto**; **prendere, preso**; **essere, stato**. שלושת הראשונים באים עם *avere*; **stato** בא עם *essere* ומתאים לנושא: **sono stato / sono stata**.\n\nמילות זמן שימושיות: **ieri**, **ieri sera**, **stamattina**, **la settimana scorsa**, **il mese scorso**, **l'anno scorso**, וגם **fa** אחרי פרק זמן: **due giorni fa**. המילים **già** (*כבר*) ו-**mai** (*אי פעם*) באות בין שני חלקי הפועל: **Ho già mangiato**; **Sei mai stato in Italia?**",
+     "h": "בינוניים חריגים, avuto ומילות זמן של העבר",
+     "body": "לחלק מהפעלים יש בינוני חריג. ארבע השורות הראשונות בטבלה חריגות: **fatto** (fare), **visto** (vedere) ו־**preso** (prendere), שלושתם עם avere, ו־**stato / stata** (essere), שלוקח essere ומתאים לנושא כמו שם תואר. השורה האחרונה בטבלה, **avuto** (avere), סדירה (-ere נותן -uto), ו־avere לוקח avere: **Ieri ho avuto un esame**.\n\nמילות הזמן של העבר: **ieri**, **ieri sera**, **stamattina**, **la settimana scorsa**, **il mese scorso**, **l'anno scorso**. **Fa** (לפני) בא אחרי פרק זמן: **due giorni fa**, **un mese fa**.\n\n**Già** (כבר) ו־**mai** (אי פעם) באים בין שני חלקי הפועל: **Ho già mangiato**, **Sei mai stato a Roma?** כדי לומר 'עדיין לא', שמים **non** לפני הפועל ו־**ancora** בין שני החלקים: **Non ho ancora finito**.",
      "table": [
       [
        "fare",
@@ -5022,13 +12794,18 @@ ITALIANO.addLanguage({
        "essere",
        "stato / stata",
        "Sono stata a Milano."
+      ],
+      [
+       "avere",
+       "avuto",
+       "Ieri ho avuto un esame."
       ]
      ],
      "examples": [
-      "מה עשית אתמול?",
-      "אתמול בערב ראינו סרט טוב.",
-      "שתיתי קפה עם מרקו.",
-      "היית פעם בוונציה?"
+      "מה עשית אתמול, פבלו?",
+      "אתמול בערב ראינו סרט צרפתי.",
+      "הבוקר שתיתי קפה עם מרקו.",
+      "היית פעם בנאפולי, אנה?"
      ]
     }
    ],
@@ -5042,16 +12819,25 @@ ITALIANO.addLanguage({
     "עדיין לא קניתי את הכרטיסים.",
     "ג'וליה חזרה הביתה מאוחר.",
     "אכלנו במסעדה טובה מאוד.",
-    "מתי הגעתם לרומא?",
     "הבוקר אכלתי ארוחת בוקר עם אחותי.",
     "אתמול אחר הצהריים שיחקנו כדורגל.",
-    "המסיבה של Marco הייתה כיפית.",
     "הם הגיעו לתחנה לפני שלושה ימים.",
     "בשנה שעברה עשינו טיול בצרפת.",
-    "אתמול בערב אמא שלי יצאה עם החברות שלה."
+    "אתמול בערב אמא שלי יצאה עם החברות שלה.",
+    "איך עבר סוף השבוע?",
+    "יצאנו מוקדם וחזרנו מאוחר.",
+    "ביום ראשון בערב הלכנו לקולנוע.",
+    "אתמול בבוקר שלחתי חבילה.",
+    "כבר ביקרת במוזיאון?",
+    "בסוף נשארנו בבית.",
+    "ביום שבת עשינו סיבוב במרכז.",
+    "הייתי ברומא לפני שנתיים.",
+    "התחלתי את הקורס לפני חודש.",
+    "ראיתי את הסרט הזה לפני שלושה שבועות.",
+    "צילמנו תמונה מול הקתדרלה."
    ],
    "dialogue": {
-    "setting": "ביום שני בבוקר ג'וליה שואלת את טום על סוף השבוע שלו.",
+    "setting": "ביום שני בערב בבית הספר, ג'וליה, שאחותה מרתה מבקרת מנאפולי, שואלת את טום על סוף השבוע שלו.",
     "lines": [
      "היי, טום! מה עשית בסוף השבוע?",
      "נסעתי לפירנצה עם פבלו.",
@@ -5068,95 +12854,72 @@ ITALIANO.addLanguage({
     ],
     "questions": [
      {
-      "q": "לאן טום נסע בסוף השבוע?",
-      "options": [
-       "לרומא",
-       "לפירנצה",
-       "לים"
-      ]
+      "en": "עם מי טום נסע לפירנצה?"
      },
      {
-      "q": "איך טום ופבלו נסעו?",
-      "options": [
-       "ברכבת",
-       "באוטובוס",
-       "במכונית"
-      ]
+      "en": "מתי טום ופבלו יצאו לדרך?"
      },
      {
-      "q": "מה ג'וליה עשתה אתמול בערב?",
-      "options": [
-       "היא למדה",
-       "היא אכלה ארוחת ערב במסעדה",
-       "היא הלכה לקולנוע עם אחותה"
-      ]
+      "en": "באיזו שעה הם יצאו?"
      },
      {
-      "q": "מתי Tom ו-Pablo יצאו לדרך?",
-      "options": [
-       "ביום ראשון בבוקר",
-       "ביום שבת בבוקר",
-       "ביום שישי בערב"
-      ]
+      "en": "מה הם ראו בפירנצה?"
      },
      {
-      "q": "מה Tom עשה הרבה בפירנצה?",
-      "options": [
-       "הוא צילם הרבה תמונות",
-       "הוא קנה הרבה מתנות",
-       "הוא פגש הרבה חברים"
-      ]
+      "en": "מי צילם הרבה תמונות?"
      },
      {
-      "q": "איפה Tom ו-Pablo אכלו ארוחת ערב בשבת בערב?",
-      "options": [
-       "בבית של חבר",
-       "בתחנה",
-       "במסעדה במרכז"
-      ]
+      "en": "איפה הם אכלו ארוחת ערב ביום שבת בערב?"
      }
     ]
    },
    "drills": [
-    "אתמול אכלתי פיצה.",
-    "מריה נסעה לרומא.",
-    "ראינו סרט.",
-    "החברים שלי הגיעו אתמול.",
-    "דיברתי איטלקית עם ג'וליה.",
-    "מה עשית אתמול?",
-    "ג'וליה חזרה הביתה מאוחר.",
-    "טום ופבלו יצאו לדרך בשבת.",
-    "לקחתי את הרכבת בשמונה.",
-    "טום ואני היינו באיטליה.",
-    "אתמול בערב ראינו סרט.",
-    "הגעתי לפני יומיים.",
-    "קנית את הכרטיסים?",
-    "נשארתי בבית.",
-    "יצאתם אתמול בערב? (רבים)",
-    "ההורים שלי ביקרו ברומא.",
-    "ישנתי שמונה שעות.",
-    "צילמנו הרבה תמונות.",
-    "אנה ושרה הלכו לקולנוע.",
-    "היית פעם בוונציה, ג'וליה?",
-    "כבר אכלתי.",
-    "בשבוע שעבר עבדתי הרבה.",
-    "הבוקר למדנו איטלקית.",
-    "אתמול בערב Marco צפה בסרט.",
-    "אתמול סיימתי את העבודה בשש.",
-    "אכלתם ארוחת צהריים במסעדה? (רבים)",
-    "אתמול הייתה לי הרבה עבודה.",
-    "הנערים שיחקו כדורגל בגינה.",
-    "Paolo, קנית את הלחם? (לא רשמי)",
-    "הבוקר אמא שלי הלכה לשוק.",
-    "ביום ראשון נשארנו בבית.",
-    "האחיות שלי הגיעו בתשע.",
-    "Marco, באיזו שעה חזרת אתמול בערב? (לא רשמי)",
-    "Luca ו-Anna נסעו לצרפת.",
-    "בשנה שעברה Giulia הייתה בצרפת.",
-    "ראיתי את Marco בכיכר לפני יומיים.",
-    "הבוקר Anna נסעה באוטובוס.",
-    "השעה שתיים ו-Luca עדיין לא אכל ארוחת צהריים.",
-    "ראיתם פעם את הים? (רבים)"
+    "אתמול עבדתי הרבה במשרד.",
+    "קיבלת את המכתב של ג'וליה? (לא רשמי)",
+    "הכנו ארוחת צהריים לסבא ולסבתא.",
+    "צפיתם בכדורגל בטלוויזיה? (רבים)",
+    "פבלו וטום קנו מתנה לג'וליה.",
+    "המורה, ישנת טוב? (רשמי)",
+    "סליחה, מילאת את הטופס? (רשמי)",
+    "שילמת בכרטיס חיוב? (רשמי)",
+    "אתמול בערב לא אכלתי ארוחת ערב עם המשפחה שלי.",
+    "מרקו ושרה קיבלו מייל מטום.",
+    "שרה ומרתה פגשו את ג'וליה בתחנת הרכבת.",
+    "בכיתה חזרנו על הדיאלוג.",
+    "חבר'ה, סיימתם את שיעורי הבית? (רבים)",
+    "אתמול אחר הצהריים הכרתי את אחותו של פבלו.",
+    "אמה ודניאל הזמינו חדר זוגי.",
+    "אתמול בערב ג'וליה יצאה עם מרתה.",
+    "אני טום. הבוקר הגעתי לעבודה בשבע.",
+    "אני אנה. ביום ראשון נשארתי בבית עם חברה.",
+    "מרקו, מתי חזרת מלונדון? (לא רשמי)",
+    "אנה, באיזו שעה יצאת אתמול בערב? (לא רשמי)",
+    "חבר'ה, נסעתם לתחנת הרכבת במונית? (רבים)",
+    "ג'וליה ומרתה, הגעתן לרומא ברכבת? (רבים)",
+    "פבלו ואני יצאנו לפירנצה בשבת בבוקר.",
+    "אני ג'וליה. אחותי ואני הלכנו לקולנוע ביום ראשון בערב.",
+    "פבלו ואני נשארנו בפירנצה יומיים.",
+    "שלשום דניאל חזר מהעבודה בעשר.",
+    "התלמידים נכנסו לכיתה בתשע.",
+    "קרלה ולאורה יצאו ללונדון אתמול בבוקר.",
+    "הרכבת הגיעה באיחור.",
+    "אני שרה. בשבוע שעבר נסעתי ללונדון במטוס.",
+    "מרקו, הלכת לחדר הכושר הבוקר? (לא רשמי)",
+    "אתמול בערב מרקו ראה סרט בטלוויזיה.",
+    "ראיתי את שרה במרכז לפני שלושה ימים.",
+    "הבוקר אנה עשתה טיול רגלי בפארק.",
+    "מה עשיתם בשבת בערב, חבר'ה? (רבים)",
+    "אתמול אמא שלי הכינה עוגה ליום ההולדת של אבא שלי.",
+    "הבוקר לקחתי את האוטובוס של שבע.",
+    "אמה ודניאל לקחו מונית לשדה התעופה.",
+    "מה הזמנת בבית הקפה, קיארה? (לא רשמי)",
+    "היית פעם בלונדון, פבלו?",
+    "בשנה שעברה אחיותיי היו בספרד.",
+    "בשבת טום ופבלו היו בפירנצה.",
+    "ב־6 ביולי אנה הייתה בפירנצה עם פבלו.",
+    "הגעתי לבולוניה לפני חודשיים.",
+    "כבר קניתי את הכרטיסים לקונצרט.",
+    "מרקו עדיין לא סיים את העבודה."
    ],
    "roleplay": {
     "scenario": "יום שני, וחבר איטלקי שואל על סוף השבוע שלכם. ספרו לאן נסעתם, מה עשיתם וראיתם ועם מי הייתם, ושאלו מה הוא עשה."
@@ -5166,57 +12929,157 @@ ITALIANO.addLanguage({
     "en": "ג'וליה היקרה,\n\nבשבוע שעבר הייתי ברומא עם בעלי. יצאנו ביום שני בבוקר ונסענו ברכבת. הגענו באחת־עשרה.\n\nביקרנו בהרבה מוזיאונים וראינו את הקולוסיאום. צילמתי הרבה תמונות! ביום רביעי פגשתי חברה ואכלנו יחד ארוחת ערב במסעדה במרכז העיר.\n\nאתמול חזרנו הביתה. הטיול היה מהנה, אבל היום אני עייפה מאוד!\n\nלהתראות בקרוב,\nאמה",
     "questions": [
      {
-      "q": "עם מי אמה נסעה לרומא?",
-      "options": [
-       "עם חברה",
-       "עם בעלה",
-       "עם ג'וליה"
-      ]
+      "en": "עם מי אמה נסעה לרומא?"
      },
      {
-      "q": "איך הם נסעו?",
-      "options": [
-       "ברכבת",
-       "במכונית",
-       "באוטובוס"
-      ]
+      "en": "מתי הם יצאו?"
      },
      {
-      "q": "מה אמה עשתה ביום רביעי?",
-      "options": [
-       "היא ביקרה בקולוסיאום",
-       "היא חזרה הביתה",
-       "היא פגשה חברה והן אכלו ארוחת ערב"
-      ]
+      "en": "איך הם נסעו לרומא?"
      },
      {
-      "q": "איך אמה מרגישה היום?",
-      "options": [
-       "עייפה מאוד",
-       "רעבה",
-       "עצובה"
-      ]
+      "en": "באיזו שעה הם הגיעו?"
      },
      {
-      "q": "באיזה יום Emma ובעלה יצאו לדרך?",
-      "options": [
-       "ביום רביעי",
-       "ביום ראשון",
-       "ביום שני"
-      ]
+      "en": "מה הם ראו?"
      },
      {
-      "q": "באיזו שעה הם הגיעו?",
-      "options": [
-       "בתשע",
-       "באחת עשרה",
-       "בשמונה"
-      ]
+      "en": "את מי אמה פגשה ביום רביעי?"
      }
+    ],
+    "tf": [
+     "אמה הייתה ברומא עם בעלה.",
+     "אמה ובעלה יצאו בשבת.",
+     "הם נסעו לרומא במכונית.",
+     "הם הגיעו בשעה אחת עשרה.",
+     "הם ראו את הקולוסיאום.",
+     "אמה לא צילמה אף תמונה.",
+     "אמה וחברתה אכלו ארוחת ערב בבית.",
+     "הטיול היה משעמם."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "איזה פועל עזר הוא מקבל ב־passato prossimo: avere או essere?",
+     "bins": [
+      "avere",
+      "essere"
+     ]
+    },
+    {
+     "ask": "האם הוא מדבר על העבר, או על ההווה והעתיד?",
+     "bins": [
+      "העבר",
+      "עכשיו או אחר כך"
+     ]
+    },
+    {
+     "en": "בשבת בבוקר מרקו הלך לחדר הכושר. אחר כך שתה קפה בבית הקפה עם פבלו. אחר הצהריים נשאר בבית וצפה בסרט. בערב יצא עם החברים שלו וחזר הביתה מאוחר."
+    },
+    {
+     "en": "לא ראיתי את הקתדרלה."
+    },
+    {
+     "en": "מרקו לא הלך לקולנוע."
+    },
+    {
+     "en": "שלחת את המכתב? (רשמי)"
+    },
+    {
+     "en": "איפה קנית את הכרטיס? (לא רשמי)"
+    },
+    {
+     "en": "הבנות חזרו הביתה מאוחר."
+    },
+    {
+     "en": "היית ברומא? (רשמי)"
+    }
+   ],
+   "pratica": {
+    "setting": "בדואר, טום שולח חבילה לאחותו בבוסטון וקונה שני בולים.",
+    "lines": [
+     "בוקר טוב. הייתי רוצה לשלוח את החבילה הזאת לארצות הברית.",
+     "בוקר טוב. מה יש בפנים?",
+     "ספר וחולצה. כבר מילאתי את הטופס.",
+     "טוב, היא שוקלת קילו אחד. דואר רגיל או מהיר?",
+     "רגיל, בבקשה. כמה ימים זה לוקח? וכמה זה עולה?",
+     "בדרך כלל זה לוקח עשרה ימים. זה עשרים ושמונה אירו.",
+     "בסדר. הייתי רוצה גם שני בולים לארצות הברית.",
+     "הנה הבולים. בסך הכול שלושים ושלושה אירו.",
+     "אשלם בכרטיס חיוב. אפשר לקבל את הקבלה, בבקשה?",
+     "בוודאי, הנה הקבלה. תודה ויום טוב!"
+    ],
+    "phrases": [
+     [
+      "לומר שרוצים לשלוח משהו",
+      "הייתי רוצה לשלוח חבילה לאחותי."
+     ],
+     [
+      "לומר לאן",
+      "החבילה נשלחת לבוסטון, בארצות הברית."
+     ],
+     [
+      "לומר מה יש בפנים",
+      "בפנים יש ספר וחולצה."
+     ],
+     [
+      "לשאול כמה זמן זה לוקח",
+      "כמה ימים זה לוקח עד בוסטון?"
+     ],
+     [
+      "לשאול את המחיר",
+      "כמה עולה דואר מהיר?"
+     ],
+     [
+      "לבחור את סוג הדואר",
+      "אני מעדיף דואר רגיל."
+     ],
+     [
+      "לבקש בולים",
+      "הייתי רוצה גם שני בולים, בבקשה."
+     ],
+     [
+      "לומר שמילאתם את הטופס",
+      "כבר מילאתי את הטופס של החבילה."
+     ],
+     [
+      "לבקש את הקבלה",
+      "אפשר לקבל את הקבלה, בבקשה?"
+     ]
+    ],
+    "tf": [
+     "טום רוצה לשלוח חבילה לארצות הברית.",
+     "יש בחבילה שני ספרים.",
+     "טום עוד לא מילא את הטופס.",
+     "החבילה שוקלת קילו אחד.",
+     "טום בוחר בדואר מהיר.",
+     "זה לוקח בדרך כלל עשרה ימים.",
+     "החבילה עולה 33 אירו.",
+     "טום משלם במזומן."
+    ]
+   },
+   "realia": [
+    {
+     "en": "קוראים לי טום האריס ואני גר ב־via Cavour 8, 40124 בולוניה. ביום שישי קניתי ספר וחולצה לאחותי. לאחותי קוראים קייט מילר והיא גרה בבוסטון, בארצות הברית. הכתובת שלה היא 45 Maple Street. אתמול בלילה מילאתי את הטופס והבוקר הלכתי לדואר. שלחתי את החבילה בדואר רגיל: היא שוקלת קילו אחד.",
+     "tf": [
+      "טום גר בפירנצה.",
+      "טום קנה ספר וחולצה.",
+      "טום קנה את המתנות ביום ראשון.",
+      "לאחות של טום קוראים קייט מילר.",
+      "קייט גרה בלונדון.",
+      "הכתובת של קייט היא 45 Maple Street.",
+      "טום מילא את הטופס הבוקר.",
+      "החבילה שוקלת שני קילו."
+     ]
+    }
+   ],
    "writing": {
     "prompt": "כתבו מייל קצר לחבר איטלקי על סוף השבוע האחרון שלכם. ספרו לאן נסעתם, איך נסעתם ומה עשיתם, ושאלו על סוף השבוע שלו."
+   },
+   "writing2": {
+    "prompt": "מלאו את טופס החבילה עבור חבילה שאתם שולחים לחבר או לחברה בחו\"ל."
    },
    "speaking": {
     "prompt": "ספרו מה עשיתם אתמול ובזמן האחרון.",
@@ -5225,6 +13088,1338 @@ ITALIANO.addLanguage({
      "אתמול בערב",
      "הבוקר",
      "טיול שעשיתם לאחרונה"
+    ]
+   }
+  },
+  "a1-19": {
+   "subtitle": "חופשות, מזג אוויר ותרמיל שאבד",
+   "goals": [
+    "לספר למישהו על טיול",
+    "לומר איך מזג האוויר ואיך הוא היה",
+    "לומר איך היה מקום או חופשה",
+    "לדווח על דבר שאבד ולתאר אותו",
+    "לכתוב גלויה"
+   ],
+   "vocab": [
+    [
+     "מזג אוויר",
+     "איזה מזג אוויר היום?"
+    ],
+    [
+     "לרדת (גשם)",
+     "היום יורד גשם."
+    ],
+    [
+     "שמש",
+     "בקיץ ליד האגם יש תמיד שמש."
+    ],
+    [
+     "לרדת שלג",
+     "בחורף יורד שלג הרבה בהרים."
+    ],
+    [
+     "רוח",
+     "היום יש הרבה רוח בחוף הים."
+    ],
+    [
+     "מעונן",
+     "הבוקר מעונן, אבל לא יורד גשם."
+    ],
+    [
+     "טמפרטורה",
+     "היום הטמפרטורה היא שלושים מעלות."
+    ],
+    [
+     "בהיר, נאה (על השמיים)",
+     "היום השמיים בהירים ומזג האוויר יפה."
+    ],
+    [
+     "ענן",
+     "יש ענן שחור מעל האגם."
+    ],
+    [
+     "סופת רעמים",
+     "אתמול בערב הייתה סופת רעמים."
+    ],
+    [
+     "מעלה",
+     "הבוקר יש חמש עשרה מעלות בטרנטו."
+    ],
+    [
+     "קיץ",
+     "בקיץ אנחנו נוסעים לים."
+    ],
+    [
+     "חורף",
+     "בחורף אני נשאר הרבה בבית."
+    ],
+    [
+     "חופשה, חופש",
+     "באוגוסט אני בחופשה."
+    ],
+    [
+     "להישאר",
+     "נשארנו בפירנצה יומיים."
+    ],
+    [
+     "חופשה בחווה חקלאית",
+     "ישנו בחווה חקלאית בכפר."
+    ],
+    [
+     "אביב",
+     "באביב הפארק יפה מאוד."
+    ],
+    [
+     "סתיו",
+     "בסתיו יורד גשם הרבה בבולוניה."
+    ],
+    [
+     "הרים",
+     "באוגוסט אני נוסע להרים עם החברים שלי."
+    ],
+    [
+     "חוף ים",
+     "החוף מלא בתיירים."
+    ],
+    [
+     "סיור מודרך",
+     "הסיור המודרך במוזיאון נמשך שעה."
+    ],
+    [
+     "טבע",
+     "אני אוהב טבע, ואני נוסע הרבה להרים."
+    ],
+    [
+     "כפר (האזור הכפרי)",
+     "סבא וסבתא שלי גרים בכפר."
+    ],
+    [
+     "אתר קמפינג",
+     "אתר הקמפינג קרוב לאגם."
+    ],
+    [
+     "לבלות (זמן)",
+     "בילינו שבוע בים."
+    ],
+    [
+     "גלויה",
+     "קניתי גלויה לאמא שלי."
+    ],
+    [
+     "טיול יום",
+     "ביום ראשון אנחנו יוצאים לטיול יום לפרארה."
+    ],
+    [
+     "אגם",
+     "המים של האגם קרירים."
+    ],
+    [
+     "אי",
+     "סיציליה היא אי גדול מאוד."
+    ],
+    [
+     "מזוודה",
+     "שמתי הכול במזוודה קטנה."
+    ],
+    [
+     "לאבד / לפספס",
+     "פספסתי את הרכבת של שמונה."
+    ],
+    [
+     "להיוולד",
+     "פבלו נולד במדריד."
+    ],
+    [
+     "מטרייה",
+     "קח את המטרייה, היום יורד גשם!"
+    ],
+    [
+     "מצלמה",
+     "יש לי מצלמה חדשה."
+    ],
+    [
+     "נעלי הליכה",
+     "בהרים אני תמיד נועל נעלי הליכה."
+    ],
+    [
+     "קרם הגנה",
+     "בים אני תמיד מורח קרם הגנה."
+    ],
+    [
+     "מדריך טיולים",
+     "קניתי מדריך טיולים לוורונה."
+    ],
+    [
+     "משקפי שמש",
+     "איבדתי את משקפי השמש שלי בחוף."
+    ],
+    [
+     "בגד ים",
+     "שים את בגד הים במזוודה!"
+    ],
+    [
+     "מטען",
+     "המטען שלי הגיע באיחור."
+    ],
+    [
+     "משרד אבדות ומציאות",
+     "משרד האבדות והמציאות נמצא בתחנת הרכבת."
+    ],
+    [
+     "מלא",
+     "הרכבת הייתה מלאה."
+    ],
+    [
+     "ריק",
+     "המקרר ריק."
+    ]
+   ],
+   "fields": [
+    "מזג אוויר",
+    "עונות וחופשות",
+    "מטען ותיאור של חפץ"
+   ],
+   "grammar": [
+    {
+     "h": "תשעה בינוניים פעולים חריגים נוספים",
+     "body": "לפעלים יומיומיים רבים, רובם ב־**-ere**, יש להם בינוני פעול שלומדים בעל פה יחד עם שם הפועל: **dire** נותן **detto**, **leggere** נותן **letto**, **chiudere** נותן **chiuso**. בטבלה יש תשעה פעלים כאלה.\n\nכל תשעת הפעלים שבטבלה לוקחים את **avere** ב־passato prossimo: **Ho detto**, **Hai letto**, **Abbiamo bevuto**.",
+     "table": [
+      [
+       "dire",
+       "detto",
+       "אמר"
+      ],
+      [
+       "leggere",
+       "letto",
+       "קרא"
+      ],
+      [
+       "scrivere",
+       "scritto",
+       "כתב"
+      ],
+      [
+       "mettere",
+       "messo",
+       "שם"
+      ],
+      [
+       "chiedere",
+       "chiesto",
+       "שאל / ביקש"
+      ],
+      [
+       "aprire",
+       "aperto",
+       "פתח"
+      ],
+      [
+       "chiudere",
+       "chiuso",
+       "סגר"
+      ],
+      [
+       "perdere",
+       "perso",
+       "איבד"
+      ],
+      [
+       "bere",
+       "bevuto",
+       "שתה"
+      ]
+     ],
+     "examples": [
+      "דניאל איבד את מדריך הטיולים ברכבת.",
+      "טום כתב ושלח גלויה לקייט.",
+      "אמה קראה שני ספרים בחוף.",
+      "פבלו ביקש טופס בדלפק."
+     ]
+    },
+    {
+     "h": "Nato, rimasto, venuto; ו־ci למקום",
+     "body": "עוד שלושה בינוניים פעולים חריגים לוקחים **essere**, ולכן מתאימים לנושא: **nato / nata**, **rimasto / rimasta**, **venuto / venuta**, וברבים **-i** או **-e**.\n\nכדי לומר איפה ומתי נולדתם: **sono nato a** (גבר) או **sono nata a** (אישה) + עיר, ו־**nel** + שנה. **Rimanere** פירושו להישאר: **Siamo rimasti tre giorni**.\n\n**Ci** מחליף מקום שהזכרתם זה עתה, כדי לא לחזור עליו. הוא בא לפני הפועל: **Ci vado spesso** (אני הולך לשם הרבה), **Ci sono stato due volte** (הייתי שם פעמיים), **Non ci sono mai stata** (מעולם לא הייתי שם).",
+     "table": [
+      [
+       "nascere",
+       "nato / nata",
+       "Sono nata a Londra."
+      ],
+      [
+       "rimanere",
+       "rimasto / rimasta",
+       "Siamo rimasti una settimana."
+      ],
+      [
+       "venire",
+       "venuto / venuta",
+       "È venuta anche Ana."
+      ]
+     ],
+     "examples": [
+      "טום נולד בבוסטון בשנת 2000.",
+      "אמה ודניאל נשארו שלושה ימים בוורונה.",
+      "אגם גרדה? אני נוסע לשם כל קיץ.",
+      "סיציליה? רוברטו מעולם לא היה שם."
+     ]
+    },
+    {
+     "h": "Ero, eri, era: איך זה היה; ומזג האוויר",
+     "body": "ה־imperfetto (עבר מתמשך) של **essere** אומר איך הדברים היו: איך היה מקום, אדם או רגש. **Il mare era bello**. **Eravamo stanchi**.\n\n**C'era** ו־**c'erano** הם העבר של **c'è** ו־**ci sono**: **C'era un bar**, **C'erano molti turisti**.\n\nמזג האוויר עכשיו: **Che tempo fa?** **Fa caldo**, **fa freddo**, **fa bel tempo**, **fa brutto tempo**, **c'è il sole**, **c'è vento**, **piove**, **nevica**.\n\nמזג האוויר אז: **Che tempo ha fatto?** **Ha fatto caldo**, **ha fatto freddo**, **c'era il sole**, **era brutto**, **ha piovuto**.",
+     "table": [
+      [
+       "io",
+       "ero",
+       "הייתי"
+      ],
+      [
+       "tu",
+       "eri",
+       "היית"
+      ],
+      [
+       "lui / lei / Lei",
+       "era",
+       "הוא היה / היא הייתה, אתה / את (רשמי) היית"
+      ],
+      [
+       "noi",
+       "eravamo",
+       "היינו"
+      ],
+      [
+       "voi",
+       "eravate",
+       "הייתם (רבים)"
+      ],
+      [
+       "loro",
+       "erano",
+       "הם היו"
+      ],
+      [
+       "c'era",
+       "היה / הייתה (יש בעבר)"
+      ],
+      [
+       "c'erano",
+       "היו (יש בעבר, רבים)"
+      ]
+     ],
+     "examples": [
+      "המלון היה ישן אבל נקי.",
+      "אחרי הנסיעה היינו עייפים מאוד.",
+      "בכיכר היו הרבה תיירים.",
+      "בשבת הייתה שמש, אבל ביום ראשון ירד גשם."
+     ]
+    }
+   ],
+   "phrases": [
+    "איך הייתה הנסיעה?",
+    "מה מזג האוויר אצלכם?",
+    "הבוקר קצת קר.",
+    "אתמול ירד גשם כל היום.",
+    "הים היה נקי וחם.",
+    "היינו עייפים אבל שמחים.",
+    "נשארנו שלושה ימים בכפר.",
+    "אנחנו הולכים לשם הרבה באביב.",
+    "היית שם פעם?",
+    "נולדתי בבולוניה, ואתה?",
+    "כתבתי גלויה לסבא וסבתא שלי.",
+    "יצאנו לטיול יום בהרים.",
+    "הסיור המודרך היה מהנה.",
+    "הם יצאו בשבוע שעבר.",
+    "חזרתי לפני שבוע.",
+    "בילינו שני לילות בחוות אירוח.",
+    "הגענו לבולוניה באיחור.",
+    "הסתכל בתמונות של החוף!",
+    "מרחת קרם הגנה?",
+    "איבדתי את המטריה באוטובוס.",
+    "מזג האוויר יפה היום: נלך לים?",
+    "דרישת שלום חמה מאגם גרדה!",
+    "חיבוק לכולם, להתראות בקרוב!",
+    "נשיקה, ולהתראות בקרוב!",
+    "באוגוסט אני נוסע לחופשה בהרים.",
+    "בים חם גם בערב.",
+    "בהרים קר בערב.",
+    "מזג האוויר גרוע: נישאר בבית.",
+    "חם לי: פתח את החלון, בבקשה.",
+    "קר לך? הנה הסוודר שלי."
+   ],
+   "dialogue": {
+    "setting": "שרה ופבלו נפגשים בבית הקפה של בית הספר ביום שבו בית הספר נפתח שוב אחרי חופשת הקיץ.",
+    "lines": [
+     "פבלו, היי! כבר חזרת מספרד?",
+     "כן, הגענו אתמול. נשארנו שבועיים: אחד במדריד ואחד בים.",
+     "איך היה מזג האוויר?",
+     "היה חם, חם מאוד! בים הייתה שמש מהבוקר עד הערב.",
+     "אני, לעומת זאת, נסעתי לטרנטינו, להרים, וירד גשם שלושה ימים.",
+     "אני מצטער! אבל המקום היה יפה?",
+     "כן, מאוד. כבר הייתי שם שלוש פעמים.",
+     "ומה עשיתם בימים של מזג אוויר גרוע?",
+     "כתבנו גלויות וקראנו הרבה. ואתם?",
+     "אנחנו שחינו כל יום ושתינו ליטרים של מים!",
+     "והנסיעה? אתם עייפים?",
+     "קצת. ואיבדתי את התרמיל שלי ברכבת ממילאנו: היום אני הולך למשרד אבדות ומציאות."
+    ],
+    "questions": [
+     {
+      "en": "מאיפה חזר פבלו?"
+     },
+     {
+      "en": "מתי הגיע פבלו?"
+     },
+     {
+      "en": "כמה זמן נשאר פבלו בספרד?"
+     },
+     {
+      "en": "איך היה מזג האוויר בים?"
+     },
+     {
+      "en": "לאן נסעה שרה לחופשה?"
+     },
+     {
+      "en": "איך היה מזג האוויר בטרנטינו?"
+     }
+    ]
+   },
+   "drills": [
+    "איפה שמת את המפתחות, מרקו?",
+    "ביקשתם את החשבון? (רבים)",
+    "קראתי את הספר ביומיים.",
+    "מי סגר את הדלת?",
+    "אתמול בערב שתינו יין אדום טוב.",
+    "פתחת את החלון?",
+    "קיארה כתבה גלויה לסבתא שלה.",
+    "אתמול לוקה איבד את המטריה שלו במסעדה.",
+    "מה שתיתם בבית הקפה? (רבים)",
+    "מרקו לא אמר כלום.",
+    "המוזיאון נסגר בשש.",
+    "שמתי את משקפי השמש בתרמיל.",
+    "אתמול במסעדה פבלו ביקש את התפריט באנגלית.",
+    "קראת את המדריך של המוזיאון?",
+    "אחרי חדר הכושר הבחורים שתו ליטר מים.",
+    "אחותי אנה נולדה במדריד.",
+    "אחי נולד ב־1998.",
+    "אחיותיי נולדו בבולוניה.",
+    "אתמול פאולה נשארה בבית כל היום.",
+    "לואיג'י ואני נשארנו באגם שבוע.",
+    "קרלה ולאורה נשארו במלון שני לילות.",
+    "טום, כמה זמן נשארת בפירנצה?",
+    "גם רוברטו הגיע למסיבה.",
+    "אתמול אמה באה לבית הספר באופניים.",
+    "החברים שלך הגיעו למסיבה?",
+    "ורונה? אני נוסע לשם כל שנה.",
+    "סיציליה? פרנקו נסע לשם בשנה שעברה.",
+    "לאגם? כן, אנחנו נוסעים לשם ביום ראשון.",
+    "היית פעם בפירנצה? לא, מעולם לא הייתי שם.",
+    "סבא וסבתא שלי נולדו באיטליה ב־1950.",
+    "גברתי, איפה נולדת? (רשמי)",
+    "כשהייתה קטנה, שרה הייתה ביישנית מאוד.",
+    "בכפר שלי לא היו הרבה חנויות.",
+    "היית ביישן בילדותך? (לא רשמי)",
+    "כשהייתי קטנה, היה קולנוע ליד הבית שלי.",
+    "אתמול הייתי עייף מאוד אחרי העבודה.",
+    "אתמול בערב לואיג'י ואני היינו בקולנוע.",
+    "חבר'ה, איפה הייתם אתמול בערב? (רבים)",
+    "החדרים במלון היו קטנים אבל נקיים.",
+    "היו הרבה אנשים בקונצרט.",
+    "הייתה הרבה רוח בחוף.",
+    "מר רוסי, היית בחופשה בשבוע שעבר? (רשמי)",
+    "הנסיעה הייתה ארוכה אבל מעניינת.",
+    "ביום ראשון הייתה שמש בהרים.",
+    "בסוף הטיול פבלו וטום היו עייפים אבל שמחים.",
+    "הייתם עייפים אחרי הנסיעה? (רבים)",
+    "סליחה, אתמול לא היית בבית הספר? (לא רשמי)",
+    "היום חם.",
+    "איזה מזג אוויר היום?",
+    "היום יש שמש.",
+    "בינואר קר.",
+    "באנגליה יורד הרבה גשם.",
+    "מזג האוויר היום יפה: יש שמש.",
+    "יורד גשם ויש רוח: מזג האוויר גרוע.",
+    "באוגוסט חם מאוד.",
+    "בקיץ חם, בחורף קר.",
+    "היום לא יורד גשם: אפשר ללכת לטייל.",
+    "איזה מזג אוויר יש בים?",
+    "היום יש שמש: בואו נלך לים!",
+    "אלנה אוהבת את הים: היא נוסעת לשם בכל קיץ.",
+    "המוזיאון קרוב לבית שלי: אני הולך לשם לעתים קרובות בשבתות.",
+    "היינו בטרנטינו בשנה שעברה ואנחנו חוזרים לשם גם השנה.",
+    "אתה מכיר את פרארה? כן, הייתי שם ביוני. (לא רשמי)",
+    "במסיבה ג'וליה פתחה את המתנה של טום.",
+    "במלון אמה פתחה את המזוודה ולקחה את בגד הים שלה.",
+    "בשבע בית הקפה כבר נפתח.",
+    "מה אמר המורה?",
+    "פבלו אמר לשרה שהנסיעה הייתה ארוכה.",
+    "אמרת תודה לפקיד? (לא רשמי)",
+    "אנה איבדה את כרטיס הרכבת שלה.",
+    "ביום ראשון איבדתי את משקפי השמש שלי בחוף.",
+    "לואיג'י וקרלה החמיצו את רכבת השמונה.",
+    "אתמול אמה כתבה מייל ללוסי.",
+    "מי כתב את המכתב הזה?",
+    "ג'וליה כתבה את כתובתה בטופס."
+   ],
+   "roleplay": {
+    "scenario": "חזרתם מחופשה ופגשתם ברחוב חבר איטלקי. ספרו איפה הייתם, איך היה מזג האוויר ומה עשיתם, ואמרו אם אתם רוצים לחזור לשם."
+   },
+   "culture": "באוגוסט חנויות, בתי קפה ומשרדים איטלקיים רבים נסגרים לשבועיים או שלושה, ושלט על הדלת אומר 'chiuso per ferie' (סגור לרגל חופשה). בחופים, רוב החול שייך למתקני רחצה: משלמים לפי יום ושוכרים שמשייה ושתי מיטות שיזוף.",
+   "reading": {
+    "en": "שלום לכולם!\n\nאני באגם גרדה עם המשפחה שלי כבר עשרה ימים. מזג האוויר כאן נהדר: השמש זורחת וחם, אבל בערב יש קצת רוח.\n\nשחיתי כל יום, קראתי שלושה ספרים וכתבתי הרבה גלויות. ביום חמישי נסענו לסירמיונה באוטובוס תיירים: זו עיירה עתיקה וקטנה על שפת האגם, יפה מאוד. המרכז ההיסטורי היה מלא תיירים, אבל היה יום כיפי.\n\nאני חוזר לבולוניה ביום שבת. נתראה ביום שני בבית הספר!\n\nמרקו",
+    "questions": [
+     {
+      "en": "עם מי מרקו נמצא באגם גרדה?"
+     },
+     {
+      "en": "כמה זמן מרקו נמצא באגם?"
+     },
+     {
+      "en": "איך מזג האוויר בערב?"
+     },
+     {
+      "en": "כמה ספרים מרקו קרא?"
+     },
+     {
+      "en": "מתי מרקו נסע לסירמיונה?"
+     },
+     {
+      "en": "איך הם הגיעו לסירמיונה?"
+     }
+    ],
+    "tf": [
+     "מרקו נמצא באגם גרדה עם המשפחה שלו.",
+     "מרקו נמצא באגם כבר שבוע.",
+     "באגם יורד גשם כל יום.",
+     "בערב יש קצת רוח.",
+     "מרקו קרא שלושה ספרים.",
+     "מרקו לא כתב אף גלויה.",
+     "ביום חמישי מרקו נסע לסירמיונה ברכבת.",
+     "סירמיונה היא עיר גדולה ומודרנית."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מילה למזג האוויר, או דבר שאורזים?",
+     "bins": [
+      "מזג האוויר",
+      "דברים שאורזים"
+     ]
+    },
+    {
+     "ask": "מזג האוויר עכשיו, או מזג האוויר בעבר?",
+     "bins": [
+      "מזג האוויר עכשיו",
+      "מזג האוויר בעבר"
+     ]
+    },
+    {
+     "en": "פאולה היקרה, אני בסיציליה עם לואיג'י. מזג האוויר כאן נהדר ותמיד יש שמש. אתמול ביקרנו במוזיאון העיר: היה מעניין מאוד. בערב אכלנו דג ושתינו יין לבן טוב. נחזור לכאן בשנה הבאה! נתראה בקרוב, קרלה"
+    },
+    {
+     "en": "נולדתי בבולוניה."
+    },
+    {
+     "en": "קראת את המדריך לוורונה? (לא רשמי)"
+    },
+    {
+     "en": "הילד בא למסיבה."
+    },
+    {
+     "en": "החדרים היו קטנים."
+    },
+    {
+     "en": "היית בחופשה? (לא רשמי)"
+    },
+    {
+     "en": "המוזיאונים היו סגורים."
+    }
+   ],
+   "pratica": {
+    "setting": "במשרד האבדות והמציאות של תחנת הרכבת של בולוניה, פבלו מדווח על התרמיל שאיבד ברכבת.",
+    "lines": [
+     "בוקר טוב, איבדתי תרמיל.",
+     "באיזו רכבת, ומתי?",
+     "ברכבת של 17:40 ממילאנו לבולוניה, אתמול, יום ראשון 25 באוגוסט.",
+     "איך נראה התרמיל? ומה היה בו?",
+     "הוא קטן וכחול. היו בו ספר, משקפי שמש ובקבוק מים.",
+     "השם שלך ומספר הטלפון שלך, בבקשה?",
+     "פבלו גרסיה. המספר שלי הוא 320 555 0164.",
+     "עדיין לא הגיע שום דבר. עליך למלא את הטופס הזה, וכשהתרמיל יגיע נתקשר אליך.",
+     "תודה רבה, להתראות."
+    ],
+    "phrases": [
+     [
+      "לומר שאיבדתם משהו",
+      "איבדתי את התרמיל שלי."
+     ],
+     [
+      "לומר איפה השארתם אותו",
+      "איבדתי את התרמיל שלי ברכבת ממילאנו."
+     ],
+     [
+      "לומר מתי",
+      "איבדתי את התרמיל שלי אתמול בערב."
+     ],
+     [
+      "לתאר את הגודל והצבע",
+      "זה תרמיל קטן וכחול."
+     ],
+     [
+      "לומר מה היה בו",
+      "היו בו ספר ומשקפי השמש שלי."
+     ],
+     [
+      "לשאול אם מישהו מצא אותו",
+      "מישהו הביא לכאן תרמיל כחול?"
+     ],
+     [
+      "לשאול מתי אפשר לחזור",
+      "מתי אפשר לחזור לכאן?"
+     ],
+     [
+      "למסור את המספר שלכם",
+      "אתן לך את מספר הנייד שלי."
+     ]
+    ],
+    "tf": [
+     "פבלו איבד תרמיל.",
+     "פבלו איבד את התרמיל באוטובוס.",
+     "הרכבת של 17:40 נוסעת ממילאנו לבולוניה.",
+     "פבלו איבד את התרמיל ביום שבת.",
+     "התרמיל גדול ואדום.",
+     "בתרמיל היה בקבוק מים.",
+     "התרמיל כבר הגיע למשרד.",
+     "פבלו צריך להתקשר למשרד כשהתרמיל יגיע."
+    ]
+   },
+   "realia": [
+    {
+     "en": "שמי פבלו גרסיה ואני גר ב־via Zamboni 22, 40126 בולוניה. מספר הטלפון שלי הוא 320 555 0164. ביום ראשון 25 באוגוסט איבדתי תרמיל קטן, בצבע כחול, ברכבת של 17:40 ממילאנו לבולוניה. היו בו ספר, משקפי שמש ובקבוק מים.",
+     "tf": [
+      "פבלו גר בבולוניה.",
+      "פבלו גר ב־via Zamboni 12.",
+      "המיקוד של פבלו הוא 40126.",
+      "פבלו איבד את התרמיל ביום שבת 25 באוגוסט.",
+      "התרמיל קטן.",
+      "התרמיל שחור.",
+      "פבלו איבד את התרמיל ברכבת מבולוניה למילאנו.",
+      "בתרמיל היו שני ספרים."
+     ]
+    },
+    {
+     "en": "מזג האוויר בימים הקרובים\nעיר | יום שלישי | יום רביעי | יום חמישי\nבולוניה | בהיר, 32° | מעונן, 30° | סערה, 26°\nרימיני | שמש, 30° | בהיר, 31° | רוח, 27°\nטרנטו | מעונן, 25° | סערה, 21° | בהיר, 23°",
+     "tf": [
+      "ביום שלישי בבולוניה בהיר.",
+      "ביום רביעי בבולוניה שלושים ושתיים מעלות.",
+      "ביום חמישי יש סערה בבולוניה.",
+      "ביום שלישי ברימיני שלושים מעלות.",
+      "ביום רביעי ברימיני עשרים ושבע מעלות.",
+      "ביום שלישי בטרנטו בהיר.",
+      "ביום חמישי בטרנטו מעונן.",
+      "ביום חמישי בבולוניה שלושים ושתיים מעלות."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "ערב טוב. הנה תחזית מזג האוויר למחר. בצפון יש הרבה עננים ובהרים יורד גשם. במרכז זורחת השמש וחם מאוד. בדרום מזג האוויר יפה, אבל יש רוח. בבולוניה הטמפרטורה נעה בין שמונה עשרה לעשרים וארבע מעלות.",
+     "tf": [
+      "מחר בצפון יש הרבה עננים.",
+      "מחר יורד שלג בהרים.",
+      "במרכז קר.",
+      "במרכז זורחת השמש.",
+      "בדרום יש רוח.",
+      "בדרום מזג האוויר גרוע.",
+      "בבולוניה הטמפרטורה נעה בין עשרים לשלושים מעלות.",
+      "בבולוניה הטמפרטורה מגיעה לעשרים וארבע מעלות."
+     ],
+     "questions": [
+      {
+       "en": "איך יהיה מזג האוויר בהרים מחר?"
+      },
+      {
+       "en": "איך מזג האוויר במרכז?"
+      },
+      {
+       "en": "איפה יש רוח?"
+      }
+     ]
+    }
+   ],
+   "writing": {
+    "prompt": "כתבו גלויה לחבר מהחופשה שלכם: איפה אתם, איך מזג האוויר, שני דברים שעשיתם ואיך המקום."
+   },
+   "writing2": {
+    "prompt": "מלאו את טופס האבדות עבור משהו שאיבדתם: תארו אותו וציינו איפה ומתי איבדתם אותו."
+   },
+   "speaking": {
+    "prompt": "ספרו למישהו על טיול שעשיתם.",
+    "points": [
+     "לאן נסעתם ועם מי",
+     "כמה זמן שהיתם",
+     "מה עשיתם",
+     "איך היו מזג האוויר והמקום"
+    ]
+   }
+  },
+  "a1-20": {
+   "subtitle": "מרגישים לא טוב ומקבלים עצה",
+   "goals": [
+    "לומר את שמות חלקי הגוף",
+    "לומר מה כואב ואיך אתם מרגישים",
+    "לבקש תרופה בבית המרקחת",
+    "לתת עצות והוראות ולפעול לפיהן",
+    "לבטל תור או לומר שלא תגיעו"
+   ],
+   "vocab": [
+    [
+     "ראש",
+     "כואב לי הראש מהבוקר."
+    ],
+    [
+     "גרון",
+     "כואב לי הגרון: אני לא יכול לדבר."
+    ],
+    [
+     "פה",
+     "פתח את הפה, בבקשה."
+    ],
+    [
+     "בטן / קיבה",
+     "אל תשתה קפה על בטן ריקה."
+    ],
+    [
+     "גב",
+     "אחרי חדר הכושר כואב לי הגב."
+    ],
+    [
+     "זרוע (ברבים: le braccia)",
+     "הרם את הזרוע הימנית, בבקשה."
+    ],
+    [
+     "רגל",
+     "אחרי הריצה כואבות לי הרגליים."
+    ],
+    [
+     "יד",
+     "רחץ את הידיים לפני האכילה."
+    ],
+    [
+     "אצבע",
+     "האצבע הזאת כואבת לי."
+    ],
+    [
+     "אוזן",
+     "לחתול יש אוזן אחת לבנה ואחת שחורה."
+    ],
+    [
+     "ברך",
+     "רוברטו לא משחק כדורגל בשבת: כואבת לו הברך."
+    ],
+    [
+     "עין",
+     "לקיארה יש עיניים תכולות."
+    ],
+    [
+     "אף",
+     "האף שלי אדום בגלל הצטננות."
+    ],
+    [
+     "כף רגל",
+     "הנעליים האלה צרות: כואבות לי כפות הרגליים."
+    ],
+    [
+     "שן",
+     "כואבות לי השיניים: אני צריך ללכת לרופא שיניים."
+    ],
+    [
+     "צוואר",
+     "ישנתי רע וכואב לי הצוואר."
+    ],
+    [
+     "בטן",
+     "אכלתי יותר מדי: עכשיו כואבת לי הבטן."
+    ],
+    [
+     "חום (של חולה)",
+     "יש לך חום? הישאר במיטה!"
+    ],
+    [
+     "שיעול",
+     "נגד השיעול קח את הסירופ הזה."
+    ],
+    [
+     "הצטננות",
+     "הצטננתי ברכבת."
+    ],
+    [
+     "כאב ראש",
+     "כשיש לי כאב ראש, אני ישן קצת."
+    ],
+    [
+     "לכאוב",
+     "איפה כואב לך?"
+    ],
+    [
+     "להרגיש",
+     "איך אתה מרגיש היום?"
+    ],
+    [
+     "שפעת",
+     "לסילביה יש שפעת והיא נשארת במיטה."
+    ],
+    [
+     "לנשום",
+     "עם ההצטננות הזאת אני לא נושם טוב."
+    ],
+    [
+     "כאב",
+     "יש לי כאב חזק בגב."
+    ],
+    [
+     "כאב גרון",
+     "לכאב גרון שתה תה חם."
+    ],
+    [
+     "בחילה",
+     "אני לא אוכל כלום: יש לי בחילה."
+    ],
+    [
+     "תרופה",
+     "קח את התרופה אחרי ארוחת הצהריים."
+    ],
+    [
+     "מרשם / מתכון",
+     "לתרופה הזאת צריך מרשם."
+    ],
+    [
+     "טבלייה / כדור",
+     "קחו כדור אחד בבוקר ואחד בערב."
+    ],
+    [
+     "סירופ / סירופ נגד שיעול",
+     "הסירופ מתוק: ילדים אוהבים אותו."
+    ],
+    [
+     "להבריא / להחלים",
+     "סבתא שלי החלימה תוך שבוע."
+    ],
+    [
+     "לייעץ, להמליץ",
+     "הרופא ממליץ לי לישון הרבה."
+    ],
+    [
+     "רופא",
+     "מחר אני הולך לרופא בתשע."
+    ],
+    [
+     "רוקח",
+     "הרוקח נתן לי סירופ."
+    ],
+    [
+     "לנוח",
+     "אחרי העבודה אני נח שעה על הספה."
+    ],
+    [
+     "חזק",
+     "הקפה הזה חזק מדי בשבילי."
+    ],
+    [
+     "מצב חירום",
+     "זה מצב חירום: איפה בית החולים?"
+    ],
+    [
+     "טיפות",
+     "קח עשרים טיפות לפני שאתה הולך לישון."
+    ],
+    [
+     "אנטיביוטיקה",
+     "להצטננות לא צריך אנטיביוטיקה."
+    ],
+    [
+     "להיות צודק",
+     "פאולה צודקת: המוזיאון סגור."
+    ],
+    [
+     "לטעות, לא לצדוק",
+     "סליחה, אתה צודק ואני טועה."
+    ],
+    [
+     "למהר, להיות ממהר",
+     "אני לא יכול לדבר עכשיו: אני ממהר."
+    ],
+    [
+     "להיות מנומנם",
+     "אחרי ארוחת הצהריים אני תמיד מנומנם."
+    ],
+    [
+     "להזדקק ל־",
+     "אני צריך תרופה נגד השיעול."
+    ],
+    [
+     "לפחד",
+     "החתול שלי מפחד מכלבים."
+    ],
+    [
+     "להתחשק",
+     "הערב אין לי חשק לצאת."
+    ]
+   ],
+   "fields": [
+    "גוף",
+    "מחלות וכאבים",
+    "תרופות ובית מרקחת",
+    "ביטויים עם avere"
+   ],
+   "grammar": [
+    {
+     "h": "Ho mal di ..., mi fa male; ביטויים עם avere",
+     "body": "כדי לומר שמשהו כואב, השתמשו ב־**ho mal di** + איבר הגוף, בלי תווית: **ho mal di testa**, **ho mal di gola**, **ho mal di denti**.\n\nאפשר גם להשתמש ב־**fare male**, הבנוי כמו **mi piace**: איבר הגוף הוא הנושא, והפועל מתאים לו. אומרים **mi fa male** + יחיד ו־**mi fanno male** + רבים. משתמשים בתווית ולא בכינוי שייכות: **mi fa male la schiena** (הגב שלי כואב), **ti fanno male i piedi?** (כואבות לך כפות הרגליים?).\n\nבאיטלקית אומרים מצבים רבים עם **avere**, שבעברית מביעים אחרת (אני רעב, קר לי, אתה צודק): **ho fame**, **ho freddo**, **ho sonno**, **ho fretta**, **hai ragione**. אחרי **avere bisogno di** ו־**avere voglia di** בא שם עצם או שם פועל: **ho bisogno di riposare**.\n\nכדי לומר איך אתם מרגישים באופן כללי, אמרו **mi sento bene** או **mi sento male**.",
+     "table": [
+      [
+       "ho mal di (+ איבר)",
+       "יש לי כאב ב...",
+       "Ho mal di testa."
+      ],
+      [
+       "mi fa male (+ יחיד)",
+       "ה... שלי כואב",
+       "Mi fa male la gola."
+      ],
+      [
+       "mi fanno male (+ רבים)",
+       "ה... שלי כואבים",
+       "Mi fanno male le gambe."
+      ],
+      [
+       "avere fame, avere sete",
+       "להיות רעב, להיות צמא",
+       "Ho sete."
+      ],
+      [
+       "avere caldo, avere freddo",
+       "להרגיש חם, להרגיש קר",
+       "Hai freddo?"
+      ],
+      [
+       "avere sonno",
+       "להיות מנומנם",
+       "Ho sonno."
+      ],
+      [
+       "avere paura",
+       "לפחד",
+       "Ha paura del medico."
+      ],
+      [
+       "avere fretta",
+       "למהר, להיות ממהר",
+       "Abbiamo fretta."
+      ],
+      [
+       "avere ragione, avere torto",
+       "להיות צודק, להיות טועה",
+       "Hai ragione."
+      ],
+      [
+       "avere bisogno di, avere voglia di",
+       "להזדקק, להרגיש חשק",
+       "Ho bisogno di dormire."
+      ]
+     ],
+     "examples": [
+      "לפאולה כואבות השיניים.",
+      "כואבת לך כף הרגל?",
+      "לקרלה כואבות האוזניים.",
+      "אני צריך לשתות קצת מים."
+     ]
+    },
+    {
+     "h": "רבים של איברי גוף: le mani, le braccia, le dita, le orecchie, le ginocchia",
+     "body": "**La mano** היא נקבה אף שהיא מסתיימת ב־**-o**: **la mano**, **le mani**.\n\n**Il braccio**, **il dito** ו־**il ginocchio** הם זכר ביחיד, אבל צורת הרבים שלהם היא נקבה ומסתיימת ב־**-a**: **le braccia**, **le dita**, **le ginocchia**. כבר ראיתם את אותו הדבר ב־**l'uovo**, **le uova** (יחידה 16). גם שם תואר שמתלווה לרבים האלה הוא ברבים נקבה: **le dita lunghe**.\n\nמן **l'orecchio** מקבלים **le orecchie**: נקבה, המסתיימת ב־**-e**.\n\nרוב שאר איברי הגוף סדירים: **l'occhio**, **gli occhi**; **il piede**, **i piedi**; **la gamba**, **le gambe**.",
+     "table": [
+      [
+       "la mano",
+       "le mani",
+       "יד / ידיים"
+      ],
+      [
+       "il braccio",
+       "le braccia",
+       "זרוע / זרועות"
+      ],
+      [
+       "il dito",
+       "le dita",
+       "אצבע / אצבעות"
+      ],
+      [
+       "l'orecchio",
+       "le orecchie",
+       "אוזן / אוזניים"
+      ],
+      [
+       "il ginocchio",
+       "le ginocchia",
+       "ברך / ברכיים"
+      ]
+     ],
+     "examples": [
+      "הידיים שלי קרות.",
+      "אחרי הכדורגל כואבות לי הברכיים.",
+      "הערב הזרועות שלי עייפות מאוד."
+     ]
+    },
+    {
+     "h": "Cominciare a, continuare a, finire di, cercare di; dal medico; da ieri",
+     "body": "פעלים מסוימים מחברים שם פועל שאחריהם ב־**a**: **cominciare a**, **continuare a**. אחרים משתמשים ב־**di**: **finire di**, **cercare di**. הפעלים המודליים **dovere**, **potere** ו־**volere** לא לוקחים דבר: **devo dormire**, **posso uscire**.\n\n**Da** + אדם פירושו אצל אותו אדם או אל מקומו. עם שם פרטי אין תווית: **vado da Giulia**. עם שם עצם כללי, **da** מתחבר לתווית: **dal medico**, **dalla farmacista**, **dalla nonna**.\n\n**Da** + זמן, עם ההווה, אומר מאז מתי משהו נמשך, כמו ביחידה 16: **ho la tosse da ieri**, **sto male da due giorni**. גם בעברית משתמשים כאן בהווה: \"יש לי שיעול מאתמול\".",
+     "table": [
+      [
+       "cominciare a + infinitive",
+       "להתחיל לעשות",
+       "Comincio a lavorare alle sette."
+      ],
+      [
+       "continuare a + infinitive",
+       "להמשיך לעשות",
+       "Continua a prendere lo sciroppo."
+      ],
+      [
+       "finire di + infinitive",
+       "לסיים לעשות",
+       "Finisco di lavorare alle sei."
+      ],
+      [
+       "cercare di + infinitive",
+       "לנסות",
+       "Cerca di dormire."
+      ],
+      [
+       "da + person",
+       "אצל, אל מקומו של מישהו",
+       "Vado dal medico."
+      ],
+      [
+       "da + time",
+       "מאז, במשך",
+       "Ho la febbre da ieri."
+      ]
+     ],
+     "examples": [
+      "אני מתחיל להרגיש רעב.",
+      "תמשיך לשתות הרבה מים!",
+      "מחר אני הולך אל הרוקחת.",
+      "לאלנה יש שפעת כבר שלושה ימים."
+     ]
+    }
+   ],
+   "phrases": [
+    "אני לא מרגיש כל כך טוב היום.",
+    "יש לי כאב בטן מאתמול בערב.",
+    "כואבות לי הרגליים וכפות הרגליים.",
+    "אני מתחיל לקבל כאב ראש.",
+    "קר לי ואני מנומנם.",
+    "הישאר במיטה ושתה הרבה.",
+    "אל תלך מחר לבית הספר.",
+    "נסה לישון קצת.",
+    "אני הולך הבוקר לרופא.",
+    "אפשר לקבל תור למחר?",
+    "אני מצטער, מחר אני לא יכול לבוא.",
+    "היום אני לא בא לשיעור.",
+    "מה אתה ממליץ לי להצטננות?",
+    "אתה צודק, אני צריך לנוח.",
+    "אני צריך כסנית לגרון.",
+    "אני לא רעב, אבל אני צמא.",
+    "תנוח ותחלים מהר!",
+    "אתה יכול ללכת לבית המרקחת בשבילי?",
+    "יש לי חום כבר יומיים.",
+    "מתי אתה חוזר לעבודה?",
+    "האף שלי סתום.",
+    "כואב לי הגרון ואני לא יכול לדבר."
+   ],
+   "dialogue": {
+    "setting": "שרה מתקשרת לטום, שלא היה היום ב־Bar Roma.",
+    "lines": [
+     "היי טום! היום לא הגעת ל־Bar Roma. איך אתה מרגיש?",
+     "לא טוב, שרה. יש לי הצטננות וכואב לי הגרון.",
+     "ממתי?",
+     "מיום ראשון. והיום כואב לי גם הראש.",
+     "ויש לך גם חום?",
+     "קצת: שלושים ושבע נקודה שמונה. וכואבות לי העיניים.",
+     "הישאר בבית היום ומחר, ושתה הרבה מים.",
+     "אבל מחר אני צריך ללכת לעבודה.",
+     "לא, אל תלך לעבודה! תישן ונסה לנוח.",
+     "את צודקת. אני עייף מאוד.",
+     "אם החום נמשך, לך לרופא. ותחלים מהר!",
+     "בסדר. תודה, שרה, את נחמדה מאוד."
+    ],
+    "questions": [
+     {
+      "en": "למה שרה מתקשרת לטום?"
+     },
+     {
+      "en": "מה יש לטום?"
+     },
+     {
+      "en": "ממתי טום חולה?"
+     },
+     {
+      "en": "מה כואב לטום היום?"
+     },
+     {
+      "en": "כמה חום יש לטום?"
+     },
+     {
+      "en": "מה שרה ממליצה לטום?"
+     }
+    ]
+   },
+   "drills": [
+    "כואבת לי הקיבה.",
+    "אחרי חדר הכושר כואבות לי הרגליים.",
+    "כואב לי הגרון מאתמול.",
+    "אני רעב: הייתי רוצה כריך.",
+    "חם ואני צמא: הייתי רוצה כוס מים.",
+    "קר לך? אני סוגר את החלון. (לא רשמי)",
+    "השעה אחת עשרה בערב והילדים מנומנמים: הם הולכים לישון.",
+    "קיארה פוחדת מרופא השיניים.",
+    "סליחה, אני לא יכול לדבר: אני ממהר, הרכבת יוצאת בשמונה.",
+    "כן, אתה צודק: רומא היא בירת איטליה.",
+    "אני עייף מאוד: אני צריך לישון.",
+    "קר ואין לי חשק לצאת.",
+    "לפני ארוחת הצהריים הילדים רוחצים את הידיים.",
+    "לקרלה יש ידיים קטנות.",
+    "הרם את הזרועות, בבקשה. (לא רשמי)",
+    "למוזיקאי יש אצבעות ארוכות.",
+    "לכלב שלי יש אוזניים ארוכות.",
+    "כשיורד גשם, כואבות לסבא הברכיים.",
+    "אחרי השחייה הזרועות שלי עייפות.",
+    "לאחותי יש אצבעות ארוכות מאוד.",
+    "כואבת לי היד.",
+    "לאחי יש עיניים חומות.",
+    "מחר אני מתחיל לעבוד במשרד חדש.",
+    "ממשיך לרדת גשם.",
+    "סילביה מתחילה ללמוד איטלקית.",
+    "אני ממשיך לקחת את הכדורים לגרון.",
+    "בשש פרנקו מסיים לעבוד וחוזר הביתה.",
+    "אני משתדל לאכול מעט בערב.",
+    "סיימנו לאכול: אפשר לקבל את החשבון?",
+    "נסו להגיע מוקדם מחר! (רבים)",
+    "אם השיעול נמשך, אלנה הולכת לרופא.",
+    "הערב אנחנו אוכלים ארוחת ערב אצל ג'וליה.",
+    "ביום ראשון אנחנו הולכים לסבא וסבתא.",
+    "מחר פאולה הולכת לרוקח בשביל סירופ.",
+    "כואב לי הגב מיום שבת.",
+    "לסילביה יש שיעול כבר שבוע.",
+    "אני גר בשכונה הזאת כבר שנתיים.",
+    "לא אכלתי כלום מאתמול בערב: אני מרגיש בחילה.",
+    "אחרי ההתעמלות כואבות לי הברכיים.",
+    "לבתי יש אוזניים קטנות.",
+    "אחרי הטניס כואבות לי הזרועות.",
+    "האצבעות שלי קרות."
+   ],
+   "roleplay": {
+    "scenario": "החבר האיטלקי שלכם נראה חולה. שאלו איך הוא מרגיש ומה כואב לו, תנו ארבע עצות בעזרת ה־imperativo והציעו ללכת בשבילו לבית המרקחת."
+   },
+   "culture": "כל מי שגר באיטליה בוחר רופא משפחה, il medico di base, והביקורים חינם. בלילה ובסופי שבוע עונה במקומו רופא תורן, la guardia medica. במקרה חירום חייגו 112: זה מספר החירום האחיד.",
+   "reading": {
+    "en": "המורה היקר,\n\nהיום ומחר אני לא מגיע לשיעור כי אני חולה. אני מצונן מיום ראשון: יש לי שיעול, כאב גרון וחום קל, ואני עייף מאוד.\n\nאתמול הלכתי לבית המרקחת. הרוקח נתן לי סירופ וכדורים לגרון. אני צריך להישאר בבית ולשתות הרבה מים.\n\nכבר עשיתי את שיעורי הבית להיום. מה שיעורי הבית ליום חמישי?\n\nתודה, ונתראה בקרוב,\nטום האריס",
+    "questions": [
+     {
+      "en": "למי טום כותב?"
+     },
+     {
+      "en": "מתי טום לא מגיע לשיעור?"
+     },
+     {
+      "en": "ממתי טום מצונן?"
+     },
+     {
+      "en": "האם יש לטום חום?"
+     },
+     {
+      "en": "לאן טום הלך אתמול?"
+     },
+     {
+      "en": "מה הרוקח נתן לטום?"
+     }
+    ],
+    "tf": [
+     "טום לא מגיע לשיעור היום ומחר.",
+     "טום מצונן מיום שני.",
+     "לטום כואב הגרון.",
+     "לטום אין חום.",
+     "טום עייף מאוד.",
+     "טום צריך להישאר בבית.",
+     "הרוקח נתן לטום סירופ.",
+     "טום לא עשה את שיעורי הבית להיום."
+    ]
+   },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "מי אומר זאת: הלקוח או הרוקח?",
+     "bins": [
+      "הלקוח",
+      "הרוקח"
+     ]
+    },
+    {
+     "ask": "יחיד או רבים?",
+     "bins": [
+      "יחיד",
+      "רבים"
+     ]
+    },
+    {
+     "en": "היום אלנה לא הולכת לעבודה כי היא חולה. יש לה חום מאתמול בערב, והראש והגרון כואבים לה. הבוקר היא הלכה לרופא. הרופא אמר לה שהיא צריכה להישאר במיטה ולשתות הרבה. אלנה צריכה גם לישון."
+    },
+    {
+     "en": "איך אתה מרגיש? (רשמי)"
+    },
+    {
+     "en": "אתה צריך תרופה? (רשמי)"
+    },
+    {
+     "en": "יש לך חום? (לא רשמי)"
+    },
+    {
+     "en": "קר לכם? (רבים)"
+    },
+    {
+     "en": "הזרועות שלי כואבות."
+    },
+    {
+     "en": "אני לא רעב."
+    }
+   ],
+   "pratica": {
+    "setting": "בבית המרקחת ב־piazza della Pace, ליד הדירה החדשה שלו, טום מבקש משהו נגד הצטננות.",
+    "lines": [
+     "בוקר טוב, במה אפשר לעזור?",
+     "בוקר טוב. יש לי שיעול והגרון שלי כואב.",
+     "ממתי? יש לך גם חום?",
+     "מיום ראשון. כן, יש לי חום, שלושים ושבע נקודה שמונה.",
+     "אני ממליץ על הסירופ הזה ועל הכדורים האלה לגרון. צריך לקחת כף אחת של סירופ שלוש פעמים ביום, אחרי הארוחות.",
+     "והכדורים, כמה ביום?",
+     "שישה לכל היותר. ואסור לך ללכת לעבודה: אם החום נמשך, צריך ללכת לרופא.",
+     "בסדר. כמה זה הכול? אשלם בכרטיס.",
+     "זה ארבעה עשר אירו ושלושים. הנה הקבלה. החלמה מהירה!",
+     "תודה, להתראות!"
+    ],
+    "phrases": [
+     [
+      "לומר מה כואב",
+      "האוזניים שלי כואבות."
+     ],
+     [
+      "לומר שיש לך חום או שיעול",
+      "יש לי חום ושיעול."
+     ],
+     [
+      "לבקש משהו נגד מחלה או כאב",
+      "יש לכם משהו נגד כאב גרון?"
+     ],
+     [
+      "לשאול כמה פעמים ביום",
+      "כמה פעמים ביום, לכל היותר?"
+     ],
+     [
+      "לשאול אם לפני הארוחות או אחריהן",
+      "לקחת את זה לפני הארוחות או אחריהן?"
+     ],
+     [
+      "לשאול אם צריך מרשם",
+      "צריך מרשם?"
+     ],
+     [
+      "לומר ממתי",
+      "אני חולה כבר שלושה ימים."
+     ],
+     [
+      "לשאול אם צריך ללכת לרופא",
+      "אני צריך ללכת לרופא?"
+     ]
+    ],
+    "tf": [
+     "לטום יש שיעול.",
+     "טום חולה מיום שבת.",
+     "לטום יש חום.",
+     "טום צריך לקחת את הסירופ לפני הארוחות.",
+     "הרוקח ממליץ על סירופ ועל כדורים.",
+     "טום יכול לקחת עשרה כדורים ביום לכל היותר.",
+     "טום צריך לקחת את הסירופ שלוש פעמים ביום.",
+     "הרוקח אומר שטום יכול ללכת לעבודה."
+    ]
+   },
+   "realia": [
+    {
+     "en": "סירופ לשיעול\nלשיעול והצטננות.\nכף אחת שלוש פעמים ביום.\nלקחת אחרי ארוחת הבוקר, ארוחת הצהריים וארוחת הערב.\nלקחת במשך חמישה ימים.\nלא לתת לילדים מתחת לגיל שש.\nאם השיעול נמשך, יש לפנות לרופא.",
+     "tf": [
+      "הסירופ מיועד לשיעול והצטננות.",
+      "צריך לקחת את הסירופ פעמיים ביום.",
+      "צריך לקחת כף אחת שלוש פעמים ביום.",
+      "צריך לקחת את הסירופ לפני הארוחות.",
+      "צריך לקחת את הסירופ גם אחרי ארוחת הערב.",
+      "צריך לקחת את הסירופ רק בערב.",
+      "צריך לקחת את הסירופ במשך חמישה ימים.",
+      "צריך לקחת את הסירופ במשך שבועיים."
+     ]
+    },
+    {
+     "en": "המרפאה של ד״ר ריבה\nיום | שעות\nשני | 8:30-12:30\nשלישי | 15:00-19:00\nרביעי | 8:30-12:30\nחמישי | 15:00-19:00\nשישי | 8:30-12:30\nביקורים | בתיאום מראש\nטלפון | 051 555 0155\nמקרי חירום | 112",
+     "tf": [
+      "בימי שני המרפאה נפתחת ב־8:30.",
+      "בימי שלישי המרפאה פתוחה בבוקר.",
+      "בימי חמישי המרפאה נסגרת ב־19:00.",
+      "בימי רביעי המרפאה פתוחה אחר הצהריים.",
+      "בימי שישי המרפאה נסגרת ב־12:30.",
+      "למקרי חירום המספר הוא 118.",
+      "לביקור צריך לקבוע תור.",
+      "בימי שני המרפאה נסגרת ב־19:00."
+     ]
+    }
+   ],
+   "listen": [
+    {
+     "en": "המרפאה של ד״ר ריבה, בוקר טוב. המרפאה פתוחה בימי שני, רביעי ושישי משמונה וחצי עד שתים עשרה וחצי, ובימי שלישי וחמישי משלוש עד שבע בערב. לקביעת תור אפשר להתקשר בשעות אלה. למקרה חירום המספר הוא אחת אחת שתיים.",
+     "tf": [
+      "המרפאה פתוחה ביום שלישי אחר הצהריים.",
+      "ביום שישי המרפאה נפתחת בשלוש אחר הצהריים.",
+      "ביום שני המרפאה פתוחה בבוקר.",
+      "ביום חמישי המרפאה נסגרת בשבע בערב.",
+      "למקרה חירום המספר הוא 051 555 0155.",
+      "ביום רביעי המרפאה פתוחה אחר הצהריים.",
+      "המרפאה פתוחה חמישה ימים בשבוע.",
+      "ביום שלישי המרפאה נפתחת בשמונה וחצי."
+     ],
+     "questions": [
+      {
+       "en": "באילו ימים המרפאה פתוחה בבוקר?"
+      },
+      {
+       "en": "באיזו שעה המרפאה נסגרת בימי שישי?"
+      },
+      {
+       "en": "באיזו שעה המרפאה נפתחת בימי חמישי?"
+      }
+     ]
+    }
+   ],
+   "writing2": {
+    "prompt": "כתבו הודעה קצרה למורה שלכם לאיטלקית: אמרו שאינכם יכולים לבוא לשיעור מחר כי אתם חולים, אמרו איך אתם מרגישים, ושאלו מה שיעורי הבית (15-30 מילים)."
+   },
+   "speaking": {
+    "prompt": "אמרו איך אתם מרגישים היום ומה אתם עושים כשאתם מצוננים.",
+    "points": [
+     "איך אתם מרגישים היום",
+     "מה כואב כשיש לכם הצטננות",
+     "מה לוקחים, אוכלים ושותים",
+     "מתי הולכים לרופא"
     ]
    }
   },
@@ -5391,8 +14586,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "צורות בינוני פעול חריגות ונפוצות",
-     "body": "לפעלים יומיומיים רבים, במיוחד פועלי **-ere**, יש בינוני פעול חריג. אין קיצורי דרך: למדו אותם בזוגות, שם הפועל יחד עם הבינוני הפעול. פועל העזר נקבע לפי הכלל הרגיל, ולכן **rimasto**, **sceso**, **venuto**, **nato** ו-**stato** באים עם essere.",
+     "h": "צורות participio passato חריגות נפוצות",
+     "body": "פגשתם ב־A1 שש־עשרה צורות participio passato (הבינוני הפעול) חריגות (**fatto**, **visto**, **preso**, **detto**, **scritto** ...); לעוד הרבה פעלים יומיומיים, בעיקר פעלים ב־**-ere**, יש participio חריג. אין קיצור דרך: למדו אותם בזוגות, שם הפועל ולצידו ה־participio. פועל העזר נקבע לפי הכלל הרגיל, ולכן **rimasto**, **sceso**, **venuto**, **nato** ו־**stato** באים עם essere.",
      "table": [
       [
        "fare",
@@ -5798,7 +14993,7 @@ ITALIANO.addLanguage({
    "grammar": [
     {
      "h": "פעלים חוזרים בהווה",
-     "body": "פועל חוזר מתאר פעולה שעושים לעצמכם; שם הפועל שלו מסתיים ב-**-si** (**alzarsi**, **mettersi**, **vestirsi**). מטים את הפועל כרגיל ושמים לפניו את הכינוי המתאים: **mi, ti, si, ci, vi, si**. בעברית רבים מהפעלים האלה הם בבניין התפעל (*להתלבש*, *להתרחץ*), אבל באיטלקית יש פעלים חוזרים גם במקומות שבהם בעברית אין: *אני קם* הוא מילולית *אני מקים את עצמי*.\n\nעם חלקי גוף ובגדים האיטלקית משתמשת בפועל החוזר ובתווית היידוע, ולא בכינוי שייכות: **mi lavo le mani** (*אני רוחץ את הידיים*), **mi metto la giacca** (*אני לובש את הז'קט*).",
+     "body": "פגשתם פעלים חוזרים בהווה ב־A1: פועל חוזר מתאר משהו שעושים לעצמנו, ושם הפועל שלו מסתיים ב־**-si** (**alzarsi**, **mettersi**, **vestirsi**). מטים את הפועל כרגיל ומציבים לפניו את כינוי הגוף המתאים **mi, ti, si, ci, vi, si**. באיטלקית פעלים רבים הם חוזרים גם כשבעברית אינם כאלה: *אני קם* הוא מילולית *אני מרים את עצמי*.\n\nעם חלקי גוף ובגדים, האיטלקית משתמשת בפועל החוזר ובתווית, ולא בכינוי שייכות: **mi lavo le mani** (*אני רוחץ את הידיים שלי*), **mi metto la giacca** (*אני לובש את הז'קט שלי*).",
      "table": [
       [
        "io",
@@ -6245,8 +15440,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "Imperfetto חריג: essere, fare, bere, dire",
-     "body": "רק **essere** חריג באמת. **Fare**, **bere** ו-**dire** משתמשים בגזע ארוך יותר (**face-**, **beve-**, **dice-**) ומקבלים אחריו את הסיומות הרגילות. **Avere** סדיר לגמרי: **avevo, avevi, aveva...**\n\n**C'era** (*היה*, במובן \"היה שם\") ו-**c'erano** (*היו*) הם ה-imperfetto של **c'è** ושל **ci sono**.",
+     "h": "imperfetto חריג: essere, fare, bere, dire",
+     "body": "פגשתם את ה־imperfetto של **essere** ב־A1 (**ero, eri, era**), ורק **essere** חריג באמת. **Fare**, **bere** ו־**dire** משתמשים בגזע ארוך יותר (**face-**, **beve-**, **dice-**) ואז מקבלים את הסיומות הרגילות. **Avere** סדיר לגמרי: **avevo, avevi, aveva...**\n\n**C'era** (*היה/הייתה*) ו־**c'erano** (*היו*) הם ה־imperfetto של **c'è** ו־**ci sono**.",
      "table": [
       [
        "io",
@@ -6790,6 +15985,14 @@ ITALIANO.addLanguage({
        "את הטלפון שלה"
       ]
      }
+    ],
+    "tf": [
+     "מרתה הייתה בבית עם חברה.",
+     "בחוץ היה מזג אוויר גרוע.",
+     "מרתה שמעה רעש בזמן שחיפשה נר.",
+     "מרתה לא פחדה.",
+     "מרתה נפגעה כשנפלה.",
+     "החתול נכנס דרך החלון."
     ]
    },
    "drills": [
@@ -6888,8 +16091,54 @@ ITALIANO.addLanguage({
        "רק כרטיס האוטובוס שלו"
       ]
      }
+    ],
+    "tf": [
+     "באותו בוקר זרחה השמש.",
+     "האיש איחר.",
+     "כשנפל, הוא נפגע קשה.",
+     "באוטובוס היו מעט אנשים.",
+     "הארנק היה בבית, במטבח.",
+     "בערב שילמה האישה."
     ]
    },
+   "tasks": [
+    {},
+    {},
+    {
+     "ask": "רקע או אירוע? מיינו כל משפט לפי מה שהוא מספר.",
+     "bins": [
+      "רקע, תיאור או הרגל (imperfetto)",
+      "אירוע שהסתיים (passato prossimo)"
+     ]
+    },
+    {
+     "ask": "Essere או avere? מיינו כל פועל לפי פועל העזר שלו ב-passato prossimo."
+    },
+    {
+     "en": "ביום ראשון שעבר היה חם, ואני וקרלה החלטנו לנסוע לאגם. בזמן שהשתזפנו על החוף, השמיים השחירו. פתאום הגיעה סופת רעמים חזקה מאוד. רצנו אל המכונית, אבל קרלה החליקה על הדשא הרטוב. למזלנו היא לא נפגעה, אבל שתינו היינו רטובות. בסוף שתינו קפה חם בבית הקפה של הכפר וצחקנו הרבה."
+    },
+    {
+     "en": "מרתה נפלה מהאופניים."
+    },
+    {
+     "en": "שברתי את הכוס."
+    },
+    {
+     "en": "הגנבים גנבו את המכונית."
+    },
+    {
+     "en": "נבהלנו מהרעש."
+    },
+    {
+     "en": "לוקה הבין שאין לו את המפתחות."
+    },
+    {
+     "en": "בכל קיץ היינו נוסעים לים."
+    },
+    {
+     "en": "סבתא שלי תמיד הייתה מספרת סיפורים מוזרים."
+    }
+   ],
    "writing": {
     "prompt": "כתבו הודעה לחבר איטלקי על משהו לא צפוי שקרה לכם בשבוע שעבר. ספרו איפה הייתם, מה עשיתם באותו רגע, מה קרה ואיך זה נגמר."
    },
@@ -7003,8 +16252,8 @@ ITALIANO.addLanguage({
    ],
    "grammar": [
     {
-     "h": "כינויי מושא ישיר: הצורות והמיקום",
-     "body": "כינוי מושא ישיר מחליף שם עצם שמקבל את הפעולה ישירות, בלי מילת יחס: *אני קונה את החצאית* הופך ל*אני קונה אותה*. שלא כמו בעברית, באיטלקית הכינוי בא **לפני** הפועל המוטה: **la compro**. בשלילה, **non** בא ראשון: **non la compro**.\n\nעם שם פועל הכינוי מתחבר לסופו (ה-**-e** הסופית נושרת): **voglio provarla**. עם פועל מודאלי אפשר גם לשים אותו לפני הפועל המודאלי: **la voglio provare**. בפנייה הרשמית (Lei) הכינוי ל*אותך* הוא **La**, לגברים ולנשים כאחד: **La aiuto, signore?**",
+     "h": "כינויי מושא ישיר: צורות ומקום",
+     "body": "פגשתם את **lo, la, li, le** ב־A1: כינוי מושא ישיר מחליף שם עצם שמקבל את הפעולה ישירות, בלי מילת יחס, כך ש*אני קונה את הז'קט* הופך ל*אני קונה אותו*. בניגוד לעברית, הכינוי באיטלקית בא **לפני** הפועל המוטה: **la compro**. בשלילה **non** בא ראשון: **non la compro**.\n\nעם שם פועל הכינוי מתחבר לסופו (ה־**-e** האחרונה נושרת): **voglio provarla**. עם פועל מודלי אפשר גם להציב אותו לפני הפועל המודלי: **la voglio provare**. כינוי הכבוד לנוכח הוא **La** לגברים ולנשים כאחד: **La aiuto, signore?**",
      "table": [
       [
        "mi",
@@ -7441,8 +16690,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "Piacere ופעלים דומים: servire, mancare, sembrare",
-     "body": "הפעלים האלה פועלים כמו \"מוצא חן בעיניי\", \"חסר לי\" או \"נראה לי\" בעברית. הדבר שאוהבים, שצריכים או שמתגעגעים אליו הוא *הנושא* של המשפט, והאדם הוא מושא עקיף: **mi piace il vino** פירושו המילולי *היין מוצא חן בעיניי*. לכן הפועל ביחיד או ברבים בהתאם לדבר: **mi piace**, **mi piacciono**.\n\nלפני שם פרטי או שם עצם משתמשים ב-**a**: **a Silvia piacciono i libri**. אל תכפילו: אומרים **a me piace** או **mi piace**, ואף פעם לא את שניהם יחד.",
+     "h": "piacere ופעלים הדומים לו: servire, mancare, sembrare",
+     "body": "פגשתם את **piacere** ב־A1; הוא והפעלים הדומים לו בנויים הפוך מ\"לאהוב\", כמו \"מוצא חן\" בעברית. הדבר שאוהבים, שצריכים או שחסר הוא ה*נושא*, והאדם הוא מושא עקיף: **mi piace il vino** פירושו המילולי *היין מוצא חן בעיניי*. לכן הפועל ביחיד או ברבים לפי הדבר: **mi piace**, **mi piacciono**.\n\nעם שם או שם עצם משתמשים ב־**a**: **a Silvia piacciono i libri**. אל תכפלו: אומרים **a me piace** או **mi piace**, אף פעם לא את שניהם יחד.",
      "table": [
       [
        "Mi piace la musica.",
@@ -8657,8 +17906,8 @@ ITALIANO.addLanguage({
    ],
    "grammar": [
     {
-     "h": "הציווי הלא רשמי: tu, noi, voi",
-     "body": "השתמשו בציווי כדי לתת עצות, הוראות ופקודות לאנשים שאתם פונים אליהם ב-**tu** או ב-**voi**. החדשות הטובות: הצורות זהות לצורות ההווה, מלבד יוצא דופן אחד. בפעלי **-are** צורת ה-**tu** מסתיימת ב-**-a**: **parla!**, **aspetta!**, **mangia!**\n\nצורת ה-**noi** פירושה *בואו נ...*: **andiamo!** לכמה פעלים נפוצים מאוד יש צורות **tu** קצרות או חריגות.",
+     "h": "ציווי לא רשמי: tu, noi, voi",
+     "body": "פגשתם את ה־imperativo (ציווי) ב־A1: הוא משמש לייעוץ, להוראות ולפקודות לאנשים שפונים אליהם ב־**tu** או ב־**voi**. החדשות הטובות: הצורות זהות לצורות ההווה, למעט יוצא מן הכלל אחד. בפעלים ב־**-are** צורת ה־**tu** מסתיימת ב־**-a**: **parla!**, **aspetta!**, **mangia!**\n\nצורת ה־**noi** פירושה *בואו ...*: **andiamo!** לכמה פעלים נפוצים מאוד יש צורות **tu** קצרות או חריגות.",
      "table": [
       [
        "parlare",
@@ -8724,8 +17973,8 @@ ITALIANO.addLanguage({
      ]
     },
     {
-     "h": "הציווי בשלילה",
-     "body": "כדי לומר לאדם אחד (**tu**) לא לעשות משהו, משתמשים ב-**non** + *שם הפועל*: **non uscire!**, **non mangiare troppo!** זה מזכיר הוראות כמו \"לא לצאת!\" בעברית, אבל באיטלקית זו הצורה היחידה שמשתמשים בה.\n\nב-**noi** וב-**voi** לא קורה שום דבר מיוחד: פשוט שמים **non** לפני הציווי הרגיל.",
+     "h": "ציווי שלילי",
+     "body": "פגשתם את הציווי השלילי ב־A1: כדי להגיד לאדם אחד (**tu**) לא לעשות משהו, משתמשים ב־**non** + *שם הפועל*: **non uscire!**, **non mangiare troppo!** זה אולי מפתיע, אבל זו הצורה היחידה שבשימוש.\n\nב־**noi** וב־**voi** לא קורה שום דבר מיוחד: פשוט מניחים **non** לפני הציווי הרגיל.",
      "table": [
       [
        "tu",
@@ -9123,7 +18372,7 @@ ITALIANO.addLanguage({
     },
     {
      "h": "Ci: שם",
-     "body": "אתם כבר מכירים את **ci** מהצירופים **c'è** ו-**ci sono**. כשהיא עומדת לבדה, **ci** מחליפה מקום שהוזכר זה עתה (**a Roma**, **in ufficio**, **al mercato**, **da Maria**) ופירושה *שם* או *לשם*. בעברית לעיתים קרובות מוותרים על המילה *שם*; באיטלקית שומרים על **ci**: **Vai al mercato? Sì, ci vado adesso.**\n\nהיא פועלת לפי הכללים הרגילים של הכינויים: לפני הפועל, לפני פועל העזר בעבר (**ci sono stato**), או מחוברת לסוף שם הפועל (**voglio andarci**). ביטוי קבוע שימושי הוא **ci penso io** (*אני אטפל בזה*).",
+     "body": "אתם כבר מכירים את **ci** ב־**c'è** וב־**ci sono**, ופגשתם אותו לציון מקום ב־A1. כשהוא עומד לבדו, **ci** מחליף מקום שהזכרתם זה עתה (**a Roma**, **in ufficio**, **al mercato**, **da Maria**) ופירושו *שם*. בעברית לעיתים קרובות מוותרים על *שם*; באיטלקית משאירים את **ci**: **Vai al mercato? Sì, ci vado adesso.**\n\nהוא כפוף לכללי הכינויים הרגילים: לפני הפועל, לפני פועל העזר בעבר (**ci sono stato**), או מחובר לשם פועל (**voglio andarci**). ביטוי קבוע שימושי הוא **ci penso io** (*אני אטפל בזה*).",
      "table": [
       [
        "Vai spesso al mercato?",

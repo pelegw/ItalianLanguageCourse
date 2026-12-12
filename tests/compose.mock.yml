@@ -1,10 +1,11 @@
-# Added to compose.yml by tests/stack.sh only: stand-ins for Google, Azure Speech and the Claude API, and small limits.
+# Added to compose.yml by tests/stack.sh only: stand-ins for Google, Azure Speech, the Claude API, S3 and ElevenLabs, and small limits.
 services:
   mock:
     image: node:22-alpine
     command: ["node", "/mock/mock-services.js"]
     volumes:
       - ./tests/mock-services.js:/mock/mock-services.js:ro
+      - ./server/src/voice-id.js:/mock/voice-id.js:ro
     ports:
       - "127.0.0.1:${MOCK_PORT:-8098}:9000"
     healthcheck:
@@ -20,8 +21,19 @@ services:
       GOOGLE_AUTH_URL: http://localhost:${MOCK_PORT:-8098}/google/auth
       GOOGLE_TOKEN_URL: http://mock:9000/google/token
       GOOGLE_JWKS_URL: http://mock:9000/google/jwks
-      AZURE_SPEECH_KEY: mock-azure-key
+      # MOCK_AZURE_KEY= (set, empty) runs the app with recordings but no Azure, as tests/stack.sh does once.
+      AZURE_SPEECH_KEY: ${MOCK_AZURE_KEY-mock-azure-key}
       AZURE_SPEECH_ENDPOINT: http://mock:9000
+      # the recordings' bucket, on the stand-in, read with test keys (on EC2: the instance role, no keys)
+      AUDIO_BUCKET: mock-audio
+      AUDIO_ENDPOINT: http://mock:9000/s3
+      AWS_ACCESS_KEY_ID: AKIAMOCKEXAMPLE00001
+      AWS_SECRET_ACCESS_KEY: mock/secret+key
+      AWS_SESSION_TOKEN: mock-session-token
+      # ElevenLabs on the stand-in: off unless MOCK_ELEVEN_KEY is set (tests/stack.e2e.js restarts the app with it once).
+      ELEVENLABS_API_KEY: ${MOCK_ELEVEN_KEY-}
+      ELEVENLABS_BASE_URL: http://mock:9000/eleven
+      ELEVENLABS_MONTHLY_CREDITS: ${MOCK_ELEVEN_CREDITS-}
       SPEECH_DAILY_CHARS: "400"
       SPEECH_DAILY_SECONDS: "25"
       SPEECH_DOUBLE_CHECK: "1"

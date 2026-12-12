@@ -1,0 +1,2439 @@
+{
+ "note": "Headwords the ledger step must include, per unit and field: nouns with article, verbs in the infinitive. target = max(current target, kept + required + 2).",
+ "units": {
+  "a1-01": {
+   "headwords": 35,
+   "fields": [
+    {
+     "name": "greetings and meeting",
+     "headwords": 10,
+     "required": [
+      [
+       "salve",
+       "hello"
+      ]
+     ]
+    },
+    {
+     "name": "courtesy and classroom phrases",
+     "headwords": 13,
+     "required": [
+      [
+       "la lezione",
+       "lesson"
+      ],
+      [
+       "la classe",
+       "class"
+      ],
+      [
+       "certo",
+       "of course"
+      ]
+     ]
+    },
+    {
+     "name": "people and how you are",
+     "headwords": 12,
+     "required": [
+      [
+       "benissimo",
+       "very well"
+      ],
+      [
+       "così così",
+       "so-so"
+      ],
+      [
+       "male",
+       "badly"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-02": {
+   "headwords": 112,
+   "fields": [
+    {
+     "name": "countries",
+     "headwords": 30,
+     "required": [
+      [
+       "l'Argentina",
+       "Argentina"
+      ],
+      [
+       "l'Austria",
+       "Austria"
+      ],
+      [
+       "l'Australia",
+       "Australia"
+      ],
+      [
+       "il Brasile",
+       "Brazil"
+      ],
+      [
+       "il Canada",
+       "Canada"
+      ],
+      [
+       "la Cina",
+       "China"
+      ],
+      [
+       "l'Egitto",
+       "Egypt"
+      ],
+      [
+       "la Germania",
+       "Germany"
+      ],
+      [
+       "il Giappone",
+       "Japan"
+      ],
+      [
+       "la Grecia",
+       "Greece"
+      ],
+      [
+       "l'India",
+       "India"
+      ],
+      [
+       "l'Irlanda",
+       "Ireland"
+      ],
+      [
+       "il Marocco",
+       "Morocco"
+      ],
+      [
+       "il Messico",
+       "Mexico"
+      ],
+      [
+       "il Perù",
+       "Peru"
+      ],
+      [
+       "la Polonia",
+       "Poland"
+      ],
+      [
+       "il Portogallo",
+       "Portugal"
+      ],
+      [
+       "la Russia",
+       "Russia"
+      ],
+      [
+       "la Spagna",
+       "Spain"
+      ],
+      [
+       "la Svezia",
+       "Sweden"
+      ],
+      [
+       "la Svizzera",
+       "Switzerland"
+      ],
+      [
+       "la Tunisia",
+       "Tunisia"
+      ],
+      [
+       "la Turchia",
+       "Turkey"
+      ]
+     ]
+    },
+    {
+     "name": "nationalities",
+     "headwords": 31,
+     "required": [
+      [
+       "argentino",
+       "Argentinian"
+      ],
+      [
+       "austriaco",
+       "Austrian"
+      ],
+      [
+       "australiano",
+       "Australian"
+      ],
+      [
+       "brasiliano",
+       "Brazilian"
+      ],
+      [
+       "canadese",
+       "Canadian"
+      ],
+      [
+       "cinese",
+       "Chinese"
+      ],
+      [
+       "egiziano",
+       "Egyptian"
+      ],
+      [
+       "giapponese",
+       "Japanese"
+      ],
+      [
+       "greco",
+       "Greek"
+      ],
+      [
+       "indiano",
+       "Indian"
+      ],
+      [
+       "irlandese",
+       "Irish"
+      ],
+      [
+       "marocchino",
+       "Moroccan"
+      ],
+      [
+       "messicano",
+       "Mexican"
+      ],
+      [
+       "peruviano",
+       "Peruvian"
+      ],
+      [
+       "polacco",
+       "Polish"
+      ],
+      [
+       "portoghese",
+       "Portuguese"
+      ],
+      [
+       "russo",
+       "Russian"
+      ],
+      [
+       "statunitense",
+       "American (of the US)"
+      ],
+      [
+       "svedese",
+       "Swedish"
+      ],
+      [
+       "svizzero",
+       "Swiss"
+      ],
+      [
+       "tunisino",
+       "Tunisian"
+      ],
+      [
+       "turco",
+       "Turkish"
+      ],
+      [
+       "belga",
+       "Belgian"
+      ]
+     ]
+    },
+    {
+     "name": "languages and first adjectives",
+     "headwords": 16,
+     "required": [
+      [
+       "piccolo",
+       "small"
+      ],
+      [
+       "la capitale",
+       "capital"
+      ],
+      [
+       "il mondo",
+       "world"
+      ],
+      [
+       "lo straniero",
+       "foreigner"
+      ]
+     ]
+    },
+    {
+     "name": "continents and capitals",
+     "new": true,
+     "headwords": 35,
+     "required": [
+      [
+       "il Nord America",
+       "North America"
+      ],
+      [
+       "il Sud America",
+       "South America"
+      ],
+      [
+       "l'Europa",
+       "Europe"
+      ],
+      [
+       "l'Africa",
+       "Africa"
+      ],
+      [
+       "l'Asia",
+       "Asia"
+      ],
+      [
+       "l'Oceania",
+       "Oceania"
+      ],
+      [
+       "Buenos Aires",
+       "Buenos Aires"
+      ],
+      [
+       "Vienna",
+       "Vienna"
+      ],
+      [
+       "Canberra",
+       "Canberra"
+      ],
+      [
+       "Brasilia",
+       "Brasília"
+      ],
+      [
+       "Ottawa",
+       "Ottawa"
+      ],
+      [
+       "Pechino",
+       "Beijing"
+      ],
+      [
+       "il Cairo",
+       "Cairo"
+      ],
+      [
+       "Parigi",
+       "Paris"
+      ],
+      [
+       "Berlino",
+       "Berlin"
+      ],
+      [
+       "Tokyo",
+       "Tokyo"
+      ],
+      [
+       "Atene",
+       "Athens"
+      ],
+      [
+       "Nuova Delhi",
+       "New Delhi"
+      ],
+      [
+       "Londra",
+       "London"
+      ],
+      [
+       "Dublino",
+       "Dublin"
+      ],
+      [
+       "Roma",
+       "Rome"
+      ],
+      [
+       "Rabat",
+       "Rabat"
+      ],
+      [
+       "Città del Messico",
+       "Mexico City"
+      ],
+      [
+       "Lima",
+       "Lima"
+      ],
+      [
+       "Varsavia",
+       "Warsaw"
+      ],
+      [
+       "Lisbona",
+       "Lisbon"
+      ],
+      [
+       "Mosca",
+       "Moscow"
+      ],
+      [
+       "Madrid",
+       "Madrid"
+      ],
+      [
+       "Washington",
+       "Washington"
+      ],
+      [
+       "Stoccolma",
+       "Stockholm"
+      ],
+      [
+       "Berna",
+       "Bern"
+      ],
+      [
+       "Tunisi",
+       "Tunis"
+      ],
+      [
+       "Ankara",
+       "Ankara"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-03": {
+   "headwords": 49,
+   "fields": [
+    {
+     "name": "drinks",
+     "headwords": 15,
+     "required": [
+      [
+       "la spremuta d'arancia",
+       "fresh orange juice"
+      ],
+      [
+       "naturale",
+       "still (water)"
+      ],
+      [
+       "frizzante",
+       "sparkling"
+      ],
+      [
+       "la tazza",
+       "cup"
+      ],
+      [
+       "la bevanda",
+       "drink"
+      ]
+     ]
+    },
+    {
+     "name": "breakfast and snacks",
+     "headwords": 16,
+     "required": [
+      [
+       "la colazione",
+       "breakfast"
+      ],
+      [
+       "il biscotto",
+       "biscuit"
+      ],
+      [
+       "i cereali",
+       "cereal"
+      ],
+      [
+       "il burro",
+       "butter"
+      ],
+      [
+       "il prosciutto",
+       "ham"
+      ],
+      [
+       "lo yogurt",
+       "yoghurt"
+      ],
+      [
+       "il toast",
+       "toasted sandwich"
+      ],
+      [
+       "salato",
+       "savoury, salty"
+      ]
+     ]
+    },
+    {
+     "name": "money and paying",
+     "headwords": 18,
+     "required": [
+      [
+       "in contanti",
+       "in cash"
+      ],
+      [
+       "il listino prezzi",
+       "price list"
+      ],
+      [
+       "i soldi",
+       "money"
+      ],
+      [
+       "subito",
+       "straight away"
+      ],
+      [
+       "il prezzo",
+       "price"
+      ],
+      [
+       "il resto",
+       "change (money)"
+      ],
+      [
+       "il totale",
+       "total"
+      ],
+      [
+       "il centesimo",
+       "cent"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-04": {
+   "headwords": 58,
+   "fields": [
+    {
+     "name": "jobs",
+     "headwords": 25,
+     "required": [
+      [
+       "l'operaio",
+       "factory worker"
+      ],
+      [
+       "il commesso",
+       "shop assistant"
+      ],
+      [
+       "l'impiegato",
+       "office worker"
+      ],
+      [
+       "il dottore",
+       "doctor"
+      ],
+      [
+       "il cameriere",
+       "waiter"
+      ],
+      [
+       "l'architetto",
+       "architect"
+      ],
+      [
+       "l'insegnante",
+       "teacher"
+      ],
+      [
+       "il cuoco",
+       "cook"
+      ],
+      [
+       "l'infermiere",
+       "nurse"
+      ],
+      [
+       "il segretario",
+       "secretary"
+      ],
+      [
+       "il modello",
+       "model"
+      ],
+      [
+       "il cantante",
+       "singer"
+      ],
+      [
+       "il professore",
+       "teacher, professor"
+      ],
+      [
+       "il direttore",
+       "director, manager"
+      ],
+      [
+       "il gelataio",
+       "ice-cream maker"
+      ],
+      [
+       "il barista",
+       "barista, barman"
+      ],
+      [
+       "lo scrittore",
+       "writer"
+      ],
+      [
+       "l'attore",
+       "actor"
+      ],
+      [
+       "il giornalista",
+       "journalist"
+      ],
+      [
+       "il musicista",
+       "musician"
+      ],
+      [
+       "il giardiniere",
+       "gardener"
+      ],
+      [
+       "il programmatore",
+       "programmer"
+      ],
+      [
+       "il dentista",
+       "dentist"
+      ]
+     ]
+    },
+    {
+     "name": "workplaces",
+     "headwords": 12,
+     "required": [
+      [
+       "la fabbrica",
+       "factory"
+      ],
+      [
+       "l'ospedale",
+       "hospital"
+      ],
+      [
+       "la scuola",
+       "school"
+      ],
+      [
+       "la gelateria",
+       "ice-cream shop"
+      ],
+      [
+       "l'azienda",
+       "company"
+      ],
+      [
+       "l'università",
+       "university"
+      ],
+      [
+       "la segreteria",
+       "school office"
+      ]
+     ]
+    },
+    {
+     "name": "work and study",
+     "headwords": 21,
+     "required": [
+      [
+       "aspettare",
+       "to wait (for)"
+      ],
+      [
+       "domandare",
+       "to ask"
+      ],
+      [
+       "pensare",
+       "to think"
+      ],
+      [
+       "bravo",
+       "good, clever"
+      ],
+      [
+       "insegnare",
+       "to teach"
+      ],
+      [
+       "il corso",
+       "course"
+      ],
+      [
+       "facile",
+       "easy"
+      ],
+      [
+       "difficile",
+       "difficult"
+      ],
+      [
+       "il collega",
+       "colleague"
+      ],
+      [
+       "guadagnare",
+       "to earn"
+      ],
+      [
+       "pronto",
+       "hello (on the phone)"
+      ],
+      [
+       "l'esperienza",
+       "experience"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-05": {
+   "headwords": 54,
+   "fields": [
+    {
+     "name": "personal data and documents",
+     "headwords": 18,
+     "required": [
+      [
+       "la carta d'identità",
+       "identity card"
+      ],
+      [
+       "il nome",
+       "first name"
+      ],
+      [
+       "la professione",
+       "profession"
+      ],
+      [
+       "l'iscrizione",
+       "enrolment"
+      ],
+      [
+       "il passaporto",
+       "passport"
+      ],
+      [
+       "il documento",
+       "document, ID"
+      ],
+      [
+       "la residenza",
+       "residence (on a form)"
+      ],
+      [
+       "i dati",
+       "(personal) details"
+      ],
+      [
+       "il modulo",
+       "form"
+      ],
+      [
+       "la tessera",
+       "membership card"
+      ],
+      [
+       "la cittadinanza",
+       "citizenship"
+      ]
+     ]
+    },
+    {
+     "name": "contact details",
+     "headwords": 13,
+     "required": [
+      [
+       "il CAP",
+       "postcode"
+      ],
+      [
+       "il biglietto da visita",
+       "business card"
+      ],
+      [
+       "il telefono fisso",
+       "landline"
+      ],
+      [
+       "il cellulare",
+       "mobile phone"
+      ],
+      [
+       "l'e-mail",
+       "e-mail"
+      ],
+      [
+       "il sito web",
+       "website"
+      ],
+      [
+       "la chiocciola",
+       "at sign (@)"
+      ],
+      [
+       "il punto",
+       "dot"
+      ],
+      [
+       "la via",
+       "street (in addresses)"
+      ]
+     ]
+    },
+    {
+     "name": "asking and answering",
+     "headwords": 12,
+     "required": [
+      [
+       "la domanda",
+       "question"
+      ],
+      [
+       "che cosa",
+       "what"
+      ],
+      [
+       "come",
+       "how"
+      ],
+      [
+       "quanto",
+       "how much, how many"
+      ],
+      [
+       "giusto",
+       "right, correct"
+      ],
+      [
+       "sbagliato",
+       "wrong"
+      ]
+     ]
+    },
+    {
+     "name": "school things",
+     "new": true,
+     "headwords": 11,
+     "required": [
+      [
+       "la lavagna",
+       "board (classroom)"
+      ],
+      [
+       "la penna",
+       "pen"
+      ],
+      [
+       "il quaderno",
+       "exercise book"
+      ],
+      [
+       "il foglio",
+       "sheet of paper"
+      ],
+      [
+       "lo zaino",
+       "rucksack"
+      ],
+      [
+       "la matita",
+       "pencil"
+      ],
+      [
+       "il dizionario",
+       "dictionary"
+      ],
+      [
+       "l'agenda",
+       "diary"
+      ],
+      [
+       "l'evidenziatore",
+       "highlighter"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-06": {
+   "headwords": 50,
+   "fields": [
+    {
+     "name": "family",
+     "headwords": 28,
+     "required": [
+      [
+       "il papà",
+       "dad"
+      ],
+      [
+       "la mamma",
+       "mum"
+      ],
+      [
+       "il nipote",
+       "nephew, grandson"
+      ],
+      [
+       "il cugino",
+       "cousin"
+      ],
+      [
+       "i parenti",
+       "relatives"
+      ],
+      [
+       "l'animale",
+       "animal"
+      ],
+      [
+       "il bambino",
+       "child"
+      ],
+      [
+       "il cognato",
+       "brother-in-law"
+      ],
+      [
+       "il suocero",
+       "father-in-law"
+      ]
+     ]
+    },
+    {
+     "name": "looks",
+     "headwords": 15,
+     "required": [
+      [
+       "anziano",
+       "elderly"
+      ],
+      [
+       "biondo",
+       "blond"
+      ],
+      [
+       "basso",
+       "short"
+      ],
+      [
+       "castano",
+       "brown(-haired)"
+      ],
+      [
+       "magro",
+       "thin"
+      ],
+      [
+       "moro",
+       "dark(-haired)"
+      ],
+      [
+       "robusto",
+       "sturdy, stocky"
+      ]
+     ]
+    },
+    {
+     "name": "character",
+     "headwords": 7,
+     "required": [
+      [
+       "socievole",
+       "sociable"
+      ],
+      [
+       "antipatico",
+       "unpleasant"
+      ],
+      [
+       "felice",
+       "happy"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-07": {
+   "headwords": 60,
+   "fields": [
+    {
+     "name": "meals and courses",
+     "headwords": 14,
+     "required": [
+      [
+       "la merenda",
+       "afternoon snack"
+      ],
+      [
+       "l'antipasto",
+       "starter"
+      ],
+      [
+       "il primo",
+       "first course"
+      ],
+      [
+       "il secondo",
+       "main course"
+      ],
+      [
+       "il contorno",
+       "side dish"
+      ],
+      [
+       "il gelato",
+       "ice cream"
+      ],
+      [
+       "il menù",
+       "menu"
+      ],
+      [
+       "tipico",
+       "typical"
+      ]
+     ]
+    },
+    {
+     "name": "food",
+     "headwords": 17,
+     "required": [
+      [
+       "la frutta",
+       "fruit"
+      ],
+      [
+       "il riso",
+       "rice"
+      ],
+      [
+       "il pollo",
+       "chicken"
+      ],
+      [
+       "la pizza",
+       "pizza"
+      ],
+      [
+       "la bistecca",
+       "steak"
+      ],
+      [
+       "misto",
+       "mixed"
+      ],
+      [
+       "il cibo",
+       "food"
+      ]
+     ]
+    },
+    {
+     "name": "at the table",
+     "headwords": 19,
+     "required": [
+      [
+       "cattivo",
+       "bad, nasty"
+      ],
+      [
+       "il coltello",
+       "knife"
+      ],
+      [
+       "la forchetta",
+       "fork"
+      ],
+      [
+       "il cucchiaio",
+       "spoon"
+      ],
+      [
+       "il cucchiaino",
+       "teaspoon"
+      ],
+      [
+       "il piatto",
+       "plate; dish"
+      ],
+      [
+       "avere sete",
+       "to be thirsty"
+      ],
+      [
+       "fresco",
+       "fresh"
+      ],
+      [
+       "vegetariano",
+       "vegetarian"
+      ],
+      [
+       "prenotare",
+       "to book"
+      ],
+      [
+       "la prenotazione",
+       "booking"
+      ],
+      [
+       "la trattoria",
+       "trattoria, small restaurant"
+      ]
+     ]
+    },
+    {
+     "name": "the verbs of the unit",
+     "headwords": 10,
+     "required": [
+      [
+       "ordinare",
+       "to order"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-08": {
+   "headwords": 44,
+   "fields": [
+    {
+     "name": "sport and hobbies",
+     "headwords": 22,
+     "required": [
+      [
+       "cucinare",
+       "to cook"
+      ],
+      [
+       "la televisione",
+       "television, TV"
+      ],
+      [
+       "la ginnastica",
+       "exercises, gym"
+      ],
+      [
+       "la musica",
+       "music"
+      ],
+      [
+       "il tennis",
+       "tennis"
+      ],
+      [
+       "il nuoto",
+       "swimming"
+      ],
+      [
+       "la corsa",
+       "running"
+      ],
+      [
+       "lo yoga",
+       "yoga"
+      ],
+      [
+       "ballare",
+       "to dance"
+      ]
+     ]
+    },
+    {
+     "name": "going out",
+     "headwords": 14,
+     "required": [
+      [
+       "il weekend",
+       "weekend"
+      ],
+      [
+       "il film",
+       "film"
+      ],
+      [
+       "il teatro",
+       "theatre"
+      ],
+      [
+       "il concerto",
+       "concert"
+      ],
+      [
+       "lo spettacolo",
+       "show"
+      ]
+     ]
+    },
+    {
+     "name": "opinions",
+     "headwords": 8,
+     "required": [
+      [
+       "amare",
+       "to love"
+      ],
+      [
+       "interessante",
+       "interesting"
+      ],
+      [
+       "preferito",
+       "favourite"
+      ],
+      [
+       "invece",
+       "instead, on the other hand"
+      ],
+      [
+       "odiare",
+       "to hate"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-09": {
+   "headwords": 43,
+   "fields": [
+    {
+     "name": "daily actions",
+     "headwords": 18,
+     "required": [
+      [
+       "andare a letto",
+       "to go to bed"
+      ],
+      [
+       "i compiti",
+       "homework"
+      ],
+      [
+       "prepararsi",
+       "to get ready"
+      ],
+      [
+       "arrabbiarsi",
+       "to get angry"
+      ]
+     ]
+    },
+    {
+     "name": "times of day",
+     "headwords": 13,
+     "required": [
+      [
+       "la notte",
+       "night"
+      ],
+      [
+       "il minuto",
+       "minute"
+      ],
+      [
+       "l'appuntamento",
+       "appointment, date"
+      ]
+     ]
+    },
+    {
+     "name": "order and frequency",
+     "headwords": 12,
+     "required": [
+      [
+       "prima",
+       "first, before"
+      ],
+      [
+       "durante",
+       "during"
+      ],
+      [
+       "sempre",
+       "always"
+      ],
+      [
+       "spesso",
+       "often"
+      ],
+      [
+       "mai",
+       "never"
+      ],
+      [
+       "una volta al giorno",
+       "once a day"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-10": {
+   "headwords": 40,
+   "fields": [
+    {
+     "name": "parties and invitations",
+     "headwords": 13,
+     "required": [
+      [
+       "la torta",
+       "cake"
+      ],
+      [
+       "ricevere",
+       "to receive"
+      ],
+      [
+       "spegnere le candeline",
+       "to blow out the candles"
+      ],
+      [
+       "festeggiare",
+       "to celebrate"
+      ],
+      [
+       "preparare",
+       "to prepare"
+      ]
+     ]
+    },
+    {
+     "name": "wishes, festivals and the calendar",
+     "headwords": 13,
+     "required": [
+      [
+       "il brindisi",
+       "toast (drink)"
+      ],
+      [
+       "il Capodanno",
+       "New Year's Day"
+      ],
+      [
+       "l'Epifania",
+       "Epiphany"
+      ],
+      [
+       "la Pasqua",
+       "Easter"
+      ],
+      [
+       "il Ferragosto",
+       "15 August holiday"
+      ],
+      [
+       "il Natale",
+       "Christmas"
+      ],
+      [
+       "gli auguri",
+       "best wishes"
+      ],
+      [
+       "tradizionale",
+       "traditional"
+      ],
+      [
+       "il Carnevale",
+       "Carnival"
+      ],
+      [
+       "la tradizione",
+       "tradition"
+      ]
+     ]
+    },
+    {
+     "name": "plans and replies",
+     "headwords": 14,
+     "required": [
+      [
+       "prossimo",
+       "next"
+      ],
+      [
+       "il programma",
+       "plan"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-11": {
+   "headwords": 44,
+   "fields": [
+    {
+     "name": "places",
+     "headwords": 21,
+     "required": [
+      [
+       "la chiesa",
+       "church"
+      ],
+      [
+       "il parcheggio",
+       "car park"
+      ],
+      [
+       "il palazzo",
+       "building, palace"
+      ],
+      [
+       "il grattacielo",
+       "skyscraper"
+      ],
+      [
+       "il ponte",
+       "bridge"
+      ],
+      [
+       "il quartiere",
+       "neighbourhood"
+      ],
+      [
+       "il centro storico",
+       "old town"
+      ],
+      [
+       "il parco",
+       "park"
+      ]
+     ]
+    },
+    {
+     "name": "describing a place",
+     "headwords": 12,
+     "required": [
+      [
+       "nuovo",
+       "new"
+      ],
+      [
+       "vecchio",
+       "old"
+      ],
+      [
+       "brutto",
+       "ugly"
+      ],
+      [
+       "la zona",
+       "area"
+      ],
+      [
+       "antico",
+       "old, ancient"
+      ],
+      [
+       "moderno",
+       "modern"
+      ],
+      [
+       "il traffico",
+       "traffic"
+      ]
+     ]
+    },
+    {
+     "name": "position",
+     "headwords": 11,
+     "required": [
+      [
+       "dentro",
+       "inside"
+      ],
+      [
+       "lì",
+       "there"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-12": {
+   "headwords": 44,
+   "fields": [
+    {
+     "name": "directions",
+     "headwords": 13,
+     "required": [
+      [
+       "girare",
+       "to turn"
+      ],
+      [
+       "adesso",
+       "now"
+      ]
+     ]
+    },
+    {
+     "name": "street words",
+     "headwords": 8,
+     "required": [
+      [
+       "l'incrocio",
+       "crossroads"
+      ],
+      [
+       "il semaforo",
+       "traffic lights"
+      ],
+      [
+       "il turista",
+       "tourist"
+      ]
+     ]
+    },
+    {
+     "name": "signs",
+     "headwords": 11,
+     "required": [
+      [
+       "chiuso",
+       "closed"
+      ],
+      [
+       "aperto",
+       "open"
+      ],
+      [
+       "l'entrata",
+       "entrance"
+      ],
+      [
+       "gratis",
+       "free (of charge)"
+      ],
+      [
+       "vietato",
+       "forbidden"
+      ],
+      [
+       "permesso",
+       "allowed"
+      ],
+      [
+       "parcheggiare",
+       "to park"
+      ],
+      [
+       "fumare",
+       "to smoke"
+      ],
+      [
+       "entrare",
+       "to go in"
+      ]
+     ]
+    },
+    {
+     "name": "ordinal numbers",
+     "new": true,
+     "headwords": 12,
+     "required": [
+      [
+       "primo",
+       "first"
+      ],
+      [
+       "secondo",
+       "second"
+      ],
+      [
+       "terzo",
+       "third"
+      ],
+      [
+       "quarto",
+       "fourth"
+      ],
+      [
+       "quinto",
+       "fifth"
+      ],
+      [
+       "sesto",
+       "sixth"
+      ],
+      [
+       "settimo",
+       "seventh"
+      ],
+      [
+       "ottavo",
+       "eighth"
+      ],
+      [
+       "nono",
+       "ninth"
+      ],
+      [
+       "decimo",
+       "tenth"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-13": {
+   "headwords": 35,
+   "fields": [
+    {
+     "name": "transport",
+     "headwords": 13,
+     "required": [
+      [
+       "la macchina",
+       "car"
+      ],
+      [
+       "la nave",
+       "ship"
+      ],
+      [
+       "la metropolitana",
+       "underground"
+      ],
+      [
+       "il tram",
+       "tram"
+      ],
+      [
+       "l'aereo",
+       "aeroplane"
+      ],
+      [
+       "la bicicletta",
+       "bicycle"
+      ],
+      [
+       "il motorino",
+       "moped"
+      ],
+      [
+       "l'aeroporto",
+       "airport"
+      ],
+      [
+       "il taxi",
+       "taxi"
+      ]
+     ]
+    },
+    {
+     "name": "at the station",
+     "headwords": 13,
+     "required": [
+      [
+       "l'ufficio informazioni",
+       "information office"
+      ],
+      [
+       "la biglietteria",
+       "ticket office"
+      ],
+      [
+       "l'orario",
+       "timetable; opening hours"
+      ],
+      [
+       "intero",
+       "full-price (ticket)"
+      ],
+      [
+       "ridotto",
+       "reduced (ticket)"
+      ],
+      [
+       "l'adulto",
+       "adult"
+      ],
+      [
+       "la carrozza",
+       "coach (of a train)"
+      ]
+     ]
+    },
+    {
+     "name": "travel verbs and the verbs of the unit",
+     "headwords": 9,
+     "required": [
+      [
+       "scendere",
+       "to get off"
+      ],
+      [
+       "se",
+       "if"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-14": {
+   "headwords": 62,
+   "fields": [
+    {
+     "name": "shops",
+     "headwords": 16,
+     "required": [
+      [
+       "fare shopping",
+       "to go shopping"
+      ],
+      [
+       "la macelleria",
+       "butcher's"
+      ],
+      [
+       "il forno",
+       "bakery; oven"
+      ],
+      [
+       "la panetteria",
+       "bakery"
+      ],
+      [
+       "il fruttivendolo",
+       "greengrocer"
+      ],
+      [
+       "gli alimentari",
+       "grocer’s"
+      ],
+      [
+       "il cliente",
+       "customer"
+      ],
+      [
+       "il centro commerciale",
+       "shopping centre"
+      ],
+      [
+       "costare",
+       "to cost"
+      ],
+      [
+       "l'offerta",
+       "offer (in offerta)"
+      ]
+     ]
+    },
+    {
+     "name": "fruit and vegetables",
+     "headwords": 14,
+     "required": [
+      [
+       "la patata",
+       "potato"
+      ],
+      [
+       "il fungo",
+       "mushroom"
+      ],
+      [
+       "la carota",
+       "carrot"
+      ],
+      [
+       "la zucchina",
+       "courgette"
+      ],
+      [
+       "la cipolla",
+       "onion"
+      ],
+      [
+       "l'aglio",
+       "garlic"
+      ],
+      [
+       "l'arancia",
+       "orange"
+      ],
+      [
+       "la banana",
+       "banana"
+      ],
+      [
+       "la pera",
+       "pear"
+      ],
+      [
+       "l'oliva",
+       "olive"
+      ]
+     ]
+    },
+    {
+     "name": "groceries and quantities",
+     "headwords": 17,
+     "required": [
+      [
+       "il salame",
+       "salami"
+      ],
+      [
+       "il grammo",
+       "gram"
+      ],
+      [
+       "mezzo chilo",
+       "half a kilo"
+      ],
+      [
+       "il litro",
+       "litre"
+      ],
+      [
+       "l'olio",
+       "oil"
+      ],
+      [
+       "il sale",
+       "salt"
+      ],
+      [
+       "il pepe",
+       "pepper"
+      ],
+      [
+       "la mozzarella",
+       "mozzarella"
+      ],
+      [
+       "la confezione",
+       "pack"
+      ],
+      [
+       "pesare",
+       "to weigh"
+      ],
+      [
+       "i salumi",
+       "cold meats"
+      ]
+     ]
+    },
+    {
+     "name": "supermarket and cooking",
+     "headwords": 15,
+     "required": [
+      [
+       "il condimento",
+       "seasoning"
+      ],
+      [
+       "la pentola",
+       "pot"
+      ],
+      [
+       "la padella",
+       "frying pan"
+      ],
+      [
+       "il carrello",
+       "trolley"
+      ],
+      [
+       "il sacchetto",
+       "bag (plastic/paper)"
+      ],
+      [
+       "la cassa",
+       "till"
+      ],
+      [
+       "assaggiare",
+       "to taste"
+      ],
+      [
+       "l'ingrediente",
+       "ingredient"
+      ],
+      [
+       "tagliare",
+       "to cut"
+      ],
+      [
+       "la fila",
+       "queue"
+      ],
+      [
+       "la lista della spesa",
+       "shopping list"
+      ],
+      [
+       "cuocere",
+       "to cook (food in a pan or pot)"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-15": {
+   "headwords": 45,
+   "fields": [
+    {
+     "name": "clothes",
+     "headwords": 18,
+     "required": [
+      [
+       "il cappello",
+       "hat"
+      ],
+      [
+       "il vestito",
+       "dress"
+      ],
+      [
+       "la borsa",
+       "bag"
+      ],
+      [
+       "un paio di",
+       "a pair of"
+      ],
+      [
+       "i jeans",
+       "jeans"
+      ],
+      [
+       "l'abbigliamento",
+       "clothing"
+      ]
+     ]
+    },
+    {
+     "name": "colours",
+     "headwords": 12,
+     "required": [
+      [
+       "rosa",
+       "pink"
+      ],
+      [
+       "marrone",
+       "brown"
+      ],
+      [
+       "giallo",
+       "yellow"
+      ],
+      [
+       "viola",
+       "purple"
+      ],
+      [
+       "grigio",
+       "grey"
+      ],
+      [
+       "arancione",
+       "orange"
+      ],
+      [
+       "azzurro",
+       "light blue"
+      ]
+     ]
+    },
+    {
+     "name": "size and fit",
+     "headwords": 15,
+     "required": [
+      [
+       "comodo",
+       "comfortable"
+      ],
+      [
+       "scomodo",
+       "uncomfortable"
+      ],
+      [
+       "corto",
+       "short"
+      ],
+      [
+       "lungo",
+       "long"
+      ],
+      [
+       "cambiare",
+       "to change"
+      ],
+      [
+       "spendere",
+       "to spend (money)"
+      ],
+      [
+       "il numero",
+       "size (shoes)"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-16": {
+   "headwords": 34,
+   "fields": [
+    {
+     "name": "rooms",
+     "headwords": 10,
+     "required": [
+      [
+       "il terrazzo",
+       "terrace"
+      ]
+     ]
+    },
+    {
+     "name": "furniture and appliances",
+     "headwords": 15,
+     "required": [
+      [
+       "il lavandino",
+       "sink"
+      ],
+      [
+       "la doccia",
+       "shower"
+      ],
+      [
+       "lo specchio",
+       "mirror"
+      ],
+      [
+       "la libreria",
+       "bookcase"
+      ]
+     ]
+    },
+    {
+     "name": "the building and renting",
+     "headwords": 9,
+     "required": [
+      [
+       "la villetta",
+       "small detached house"
+      ],
+      [
+       "silenzioso",
+       "quiet"
+      ],
+      [
+       "rumoroso",
+       "noisy"
+      ],
+      [
+       "la chiave",
+       "key"
+      ],
+      [
+       "la periferia",
+       "outskirts"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-17": {
+   "headwords": 28,
+   "fields": [
+    {
+     "name": "hotel and booking",
+     "headwords": 14,
+     "required": [
+      [
+       "l'hotel",
+       "hotel"
+      ],
+      [
+       "l'aria condizionata",
+       "air conditioning"
+      ],
+      [
+       "il wi-fi",
+       "wi-fi"
+      ],
+      [
+       "la colazione inclusa",
+       "breakfast included"
+      ],
+      [
+       "la camera doppia",
+       "double room (twin)"
+      ],
+      [
+       "la camera singola",
+       "single room"
+      ],
+      [
+       "la camera matrimoniale",
+       "double room"
+      ],
+      [
+       "la sistemazione",
+       "accommodation"
+      ],
+      [
+       "il bed and breakfast",
+       "bed and breakfast"
+      ],
+      [
+       "i servizi",
+       "facilities"
+      ],
+      [
+       "la reception",
+       "reception"
+      ],
+      [
+       "il receptionist",
+       "receptionist"
+      ]
+     ]
+    },
+    {
+     "name": "problems",
+     "headwords": 8,
+     "required": [
+      [
+       "pulito",
+       "clean"
+      ],
+      [
+       "sporco",
+       "dirty"
+      ],
+      [
+       "rotto",
+       "broken"
+      ],
+      [
+       "il tecnico",
+       "technician"
+      ],
+      [
+       "la password",
+       "password"
+      ],
+      [
+       "funzionare",
+       "to work (of a thing)"
+      ]
+     ]
+    },
+    {
+     "name": "dates and periods",
+     "headwords": 6,
+     "required": []
+    }
+   ]
+  },
+  "a1-18": {
+   "headwords": 30,
+   "fields": [
+    {
+     "name": "the past and travel",
+     "headwords": 20,
+     "required": [
+      [
+       "ieri mattina",
+       "yesterday morning"
+      ],
+      [
+       "oggi pomeriggio",
+       "this afternoon"
+      ],
+      [
+       "alla fine",
+       "in the end"
+      ]
+     ]
+    },
+    {
+     "name": "weekend and post office",
+     "headwords": 10,
+     "required": [
+      [
+       "il mittente",
+       "sender"
+      ],
+      [
+       "il destinatario",
+       "recipient"
+      ],
+      [
+       "il contenuto",
+       "contents"
+      ],
+      [
+       "il peso",
+       "weight"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-19": {
+   "headwords": 43,
+   "fields": [
+    {
+     "name": "weather",
+     "headwords": 11,
+     "required": [
+      [
+       "il sole",
+       "sun"
+      ],
+      [
+       "nevicare",
+       "to snow"
+      ],
+      [
+       "il vento",
+       "wind"
+      ],
+      [
+       "nuvoloso",
+       "cloudy"
+      ],
+      [
+       "la temperatura",
+       "temperature"
+      ]
+     ]
+    },
+    {
+     "name": "seasons and holidays",
+     "headwords": 18,
+     "required": [
+      [
+       "l'agriturismo",
+       "farm holiday"
+      ],
+      [
+       "la primavera",
+       "spring"
+      ],
+      [
+       "l'autunno",
+       "autumn"
+      ],
+      [
+       "la montagna",
+       "mountains"
+      ],
+      [
+       "la spiaggia",
+       "beach"
+      ],
+      [
+       "la visita guidata",
+       "guided tour"
+      ],
+      [
+       "la natura",
+       "nature"
+      ],
+      [
+       "la campagna",
+       "countryside"
+      ],
+      [
+       "il campeggio",
+       "campsite"
+      ],
+      [
+       "passare",
+       "to spend (time)"
+      ],
+      [
+       "la cartolina",
+       "postcard"
+      ],
+      [
+       "la gita",
+       "day trip"
+      ]
+     ]
+    },
+    {
+     "name": "luggage and describing a thing",
+     "headwords": 14,
+     "required": [
+      [
+       "l'ombrello",
+       "umbrella"
+      ],
+      [
+       "la macchina fotografica",
+       "camera"
+      ],
+      [
+       "le scarpe da trekking",
+       "walking boots"
+      ],
+      [
+       "la crema solare",
+       "sun cream"
+      ],
+      [
+       "la guida",
+       "guidebook"
+      ],
+      [
+       "gli occhiali da sole",
+       "sunglasses"
+      ],
+      [
+       "il costume",
+       "swimsuit"
+      ],
+      [
+       "il bagaglio",
+       "luggage"
+      ],
+      [
+       "l'ufficio oggetti smarriti",
+       "lost property office"
+      ]
+     ]
+    }
+   ]
+  },
+  "a1-20": {
+   "headwords": 48,
+   "fields": [
+    {
+     "name": "body",
+     "headwords": 17,
+     "required": [
+      [
+       "l'occhio",
+       "eye"
+      ],
+      [
+       "il naso",
+       "nose"
+      ],
+      [
+       "il piede",
+       "foot"
+      ],
+      [
+       "il dente",
+       "tooth"
+      ]
+     ]
+    },
+    {
+     "name": "ailments",
+     "headwords": 11,
+     "required": [
+      [
+       "l'influenza",
+       "flu"
+      ],
+      [
+       "respirare",
+       "to breathe"
+      ],
+      [
+       "il dolore",
+       "pain"
+      ]
+     ]
+    },
+    {
+     "name": "remedies and pharmacy",
+     "headwords": 13,
+     "required": [
+      [
+       "consigliare",
+       "to advise, recommend"
+      ],
+      [
+       "il medico",
+       "doctor"
+      ],
+      [
+       "il farmacista",
+       "pharmacist"
+      ],
+      [
+       "riposare",
+       "to rest"
+      ],
+      [
+       "forte",
+       "strong"
+      ],
+      [
+       "l'emergenza",
+       "emergency"
+      ]
+     ]
+    },
+    {
+     "name": "expressions with avere",
+     "new": true,
+     "headwords": 7,
+     "required": [
+      [
+       "avere ragione",
+       "to be right"
+      ],
+      [
+       "avere torto",
+       "to be wrong"
+      ],
+      [
+       "avere fretta",
+       "to be in a hurry"
+      ],
+      [
+       "avere sonno",
+       "to be sleepy"
+      ],
+      [
+       "avere bisogno di",
+       "to need"
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "levelHeadwords": 939
+}

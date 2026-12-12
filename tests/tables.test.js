@@ -46,7 +46,7 @@ const { chromium } = require('playwright');
     I.Store.s.prefs.lang = 'en';
     return { bad, seen };
   });
-  if (res.seen.rows !== 720) errs.push('expected 720 table rows, saw ' + res.seen.rows);
+  if (res.seen.rows !== 936) errs.push('expected 930 table rows, saw ' + res.seen.rows);
   res.bad.slice(0, 15).forEach((m) => errs.push(m));
   if (res.bad.length > 15) errs.push('... and ' + (res.bad.length - 15) + ' more');
 

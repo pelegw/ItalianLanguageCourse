@@ -37,7 +37,7 @@ function client(ua) {
   // ---- the gate: nothing of the course without a session ----
   let r = await anon('GET', '/');
   ok(r.status === 302 && /\/login$/.test(r.loc || ''), 'signed-out / should redirect to /login, got ' + r.status + ' ' + r.loc);
-  for (const p of ['/js/core.js', '/content/a1.js', '/api/me', '/api/progress']) ok((await anon('GET', p)).status === 401, p + ' should be 401 signed out');
+  for (const p of ['/js/core.js', '/content/a1.js', '/content/lang/ru.js', '/api/me', '/api/progress']) ok((await anon('GET', p)).status === 401, p + ' should be 401 signed out');
   for (const p of ['/server/src/index.js', '/.env', '/.git/config', '/compose.yml', '/tests/run.sh', '/api/auth/check']) ok((await anon('GET', p)).status === 404, p + ' should be 404');
   for (const p of ['/login', '/privacy', '/terms', '/public/legal.js', '/css/app.css', '/public/login.js']) ok((await anon('GET', p)).status === 200, p + ' should be open');
   // open static files: revalidated every time (Cloudflare would otherwise cache them for days), security headers kept
@@ -174,7 +174,8 @@ function client(ua) {
   p.setDefaultTimeout(15000);
   const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; require('fs').mkdirSync(OUT, { recursive: true });
   p.on('console', (m) => { // ERR_NETWORK_CHANGED is this machine's network (Docker creating or removing interfaces), not the app.
-    if (m.type() === 'error' && !/40[13]|409|ERR_NETWORK_CHANGED|ERR_FAILED/.test(m.text())) errs.push('console: ' + m.text() + ' @ ' + (m.location().url || '')); });
+    // (a 404 for "non registrata" is the not-recorded line answered on purpose, in the recordings-only check)
+    if (m.type() === 'error' && !/40[13]|409|ERR_NETWORK_CHANGED|ERR_FAILED/.test(m.text()) && !(/404/.test(m.text()) && /non\+registrata/.test(m.location().url || ''))) errs.push('console: ' + m.text() + ' @ ' + (m.location().url || '')); });
   p.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
   await p.goto(BASE + '/');
   ok(/\/login$/.test(p.url()), 'browser is sent to the sign-in page: ' + p.url());
@@ -402,7 +403,7 @@ function client(ua) {
   ok(!/\/login$/.test(g.pg.url()) && await g.pg.isEnabled('#top-signout') && (await localXp(g.pg)) >= 5, 'an unanswered save ends in the toast, progress kept');
   await g.c.close();
   // ---- a browser copy that was never in step with the account must not replace its saved history ----
-  const history = () => gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 500, units: { 'a1-01': { done: 1 } }, prefs: { lang: 'en' } });
+  const history = () => gina2('PUT', '/api/progress/state', { t: Date.now(), xp: 500, units: { 'a1-01': { done: 1 } }, prefs: { lang: 'en' }, ep: { A1: 2 } }); // history on today's A1 (content number 2)
   const intact = async (what) => { const s = (await gina2('GET', '/api/progress')).data.state; ok(s.xp === 500 && s.units['a1-01'] && s.units['a1-01'].done, what + ': the account keeps its history, has ' + JSON.stringify({ xp: s.xp, units: Object.keys(s.units) })); };
   const blankGina = async (route) => { // a fresh browser, signed in, with the first load of saved progress held up or failing
     const c = await b.newContext({ viewport: { width: 1200, height: 900 } }), pg = await c.newPage(); pg.setDefaultTimeout(15000);
@@ -694,6 +695,119 @@ function client(ua) {
       await azNext({});
       ok(lg.status === 200 && body.length === 30000000, 'a 30 MB recording, read slowly, comes through nginx whole: ' + lg.status + ' ' + body.length);
     }
+    // ---- recorded audio (ElevenLabs voices) from the stand-in S3 bucket, in place of Azure's ----
+    {
+      const s3Next = (x) => fetch(MOCK + '/s3/next', { method: 'POST', body: JSON.stringify(x || {}) });
+      const s3Seen = async () => (await fetch(MOCK + '/s3/seen')).json();
+      const bucket = await s3Seen(), R = bucket.recorded; // uno (f), due (m, second voice), tre (f), quattro (m), and one listed but missing
+      const hitsOf = async (id) => (await s3Seen()).seen.filter((x) => x.key.endsWith(id + '.mp3')).length;
+      const azBytes = async (res) => { const n = (await res.arrayBuffer()).byteLength; return n; };
+      ok(bucket.seen.some((x) => x.key === 'elevenlabs/manifest.jsonl') && bucket.seen.every((x) => x.signed), 'the app reads the bucket\'s manifest with SigV4-signed requests: ' + JSON.stringify(bucket.seen));
+      const rc = client(); await rc.dev('rec@example.com'); await rc.join(CODE);
+      r = await rc('GET', '/api/speech/config');
+      ok(r.data.voice === true && r.data.synth === true && r.data.listen === true && /^[0-9a-f]{12}$/.test(r.data.recorded || ''), 'the app is told there are recordings: ' + JSON.stringify(r.data));
+      const made0 = (await azSeen()).tts.length;
+      a = await say(rc, R[0].t, { g: 'f', r: r.data.recorded });
+      ok(a.status === 200 && a.headers.get('content-type') === 'audio/mpeg' && (await azBytes(a)) === bucket.bytes && a.headers.get('cache-control') === 'private, max-age=31536000, immutable', 'a recorded sentence comes from the bucket, cached like any course sentence: ' + a.status + ' ' + a.headers.get('cache-control'));
+      const stored = dcx('exec', '-T', 'app', 'sh', '-c', 'ls "${MEDIA_DIR:-/data/media}/recorded/' + R[0].id.slice(0, 2) + '/"').trim();
+      a = await say(sam, R[0].t, { g: 'f' }); // sam is past today's allowance: a recording costs nothing
+      ok(a.status === 200 && (await azBytes(a)) === bucket.bytes && (await hitsOf(R[0].id)) === 1 && stored === R[0].id + '.mp3', 'then from disk, with one S3 request in all, even for a learner past the daily allowance: ' + (await hitsOf(R[0].id)) + ' ' + stored);
+      a = await say(rc, R[1].t, { g: 'm', alt: '1' });
+      ok(a.status === 200 && (await azBytes(a)) === bucket.bytes, 'a recording in the second man\'s voice');
+      a = await sayTutor(rc, R[2].t, 'f');
+      ok(a.status === 200 && (await azBytes(a)) === bucket.bytes && a.headers.get('cache-control') === 'private, no-store', 'tutor text identical to a recorded sentence plays that recording: ' + a.status);
+      ok((await azSeen()).tts.length === made0 && charsOf('rec@example.com') === 0, 'recorded audio makes nothing at Azure and counts nothing against the allowance: ' + charsOf('rec@example.com'));
+      a = await say(rc, R[1].t, { g: 'm' });
+      ok(a.status === 200 && (await azBytes(a)) !== bucket.bytes && (await azSeen()).tts.length === made0 + 1 && charsOf('rec@example.com') === R[1].t.length, 'the same words in a voice with no recording go to Azure, as usual: ' + charsOf('rec@example.com'));
+      a = await say(rc, R[4].t, { g: 'f' });
+      ok(a.status === 200 && (await azBytes(a)) !== bucket.bytes && a.headers.get('cache-control') === 'private, no-cache' && (await azSeen()).tts.length === made0 + 2, 'a recording missing from the bucket falls back to Azure, not kept by the browser: ' + a.status + ' ' + a.headers.get('cache-control'));
+      await s3Next({ fail: 500 });
+      a = await say(rc, R[3].t, { g: 'm' });
+      await s3Next({});
+      ok(a.status === 200 && (await azBytes(a)) !== bucket.bytes && a.headers.get('cache-control') === 'private, no-cache' && (await azSeen()).tts.length === made0 + 3, 'S3 failing falls back to Azure for the learner: ' + a.status);
+      const logs = dcx('logs', 'app');
+      ok(/recorded audio: S3 answered HTTP 500.*using Azure meanwhile/.test(logs) && /recorded audio: a recording listed in the manifest was refused or is missing \(HTTP 404\)/.test(logs) && /recorded audio: 5 recordings listed in s3:\/\/mock-audio\/elevenlabs\//.test(logs), 'and each is logged on one line');
+    }
+    // ---- ElevenLabs on the server (src/eleven.js), against the stand-in: the app restarted with a key, then without ----
+    {
+      const cp = require('child_process'), root = require('path').join(__dirname, '..');
+      const appWith = (extra) => cp.execFileSync('docker', ['compose', '--env-file', '/dev/null', '-f', 'compose.yml', '-f', 'tests/compose.mock.yml', 'up', '-d', '--wait', 'app'],
+        { cwd: root, env: Object.assign({}, process.env, extra), stdio: 'ignore' });
+      const psql = (text) => dcx('exec', '-T', 'db', 'psql', '-tA', '-F', ' ', '-U', 'italiano', '-d', 'italiano', '-c', text).trim();
+      const elNext = (x) => fetch(MOCK + '/eleven/next', { method: 'POST', body: JSON.stringify(x || {}) });
+      const elCalls = async () => (await (await fetch(MOCK + '/eleven/seen')).json()).calls;
+      const bucket = await (await fetch(MOCK + '/s3/seen')).json(), R = bucket.recorded;
+      const ELEVEN_BYTES = (await (await fetch(MOCK + '/eleven/seen')).json()).bytes;
+      const boss = client(); await boss.dev('boss@example.com');
+      const ready = async () => { for (let i = 0; i < 40; i++) { const x = await boss('GET', '/api/speech/config').catch(() => null); if (x && x.status === 200 && x.data.recorded) return x.data; await sleep(250); } return null; };
+      const timed = async (fn) => { const t0 = Date.now(), res = await fn(); return Object.assign(res, { ms: Date.now() - t0 }); };
+      const got = async (res) => ({ status: res.status, cache: res.headers.get('cache-control'), bytes: (await res.arrayBuffer()).byteLength, ms: res.ms });
+      await elNext({});
+      appWith({ MOCK_ELEVEN_KEY: 'mock-eleven-key' });
+      let cfg = await ready();
+      ok(cfg && cfg.eleven && cfg.eleven.on === true && cfg.eleven.ceiling === 20000 && cfg.eleven.credits === 0 && cfg.voice === true, 'an admin is told the month\'s ElevenLabs credits and the ceiling: ' + JSON.stringify(cfg));
+      ok(/elevenlabs: live making on, 0 of 20000 credits used this month/.test(dcx('logs', 'app')), 'and the start-up log says the same');
+      const e1 = client(); await e1.dev('eleven1@example.com'); await e1.join(CODE);
+      ok(!('eleven' in (await e1('GET', '/api/speech/config')).data), 'a learner is not told the credits');
+      const azBefore = (await azSeen()).tts.length, NEW = 'Una frase nuova, fatta da ElevenLabs al primo ascolto.';
+      let g1 = await got(await say(e1, NEW, { g: 'f' }));
+      let calls = await elCalls();
+      ok(g1.status === 200 && g1.bytes === ELEVEN_BYTES && g1.cache === 'private, max-age=31536000, immutable' && calls.length === 1 && calls[0].status === 200 && (await azSeen()).tts.length === azBefore,
+        'an unrecorded course sentence is made by ElevenLabs, not Azure, and kept by the browser: ' + JSON.stringify(g1) + ' ' + JSON.stringify(calls));
+      ok(charsOf('eleven1@example.com') === NEW.length, 'its characters count against the learner\'s daily allowance: ' + charsOf('eleven1@example.com'));
+      const e2 = client(); await e2.dev('eleven2@example.com'); await e2.join(CODE);
+      const again = await Promise.all([say(e2, NEW, { g: 'f' }), say(e1, NEW, { g: 'f' })].map(async (x) => got(await x)));
+      const kept = dcx('exec', '-T', 'app', 'sh', '-c', 'ls -R "${MEDIA_DIR:-/data/media}/live/"');
+      ok(again.every((x) => x.status === 200 && x.bytes === ELEVEN_BYTES) && (await elCalls()).length === 1 && charsOf('eleven2@example.com') === 0 && /manifest\.jsonl/.test(kept) && /[0-9a-f]{64}\.mp3/.test(kept),
+        'then served from the server\'s disk (live/), at no further cost: ' + JSON.stringify(again) + ' ' + kept.replace(/\s+/g, ' '));
+      ok(psql('SELECT calls, chars, credits FROM eleven_usage WHERE day = CURRENT_DATE') === `1 ${NEW.length} ${NEW.length}`, 'the month\'s total is recorded from the character-cost header: ' + psql('SELECT calls, chars, credits FROM eleven_usage'));
+      g1 = await got(await say(e1, 'Ciao ragazzi', { g: 'm', alt: '1' }));
+      calls = await elCalls();
+      ok(g1.status === 200 && g1.bytes === ELEVEN_BYTES && calls.length === 2 && calls[1].body.text === 'Ciao ragazzi.' && calls[1].body.previous_text === 'In italiano si dice così:' && calls[1].voice === 'YWXroL1TL4NDznxN5Cy4',
+        'two words go with the hint and a full stop, in the second man\'s voice: ' + JSON.stringify(calls[1]));
+      g1 = await got(await say(e1, R[0].t, { g: 'f' }));
+      ok(g1.status === 200 && g1.bytes === bucket.bytes && (await elCalls()).length === 2, 'a recording in the bucket still wins: ' + JSON.stringify(g1));
+      // the say route (text the tutor wrote) never reaches ElevenLabs
+      const azMid = (await azSeen()).tts.length;
+      const t1 = await got(await sayTutor(e2, 'Una risposta del tutor, che non va mai a ElevenLabs.'));
+      const t2 = await got(await sayTutor(e2, NEW, 'f'));
+      ok(t1.status === 200 && t1.bytes !== ELEVEN_BYTES && t1.cache === 'private, no-store' && (await azSeen()).tts.length === azMid + 1 && (await elCalls()).length === 2,
+        'tutor text is made by Azure, never sent to ElevenLabs: ' + JSON.stringify(t1));
+      ok(t2.status === 200 && t2.bytes === ELEVEN_BYTES && (await elCalls()).length === 2 && (await azSeen()).tts.length === azMid + 1, 'tutor text identical to a course sentence made earlier plays that file: ' + JSON.stringify(t2));
+      // slow: the learner gets Azure after 8 seconds, not kept by the browser; the call finishes and is kept for next time
+      const e3 = client(); await e3.dev('eleven3@example.com'); await e3.join(CODE);
+      await elNext({ delayMs: 9500 });
+      const SLOW = 'Questa frase arriva troppo tardi da ElevenLabs.';
+      g1 = await got(await timed(() => say(e3, SLOW, { g: 'f' })));
+      await elNext({});
+      ok(g1.status === 200 && g1.bytes !== ELEVEN_BYTES && g1.cache === 'private, no-cache' && g1.ms >= 7500 && g1.ms < 9400 && charsOf('eleven3@example.com') === SLOW.length,
+        'a slow answer: Azure after about 8 seconds, sent no-cache, charged once: ' + JSON.stringify(g1) + ' ' + charsOf('eleven3@example.com'));
+      await sleep(2500);
+      g1 = await got(await say(e3, SLOW, { g: 'f' }));
+      ok(g1.status === 200 && g1.bytes === ELEVEN_BYTES && (await elCalls()).length === 3, 'and the slow call\'s sentence is served next time: ' + JSON.stringify(g1));
+      // the month's ceiling reached: Azure, no call
+      psql("UPDATE eleven_usage SET credits = credits + 20000 WHERE day = CURRENT_DATE");
+      g1 = await got(await say(e3, 'Oltre il tetto mensile di crediti.', { g: 'm' }));
+      ok(g1.status === 200 && g1.bytes !== ELEVEN_BYTES && g1.cache === 'private, no-cache' && (await elCalls()).length === 3, 'past the monthly ceiling: Azure, no-cache, no call: ' + JSON.stringify(g1));
+      cfg = (await boss('GET', '/api/speech/config')).data;
+      ok(cfg.eleven && cfg.eleven.credits >= 20000, 'the admin sees the credits past the ceiling: ' + JSON.stringify(cfg.eleven));
+      psql("UPDATE eleven_usage SET credits = credits - 20000 WHERE day = CURRENT_DATE");
+      // quota_exceeded: Azure, and no further call (for an hour)
+      const e4 = client(); await e4.dev('eleven4@example.com'); await e4.join(CODE);
+      await elNext({ status: 401, detail: 'quota_exceeded' });
+      g1 = await got(await say(e4, 'Il conto di ElevenLabs è finito.', { g: 'f' }));
+      await elNext({});
+      const g2 = await got(await say(e4, 'Dopo la fine del conto, solo Azure.', { g: 'f' }));
+      cfg = (await boss('GET', '/api/speech/config')).data;
+      ok(g1.status === 200 && g1.bytes !== ELEVEN_BYTES && g1.cache === 'private, no-cache' && g2.status === 200 && g2.bytes !== ELEVEN_BYTES && (await elCalls()).length === 4 && cfg.eleven.paused_s > 3500,
+        'quota_exceeded: Azure, and no further call for an hour: ' + JSON.stringify([g1, g2, cfg.eleven]));
+      const log = dcx('logs', 'app');
+      ok(/elevenlabs: HTTP 401 quota_exceeded/.test(log) && /elevenlabs: no sentence within 8 s/.test(log) && /elevenlabs: \d+ of 20000 credits used this month/.test(log), 'each kind of trouble is logged: ' + log.split('\n').filter((l) => /elevenlabs/.test(l)).join(' | '));
+      ok(!/mock-eleven-key|frase nuova|ElevenLabs al primo|troppo tardi|conto di ElevenLabs|risposta del tutor/.test(log), 'and neither the key nor any sentence is in the log');
+      appWith({});
+      cfg = await ready();
+      ok(cfg && cfg.eleven === null, 'without the key the server never calls ElevenLabs: ' + JSON.stringify(cfg));
+    }
   }
 
   await azNext({ bad: ['tutti'] });
@@ -740,6 +854,28 @@ function client(ua) {
   await p.waitForFunction(() => /out of 100/.test((document.querySelector('.heard') || {}).textContent || ''));
   ok(!(await p.$('.speak-target .miss')) && !!(await p.$('.speak-target .hit')), 'every word is marked as said well');
   await p.screenshot({ path: OUT + 'speak-scored.png' });
+
+  // in the browser, with recordings only (synth false): a dialogue line without a recording is read by the device,
+  // and the next line goes back to the course server; audio addresses carry the recordings' tag
+  {
+    const R = (await (await fetch(MOCK + '/s3/seen')).json()).recorded, asked = [];
+    const onReq = (rq) => { if (/\/api\/speech\/tts\?/.test(rq.url())) asked.push(new URL(rq.url()).searchParams.get('r')); };
+    const notRecorded = /\/api\/speech\/tts\?.*non\+registrata/;
+    p.on('request', onReq);
+    await p.route(notRecorded, (rt) => rt.fulfill({ status: 404, contentType: 'application/json', body: '{"error":"not_configured"}' }));
+    const got = await p.evaluate(async (R) => {
+      const S = ITALIANO.Speech, keep = S.remote, said = [], lines = [], real = speechSynthesis.speak;
+      S.remote = Object.assign({}, keep, { synth: false });
+      speechSynthesis.speak = (u) => { said.push(u.text); setTimeout(() => u.onend && u.onend(), 10); };
+      try {
+        const done = await S.say([{ text: R[0].t, g: 'f' }, { text: 'Una frase non registrata.', g: 'f' }, { text: R[1].t, g: 'm', alt: true }], { onLine: (i) => lines.push(i) });
+        return { done, said, lines, tag: keep.recorded };
+      } finally { S.remote = keep; speechSynthesis.speak = real; }
+    }, R);
+    await p.unroute(notRecorded); p.off('request', onReq);
+    ok(got.done === true && got.said.join('|') === 'Una frase non registrata.' && got.lines.join() === '0,1,2' && asked.length === 3 && asked.every((x) => x === got.tag) && /^[0-9a-f]{12}$/.test(got.tag || ''),
+      'with recordings only, the unrecorded line alone is read by the device: ' + JSON.stringify(got) + ' ' + JSON.stringify(asked));
+  }
 
   // ---- the tutor, against the stand-in Claude API ----
   const clNext = (x) => fetch(MOCK + '/anthropic/next', { method: 'POST', body: JSON.stringify(x || {}) });
@@ -953,7 +1089,7 @@ function client(ua) {
   ok(!/check yourself against the model answer/.test(await p.textContent('.task')), 'the writing task does not say the tutor is missing');
   await p.fill('#write-answer', 'Ieri sono andato al mare con la mia amica.'); await p.click('.task button:has-text("Get feedback from the tutor")');
   await p.waitForSelector('.fb-score');
-  ok((await p.textContent('.fb-score')).includes('14') && (await p.$$('ul.fixes li')).length === 1, 'feedback: the mark and one fix are shown');
+  ok(/^\s*8\s*\/ 12/.test(await p.textContent('.fb-score')) && (await p.$$('ul.fixes li')).length === 1, 'feedback: the mark (14 of 20, 8 of 12 at A1) and one fix are shown');
   // explain: "Why?" after a wrong answer to a comprehension question, with the passage and level in the prompt
   await p.evaluate(() => { const host = document.createElement('div'); host.id = 'why-test'; document.querySelector('main').append(host);
     ITALIANO.run(host, [ITALIANO.Q.comp({ q: 'Dove va Marta il sabato?', options: ['Al mercato', 'A scuola', 'Al cinema'], a: 0 }, { kind: 'text', title: 'Il sabato', text: 'Il sabato Marta va al mercato.' }, { level: 'A2' })], {}); });
@@ -1517,6 +1653,64 @@ function client(ua) {
   ok((await google(client(), { email: 'gina@example.com' })) === '/', 'after a flood a real sign-in still works');
   top = (await access('?all=1&limit=1')).events[0];
   ok(top.kind === 'in' && top.email === 'gina@example.com', 'and is recorded: ' + JSON.stringify(top));
+  // ---- content numbers (epoch, tools/SCHEMA.md) through sync: today's A1 served with `epoch: 2` ----
+  {
+    const eve = client(); await eve.dev('eve@example.com'); await eve.join(CODE);
+    const oldA1 = (t, extra) => Object.assign({ v: 1, t, xp: 40, streak: { last: '', n: 0, best: 2 }, days: {}, prefs: { rate: 0.9, voice: 'claude', autoSpeak: true },
+      units: { 'a1-01': { w: 1, q: 90, done: 1 }, 'a2-01': { w: 1 } }, deal: { 'a1-01': { k: 1 }, 'a2-01': { k: 2 } }, tests: { A1: { v: 2, t: 1, pass: true }, A2: { v: 2, t: 2 } }, basics: { n1: { b: 90 } } }, extra);
+    ok((await eve('PUT', '/api/progress/state', oldA1(Date.now() - 60000))).status === 200 && (await eve('PUT', '/api/progress/srs', { t: Date.now() - 60000, c: { 'a1-01:0': [1, 1, 2.5, 1], 'a2-01:0': [1, 1, 2.5, 1] } })).status === 200, 'epoch: save an old-level account');
+    const bumped = async (who) => {
+      const c = await b.newContext({ viewport: { width: 1200, height: 900 } });
+      await c.addCookies([{ name: 'sid', value: who.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
+      const pg = await c.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', (e) => errs.push('epoch PAGEERR ' + e.message));
+      await pg.route('**/content/a1.js', async (rt) => { const r = await rt.fetch(), text = await r.text(); rt.fulfill({ response: r, body: text.replace('level: "A1",', 'level: "A1", epoch: 2,') }); });
+      await pg.goto(BASE + '/'); await pg.waitForSelector('.dot.synced');
+      return { c, pg };
+    };
+    const server = async () => (await eve('GET', '/api/progress')).data;
+    const e1 = await bumped(eve); await e1.pg.waitForTimeout(3500);
+    let d = await server();
+    ok(d.state.ep && d.state.ep.A1 === 2 && JSON.stringify(Object.keys(d.state.units)) === '["a2-01"]' && JSON.stringify(Object.keys(d.state.deal)) === '["a2-01"]' && !d.state.tests.A1 && d.state.tests.A2 && d.state.xp === 40 && d.state.basics.n1.b === 90,
+      'epoch: the account\'s progress loses its old A1 (XP, Le basi, A2 kept): ' + JSON.stringify({ ep: d.state.ep, units: d.state.units, tests: d.state.tests, xp: d.state.xp }));
+    ok(d.srs.ep && d.srs.ep.A1 === 2 && JSON.stringify(Object.keys(d.srs.c)) === '["a2-01:0"]', 'epoch: and its old A1 flashcards: ' + JSON.stringify(d.srs));
+    await e1.pg.evaluate(() => ITALIANO.Store.mark('a1-02', { w: 1 })); await e1.pg.waitForTimeout(3500);
+    // an old device (old code, no number) saves a newer copy with its old A1 progress: the server takes it (newest wins)...
+    ok((await eve('PUT', '/api/progress/state', oldA1(Date.now() + 5000, { xp: 999, units: { 'a1-05': { w: 1, done: 1 }, 'a2-03': { w: 1 } } }))).status === 200, 'epoch: an old device saves a newer copy');
+    // ...and the page, at its next look, keeps its new A1 and takes the rest, then sends the merged copy up
+    await e1.pg.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await e1.pg.waitForTimeout(3800);
+    const local = await e1.pg.evaluate(() => ({ u: Object.keys(ITALIANO.Store.s.units).sort(), xp: ITALIANO.Store.s.xp, ep: ITALIANO.Store.s.ep }));
+    d = await server();
+    ok(JSON.stringify(local.u) === '["a1-02","a2-03"]' && local.xp === 999 && local.ep.A1 === 2, 'epoch: the page keeps its new A1 and takes the rest of the newer copy: ' + JSON.stringify(local));
+    ok(d.state.ep && d.state.ep.A1 === 2 && JSON.stringify(Object.keys(d.state.units).sort()) === '["a1-02","a2-03"]' && d.state.xp === 999, 'epoch: and the account holds the merged copy: ' + JSON.stringify({ ep: d.state.ep, units: d.state.units, xp: d.state.xp }));
+    // an older save is still refused (newest wins is kept), and a second browser gets the new level's progress intact
+    const r409 = await eve('PUT', '/api/progress/state', oldA1(1000));
+    ok(r409.status === 409 && r409.data.current.ep.A1 === 2, 'epoch: an older save is still refused: ' + r409.status);
+    await e1.c.close();
+    const e2 = await bumped(eve); await e2.pg.waitForTimeout(500);
+    ok(JSON.stringify(await e2.pg.evaluate(() => Object.keys(ITALIANO.Store.s.units).sort())) === '["a1-02","a2-03"]', 'epoch: a second browser gets the same progress');
+    await e2.c.close();
+  }
+
+  // ---- the admins' preview of the rebuilt A1 ended when it became content/a1.js: no switch, and what a browser kept of
+  // it (the flag, its own progress) is dropped at the next load; the real progress is untouched ----
+  {
+    ok((await boss('GET', '/content/next/a1.js')).status === 404, 'no preview: content/next/a1.js is gone');
+    const admin = client(); await admin.dev('boss@example.com');
+    const c = await b.newContext({ viewport: { width: 1200, height: 900 } });
+    await c.addCookies([{ name: 'sid', value: admin.cookie().match(/sid=([^;]+)/)[1], url: BASE }]);
+    const pg = await c.newPage(); pg.setDefaultTimeout(15000); pg.on('pageerror', (e) => errs.push('no preview PAGEERR ' + e.message));
+    let nexts = 0; pg.on('request', (r) => { if (/\/content\/next\//.test(r.url())) nexts++; });
+    await pg.goto(BASE + '/#options'); await pg.waitForSelector('.dot.synced');
+    await pg.evaluate(() => ITALIANO.Store.mark('a1-15', { w: 1 })); await pg.waitForTimeout(3500);
+    await pg.evaluate(() => { localStorage.setItem('italiano.preview.v1', 'a1'); localStorage.setItem('italiano.preview.state.v1', JSON.stringify({ v: 1, t: 1, units: { 'a1-03': { w: 1 } } })); localStorage.setItem('italiano.preview.srs.v1', '{}'); });
+    await pg.reload(); await pg.waitForSelector('.dot.synced');
+    const s = await pg.evaluate(() => ({ n: ITALIANO.levels.A1.units.length, next: !!ITALIANO.levels.A1.next, ep: ITALIANO.levels.A1.epoch, sw: !!document.getElementById('opt-preview'), bar: !!document.getElementById('preview-bar'),
+      left: Object.keys(localStorage).filter((k) => /^italiano\.preview/.test(k)), units: Object.keys(ITALIANO.Store.s.units) }));
+    ok(s.n === 20 && !s.next && s.ep === 2 && !s.sw && !s.bar && !s.left.length && !nexts, 'no preview: the admin sees the 20-unit A1 (content number 2), no switch or banner, the preview\'s keys dropped, nothing asked of content/next/: ' + JSON.stringify(s) + ' ' + nexts);
+    ok(s.units.includes('a1-15') && !s.units.includes('a1-03'), 'no preview: the real progress stays, the preview\'s does not come in: ' + JSON.stringify(s.units));
+    await c.close();
+  }
+
   // ---- the real thing, last of all (it replaces the nginx container, and with it the log read above): nginx restarted
   // with another VERSION_SALT; an open page notices and takes it on its next move ----
   {

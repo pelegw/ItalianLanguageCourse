@@ -330,6 +330,8 @@ async function start() {
   events.prune(); setInterval(() => events.prune(), 10 * 60000).unref();
   setInterval(() => q("DELETE FROM sessions WHERE expires_at < now(); DELETE FROM signups WHERE expires_at < now()").catch(() => {}), 6 * 3600 * 1000).unref();
   server.listen(PORT, () => console.log(`italiano server on :${PORT} for ${PUBLIC_URL} (google ${GOOGLE ? "on" : "off"}, registration ${INVITE_HASH ? "by invite code" : "closed"}, dev login ${DEV_LOGIN ? "ON" : "off"}, tutor ${tutor.on ? "on (" + tutor.models.join(", ") + ")" : "off"}, ${ADMINS.size} admin address(es))`));
+  // the month's ElevenLabs credits and the ceiling (admins also see them in GET /api/speech/config)
+  console.log(await speech.live.summary());
 }
 for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => { server.close(() => pool.end().finally(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref(); });
 start().catch((e) => { console.error("could not start:", e); process.exit(1); });

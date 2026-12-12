@@ -1,56 +1,38 @@
 // Generates a language-pack skeleton with every English string of the app and the course.
 // usage: node tools/make-pack.js <code> "<Native name>" "<English name>" [rtl]   e.g.  node tools/make-pack.js ru "Русский" "Russian"
 //        node tools/make-pack.js he "עברית" "Hebrew" rtl
-// Output: content/lang/<code>.js. Translate the values, then add  <script src="content/lang/<code>.js"></script>
-// after the content scripts in index.html. Anything left as "" falls back to English.
+//        node tools/make-pack.js ru --level a1     only that level's units and entry; every other level's are kept as they are
+// Output: content/lang/<code>.js and beside it <code>.sums.json (tools/pack-sums.js). Translate the values, then add
+// <script src="content/lang/<code>.js"></script> after the content scripts in index.html. Anything left as "" falls back to English.
+// What a pack holds for each unit and level is tools/pack-lib.js (shape, levelShape).
 const fs = require("fs"), path = require("path");
-const [code, name, english, rtl] = process.argv.slice(2);
-if (!code || (!name && !fs.existsSync(path.join(__dirname, "..", "content", "lang", code + ".js")))) { console.error("usage: node tools/make-pack.js <code> <Native name> <English name> [rtl]"); process.exit(1); }
-const root = path.join(__dirname, "..");
-const levels = {};
-global.ITALIANO = { register: (m) => { levels[m.level] = m; } };
-for (const f of ["a1", "a2", "b1", "b2"]) new Function(fs.readFileSync(path.join(root, "content", f + ".js"), "utf8"))();
+const P = require("./pack-lib.js");
+const args = process.argv.slice(2), lvAt = args.indexOf("--level");
+const only = lvAt >= 0 ? String(args[lvAt + 1] || "").toUpperCase() : null;
+if (lvAt >= 0) args.splice(lvAt, 2);
+const [code, name, english, rtl] = args;
+const root = P.ROOT, out = path.join(root, "content", "lang", code + ".js"), sumsOut = P.sumsFile(out);
+if (!code || (!name && !fs.existsSync(out))) { console.error("usage: node tools/make-pack.js <code> <Native name> <English name> [rtl] [--level a1]"); process.exit(1); }
+const levels = P.loadCourse(root);
+if (only && !levels[only]) { console.error("no level " + only); process.exit(1); }
 
-const ui = {};
-for (const f of fs.readdirSync(path.join(root, "js"))) {
-  const src = fs.readFileSync(path.join(root, "js", f), "utf8");
-  for (const m of src.matchAll(/\bt\("((?:[^"\\]|\\.)*)"/g)) ui[JSON.parse('"' + m[1] + '"')] = "";
-  for (const region of src.matchAll(/\/\* i18n:start \*\/([\s\S]*?)\/\* i18n:end \*\//g))
-    for (const m of region[1].matchAll(/"((?:[^"\\]|\\.)*)"/g)) { const s = JSON.parse('"' + m[1] + '"'); if (/[a-z]{3}/.test(s) && /^[A-Z]/.test(s)) ui[s] = ""; }
-}
-const blank = (x) => (Array.isArray(x) ? x.map(blank) : "");
-const en = (s) => "EN: " + s; // shown to the translator as a comment-like hint; replaced by the translation
-// Which cells of a table row are English (e) or mixed (m): the same rule as ITALIANO.cellKinds in js/core.js.
-const kinds = (g, ri) => { const n = g.table[ri].length, k = Array.isArray(g.tcols) ? g.tcols[ri] : g.tcols; return g.thead && ri === 0 && !(Array.isArray(g.tcols) && k && k.length === n) ? "e".repeat(n) : (typeof k === "string" && k.length === n ? k : "-".repeat(n)); };
-const qs = (list) => (list || []).map((q) => ({ q: en(q.q), options: q.options.map(en) }));
-const units = {}, lv = {};
+const ui = P.uiStrings(root);
+const en = (s) => "EN: " + s.en; // shown to the translator as a comment-like hint; replaced by the translation
+const shapes = {}, lvShapes = {}, units = {}, lv = {};
 for (const L in levels) {
-  lv[L] = { blurb: en(levels[L].blurb) };
-  for (const u of levels[L].units) {
-    units[u.id] = {
-      subtitle: en(u.subtitle), goals: u.goals.map(en),
-      vocab: u.vocab.map((v) => [en(v[1]), en(v[3])]),
-      grammar: u.grammar.map((g) => ({ h: en(g.h), body: en(g.body), table: g.table ? g.table.map((r, ri) => { const k = kinds(g, ri); return r.map((c, j) => (k[j] === "e" || k[j] === "m" ? en(c) : c)); }) : undefined, examples: g.examples.map((e) => en(e[1])) })),
-      phrases: u.phrases.map((p) => en(p[1])),
-      dialogue: { setting: en(u.dialogue.setting), lines: u.dialogue.lines.map((l) => en(l[2])), questions: qs(u.dialogue.questions) },
-      drills: u.drills.map((d) => en(d.en)),
-      roleplay: { scenario: en(u.roleplay.scenario) }, culture: en(u.culture),
-      reading: u.reading ? Object.assign(u.reading.en ? { en: en(u.reading.en) } : {}, L[0] === "A" ? { questions: qs(u.reading.questions) } : {}) : undefined,
-      writing: u.writing ? { prompt: en(u.writing.prompt) } : undefined,
-      speaking: u.speaking ? { prompt: en(u.speaking.prompt), points: u.speaking.points.map(en) } : undefined,
-    };
-  }
+  lvShapes[L] = P.levelShape(levels[L]); lv[L] = P.render(lvShapes[L], en);
+  for (const u of levels[L].units) { shapes[u.id] = P.shape(u, L); units[u.id] = P.render(shapes[u.id], en); }
 }
-const out = path.join(root, "content", "lang", code + ".js");
 // An existing pack is updated, not replaced: every translation already made is kept and only strings that are
 // new come back as "EN: ..." or "". Content lists only grow at the end (tools/SCHEMA.md), so a list that grew keeps the
 // translations of its first entries and offers the new ones; a list that shrank has moved, and all its translations
-// are dropped with a warning. Every change of length is printed. If you reword English in the course, delete the old
-// translation of that string in the pack so it is offered again.
-let old = null;
-if (fs.existsSync(out)) { global.ITALIANO.addLanguage = (p) => { old = p; }; new Function("ITALIANO", fs.readFileSync(out, "utf8"))(global.ITALIANO); }
-const done = (v) => typeof v === "string" && v !== "" && !/^EN: /.test(v);
-const changes = [];
+// are dropped with a warning. Every change of length is printed. An entry whose Italian or English changed since its
+// translation was made (its stamp in <code>.sums.json, tools/pack-sums.js) comes back as "EN: ..." too, and is printed.
+let old = null, oldSums = { units: {}, levels: {} };
+if (fs.existsSync(out)) old = P.loadPack(out);
+if (fs.existsSync(sumsOut)) oldSums = Object.assign(oldSums, JSON.parse(fs.readFileSync(sumsOut, "utf8")));
+const done = P.done;
+const changes = [], stale = [];
 const keep = (fresh, was, at) => {
   if (typeof fresh === "string") return done(was) ? was : fresh;
   if (Array.isArray(fresh)) {
@@ -62,17 +44,51 @@ const keep = (fresh, was, at) => {
   if (fresh && typeof fresh === "object") { const o = {}; for (const k in fresh) o[k] = keep(fresh[k], was && typeof was === "object" ? was[k] : undefined, at + "." + k); return o; }
   return fresh;
 };
+// put the entry at path p (from P.lists) back to its fresh "EN: ..." values, its own slots only (a list of its own keeps its entries)
+const reset = (pack, shp, p) => {
+  const fresh = P.render(P.at(shp, p), en), parts = p.split("."), last = parts.pop(), parent = parts.length ? P.at(pack, parts.join(".")) : pack;
+  const cur = parent[last];
+  if (cur && typeof cur === "object" && !Array.isArray(cur)) { for (const k in fresh) if (!Array.isArray(fresh[k])) cur[k] = fresh[k]; }
+  else parent[last] = fresh;
+};
+// the entries whose source changed since they were stamped, and that hold a translation: back to "EN: ..."
+const unstale = (pack, shp, was, at) => {
+  const l = P.lists(shp);
+  for (const p in l) {
+    const s = (was || {})[p] || "";
+    l[p].forEach((e, i) => {
+      const old = s.slice(i * 3, i * 3 + 3), q = Array.isArray(P.at(shp, p)) ? p + "." + i : p;
+      if (old.length === 3 && old !== P.h3(e) && P.values(P.at(pack, q)).some(done)) { reset(pack, shp, q); stale.push(at + "." + q); }
+    });
+  }
+};
 let kept = 0;
 if (old) {
   for (const k in ui) if (done((old.ui || {})[k])) { ui[k] = old.ui[k]; kept++; }
-  for (const L in lv) lv[L] = keep(lv[L], (old.levels || {})[L], "levels." + L);
-  for (const id in units) { const t = units[id].grammar.map((g) => g.table); units[id] = keep(units[id], (old.units || {})[id], id); units[id].grammar.forEach((g, i) => { const was = (((old.units || {})[id] || {}).grammar || [])[i]; if (t[i] && was && was.table && JSON.stringify(was.table.map((r) => r.length)) === JSON.stringify(t[i].map((r) => r.length))) g.table = was.table; }); }
+  for (const L in lv) {
+    if (only && L !== only) { if ((old.levels || {})[L]) lv[L] = old.levels[L]; continue; }
+    lv[L] = keep(lv[L], (old.levels || {})[L], "levels." + L); unstale(lv[L], lvShapes[L], oldSums.levels[L], "levels." + L);
+  }
+  for (const id in units) {
+    if (only && id.slice(0, 2).toUpperCase() !== only) { if ((old.units || {})[id]) units[id] = old.units[id]; continue; }
+    const t = units[id].grammar.map((g) => g.table);
+    units[id] = keep(units[id], (old.units || {})[id], id);
+    units[id].grammar.forEach((g, i) => { const was = (((old.units || {})[id] || {}).grammar || [])[i]; if (t[i] && was && was.table && JSON.stringify(was.table.map((r) => r.length)) === JSON.stringify(t[i].map((r) => r.length))) g.table = was.table; });
+    unstale(units[id], shapes[id], oldSums.units[id], id);
+  }
 }
 for (const [at, a, b] of changes) {
   if (b > a) console.log("grew   " + at + ": " + a + " -> " + b + " (the first " + a + " kept, " + (b - a) + " new)");
   else console.warn("\n!!! SHRANK " + at + ": " + a + " -> " + b + ". Content lists must only grow at the end; every translation in this list was dropped.\n");
 }
+for (const at of stale) console.warn("changed " + at + ": its Italian or English is not what it was translated from; offered again as EN:");
 const pack = { code: code, name: name || (old && old.name), english: english || (old && old.english) || name, dir: rtl === "rtl" || (old && old.dir === "rtl" && rtl !== "ltr") ? "rtl" : "ltr", ui, levels: lv, units };
 fs.mkdirSync(path.dirname(out), { recursive: true });
-fs.writeFileSync(out, "/* Language pack: " + pack.name + ". Replace every \"EN: ...\" value with its translation (drop the EN: prefix).\n   In `ui`, fill in the empty strings. Grammar `table` rows: translate only the cells that are English.\n   Never translate Italian. Values still starting with \"EN: \" or left empty fall back to English. */\nITALIANO.addLanguage(" + JSON.stringify(pack, null, 1) + ");\n");
-console.log("wrote", out, Object.keys(ui).length, "interface strings,", Object.keys(units).length, "units" + (old ? ", kept " + kept + " interface translations and the unit translations already made" : ""));
+fs.writeFileSync(out, P.packText(pack));
+// the stamps: what each entry says now (every entry is now either translated from that, or offered again as EN:); with
+// --level, the other levels' stamps stay as they were
+const sums = { units: {}, levels: {} };
+for (const L in lv) sums.levels[L] = only && L !== only && oldSums.levels[L] ? oldSums.levels[L] : P.stamps(lvShapes[L]);
+for (const id in units) sums.units[id] = only && id.slice(0, 2).toUpperCase() !== only && oldSums.units[id] ? oldSums.units[id] : P.stamps(shapes[id]);
+fs.writeFileSync(sumsOut, JSON.stringify(sums, null, 0).replace(/\},"/g, "},\n\"") + "\n");
+console.log("wrote", out, Object.keys(ui).length, "interface strings,", Object.keys(units).length, "units" + (only ? " (only " + only + " made again)" : "") + (old ? ", kept " + kept + " interface translations and the unit translations already made" : ""));

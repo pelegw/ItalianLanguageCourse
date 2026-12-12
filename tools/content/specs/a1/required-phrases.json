@@ -1,0 +1,393 @@
+{
+ "note": "Parity floor (2026-12-10): everyday expressions each unit teaches as a phrase (`phrases`) or a useful phrase of its transaction. Placed in the unit the audit planned or, where its words are not known there yet, the first unit that knows them (`moved`). `formula`: words the unit does not know otherwise, known only inside the phrase that teaches the expression (an everyday formula: `Come va?` before andare). `unknown`: words no unit knows yet (a formula word of a transaction, the allow list or `ledger add`). `match`: a regular expression on the phrase (case-insensitive); otherwise the expression's words in order, punctuation and case ignored, '...' for any words. tools/coverage.js lists every expression not taught; a fix round asks for it.",
+ "units": {
+  "a1-01": [
+   {
+    "it": "come va?",
+    "formula": [
+     "va"
+    ]
+   },
+   {
+    "it": "Come ti chiami?"
+   },
+   {
+    "it": "Come, scusa?"
+   },
+   {
+    "it": "grazie mille",
+    "formula": [
+     "mille"
+    ]
+   },
+   {
+    "it": "a dopo",
+    "formula": [
+     "dopo"
+    ]
+   },
+   {
+    "it": "va bene",
+    "match": "\\bva bene\\b",
+    "formula": [
+     "va"
+    ],
+    "why": "parity (2026-12-11): taught from a1-01 as a phrase; va is known only inside it (andare is a1-08)"
+   }
+  ],
+  "a1-03": [
+   {
+    "it": "Offro io!",
+    "moved": "from a1-03: its words are known only here",
+    "unknown": [
+     "offro"
+    ]
+   },
+   {
+    "it": "il succo di frutta",
+    "match": "\\bsucc(o|hi) di frutta\\b",
+    "formula": [
+     "frutta"
+    ]
+   }
+  ],
+  "a1-04": [
+   {
+    "it": "Dove lavori?"
+   }
+  ],
+  "a1-05": [
+   {
+    "it": "Quanti anni hai?"
+   }
+  ],
+  "a1-06": [
+   {
+    "it": "in pensione",
+    "moved": "from a1-06: its words are known only here",
+    "unknown": [
+     "pensione"
+    ]
+   }
+  ],
+  "a1-07": [
+   {
+    "it": "Prendiamo un caffè?",
+    "moved": "from a1-04 (decision (p), 2026-12-11): prendere is conjugated in a1-07"
+   },
+   {
+    "it": "il piatto del giorno",
+    "match": "\\bpiatt[oi] del giorno\\b",
+    "formula": [
+     "giorno"
+    ],
+    "why": "decision (p): giorno is a headword of a1-09; here it is a formula word of this phrase"
+   },
+   {
+    "it": "A che nome?"
+   },
+   {
+    "it": "Per quando?"
+   }
+  ],
+  "a1-08": [
+   {
+    "it": "non mi piace per niente"
+   },
+   {
+    "it": "uscire di casa",
+    "match": "\\b(uscire|esco|esci|esce|usciamo|uscite|escono|uscit[oaie]) di casa\\b"
+   },
+   {
+    "it": "fare sport",
+    "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) (lo )?sport\\b"
+   },
+   {
+    "it": "andare al cinema",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) al cinema\\b"
+   },
+   {
+    "it": "andare a Parigi",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) a parigi\\b",
+    "moved": "from a1-02: its words are known only here"
+   },
+   {
+    "it": "andare in palestra",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) in palestra\\b"
+   },
+   {
+    "it": "andare in Messico",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) in messico\\b",
+    "moved": "from a1-02: its words are known only here"
+   },
+   {
+    "it": "andare al mare",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) al mare\\b"
+   },
+   {
+    "it": "andare al ristorante",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) al ristorante\\b",
+    "moved": "from a1-04: its words are known only here"
+   },
+   {
+    "it": "andare al bar",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) al bar\\b",
+    "moved": "from a1-03: its words are known only here"
+   },
+   {
+    "it": "andare al lavoro",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) al lavoro\\b",
+    "moved": "from a1-04: its words are known only here"
+   },
+   {
+    "it": "fare ginnastica",
+    "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) (la )?ginnastica\\b"
+   }
+  ],
+  "a1-09": [
+   {
+    "it": "lavarsi i denti",
+    "match": "\\b(lavarsi|lavarti|lavarmi|mi lavo|ti lavi|si lava|ci laviamo|vi lavate|si lavano|lavati|lavatevi) i denti\\b",
+    "formula": [
+     "denti"
+    ]
+   },
+   {
+    "it": "andare a dormire",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) a dormire\\b"
+   },
+   {
+    "it": "verso le otto",
+    "match": "\\bverso l(e|')\\s?\\w+"
+   }
+  ],
+  "a1-10": [
+   {
+    "it": "Salute!",
+    "formula": [
+     "salute"
+    ]
+   },
+   {
+    "it": "Anche a te!"
+   },
+   {
+    "it": "Usciamo?"
+   },
+   {
+    "it": "Facciamo sabato?"
+   },
+   {
+    "it": "con affetto",
+    "moved": "from a1-10: its words are known only here",
+    "unknown": [
+     "affetto"
+    ]
+   },
+   {
+    "it": "portare un regalo",
+    "match": "\\b(portare|porto|porti|porta|portiamo|portate|portano|portat[oaie]) un regalo\\b"
+   },
+   {
+    "it": "Buona Pasqua!"
+   },
+   {
+    "it": "Tanti auguri!"
+   },
+   {
+    "it": "fare tardi",
+    "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) tardi\\b"
+   }
+  ],
+  "a1-11": [
+   {
+    "it": "andare a casa",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) a casa\\b"
+   },
+   {
+    "it": "andare a piedi",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie])( \\w+)? a piedi\\b"
+   },
+   {
+    "it": "andare a destra",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) a destra\\b"
+   },
+   {
+    "it": "andare a sinistra",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) a sinistra\\b"
+   },
+   {
+    "it": "andare in centro",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) in centro\\b"
+   }
+  ],
+  "a1-12": [
+   {
+    "it": "Senta, scusi",
+    "formula": [
+     "senta"
+    ],
+    "why": "decision (p): senta is a listed fixed formula (README section 2), like mi dica"
+   }
+  ],
+  "a1-13": [
+   {
+    "it": "Mi sa dire...?",
+    "moved": "from a1-12: its words are known only here"
+   },
+   {
+    "it": "Non lo so",
+    "moved": "from a1-12: its words are known only here"
+   },
+   {
+    "it": "andare in treno",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie])( a \\w+)? in treno\\b"
+   },
+   {
+    "it": "andare in bicicletta",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) in bicicletta\\b",
+    "moved": "from a1-08: its words are known only here"
+   },
+   {
+    "it": "fare il biglietto",
+    "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) il biglietto\\b"
+   }
+  ],
+  "a1-14": [
+   {
+    "it": "Mi dica"
+   },
+   {
+    "it": "Quanto viene al chilo?"
+   },
+   {
+    "it": "Quanto pesa?"
+   }
+  ],
+  "a1-15": [
+   {
+    "it": "Che taglia porta?"
+   },
+   {
+    "it": "Che numero ha?"
+   }
+  ],
+  "a1-16": [
+   {
+    "it": "la camera da letto",
+    "match": "\\bcamer[ae] da letto\\b"
+   },
+   {
+    "it": "fare il bagno",
+    "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) il bagno\\b"
+   },
+   {
+    "it": "Da quanto tempo ...?",
+    "match": "\\bda quanto( tempo)?\\b",
+    "why": "parity (2026-12-11): the question of da + time, taught where da + time is (s2)"
+   }
+  ],
+  "a1-17": [
+   {
+    "it": "Ho un problema",
+    "moved": "from a1-17: its words are known only here",
+    "unknown": [
+     "problema"
+    ]
+   },
+   {
+    "it": "Non c'è problema",
+    "moved": "from a1-17: its words are known only here",
+    "unknown": [
+     "problema"
+    ]
+   },
+   {
+    "it": "In che anno?"
+   }
+  ],
+  "a1-18": [
+   {
+    "it": "fare un giro",
+    "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) un giro\\b"
+   },
+   {
+    "it": "due anni fa",
+    "match": "\\banni fa\\b"
+   },
+   {
+    "it": "un mese fa",
+    "match": "\\b(mese|mesi) fa\\b"
+   },
+   {
+    "it": "tre settimane fa",
+    "match": "\\bsettiman[ae] fa\\b"
+   },
+   {
+    "it": "due giorni fa",
+    "match": "\\bgiorn[oi] fa\\b"
+   },
+   {
+    "it": "fare una foto",
+    "match": "(fare|faccio|fai|fa|facciamo|fate|fanno|fatt[oaie]) (una|delle|tante|molte|due|tre) fot(o)\\b"
+   }
+  ],
+  "a1-19": [
+   {
+    "it": "fa bel tempo",
+    "match": "\\bfa bel tempo\\b"
+   },
+   {
+    "it": "tanti saluti"
+   },
+   {
+    "it": "un abbraccio",
+    "moved": "from a1-19: its words are known only here",
+    "unknown": [
+     "abbraccio"
+    ]
+   },
+   {
+    "it": "un bacio",
+    "moved": "from a1-19: its words are known only here",
+    "unknown": [
+     "bacio"
+    ]
+   },
+   {
+    "it": "andare in vacanza",
+    "match": "(andare|vado|vai|va|andiamo|andate|vanno|andat[oaie]) in vacanza\\b"
+   },
+   {
+    "it": "fa caldo",
+    "match": "\\bfa caldo\\b"
+   },
+   {
+    "it": "fa freddo",
+    "match": "\\bfa freddo\\b"
+   },
+   {
+    "it": "fa brutto tempo",
+    "match": "\\bfa brutto tempo\\b"
+   },
+   {
+    "it": "avere caldo",
+    "match": "(avere|ho|hai|ha|abbiamo|avete|hanno|avuto) caldo\\b"
+   },
+   {
+    "it": "avere freddo",
+    "match": "(avere|ho|hai|ha|abbiamo|avete|hanno|avuto) freddo\\b"
+   }
+  ],
+  "a1-20": [
+   {
+    "it": "avere mal di gola",
+    "match": "(avere|ho|hai|ha|abbiamo|avete|hanno|avuto) mal di gola\\b"
+   },
+   {
+    "it": "il naso chiuso",
+    "match": "\\bnaso chiuso\\b"
+   }
+  ]
+ }
+}

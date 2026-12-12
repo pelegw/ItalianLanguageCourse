@@ -8,20 +8,24 @@
   // Also stops the tutor calls of the part being left: every switch inside a screen comes through here, as does render().
   const stopLive = () => { if (live && live.stop) live.stop(); live = null; Speech.stop(); AI.leave(); };
 
-  /* ---------- course structure: one unit = one week = three sessions of short blocks ---------- */
+  /* ---------- course structure: one unit = one week = three sessions of short blocks, four where the unit has In pratica ---------- */
   /* i18n:start */
   const SESSIONS = [
     { it: "Impara", en: "Learn", blocks: ["w", "g", "p1"] },
     { it: "Ascolta e parla", en: "Listen and speak", blocks: ["d", "dt", "sh", "p2"] },
+    { it: "In pratica", en: "In real life", blocks: ["tx", "pt", "p3"] },
     { it: "Verso l'esame", en: "Exam skills", blocks: ["r", "wr", "or", "c", "q"] },
   ];
   const BLOCKS = {
     w: ["Parole", "Words", 10], g: ["Grammatica", "Grammar", 10], p1: ["Pratica 1", "Practice: words and forms", 10],
     d: ["Dialogo", "Listening: dialogue", 10], dt: ["Dettato", "Dictation", 8], sh: ["Ripeti", "Speaking: repeat aloud", 8], p2: ["Pratica 2", "Practice: sentences", 12],
+    tx: ["Situazione", "The situation: listen, then play a part", 12], pt: ["Testi", "Everyday texts and announcements", 12], p3: ["Pratica 3", "Practice: in real life", 10],
     r: ["Lettura", "Reading", 10], wr: ["Scrittura", "Writing task", 15], or: ["Orale", "Speaking task", 10], c: ["Conversazione", "Conversation with the tutor", 15], q: ["Verifica", "Weekly check", 10],
   };
   /* i18n:end */
-  const has = (u, b) => (b === "r" ? !!u.reading : b === "wr" ? !!u.writing : b === "or" ? !!u.speaking : true);
+  // a block a unit has: the session In pratica only where the unit has its material (tools/SCHEMA.md)
+  const has = (u, b) => (b === "r" ? !!u.reading : b === "wr" ? !!(u.writing || u.writing2) : b === "or" ? !!u.speaking : b === "tx" ? !!u.pratica
+    : b === "pt" ? !!((u.realia && u.realia.length) || (u.listen && u.listen.length)) : b === "p3" ? I.Pool.practical(u) : true);
   const blocksOf = (u) => SESSIONS.flatMap((s) => s.blocks).filter((b) => has(u, b));
   const nextBlock = (u) => blocksOf(u).find((b) => !Store.unit(u.id)[b]);
   const unitPct = (u) => { const bs = blocksOf(u); return Math.round((bs.filter((b) => Store.unit(u.id)[b]).length / bs.length) * 100); };
@@ -118,6 +122,11 @@
     document.documentElement.style.setProperty("--note-h", box.firstChild.offsetHeight + 16 + "px");
   }
 
+  // An old result (before v: 2, see examView) is never shown as passed.
+  const examNew = (r) => !!(r && r.v === 2);
+  const examLabel = (r) => (!r ? t("Mock exam") : !examNew(r) || !r.pass ? t("Retake the mock exam")
+    : r.un && Object.keys(r.un).length ? t("Mock exam passed ({n} of {m} sections marked)", { n: Object.keys(r.s).length, m: 5 }) : t("Mock exam passed"));
+
   /* ---------- home: the whole course ---------- */
   function home() {
     const hour = new Date().getHours();
@@ -145,7 +154,7 @@
             h("div.level-info", h("h2.it", m.title), h("p", { dir: "auto" }, I.levelBlurb(Lv)),
               h("div.meter", { role: "img", "aria-label": t("{d} of {n} weeks done", { d: p.done, n: p.total }) }, h("i", { style: "width:" + (p.total ? (p.done / p.total) * 100 : 0) + "%" })),
               h("small.muted", t("{d} of {n} weeks done", { d: p.done, n: p.total }) + " · " + t("about {n} weeks at 2-3 sessions a week", { n: p.total + 1 }))),
-            link("esame-" + Lv.toLowerCase(), ".btn.ghost", test ? (test.pass ? t("Mock exam passed") : t("Retake the mock exam")) : t("Mock exam"))),
+            link("esame-" + Lv.toLowerCase(), ".btn.ghost", examLabel(test))),
           h("ol.units", m.units.map((raw) => {
             const u = I.loc(raw), pct = unitPct(u), done = Store.isDone(u.id);
             return h("li", link(u.id, ".unit" + (done ? ".done" : pct ? ".going" : "") + (u.id === nu.id ? ".current" : ""),
@@ -163,7 +172,7 @@
       link("path", ".back", icon("back"), t("Course")),
       h("header.unit-head", h("div.eyebrow", L + " · " + t("Week {n}", { n: weekOf(u) })), h("h1.it", u.title), h("p.lead", { dir: "auto" }, u.subtitle),
         h("ul.goals", u.goals.map((g) => h("li", { dir: "auto" }, g))), basicsLink(u.id)),
-      h("div.sessions", SESSIONS.map((s, i) => {
+      h("div.sessions", SESSIONS.filter((s) => s.blocks.some((b) => has(u, b))).map((s, i) => {
         const bs = s.blocks.filter((b) => has(u, b));
         return h("section.session", h("div.eyebrow", t("Session {n}", { n: i + 1 }) + " · " + t("about {n} min", { n: bs.reduce((a, b) => a + BLOCKS[b][2], 0) })),
           h("h2.it", s.it), h("p.muted", t(s.en)),
@@ -177,6 +186,12 @@
       Store.isDone(u.id) ? h("p.note.good", t("Week complete. Repeat any block whenever you like: practice rounds change every time.")) : h("p.note", { dir: "auto" }, t("The week counts as complete when you score 70% or more in the weekly check.")),
       h("aside.culture", h("div.eyebrow", t("Good to know")), h("p", { dir: "auto" }, u.culture)));
   }
+
+  // "I can't listen right now" in In pratica: that round leaves out its questions on what is heard (monologues, gap
+  // dictation). Not stored. Without a voice on the device they are left out anyway, and it says so.
+  const listenSwitch = (state) => Speech.voiceSlot(
+    () => (state.quiet = false, h("div.bquiet", h("label", { dir: "auto" }, h("input", { type: "checkbox", id: "pratica-quiet", onchange: (e) => { state.quiet = e.target.checked; } }), " ", t("I can't listen right now: leave out the questions on what is heard")))),
+    () => (state.quiet = false, h("p.muted.bquiet", { dir: "auto" }, t("This device has no voice, so questions on what is heard are left out."))));
 
   /* ---------- one block ---------- */
   function blockView(raw, b) {
@@ -212,10 +227,20 @@
           h("button.btn.ghost", { type: "button", onclick: () => Speech.stop() }, icon("stop"), t("Stop"))), grid, after());
       first(10);
     } else if (b === "g") {
-      u.grammar.forEach((g) => {
+      u.grammar.forEach((g, gi) => {
         const more = h("div.md.more", { dir: "auto" });
-        host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), add(I.md(g.body), []),
-          g.table ? h("div.table-wrap", h("table.gt", g.table.map((r, ri) => { const k = I.cellKinds(g, ri), say = I.tableSay(g, ri); return h("tr", r.map((c, i) => h("td" + (k[i] === "i" || k[i] === "s" ? ".it" : ""), { dir: "auto" }, c)), h("td.tsay", say ? sayBtn(say) : null)); }))) : null,
+        // a table with its forms marked (`verb`: the conjugated columns; `pairs`: the second column) can hide them to test
+        // oneself: each hidden cell is a button that shows it. Unscored, and nothing is kept.
+        const hides = (ri, i) => !(g.thead && ri === 0) && ((Array.isArray(g.verb) && I.cellKinds(g, ri)[0] === "s" && i >= 1 && i <= g.verb.length) || (g.pairs && I.cellKinds(g, ri).slice(0, 2) === "ii" && i === 1));
+        const cells = [], tbl = g.table ? h("table.gt", g.table.map((r, ri) => { const k = I.cellKinds(g, ri), say = I.tableSay(g, ri); return h("tr", r.map((c, i) => { const td = h("td" + (k[i] === "i" || k[i] === "s" ? ".it" : ""), { dir: "auto" }, c); if (hides(ri, i) && c.trim()) cells.push([td, c]); return td; }), h("td.tsay", say ? sayBtn(say) : null)); })) : null;
+        const hideForms = (on) => {
+          tbl.classList.toggle("hiding", on);
+          tbl.querySelectorAll(".tsay").forEach((x) => { x.style.visibility = on ? "hidden" : ""; }); // the voice would give them away
+          cells.forEach(([td, c]) => { clear(td); if (!on) { td.classList.remove("hid"); td.append(c); return; } td.classList.add("hid"); const b = h("button.peek", { type: "button", "aria-label": t("Show this form") }, "?"); b.onclick = () => { clear(td); td.classList.remove("hid"); td.append(c); }; td.append(b); });
+        };
+        host.append(h("section.gram", h("h3", { dir: "auto" }, g.h), g.beyond ? h("p.pill.beyond", { dir: "auto" }, t("Beyond this level's exam: practised here, never asked in the mock exam")) : null, add(I.md(g.body), []),
+          tbl ? h("div.table-wrap", tbl) : null,
+          tbl && cells.length ? h("div.row.wrap", I.toggle(t("Hide the forms"), false, hideForms, "hide-forms-" + gi)) : null,
           h("ul.examples", g.examples.map((e) => h("li", h("span.it", e[0]), sayBtn(e[0]), h("small", { dir: "auto" }, e[1])))),
           AI.slot("more", () => h("button.btn.ghost.small", { type: "button", onclick: async (e) => {
             e.target.disabled = true; more.textContent = t("Thinking…");
@@ -230,12 +255,46 @@
       add(host, basicsLink(u.id), after()); first(10);
     } else if (b === "p1" || b === "p2") {
       intro(b === "p1" ? t("A round on this week's words and forms: matching, listening, meaning and gap fills. Anything you miss comes back once at the end.") : t("Sentence building, gap fills and translation, with a few questions from earlier weeks mixed in."), t("Start"), () => round(I.Rounds[b](u)));
+    } else if (b === "tx") {
+      // the transaction: hear and read it, its useful phrases, its questions, then the learner's part line by line (the
+      // speaking check where there is one, otherwise the learner rates each line: never a faked check)
+      const pr = u.pratica, qh = h("div.inline-runner");
+      const runIt = (e, items) => {
+        const btns = [...host.querySelectorAll(".tx-start")]; btns.forEach((x) => { x.hidden = true; });
+        live = I.run(qh, items, { quiet: true, onExit: () => { clear(qh); btns.forEach((x) => { x.hidden = false; }); }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); btns.forEach((x) => { x.hidden = false; }); } });
+      };
+      add(host, I.dialoguePlayer(pr, { id: u.id + "-tx" }),
+        pr.phrases && pr.phrases.length ? h("section.useful", h("h3", { dir: "auto" }, t("Useful phrases")), h("ul.useful-list", pr.phrases.map((x) => h("li", h("small.useful-fn", { dir: "auto" }, x[0]),
+          h("span.useful-it", h("span.it", { dir: "ltr" }, x[1]), sayBtn(x[1], { name: x[1] })), h("small", { dir: "auto" }, x[2]))))) : null,
+        h("p.muted", { dir: "auto" }, t("Your part:"), " ", h("bdi.it", { dir: "ltr" }, pr.learner), ". ", Speech.slot(() => t("Say each of your lines after the other person's: the app checks which words it heard."), () => t("Say each of your lines after the other person's, then rate yourself."))),
+        h("div.row.wrap", (pr.tf || []).length || (pr.order || []).length ? h("button.btn.ghost.tx-start", { type: "button", onclick: (e) => runIt(e, I.Rounds.pratica(u)) }, t("Answer the questions")) : null,
+          h("button.btn.primary.tx-start", { type: "button", id: "tx-role", onclick: (e) => runIt(e, I.Rounds.role(u)) }, t("Play your part"))), qh);
+    } else if (b === "pt") {
+      // the everyday texts and the monologues; "I can't listen right now" leaves the monologues' questions out
+      const state = { quiet: false }, qh = h("div.inline-runner");
+      // (a map's routes: "Show the route" here, where the map is read; its translation lists the routes' English)
+      const realia = (u.realia || []).map((x) => { const tr = x.en ? (x.routes ? h("div.reading-en", { hidden: true }, h("p", { dir: "auto" }, x.en), h("ol", x.routes.map((r) => h("li", { dir: "auto" }, r[1])))) : h("p.reading-en", { hidden: true, dir: "auto" }, x.en)) : null;
+        return h("article.reading-card.realia-card", I.realia(x, { paths: true }), tr ? h("div.row", h("button.btn.ghost.small", { type: "button", onclick: () => { tr.hidden = !tr.hidden; } }, t("Show translation"))) : null, tr); });
+      const mono = (u.listen || []).map((x) => {
+        const text = h("div.mono-text", { hidden: true }, h("p.reading.it", { dir: "ltr" }, x.text), h("p.reading-en", { dir: "auto" }, x.en));
+        return h("article.reading-card.mono-card", h("div.eyebrow", { dir: "auto" }, t(I.LISTEN_KIND[x.kind] || "Message")), h("h3.it", { dir: "ltr" }, x.title),
+          Speech.voiceSlot(() => sayBtn([{ text: x.text, g: x.voice }], { big: true, label: t("Listen"), name: x.title }), () => h("p.muted", { dir: "auto" }, t("This device has no voice: read the text instead. Questions on what is heard are left out."))),
+          h("div.row", h("button.btn.ghost.small", { type: "button", onclick: () => { text.hidden = !text.hidden; } }, t("Show the text"))), text);
+      });
+      add(host, realia, mono, mono.length ? listenSwitch(state) : null, h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
+        e.target.hidden = true;
+        live = I.run(qh, I.Rounds.texts(u, { quiet: state.quiet }), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
+      } }, t("Answer the questions"))), qh);
+    } else if (b === "p3") {
+      const state = { quiet: false };
+      clear(host).append(h("div.intro", h("p.lead", { dir: "auto" }, t("This week's situation and texts in practice: replies, everyday texts, a form to fill in and, with sound, announcements and gap dictation.")),
+        listenSwitch(state), h("button.btn.primary.big", { type: "button", onclick: () => round(I.Rounds.p3(u, { quiet: state.quiet })) }, t("Start"), icon("next"))));
     } else if (b === "dt") {
       intro(t("You hear six sentences. Type each one exactly. Use the slow button as often as you need."), t("Start"), () => round(I.Rounds.dictation(u)));
     } else if (b === "sh") {
       intro(Speech.slot(() => t("You hear six sentences. Repeat each one aloud and the app checks which words it heard."), () => t("You hear six sentences. Repeat each one aloud and rate yourself. (Automatic checking needs Chrome on a computer or the Claude desktop app.)")), t("Start"), () => round(I.Rounds.shadow(u)));
     } else if (b === "q") {
-      intro(t("Sixteen questions, no second tries. Score 70% or more to complete the week."), t("Start the check"), () => round(I.Rounds.quiz(u), { retry: false, note: (r) => (r.pct >= 70 ? "Settimana completata!" : t("Not there yet. Review the grammar and practice rounds, then try again.")) }));
+      intro(I.Pool.practical(u) ? t("Twenty questions, no second tries. Score 70% or more to complete the week.") : t("Sixteen questions, no second tries. Score 70% or more to complete the week."), t("Start the check"), () => round(I.Rounds.quiz(u), { retry: false, note: (r) => (r.pct >= 70 ? "Settimana completata!" : t("Not there yet. Review the grammar and practice rounds, then try again.")) }));
     } else if (b === "d") {
       const qh = h("div.inline-runner");
       add(host, I.dialoguePlayer(u.dialogue, { id: u.id }), h("div.row", h("button.btn.primary", { type: "button", onclick: (e) => {
@@ -250,6 +309,24 @@
           e.target.hidden = true;
           live = I.run(qh, I.Rounds.reading(u, { shown: true }), { quiet: true, onExit: () => { clear(qh); e.target.hidden = false; }, onFinish: (res) => { mark(res.pct); clear(qh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total })), after()); } });
         } }, t("Answer the questions"))), qh);
+    } else if (b === "wr" && u.writing2) {
+      // the writing block with a second task (tools/SCHEMA.md, writing2): a request, marked by the tutor like task 1, or
+      // the unit's form filled in from its text and marked by rule. The block is done with task 1 (with task 2 when
+      // there is no task 1).
+      const w2 = u.writing2, th = h("div"), t2 = h("div"), done = h("div"), n = u.writing ? 2 : 1;
+      const finish = (pct) => { mark(pct); clear(done).append(after()); };
+      if (u.writing) add(host, h("div.eyebrow", t("Part {n} of {m}", { n: 1, m: 2 })), th);
+      add(host, n === 2 ? h("div.eyebrow.task2-head", t("Part {n} of {m}", { n: 2, m: 2 })) : null, t2, done);
+      if (u.writing) I.productionTask(th, "write", u, u.writing, () => finish());
+      if (w2.kind === "form") {
+        const raw = I.unitById(u.id), x = raw.realia[w2.realia], fh = h("div.inline-runner");
+        add(t2, h("div.task", h("div.task-prompt", h("div.eyebrow", "Produzione scritta"), h("p.lead", { dir: "auto" }, w2.prompt || t("Fill in the form from the text."))),
+          h("div.row", h("button.btn.primary", { type: "button", id: "write2-form", onclick: (e) => {
+            e.target.hidden = true;
+            live = I.run(fh, [I.Q.fill(x, (u.realia[w2.realia] || {}).en, { unit: u.id, itAsk: raw.qlang === "it" })], { quiet: true, onExit: () => { clear(fh); e.target.hidden = false; },
+              onFinish: (res) => { clear(fh).append(h("p.note.good", t("{r} of {n} right.", { r: res.right, n: res.total }))); if (!u.writing) finish(res.pct); } });
+          } }, t("Fill in the form"))), fh));
+      } else I.productionTask(t2, "write", u, w2, () => { if (!u.writing) finish(); }, { second: true });
     } else if (b === "wr" || b === "or") {
       const th = h("div"), done = h("div");
       add(host, th, done);
@@ -265,50 +342,131 @@
   }
 
   /* ---------- mock exam: the five CILS sections ---------- */
+  // A result is saved as { v: 2, t, max, s: { section: mark out of max }, un: { section: why not marked }, pass, u }.
+  // un[k] is { by: "self", label } (the learner rated themselves), { by: "skip" } (left without a mark: no tutor, no
+  // microphone, or skipped) or { by: "none" } (nothing at this level to mark). An unmarked section takes no part in the
+  // pass rule. A result without v: 2 was saved before (every section out of 20, and an unmarked writing or speaking
+  // section counted as 12, a pass): it is shown as it was, out of 20, marked as old, and never counts as passed.
   function examView(Lv) {
-    const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv];
+    // ex: the level's own exam tasks (`exam` on the level): then the sections are built in the CILS shape from the units'
+    // In pratica material, every question in Italian (Rounds.exam), and writing and speaking use the exam's own tasks
+    const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv], sc = I.examScale(Lv), ex = I.levelExam(Lv);
     /* i18n:start */
     const SECT = [["a", "Ascolto", "Listening"], ["l", "Comprensione della lettura", "Reading"], ["s", "Analisi delle strutture", "Grammar and vocabulary"], ["w", "Produzione scritta", "Writing"], ["o", "Produzione orale", "Speaking"]];
     /* i18n:end */
-    const scores = {}, used = {}, was = prev && prev.u && typeof prev.u === "object" ? prev.u : {};
+    const scores = {}, un = {}, used = {}, was = prev && prev.u && typeof prev.u === "object" ? prev.u : {};
     // two units for listening or reading, not those of the last attempt
     const fresh = (list, k) => { const avoid = Array.isArray(was[k]) ? was[k] : [], left = list.filter((u) => avoid.indexOf(u.id) < 0), got = pick(left.length >= 2 ? left : list, 2); used[k] = got.map((u) => u.id); return got; };
     let inner = null; // the running section's round; the exam itself is what counts as in progress, so a switch cannot discard earlier scores
     const exam = { get busy() { return true; }, stop() { inner && inner.stop(); } };
-    const table = (sc) => h("table.gt.exam-table", SECT.filter(([k]) => sc[k] != null).map(([k, it, en]) => h("tr" + (sc[k] >= 11 ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", sc[k] + " / 20"))));
+    const unNote = (x) => (x.by === "self" ? t("not marked · your own rating: {x}", { x: t(x.label) }) : x.by === "quiet" ? t("not marked · no sound") : t("not marked"));
+    const unList = (u) => SECT.filter(([k]) => u[k]).map(([, , en]) => t(en)).join(", ");
+    // r: a saved or new result. An old one (out of 20, before v: 2) is drawn on its own scale.
+    const table = (r) => {
+      const max = examNew(r) ? r.max : 20, pass = examNew(r) ? (r.max === 12 ? 7 : 11) : 11, s = r.s || {}, u = (examNew(r) && r.un) || {};
+      const marked = SECT.filter(([k]) => s[k] != null), sum = marked.reduce((a, [k]) => a + s[k], 0);
+      return h("table.gt.exam-table",
+        SECT.filter(([k]) => s[k] != null || u[k]).map(([k, it, en]) => s[k] != null
+          ? h("tr" + (s[k] >= pass ? ".ok" : ".ko"), h("td.it", it), h("td", t(en)), h("td.num", { dir: "ltr" }, s[k] + " / " + max))
+          : h("tr.nm", h("td.it", it), h("td", t(en)), h("td.num", { dir: "auto" }, unNote(u[k])))),
+        examNew(r) && marked.length ? h("tr.total", h("td.it", "Totale"), h("td", marked.length < SECT.length ? t("{n} of {m} sections marked", { n: marked.length, m: SECT.length }) : ""), h("td.num", { dir: "ltr" }, sum + " / " + max * marked.length)) : null);
+    };
     function stage(i) {
       if (i >= SECT.length) return finish();
       live = exam;
       const [k, it, en] = SECT[i];
-      const next = (score) => { if (score != null) scores[k] = score; stage(i + 1); };
+      // next(mark): a mark out of sc.max; next(null, why): the section is not marked
+      const next = (mark, why) => { if (mark != null) { scores[k] = mark; delete un[k]; } else { un[k] = why || { by: "skip" }; delete scores[k]; } stage(i + 1); };
+      // A quiz section: right answers out of those scored, on the level's scale, rounded down, so a fail is never rounded
+      // up to a pass (7 of 12 needs 58.3%, 11 of 20 needs 55%). Only the tutor's mark out of 20 is rounded (I.fromTwenty).
       // exam: "Why?" is not given the reading or transcript, which could help with the section's other questions
-      const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => next(Math.round(r.pct / 5)) }); };
+      const quiz = (items) => { inner = I.run(host, items, { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => (r.total ? next(Math.floor((r.right * sc.max) / r.total)) : next(null, { by: "none" })) }); };
       const start = () => {
+        if (ex) return newStart();
         if (k === "a") quiz(fresh(units, "a").flatMap((u) => I.Rounds.listening(u, { free: true })));
         else if (k === "l") quiz(fresh(units.filter((u) => u.reading), "l").flatMap((u) => I.Rounds.reading(u, { free: true })));
         else if (k === "s") quiz(I.shuffle(pick(units.flatMap((u) => u.drills.map((d) => I.Q.drill(u, d))), 16).concat(pick(units, 4).map((u) => I.Q.vocab(u, pick(u.vocab, 1)[0], "en-it")))));
         else {
           const pool = units.filter((u) => (k === "w" ? u.writing : u.speaking)), u = pick(pool, 1)[0], th = h("div"), done = h("div");
+          // Until the tutor marks the answer, the section can be left unmarked; a self-rating is kept but is not a mark.
+          const skip = () => h("div.row.after", h("button.btn.ghost", { type: "button", onclick: () => next(null, { by: "skip" }) }, t("Leave this section unmarked"), icon("next")));
           clear(host).append(th, done);
-          I.productionTask(th, k === "w" ? "write" : "speak", u, k === "w" ? u.writing : u.speaking, (score) => clear(done).append(h("div.row.after", h("button.btn.primary", { type: "button", onclick: () => next(score == null ? 12 : score) }, t("Next section"), icon("next")))));
+          I.productionTask(th, k === "w" ? "write" : "speak", u, k === "w" ? u.writing : u.speaking, (mark, how) => clear(done).append(how && how.by === "tutor"
+            ? h("div.row.after", h("button.btn.primary", { type: "button", onclick: () => next(mark) }, t("Next section"), icon("next")))
+            : h("div.row.after", h("p.muted", { dir: "auto" }, t("Your own rating is not a mark: this section will be shown as not marked.")), h("button.btn.primary", { type: "button", onclick: () => next(null, how) }, t("Next section"), icon("next")))), { exam: true });
+          done.append(skip());
         }
       };
-      const missing = (k === "l" && !units.some((u) => u.reading)) || (k === "w" && !units.some((u) => u.writing)) || (k === "o" && !units.some((u) => u.speaking));
-      if (missing) return stage(i + 1);
+      // The CILS-shaped sections. Writing: the exam's description (marked by the tutor) and a form filled in from a text
+      // (marked by rule); the section's mark is the mean of the two, rounded down, and without the tutor's mark for the
+      // first the section is not marked. Speaking: the examiner's questions (practised, never marked), then the exam's
+      // monologue, marked by the tutor.
+      const newStart = () => {
+        if (k === "a" || k === "l" || k === "s") return quiz(I.Rounds.exam(units, k));
+        const th = h("div"), done = h("div"), skip = () => h("div.row.after", h("button.btn.ghost", { type: "button", onclick: () => next(null, { by: "skip" }) }, t("Leave this section unmarked"), icon("next")));
+        const nextBtn = (label, fn) => h("button.btn.primary", { type: "button", onclick: fn }, label, icon("next"));
+        if (k === "w") {
+          const task = pick(ex.writing, 1)[0], form = pick(ex.forms || [], 1)[0];
+          clear(host).append(h("div.eyebrow", t("Part {n} of {m}", { n: 1, m: form ? 2 : 1 })), th, done);
+          I.productionTask(th, "write", units[0], task, (m1, how) => {
+            const end = (m2) => (how && how.by === "tutor" ? next(m2 == null ? m1 : Math.floor((m1 + m2) / 2)) : next(null, how));
+            clear(done).append(h("div.row.after", how && how.by === "tutor" ? null : h("p.muted", { dir: "auto" }, t("Your own rating is not a mark: this section will be shown as not marked.")),
+              // without the tutor's mark the section is not marked, so the form is not asked for
+              nextBtn(form && how && how.by === "tutor" ? t("Part {n} of {m}", { n: 2, m: 2 }) : t("Next section"), () => {
+                if (!form || !(how && how.by === "tutor")) return end(null);
+                const fh = h("div");
+                clear(host).append(h("div.eyebrow", t("Part {n} of {m}", { n: 2, m: 2 })), fh);
+                inner = I.run(fh, [I.Q.fill(form, form.en, { itAsk: true })], { quiet: true, exam: true, onExit: () => go("path"), onFinish: (r) => end(r.total ? Math.floor((r.right * sc.max) / r.total) : null) });
+              })));
+          }, { exam: true });
+          done.append(skip());
+        } else {
+          const task = pick(ex.speaking, 1)[0];
+          clear(host).append(h("section.examiner", h("div.eyebrow", t("Part {n} of {m}", { n: 1, m: 2 })), h("h3", { dir: "auto" }, t("The examiner's questions")),
+            h("p.muted", { dir: "auto" }, t("Answer each question aloud. This part is practice and is not marked.")),
+            h("ol.examiner-list", (ex.questions || []).map((q) => { const m = h("p.it.examiner-model", { hidden: true, dir: "ltr" }, q[2]);
+              return h("li", h("span.it", { dir: "ltr" }, q[0]), sayBtn(q[0], { name: q[0] }), h("small", { dir: "auto" }, q[1]), h("button.btn.ghost.small", { type: "button", onclick: () => { m.hidden = !m.hidden; } }, t("Show a model answer")), m); })),
+            h("div.row.after", nextBtn(t("Part {n} of {m}", { n: 2, m: 2 }), () => {
+              clear(host).append(h("div.eyebrow", t("Part {n} of {m}", { n: 2, m: 2 })), th, done);
+              I.productionTask(th, "speak", units[0], task, (mark, how) => clear(done).append(how && how.by === "tutor"
+                ? h("div.row.after", nextBtn(t("Next section"), () => next(mark)))
+                : h("div.row.after", h("p.muted", { dir: "auto" }, t("Your own rating is not a mark: this section will be shown as not marked.")), nextBtn(t("Next section"), () => next(null, how)))), { exam: true });
+              done.append(skip());
+            }))));
+        }
+      };
+      // listening needs a voice: without one, or when the learner cannot listen now, the section is not marked
+      if (ex && k === "a") {
+        const quietAway = h("button.btn.ghost", { type: "button", id: "exam-quiet", onclick: () => next(null, { by: "quiet" }) }, t("I can't listen right now: leave this section unmarked"));
+        clear(host).append(h("div.intro", h("div.eyebrow", t("Section {n} of 5", { n: i + 1 })), h("h2.it", it), h("p.lead", t(en)),
+          h("p.muted", { dir: "auto" }, t("Each recording can be played twice.")),
+          Speech.voiceSlot(() => h("div.row.wrap", h("button.btn.primary.big", { type: "button", onclick: start }, t("Start section"), icon("next")), quietAway),
+            () => h("div", h("p.note", { dir: "auto" }, t("This device has no voice, so the listening section cannot be done here: it is not marked.")), h("button.btn.primary", { type: "button", onclick: () => next(null, { by: "quiet" }) }, t("Next section"), icon("next"))))));
+        return;
+      }
+      const missing = ex ? (k === "w" && !(ex.writing || []).length) || (k === "o" && !(ex.speaking || []).length) : (k === "l" && !units.some((u) => u.reading)) || (k === "w" && !units.some((u) => u.writing)) || (k === "o" && !units.some((u) => u.speaking));
+      if (missing) { un[k] = { by: "none" }; return stage(i + 1); }
       clear(host).append(h("div.intro", h("div.eyebrow", t("Section {n} of 5", { n: i + 1 })), h("h2.it", it), h("p.lead", t(en)),
         h("button.btn.primary.big", { type: "button", onclick: start }, t("Start section"), icon("next"))));
     }
     function finish() {
       live = null;
-      const pass = Object.values(scores).every((s) => s >= 11);
-      Store.s.tests[Lv] = { t: Date.now(), s: scores, pass, u: used }; Store.addXP(100);
-      clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? "Esame superato!" : "Non ancora."), table(scores),
-        h("p.muted", { dir: "auto" }, pass ? t("You reached the pass mark in every section. You are ready for the next level.") : t("In CILS you need 11 out of 20 in every section. Rework the sections below 11, then retake the exam: the questions change each time.")),
+      const marked = Object.keys(scores), some = Object.keys(un).length > 0;
+      const pass = marked.length > 0 && marked.every((k) => scores[k] >= sc.pass);
+      const r = Store.s.tests[Lv] = { v: 2, t: Date.now(), max: sc.max, s: scores, un, pass, u: used }; Store.addXP(100);
+      clear(host).append(h("div.result", h("div.eyebrow", t("Mock exam") + " " + Lv), h("p.lead.it", pass ? (some ? "Superate le parti valutate." : "Esame superato!") : "Non ancora."), table(r),
+        some ? h("p.note", { dir: "auto" }, (!marked.length ? t("No section was marked, so the exam is not passed. Not marked: {list}.", { list: unList(un) }) : pass ? t("Passed on the marked sections only. Not marked: {list}.", { list: unList(un) }) : t("Not passed, on the marked sections only. Not marked: {list}.", { list: unList(un) }))) : null,
+        h("p.muted", { dir: "auto" }, pass ? (some ? t("You reached the pass mark in every section that was marked. In the real exam every section is marked, so sit the others with the tutor when you can.") : t("You reached the pass mark in every section. You are ready for the next level."))
+          : t("In CILS at this level you need {p} out of {m} in every section. Rework the sections below {p}, then retake the exam: the questions change each time.", { p: sc.pass, m: sc.max })),
         h("div.row.center", link("path", ".btn.primary", t("Back to the course")))));
     }
     clear(host).append(h("div.intro",
-      h("p.lead", { dir: "auto" }, t("A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes. You pass with 11 out of 20 in every section.")),
-      prev ? h("div", h("div.eyebrow", t("Your last result") + " · " + new Date(prev.t).toLocaleDateString()), table(prev.s)) : null,
+      ex ? h("p.lead", { dir: "auto" }, t("The questions are in Italian, as in the exam. Writing and speaking use tasks you have not seen in the units.")) : null,
+      h("p.lead", { dir: "auto" }, t("A practice exam in the five sections of the CILS: listening, reading, grammar, writing and speaking. Allow 45 to 60 minutes.") + " " +
+        t("At this level each section is out of {m} and you pass with {p} or more in every section (so at least {n} out of {t} in all).", { m: sc.max, p: sc.pass, n: sc.pass * 5, t: sc.max * 5 })),
+      h("p.muted", { dir: "auto" }, t("The tutor marks writing and speaking. Without it, a section you rate yourself or leave is shown as not marked, and the result is decided on the marked sections only.")),
+      prev ? h("div", h("div.eyebrow", t("Your last result") + " · " + new Date(prev.t).toLocaleDateString()), table(prev),
+        examNew(prev) ? null : h("p.note.old-result", { dir: "auto" }, t("This result was saved before the exam used the CILS scale for each level, when a writing or speaking section could count as passed without a mark. It no longer counts: retake the exam."))) : null,
       Store.levelProgress(Lv).done < I.levels[Lv].units.length ? h("p.note", { dir: "auto" }, t("You have not finished every week of this level yet. You can still sit the exam to see where you stand.")) : null,
       h("button.btn.primary.big", { type: "button", onclick: () => stage(0) }, t("Start the exam"), icon("next"))));
     return h("div.block-page", link("path", ".back", icon("back"), t("Course")),
@@ -603,7 +761,7 @@
           h("button.btn.ghost.bad", { type: "button", onclick: () => clear(confirmBox).append(h("div.confirm", h("p", t("Erase all progress, scores and review history? This cannot be undone.")), h("div.row", h("button.btn.ghost", { type: "button", onclick: () => clear(confirmBox) }, t("Keep my progress")), h("button.btn.primary.danger", { type: "button", onclick: () => { Store.reset(); go("path"); } }, t("Erase everything"))))) }, t("Reset progress")), confirmBox)));
   }
 
-  /* ---------- Basics ("Le basi"): numbers, days, dates, clock times; generators and rounds in js/basics.js ---------- */
+  /* ---------- Basics ("Le basi"): the alphabet, numbers, countries, days, dates, clock times; generators and rounds in js/basics.js ---------- */
   const B = () => I.Basics;
   const stepHash = (id) => { const tp = B().topicOf(id); return "basics-" + tp.id + "-" + (tp.steps.indexOf(id) + 1); };
   // a card per topic (the home screen's "Le basi" section and the hub), as the units' cards
@@ -614,11 +772,12 @@
       done ? h("span.tick", { title: t("Mastered") }, icon("check")) : null));
   }));
   const basicsHome = () => h("section.level.basics-home", { id: "basics-home" },
-    h("header.basics-head", h("h2.it", link("basics", "", "Le basi")), h("p.muted", { dir: "auto" }, t("Numbers, days, dates and the time: short rounds you can play any time, beside the weekly units."))), basicsCards());
-  // "Practise this any time:" under a unit's goals and after its grammar, for the units that teach a step
+    h("header.basics-head", h("h2.it", link("basics", "", "Le basi")), h("p.muted", { dir: "auto" }, t("The alphabet, numbers, countries, days, dates and the time: short rounds you can play any time, beside the weekly units."))), basicsCards());
+  // "Practise this any time:" under a unit's goals and after its grammar, for the units that teach a step: one link per topic
   const basicsLink = (unitId) => {
-    const id = B().forUnit(unitId);
-    return id ? h("p.basics-link", { dir: "auto" }, t("Practise this any time:"), " ", link(stepHash(id), ".link", h("span.it", B().topicOf(id).it + " · " + B().TITLE[id]))) : null;
+    const ids = B().linksFor(unitId);
+    return ids.length ? h("p.basics-link", { dir: "auto" }, t("Practise this any time:"), " ",
+      ...ids.flatMap((id, k) => [k ? ", " : null, link(stepHash(id), ".link", h("span.it", { dir: "ltr" }, B().topicOf(id).it + " · " + B().TITLE[id]))])) : null;
   };
   // Mixed practice: offered once two steps are passed (it says so before)
   const basicsMixCard = () => {
@@ -658,7 +817,7 @@
     const tp = B().topics().find((x) => x.id === topic);
     if (!tp) return h("div.block-page", link("path", ".back", icon("back"), t("Course")),
       h("header.block-head", h("div.eyebrow", t("Basics")), h("h1.it", "Le basi"),
-        h("p.lead", { dir: "auto" }, t("Each step is a round of ten questions, from recognising to writing. You pass a step at 80%; what you miss comes back next time."))), basicsCards(), basicsMixCard());
+        h("p.lead", { dir: "auto" }, t("Each step is a short round of questions, from recognising to writing. You pass a step at 80%; what you miss comes back next time."))), basicsCards(), basicsMixCard());
     const id = n && tp.steps[Number(n) - 1];
     if (!id) {
       const next = tp.steps.find((x) => !B().passed(x));
@@ -673,10 +832,13 @@
         })));
     }
     const host = h("div.block-body"), k = tp.steps.indexOf(id), nx = tp.steps[k + 1], state = { quiet: false };
+    const row = (x) => { const c = B().card(x, id); return h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: c.ltr ? "ltr" : "auto" }, c.label), h("span.it", c.it), sayBtn([{ text: c.say, g: c.g }], { name: c.it }), c.more ? h("span.it.bmore", c.more) : null); };
+    // n1 and n2: every number, a small list per ten (B().grid)
+    const groups = B().grid(id);
     const card = () => { live = null; clear(host).append(
       h("section.gram.bcard", h("h3", { dir: "auto" }, t("How it works")), I.md(B().rules(id).join("\n\n")),
-        h("ul.bex", B().examples(id).map((x) => h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: x.show && x.kind !== "month" ? "ltr" : "auto" }, B().label(x)), h("span.it", x.text), sayBtn(x.text, { name: x.text }))))),
-      h("div.intro", h("p.lead", { dir: "auto" }, t("Score 80% or more to pass this step. What you missed comes back next time.")), quietSwitch(state, B().listens(id)),
+        groups ? h("div.bgrid", groups.map((g) => h("ul.bex.bten", g.map(row)))) : h("ul.bex", B().examples(id).map(row))),
+      h("div.intro", B().roundNote(id) ? h("p.muted.bnote", { dir: "auto" }, B().roundNote(id)) : null, h("p.lead", { dir: "auto" }, t("Score 80% or more to pass this step. What you missed comes back next time.")), quietSwitch(state, B().listens(id)),
         h("button.btn.primary.big", { type: "button", onclick: start }, t("Start"), icon("next")))); };
     const result = (res, practice) => {
       live = null;
@@ -710,7 +872,7 @@
       const u = I.unitById(m[1] + "-" + m[2]);
       view = m[3] && BLOCKS[m[3]] && has(u, m[3]) ? blockView(u, m[3]) : unitView(u);
     } else if ((m = hash.match(/^esame-(a1|a2|b1|b2)$/)) && I.levels[m[1].toUpperCase()]) view = examView(m[1].toUpperCase());
-    else if ((m = hash.match(/^basics(?:-(numbers|days|dates|time|mix)(?:-(\d))?)?$/))) view = basicsView(m[1] === "mix" && m[2] ? null : m[1], m[2]); // #basics-mix-1: the Basics home
+    else if ((m = hash.match(/^basics(?:-(alphabet|numbers|countries|days|dates|time|mix)(?:-(\d))?)?$/))) view = basicsView(m[1] === "mix" && m[2] ? null : m[1], m[2]); // #basics-mix-1: the Basics home
     else if (hash === "review") { view = reviewView(); active = hash; }
     else if (hash === "tutor") { view = tutorView(); active = hash; }
     else if (hash === "listen") { view = listenView(); active = hash; }

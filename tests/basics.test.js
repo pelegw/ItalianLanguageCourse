@@ -124,7 +124,45 @@ const DIGITS = [
 // deck sizes and checksums (FNV-1a of the canonical texts joined by "\n"): a reorder or a changed word fails here
 // (recorded 2026-12-10, after the generators had passed group A)
 const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077], n4: [899, 4201970629], n5: [227, 1390923663], d1: [7, 3192585769],
-  m1: [12, 2357014997], m2: [366, 93266757], t1: [13, 4063175296], t2: [36, 665291810], t3: [132, 2022580360], t4: [276, 446901793] };
+  m1: [12, 2357014997], m2: [366, 93266757], t1: [13, 4063175296], t2: [36, 665291810], t3: [132, 2022580360], t4: [276, 446901793],
+  // the alphabet and countries (recorded 2026-12-10)
+  l1: [26, 4089458929], l2: [33, 3777956171], c1: [29, 3893319027], c2: [58, 1726128343], c3: [29, 3276653958], c4: [6, 3537708182] };
+
+// the alphabet, typed out: the letters' names, spellings, the "di" + article of every capital
+const LETTER_N = ['a', 'bi', 'ci', 'di', 'e', 'effe', 'gi', 'acca', 'i', 'i lunga', 'cappa', 'elle', 'emme', 'enne', 'o', 'pi', 'cu', 'erre', 'esse', 'ti', 'u', 'vu', 'doppia vu', 'ics', 'ipsilon', 'zeta'];
+const SPELL_SPOT = [[10, 'Rossi', 'erre, o, esse, esse, i', 'erre come Roma, o come Otranto, esse come Savona, esse come Savona, i come Imola'],
+  [4, 'Chiara', 'ci, acca, i, a, erre, a', 'ci come Como, acca come hotel, i come Imola, a come Ancona, erre come Roma, a come Ancona'],
+  [23, 'Walter', 'doppia vu, a, elle, ti, e, erre', null], [25, 'Yuri', 'ipsilon, u, erre, i', null], [27, 'De Luca', 'di, e, spazio, elle maiuscola, u, ci, a', null],
+  [28, "D'Amico", "di, apostrofo, a maiuscola, emme, i, ci, o", null],
+  [30, 'marco-bianchi@esempio.it', 'emme, a, erre, ci, o, trattino, bi, i, a, enne, ci, acca, i, chiocciola, esempio punto it', null]];
+const SPELLING = [[10, 'erre, o, esse, esse, i', 'ok'], [10, 'erre o esse esse i', 'ok'], [10, 'Erre-O-Esse-Esse-I.', 'ok'], [10, 'erre, o, doppia esse, i', 'alt'],
+  [10, 'erre o esse i', 'no'], [10, 'r o s s i', 'no'], [10, 'erre o esse esse', 'no'], [10, 'erre o esse esse i i', 'no'], [7, 'emme a doppia ti e o', 'alt'],
+  [24, 'cappa, e, vu, i, enne', 'ok'], [24, 'kappa e vi i enne', 'alt'], [24, 'ci e vu i enne', 'no'], [23, 'vu doppia a elle ti e erre', 'alt'], [23, 'vu a elle ti e erre', 'no'],
+  [25, 'i greca u erre i', 'alt'], [22, 'i a ci o pi o', 'no'], [22, 'i lunga a ci o pi o', 'ok'], [28, 'di apostrofo a maiuscola emme i ci o', 'ok'], [28, 'di apostrofo a emme i ci o', 'no'],
+  [28, 'di, apostrofo, doppia a maiuscola', 'no'], [27, 'di e elle maiuscola u ci a', 'no'],
+  [29, 'a enne enne a punto erre o esse esse i chiocciola esempio punto it', 'ok'], [29, 'a, doppia enne, a, punto, erre, o, doppia esse, i, chiocciola, esempio punto it', 'alt'],
+  [29, 'a enne enne a punto erre o esse esse i chiocciola esempio it', 'no'], [29, 'a enne enne a erre o esse esse i chiocciola esempio punto it', 'no'], [29, 'a enne enne a punto erre o esse esse i @ esempio punto it', 'no']];
+const CAP_OF = ["dell'Argentina", "dell'Australia", "dell'Austria", 'del Belgio', 'del Brasile', 'del Canada', 'della Cina', "dell'Egitto", 'della Francia', 'della Germania',
+  'del Giappone', 'della Grecia', "dell'India", "dell'Inghilterra", "dell'Irlanda", "dell'Italia", 'del Marocco', 'del Messico', 'del Perù', 'della Polonia', 'del Portogallo',
+  'della Russia', 'della Spagna', 'degli Stati Uniti', 'della Svezia', 'della Svizzera', 'della Tunisia', 'della Turchia', 'dei Paesi Bassi'];
+const SAY_SPOT = [['c2', 18, 'Lui è di Berlino. È tedesco.'], ['c2', 19, 'Lei è di Berlino. È tedesca.'], ['c2', 15, 'Lei è del Cairo. È egiziana.'], ['c2', 7, 'Lei è di Bruxelles. È belga.'],
+  ['c2', 47, 'Lei è di Washington. È statunitense.'], ['c2', 57, 'Lei è di Amsterdam. È olandese.'], ['c2', 22, 'Lui è di Atene. È greco.'], ['c2', 39, 'Lei è di Varsavia. È polacca.'],
+  ['c3', 7, "Il Cairo è la capitale dell'Egitto."], ['c3', 17, 'Città del Messico è la capitale del Messico.'], ['c3', 23, 'Washington è la capitale degli Stati Uniti.']];
+TYPED.push(
+  [['letter', 21], 'vu', 'ok'], [['letter', 21], 'vi', 'alt'], [['letter', 21], 'v', 'no'], [['letter', 24], 'i greca', 'alt'], [['letter', 24], 'ìpsilon', 'alt'], [['letter', 24], 'Ipsilon', 'ok'],
+  [['letter', 22], 'doppia vi', 'alt'], [['letter', 22], 'vu doppia', 'alt'], [['letter', 22], 'doppia', 'no'], [['letter', 9], 'i lunga', 'ok'], [['letter', 9], 'i', 'no'], [['letter', 8], 'i lunga', 'no'],
+  [['letter', 7], 'acca', 'ok'], [['letter', 7], 'aca', 'no'], [['letter', 16], 'qu', 'no'], [['letter', 10], 'kappa', 'alt'], [['letter', 23], 'ics', 'ok'], [['letter', 25], 'zeta', 'ok'],
+  [['country', 9], 'la Germania', 'ok'], [['country', 9], 'Germania', 'bare'], [['country', 9], 'il Germania', 'no'], [['country', 23], 'gli Stati Uniti', 'ok'], [['country', 23], 'Stati Uniti', 'bare'],
+  [['country', 23], 'i Stati Uniti', 'no'], [['country', 28], "l'Olanda", 'alt'], [['country', 28], 'i paesi bassi', 'ok'], [['country', 18], 'il Peru', 'accent'], [['country', 13], 'il Regno Unito', 'no'],
+  [['country', 5], 'la Canada', 'no'], [['country', 15], "l' Italia", 'ok'],
+  [['nat', 18], 'tedesco', 'ok'], [['nat', 19], 'tedesca', 'ok'], [['nat', 19], 'tedesco', 'no'], [['nat', 47], 'americana', 'alt'], [['nat', 46], 'americano', 'alt'], [['nat', 46], 'americana', 'no'],
+  [['nat', 16], 'francese', 'ok'], [['nat', 17], 'francesa', 'no'], [['nat', 7], 'belga', 'ok'], [['nat', 26], 'inglese', 'ok'], [['nat', 26], 'britannico', 'no'], [['nat', 56], 'olandese', 'ok'],
+  [['cap', 8], 'della Francia', 'ok'], [['cap', 8], 'di Francia', 'no'], [['cap', 8], 'del Francia', 'no'], [['cap', 15], "dell'Italia", 'ok'], [['cap', 15], "dell' Italia", 'ok'], [['cap', 15], 'della Italia', 'no'],
+  [['cap', 23], 'degli Stati Uniti', 'ok'], [['cap', 23], 'dei Stati Uniti', 'no'], [['cap', 28], 'dei Paesi Bassi', 'ok'], [['cap', 28], "dell'Olanda", 'alt'], [['cap', 13], 'del Regno Unito', 'alt'],
+  [['cap', 18], 'del Peru', 'accent'], [['cap', 7], "dell'Egitto", 'ok'],
+  [['cont', 3], 'il Nord America', 'ok'], [['cont', 3], "l'America del Nord", 'alt'], [['cont', 0], 'Europa', 'bare'], [['cont', 0], 'la Europa', 'no'], [['cont', 4], 'il Nord America', 'no'],
+  [['spell', 10], 'Rossi', 'ok'], [['spell', 10], 'rossi', 'ok'], [['spell', 10], 'Rosi', 'no'], [['spell', 28], "D'Amico", 'ok'], [['spell', 28], 'd’amico', 'ok'], [['spell', 28], "D' Amico", 'ok'],
+  [['spell', 27], 'De Luca', 'ok'], [['spell', 27], 'Deluca', 'no'], [['spell', 29], 'anna.rossi@esempio.it', 'ok'], [['spell', 29], 'anna rossi@esempio.it', 'no'], [['spell', 29], 'annarossi@esempio.it', 'no']);
 
 (async () => {
   const b = await chromium.launch();
@@ -197,21 +235,32 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     eq('months', B.MONTHS.join(' '), X.MON.join(' '));
     throws('item day 7', () => B.item('day', 7)); throws('item month 12', () => B.item('month', 12)); throws('item kind', () => B.item('nope'));
 
+    // the alphabet and the countries against the hand-typed lists
+    X.LETTER_N.forEach((w, i) => { const x = B.item('letter', i); eq('letter ' + i, x.text + ' ' + x.show, w + ' ' + String.fromCharCode(65 + i)); });
+    X.SPELL_SPOT.forEach(([i, w, sp, come]) => { const x = B.item('spell', i); eq('spell ' + w, [x.text, x.spelled, x.come].join(' / '), [w, sp, come].join(' / ')); });
+    X.SPELLING.forEach(([i, given, want]) => eq('spelling ' + B.SPELL[i] + ' ' + JSON.stringify(given), B.checkSpelling(B.item('spell', i), given), want));
+    X.CAP_OF.forEach((w, i) => eq('capital ' + i, B.item('cap', i).text, w));
+    X.SAY_SPOT.forEach(([id, i, w]) => eq(id + ' ' + i, B.items(id)[i].say, w));
+    // every country's article and nationality forms: -o/-a, or one form in -e (and belga)
+    B.COUNTRIES.forEach(([c, m, f]) => { if (!/^(il|la|gli|i) [A-Z]|^l'[AEIOU]/.test(c) || !(m === f ? /(ese|ense|a)$/.test(m) : m.slice(0, -1) === f.slice(0, -1) && /o$/.test(m) && /a$/.test(f))) bad.push('country row ' + c + ' ' + m + ' ' + f); });
+    throws('item letter 26', () => B.item('letter', 26)); throws('item spell', () => B.item('spell', B.SPELL.length)); throws('item nat', () => B.item('nat', 2 * B.COUNTRIES.length));
+
     /* B. typed answers */
     X.TYPED.forEach(([it, given, want]) => eq('check ' + JSON.stringify(it) + ' ' + JSON.stringify(given), B.check(B.item(...it), given), want));
     X.DIGITS.forEach(([it, given, want]) => eq('checkDigits ' + JSON.stringify(it) + ' ' + JSON.stringify(given), B.checkDigits(B.item(...it), given), want));
     // no item accepts another item's canonical form; no alternative is another item's canonical form
     const ids = Object.keys(B.DECKS);
     for (const id of ids) {
-      const xs = B.items(id), canon = new Map(xs.map((x) => [I.norm(x.text), x.i]));
-      if (canon.size !== xs.length) bad.push(id + ': two items say the same');
+      // (a nationality in -e is the same word for him and her: two items, one text)
+      const xs = B.items(id), canon = new Map(xs.map((x) => [I.norm(x.text), x.i])), same = (a, o) => a.kind === 'nat' && o.c === a.c;
+      if (canon.size !== xs.length - xs.filter((x) => x.kind === 'nat' && x.f && x.text === xs[x.i - 1].text).length) bad.push(id + ': two items say the same');
       for (const a of xs) {
-        for (const alt of B.alts(a)) if (canon.has(I.norm(alt))) bad.push(id + ': ' + a.text + ' accepts ' + alt + ', which is item ' + canon.get(I.norm(alt)));
+        for (const alt of B.alts(a)) if (canon.has(I.norm(alt)) && !same(a, xs[canon.get(I.norm(alt))])) bad.push(id + ': ' + a.text + ' accepts ' + alt + ', which is item ' + canon.get(I.norm(alt)));
         if (B.check(a, a.text) !== 'ok') bad.push(id + ': ' + a.text + ' does not accept itself');
         for (const alt of B.alts(a)) if (B.check(a, alt) !== 'alt') bad.push(id + ': ' + a.text + ' gives ' + B.check(a, alt) + ' for its alternative ' + alt);
         // all pairs in decks up to 400; in bigger ones the near neighbours and 200 others
         const others = xs.length <= 400 ? xs : [-10, -1, 1, 10].map((d) => xs[a.i + d]).concat(Array.from({ length: 200 }, (_, k) => xs[(a.i * 7919 + k * 104729) % xs.length]));
-        for (const o of others) if (o && o !== a && B.check(a, o.text) !== 'no') bad.push(id + ': ' + a.text + ' accepts ' + o.text);
+        for (const o of others) if (o && o !== a && !(same(a, o) && o.text === a.text) && B.check(a, o.text) !== 'no') bad.push(id + ': ' + a.text + ' accepts ' + o.text);
       }
     }
 
@@ -227,31 +276,45 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     eq('n3 show', B.items('n3')[32].show, '4,20 €'); eq('m2 show', B.items('m2')[31 + 29 + 2].show + ' ' + B.items('m2')[31 + 29 + 2].long, '3/3 3 marzo');
     eq('t1 ends', B.items('t1').slice(10).map((x) => x.text + ' ' + x.show).join(' | '), 'Sono le undici. 11:00 | È mezzogiorno. 12:00 | È mezzanotte. 00:00');
     eq('t4 show', B.items('t4')[17 * 12 + 6].show, '18:30');
-    const say = B.sayable();
-    eq('sayable count', say.length, 2559);
+    const sayV = B.sayable(), say = sayV.map((x) => x.text);
+    eq('sayable count', say.length, 2762);
     if (new Set(say).size !== say.length) bad.push('sayable has duplicates');
+    // one voice per topic (the owner's rule: the letters, the numbers … never alternate voices): every text of a topic's
+    // steps, and the runs and "Oggi è …", in that topic's voice from the one table
+    const voiceSay = new Map(sayV.map((x) => [x.text, x.g]));
+    if (JSON.stringify(Object.keys(B.VOICE)) !== JSON.stringify(B.topics().map((tp) => tp.id)) || Object.values(B.VOICE).some((g) => !['m', 'f'].includes(g))) bad.push('VOICE: ' + JSON.stringify(B.VOICE));
+    for (const tp of B.topics()) {
+      const gs = new Set();
+      for (const id of tp.steps) { if (B.voiceOf(id) !== B.VOICE[tp.id]) bad.push(id + ': voiceOf ' + B.voiceOf(id)); B.items(id).forEach((x) => B.sayOf(x).forEach((t) => gs.add(voiceSay.get(t)))); }
+      if (gs.size !== 1 || !gs.has(B.VOICE[tp.id])) bad.push(tp.id + ': sayable voices ' + [...gs]);
+    }
+    B.runs().concat([0, 1, 2, 3, 4, 5, 6].map(B.todayTomorrow)).forEach((t) => { if (![B.VOICE.days, B.VOICE.dates].includes(voiceSay.get(t))) bad.push('run voice: ' + t); });
+    // a spelling is long ("... chiocciola, esempio punto it"); no word to spell is ever said as it is written
+    const spells = new Set(B.items('l2').flatMap((x) => [x.spelled, x.come]));
+    B.items('l2').forEach((x) => { if (say.includes(x.text)) bad.push('sayable has the word to spell ' + x.text); });
+    B.items('l1').forEach((x) => { if (say.includes(x.show)) bad.push('sayable has the bare letter ' + x.show); });
     say.forEach((x) => {
       // the full week in order, with commas for the pauses, is the one text over 60 characters (62)
-      if (/\d/.test(x) || x.length > 62 || I.spoken(x) !== x || x !== x.normalize('NFC') || /[’‘]/.test(x)) bad.push('sayable: ' + x);
+      if (/\d/.test(x) || (x.length > 62 && !spells.has(x)) || /[@]/.test(x) || I.spoken(x) !== x || x !== x.normalize('NFC') || /[’‘]/.test(x)) bad.push('sayable: ' + x);
     });
     window.__sums = sums; window.__say = [say.length, say.join('').length];
     return bad;
-  }, { L, TRICKY, FACE_H, FACE_T, FACE_SPOT, TT_H, TT_M, TT_SPOT, DAY_P, MON, MLEN, DATE_SPOT, TYPED, DIGITS, DECKS })));
+  }, { L, TRICKY, FACE_H, FACE_T, FACE_SPOT, TT_H, TT_M, TT_SPOT, DAY_P, MON, MLEN, DATE_SPOT, TYPED, DIGITS, DECKS, LETTER_N, SPELL_SPOT, SPELLING, CAP_OF, SAY_SPOT })));
 
   if (process.env.SUMS) console.log(JSON.stringify(await p.evaluate(() => [window.__sums, window.__say])));
   const base = (process.env.BASE || 'http://localhost:8765') + '/index.html';
 
   /* D. rounds (40 per playable step) and the progress record */
-  await sec('D-E', async () => errs.push(...await p.evaluate(() => {
+  await sec('D-E', async () => errs.push(...await p.evaluate((LN) => {
     const I = ITALIANO, B = I.Basics, S = I.Store, bad = [], R = I.Rounds;
-    window.__sayable = new Set(B.sayable());
+    window.__sayable = new Set(B.sayable().map((x) => x.text));
     S.s.deal = { 'a1-01': { k: 1, t: I.dayNum(), d: [0, 3] } }; // a unit's record: Basics must leave it as it is
     const dealBefore = JSON.stringify(S.s.deal);
     delete S.s.basics;
     const steps = B.topics().flatMap((tp) => tp.steps);
-    if (steps.join() !== 'n1,n2,n3,n4,n5,d1,m1,m2,t1,t2,t3,t4') bad.push('steps: ' + steps);
+    if (steps.join() !== 'l1,l2,n1,n2,n3,n4,n5,c1,c2,c3,c4,d1,m1,m2,t1,t2,t3,t4') bad.push('steps: ' + steps);
     const idxs = (r) => r.flatMap((it) => (it.type === 'match' ? it.basics.list : [it.basics.i]));
-    const SIZE = { face: 3, art: 3, verb: 3 }, joinGap = (p, w) => p.replace('___', w).replace("' ", "'");
+    const SIZE = { face: 3, art: 3, verb: 3 }, PREPS = ['della', 'del', "dell'", 'degli', 'dei'], joinGap = (p, w) => p.replace('___', w).replace("' ", "'");
     const artOdd = [0, 0], artFirst = [0, 0]; // artFirst: rounds whose first "art" item is on day 1, 8 or 11, of all
     for (const id of steps) {
       let prev = null;
@@ -259,29 +322,41 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
       for (let k = 0; k < 40; k++) {
         const r = B.round(id), seen = {}, xs = B.items(id);
         const art1 = r.find((it) => it.basics.mode === 'art'); if (art1) { artFirst[1]++; if ([1, 8, 11].includes(xs[art1.basics.i].d)) artFirst[0]++; }
-        // no more than four of one mode in ten (every step has three or more modes)
+        // no more than four of one mode in ten (every step has three or more modes); n1 asks all 21 numbers, six at most
         const per = {}; r.forEach((it) => { per[it.basics.mode] = (per[it.basics.mode] || 0) + 1; });
-        if (Object.keys(per).length >= 3 && Math.max(...Object.values(per)) > 4) bad.push(id + ': a mode more than four times: ' + JSON.stringify(per));
-        if (r.length !== 10) bad.push(id + ': a round of ' + r.length + ' ' + r.map((it) => it.basics.mode));
+        if (Object.keys(per).length >= 3 && Math.max(...Object.values(per)) > (id === 'n1' ? 6 : 4)) bad.push(id + ': a mode too often: ' + JSON.stringify(per));
+        if (r.length !== (id === 'n1' ? 21 : 10)) bad.push(id + ': a round of ' + r.length + ' ' + r.map((it) => it.basics.mode));
+        // n1 and n2 are dealt as one pool: a number is never twice in a round, whatever the mode
+        if ((id === 'n1' || id === 'n2') && new Set(idxs(r)).size !== idxs(r).length) bad.push(id + ': a number twice in one round: ' + idxs(r).sort((a, b) => a - b));
+        if (id === 'n1' && idxs(r).slice().sort((a, b) => a - b).join() !== Array.from({ length: 21 }, (_, i) => i).join()) bad.push('n1: a round must ask every number 0-20 once: ' + idxs(r));
         if (r.filter((it) => it.again).length > 2 || r.some((it, j) => it.again && j > 1)) bad.push(id + ': misses must be at most 2, first');
         for (const it of r) {
           if (it.key) bad.push(id + ': an item with a key');
           (it.type === 'match' ? it.basics.list : [it.basics.i]).forEach((i) => { const kk = it.basics.mode + i; if (seen[kk]) bad.push(id + ': item ' + i + ' twice in ' + it.basics.mode); seen[kk] = 1; });
           if (it.type === 'match') {
+            if (it.g !== B.voiceOf(id)) bad.push(id + ' match: not in the topic\'s voice: ' + it.g);
             const ok = it.basics.list.every((i, j) => it.pairs[j][0] === xs[i].text && it.pairs[j][1] === B.label(xs[i]));
-            if (it.pairs.length !== 5 || new Set(it.pairs.map((x) => x[1])).size !== 5 || new Set(it.pairs.map((x) => x[0])).size !== 5 || !ok || it.ltr !== !['day', 'month'].includes(xs[it.basics.list[0]].kind)) bad.push(id + ': match pairs ' + JSON.stringify(it.pairs));
+            if (it.pairs.length !== 5 || new Set(it.pairs.map((x) => x[1])).size !== 5 || new Set(it.pairs.map((x) => x[0])).size !== 5 || !ok || it.ltr !== !B.named(xs[it.basics.list[0]])) bad.push(id + ': match pairs ' + JSON.stringify(it.pairs));
             continue;
           }
           const mode = it.basics.mode, x = xs[it.basics.i], want = mode === 'conv' ? it.basics.target : x;
           if (!it.about || !it.rules || it.level !== B.DECKS[id].level || /undefined|\[object|NaN/.test(it.about + it.rules + (it.prompt || '') + (it.after || '') + (it.ask || ''))) bad.push(id + ': tutor fields of ' + mode + ': ' + it.about);
           if (it.sayAfter && !window.__sayable.has(it.sayAfter)) bad.push(id + ' ' + mode + ': says what sayable() does not list: ' + it.sayAfter);
           if (it.audio && !window.__sayable.has(it.audio)) bad.push(id + ' ' + mode + ': plays what sayable() does not list: ' + it.audio);
+          if (it.g !== B.voiceOf(id)) bad.push(id + ' ' + mode + ': not in the topic\'s voice: ' + it.g);
+          // a letter is heard by its name ("acca"), never as the bare letter
+          if (x.kind === 'letter' && (it.audio || it.sayAfter) && [it.audio, it.sayAfter].some((a) => a && a !== LN[x.i])) bad.push(id + ': the voice is given ' + it.audio + ' / ' + it.sayAfter + ' for ' + x.show);
           if (it.type === 'choice') {
             const labels = it.options.map((o) => o.label), n = SIZE[mode] || 4;
             if (!it.nokeys) bad.push(id + ' ' + mode + ': a Basics choice must not take number keys');
             if (new Set(labels).size !== labels.length || labels.length !== n || !(it.answer >= 0 && it.answer < n)) bad.push(id + ' ' + mode + ': options ' + labels);
-            const named = x.kind === 'day' || x.kind === 'month';
+            const named = B.named(x);
             if (!it.options.every((o) => o.it === !(mode === 'hear' && named))) bad.push(id + ' ' + mode + ': options must be marked Italian or digits (left to right), meanings not');
+            if (mode === 'prep') {
+              // di + the article: one of the five, the right one by the country's article, and the sentence the item says
+              if (joinGap(it.prompt, labels[it.answer]) !== x.say || it.after !== x.say || it.sayAfter !== x.say || labels[it.answer] !== x.text.split(/ |(?<=')/)[0] || !labels.every((w) => PREPS.includes(w))) bad.push(id + ' prep: ' + it.prompt + ' / ' + labels);
+              continue;
+            }
             if (mode === 'art' || mode === 'verb') {
               // the wrong word is only an option: what is shown and said after is the item itself
               if (joinGap(it.prompt, labels[it.answer]) !== x.text || it.after !== x.text || it.sayAfter !== x.text) bad.push(id + ' ' + mode + ': ' + it.prompt + ' / ' + labels[it.answer] + ' / ' + it.after);
@@ -292,8 +367,9 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
             it.options.forEach((o, j) => {
               const y = o.ref;
               if (!y || B.check(y, y.text) !== 'ok') bad.push(id + ' ' + mode + ': option ' + o.label + ' is not an item of its own');
-              else if (!['pick', 'seq', 'next', 'conv'].includes(mode) && o.label !== B.label(y)) bad.push(id + ' ' + mode + ': option label ' + o.label + ' is not what its item shows');
-              if ((mode === 'pick' || mode === 'seq' || mode === 'next' || mode === 'conv') && o.label !== y.text) bad.push(id + ' ' + mode + ': option label ' + o.label + ' is not its item');
+              else if (!['pick', 'seq', 'next', 'conv', 'come', 'where'].includes(mode) && o.label !== B.label(y)) bad.push(id + ' ' + mode + ': option label ' + o.label + ' is not what its item shows');
+              // (a spelling option shows the word spelled out)
+              if (['pick', 'seq', 'next', 'conv', 'come', 'where'].includes(mode) && o.label !== (y.kind === 'spell' && mode === 'pick' ? y.spelled : y.text)) bad.push(id + ' ' + mode + ': option label ' + o.label + ' is not its item');
               const acc = B.check(want, y.text) !== 'no' || B.check(y, want.text) !== 'no' || (!named && y.show && B.checkDigits(want, y.show) !== 'no');
               if (acc !== (j === it.answer)) bad.push(id + ' ' + mode + ': option ' + o.label + (acc ? ' is accepted but wrong' : ' is the answer but not accepted') + ' for ' + want.text);
               // (noon and midnight both accept "Sono le dodici.", yet each is a wrong option of the other: only the answer's own forms count)
@@ -309,8 +385,10 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
             }
             if (mode === 'seq' && named) { const sh = it.prompt.split(', ').slice(0, 2); if (it.options.some((o) => sh.includes(o.label))) bad.push(id + ': a shown name is an option: ' + it.prompt); }
           } else if (it.type === 'type') {
-            if ((it.digits ? it.grade(x.show) : it.grade(x.text)) !== 'ok' || it.grade('ciao') !== 'no') bad.push(id + ' ' + mode + ': the typed check of ' + x.text);
-            if (!it.digits) { if (it.answer !== x.text) bad.push(id + ': what is said after a written answer must be the item'); B.alts(x).forEach((a) => { if (it.grade(a) === 'no') bad.push(id + ': an accepted form is refused: ' + a); }); }
+            // a word to spell: written as its letters' names
+            const typed = it.digits ? x.show : x.kind === 'spell' && mode === 'write' ? x.spelled : x.text;
+            if (it.grade(typed) !== 'ok' || it.grade('ciao') !== 'no') bad.push(id + ' ' + mode + ': the typed check of ' + x.text);
+            if (!it.digits) { if (it.answer !== typed) bad.push(id + ': what is said after a written answer must be the item'); B.alts(x).forEach((a) => { if (it.grade(a) === 'no') bad.push(id + ': an accepted form is refused: ' + a); }); }
           } else if (it.type === 'build') {
             const run = it.it.split(', '), names = x.kind === 'day' ? B.DAYS : B.MONTHS, s0 = names.indexOf(run[0]);
             if (!B.runs().includes(it.it) || !it.about || /undefined/.test(it.about)) bad.push(id + ': order text or tutor note: ' + it.it + ' / ' + it.about);
@@ -333,7 +411,7 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     if (!(artOdd[0] >= 0.4 * (artOdd[0] + artOdd[1]))) bad.push('art items on days 1, 8, 11: ' + artOdd[0] + ' of ' + (artOdd[0] + artOdd[1]));
     // worst case with all twelve steps: 1,988 bytes (every mask word 10 digits, six 3-digit misses, 9,999 rounds; random
     // play over 30 x 60 rounds reached 1,838), so 2,304 leaves about 15% headroom
-    if (JSON.stringify(S.s.basics).length >= 2304) bad.push('basics record too big: ' + JSON.stringify(S.s.basics).length);
+    if (JSON.stringify(S.s.basics).length >= 3456) bad.push('basics record too big: ' + JSON.stringify(S.s.basics).length);
     window.__basicsSize = JSON.stringify(S.s.basics).length;
     if (JSON.stringify(S.s.deal) !== dealBefore) bad.push('Basics changed Store.s.deal: ' + JSON.stringify(S.s.deal));
     // misses: at most 2 come back first, labelled; a right answer clears one
@@ -352,12 +430,12 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     if (B.rec('n2').m.includes(ag[0].basics.i) || B.rec('n2').m.length !== 2) bad.push('a right answer should clear a miss: ' + B.rec('n2').m);
     } catch (e) { bad.push('misses did not come back (' + e.message + '): ' + missed + ' / ' + ag.length); }
     // damaged records
-    for (const junk of [undefined, null, 5, 'x', [], { n1: 'x' }, { n1: { k: 'no', d: 'x', m: 4, b: 'z', n: -1, t: 'q' } }, { n1: { k: 3, d: [1, -2, 'x'], m: [1, 1, 900, 'y'], b: 300 } },
+    for (const junk of [undefined, null, 5, 'x', [], { n1: 'x' }, { n1: { k: 'no', d: 'x', m: 4, b: 'z', n: -1, t: 'q' } }, { n1: { k: 3, d: [1, -2, 'x'], m: [1, 1, 900, 'y'], b: 300, p: [1, 99, 'z'] } },
       { n1: { k: 3, d: [0].concat(new Array(5000).fill(0)), m: [1, 1, 900, 2] } }]) {
       S.s.basics = junk;
       try {
         const r = B.round('n1'), rec = B.rec('n1');
-        if (r.length !== 10) bad.push('damaged record ' + JSON.stringify(junk) + ': a round of ' + r.length);
+        if (r.length !== 21) bad.push('damaged record ' + JSON.stringify(junk) + ': a round of ' + r.length);
         if (!Number.isInteger(rec.k) || !rec.m.every((i) => Number.isInteger(i) && i < 21) || new Set(rec.m).size !== rec.m.length || rec.d.length > 2 || !Number.isInteger(rec.n) || (rec.b !== undefined && !(rec.b >= 0 && rec.b <= 100))) bad.push('damaged record not repaired: ' + JSON.stringify(rec).slice(0, 200));
       } catch (e) { bad.push('damaged record ' + JSON.stringify(junk).slice(0, 80) + ' threw ' + e.message); }
     }
@@ -381,16 +459,19 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     ['n3', 'n4', 'n5'].forEach((id) => B.finish(id, 100));
     if (JSON.stringify(B.topicState('numbers')) !== '{"done":5,"total":5}') bad.push('the topic should be mastered');
     S.s.basics.zz9 = { b: 5, q: 'kept' }; S.save();
-    const links = ['a1-02', 'a1-03', 'a1-04', 'a1-05', 'a1-08', 'a1-11'].map(B.forUnit).join();
-    if (links !== 'n1,n2,,t1,d1,m1') bad.push('unit links: ' + links);
+    const links = ['a1-02', 'a1-03', 'a1-04', 'a1-09', 'a1-08', 'a1-10'].map(B.forUnit).join();
+    if (links !== 'c1,n2,,t1,d1,m1') bad.push('unit links: ' + links);
+    // one link per topic a unit teaches
+    const per = ['a1-01', 'a1-02', 'a1-04', 'a1-05', 'a1-09'].map((u) => B.linksFor(u).join('+')).join();
+    if (per !== 'l1,n1+c1,,l2+n1,t1+d1') bad.push('unit links per topic: ' + per);
     return bad;
-  })));
+  }, LETTER_N)));
   await sec('E screens', async () => {
   await p.goto(base + '#'); await p.waitForTimeout(300);
   if (!(await p.$('#basics-home .unit.done .tick'))) errs.push('the home card should show the topic as mastered');
   await p.reload(); await p.waitForTimeout(400);
   if (!(await p.evaluate(() => ITALIANO.Store.s.basics.zz9 && ITALIANO.Store.s.basics.zz9.q === 'kept' && (ITALIANO.Basics.round('n1'), ITALIANO.Store.s.basics.zz9)))) errs.push('an unknown step id should survive a save and a round');
-  for (const [unit, step] of [['a1-02', 'basics-numbers-1'], ['a1-03', 'basics-numbers-2'], ['a1-05', 'basics-time-1'], ['a1-08', 'basics-days-1'], ['a1-11', 'basics-dates-1']]) {
+  for (const [unit, step] of [['a1-01', 'basics-alphabet-1'], ['a1-02', 'basics-numbers-1'], ['a1-02', 'basics-countries-1'], ['a1-03', 'basics-numbers-2'], ['a1-09', 'basics-time-1'], ['a1-05', 'basics-alphabet-2'], ['a1-08', 'basics-days-1'], ['a1-10', 'basics-dates-1'], ['a1-13', 'basics-time-4'], ['a1-17', 'basics-dates-1']]) {
     await p.goto(base + '#' + unit); await p.waitForTimeout(150);
     if (!(await p.$('.unit-head .basics-link a[href="#' + step + '"]'))) errs.push(unit + ': no link to ' + step + ' under the goals');
     await p.goto(base + '#' + unit + '-g'); await p.waitForTimeout(150);
@@ -398,6 +479,98 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
   }
   await p.goto(base + '#a1-04'); await p.waitForTimeout(150);
   if (await p.$('.basics-link')) errs.push('a1-04 teaches no step, so it links to none');
+  });
+
+  /* N. numbers: every number on the cards of n1 and n2, n1 asks all 21, n2's rounds go through all 80 before any comes
+     back, and records saved by the rounds of ten before keep working */
+  await sec('N numbers', async () => {
+  errs.push(...await p.evaluate((L) => {
+    const I = ITALIANO, B = I.Basics, S = I.Store, bad = [], snap = JSON.stringify(S.s.basics || null);
+    const idxs = (r) => r.flatMap((it) => (it.type === 'match' ? it.basics.list : [it.basics.i]));
+    const count = (r) => { const per = {}; r.forEach((it) => { per[it.basics.mode] = (per[it.basics.mode] || 0) + 1; }); return per; };
+    // the cards' groups: 0-9 and 10-20; 21-29, 30-39 … 90-100 (with 100), every number once and in order
+    const g1 = B.grid('n1'), g2 = B.grid('n2');
+    if (JSON.stringify(g1.map((g) => g.map((x) => x.n))) !== JSON.stringify([[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]])) bad.push('n1 card groups: ' + JSON.stringify(g1.map((g) => g.map((x) => x.n))));
+    const tens = g2.map((g) => g[0].n + '-' + g[g.length - 1].n).join();
+    if (tens !== '21-29,30-39,40-49,50-59,60-69,70-79,80-89,90-100' || g2.flat().map((x) => x.n).join() !== Array.from({ length: 80 }, (_, i) => 21 + i).join()) bad.push('n2 card groups: ' + tens);
+    g1.concat(g2).flat().forEach((x) => { if (x.text !== L[x.n] && !(x.n === 100 && x.text === 'cento')) bad.push('card word for ' + x.n + ': ' + x.text); });
+    if (B.grid('n3') !== null || B.roundNote('n3') !== null || B.practised('n1') !== null) bad.push('only n1 and n2 have the full card, the note and the count');
+    // n1: 21 questions, each number once, the modes spread as planned, in mixed order (not 0, 1, 2 …)
+    delete S.s.basics;
+    let inOrder = 0;
+    for (let k = 0; k < 10; k++) {
+      const r = B.round('n1'), ix = idxs(r), per = count(r);
+      if (r.length !== 21 || ix.slice().sort((a, b) => a - b).join() !== Array.from({ length: 21 }, (_, i) => i).join()) bad.push('n1 round: ' + ix);
+      if (JSON.stringify(per) !== '{"hear":6,"pick":3,"seq":3,"dict":3,"write":6}' || r.some((it) => it.type === 'match')) bad.push('n1 modes: ' + JSON.stringify(per));
+      if (ix.every((v, j) => !j || v > ix[j - 1])) inOrder++;
+      r.forEach((it) => it.onFirst && it.onFirst(true));
+    }
+    if (inOrder) bad.push('n1: a round asked the numbers in order');
+    // n1 misses: two come back first, written and labelled, and the round still asks each number once
+    B.rec('n1').m.push(4, 17, 19);
+    const rm = B.round('n1');
+    if (!(rm[0].again && rm[1].again && !rm[2].again && rm[0].basics.mode === 'write' && rm[1].basics.mode === 'write') || rm.length !== 21 || new Set(idxs(rm)).size !== 21 || ![4, 17, 19].includes(rm[0].basics.i)) bad.push('n1 misses: ' + rm.map((it) => it.basics.i + (it.again ? '!' : '')).join());
+    if (rm.filter((it) => it.basics.mode === 'write').length !== 6) bad.push('n1 with misses: six written questions in all');
+    // n2: ten questions a round; with every answer right, the first 80 numbers dealt are all 80, a round never holds a
+    // number twice (also where one pass ends and the next begins), and no number is in two rounds in a row
+    delete S.s.basics;
+    const fresh = [];
+    let prevR = [];
+    for (let k = 0; k < 30; k++) {
+      const c = B.practised('n2');
+      // before each of the first six rounds: 14 more numbers each round (a match of five and nine single questions)
+      if (k < 6 && (c.n !== 14 * k || c.of !== 80 || c.again)) bad.push('n2 count before round ' + (k + 1) + ': ' + JSON.stringify(c));
+      if (k === 6 && !(c.again && c.n === 14)) bad.push('n2 count after a full pass: ' + JSON.stringify(c));
+      const r = B.round('n2'), ix = idxs(r.filter((it) => !it.again));
+      if (r.length !== 10 || new Set(idxs(r)).size !== idxs(r).length) bad.push('n2 round ' + (k + 1) + ': ' + idxs(r));
+      fresh.push(...ix);
+      if (ix.some((i) => prevR.includes(i))) bad.push('n2: rounds ' + k + ' and ' + (k + 1) + ' share ' + ix.filter((i) => prevR.includes(i)));
+      prevR = ix;
+      r.forEach((it) => it.onFirst && it.onFirst(true));
+    }
+    if (new Set(fresh.slice(0, 80)).size !== 80) bad.push('n2: the first 80 numbers dealt are not all 80: ' + new Set(fresh.slice(0, 80)).size);
+    // the card line follows the count
+    delete S.s.basics;
+    if (!/0 of 80/.test(B.roundNote('n2'))) bad.push('n2 note: ' + B.roundNote('n2'));
+    B.round('n2');
+    if (!/14 of 80/.test(B.roundNote('n2'))) bad.push('n2 note after a round: ' + B.roundNote('n2'));
+    // records saved by the rounds of ten (n1 dealt ten at a time, n2 by mode) keep working: no reset, the best score
+    // and the misses kept, n2's pass through the deck goes on from where it was
+    const mask = (list) => { const a = [0]; list.forEach((i) => { const w = 1 + (i >> 5); while (a.length <= w) a.push(0); a[w] = (a[w] | (1 << (i & 31))) >>> 0; }); return a; };
+    const n2seen = Array.from({ length: 50 }, (_, i) => (i * 7) % 80);   // 50 numbers dealt before
+    S.s.basics = { n1: { k: 77, t: I.dayNum() - 3, d: mask([0, 1, 2, 5, 8, 9, 13, 14, 20]), m: [6, 11], b: 70, n: 4 }, n2: { k: 5, t: I.dayNum() - 1, d: mask(n2seen), m: [12], b: 90, n: 9 } };
+    S.s.basics.n2.d[0] = 2;   // two passes made before
+    const before = B.practised('n2');
+    if (before.n !== 50 || !before.again) bad.push('old n2 record: count ' + JSON.stringify(before));
+    if (B.best('n1') !== 70 || B.passed('n1') || B.best('n2') !== 90 || !B.passed('n2')) bad.push('old records: best scores not kept');
+    const o1 = B.round('n1'), o2 = B.round('n2');
+    if (o1.length !== 21 || new Set(idxs(o1)).size !== 21 || !o1[0].again || ![6, 11].includes(o1[0].basics.i)) bad.push('old n1 record: ' + idxs(o1));
+    if (o2.length !== 10 || !o2[0].again || o2[0].basics.i !== 12 || idxs(o2.filter((it) => !it.again)).some((i) => n2seen.includes(i))) bad.push('old n2 record: the round did not go on with the numbers not yet dealt: ' + idxs(o2));
+    if (B.practised('n2').n !== 50 + idxs(o2.filter((it) => !it.again)).length) bad.push('old n2 record: count after a round ' + JSON.stringify(B.practised('n2')));
+    if (B.best('n1') !== 70 || B.rec('n1').k !== 77 || B.rec('n1').n !== 4) bad.push('old n1 record changed: ' + JSON.stringify(B.rec('n1')));
+    // passing n1: 80% of 21 (the runner rounds: 17 right is 81%, 16 is 76%)
+    B.finish('n1', Math.round(16 / 21 * 100)); if (B.passed('n1')) bad.push('16 of 21 should not pass n1');
+    B.finish('n1', Math.round(17 / 21 * 100)); if (!B.passed('n1')) bad.push('17 of 21 should pass n1');
+    S.s.basics = JSON.parse(snap); if (S.s.basics === null) delete S.s.basics; S.save();
+    return bad;
+  }, L));
+  // on screen: every number on the card (its digits, its word, a Listen button naming it), the n2 count, in Hebrew too
+  for (const code of ['en', 'he']) {
+    await p.goto(base + '#basics'); await p.waitForTimeout(100); await p.selectOption('#top-lang', code); await p.waitForTimeout(200);
+    for (const [hash, from, to, groups] of [['basics-numbers-1', 0, 20, 2], ['basics-numbers-2', 21, 100, 8]]) {
+      await p.goto(base + '#' + hash); await p.waitForTimeout(150);
+      const got = await p.evaluate(() => ({ groups: document.querySelectorAll('.bgrid ul.bten').length,
+        cells: [...document.querySelectorAll('.bgrid li')].map((li) => [li.querySelector('.bdig').textContent, li.querySelector('.it').textContent, (li.querySelector('button.say') || { getAttribute: () => '' }).getAttribute('aria-label')]),
+        note: (document.querySelector('.intro .bnote') || {}).textContent || '', dirs: [...document.querySelectorAll('.bgrid .bdig, .bgrid .it')].map((e) => getComputedStyle(e).direction) }));
+      const want = Array.from({ length: to - from + 1 }, (_, k) => String(from + k));
+      if (got.groups !== groups || got.cells.map((c) => c[0]).join() !== want.join()) errs.push(code + ' ' + hash + ': the card should list every number by tens: ' + got.groups + ' / ' + got.cells.map((c) => c[0]).join());
+      const words = await p.evaluate((ns) => ns.map((n) => ITALIANO.Basics.num(Number(n))), want);
+      got.cells.forEach((c, k) => { if (c[1] !== words[k] || !c[2].includes(words[k])) errs.push(code + ' ' + hash + ': card cell ' + c.join(' / ')); });
+      if (got.dirs.some((d) => d !== 'ltr')) errs.push(code + ' ' + hash + ': card digits and words must read left to right');
+      if (!got.note || (code === 'he' && !/[֐-׿]/.test(got.note)) || (from === 21 && !/\d+\D+80\b/.test(got.note))) errs.push(code + ' ' + hash + ': the round note: ' + got.note);
+    }
+  }
+  await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(150);
   });
 
   // card example words that break across lines or stick out of their cell (a wrap between words is fine)
@@ -418,13 +591,14 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
   /* F and G. play every step in en, ru and he at phone width, with the voice recorded (as tools/voice-list.js does) */
   // a saved learner from before Basics: no basics and no deal record
   await p.setViewportSize({ width: 380, height: 800 });
-  await p.evaluate(() => { localStorage.setItem('italiano.state.v1', JSON.stringify({ v: 1, t: 1, xp: 120, streak: { last: '', n: 0, best: 0 }, units: { 'a1-01': { w: 1, g: 1 } }, tests: {}, days: {}, prefs: { rate: 0.9, voice: 'claude', autoSpeak: true } })); });
+  await p.evaluate(() => { localStorage.setItem('italiano.state.v1', JSON.stringify({ v: 1, t: 1, xp: 120, streak: { last: '', n: 0, best: 0 }, units: { 'a1-01': { w: 1, g: 1 } }, tests: {}, days: {}, prefs: { rate: 0.9, voice: 'claude', autoSpeak: true }, ep: { A1: 2 } })); });
   await p.reload(); await p.waitForTimeout(500);
   if (await p.evaluate(() => 'basics' in ITALIANO.Store.s || 'deal' in ITALIANO.Store.s || ITALIANO.Store.s.xp !== 120)) errs.push('test setup: the old saved state did not load');
   await p.evaluate(() => {
     const S = ITALIANO.Speech; window.__said = [];
     S.remote = { voice: true, listen: false }; S.ttsOff = false;
-    S.sayRemote = (lines) => { for (const l of lines) window.__said.push(String(l.text || '').normalize('NFC').replace(/\s+/g, ' ').trim()); return Promise.resolve(true); };
+    // each line with its voice: what is said must be in sayable() with that same voice
+    S.sayRemote = (lines) => { for (const l of lines) window.__said.push(l.g + '\n' + String(l.text || '').normalize('NFC').replace(/\s+/g, ' ').trim()); return Promise.resolve(true); };
   });
   const over = async (what) => { const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); if (o > 2) errs.push(what + ': scrolls sideways by ' + o + 'px'); };
   const shot = (name) => p.screenshot({ path: OUT + name + '.png' });
@@ -444,10 +618,10 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     await p.goto(base + '#'); await p.waitForTimeout(200);
     await p.selectOption('#top-lang', code); await p.waitForTimeout(300);
     await p.evaluate(() => window.scrollTo(0, document.getElementById('basics-home').getBoundingClientRect().top + scrollY - 120)); await p.waitForTimeout(100);
-    if ((await p.$$('#basics-home .unit')).length !== 4) errs.push(code + ': the home section should list four topics');
+    if ((await p.$$('#basics-home .unit')).length !== 6) errs.push(code + ': the home section should list six topics');
     await over(code + ' home'); await shot('basics-home-' + code);
     await p.goto(base + '#basics'); await p.waitForTimeout(200); await over(code + ' #basics'); await shot('basics-hub-' + code);
-    for (const tp of ['numbers', 'days', 'dates', 'time']) { await p.goto(base + '#basics-' + tp); await p.waitForTimeout(200); await over(code + ' #basics-' + tp); if (tp !== 'days') await shot('basics-' + tp + '-' + code); }
+    for (const tp of ['alphabet', 'numbers', 'countries', 'days', 'dates', 'time']) { await p.goto(base + '#basics-' + tp); await p.waitForTimeout(200); await over(code + ' #basics-' + tp); if (tp !== 'days') await shot('basics-' + tp + '-' + code); }
     const shots = {};
     const once = async (name) => { if (!shots[name] && code !== 'ru') { shots[name] = 1; await p.screenshot({ path: OUT + name + '-' + code + '.png', fullPage: true }); } };
     for (const [id, hash] of STEPS) {
@@ -515,13 +689,16 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
           for (const w of q.it.split(', ')) await p.click('.bank .tile:text-is("' + w + '")');
           await p.click('.q .btn.primary');
         } else if (q.kind === 'type') {
-          let text = q.digits ? x.show : x.text;
+          let text = q.answer;   // what the item wants: digits, words, or a word spelled out
           const isNum = x.kind === 'num' && !q.digits, isClock = /^(clock|noon|midnight)$/.test(x.kind) && !q.digits;
           // an accepted other form that says the same 12-hour time another way (e quaranta / meno venti, e mezzo, without "Sono")
           const alt = id === 't1' ? null : q.alts.find((a) => a !== x.text && a.split(' ').length > 3 && !/ in punto|tredici|quattordici|sedici|diciassette|diciotto|diciannove|venti(?!cinque)\b|ventuno|ventidue|ventitré/.test(a.split(/ e | meno /)[0]));
           if (isNum && !did.wrong && id === 'n1') text = 'ventiuno';
           else if (isNum && !did.note && x.text.length > 4) text = await p.evaluate((x) => { const B = ITALIANO.Basics, y = B.items(x.step)[x.idx]; for (let k = 2; k < y.text.length - 1; k++) { const g = y.text.slice(0, k) + ' ' + y.text.slice(k); if (B.check(y, g) === 'joined') return g; } return y.text; }, x);
           else if (isClock && !did.alt && alt) text = alt;
+          // the other accepted names: vi, i greca, doppia vi; americano; l'Olanda; l'America del Nord; "doppia esse" in a spelling
+          else if (/^(letter|country|cont|nat|cap)$/.test(x.kind) && q.alts.length && !did['v' + id]) { did['v' + id] = 1; text = q.alts[q.alts.length - 1]; }
+          else if (x.kind === 'spell' && q.mode === 'write' && !did.doppia && /(\b[a-z]+), \1,/.test(text)) { did.doppia = 1; text = text.replace(/(\b[a-z]+), \1,/, 'doppia $1,'); }
           await p.fill('input.answer', text); await p.click('.q .btn.primary'); await p.waitForTimeout(80);
           const note = await p.evaluate(() => { const r = document.querySelector('.rfoot.show'); return r && r.className + ' ' + (r.querySelector('.rnote') || {}).textContent; });
           if (code === 'he' && !(await p.$('.rfoot.show strong span[dir=ltr]'))) errs.push('he: the feedback title is not in a left-to-right span');
@@ -550,10 +727,41 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
   }
   await sec('F after', async () => {
   const kept = await p.evaluate(() => { const S = ITALIANO.Store.s; return [S.units['a1-01'] && S.units['a1-01'].w, S.xp >= 120].concat(ITALIANO.Basics.topics().flatMap((tp) => tp.steps).map((id) => S.basics && S.basics[id] && S.basics[id].n)); });
-  if (JSON.stringify(kept) !== '[1,true' + ',3'.repeat(12) + ']') errs.push('a learner from before Basics should keep units and XP, and have three rounds per step: ' + JSON.stringify(kept));
-  const unsaid = await p.evaluate(() => { const ok = new Set(ITALIANO.Basics.sayable()); return [window.__said.length, [...new Set(window.__said.filter((x) => !ok.has(x)))]]; });
+  if (JSON.stringify(kept) !== '[1,true' + ',3'.repeat(18) + ']') errs.push('a learner from before Basics should keep units and XP, and have three rounds per step: ' + JSON.stringify(kept));
+  const unsaid = await p.evaluate(() => { const ok = new Set(ITALIANO.Basics.sayable().map((x) => x.g + '\n' + x.text)); return [window.__said.length, [...new Set(window.__said.filter((x) => !ok.has(x)))]]; });
   if (unsaid[0] < 50 || unsaid[1].length) errs.push('the voice was given text outside sayable(): ' + JSON.stringify(unsaid));
   if (!/Basics\.sayable/.test(require('fs').readFileSync(require('path').join(__dirname, '..', 'tools', 'voice-list.js'), 'utf8'))) errs.push('tools/voice-list.js does not list Basics.sayable()');
+  });
+  // one voice per topic, as heard: every Listen button on every step's card, and a mix and a unit's extras played
+  // through the runner, give the voice only lines in their topic's voice (VOICE)
+  await sec('one voice per topic', async () => {
+  await p.evaluate(() => { const S = ITALIANO.Speech; S.__sayV = S.sayRemote; S.remote = { voice: true, listen: false }; S.ttsOff = false; window.__heard = []; S.sayRemote = (lines) => { window.__heard.push(...lines.map((l) => l.g)); return Promise.resolve(true); }; });
+  for (const [id, hash] of STEPS) {
+    await p.goto(base + '#basics-' + hash); await p.waitForTimeout(120);
+    const r = await p.evaluate(async (id) => { window.__heard = []; const bs = [...document.querySelectorAll('.bcard .bex button.say')]; bs.forEach((b) => b.click()); await new Promise((go) => setTimeout(go, 60)); return [bs.length, window.__heard.splice(0), ITALIANO.Basics.voiceOf(id)]; }, id);
+    if (!r[0] || r[1].length !== r[0] || r[1].some((g) => g !== r[2])) errs.push('card ' + id + ': ' + r[0] + ' buttons, voices ' + [...new Set(r[1])] + ' (want ' + r[2] + ')');
+  }
+  errs.push(...await p.evaluate(async () => {
+    const I = ITALIANO, B = I.Basics, S = I.Store, bad = [], host = document.getElementById('main'), wait = (ms) => new Promise((go) => setTimeout(go, ms));
+    const snap = JSON.stringify([S.s.deal, S.s.basics]);
+    ['l1', 'n1', 'c1', 'd1', 'm1', 't1', 'n4'].forEach((id) => B.finish(id, 100));
+    const its = [];
+    for (let k = 0; k < 6; k++) its.push(...B.mixed(10));
+    for (const u of Object.keys(B.UNITS)) its.push(...B.forRound(u, 2));
+    for (const it of its) {
+      if (it.g !== B.voiceOf(it.basics.step)) { bad.push('mix/extra ' + it.basics.step + ' ' + it.basics.mode + ': voice ' + it.g); continue; }
+      // played: the question, and a wrong answer's feedback (which says the answer)
+      host.textContent = ''; window.__heard = []; const run = I.run(host, [it], { quiet: true }); await wait(30);
+      const opt = host.querySelector('.opt'), inp = host.querySelector('input.answer'), tile = host.querySelector('.match .col:first-child .tile');
+      if (opt) opt.click(); else if (inp) { inp.value = 'xyz'; host.querySelector('.q .btn.primary').click(); } else if (tile) tile.click();
+      await wait(30); run.stop();
+      if (window.__heard.some((g) => g !== B.voiceOf(it.basics.step))) bad.push('mix/extra ' + it.basics.step + ' ' + it.basics.mode + ' said in ' + [...new Set(window.__heard)]);
+    }
+    if (its.length < 40) bad.push('one voice: only ' + its.length + ' mix and extra items');
+    const [d, b] = JSON.parse(snap); S.s.deal = d; S.s.basics = b; S.save();
+    return bad;
+  }));
+  await p.evaluate(() => { const S = ITALIANO.Speech; S.sayRemote = S.__sayV; });
   });
   // every card at 320 and 1200 px, in English and Hebrew: no word split, nothing sideways
   await sec('card widths', async () => {
@@ -591,7 +799,7 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
   await sec('weak replay', async () => {
   await p.evaluate(() => { ITALIANO.Basics.finish('n1', 100); });
   await p.goto(base + '#basics-numbers-1'); await p.waitForTimeout(150); await p.click('.intro .btn.primary');
-  for (let k = 0; k < 40 && !(await p.$('.result')); k++) {
+  for (let k = 0; k < 160 && !(await p.$('.result')); k++) {
     const cont = await p.$('.rfoot.show .btn.primary'); if (cont) { await cont.click(); continue; }
     if (await p.$('.opt:not(:disabled)')) { await p.click('.opt:not(.right) >> nth=0'); continue; }
     if (await p.$('input.answer')) { await p.fill('input.answer', 'xx'); await p.click('.q .btn.primary'); continue; }
@@ -681,7 +889,7 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     Sp.say = say;
     if (said.some((x) => /\d/.test(x))) bad.push('a digits answer was said with digits: ' + said);
     // "can't listen now": no listening item in the round
-    for (const id of ['n1', 'n3', 't2', 't4', 'm2', 'd1']) { const r = B.round(id, { quiet: true }); if (r.some((it) => it.audio || it.hidden)) bad.push(id + ': a listening item in a quiet round'); }
+    for (const id of ['n1', 'n3', 't2', 't4', 'm2', 'd1', 'l1', 'l2', 'c1', 'c4']) { const r = B.round(id, { quiet: true }); if (r.some((it) => it.audio || it.hidden)) bad.push(id + ': a listening item in a quiet round'); }
     // mixed practice: closed below two passed steps, then ten items from passed steps, no mode over three, one written at least, misses first
     delete S.s.basics; B.finish('n1', 100);
     try { B.mixed(10); bad.push('mixed practice with one passed step'); } catch (e) { /* closed */ }
@@ -770,7 +978,7 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
       look(q);
       const wrong = n % 4 === 3;
       if (q.type === 'choice') await p.click('.opt >> nth=' + (wrong ? (q.answer + 1) % q.n : q.answer));
-      else if (q.type === 'type') { await p.fill('input.answer', wrong ? 'xyz' : q.text); await p.click('.q .btn.primary'); }
+      else if (q.type === 'type') { await p.fill('input.answer', wrong ? 'xyz' : q.answer); await p.click('.q .btn.primary'); }
       else if (q.type === 'build') { for (const w of q.it.split(', ')) await p.click('.bank .tile:text-is("' + w + '")'); await p.click('.q .btn.primary'); }
       else if (q.type === 'match') { for (const [w, d] of q.pairs) { await p.click('.match .col:first-child .tile:text-is("' + w + '")'); await p.click('.match .col:last-child .tile:text-is("' + d + '")'); } }
       else { errs.push('K: stuck on ' + q.type); return false; }
@@ -816,7 +1024,7 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
     const snap = JSON.stringify([S.s.deal, S.s.basics]);
     ['t1', 't2', 't3'].forEach((id) => B.finish(id, 100));
     const slot = [{}, {}], wrote = {};
-    for (let k = 0; k < 120; k++) B.forRound('a1-05', 2).forEach((it, j) => { slot[j][it.basics.step] = 1; if (it.basics.mode === 'write') wrote[it.basics.step] = 1; });
+    for (let k = 0; k < 120; k++) B.forRound('a1-09', 2).forEach((it, j) => { slot[j][it.basics.step] = 1; if (it.basics.mode === 'write') wrote[it.basics.step] = 1; });
     for (const id of ['t1', 't2', 't3']) { if (!slot[0][id] || !slot[1][id]) bad.push('unit extras: ' + id + ' not in both slots ' + JSON.stringify(slot)); if (!wrote[id]) bad.push('unit extras: ' + id + ' never written'); }
     const [d, b] = JSON.parse(snap); S.s.deal = d; S.s.basics = b; S.save();
     return bad;
@@ -890,6 +1098,54 @@ const DECKS = { n1: [21, 2314744332], n2: [80, 3334012506], n3: [500, 3922668077
   await p.screenshot({ path: OUT + 'basics-practice-card-he.png', fullPage: true });
   await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(150);
   await p.evaluate(() => { const Sp = ITALIANO.Speech; Sp.say = Sp.__say; Sp.canSpeak = Sp.__canK; });
+  });
+
+  /* L. the alphabet and countries steps by keyboard only, in Hebrew, without listening: every item quiet, nothing said */
+  await sec('L keyboard', async () => {
+  await p.goto(base + '#basics'); await p.waitForTimeout(100); await p.selectOption('#top-lang', 'he'); await p.waitForTimeout(200);
+  await p.evaluate(() => { const Sp = ITALIANO.Speech; Sp.__sayL = Sp.say; window.__said3 = []; Sp.say = (x) => { window.__said3.push(String(x)); return Promise.resolve(true); }; Sp.__canL = Sp.canSpeak; Sp.canSpeak = () => true; });
+  for (const [id, hash] of STEPS.filter(([id]) => /^[lc]\d$/.test(id))) {
+    await p.goto(base + '#'); await p.waitForTimeout(60); await p.goto(base + '#basics-' + hash); await p.waitForTimeout(150);
+    const before = await p.evaluate((id) => JSON.stringify(ITALIANO.Store.s.basics && ITALIANO.Store.s.basics[id] || {}), id);
+    // the switch (when the step listens) and Start, by keyboard
+    if (await p.$('#basics-quiet')) { await p.focus('#basics-quiet'); await p.keyboard.press('Space'); if (!(await p.isChecked('#basics-quiet'))) errs.push('L ' + id + ': the switch did not take Space'); }
+    await p.focus('.intro .btn.primary'); await p.keyboard.press('Enter');
+    let n = 0;
+    for (; n < 60; n++) {
+      await p.waitForTimeout(60);
+      if (await p.$('.result')) break;
+      if (await p.$('.rfoot.show .btn.primary')) { await p.waitForTimeout(420); await p.keyboard.press('Enter'); continue; }
+      const q = await p.evaluate(() => { const it = window.__cur; if (!it || !document.querySelector('.stage .q')) return null; return { type: it.type, quiet: !!it.quiet, audio: !!it.audio, answer: it.answer, pairs: it.pairs, n: it.options ? it.options.length : 0, mode: it.basics.mode, ask: (document.querySelector('.stage .ask') || {}).textContent || '' }; });
+      if (!q) continue;
+      if (!q.quiet || q.audio) errs.push('L ' + id + ' ' + q.mode + ': not quiet, or listens');
+      if (q.ask && !/[\u0590-\u05ff]/.test(q.ask)) errs.push('L he: an instruction line in English: ' + q.ask);
+      if (q.type === 'choice') {
+        // the first option takes the focus after a key; Tab to the right one, then Enter (not within 400 ms)
+        await p.keyboard.press('Shift'); await p.waitForTimeout(80);
+        for (let k = 0; k < q.answer; k++) await p.keyboard.press('Tab');
+        const ok = await p.evaluate((a) => document.activeElement === document.querySelectorAll('.stage .opt')[a], q.answer);
+        if (!ok) { errs.push('L ' + id + ': Tab did not reach option ' + q.answer); await p.evaluate((a) => document.querySelectorAll('.stage .opt')[a].focus(), q.answer); }
+        await p.waitForTimeout(420); await p.keyboard.press('Enter');
+      } else if (q.type === 'type') {
+        await p.waitForTimeout(60); await p.keyboard.type(q.answer); await p.keyboard.press('Enter');
+      } else if (q.type === 'match') {
+        for (const [w, d] of q.pairs) for (const [col, t] of [['first', w], ['last', d]]) {
+          await p.evaluate(([col, t]) => [...document.querySelectorAll('.match .col:' + col + '-child .tile')].find((e) => e.textContent === t).focus(), [col, t]);
+          await p.keyboard.press('Enter'); await p.waitForTimeout(30);
+        }
+      } else { errs.push('L ' + id + ': stuck on ' + q.type); break; }
+    }
+    const res = await p.$('.result') ? await p.textContent('.result .score') : null;
+    if (res !== '100%') errs.push('L ' + id + ': played by keyboard, the round ended with ' + res);
+    const after = await p.evaluate((id) => JSON.stringify(ITALIANO.Store.s.basics && ITALIANO.Store.s.basics[id] || {}), id);
+    // a step that listens: a quiet round is practice; one without listening questions counts
+    const listens = await p.evaluate((id) => ITALIANO.Basics.listens(id), id), b0 = JSON.parse(before), b1 = JSON.parse(after);
+    if (listens ? (b1.n || 0) !== (b0.n || 0) : (b1.n || 0) !== (b0.n || 0) + 1) errs.push('L ' + id + ': rounds before/after ' + b0.n + '/' + b1.n + (listens ? ' (practice must not count)' : ' (should count)'));
+  }
+  const said = await p.evaluate(() => window.__said3.splice(0));
+  if (said.length) errs.push('L: a round without listening said ' + said.slice(0, 5));
+  await p.evaluate(() => { const Sp = ITALIANO.Speech; Sp.say = Sp.__sayL; Sp.canSpeak = Sp.__canL; });
+  await p.selectOption('#top-lang', 'en'); await p.waitForTimeout(150);
   });
 
   /* I. the language packs: every Basics string translated, its Italian (**…**) untouched */

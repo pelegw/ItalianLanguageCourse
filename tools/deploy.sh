@@ -6,11 +6,13 @@
 #
 # What it does on the server: installs Docker with the Compose and Buildx plugins and rsync, adds 1 GB of swap
 # if there is none, copies this folder to ~/italiano, writes ~/italiano/.env the first time only (a new database
-# password; the Google, Azure, admin and invite-code settings from the local .env; DEV_LOGIN off), then builds
+# password; the Google, Azure, recorded-audio and ElevenLabs, admin and invite-code settings from the local .env; DEV_LOGIN off), then builds
 # and starts the containers on ports 80 and 443 (443 with a self-signed certificate, for Cloudflare's "Full" mode).
 # nginx is restarted after every update (single-file mounts keep the old inode after rsync, and the template is read only at start);
 # that restart is what announces a new course version (nginx/version.sh), so the version before and after is printed.
-# An existing .env on the server is kept; only a missing COMPOSE_FILE line is added to it.
+# An existing .env on the server is kept; only a missing COMPOSE_FILE line and missing recorded-audio lines
+# (AUDIO_BUCKET, AUDIO_PREFIX, AUDIO_REGION, ELEVENLABS_VOICE_*, ELEVENLABS_MODEL, ELEVENLABS_SPEED, ELEVENLABS_API_KEY,
+# ELEVENLABS_LIVE, ELEVENLABS_MONTHLY_CREDITS, ELEVENLABS_CONCURRENCY) are added to it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 TARGET="${1:?usage: tools/deploy.sh user@server [private-key]}"; KEY="${2:-}"
@@ -50,19 +52,32 @@ REMOTE
 BEFORE=$(version || true)
 echo "== 2/4 Course files"
 rsync -az --delete -e "${SSH[*]}" \
-  --exclude .git --exclude .env --exclude node_modules --exclude tests/out --exclude tools/.packwork --exclude tools/tutor-eval --exclude nginx/certs --exclude '*.log' \
+  --exclude .git --exclude .env --exclude node_modules --exclude tests/out --exclude recordings --exclude tools/.packwork --exclude tools/tutor-eval --exclude nginx/certs --exclude '*.log' \
   ./ "$TARGET:italiano/"
 
 echo "== 3/4 Settings"
-# Only these lines travel, and only when the server has no .env yet. Nothing is printed.
-grep -E '^(GOOGLE_CLIENT_ID|GOOGLE_CLIENT_SECRET|ADMIN_EMAILS|INVITE_CODE_SHA512|AZURE_SPEECH_KEY|AZURE_SPEECH_REGION|AZURE_SPEECH_ENDPOINT|AZURE_STT_CONCURRENCY|AZURE_VOICE_[A-Z0-9]+)=' .env |
-  remote "PUBLIC_URL='$PUBLIC_URL' bash -c '
-    cd ~/italiano
-    if [ -f .env ]; then cat >/dev/null; echo \"kept the .env already on the server\"; exit 0; fi
-    umask 077
-    { echo \"PUBLIC_URL=\$PUBLIC_URL\"; echo BIND=0.0.0.0; echo HTTP_PORT=80; echo DEV_LOGIN=0
-      echo \"POSTGRES_PASSWORD=\$(head -c 24 /dev/urandom | od -An -tx1 | tr -d \" \\n\")\"; cat; } > .env
-    echo \"wrote .env (\$(wc -l < .env) lines)\"'"
+# Only these lines travel. A server with no .env gets them all; one that has a .env keeps it, and only the
+# recorded-audio lines it lacks (bucket, prefix, region, ElevenLabs voices, model, speed, key, live switch, monthly
+# credits, concurrency) are added. Nothing is printed: the key goes through ssh's standard input, never a command line.
+SETTINGS=$(cat <<'REMOTE'
+cd ~/italiano
+if [ -f .env ]; then
+  added=0; [ -n "$(tail -c 1 .env)" ] && echo >> .env
+  while IFS= read -r line; do
+    k=${line%%=*}
+    case "$k" in AUDIO_BUCKET|AUDIO_PREFIX|AUDIO_REGION|ELEVENLABS_VOICE_M|ELEVENLABS_VOICE_M2|ELEVENLABS_VOICE_F|ELEVENLABS_VOICE_F2|ELEVENLABS_MODEL|ELEVENLABS_SPEED|ELEVENLABS_API_KEY|ELEVENLABS_LIVE|ELEVENLABS_MONTHLY_CREDITS|ELEVENLABS_CONCURRENCY) ;; *) continue ;; esac
+    grep -q "^$k=" .env || { printf '%s\n' "$line" >> .env; added=$((added + 1)); }
+  done
+  echo "kept the .env already on the server ($added recorded-audio lines added)"; exit 0
+fi
+umask 077
+{ echo "PUBLIC_URL=$PUBLIC_URL"; echo BIND=0.0.0.0; echo HTTP_PORT=80; echo DEV_LOGIN=0
+  echo "POSTGRES_PASSWORD=$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"; cat; } > .env
+echo "wrote .env ($(wc -l < .env) lines)"
+REMOTE
+)
+{ grep -E '^(GOOGLE_CLIENT_ID|GOOGLE_CLIENT_SECRET|ADMIN_EMAILS|INVITE_CODE_SHA512|AZURE_SPEECH_KEY|AZURE_SPEECH_REGION|AZURE_SPEECH_ENDPOINT|AZURE_STT_CONCURRENCY|AZURE_VOICE_[A-Z0-9]+|AUDIO_BUCKET|AUDIO_PREFIX|AUDIO_REGION|ELEVENLABS_VOICE_(M|M2|F|F2)|ELEVENLABS_MODEL|ELEVENLABS_SPEED|ELEVENLABS_API_KEY|ELEVENLABS_LIVE|ELEVENLABS_MONTHLY_CREDITS|ELEVENLABS_CONCURRENCY)=' .env || true; } |
+  remote "PUBLIC_URL=$(printf %q "$PUBLIC_URL") bash -c $(printf %q "$SETTINGS")"
 
 # HTTPS on 443 for the connection from Cloudflare: a self-signed certificate unless one is already there.
 remote "cd ~/italiano && mkdir -p nginx/certs && { [ -f nginx/certs/origin.crt ] || openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \

@@ -9,13 +9,29 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 - `js/exercises.js` — question builders (`Q`, `Rounds`), the round runner (`I.run`), `Pool` (sentences, gap-fills and
   verb forms made from a unit's own material; what it relies on is in `tools/SCHEMA.md`) and `Deal` (each unit's rounds
   go through its items before any comes back; record in `Store.s.deal`, small and safe to lose; misses come back labelled).
-  `node tools/repeat-report.js [folder]` measures repeats in a week.
+  `node tools/repeat-report.js [folder]` measures repeats in a week. Typed answers: a deck has two modes (a drill or
+  form is chosen in `p1`, typed in `p2` and the check `q`, one cycle for both); typed gaps (drill `base`/`also`/`typed`,
+  or the closed sets in `CLOSED`), typed verb forms and "who?" (grammar `verb`), pairs (`pairs`), missing letters
+  (`Pool.letters`); `q` has at most five typed of sixteen. Checked by `ITALIANO.gradeForm` in js/core.js (strict;
+  `ACCENTED`: words an accent turns into another word); `ITALIANO.grade` no longer forgives a slip that makes a word
+  the course uses (nor one whose plain spelling is a word the course uses: "parlo" for "parlò"). The grammar page has
+  "Hide the forms" on marked tables (unscored). Written formats (only in units that have the data, `tasks`, `tf`, `order`:
+  a2-04 and every unit of A1): match, sort, text with gaps, transformation (deck `tk`), true/false, ordering and the generated sorts
+  (gender, "who says it"; deck `x`, fixed slots: `Pool.marks`); renderers `sort`, `order`, `passage` in `RENDER`, by keys
+  only as well; a text with gaps scores one per gap (`score` in `api.answer`). Pairs items have their own deck `fp`.
 - `js/tasks.js` — dialogue player, flashcards, writing/speaking tasks, tutor chat, tutor-written stories.
-- `js/basics.js` — "Le basi": numbers, prices, days, months and dates, clock and timetable times, made by rule
-  (generators, strict typed-answer check `check`/`checkDigits`, the clock face `face()`), twelve frozen decks (n1–n5,
-  d1, m1, m2, t1–t4; tools/SCHEMA.md), step rounds of ten, `mixed()` (ten items from the passed steps, once two are
-  passed; keeps misses, passes or fails nothing), `forRound()` (at most two unscored, labelled items in the `p2` round
-  of a1-02, a1-03, a1-05, a1-08 and a1-11, only from passed steps) and `sayable()` (every text it can say). Progress in
+- `js/basics.js` — "Le basi": the alphabet (letter names, spelling names and e-mail addresses), numbers, prices,
+  countries (nationalities, capitals with di + article, continents), days, months and dates, clock and timetable times,
+  made by rule (generators and frozen tables, strict typed-answer check `check`/`checkDigits`/`checkSpelling`, the clock
+  face `face()`), eighteen frozen decks (l1, l2, n1–n5, c1–c4, d1, m1, m2, t1–t4; tools/SCHEMA.md), step rounds of ten (n1: all 21
+  numbers once; n1 and n2 dealt as one pool, so n2's rounds go through its 80 numbers before any returns, its card
+  counting them; the two cards list every number by tens, `grid()`),
+  one voice per topic for everything it says (`VOICE`, "f" for all six; items carry it as `g`, which the runner passes on,
+  and `sayable()` lists `{ text, g }`; unit content keeps the per-sentence pick),
+  `mixed()` (ten items from the passed steps, once two are passed; keeps misses, passes or fails nothing), `forRound()`
+  (at most two unscored, labelled items in the `p2` round of the units in `UNITS`, only from passed steps; `UNITS` is the
+  one table of unit links, one link per topic: `linksFor()`) and `sayable()` (every text it can say; a letter only by its
+  name, a word to spell only spelled out). Progress in
   `Store.s.basics` (per step: seed, deal mask, misses, best, rounds). Routes `#basics`, `#basics-<topic>`,
   `#basics-<topic>-<n>`, `#basics-mix`; a "Le basi" section on the home screen and links from those units. A round can
   be played without sound ("I can't listen right now", or no voice on the device): it has no listening questions and
@@ -26,12 +42,36 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 - `content/<level>.js` — one module per level; format and rules in `tools/SCHEMA.md`.
 - `content/lang/ru.js`, `content/lang/he.js` — Russian and Hebrew packs (interface and every lesson explanation).
   After changing English UI strings or course content, run `node tools/make-pack.js ru` and `… he` and translate
-  what comes back as `"EN: ..."` or `""`; `tests/lang.test.js` fails until nothing is left.
+  what comes back as `"EN: ..."` or `""`; `tests/lang.test.js` fails until nothing is left, and when a pack does not
+  line up with the course (`tools/pack-sums.js`: lengths, keys, and the stamps in `content/lang/<code>.sums.json` of
+  what each entry was translated from; make-pack offers an entry whose Italian or English changed again as `EN:`).
+  `tools/pack-lib.js` is what a pack holds per unit; `tools/pack-carry.js` makes a rebuilt level's section, carrying a
+  translation only where the Italian and English are unchanged (LANGUAGE-PACKS.md).
 - `server/` (Node + Postgres), `nginx/`, `public/` (sign-in page), `compose.yml`, `.env.example` — the self-hosted
   stack: Google sign-in, invite code (only its SHA-512 is kept), per-learner progress. `Account` in `js/core.js` is
   its client side and is inert on the artifact (nginx marks its page with `<meta name="italiano-backend">`).
   `server/src/speech.js` is the Azure Speech side (voice with an on-disk cache, speaking check, daily limits per
-  learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `server/src/events.js` records sign-in
+  learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `server/src/recorded.js` serves the
+  ElevenLabs recordings (made by `tools/record.js`, uploaded to a private S3 bucket, `AUDIO_BUCKET`) in place of Azure
+  wherever a sentence has one, for `tts` and `say` alike: it knows what exists from the bucket's `manifest.jsonl` (read
+  at start, then at most every ten minutes; last good copy kept in `MEDIA_DIR/recorded/`), fetches each recording once
+  into `MEDIA_DIR/recorded/<2 hex>/<id>.mp3`, costs nothing from the allowance, and on any failure answers null so the
+  learner gets Azure (logged once per kind per ten minutes; that Azure copy is sent `no-cache`). `server/src/s3.js` is
+  its S3 reader (SigV4 by hand, keys from the instance role through IMDSv2, which needs metadata hop limit 2 in
+  Docker, or from `AWS_*` in the environment; `AUDIO_ENDPOINT` only for the tests' stand-in); `server/src/voice-id.js`
+  is the one recording id rule and ElevenLabs request (`elevenRequest`, with its hint and full stop for texts of one or
+  two words), shared with `tools/record.js`. `server/src/eleven.js` makes an unrecorded course sentence with ElevenLabs
+  on its first `tts` request when `ELEVENLABS_API_KEY` is set (`ELEVENLABS_LIVE=0` turns it off): `tts` goes bucket
+  recording, then a file it made before (`MEDIA_DIR/live/<2 hex>/<id>.mp3`, same id rule, with `live/manifest.jsonl`),
+  then ElevenLabs now, then Azure (sent `no-cache` when standing in). Limits: `ELEVENLABS_MONTHLY_CREDITS` (default
+  20000 per calendar month, from the `character-cost` header or 0.4 a character, table `eleven_usage`, totals only),
+  the learner's daily allowance (reserve/refund as for Azure), `ELEVENLABS_CONCURRENCY` (default 2, queue of four per
+  call slot), 8 s per sentence for the learner (the call goes on up to 30 s and is kept), and an hour without calls
+  after quota_exceeded or a refused key (15 s after a 429, a 5xx or no answer). `say` (tutor text) never reaches it.
+  Admins get the month's credits and the ceiling in `speech/config` (`eleven`) and the start-up log; no screen shows
+  them (the tutor's usage is shown nowhere either). `speech/config` gives `synth` (Azure on) and `recorded`
+  (a tag of the list, put in audio addresses as `r`); with recordings and no Azure key, `voice` is true and the browser
+  reads an unrecorded line with the device's voice, then goes back to the server for the next. `server/src/events.js` records sign-in
   attempts (table `signin_events`, 30 days, a coarse device label, never an address, raw user-agent or token) for
   `GET /api/admin/access`, which feeds `#access`; recording never blocks a sign-in. `SETUP-CLOUD.md` lists the outside
   services. `server/src/tutor.js` is the tutor's proxy to the Claude API (`@anthropic-ai/sdk`, the server's one
@@ -61,7 +101,15 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   appear in place when the speaking check or dictation arrives after the first paint; the exception is a round's own
   speaking question (`js/exercises.js`), which reads `Speech.canListen()` when each question is drawn.
 - `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling
-  (make-pack keeps the translations of a list that grew at the end; drills may number 20-48).
+  (make-pack keeps the translations of a list that grew at the end; drills may number 20-84; `--level a1` limits it to one level).
+- `content/a1.js` is the rebuilt A1 (20 units, `epoch: 2`, switched in on 2026-12-11 from the staging file
+  `content/next/a1.js`, which is gone; the 12-unit A1 before it is `tests/fixtures/a1-before-rebuild.js`, for the content
+  pipeline's tests only). A level's content number (`epoch`, tools/SCHEMA.md): saved progress keeps the number per level
+  (`ep`), and a higher one drops that level's unit marks, deal records, misses, mock-exam result and flashcards (`epochs` in
+  `js/core.js`, also in the sync merge: the level's part comes from the copy with the higher number; tests/epoch.test.js,
+  tests/stack.e2e.js). The admins' preview of the staged A1 ended with the switch: core.js drops its keys
+  (`italiano.preview.*`) at load, and `ITALIANO.register` ignores a module with `next: true` (a staging file is never
+  course content). nginx's version hash covers every folder under `content/`, so a staging folder would count.
 - `tools/content/` (`run.js`, README.md) — the pipeline for new drills, phrases and comprehension questions written by
   model agents: tag drills with their grammar section (`g`), write, mechanical gate, two blind solvers (accept or drop,
   never rewrite), append by text with reload-and-compare, a review sheet, and pack-todo / pack-apply for translators.
@@ -70,8 +118,27 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
 ## Course structure
 One unit = one week = three sessions of short blocks (keys in `BLOCKS` in `js/app.js`): Learn (w, g, p1),
 Listen and speak (d, dt, sh, p2), Exam skills (r, wr, or, c, q). A week is complete at 70%+ in `q`.
-Each level ends with a mock exam in the five CILS sections; pass = 11/20 in every section.
-Beside the units, "Le basi" (js/basics.js) has four topics of short steps (numbers, days, months and dates, the time);
+A unit with In pratica material (`pratica`, `realia`, `listen`; tools/SCHEMA.md) has a fourth session, In pratica, before
+Exam skills: `tx` (the transaction heard and read, its useful phrases and questions, then the learner's part line by line:
+speaking check or self-rating), `pt` (everyday texts and monologues with their questions) and `p3` (a mixed round, deck
+`pq`); its weekly check is 20 questions (16 otherwise). Listening items there go through Speech in the named voice and
+are left out without a voice or with "I can't listen right now". `qlang: "it"` shows questions and instructions in
+Italian; a grammar section with `beyond: true` is labelled and never in the mock exam. Every A1 unit has this material (a
+transaction, 35 realia and 10 monologues in all, `qlang: "it"` from a1-11, `beyond` on the third section of a1-15 and
+a1-19); A2-B2 have none. The test fixture `tests/fixtures/pratica-unit.js` (appended to A1 by `tests/pratica.test.js`
+only) has every field. A1 units also have lexical `fields` over their 28-63 words and 20-31 phrases (validate.js gives
+units with In pratica material their own counts, tools/SCHEMA.md); the screens do not show the fields yet.
+Each level ends with a mock exam in the five CILS sections (`examView` in `js/app.js`, scale in `I.examScale` in
+`js/tasks.js`). A level with its own `exam` tasks (tools/SCHEMA.md) builds the sections from the units' In pratica
+material in Italian (`Rounds.exam`): listening is not marked without sound (`un: { by: "quiet" }`), writing is the mean
+(rounded down) of the tutor-marked `exam.writing` task and a rule-marked form, speaking starts with the examiner's
+questions (unmarked); A1 has its own (3 writing, 3 speaking, 2 forms, 10 examiner's questions), A2-B2 keep the exam as it was. At A1 and A2 each section is out of 12 and passed at 7 (60 in all), at B1 and B2 out of 20 and passed
+at 11; every marked section must pass. The tutor marks writing and speaking out of 20 and the browser converts
+(`I.fromTwenty`: 11 → 7, 10 → 6). A writing or speaking section without a tutor mark (rated by the learner, left,
+or no tutor) is shown as not marked, takes no part in the pass rule, and the result says so. Results saved before
+this rule (no `v: 2`) are shown out of 20 as old and never count as passed.
+Beside the units, "Le basi" (js/basics.js) has six topics of short steps (the alphabet, numbers, countries, days,
+months and dates, the time);
 a step passes at 80% on the first try, a topic is mastered when all its steps pass, and nothing in it changes a week's
 completion or the weekly check.
 
@@ -97,10 +164,31 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
 - Basics (js/basics.js) Italian is made by rule and its accepted answers were chosen by rule; Claude read them and three
   review rounds checked them, but no native speaker has. Keyboard focus in Basics rounds (the first option takes the
   focus only after a key; Enter held or within 400 ms of a question is ignored) was tried in Chromium only. The recorded Basics audio has not been made or checked yet
-  (rerun the pre-recording: `node tools/voice-list.js` lists its texts). Clock faces are small on phones (the "pick the
+  (rerun the pre-recording: `node tools/voice-list.js` lists its texts). The alphabet and countries topics (2026-12-10)
+  are made by rule from tables Claude wrote (letter names and their variants, the city spelling alphabet, the spelled
+  words, the countries from `tools/content/specs/a1/basics-countries.json` plus i Paesi Bassi); no native speaker has
+  checked them, and their audio (letter names said alone, long spellings) has not been recorded or listened to. Clock faces are small on phones (the "pick the
   clock" options, about 100 px), and on 320 px screens the reference card's rows wrap.
-- Italian content was written by Claude and has not had a native-speaker review. That includes the items added through
-  the content pipeline (651 drills, 251 phrases, 126 dialogue questions, 124 reading questions over the four levels): each
+- Italian content was written by Claude and has not had a native-speaker review. That includes the whole rebuilt A1
+  (written by model agents from specifications, each item read or solved blind by two other models, then fix rounds;
+  tools/content/specs/a1/README.md): no person has read it. The spare personal names (people outside the story who
+  carry grammar in drills and examples) have one identity each, chosen by Claude in the names task (2026-12-11,
+  `identities` in tools/content/specs/a1/cast.json, hand-edited; about 35 sentences renamed or changed to fit); no person
+  has checked that each reads as one plausible person. Still open: pronunciation (no unit teaches it), and
+  more variety of exercise formats. Its Russian and Hebrew are not made yet: 1,054 of 6,978 slots per language were carried
+  from the old A1 (same Italian and English), the rest is `EN:` (the lang test fails until it is translated).
+- Written formats: a2-04 (12 tasks, 12 true/false, 4 ordering runs, written by Claude in one pass and not solved blind)
+  and A1 (237 tasks, 159 true/false, 20 ordering runs, through the rebuild's readers); no person has checked that each
+  ordering run has one order or each match pair fits one side only. The new screens were tried in headless Chromium only.
+- Exam writing and speaking tasks at A2-B2 are the level's own unit tasks (their model answers can have been seen) until the exam
+  gets its own (a later slice): the model answer, once shown, ends tutor marking for that section, and the tutor is told the
+  model answer and to give no pass to a copy of it.
+- Typed answers (gaps, verb forms, pairs, missing letters) accept only the course's form plus a drill's `also`; no
+  native speaker has checked them. 709 of 2,340 drills are typed: in A1 674 (445 with `base` and `typed: true` from the
+  rebuild's blind solve, the rest by the closed-set rule); in A2-B2 by the closed-set rule only (the open blind solve that
+  sets `typed` has not run there). Their English decides between articles and prepositions; known second answers are in
+  `also`. Tables marked with `verb`/`pairs` were marked by Claude. That includes the items added through
+  content pipeline in A2-B2 (the old A1's share left with it): each
   was written by one model, passed the mechanical gate, was solved blind by two other models and read once more in a
   whole-level pass, but no person has read them. The review sheets (`tests/out/content/<level>/sheet/`, not in the repo)
   list the items most worth a person's look.
@@ -117,7 +205,25 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   (marker `italiano.based.v1`), but a device that was in step long ago and saves before its first load finishes
   can still replace newer server progress. A change made during sign-out's own requests is kept in the browser
   (with the learner's email) until that learner signs in again or someone else does.
-- The recorded course audio was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
+  Content numbers (`epoch`): a tab still running the code from before a level's switch keeps whatever `ep` it received and
+  can save old-level progress under the new number until Refresh reloads it (at its next move); not tried by hand. A1's
+  switch (epoch 2) is the first real use of the epoch and pack-carry tools; it has been tried only in the automated tests,
+  not by hand on a device that holds old A1 progress.
+- The ElevenLabs recordings (all of A1, 5,187 files; not in git; ElevenLabs output under ElevenLabs' terms, not under
+  the course's Creative Commons licence) were checked by machine only: every tenth was transcribed back and compared;
+  one- and two-word items were sent with a preceding-context hint and a full stop. Nobody has listened to them all.
+  Serving them from S3 (`server/src/recorded.js`) was tried against the tests' stand-in only, not against real S3, an
+  instance role or the metadata hop limit. A dialogue whose lines are partly recorded switches between the ElevenLabs
+  and Azure voices line by line (with Azure off, between ElevenLabs and the device's voice).
+- The server's live ElevenLabs path (`server/src/eleven.js`) was tried only against the stand-in in
+  `tests/mock-services.js`, not the real service: the `quota_exceeded` answer, the `character-cost` header and what a
+  402 means are as ElevenLabs documents them, unchecked. Sentences it makes are on the server's disk only (`media`
+  volume, `live/` and its manifest), not in the bucket, and are lost with the volume until a tool uploads them. Short
+  texts (one or two words) get the `previous_text` hint and a full stop, as the bulk recordings did; nobody has
+  listened to live-made ones. A learner who waited 8 seconds hears Azure while the call goes on (up to 30 s) and is
+  kept, so a slow call is still paid for. The monthly ceiling counts calendar months, which need not match the
+  ElevenLabs billing cycle.
+- The recorded course audio (Azure) was checked by machine only: every file decodes, and about 1,100 of the 4,830 texts were
   transcribed back by Azure and compared (that is how the spoken "barra", "punto" and English table cells were found;
   `spoken()` and `tableSay()` in `js/core.js` now clean text before any voice). Nobody has listened to all of it.
 - The Russian and Hebrew packs were translated by Claude without native-speaker review (the pipeline's new items by one
@@ -130,9 +236,10 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   from the account's creation time; until the invite-code hooks land, attempts carry no wrong-code count or detail.
 - `tools/.packwork/build.js` (local only) also rewrites unit translations from its stale `out/` files: after running it,
   keep the committed units and take only `ui` from its result (done that way for the sign-in problems strings).
-- The content pipeline (`tools/content/`) has run once for each level (one writing round). Seventeen grammar sections
-  are still under its target of 12 tagged drills: a1-01 (two), a1-05, a1-06 (two), a1-07, a1-10, a2-08, b1-01 (two), b1-03,
-  b1-04 (two), b1-05, b1-08, b1-09, b2-08; some existing drills carry no section tag where the two taggers disagreed. The
+- The content pipeline (`tools/content/`) has run once for each level (one writing round). Ten grammar sections
+  are still under its target of 12 tagged drills: a2-08, b1-01 (two), b1-03, b1-04 (two), b1-05, b1-08, b1-09, b2-08 (the
+  rebuilt A1 came from its own steps, `next.js`; run.js's targets are for the classic unit shape, and its tests run on the
+  old A1); some existing drills carry no section tag where the two taggers disagreed. The
   gate's word check drops some good items (irregular passato remoto such as "ruppe", a few ordinary words), and near
   copies of a unit's own sentences were the main reason among the 144 items the whole-level read held back.
   The whole-level read's holds and English fixes (`hold.json`) and the pipeline's other working files live under

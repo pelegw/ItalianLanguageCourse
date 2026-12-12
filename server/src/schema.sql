@@ -78,3 +78,12 @@ CREATE TABLE IF NOT EXISTS tutor_usage (
   PRIMARY KEY (user_id, day)
 );
 CREATE INDEX IF NOT EXISTS tutor_usage_day ON tutor_usage (day);
+
+-- Course sentences the server has had ElevenLabs make (server/src/eleven.js) per day, for the monthly ceiling of
+-- credits (ELEVENLABS_MONTHLY_CREDITS): totals only, no learner and no text.
+CREATE TABLE IF NOT EXISTS eleven_usage (
+  day     DATE PRIMARY KEY,
+  calls   INT NOT NULL DEFAULT 0,
+  chars   BIGINT NOT NULL DEFAULT 0,
+  credits BIGINT NOT NULL DEFAULT 0
+);

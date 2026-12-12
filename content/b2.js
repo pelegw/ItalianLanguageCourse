@@ -48,6 +48,7 @@ ITALIANO.register({
             ["che loro", "abbiano capito", "siano partiti/e"]
           ],
           tcols: "sii",
+          verb: ["capire", "partire"],
           examples: [
             ["Spero che non ti sia offesa.", "I hope you (f.) didn't take offence."],
             ["È possibile che abbiano cambiato idea.", "It's possible they have changed their minds."],
@@ -66,6 +67,7 @@ ITALIANO.register({
             ["che loro", "avessero capito", "fossero partiti/e"]
           ],
           tcols: "sii",
+          verb: ["capire", "partire"],
           examples: [
             ["Non sapevo che vi foste già conosciuti.", "I didn't know you had already met."],
             ["Pensavamo che avessero prenotato loro.", "We thought they had booked."],
@@ -250,6 +252,7 @@ ITALIANO.register({
             ["loro", "avrebbero fatto", "sarebbero andati/e"]
           ],
           tcols: "sii",
+          verb: ["fare", "andare"],
           examples: [
             ["Al posto tuo avrei fatto lo stesso.", "In your place I would have done the same."],
             ["Avresti potuto avvisarmi!", "You could have warned me!"],
@@ -451,6 +454,7 @@ ITALIANO.register({
             ["loro", "parlarono", "crederono / credettero", "dormirono"]
           ],
           tcols: ["iiii", "siii", "siii", "siii", "siii", "siii", "siii"],
+          verb: ["parlare", "credere", "dormire"],
           examples: [
             ["Garibaldi partì da Quarto con mille volontari.", "Garibaldi set out from Quarto with a thousand volunteers."],
             ["I Medici governarono Firenze per quasi tre secoli.", "The Medici ruled Florence for almost three centuries."],
@@ -772,7 +776,7 @@ ITALIANO.register({
         { q: "«Non toccare niente!» → Mi ha ordinato di ___ niente.", a: "non toccare", options: ["non toccare", "non toccavo", "non toccassi"], en: "'Don't touch anything!' → He ordered me not to touch anything.", g: 2 },
         { q: "«Dove abiti?» → Mi domandò dove ___.", a: "abitassi", options: ["abiti", "abiterei", "abitassi"], en: "'Where do you live?' → He asked me where I lived.", g: 2 },
         { q: "«Sono arrivato ieri.» → Disse che era arrivato ___.", a: "il giorno prima", options: ["ieri", "il giorno prima", "il giorno dopo"], en: "'I arrived yesterday.' → He said he had arrived the day before.", g: 1 },
-        { q: "«Questo è il mio posto.» → Sosteneva che quello fosse il ___ posto.", a: "suo", options: ["mio", "suo", "tuo"], en: "'This is my seat.' → He maintained that that was his seat.", g: 1 },
+        { q: "«Questo è il mio posto.» → Sosteneva che quello fosse il ___ posto.", a: "suo", options: ["mio", "suo", "tuo"], en: "'This is my seat.' → He maintained that that was his seat.", g: 1, also: ["proprio"] },
         { q: "«Credo che sia troppo tardi.» → Disse che credeva che ___ troppo tardi.", a: "fosse", options: ["sia", "sarà", "fosse"], en: "'I think it's too late.' → She said she thought it was too late.", g: 0 },
         { q: "«Verremo volentieri.» → Hanno risposto che ___ volentieri.", a: "sarebbero venuti", options: ["verrebbero", "sarebbero venuti", "erano venuti"], en: "'We'll gladly come.' → They replied that they would gladly come.", g: 0 },
         { q: "«Non ho visto niente.» → Il testimone dichiarò di non ___ niente.", a: "aver visto", options: ["vedesse", "aver visto", "avesse visto"], en: "'I saw nothing.' → The witness stated that he had seen nothing." },
@@ -2030,7 +2034,7 @@ ITALIANO.register({
         { q: "Ovunque ___, si lamentava del cibo.", a: "andasse", options: ["vada", "andasse", "andrà"], en: "Wherever he went, he complained about the food.", g: 2 },
         { q: "Sono abituata ___ in piedi tutto il giorno.", a: "a stare", options: ["a stare", "di stare", "stando"], en: "I'm used to being on my feet all day.", g: 1 },
         { q: "È una persona capace ___ ascoltare gli altri.", a: "di", options: ["a", "di", "per"], en: "She is someone capable of listening to others.", g: 1 },
-        { q: "Chi è responsabile ___ questo ritardo?", a: "di", options: ["per", "a", "di"], en: "Who is responsible for this delay?", g: 1 },
+        { q: "Chi è responsabile ___ questo ritardo?", a: "di", options: ["per", "a", "di"], en: "Who is responsible for this delay?", g: 1, typed: false },
         { q: "Non mi fido ___ sue promesse.", a: "delle", options: ["alle", "delle", "sulle"], en: "I don't trust his promises.", g: 0 },
         { q: "Comunque ___ le cose, non cambierò idea.", a: "vadano", options: ["vanno", "vadano", "andranno"], en: "However things go, I won't change my mind.", g: 2 },
         { q: "Sei disposto ___ lavorare anche il sabato?", a: "a", options: ["di", "per", "a"], en: "Are you willing to work on Saturdays too?", g: 1 },
@@ -2045,7 +2049,7 @@ ITALIANO.register({
         { q: "Pensa sempre ___ lavoro, anche in vacanza.", a: "al", options: ["al", "del", "sul"], en: "He is always thinking about work, even on holiday.", g: 0 },
         { q: "Si è arrabbiata ___ me perché non l'ho avvisata.", a: "con", options: ["di", "su", "con"], en: "She got angry with me because I didn't let her know.", g: 0 },
         { q: "Mi vergogno ___ quello che ho detto ieri sera.", a: "di", options: ["di", "a", "su"], en: "I'm ashamed of what I said last night.", g: 0 },
-        { q: "Mio fratello è sempre stato bravo ___ matematica.", a: "in", options: ["su", "in", "di"], en: "My brother has always been good at maths.", g: 1 },
+        { q: "Mio fratello è sempre stato bravo ___ matematica.", a: "in", options: ["su", "in", "di"], en: "My brother has always been good at maths.", g: 1, typed: false },
         { q: "La mia collega è molto brava ___ organizzare il lavoro degli altri.", a: "a", options: ["a", "in", "di"], en: "My colleague is very good at organising other people's work.", g: 1 },
         { q: "Non sono mai stato portato ___ lo sport.", a: "per", options: ["su", "per", "di"], en: "I've never been cut out for sport.", g: 1 },
         { q: "Sono stanca ___ sentire sempre le stesse scuse.", a: "di", options: ["da", "a", "di"], en: "I'm tired of always hearing the same excuses.", g: 1 },

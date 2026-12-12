@@ -1,0 +1,6912 @@
+{
+ "note": "Measurable targets for the rebuilt A1 (plan sections 1.1 and 1.2), for tools/coverage.js and tests/inventory.test.js. It states the same tables, fields and counts as the unit specifications in this folder; change both together.",
+ "level": "A1",
+ "units": 20,
+ "totals": {
+  "headwords": {
+   "min": 860,
+   "plan": 900,
+   "countryOrNationalityMax": 24,
+   "note": "numbers, days and months are counted in Le basi; so are the countries, nationalities, capitals and continents of the Le basi topic 'Paesi e nazionalità' (basics-countries.json) beyond a1-02's 24 names"
+  },
+  "fields": {
+   "min": 61,
+   "plan": 64,
+   "perUnit": [
+    2,
+    4
+   ],
+   "minHeadwordsPerField": 6
+  },
+  "wordForms": {
+   "min": 1600,
+   "note": "distinct Italian word forms in all A1 text"
+  },
+  "sections": {
+   "exact": 60,
+   "perUnit": 3
+  },
+  "sectionTables": {
+   "plan": 60
+  },
+  "presentTables": {
+   "min": 24,
+   "plan": 25,
+   "verbs": {
+    "essere": "a1-02 s1",
+    "lavorare": "a1-04 s1",
+    "cercare": "a1-04 s1",
+    "pagare": "a1-04 s1",
+    "fare": "a1-04 s2",
+    "studiare": "a1-04 s2",
+    "avere": "a1-05 s1",
+    "prendere": "a1-07 s1",
+    "dormire": "a1-07 s1",
+    "finire": "a1-07 s2",
+    "preferire": "a1-07 s2",
+    "capire": "a1-07 s2",
+    "bere": "a1-07 s3",
+    "dare": "a1-07 s3",
+    "andare": "a1-08 s3",
+    "uscire": "a1-08 s3",
+    "svegliarsi": "a1-09 s1",
+    "alzarsi": "a1-09 s1",
+    "dovere": "a1-10 s1",
+    "potere": "a1-10 s1",
+    "volere": "a1-10 s1",
+    "venire": "a1-10 s2",
+    "stare": "a1-10 s2",
+    "dire": "a1-13 s2",
+    "sapere": "a1-13 s2",
+    "abitare": "a1-04 s2",
+    "aprire": "a1-09 s1",
+    "partire": "a1-13 s2",
+    "sentire": "a1-10 s2"
+   }
+  },
+  "irregularParticiples": {
+   "exact": 16,
+   "verbs": {
+    "fare": "a1-18 s3",
+    "vedere": "a1-18 s3",
+    "prendere": "a1-18 s3",
+    "essere": "a1-18 s3",
+    "dire": "a1-19 s1",
+    "leggere": "a1-19 s1",
+    "scrivere": "a1-19 s1",
+    "mettere": "a1-19 s1",
+    "chiedere": "a1-19 s1",
+    "aprire": "a1-19 s1",
+    "chiudere": "a1-19 s1",
+    "perdere": "a1-19 s1",
+    "bere": "a1-19 s1",
+    "nascere": "a1-19 s2",
+    "rimanere": "a1-19 s2",
+    "venire": "a1-19 s2"
+   }
+  },
+  "dialogues": {
+   "exact": 20
+  },
+  "transactions": {
+   "exact": 20,
+   "leiAtCounterMin": 10,
+   "leiAtCounter": [
+    "a1-01",
+    "a1-02",
+    "a1-03",
+    "a1-05",
+    "a1-08",
+    "a1-11",
+    "a1-13",
+    "a1-14",
+    "a1-15",
+    "a1-17",
+    "a1-18",
+    "a1-19",
+    "a1-20"
+   ],
+   "phoneExchangesMin": 8,
+   "phoneExchanges": [
+    "a1-04 transaction",
+    "a1-06 transaction",
+    "a1-07 transaction",
+    "a1-09 transaction",
+    "a1-10 transaction",
+    "a1-12 transaction",
+    "a1-16 transaction",
+    "a1-17 dialogue",
+    "a1-20 dialogue"
+   ]
+  },
+  "realia": {
+   "min": 24,
+   "plan": 35,
+   "byCategoryMin": {
+    "form": 5,
+    "timetable or board": 3,
+    "menu or price list": 3,
+    "notice or signs": 5,
+    "advert": 2,
+    "instructions": 2,
+    "ticket or receipt": 2,
+    "card or document": 2,
+    "map": 1,
+    "poster or invitation": 2
+   },
+   "byCategoryPlan": {
+    "timetable or board": 4,
+    "card or document": 4,
+    "form": 6,
+    "menu or price list": 3,
+    "ticket or receipt": 3,
+    "advert": 3,
+    "notice or signs": 6,
+    "poster or invitation": 2,
+    "map": 1,
+    "instructions": 2,
+    "other": 1
+   },
+   "byTypePlan": {
+    "table": 8,
+    "card": 6,
+    "form": 5,
+    "ticket": 3,
+    "ad": 3,
+    "notice": 5,
+    "map": 1,
+    "signs": 2,
+    "steps": 2
+   }
+  },
+  "monologues": {
+   "min": 10,
+   "plan": 10,
+   "inUnitsMin": 6,
+   "words": [
+    25,
+    50
+   ],
+   "byKindPlan": {
+    "machine": 4,
+    "voicemail": 2,
+    "announcement": 3,
+    "forecast": 1
+   },
+   "list": [
+    {
+     "unit": "a1-07",
+     "kind": "machine",
+     "voice": "f"
+    },
+    {
+     "unit": "a1-09",
+     "kind": "machine",
+     "voice": "m"
+    },
+    {
+     "unit": "a1-10",
+     "kind": "voicemail",
+     "voice": "m"
+    },
+    {
+     "unit": "a1-13",
+     "kind": "announcement",
+     "voice": "f"
+    },
+    {
+     "unit": "a1-13",
+     "kind": "announcement",
+     "voice": "m"
+    },
+    {
+     "unit": "a1-14",
+     "kind": "announcement",
+     "voice": "m"
+    },
+    {
+     "unit": "a1-16",
+     "kind": "voicemail",
+     "voice": "f"
+    },
+    {
+     "unit": "a1-17",
+     "kind": "machine",
+     "voice": "f"
+    },
+    {
+     "unit": "a1-19",
+     "kind": "forecast",
+     "voice": "m"
+    },
+    {
+     "unit": "a1-20",
+     "kind": "machine",
+     "voice": "f"
+    }
+   ]
+  },
+  "readings": {
+   "exact": 20,
+   "words": [
+    60,
+    110
+   ],
+   "notPersonalMin": 7,
+   "notPersonal": [
+    "a1-03",
+    "a1-04",
+    "a1-05",
+    "a1-07",
+    "a1-12",
+    "a1-15",
+    "a1-17"
+   ]
+  },
+  "writtenScoredAnswers": {
+   "min": 3000,
+   "perUnitMin": 150
+  },
+  "generatedScoredAnswers": {
+   "min": 6000,
+   "perUnitMin": 300
+  },
+  "formats": {
+   "exact": 23,
+   "typedBuiltOrSpokenShareMin": 0.3
+  },
+  "weeklyChecks": {
+   "exact": 20,
+   "questions": 20
+  },
+  "partReviews": {
+   "exact": 4,
+   "afterUnits": [
+    5,
+    10,
+    15,
+    20
+   ]
+  },
+  "writingTasks": {
+   "min": 32,
+   "descriptionOrMessageUnitsMin": 16,
+   "formOrRequestUnitsMin": 16,
+   "task1Units": [
+    "a1-01",
+    "a1-02",
+    "a1-03",
+    "a1-04",
+    "a1-05",
+    "a1-06",
+    "a1-07",
+    "a1-08",
+    "a1-09",
+    "a1-10",
+    "a1-11",
+    "a1-12",
+    "a1-14",
+    "a1-15",
+    "a1-16",
+    "a1-18",
+    "a1-19"
+   ],
+   "task2Units": [
+    "a1-01",
+    "a1-02",
+    "a1-03",
+    "a1-04",
+    "a1-05",
+    "a1-06",
+    "a1-07",
+    "a1-08",
+    "a1-09",
+    "a1-10",
+    "a1-11",
+    "a1-13",
+    "a1-14",
+    "a1-15",
+    "a1-16",
+    "a1-17",
+    "a1-18",
+    "a1-19",
+    "a1-20"
+   ],
+   "task1Words": [
+    20,
+    40
+   ],
+   "task2Words": [
+    15,
+    30
+   ]
+  },
+  "questionLanguage": {
+   "interface": [
+    "a1-01",
+    "a1-02",
+    "a1-03",
+    "a1-04",
+    "a1-05",
+    "a1-06",
+    "a1-07",
+    "a1-08",
+    "a1-09",
+    "a1-10"
+   ],
+   "it": [
+    "a1-11",
+    "a1-12",
+    "a1-13",
+    "a1-14",
+    "a1-15",
+    "a1-16",
+    "a1-17",
+    "a1-18",
+    "a1-19",
+    "a1-20"
+   ]
+  },
+  "beyondSections": [
+   "a1-15 s3",
+   "a1-19 s3"
+  ]
+ },
+ "perUnit": {
+  "vocab": [
+   26,
+   61
+  ],
+  "phrases": 20,
+  "drills": {
+   "min": 36,
+   "max": 84,
+   "plan": 40,
+   "perSection": 12
+  },
+  "dialogue": {
+   "lines": [
+    8,
+    12
+   ],
+   "questions": 6,
+   "orderRuns": 1
+  },
+  "pratica": {
+   "lines": [
+    6,
+    10
+   ],
+   "useful": [
+    8,
+    10
+   ],
+   "realia": [
+    1,
+    3
+   ],
+   "orderRuns": 1
+  },
+  "reading": {
+   "questions": 6
+  },
+  "tf": {
+   "min": 24,
+   "perText": [
+    6,
+    8
+   ],
+   "trueShare": [
+    0.3,
+    0.7
+   ]
+  },
+  "listenQuestions": 3,
+  "questions": 12,
+  "tasks": {
+   "min": 10,
+   "max": 14,
+   "plan": 12,
+   "match": 2,
+   "sort": 2,
+   "passage": 1,
+   "transform": [
+    6,
+    8
+   ]
+  }
+ },
+ "forms": {
+  "present": {
+   "essere": [
+    "sono",
+    "sei",
+    "è",
+    "siamo",
+    "siete",
+    "sono"
+   ],
+   "avere": [
+    "ho",
+    "hai",
+    "ha",
+    "abbiamo",
+    "avete",
+    "hanno"
+   ],
+   "lavorare": [
+    "lavoro",
+    "lavori",
+    "lavora",
+    "lavoriamo",
+    "lavorate",
+    "lavorano"
+   ],
+   "cercare": [
+    "cerco",
+    "cerchi",
+    "cerca",
+    "cerchiamo",
+    "cercate",
+    "cercano"
+   ],
+   "pagare": [
+    "pago",
+    "paghi",
+    "paga",
+    "paghiamo",
+    "pagate",
+    "pagano"
+   ],
+   "studiare": [
+    "studio",
+    "studi",
+    "studia",
+    "studiamo",
+    "studiate",
+    "studiano"
+   ],
+   "fare": [
+    "faccio",
+    "fai",
+    "fa",
+    "facciamo",
+    "fate",
+    "fanno"
+   ],
+   "prendere": [
+    "prendo",
+    "prendi",
+    "prende",
+    "prendiamo",
+    "prendete",
+    "prendono"
+   ],
+   "dormire": [
+    "dormo",
+    "dormi",
+    "dorme",
+    "dormiamo",
+    "dormite",
+    "dormono"
+   ],
+   "finire": [
+    "finisco",
+    "finisci",
+    "finisce",
+    "finiamo",
+    "finite",
+    "finiscono"
+   ],
+   "preferire": [
+    "preferisco",
+    "preferisci",
+    "preferisce",
+    "preferiamo",
+    "preferite",
+    "preferiscono"
+   ],
+   "capire": [
+    "capisco",
+    "capisci",
+    "capisce",
+    "capiamo",
+    "capite",
+    "capiscono"
+   ],
+   "bere": [
+    "bevo",
+    "bevi",
+    "beve",
+    "beviamo",
+    "bevete",
+    "bevono"
+   ],
+   "dare": [
+    "do",
+    "dai",
+    "dà",
+    "diamo",
+    "date",
+    "danno"
+   ],
+   "andare": [
+    "vado",
+    "vai",
+    "va",
+    "andiamo",
+    "andate",
+    "vanno"
+   ],
+   "uscire": [
+    "esco",
+    "esci",
+    "esce",
+    "usciamo",
+    "uscite",
+    "escono"
+   ],
+   "svegliarsi": [
+    "mi sveglio",
+    "ti svegli",
+    "si sveglia",
+    "ci svegliamo",
+    "vi svegliate",
+    "si svegliano"
+   ],
+   "alzarsi": [
+    "mi alzo",
+    "ti alzi",
+    "si alza",
+    "ci alziamo",
+    "vi alzate",
+    "si alzano"
+   ],
+   "dovere": [
+    "devo",
+    "devi",
+    "deve",
+    "dobbiamo",
+    "dovete",
+    "devono"
+   ],
+   "potere": [
+    "posso",
+    "puoi",
+    "può",
+    "possiamo",
+    "potete",
+    "possono"
+   ],
+   "volere": [
+    "voglio",
+    "vuoi",
+    "vuole",
+    "vogliamo",
+    "volete",
+    "vogliono"
+   ],
+   "venire": [
+    "vengo",
+    "vieni",
+    "viene",
+    "veniamo",
+    "venite",
+    "vengono"
+   ],
+   "stare": [
+    "sto",
+    "stai",
+    "sta",
+    "stiamo",
+    "state",
+    "stanno"
+   ],
+   "dire": [
+    "dico",
+    "dici",
+    "dice",
+    "diciamo",
+    "dite",
+    "dicono"
+   ],
+   "sapere": [
+    "so",
+    "sai",
+    "sa",
+    "sappiamo",
+    "sapete",
+    "sanno"
+   ],
+   "abitare": [
+    "abito",
+    "abiti",
+    "abita",
+    "abitiamo",
+    "abitate",
+    "abitano"
+   ],
+   "aprire": [
+    "apro",
+    "apri",
+    "apre",
+    "apriamo",
+    "aprite",
+    "aprono"
+   ],
+   "partire": [
+    "parto",
+    "parti",
+    "parte",
+    "partiamo",
+    "partite",
+    "partono"
+   ],
+   "sentire": [
+    "sento",
+    "senti",
+    "sente",
+    "sentiamo",
+    "sentite",
+    "sentono"
+   ]
+  },
+  "participles": {
+   "fare": "fatto",
+   "vedere": "visto",
+   "prendere": "preso",
+   "essere": "stato",
+   "dire": "detto",
+   "leggere": "letto",
+   "scrivere": "scritto",
+   "mettere": "messo",
+   "chiedere": "chiesto",
+   "aprire": "aperto",
+   "chiudere": "chiuso",
+   "perdere": "perso",
+   "bere": "bevuto",
+   "nascere": "nato",
+   "rimanere": "rimasto",
+   "venire": "venuto"
+  },
+  "imperative": {
+   "tu": {
+    "andare": [
+     "vai",
+     "va'"
+    ],
+    "fare": [
+     "fai",
+     "fa'"
+    ],
+    "dare": [
+     "dai",
+     "da'"
+    ],
+    "stare": [
+     "stai",
+     "sta'"
+    ],
+    "dire": [
+     "di'"
+    ],
+    "essere": [
+     "sii"
+    ],
+    "avere": [
+     "abbi"
+    ]
+   },
+   "voi": {
+    "andare": "andate",
+    "fare": "fate",
+    "dare": "date",
+    "stare": "state",
+    "dire": "dite",
+    "essere": "siate",
+    "avere": "abbiate"
+   }
+  },
+  "imperfettoEssere": [
+   "ero",
+   "eri",
+   "era",
+   "eravamo",
+   "eravate",
+   "erano"
+  ],
+  "ordinals": [
+   "primo",
+   "secondo",
+   "terzo",
+   "quarto",
+   "quinto",
+   "sesto",
+   "settimo",
+   "ottavo",
+   "nono",
+   "decimo"
+  ],
+  "bodyPlurals": {
+   "la mano": "le mani",
+   "il braccio": "le braccia",
+   "il dito": "le dita",
+   "l'orecchio": "le orecchie",
+   "il ginocchio": "le ginocchia"
+  },
+  "parity": [
+   {
+    "ref": "a1-12 s1",
+    "forms": [
+     "rimani",
+     "leggi"
+    ],
+    "what": "the tu imperative of rimanere and leggere, as rows of the table (infinitive, tu, voi)"
+   },
+   {
+    "ref": "a1-18 s3",
+    "forms": [
+     "avuto"
+    ],
+    "what": "the participle of avere, as a row of the table (infinitive, participle, example)"
+   }
+  ]
+ },
+ "checklist": [
+  {
+   "area": "Present, regular, six persons",
+   "item": "lavorare",
+   "unit": "a1-04",
+   "section": 1
+  },
+  {
+   "area": "Present, regular, six persons",
+   "item": "cercare, pagare (spelling)",
+   "unit": "a1-04",
+   "section": 1
+  },
+  {
+   "area": "Present, regular, six persons",
+   "item": "studiare (spelling)",
+   "unit": "a1-04",
+   "section": 2
+  },
+  {
+   "area": "Present, regular, six persons",
+   "item": "prendere",
+   "unit": "a1-07",
+   "section": 1
+  },
+  {
+   "area": "Present, regular, six persons",
+   "item": "dormire",
+   "unit": "a1-07",
+   "section": 1
+  },
+  {
+   "area": "Present, regular, six persons",
+   "item": "finire, preferire, capire",
+   "unit": "a1-07",
+   "section": 2
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "essere",
+   "unit": "a1-02",
+   "section": 1
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "avere",
+   "unit": "a1-05",
+   "section": 1
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "fare",
+   "unit": "a1-04",
+   "section": 2
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "andare",
+   "unit": "a1-08",
+   "section": 3
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "uscire",
+   "unit": "a1-08",
+   "section": 3
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "venire",
+   "unit": "a1-10",
+   "section": 2
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "stare",
+   "unit": "a1-10",
+   "section": 2
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "bere",
+   "unit": "a1-07",
+   "section": 3
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "dare",
+   "unit": "a1-07",
+   "section": 3
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "dire",
+   "unit": "a1-13",
+   "section": 2
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "sapere",
+   "unit": "a1-13",
+   "section": 2
+  },
+  {
+   "area": "Present, irregular, six persons",
+   "item": "dovere, potere, volere",
+   "unit": "a1-10",
+   "section": 1
+  },
+  {
+   "area": "Present, reflexive, six persons",
+   "item": "svegliarsi, alzarsi",
+   "unit": "a1-09",
+   "section": 1
+  },
+  {
+   "area": "Present, reflexive, six persons",
+   "item": "chiamarsi (singular)",
+   "unit": "a1-01",
+   "section": 2
+  },
+  {
+   "area": "Present, reflexive, six persons",
+   "item": "vestirsi (in the body)",
+   "unit": "a1-09",
+   "section": 1
+  },
+  {
+   "area": "piacere",
+   "item": "piace / piacciono with mi, ti, gli, le, Le",
+   "unit": "a1-08",
+   "section": 1
+  },
+  {
+   "area": "piacere",
+   "item": "a me, a te, a lui, a lei",
+   "unit": "a1-08",
+   "section": 2
+  },
+  {
+   "area": "piacere",
+   "item": "anche / neanche a me",
+   "unit": "a1-08",
+   "section": 2
+  },
+  {
+   "area": "Passato prossimo",
+   "item": "regular participles with avere",
+   "unit": "a1-18",
+   "section": 1
+  },
+  {
+   "area": "Passato prossimo",
+   "item": "with essere and agreement",
+   "unit": "a1-18",
+   "section": 2
+  },
+  {
+   "area": "Passato prossimo",
+   "item": "the list of essere verbs",
+   "unit": "a1-18",
+   "section": 2
+  },
+  {
+   "area": "Passato prossimo",
+   "item": "fatto, visto, preso, stato",
+   "unit": "a1-18",
+   "section": 3
+  },
+  {
+   "area": "Passato prossimo",
+   "item": "detto, letto, scritto, messo, chiesto, aperto, chiuso, perso, bevuto",
+   "unit": "a1-19",
+   "section": 1
+  },
+  {
+   "area": "Passato prossimo",
+   "item": "nato, rimasto, venuto",
+   "unit": "a1-19",
+   "section": 2
+  },
+  {
+   "area": "Imperative",
+   "item": "tu and voi, affirmative",
+   "unit": "a1-12",
+   "section": 1
+  },
+  {
+   "area": "Imperative",
+   "item": "tu and voi, negative (non + infinitive)",
+   "unit": "a1-12",
+   "section": 2
+  },
+  {
+   "area": "Imperative",
+   "item": "vai/va', fai/fa', dai/da', stai/sta', di', sii, abbi",
+   "unit": "a1-12",
+   "section": 1
+  },
+  {
+   "area": "Imperfetto",
+   "item": "essere, six persons (beyond)",
+   "unit": "a1-19",
+   "section": 3
+  },
+  {
+   "area": "Imperfetto",
+   "item": "c'era, c'erano (beyond)",
+   "unit": "a1-19",
+   "section": 3
+  },
+  {
+   "area": "Pronouns",
+   "item": "subject pronouns",
+   "unit": "a1-01",
+   "section": 1
+  },
+  {
+   "area": "Pronouns",
+   "item": "lo, la, li, le before the verb and with a modal (beyond)",
+   "unit": "a1-15",
+   "section": 3
+  },
+  {
+   "area": "Pronouns",
+   "item": "mi, ti, ci, vi as objects; formal La (beyond)",
+   "unit": "a1-15",
+   "section": 3
+  },
+  {
+   "area": "Pronouns",
+   "item": "ci, vi, gli (= to them) with piacere",
+   "unit": "a1-08",
+   "section": 1
+  },
+  {
+   "area": "Pronouns",
+   "item": "stressed me, te, lui, lei after a preposition",
+   "unit": "a1-08",
+   "section": 2
+  },
+  {
+   "area": "Pronouns",
+   "item": "locative ci",
+   "unit": "a1-19",
+   "section": 2
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "gender and number",
+   "unit": "a1-03",
+   "section": 1
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "invariable nouns",
+   "unit": "a1-03",
+   "section": 1
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "-co / -go / -ca / -ga",
+   "unit": "a1-16",
+   "section": 3
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "uovo / uova",
+   "unit": "a1-16",
+   "section": 3
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "five body plurals",
+   "unit": "a1-20",
+   "section": 2
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "indefinite article",
+   "unit": "a1-03",
+   "section": 2
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "definite article",
+   "unit": "a1-04",
+   "section": 3
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "adjective agreement in both classes",
+   "unit": "a1-02",
+   "section": 2
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "colours in three classes",
+   "unit": "a1-15",
+   "section": 2
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "questo, quello (all forms); bello before a noun",
+   "unit": "a1-15",
+   "section": 1
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "buono before a noun (buon)",
+   "unit": "a1-03",
+   "section": 2
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "adjective position",
+   "unit": "a1-06",
+   "section": 3
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "job nouns, masculine and feminine patterns",
+   "unit": "a1-04",
+   "section": 2
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "possessives, six persons",
+   "unit": "a1-06",
+   "section": 1
+  },
+  {
+   "area": "Nouns, articles, adjectives",
+   "item": "possessives with and without article for family",
+   "unit": "a1-06",
+   "section": 2
+  },
+  {
+   "area": "Prepositions",
+   "item": "di, a, da, in, con, su, per, tra/fra as a set",
+   "unit": "a1-16",
+   "section": 2
+  },
+  {
+   "area": "Prepositions",
+   "item": "di / a / in with cities and countries",
+   "unit": "a1-02",
+   "section": 3
+  },
+  {
+   "area": "Prepositions",
+   "item": "in + via / piazza",
+   "unit": "a1-02",
+   "section": 3
+  },
+  {
+   "area": "Prepositions",
+   "item": "in + article with plural countries (negli Stati Uniti)",
+   "unit": "a1-13",
+   "section": 1
+  },
+  {
+   "area": "Prepositions",
+   "item": "in + means of transport, a piedi",
+   "unit": "a1-13",
+   "section": 3
+  },
+  {
+   "area": "Prepositions",
+   "item": "a + article",
+   "unit": "a1-11",
+   "section": 2
+  },
+  {
+   "area": "Prepositions",
+   "item": "the full table for di, a, da, in, su",
+   "unit": "a1-13",
+   "section": 1
+  },
+  {
+   "area": "Prepositions",
+   "item": "da + time",
+   "unit": "a1-16",
+   "section": 2
+  },
+  {
+   "area": "Prepositions",
+   "item": "da + person",
+   "unit": "a1-20",
+   "section": 3
+  },
+  {
+   "area": "Prepositions",
+   "item": "per + infinitive",
+   "unit": "a1-16",
+   "section": 2
+  },
+  {
+   "area": "Quantity",
+   "item": "partitive",
+   "unit": "a1-14",
+   "section": 1
+  },
+  {
+   "area": "Quantity",
+   "item": "un po' di",
+   "unit": "a1-14",
+   "section": 1
+  },
+  {
+   "area": "Quantity",
+   "item": "quanto/a/i/e",
+   "unit": "a1-14",
+   "section": 2
+  },
+  {
+   "area": "Quantity",
+   "item": "molto, poco, tanto, troppo, tutto as adjective and adverb",
+   "unit": "a1-14",
+   "section": 3
+  },
+  {
+   "area": "Quantity",
+   "item": "niente, nessuno, qualcosa, qualcuno",
+   "unit": "a1-17",
+   "section": 2
+  },
+  {
+   "area": "Quantity",
+   "item": "non ... niente",
+   "unit": "a1-17",
+   "section": 2
+  },
+  {
+   "area": "Quantity",
+   "item": "non ... mai",
+   "unit": "a1-09",
+   "section": 3
+  },
+  {
+   "area": "Questions",
+   "item": "chi, che cosa, come, dove, di dove, quando, perché, quale/i, quanto as a set",
+   "unit": "a1-05",
+   "section": 3
+  },
+  {
+   "area": "Questions",
+   "item": "tu and Lei versions",
+   "unit": "a1-05",
+   "section": 3
+  },
+  {
+   "area": "Other",
+   "item": "c'è, ci sono",
+   "unit": "a1-11",
+   "section": 1
+  },
+  {
+   "area": "Other",
+   "item": "ci vuole, ci vogliono",
+   "unit": "a1-13",
+   "section": 3
+  },
+  {
+   "area": "Other",
+   "item": "ordinals 1-10",
+   "unit": "a1-12",
+   "section": 3
+  },
+  {
+   "area": "Other",
+   "item": "dates and nel + year",
+   "unit": "a1-17",
+   "section": 1
+  },
+  {
+   "area": "Other",
+   "item": "frequency words, with raramente and ogni tanto",
+   "unit": "a1-09",
+   "section": 3
+  },
+  {
+   "area": "Other",
+   "item": "prima, poi, dopo; prima di / dopo + noun",
+   "unit": "a1-09",
+   "section": 3
+  },
+  {
+   "area": "Other",
+   "item": "cominciare a, finire di, continuare a",
+   "unit": "a1-20",
+   "section": 3
+  },
+  {
+   "area": "Other",
+   "item": "ho mal di, mi fa male",
+   "unit": "a1-20",
+   "section": 1
+  },
+  {
+   "area": "Other",
+   "item": "eleven avere expressions (with avere ragione, avere torto)",
+   "unit": "a1-20",
+   "section": 1
+  },
+  {
+   "area": "Other",
+   "item": "vietato + infinitive",
+   "unit": "a1-17",
+   "section": 3
+  },
+  {
+   "area": "Other",
+   "item": "volevo as a polite fixed phrase",
+   "unit": "a1-15",
+   "section": 1
+  }
+ ],
+ "unitList": [
+  {
+   "id": "a1-01",
+   "title": "Ciao, piacere!",
+   "part": 1,
+   "qlang": null,
+   "headwords": 35,
+   "fields": [
+    {
+     "name": "greetings and meeting",
+     "headwords": 10,
+     "kept": [
+      "ciao",
+      "buongiorno",
+      "buonasera",
+      "buonanotte",
+      "arrivederci",
+      "a presto",
+      "piacere"
+     ],
+     "fromA2": [],
+     "required": [
+      "salve"
+     ],
+     "toChoose": 3
+    },
+    {
+     "name": "courtesy and classroom phrases",
+     "headwords": 13,
+     "kept": [
+      "sì",
+      "no",
+      "e",
+      "per favore",
+      "grazie",
+      "prego",
+      "scusa",
+      "scusi"
+     ],
+     "fromA2": [],
+     "required": [
+      "la lezione",
+      "la classe",
+      "certo"
+     ],
+     "toChoose": 5
+    },
+    {
+     "name": "people and how you are",
+     "headwords": 12,
+     "kept": [
+      "come stai?",
+      "bene",
+      "molto",
+      "il signore",
+      "la signora",
+      "l'amico",
+      "l'amica"
+     ],
+     "fromA2": [],
+     "required": [
+      "benissimo",
+      "così così",
+      "male"
+     ],
+     "toChoose": 5
+    }
+   ],
+   "sections": [
+    {
+     "h": "Subject pronouns and essere: singular",
+     "tcols": "sie",
+     "table": [
+      [
+       "io",
+       "sono",
+       "I am"
+      ],
+      [
+       "tu",
+       "sei",
+       "you are (informal)"
+      ],
+      [
+       "lui / lei",
+       "è",
+       "he is / she is"
+      ],
+      [
+       "Lei",
+       "è",
+       "you are (formal)"
+      ]
+     ],
+     "verb": [
+      "essere"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Saying your name: mi chiamo",
+     "tcols": "ie",
+     "table": [
+      [
+       "(io) mi chiamo",
+       "my name is"
+      ],
+      [
+       "(tu) ti chiami",
+       "your name is (informal)"
+      ],
+      [
+       "(lui / lei) si chiama",
+       "his / her name is"
+      ],
+      [
+       "(Lei) si chiama",
+       "your name is (formal)"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Tu or Lei?",
+     "tcols": "iie",
+     "table": [
+      [
+       "scusa",
+       "scusi",
+       "excuse me, sorry"
+      ],
+      [
+       "come stai?",
+       "come sta?",
+       "how are you?"
+      ],
+      [
+       "come ti chiami?",
+       "come si chiama?",
+       "what is your name?"
+      ],
+      [
+       "e tu?",
+       "e Lei?",
+       "and you?"
+      ],
+      [
+       "puoi ripetere?",
+       "può ripetere?",
+       "can you repeat?"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Marco": "m",
+     "Emma": "f"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Alla segreteria della scuola",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "table",
+      "category": "timetable or board"
+     },
+     {
+      "type": "form",
+      "category": "form"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "form",
+   "basi": [
+    "L'alfabeto (new topic): letter names, spelling a name"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-02",
+   "title": "Paesi e lingue",
+   "part": 1,
+   "qlang": null,
+   "headwords": 45,
+   "fields": [
+    {
+     "name": "countries",
+     "headwords": 15,
+     "kept": [
+      "l'Italia",
+      "l'Inghilterra",
+      "gli Stati Uniti",
+      "la Francia",
+      "il paese"
+     ],
+     "fromA2": [],
+     "required": [
+      "l'Austria",
+      "il Brasile",
+      "la Cina",
+      "la Germania",
+      "il Giappone",
+      "il Portogallo",
+      "la Spagna",
+      "la Svizzera"
+     ],
+     "toChoose": 10
+    },
+    {
+     "name": "nationalities",
+     "headwords": 14,
+     "kept": [
+      "italiano",
+      "inglese",
+      "americano",
+      "francese",
+      "tedesco",
+      "spagnolo"
+     ],
+     "fromA2": [],
+     "required": [
+      "austriaco",
+      "brasiliano",
+      "cinese",
+      "giapponese",
+      "portoghese",
+      "svizzero"
+     ],
+     "toChoose": 8
+    },
+    {
+     "name": "languages and first adjectives",
+     "headwords": 16,
+     "kept": [
+      "la città",
+      "la lingua",
+      "parlare",
+      "di dove sei?",
+      "dove",
+      "qui",
+      "lo studente",
+      "bello",
+      "grande",
+      "un po'"
+     ],
+     "fromA2": [],
+     "required": [
+      "piccolo",
+      "la capitale",
+      "il mondo",
+      "lo straniero"
+     ],
+     "toChoose": 6
+    }
+   ],
+   "sections": [
+    {
+     "h": "Essere: all six forms",
+     "tcols": "sie",
+     "table": [
+      [
+       "io",
+       "sono",
+       "I am"
+      ],
+      [
+       "tu",
+       "sei",
+       "you are"
+      ],
+      [
+       "lui / lei / Lei",
+       "è",
+       "he / she is, you (formal) are"
+      ],
+      [
+       "noi",
+       "siamo",
+       "we are"
+      ],
+      [
+       "voi",
+       "siete",
+       "you (plural) are"
+      ],
+      [
+       "loro",
+       "sono",
+       "they are"
+      ]
+     ],
+     "verb": [
+      "essere"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Adjectives agree: -o, -a, -i, -e",
+     "tcols": "iiii",
+     "table": [
+      [
+       "italiano",
+       "italiana",
+       "italiani",
+       "italiane"
+      ],
+      [
+       "americano",
+       "americana",
+       "americani",
+       "americane"
+      ],
+      [
+       "inglese",
+       "inglese",
+       "inglesi",
+       "inglesi"
+      ],
+      [
+       "francese",
+       "francese",
+       "francesi",
+       "francesi"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Non, and di, a, in with cities and countries",
+     "tcols": "eie",
+     "table": [
+      [
+       "non + verb",
+       "Non sono inglese.",
+       "I am not English."
+      ],
+      [
+       "di + city",
+       "Sono di Madrid.",
+       "I am from Madrid."
+      ],
+      [
+       "a + city",
+       "Abito a Bologna.",
+       "I live in Bologna."
+      ],
+      [
+       "in + country",
+       "Bologna è in Italia.",
+       "Bologna is in Italy."
+      ],
+      [
+       "in + via / piazza",
+       "Abito in via Zamboni.",
+       "I live in via Zamboni."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "L'iscrizione",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "form",
+      "category": "form"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "form",
+   "basi": [
+    "n1 (numbers 0-20)"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 3,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-03",
+   "title": "Un caffè, per favore",
+   "part": 1,
+   "qlang": null,
+   "headwords": 52,
+   "fields": [
+    {
+     "name": "drinks",
+     "headwords": 17,
+     "kept": [
+      "il caffè",
+      "il cappuccino",
+      "il tè",
+      "il latte",
+      "l'acqua",
+      "il succo",
+      "la birra",
+      "il bicchiere",
+      "caldo",
+      "freddo"
+     ],
+     "fromA2": [],
+     "required": [
+      "la spremuta d'arancia",
+      "naturale",
+      "frizzante",
+      "la tazza",
+      "la bevanda"
+     ],
+     "toChoose": 7
+    },
+    {
+     "name": "breakfast and snacks",
+     "headwords": 16,
+     "kept": [
+      "il bar",
+      "il cornetto",
+      "il panino",
+      "lo zucchero",
+      "buono",
+      "fare colazione"
+     ],
+     "fromA2": [],
+     "required": [
+      "la colazione",
+      "il biscotto",
+      "i cereali",
+      "il burro",
+      "il prosciutto",
+      "lo yogurt",
+      "il toast",
+      "salato"
+     ],
+     "toChoose": 10
+    },
+    {
+     "name": "money and paying",
+     "headwords": 19,
+     "kept": [
+      "vorrei",
+      "quanto costa?",
+      "l'euro",
+      "il conto",
+      "ecco",
+      "con",
+      "senza",
+      "pagare"
+     ],
+     "fromA2": [],
+     "required": [
+      "in contanti",
+      "il listino prezzi",
+      "i soldi",
+      "subito",
+      "il prezzo",
+      "il resto",
+      "la carta di credito",
+      "il totale",
+      "il centesimo"
+     ],
+     "toChoose": 10
+    }
+   ],
+   "sections": [
+    {
+     "h": "Nouns: masculine or feminine, singular or plural",
+     "tcols": "iie",
+     "table": [
+      [
+       "panino (m.)",
+       "panini",
+       "sandwich / sandwiches"
+      ],
+      [
+       "birra (f.)",
+       "birre",
+       "beer / beers"
+      ],
+      [
+       "bicchiere (m.)",
+       "bicchieri",
+       "glass / glasses"
+      ],
+      [
+       "caffè (m.)",
+       "caffè",
+       "coffee / coffees"
+      ],
+      [
+       "bar (m.)",
+       "bar",
+       "café / cafés"
+      ]
+     ],
+     "verb": null,
+     "pairs": "plural",
+     "beyond": false
+    },
+    {
+     "h": "A / an: un, uno, una, un'",
+     "tcols": "iei",
+     "table": [
+      [
+       "un",
+       "masculine",
+       "un caffè, un amico"
+      ],
+      [
+       "uno",
+       "masculine before s + consonant, z, ps, gn, y",
+       "uno studente, uno yogurt"
+      ],
+      [
+       "una",
+       "feminine before a consonant",
+       "una birra, una signora"
+      ],
+      [
+       "un'",
+       "feminine before a vowel",
+       "un'acqua, un'amica"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Ordering and paying",
+     "tcols": "ie",
+     "table": [
+      [
+       "Vorrei un caffè.",
+       "I would like a coffee."
+      ],
+      [
+       "Per me un tè.",
+       "A tea for me."
+      ],
+      [
+       "Prendo un cornetto.",
+       "I'll have a croissant."
+      ],
+      [
+       "Quanto costa?",
+       "How much is it?"
+      ],
+      [
+       "Quant'è?",
+       "How much is that altogether?"
+      ],
+      [
+       "con / senza zucchero",
+       "with / without sugar"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Barista": "m",
+     "Emma": "f"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Alla cassa",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "table",
+      "category": "menu or price list"
+     },
+     {
+      "type": "ticket",
+      "category": "ticket or receipt"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": true
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [
+    "n2 (numbers to 100)",
+    "n3 (prices)"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-04",
+   "title": "Studio e lavoro",
+   "part": 1,
+   "qlang": null,
+   "headwords": 58,
+   "fields": [
+    {
+     "name": "jobs",
+     "headwords": 25,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "l'operaio",
+      "il commesso",
+      "l'impiegato",
+      "il dottore",
+      "il cameriere",
+      "l'architetto",
+      "l'insegnante",
+      "il cuoco",
+      "l'infermiere",
+      "il segretario",
+      "il modello",
+      "il cantante",
+      "il professore",
+      "il direttore",
+      "il gelataio",
+      "il barista",
+      "lo scrittore",
+      "l'attore",
+      "il giornalista",
+      "il musicista",
+      "il giardiniere",
+      "il programmatore",
+      "il dentista"
+     ],
+     "toChoose": 25
+    },
+    {
+     "name": "workplaces",
+     "headwords": 12,
+     "kept": [
+      "l'ufficio",
+      "il negozio",
+      "il ristorante"
+     ],
+     "fromA2": [],
+     "required": [
+      "la fabbrica",
+      "l'ospedale",
+      "la scuola",
+      "la gelateria",
+      "l'azienda",
+      "l'università",
+      "la segreteria"
+     ],
+     "toChoose": 9
+    },
+    {
+     "name": "work and study",
+     "headwords": 21,
+     "kept": [
+      "lavorare",
+      "studiare",
+      "abitare",
+      "il lavoro",
+      "la casa",
+      "fare"
+     ],
+     "fromA2": [],
+     "required": [
+      "cercare",
+      "aspettare",
+      "domandare",
+      "pensare",
+      "bravo",
+      "insegnare",
+      "il corso",
+      "facile",
+      "difficile",
+      "il collega",
+      "guadagnare",
+      "pronto",
+      "l'esperienza"
+     ],
+     "toChoose": 15
+    }
+   ],
+   "sections": [
+    {
+     "h": "Regular verbs in -are; verbs in -care and -gare",
+     "tcols": "siii",
+     "table": [
+      [
+       "io",
+       "lavoro",
+       "cerco",
+       "pago"
+      ],
+      [
+       "tu",
+       "lavori",
+       "cerchi",
+       "paghi"
+      ],
+      [
+       "lui / lei / Lei",
+       "lavora",
+       "cerca",
+       "paga"
+      ],
+      [
+       "noi",
+       "lavoriamo",
+       "cerchiamo",
+       "paghiamo"
+      ],
+      [
+       "voi",
+       "lavorate",
+       "cercate",
+       "pagate"
+      ],
+      [
+       "loro",
+       "lavorano",
+       "cercano",
+       "pagano"
+      ]
+     ],
+     "verb": [
+      "lavorare",
+      "cercare",
+      "pagare"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Fare, and saying what you do",
+     "tcols": "siii",
+     "table": [
+      [
+       "io",
+       "faccio",
+       "studio",
+       "abito"
+      ],
+      [
+       "tu",
+       "fai",
+       "studi",
+       "abiti"
+      ],
+      [
+       "lui / lei / Lei",
+       "fa",
+       "studia",
+       "abita"
+      ],
+      [
+       "noi",
+       "facciamo",
+       "studiamo",
+       "abitiamo"
+      ],
+      [
+       "voi",
+       "fate",
+       "studiate",
+       "abitate"
+      ],
+      [
+       "loro",
+       "fanno",
+       "studiano",
+       "abitano"
+      ]
+     ],
+     "verb": [
+      "fare",
+      "studiare",
+      "abitare"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "The: il, lo, l', la, i, gli, le",
+     "tcols": [
+      "iii",
+      "iii",
+      "mii",
+      "iii",
+      "mii"
+     ],
+     "table": [
+      [
+       "il",
+       "i",
+       "il panino, i panini"
+      ],
+      [
+       "lo",
+       "gli",
+       "lo studente, gli studenti"
+      ],
+      [
+       "l' (masculine)",
+       "gli",
+       "l'ufficio, gli uffici"
+      ],
+      [
+       "la",
+       "le",
+       "la lingua, le lingue"
+      ],
+      [
+       "l' (feminine)",
+       "le",
+       "l'amica, le amiche"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Pronto, chi parla?",
+    "register": "Lei",
+    "counter": false,
+    "phone": true,
+    "realia": [
+     {
+      "type": "ad",
+      "category": "advert"
+     },
+     {
+      "type": "card",
+      "category": "card or document"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": true
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-05",
+   "title": "I miei dati",
+   "part": 1,
+   "qlang": null,
+   "headwords": 56,
+   "fields": [
+    {
+     "name": "personal data and documents",
+     "headwords": 20,
+     "kept": [
+      "avere",
+      "l'anno",
+      "sposato"
+     ],
+     "fromA2": [],
+     "required": [
+      "il cognome",
+      "la nazionalità",
+      "la carta d'identità",
+      "il nome",
+      "la professione",
+      "l'iscrizione",
+      "il passaporto",
+      "il documento",
+      "la residenza",
+      "i dati",
+      "la data di nascita",
+      "la firma",
+      "il modulo",
+      "la tessera",
+      "la cittadinanza"
+     ],
+     "toChoose": 17
+    },
+    {
+     "name": "contact details",
+     "headwords": 13,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "l'indirizzo",
+      "il numero di telefono",
+      "il CAP",
+      "il biglietto da visita",
+      "il telefono fisso",
+      "il cellulare",
+      "l'e-mail",
+      "il sito web",
+      "la chiocciola",
+      "il punto",
+      "la via"
+     ],
+     "toChoose": 13
+    },
+    {
+     "name": "asking and answering",
+     "headwords": 12,
+     "kept": [
+      "quando",
+      "perché"
+     ],
+     "fromA2": [],
+     "required": [
+      "scrivere",
+      "chi",
+      "la domanda",
+      "che cosa",
+      "come",
+      "quanto",
+      "giusto",
+      "sbagliato"
+     ],
+     "toChoose": 10
+    },
+    {
+     "name": "school things",
+     "headwords": 11,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "la lavagna",
+      "la penna",
+      "il quaderno",
+      "il foglio",
+      "lo zaino",
+      "la matita",
+      "il dizionario",
+      "l'agenda",
+      "l'evidenziatore"
+     ],
+     "toChoose": 11
+    }
+   ],
+   "sections": [
+    {
+     "h": "Avere (to have)",
+     "tcols": "sie",
+     "table": [
+      [
+       "io",
+       "ho",
+       "I have"
+      ],
+      [
+       "tu",
+       "hai",
+       "you have"
+      ],
+      [
+       "lui / lei / Lei",
+       "ha",
+       "he / she has, you (formal) have"
+      ],
+      [
+       "noi",
+       "abbiamo",
+       "we have"
+      ],
+      [
+       "voi",
+       "avete",
+       "you (plural) have"
+      ],
+      [
+       "loro",
+       "hanno",
+       "they have"
+      ]
+     ],
+     "verb": [
+      "avere"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Age, and Qual è il tuo ...?",
+     "tcols": "iie",
+     "table": [
+      [
+       "Quanti anni hai?",
+       "Ho ventotto anni.",
+       "How old are you? - I am twenty-eight."
+      ],
+      [
+       "Qual è il tuo cognome?",
+       "Il mio cognome è Esposito.",
+       "What is your surname? - My surname is Esposito."
+      ],
+      [
+       "Qual è il tuo indirizzo?",
+       "Il mio indirizzo è via Saragozza 31.",
+       "What is your address? - My address is via Saragozza 31."
+      ],
+      [
+       "Qual è il tuo numero di telefono?",
+       "Il mio numero è 339 555 0173.",
+       "What is your phone number? - My number is 339 555 0173."
+      ],
+      [
+       "Qual è la tua nazionalità?",
+       "Sono italiana.",
+       "What is your nationality? - I am Italian."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Question words; from tu to Lei",
+     "tcols": "iei",
+     "table": [
+      [
+       "chi",
+       "who",
+       "Chi è il professore?"
+      ],
+      [
+       "che cosa",
+       "what",
+       "Che cosa studi?"
+      ],
+      [
+       "come",
+       "how",
+       "Come si scrive?"
+      ],
+      [
+       "dove",
+       "where",
+       "Dove abiti?"
+      ],
+      [
+       "di dove",
+       "where from",
+       "Di dove sei?"
+      ],
+      [
+       "quando",
+       "when",
+       "Quando lavori?"
+      ],
+      [
+       "perché",
+       "why",
+       "Perché studi italiano?"
+      ],
+      [
+       "quale / quali",
+       "which, what",
+       "Qual è il tuo indirizzo?"
+      ],
+      [
+       "quanto",
+       "how much, how many",
+       "Quanti anni hai?"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Emma": "f"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "La tessera della biblioteca",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "form",
+      "category": "form"
+     },
+     {
+      "type": "card",
+      "category": "card or document"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": true
+   },
+   "writing1": true,
+   "writing2": "form",
+   "basi": [
+    "L'alfabeto (spelling a name and an e-mail address)",
+    "n1, n2 (numbers for ages and telephone numbers)"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-06",
+   "title": "Questa è la mia famiglia",
+   "part": 2,
+   "qlang": null,
+   "headwords": 52,
+   "fields": [
+    {
+     "name": "family",
+     "headwords": 28,
+     "kept": [
+      "la famiglia",
+      "il padre",
+      "la madre",
+      "i genitori",
+      "il fratello",
+      "la sorella",
+      "il figlio",
+      "la figlia",
+      "il marito",
+      "la moglie",
+      "il nonno",
+      "la nonna",
+      "lo zio",
+      "la zia",
+      "il ragazzo",
+      "il cane",
+      "il gatto"
+     ],
+     "fromA2": [],
+     "required": [
+      "il papà",
+      "la mamma",
+      "il nipote",
+      "il cugino",
+      "i parenti",
+      "l'animale",
+      "il bambino",
+      "il cognato",
+      "il suocero"
+     ],
+     "toChoose": 11
+    },
+    {
+     "name": "looks",
+     "headwords": 17,
+     "kept": [
+      "bianco",
+      "nero"
+     ],
+     "fromA2": [
+      "i capelli",
+      "gli occhiali"
+     ],
+     "required": [
+      "alto",
+      "giovane",
+      "anziano",
+      "biondo",
+      "basso",
+      "castano",
+      "magro",
+      "moro",
+      "robusto",
+      "lungo",
+      "corto"
+     ],
+     "toChoose": 13
+    },
+    {
+     "name": "character",
+     "headwords": 7,
+     "kept": [],
+     "fromA2": [
+      "timido"
+     ],
+     "required": [
+      "simpatico",
+      "socievole",
+      "antipatico",
+      "felice"
+     ],
+     "toChoose": 6
+    }
+   ],
+   "sections": [
+    {
+     "h": "My, your, his, her: possessives",
+     "tcols": "iie",
+     "table": [
+      [
+       "il mio / la mia",
+       "i miei / le mie",
+       "my"
+      ],
+      [
+       "il tuo / la tua",
+       "i tuoi / le tue",
+       "your"
+      ],
+      [
+       "il suo / la sua",
+       "i suoi / le sue",
+       "his / her"
+      ],
+      [
+       "il nostro / la nostra",
+       "i nostri / le nostre",
+       "our"
+      ],
+      [
+       "il vostro / la vostra",
+       "i vostri / le vostre",
+       "your (plural)"
+      ],
+      [
+       "il loro / la loro",
+       "i loro / le loro",
+       "their"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Possessives with family words",
+     "tcols": "iie",
+     "table": [
+      [
+       "mio padre",
+       "i miei genitori",
+       "my father / my parents"
+      ],
+      [
+       "mia sorella",
+       "le mie sorelle",
+       "my sister / my sisters"
+      ],
+      [
+       "tuo fratello",
+       "i tuoi fratelli",
+       "your brother / your brothers"
+      ],
+      [
+       "sua madre",
+       "i suoi nonni",
+       "his or her mother / his or her grandparents"
+      ],
+      [
+       "nostro zio",
+       "i nostri zii",
+       "our uncle / our uncles"
+      ],
+      [
+       "il loro padre",
+       "i loro figli",
+       "their father / their children"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Describing people",
+     "tcols": "iie",
+     "table": [
+      [
+       "alto",
+       "alti",
+       "tall (m.)"
+      ],
+      [
+       "alta",
+       "alte",
+       "tall (f.)"
+      ],
+      [
+       "simpatico",
+       "simpatici",
+       "nice (m.)"
+      ],
+      [
+       "simpatica",
+       "simpatiche",
+       "nice (f.)"
+      ],
+      [
+       "tedesco",
+       "tedeschi",
+       "German (m.)"
+      ],
+      [
+       "tedesca",
+       "tedesche",
+       "German (f.)"
+      ],
+      [
+       "giovane",
+       "giovani",
+       "young"
+      ]
+     ],
+     "verb": null,
+     "pairs": "plural",
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Come ti riconosco?",
+    "register": "tu",
+    "counter": false,
+    "phone": true,
+    "realia": [
+     {
+      "type": "notice",
+      "category": "notice or signs"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 3,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-07",
+   "title": "A pranzo e a cena",
+   "part": 2,
+   "qlang": null,
+   "headwords": 60,
+   "fields": [
+    {
+     "name": "meals and courses",
+     "headwords": 14,
+     "kept": [
+      "il pranzo",
+      "la cena",
+      "il dolce",
+      "mangiare"
+     ],
+     "fromA2": [],
+     "required": [
+      "la merenda",
+      "l'antipasto",
+      "il primo",
+      "il secondo",
+      "il contorno",
+      "il gelato",
+      "il menù",
+      "tipico"
+     ],
+     "toChoose": 10
+    },
+    {
+     "name": "food",
+     "headwords": 17,
+     "kept": [
+      "la pasta",
+      "il pane",
+      "la carne",
+      "il pesce",
+      "la verdura",
+      "il formaggio",
+      "l'insalata",
+      "il vino"
+     ],
+     "fromA2": [],
+     "required": [
+      "la frutta",
+      "il riso",
+      "il pollo",
+      "la pizza",
+      "la bistecca",
+      "misto",
+      "il cibo"
+     ],
+     "toChoose": 9
+    },
+    {
+     "name": "at the table",
+     "headwords": 19,
+     "kept": [
+      "il tavolo",
+      "avere fame",
+      "anche",
+      "oggi",
+      "la bottiglia"
+     ],
+     "fromA2": [],
+     "required": [
+      "cattivo",
+      "il coltello",
+      "la forchetta",
+      "il cucchiaio",
+      "il cucchiaino",
+      "il piatto",
+      "avere sete",
+      "fresco",
+      "vegetariano",
+      "prenotare",
+      "la prenotazione",
+      "la trattoria"
+     ],
+     "toChoose": 14
+    },
+    {
+     "name": "the verbs of the unit",
+     "headwords": 10,
+     "kept": [
+      "prendere",
+      "bere",
+      "preferire",
+      "capire",
+      "finire",
+      "dormire"
+     ],
+     "fromA2": [],
+     "required": [
+      "dare",
+      "ordinare"
+     ],
+     "toChoose": 4
+    }
+   ],
+   "sections": [
+    {
+     "h": "Regular verbs in -ere and -ire",
+     "tcols": "sii",
+     "table": [
+      [
+       "io",
+       "prendo",
+       "dormo"
+      ],
+      [
+       "tu",
+       "prendi",
+       "dormi"
+      ],
+      [
+       "lui / lei / Lei",
+       "prende",
+       "dorme"
+      ],
+      [
+       "noi",
+       "prendiamo",
+       "dormiamo"
+      ],
+      [
+       "voi",
+       "prendete",
+       "dormite"
+      ],
+      [
+       "loro",
+       "prendono",
+       "dormono"
+      ]
+     ],
+     "verb": [
+      "prendere",
+      "dormire"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "-ire verbs with -isc-: finire, preferire, capire",
+     "tcols": "siii",
+     "table": [
+      [
+       "io",
+       "finisco",
+       "preferisco",
+       "capisco"
+      ],
+      [
+       "tu",
+       "finisci",
+       "preferisci",
+       "capisci"
+      ],
+      [
+       "lui / lei / Lei",
+       "finisce",
+       "preferisce",
+       "capisce"
+      ],
+      [
+       "noi",
+       "finiamo",
+       "preferiamo",
+       "capiamo"
+      ],
+      [
+       "voi",
+       "finite",
+       "preferite",
+       "capite"
+      ],
+      [
+       "loro",
+       "finiscono",
+       "preferiscono",
+       "capiscono"
+      ]
+     ],
+     "verb": [
+      "finire",
+      "preferire",
+      "capire"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Bere and dare",
+     "tcols": "sii",
+     "table": [
+      [
+       "io",
+       "bevo",
+       "do"
+      ],
+      [
+       "tu",
+       "bevi",
+       "dai"
+      ],
+      [
+       "lui / lei / Lei",
+       "beve",
+       "dà"
+      ],
+      [
+       "noi",
+       "beviamo",
+       "diamo"
+      ],
+      [
+       "voi",
+       "bevete",
+       "date"
+      ],
+      [
+       "loro",
+       "bevono",
+       "danno"
+      ]
+     ],
+     "verb": [
+      "bere",
+      "dare"
+     ],
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Cameriere": "m",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Un tavolo per stasera",
+    "register": "Lei",
+    "counter": false,
+    "phone": true,
+    "realia": [
+     {
+      "type": "table",
+      "category": "menu or price list"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "machine",
+      "voice": "f"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": true
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-08",
+   "title": "Il tempo libero",
+   "part": 2,
+   "qlang": null,
+   "headwords": 44,
+   "fields": [
+    {
+     "name": "sport and hobbies",
+     "headwords": 22,
+     "kept": [
+      "il tempo libero",
+      "lo sport",
+      "il calcio",
+      "giocare",
+      "ascoltare",
+      "il libro",
+      "la palestra",
+      "nuotare",
+      "fare una passeggiata",
+      "guardare",
+      "leggere"
+     ],
+     "fromA2": [],
+     "required": [
+      "cucinare",
+      "la televisione",
+      "la ginnastica",
+      "la musica",
+      "il tennis",
+      "il nuoto",
+      "la corsa",
+      "lo yoga",
+      "ballare"
+     ],
+     "toChoose": 11
+    },
+    {
+     "name": "going out",
+     "headwords": 14,
+     "kept": [
+      "il cinema",
+      "andare",
+      "uscire",
+      "il fine settimana",
+      "stasera",
+      "domani",
+      "il mare"
+     ],
+     "fromA2": [],
+     "required": [
+      "il weekend",
+      "il film",
+      "il teatro",
+      "il concerto",
+      "lo spettacolo"
+     ],
+     "toChoose": 7
+    },
+    {
+     "name": "opinions",
+     "headwords": 8,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "amare",
+      "interessante",
+      "preferito",
+      "invece",
+      "odiare"
+     ],
+     "toChoose": 8
+    }
+   ],
+   "sections": [
+    {
+     "h": "Mi piace, mi piacciono",
+     "tcols": "iie",
+     "table": [
+      [
+       "mi piace",
+       "mi piacciono",
+       "I like"
+      ],
+      [
+       "ti piace",
+       "ti piacciono",
+       "you like"
+      ],
+      [
+       "gli piace",
+       "gli piacciono",
+       "he likes"
+      ],
+      [
+       "le piace",
+       "le piacciono",
+       "she likes"
+      ],
+      [
+       "Le piace",
+       "Le piacciono",
+       "you like (formal)"
+      ],
+      [
+       "ci piace",
+       "ci piacciono",
+       "we like"
+      ],
+      [
+       "vi piace",
+       "vi piacciono",
+       "you (plural) like"
+      ],
+      [
+       "gli piace (a loro)",
+       "gli piacciono (a loro)",
+       "they like"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "A me, a te, a lui, a lei; anche a me, neanche a me",
+     "tcols": "iei",
+     "table": [
+      [
+       "a me",
+       "to me",
+       "A me piace il calcio."
+      ],
+      [
+       "a te",
+       "to you",
+       "E a te?"
+      ],
+      [
+       "a lui",
+       "to him",
+       "A lui non piace nuotare."
+      ],
+      [
+       "a lei",
+       "to her",
+       "A lei piacciono i libri."
+      ],
+      [
+       "anche a me",
+       "me too",
+       "Mi piace il cinema. - Anche a me."
+      ],
+      [
+       "neanche a me",
+       "me neither",
+       "Non mi piace il calcio. - Neanche a me."
+      ],
+      [
+       "con me, con te, con lui, con lei",
+       "with me, you, him, her",
+       "Giochi con me?"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Andare and uscire; where you go",
+     "tcols": "sii",
+     "table": [
+      [
+       "io",
+       "vado",
+       "esco"
+      ],
+      [
+       "tu",
+       "vai",
+       "esci"
+      ],
+      [
+       "lui / lei / Lei",
+       "va",
+       "esce"
+      ],
+      [
+       "noi",
+       "andiamo",
+       "usciamo"
+      ],
+      [
+       "voi",
+       "andate",
+       "uscite"
+      ],
+      [
+       "loro",
+       "vanno",
+       "escono"
+      ]
+     ],
+     "verb": [
+      "andare",
+      "uscire"
+     ],
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "L'iscrizione in palestra",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "table",
+      "category": "timetable or board"
+     },
+     {
+      "type": "form",
+      "category": "form"
+     },
+     {
+      "type": "notice",
+      "category": "poster or invitation"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "form",
+   "basi": [
+    "d1 (days of the week): linked here as well as from a1-09, because weekend plans need the day names"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 5,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-09",
+   "title": "Dalla mattina alla sera",
+   "part": 2,
+   "qlang": null,
+   "headwords": 45,
+   "fields": [
+    {
+     "name": "daily actions",
+     "headwords": 18,
+     "kept": [
+      "tornare",
+      "cominciare",
+      "pranzare",
+      "cenare",
+      "aprire"
+     ],
+     "fromA2": [
+      "svegliarsi",
+      "alzarsi",
+      "lavarsi",
+      "vestirsi",
+      "farsi la doccia",
+      "addormentarsi"
+     ],
+     "required": [
+      "chiudere",
+      "andare a letto",
+      "i compiti",
+      "prepararsi",
+      "arrabbiarsi"
+     ],
+     "toChoose": 7
+    },
+    {
+     "name": "times of day",
+     "headwords": 13,
+     "kept": [
+      "la mattina",
+      "il pomeriggio",
+      "la sera",
+      "l'ora",
+      "presto",
+      "tardi",
+      "il giorno",
+      "la settimana"
+     ],
+     "fromA2": [],
+     "required": [
+      "la notte",
+      "il minuto",
+      "l'appuntamento"
+     ],
+     "toChoose": 5
+    },
+    {
+     "name": "order and frequency",
+     "headwords": 14,
+     "kept": [
+      "poi",
+      "dopo",
+      "qualche volta"
+     ],
+     "fromA2": [
+      "di solito"
+     ],
+     "required": [
+      "prima",
+      "durante",
+      "sempre",
+      "spesso",
+      "mai",
+      "una volta al giorno",
+      "raramente",
+      "ogni tanto"
+     ],
+     "toChoose": 10
+    }
+   ],
+   "sections": [
+    {
+     "h": "Reflexive verbs: svegliarsi, alzarsi",
+     "tcols": "siii",
+     "table": [
+      [
+       "io",
+       "mi sveglio",
+       "mi alzo",
+       "apro"
+      ],
+      [
+       "tu",
+       "ti svegli",
+       "ti alzi",
+       "apri"
+      ],
+      [
+       "lui / lei / Lei",
+       "si sveglia",
+       "si alza",
+       "apre"
+      ],
+      [
+       "noi",
+       "ci svegliamo",
+       "ci alziamo",
+       "apriamo"
+      ],
+      [
+       "voi",
+       "vi svegliate",
+       "vi alzate",
+       "aprite"
+      ],
+      [
+       "loro",
+       "si svegliano",
+       "si alzano",
+       "aprono"
+      ]
+     ],
+     "verb": [
+      "svegliarsi",
+      "alzarsi",
+      "aprire"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "At what time? Parts of the day",
+     "tcols": "iei",
+     "table": [
+      [
+       "A che ora?",
+       "at what time?",
+       "A che ora cominci?"
+      ],
+      [
+       "alle + hour",
+       "at",
+       "Comincio alle nove."
+      ],
+      [
+       "all'una, a mezzogiorno, a mezzanotte",
+       "at one, at noon, at midnight",
+       "Pranzo all'una."
+      ],
+      [
+       "dalle ... alle ...",
+       "from ... to ...",
+       "Lavoro dalle nove alle sei."
+      ],
+      [
+       "dal lunedì al venerdì",
+       "from Monday to Friday",
+       "Lo studio è aperto dal lunedì al venerdì."
+      ],
+      [
+       "verso le ...",
+       "at about",
+       "Torno verso le sette."
+      ],
+      [
+       "la mattina, il pomeriggio, la sera",
+       "in the morning, afternoon, evening",
+       "La sera guardo la TV."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "How often, and in what order",
+     "tcols": "iei",
+     "table": [
+      [
+       "sempre",
+       "always",
+       "Faccio sempre colazione a casa."
+      ],
+      [
+       "di solito",
+       "usually",
+       "Di solito pranzo all'una."
+      ],
+      [
+       "spesso",
+       "often",
+       "Vado spesso in palestra."
+      ],
+      [
+       "qualche volta, ogni tanto",
+       "sometimes, now and then",
+       "Qualche volta ceno tardi."
+      ],
+      [
+       "raramente",
+       "rarely",
+       "Vado raramente al cinema."
+      ],
+      [
+       "non ... mai",
+       "never",
+       "Non mi alzo mai presto."
+      ],
+      [
+       "ogni giorno, tutti i giorni",
+       "every day",
+       "Lavoro tutti i giorni."
+      ],
+      [
+       "una volta alla settimana",
+       "once a week",
+       "Gioco a calcio una volta alla settimana."
+      ],
+      [
+       "prima, poi, dopo",
+       "first, then, afterwards",
+       "Prima ceno, poi leggo. Dopo cena esco."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Vorrei un appuntamento",
+    "register": "Lei",
+    "counter": false,
+    "phone": true,
+    "realia": [
+     {
+      "type": "notice",
+      "category": "notice or signs"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "machine",
+      "voice": "m"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [
+    "t1, t2, t3 (the clock)",
+    "d1 (days of the week)"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-10",
+   "title": "Sei libero sabato?",
+   "part": 2,
+   "qlang": null,
+   "headwords": 40,
+   "fields": [
+    {
+     "name": "parties and invitations",
+     "headwords": 13,
+     "kept": [
+      "la festa",
+      "il compleanno",
+      "il regalo",
+      "portare",
+      "venire",
+      "comprare"
+     ],
+     "fromA2": [],
+     "required": [
+      "la torta",
+      "ricevere",
+      "spegnere le candeline",
+      "festeggiare",
+      "preparare"
+     ],
+     "toChoose": 7
+    },
+    {
+     "name": "wishes, festivals and the calendar",
+     "headwords": 13,
+     "kept": [
+      "il mese"
+     ],
+     "fromA2": [],
+     "required": [
+      "il brindisi",
+      "il Capodanno",
+      "l'Epifania",
+      "la Pasqua",
+      "il Ferragosto",
+      "il Natale",
+      "gli auguri",
+      "tradizionale",
+      "il Carnevale",
+      "la tradizione"
+     ],
+     "toChoose": 12
+    },
+    {
+     "name": "plans and replies",
+     "headwords": 14,
+     "kept": [
+      "dovere",
+      "potere",
+      "volere",
+      "libero",
+      "impegnato",
+      "insieme",
+      "mi dispiace",
+      "volentieri",
+      "d'accordo",
+      "stare"
+     ],
+     "fromA2": [],
+     "required": [
+      "prossimo",
+      "il programma"
+     ],
+     "toChoose": 4
+    }
+   ],
+   "sections": [
+    {
+     "h": "Dovere, potere, volere + infinitive",
+     "tcols": "siii",
+     "table": [
+      [
+       "io",
+       "devo",
+       "posso",
+       "voglio"
+      ],
+      [
+       "tu",
+       "devi",
+       "puoi",
+       "vuoi"
+      ],
+      [
+       "lui / lei / Lei",
+       "deve",
+       "può",
+       "vuole"
+      ],
+      [
+       "noi",
+       "dobbiamo",
+       "possiamo",
+       "vogliamo"
+      ],
+      [
+       "voi",
+       "dovete",
+       "potete",
+       "volete"
+      ],
+      [
+       "loro",
+       "devono",
+       "possono",
+       "vogliono"
+      ]
+     ],
+     "verb": [
+      "dovere",
+      "potere",
+      "volere"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Venire and stare",
+     "tcols": "siii",
+     "table": [
+      [
+       "io",
+       "vengo",
+       "sto",
+       "sento"
+      ],
+      [
+       "tu",
+       "vieni",
+       "stai",
+       "senti"
+      ],
+      [
+       "lui / lei / Lei",
+       "viene",
+       "sta",
+       "sente"
+      ],
+      [
+       "noi",
+       "veniamo",
+       "stiamo",
+       "sentiamo"
+      ],
+      [
+       "voi",
+       "venite",
+       "state",
+       "sentite"
+      ],
+      [
+       "loro",
+       "vengono",
+       "stanno",
+       "sentono"
+      ]
+     ],
+     "verb": [
+      "venire",
+      "stare",
+      "sentire"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "When and why: sabato or il sabato, fra due giorni, perché",
+     "tcols": "iei",
+     "table": [
+      [
+       "sabato",
+       "on Saturday (this one)",
+       "Sabato faccio una festa."
+      ],
+      [
+       "il sabato",
+       "on Saturdays",
+       "Il sabato gioco a calcio."
+      ],
+      [
+       "stasera",
+       "this evening",
+       "Stasera sto a casa."
+      ],
+      [
+       "domani",
+       "tomorrow",
+       "Domani devo lavorare."
+      ],
+      [
+       "fra due giorni",
+       "in two days",
+       "La festa è fra due giorni."
+      ],
+      [
+       "Perché? - Perché ...",
+       "Why? - Because ...",
+       "Perché non vieni? - Perché devo studiare."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Possiamo fare venerdì?",
+    "register": "tu",
+    "counter": false,
+    "phone": true,
+    "realia": [
+     {
+      "type": "card",
+      "category": "poster or invitation"
+     },
+     {
+      "type": "card",
+      "category": "card or document"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "voicemail",
+      "voice": "m"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [
+    "m1 (months): linked here as well as from a1-17, for birthdays"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 5,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-11",
+   "title": "Il mio quartiere",
+   "part": 3,
+   "qlang": "it",
+   "headwords": 44,
+   "fields": [
+    {
+     "name": "places",
+     "headwords": 21,
+     "kept": [
+      "la stazione",
+      "la piazza",
+      "il centro",
+      "il museo",
+      "la farmacia",
+      "il supermercato",
+      "la banca",
+      "l'albergo",
+      "la fermata",
+      "l'autobus"
+     ],
+     "fromA2": [],
+     "required": [
+      "lo stadio",
+      "la chiesa",
+      "il parcheggio",
+      "il palazzo",
+      "il grattacielo",
+      "il ponte",
+      "il quartiere",
+      "il centro storico",
+      "il parco"
+     ],
+     "toChoose": 11
+    },
+    {
+     "name": "describing a place",
+     "headwords": 12,
+     "kept": [
+      "vicino",
+      "lontano",
+      "a piedi"
+     ],
+     "fromA2": [],
+     "required": [
+      "nuovo",
+      "vecchio",
+      "brutto",
+      "la zona",
+      "antico",
+      "moderno",
+      "il traffico"
+     ],
+     "toChoose": 9
+    },
+    {
+     "name": "position",
+     "headwords": 11,
+     "kept": [
+      "a destra",
+      "a sinistra",
+      "accanto a",
+      "davanti a",
+      "dietro",
+      "tra"
+     ],
+     "fromA2": [],
+     "required": [
+      "di fronte a",
+      "dentro",
+      "lì"
+     ],
+     "toChoose": 5
+    }
+   ],
+   "sections": [
+    {
+     "h": "There is, there are: c'è, ci sono; molti, pochi",
+     "tcols": "iei",
+     "table": [
+      [
+       "c'è",
+       "there is",
+       "C'è un bar."
+      ],
+      [
+       "ci sono",
+       "there are",
+       "Ci sono due bar."
+      ],
+      [
+       "non c'è",
+       "there isn't",
+       "Non c'è un museo."
+      ],
+      [
+       "non ci sono",
+       "there aren't",
+       "Non ci sono ristoranti."
+      ],
+      [
+       "ci sono molti / molte",
+       "there are many",
+       "Ci sono molti negozi."
+      ],
+      [
+       "ci sono pochi / poche",
+       "there are few",
+       "Ci sono poche farmacie."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "A + article: al, allo, all', alla, ai, agli, alle; and in centro, in banca",
+     "tcols": "iii",
+     "table": [
+      [
+       "a + il",
+       "al",
+       "al museo"
+      ],
+      [
+       "a + lo",
+       "allo",
+       "allo stadio"
+      ],
+      [
+       "a + l'",
+       "all'",
+       "all'ufficio turistico"
+      ],
+      [
+       "a + la",
+       "alla",
+       "alla stazione"
+      ],
+      [
+       "a + i",
+       "ai",
+       "ai musei"
+      ],
+      [
+       "a + gli",
+       "agli",
+       "agli studenti"
+      ],
+      [
+       "a + le",
+       "alle",
+       "alle fermate"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Where things are: davanti a, dietro, accanto a, di fronte a, vicino a, lontano da, tra",
+     "tcols": "iei",
+     "table": [
+      [
+       "davanti a",
+       "in front of",
+       "davanti alla stazione"
+      ],
+      [
+       "dietro",
+       "behind",
+       "dietro la banca"
+      ],
+      [
+       "accanto a",
+       "next to",
+       "accanto al bar"
+      ],
+      [
+       "di fronte a",
+       "opposite",
+       "di fronte al museo"
+      ],
+      [
+       "vicino a",
+       "near",
+       "vicino alla piazza"
+      ],
+      [
+       "lontano da",
+       "far from",
+       "lontano da qui"
+      ],
+      [
+       "tra",
+       "between",
+       "tra la banca e il bar"
+      ],
+      [
+       "a destra, a sinistra",
+       "on the right, on the left",
+       "La fermata è a destra."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "All'ufficio turistico",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "table",
+      "category": "menu or price list"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 3,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-12",
+   "title": "Sempre dritto!",
+   "part": 3,
+   "qlang": "it",
+   "headwords": 44,
+   "fields": [
+    {
+     "name": "directions",
+     "headwords": 13,
+     "kept": [
+      "sempre dritto"
+     ],
+     "fromA2": [],
+     "required": [
+      "continuare",
+      "girare",
+      "adesso"
+     ],
+     "toChoose": 12
+    },
+    {
+     "name": "street words",
+     "headwords": 8,
+     "kept": [
+      "la strada"
+     ],
+     "fromA2": [],
+     "required": [
+      "l'incrocio",
+      "il semaforo",
+      "il turista"
+     ],
+     "toChoose": 7
+    },
+    {
+     "name": "signs",
+     "headwords": 11,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "chiuso",
+      "aperto",
+      "l'entrata",
+      "gratis",
+      "vietato",
+      "permesso",
+      "parcheggiare",
+      "fumare",
+      "entrare"
+     ],
+     "toChoose": 11
+    },
+    {
+     "name": "ordinal numbers",
+     "headwords": 12,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "primo",
+      "secondo",
+      "terzo",
+      "quarto",
+      "quinto",
+      "sesto",
+      "settimo",
+      "ottavo",
+      "nono",
+      "decimo"
+     ],
+     "toChoose": 12
+    }
+   ],
+   "sections": [
+    {
+     "h": "The imperative: tu and voi",
+     "tcols": "iii",
+     "table": [
+      [
+       "guardare",
+       "guarda!",
+       "guardate!"
+      ],
+      [
+       "prendere",
+       "prendi!",
+       "prendete!"
+      ],
+      [
+       "aprire",
+       "apri!",
+       "aprite!"
+      ],
+      [
+       "finire",
+       "finisci!",
+       "finite!"
+      ],
+      [
+       "andare",
+       "vai! / va'!",
+       "andate!"
+      ],
+      [
+       "fare",
+       "fai! / fa'!",
+       "fate!"
+      ],
+      [
+       "dare",
+       "dai! / da'!",
+       "date!"
+      ],
+      [
+       "stare",
+       "stai! / sta'!",
+       "state!"
+      ],
+      [
+       "dire",
+       "di'!",
+       "dite!"
+      ],
+      [
+       "essere",
+       "sii!",
+       "siate!"
+      ],
+      [
+       "avere",
+       "abbi!",
+       "abbiate!"
+      ],
+      [
+       "rimanere",
+       "rimani!",
+       "rimanete!"
+      ],
+      [
+       "leggere",
+       "leggi!",
+       "leggete!"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "The negative imperative",
+     "tcols": "sii",
+     "table": [
+      [
+       "tu",
+       "Parla!",
+       "Non parlare!"
+      ],
+      [
+       "voi",
+       "Parlate!",
+       "Non parlate!"
+      ],
+      [
+       "tu",
+       "Vai!",
+       "Non andare!"
+      ],
+      [
+       "voi",
+       "Andate!",
+       "Non andate!"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Ordinal numbers: primo to decimo",
+     "tcols": "-ie",
+     "table": [
+      [
+       "1º",
+       "primo",
+       "first"
+      ],
+      [
+       "2º",
+       "secondo",
+       "second"
+      ],
+      [
+       "3º",
+       "terzo",
+       "third"
+      ],
+      [
+       "4º",
+       "quarto",
+       "fourth"
+      ],
+      [
+       "5º",
+       "quinto",
+       "fifth"
+      ],
+      [
+       "6º",
+       "sesto",
+       "sixth"
+      ],
+      [
+       "7º",
+       "settimo",
+       "seventh"
+      ],
+      [
+       "8º",
+       "ottavo",
+       "eighth"
+      ],
+      [
+       "9º",
+       "nono",
+       "ninth"
+      ],
+      [
+       "10º",
+       "decimo",
+       "tenth"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Emma": "f",
+     "Signore": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Dove sei adesso?",
+    "register": "tu",
+    "counter": false,
+    "phone": true,
+    "realia": [
+     {
+      "type": "map",
+      "category": "map"
+     },
+     {
+      "type": "signs",
+      "category": "notice or signs"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": true
+   },
+   "writing1": true,
+   "writing2": null,
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-13",
+   "title": "Un biglietto per Firenze",
+   "part": 3,
+   "qlang": "it",
+   "headwords": 35,
+   "fields": [
+    {
+     "name": "transport",
+     "headwords": 13,
+     "kept": [
+      "il treno",
+      "il viaggio"
+     ],
+     "fromA2": [],
+     "required": [
+      "la macchina",
+      "la nave",
+      "la metropolitana",
+      "il tram",
+      "l'aereo",
+      "la bicicletta",
+      "il motorino",
+      "l'aeroporto",
+      "il taxi"
+     ],
+     "toChoose": 11
+    },
+    {
+     "name": "at the station",
+     "headwords": 13,
+     "kept": [
+      "il biglietto"
+     ],
+     "fromA2": [],
+     "required": [
+      "l'ufficio informazioni",
+      "la biglietteria",
+      "l'orario",
+      "intero",
+      "ridotto",
+      "l'adulto",
+      "la carrozza"
+     ],
+     "toChoose": 12
+    },
+    {
+     "name": "travel verbs and the verbs of the unit",
+     "headwords": 9,
+     "kept": [
+      "partire",
+      "arrivare"
+     ],
+     "fromA2": [],
+     "required": [
+      "dire",
+      "sapere",
+      "chiedere",
+      "scendere",
+      "se"
+     ],
+     "toChoose": 7
+    }
+   ],
+   "sections": [
+    {
+     "h": "Preposition + article: al, dal, del, nel, sul",
+     "tcols": "iii",
+     "table": [
+      [
+       "a",
+       "al, allo, all', alla",
+       "ai, agli, alle"
+      ],
+      [
+       "da",
+       "dal, dallo, dall', dalla",
+       "dai, dagli, dalle"
+      ],
+      [
+       "di",
+       "del, dello, dell', della",
+       "dei, degli, delle"
+      ],
+      [
+       "in",
+       "nel, nello, nell', nella",
+       "nei, negli, nelle"
+      ],
+      [
+       "su",
+       "sul, sullo, sull', sulla",
+       "sui, sugli, sulle"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Dire and sapere",
+     "tcols": "siii",
+     "table": [
+      [
+       "io",
+       "dico",
+       "so",
+       "parto"
+      ],
+      [
+       "tu",
+       "dici",
+       "sai",
+       "parti"
+      ],
+      [
+       "lui / lei / Lei",
+       "dice",
+       "sa",
+       "parte"
+      ],
+      [
+       "noi",
+       "diciamo",
+       "sappiamo",
+       "partiamo"
+      ],
+      [
+       "voi",
+       "dite",
+       "sapete",
+       "partite"
+      ],
+      [
+       "loro",
+       "dicono",
+       "sanno",
+       "partono"
+      ]
+     ],
+     "verb": [
+      "dire",
+      "sapere",
+      "partire"
+     ],
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Ci vuole, ci vogliono; da ... a; partire per",
+     "tcols": [
+      "mei",
+      "mei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei"
+     ],
+     "table": [
+      [
+       "ci vuole (+ singular)",
+       "it takes",
+       "Ci vuole un'ora."
+      ],
+      [
+       "ci vogliono (+ plural)",
+       "it takes",
+       "Ci vogliono trentotto minuti."
+      ],
+      [
+       "Quanto tempo ci vuole?",
+       "How long does it take?",
+       "Quanto tempo ci vuole in treno?"
+      ],
+      [
+       "da ... a ...",
+       "from ... to ...",
+       "da Bologna a Firenze"
+      ],
+      [
+       "partire per",
+       "to leave for",
+       "Parto per Firenze."
+      ],
+      [
+       "partire da",
+       "to leave from",
+       "Il treno parte dal binario 5."
+      ],
+      [
+       "arrivare a",
+       "to arrive in, at",
+       "Arriviamo a Firenze alle nove."
+      ],
+      [
+       "in treno, in autobus, a piedi",
+       "by train, by bus, on foot",
+       "Vado a Firenze in treno."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Pablo": "m",
+     "Sara": "f"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Alla biglietteria",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "table",
+      "category": "timetable or board"
+     },
+     {
+      "type": "ticket",
+      "category": "ticket or receipt"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "announcement",
+      "voice": "f"
+     },
+     {
+      "kind": "announcement",
+      "voice": "m"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": false,
+   "writing2": "request",
+   "basi": [
+    "t4 (24-hour times)"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 6,
+    "listenQuestions": 6,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-14",
+   "title": "La spesa della settimana",
+   "part": 3,
+   "qlang": "it",
+   "headwords": 63,
+   "fields": [
+    {
+     "name": "shops",
+     "headwords": 16,
+     "kept": [
+      "il mercato",
+      "fare la spesa",
+      "caro",
+      "economico"
+     ],
+     "fromA2": [],
+     "required": [
+      "fare shopping",
+      "la macelleria",
+      "il forno",
+      "la panetteria",
+      "il fruttivendolo",
+      "gli alimentari",
+      "il cliente",
+      "il centro commerciale",
+      "costare",
+      "l'offerta"
+     ],
+     "toChoose": 12
+    },
+    {
+     "name": "fruit and vegetables",
+     "headwords": 14,
+     "kept": [
+      "la mela",
+      "il pomodoro"
+     ],
+     "fromA2": [],
+     "required": [
+      "la patata",
+      "il fungo",
+      "la carota",
+      "la zucchina",
+      "la cipolla",
+      "l'aglio",
+      "l'arancia",
+      "la banana",
+      "la pera",
+      "l'oliva"
+     ],
+     "toChoose": 12
+    },
+    {
+     "name": "groceries and quantities",
+     "headwords": 17,
+     "kept": [
+      "il chilo"
+     ],
+     "fromA2": [
+      "l'etto",
+      "la fetta"
+     ],
+     "required": [
+      "l'uovo",
+      "il salame",
+      "il grammo",
+      "mezzo chilo",
+      "il litro",
+      "l'olio",
+      "il sale",
+      "il pepe",
+      "la mozzarella",
+      "la confezione",
+      "pesare",
+      "i salumi"
+     ],
+     "toChoose": 14
+    },
+    {
+     "name": "supermarket and cooking",
+     "headwords": 16,
+     "kept": [
+      "la carta"
+     ],
+     "fromA2": [],
+     "required": [
+      "mettere",
+      "il condimento",
+      "la pentola",
+      "la padella",
+      "il carrello",
+      "il sacchetto",
+      "la cassa",
+      "assaggiare",
+      "l'ingrediente",
+      "tagliare",
+      "la fila",
+      "la lista della spesa",
+      "cuocere"
+     ],
+     "toChoose": 15
+    }
+   ],
+   "sections": [
+    {
+     "h": "Some: del, della, dei ... and un po' di",
+     "tcols": "iii",
+     "table": [
+      [
+       "di + il",
+       "del",
+       "del pane"
+      ],
+      [
+       "di + lo",
+       "dello",
+       "dello zucchero"
+      ],
+      [
+       "di + l'",
+       "dell'",
+       "dell'acqua"
+      ],
+      [
+       "di + la",
+       "della",
+       "della pasta"
+      ],
+      [
+       "di + i",
+       "dei",
+       "dei pomodori"
+      ],
+      [
+       "di + gli",
+       "degli",
+       "degli amici"
+      ],
+      [
+       "di + le",
+       "delle",
+       "delle mele"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "How much, how many: quanto, quanta, quanti, quante; and Quanto costa, quanto costano?",
+     "tcols": "iei",
+     "table": [
+      [
+       "quanto",
+       "how much (masculine)",
+       "Quanto pane vuole?"
+      ],
+      [
+       "quanta",
+       "how much (feminine)",
+       "Quanta pasta compro?"
+      ],
+      [
+       "quanti",
+       "how many (masculine)",
+       "Quanti pomodori vuole?"
+      ],
+      [
+       "quante",
+       "how many (feminine)",
+       "Quante mele prende?"
+      ],
+      [
+       "un chilo di, mezzo chilo di",
+       "a kilo of, half a kilo of",
+       "un chilo di mele"
+      ],
+      [
+       "un etto di",
+       "100 grams of",
+       "due etti di formaggio"
+      ],
+      [
+       "un litro di",
+       "a litre of",
+       "un litro di latte"
+      ],
+      [
+       "Quanto costa? / Quanto costano?",
+       "how much is it? / are they?",
+       "Quanto costano i pomodori?"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Molto, poco, tanto, troppo, tutto",
+     "tcols": "iiii",
+     "table": [
+      [
+       "molto",
+       "molta",
+       "molti",
+       "molte"
+      ],
+      [
+       "poco",
+       "poca",
+       "pochi",
+       "poche"
+      ],
+      [
+       "tanto",
+       "tanta",
+       "tanti",
+       "tante"
+      ],
+      [
+       "troppo",
+       "troppa",
+       "troppi",
+       "troppe"
+      ],
+      [
+       "tutto",
+       "tutta",
+       "tutti",
+       "tutte"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Venditore": "m",
+     "Emma": "f"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Al banco dei salumi",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "ad",
+      "category": "advert"
+     },
+     {
+      "type": "ticket",
+      "category": "ticket or receipt"
+     },
+     {
+      "type": "steps",
+      "category": "instructions"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "announcement",
+      "voice": "m"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 6,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-15",
+   "title": "Posso provarlo?",
+   "part": 3,
+   "qlang": "it",
+   "headwords": 43,
+   "fields": [
+    {
+     "name": "clothes",
+     "headwords": 18,
+     "kept": [
+      "i vestiti",
+      "la maglietta",
+      "i pantaloni",
+      "le scarpe",
+      "la giacca"
+     ],
+     "fromA2": [
+      "la camicia",
+      "il maglione",
+      "la gonna",
+      "gli stivali",
+      "la sciarpa"
+     ],
+     "required": [
+      "il cappello",
+      "il vestito",
+      "la borsa",
+      "un paio di",
+      "i jeans",
+      "l'abbigliamento"
+     ],
+     "toChoose": 8
+    },
+    {
+     "name": "colours",
+     "headwords": 12,
+     "kept": [
+      "rosso",
+      "verde",
+      "blu"
+     ],
+     "fromA2": [],
+     "required": [
+      "rosa",
+      "marrone",
+      "giallo",
+      "viola",
+      "grigio",
+      "arancione",
+      "azzurro"
+     ],
+     "toChoose": 9
+    },
+    {
+     "name": "size and fit",
+     "headwords": 13,
+     "kept": [],
+     "fromA2": [
+      "la taglia",
+      "il camerino",
+      "provare",
+      "stretto",
+      "largo",
+      "lo sconto"
+     ],
+     "required": [
+      "comodo",
+      "scomodo",
+      "cambiare",
+      "spendere",
+      "il numero"
+     ],
+     "toChoose": 7
+    }
+   ],
+   "sections": [
+    {
+     "h": "This and that: questo, quello",
+     "tcols": "iii",
+     "table": [
+      [
+       "il negozio",
+       "quel negozio",
+       "quei negozi"
+      ],
+      [
+       "lo studente",
+       "quello studente",
+       "quegli studenti"
+      ],
+      [
+       "l'albergo",
+       "quell'albergo",
+       "quegli alberghi"
+      ],
+      [
+       "la giacca",
+       "quella giacca",
+       "quelle giacche"
+      ],
+      [
+       "l'amica",
+       "quell'amica",
+       "quelle amiche"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Colours",
+     "tcols": "iiii",
+     "table": [
+      [
+       "rosso",
+       "rossa",
+       "rossi",
+       "rosse"
+      ],
+      [
+       "nero",
+       "nera",
+       "neri",
+       "nere"
+      ],
+      [
+       "bianco",
+       "bianca",
+       "bianchi",
+       "bianche"
+      ],
+      [
+       "verde",
+       "verde",
+       "verdi",
+       "verdi"
+      ],
+      [
+       "blu",
+       "blu",
+       "blu",
+       "blu"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "It and them: lo, la, li, le",
+     "tcols": "iei",
+     "table": [
+      [
+       "lo",
+       "him, it (masculine)",
+       "Il maglione? Lo prendo."
+      ],
+      [
+       "la",
+       "her, it (feminine)",
+       "La giacca? La provo."
+      ],
+      [
+       "li",
+       "them (masculine)",
+       "I pantaloni? Li compro."
+      ],
+      [
+       "le",
+       "them (feminine)",
+       "Le scarpe? Le prendo."
+      ],
+      [
+       "provarlo, provarla, provarli, provarle",
+       "to try it, them on",
+       "La gonna? Posso provarla?"
+      ],
+      [
+       "mi, ti, ci, vi",
+       "me, you, us, you (plural)",
+       "Mi chiami stasera? Ti vedo domani."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": true
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Pablo": "m",
+     "Giulia": "f"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "In un negozio di abbigliamento",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "signs",
+      "category": "notice or signs"
+     },
+     {
+      "type": "notice",
+      "category": "notice or signs"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": true
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-16",
+   "title": "Casa dolce casa",
+   "part": 4,
+   "qlang": "it",
+   "headwords": 38,
+   "fields": [
+    {
+     "name": "rooms",
+     "headwords": 10,
+     "kept": [
+      "la stanza",
+      "la cucina",
+      "il bagno",
+      "la camera",
+      "il soggiorno",
+      "il giardino",
+      "il balcone"
+     ],
+     "fromA2": [],
+     "required": [
+      "il terrazzo"
+     ],
+     "toChoose": 3
+    },
+    {
+     "name": "furniture and appliances",
+     "headwords": 15,
+     "kept": [
+      "la porta",
+      "la finestra",
+      "il letto",
+      "il divano",
+      "la sedia",
+      "l'armadio",
+      "il frigorifero",
+      "sopra",
+      "sotto"
+     ],
+     "fromA2": [],
+     "required": [
+      "il lavandino",
+      "la doccia",
+      "lo specchio",
+      "la libreria"
+     ],
+     "toChoose": 6
+    },
+    {
+     "name": "the building and renting",
+     "headwords": 13,
+     "kept": [
+      "l'appartamento",
+      "vedere"
+     ],
+     "fromA2": [],
+     "required": [
+      "la villetta",
+      "silenzioso",
+      "rumoroso",
+      "la chiave",
+      "la periferia",
+      "l'affitto",
+      "l'annuncio",
+      "il piano",
+      "arredato"
+     ],
+     "toChoose": 11
+    }
+   ],
+   "sections": [
+    {
+     "h": "In cucina, in bagno, a casa: rooms without the article",
+     "tcols": "ie",
+     "table": [
+      [
+       "in cucina",
+       "in the kitchen"
+      ],
+      [
+       "in bagno",
+       "in the bathroom"
+      ],
+      [
+       "in camera",
+       "in the bedroom"
+      ],
+      [
+       "in giardino",
+       "in the garden"
+      ],
+      [
+       "in soggiorno / nel soggiorno",
+       "in the living room"
+      ],
+      [
+       "a casa",
+       "at home"
+      ],
+      [
+       "nella mia camera",
+       "in my bedroom"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "The simple prepositions; da + time; per + infinitive",
+     "tcols": "iei",
+     "table": [
+      [
+       "di",
+       "of; from (origin)",
+       "la casa di Tom"
+      ],
+      [
+       "a",
+       "to, at; in (a city)",
+       "Abito a Bologna."
+      ],
+      [
+       "da",
+       "from; since, for (time)",
+       "Abito qui da due mesi."
+      ],
+      [
+       "in",
+       "in, to (a country, a room)",
+       "in Italia, in cucina"
+      ],
+      [
+       "con",
+       "with",
+       "Abito con un'amica."
+      ],
+      [
+       "su",
+       "on",
+       "Il gatto dorme sul divano."
+      ],
+      [
+       "per",
+       "for; in order to",
+       "Sono qui per studiare."
+      ],
+      [
+       "tra / fra",
+       "between; in (time)",
+       "tra la cucina e il bagno"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Plurals that change spelling or do not change",
+     "tcols": "iie",
+     "table": [
+      [
+       "l'amico",
+       "gli amici",
+       "friend / friends (m.)"
+      ],
+      [
+       "l'amica",
+       "le amiche",
+       "friend / friends (f.)"
+      ],
+      [
+       "la banca",
+       "le banche",
+       "bank / banks"
+      ],
+      [
+       "l'albergo",
+       "gli alberghi",
+       "hotel / hotels"
+      ],
+      [
+       "largo, larga",
+       "larghi, larghe",
+       "wide"
+      ],
+      [
+       "la città",
+       "le città",
+       "city / cities"
+      ],
+      [
+       "il cinema",
+       "i cinema",
+       "cinema / cinemas"
+      ],
+      [
+       "l'autobus",
+       "gli autobus",
+       "bus / buses"
+      ],
+      [
+       "lo sport",
+       "gli sport",
+       "sport / sports"
+      ],
+      [
+       "l'uovo",
+       "le uova",
+       "egg / eggs"
+      ]
+     ],
+     "verb": null,
+     "pairs": "plural",
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Telefono per l'annuncio",
+    "register": "Lei",
+    "counter": false,
+    "phone": true,
+    "realia": [
+     {
+      "type": "ad",
+      "category": "advert"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "voicemail",
+      "voice": "f"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "request",
+   "basi": [
+    "n4 (numbers from 101 to 999): linked here for rents, and again from a1-17"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 4,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-17",
+   "title": "Una camera per due notti",
+   "part": 4,
+   "qlang": "it",
+   "headwords": 28,
+   "fields": [
+    {
+     "name": "hotel and booking",
+     "headwords": 14,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "l'hotel",
+      "l'aria condizionata",
+      "il wi-fi",
+      "la colazione inclusa",
+      "la camera doppia",
+      "la camera singola",
+      "la camera matrimoniale",
+      "la sistemazione",
+      "il bed and breakfast",
+      "i servizi",
+      "la reception",
+      "il receptionist"
+     ],
+     "toChoose": 14
+    },
+    {
+     "name": "problems",
+     "headwords": 8,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "pulito",
+      "sporco",
+      "rotto",
+      "il tecnico",
+      "la password",
+      "funzionare"
+     ],
+     "toChoose": 8
+    },
+    {
+     "name": "dates and periods",
+     "headwords": 6,
+     "kept": [],
+     "fromA2": [],
+     "required": [],
+     "toChoose": 6
+    }
+   ],
+   "sections": [
+    {
+     "h": "Dates: il 3 maggio, dal ... al ..., a maggio, nel 2026",
+     "tcols": "iei",
+     "table": [
+      [
+       "il + number + month",
+       "the date",
+       "il tre maggio"
+      ],
+      [
+       "il primo + month",
+       "the first of",
+       "il primo giugno"
+      ],
+      [
+       "l'otto, l'undici",
+       "the 8th, the 11th",
+       "l'otto marzo, l'undici luglio"
+      ],
+      [
+       "dal ... al ...",
+       "from ... to ...",
+       "dal due al quattro agosto"
+      ],
+      [
+       "a + month",
+       "in a month",
+       "a maggio, ad agosto"
+      ],
+      [
+       "nel + year",
+       "in a year",
+       "nel 2026"
+      ],
+      [
+       "Che giorno è oggi?",
+       "What is the date today?",
+       "È il tre ottobre."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Niente, nessuno, qualcosa, qualcuno",
+     "tcols": "iei",
+     "table": [
+      [
+       "qualcosa",
+       "something",
+       "Vuole qualcosa da bere?"
+      ],
+      [
+       "qualcuno",
+       "someone",
+       "C'è qualcuno alla reception?"
+      ],
+      [
+       "non ... niente",
+       "nothing, not anything",
+       "Non funziona niente."
+      ],
+      [
+       "non ... nessuno",
+       "nobody, not anyone",
+       "Non c'è nessuno."
+      ],
+      [
+       "Nessuno ...",
+       "nobody (at the start)",
+       "Nessuno risponde."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Reading notices: vietato, è permesso, non puoi, si prega di",
+     "tcols": "iei",
+     "table": [
+      [
+       "vietato + infinitive",
+       "it is forbidden to",
+       "Vietato fumare."
+      ],
+      [
+       "è vietato + infinitive",
+       "it is forbidden to",
+       "È vietato entrare."
+      ],
+      [
+       "è permesso / non è permesso",
+       "it is allowed / not allowed",
+       "Non è permesso portare animali."
+      ],
+      [
+       "non puoi + infinitive",
+       "you cannot",
+       "Qui non puoi fumare."
+      ],
+      [
+       "si prega di + infinitive",
+       "please (written, formal)",
+       "Si prega di chiudere la porta."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Receptionist": "m",
+     "Emma": "f"
+    },
+    "phone": true
+   },
+   "pratica": {
+    "title": "Alla reception",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "card",
+      "category": "card or document"
+     },
+     {
+      "type": "notice",
+      "category": "notice or signs"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "machine",
+      "voice": "f"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": true
+   },
+   "writing1": false,
+   "writing2": "request",
+   "basi": [
+    "m1 (months)",
+    "m2 (day and month)",
+    "n4 (numbers from 101 to 999)",
+    "n5 (thousands and years)"
+   ],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 5,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-18",
+   "title": "Che cosa hai fatto?",
+   "part": 4,
+   "qlang": "it",
+   "headwords": 30,
+   "fields": [
+    {
+     "name": "the past and travel",
+     "headwords": 20,
+     "kept": [
+      "ieri",
+      "ieri sera",
+      "stamattina",
+      "la settimana scorsa",
+      "l'anno scorso",
+      "fa",
+      "già",
+      "non ... ancora",
+      "restare",
+      "visitare",
+      "incontrare",
+      "la foto",
+      "stanco",
+      "divertente"
+     ],
+     "fromA2": [],
+     "required": [
+      "ieri mattina",
+      "oggi pomeriggio",
+      "alla fine"
+     ],
+     "toChoose": 6
+    },
+    {
+     "name": "weekend and post office",
+     "headwords": 10,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "il mittente",
+      "il destinatario",
+      "il contenuto",
+      "il peso"
+     ],
+     "toChoose": 10
+    }
+   ],
+   "sections": [
+    {
+     "h": "The passato prossimo with avere",
+     "tcols": "sie",
+     "table": [
+      [
+       "io",
+       "ho mangiato",
+       "I ate / I have eaten"
+      ],
+      [
+       "tu",
+       "hai mangiato",
+       "you ate"
+      ],
+      [
+       "lui / lei / Lei",
+       "ha mangiato",
+       "he / she ate"
+      ],
+      [
+       "noi",
+       "abbiamo mangiato",
+       "we ate"
+      ],
+      [
+       "voi",
+       "avete mangiato",
+       "you (plural) ate"
+      ],
+      [
+       "loro",
+       "hanno mangiato",
+       "they ate"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "The passato prossimo with essere",
+     "tcols": "sie",
+     "table": [
+      [
+       "io",
+       "sono andato / andata",
+       "I went"
+      ],
+      [
+       "tu",
+       "sei andato / andata",
+       "you went"
+      ],
+      [
+       "lui / lei",
+       "è andato / è andata",
+       "he went / she went"
+      ],
+      [
+       "noi",
+       "siamo andati / andate",
+       "we went"
+      ],
+      [
+       "voi",
+       "siete andati / andate",
+       "you (plural) went"
+      ],
+      [
+       "loro",
+       "sono andati / andate",
+       "they went"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Irregular participles, avuto, and past time words",
+     "tcols": "iii",
+     "table": [
+      [
+       "fare",
+       "fatto",
+       "Ho fatto una passeggiata."
+      ],
+      [
+       "vedere",
+       "visto",
+       "Ho visto un film."
+      ],
+      [
+       "prendere",
+       "preso",
+       "Ho preso il treno."
+      ],
+      [
+       "essere",
+       "stato / stata",
+       "Sono stata a Milano."
+      ],
+      [
+       "avere",
+       "avuto",
+       "Ieri ho avuto un esame."
+      ]
+     ],
+     "verb": null,
+     "pairs": "participle",
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Giulia": "f",
+     "Tom": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "Alla posta",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "form",
+      "category": "form"
+     }
+    ],
+    "monologues": []
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "form",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 3,
+    "listenQuestions": 0,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-19",
+   "title": "Di ritorno dalle vacanze",
+   "part": 4,
+   "qlang": "it",
+   "headwords": 43,
+   "fields": [
+    {
+     "name": "weather",
+     "headwords": 11,
+     "kept": [
+      "il tempo",
+      "piovere"
+     ],
+     "fromA2": [],
+     "required": [
+      "il sole",
+      "nevicare",
+      "il vento",
+      "nuvoloso",
+      "la temperatura"
+     ],
+     "toChoose": 9
+    },
+    {
+     "name": "seasons and holidays",
+     "headwords": 18,
+     "kept": [
+      "l'estate",
+      "l'inverno",
+      "le vacanze"
+     ],
+     "fromA2": [
+      "rimanere"
+     ],
+     "required": [
+      "l'agriturismo",
+      "la primavera",
+      "l'autunno",
+      "la montagna",
+      "la spiaggia",
+      "la visita guidata",
+      "la natura",
+      "la campagna",
+      "il campeggio",
+      "passare",
+      "la cartolina",
+      "la gita"
+     ],
+     "toChoose": 14
+    },
+    {
+     "name": "luggage and describing a thing",
+     "headwords": 14,
+     "kept": [],
+     "fromA2": [
+      "la valigia",
+      "perdere"
+     ],
+     "required": [
+      "nascere",
+      "l'ombrello",
+      "la macchina fotografica",
+      "le scarpe da trekking",
+      "la crema solare",
+      "la guida",
+      "gli occhiali da sole",
+      "il costume",
+      "il bagaglio",
+      "l'ufficio oggetti smarriti"
+     ],
+     "toChoose": 12
+    }
+   ],
+   "sections": [
+    {
+     "h": "Nine more irregular participles",
+     "tcols": "iie",
+     "table": [
+      [
+       "dire",
+       "detto",
+       "said"
+      ],
+      [
+       "leggere",
+       "letto",
+       "read"
+      ],
+      [
+       "scrivere",
+       "scritto",
+       "written"
+      ],
+      [
+       "mettere",
+       "messo",
+       "put"
+      ],
+      [
+       "chiedere",
+       "chiesto",
+       "asked"
+      ],
+      [
+       "aprire",
+       "aperto",
+       "opened"
+      ],
+      [
+       "chiudere",
+       "chiuso",
+       "closed"
+      ],
+      [
+       "perdere",
+       "perso",
+       "lost"
+      ],
+      [
+       "bere",
+       "bevuto",
+       "drunk"
+      ]
+     ],
+     "verb": null,
+     "pairs": "participle",
+     "beyond": false
+    },
+    {
+     "h": "Nato, rimasto, venuto; and ci for a place",
+     "tcols": "iii",
+     "table": [
+      [
+       "nascere",
+       "nato / nata",
+       "Sono nata a Londra."
+      ],
+      [
+       "rimanere",
+       "rimasto / rimasta",
+       "Siamo rimasti una settimana."
+      ],
+      [
+       "venire",
+       "venuto / venuta",
+       "È venuta anche Ana."
+      ]
+     ],
+     "verb": null,
+     "pairs": "participle",
+     "beyond": false
+    },
+    {
+     "h": "Ero, eri, era: how it was; and the weather",
+     "tcols": [
+      "sie",
+      "sie",
+      "sie",
+      "sie",
+      "sie",
+      "sie",
+      "ie",
+      "ie"
+     ],
+     "table": [
+      [
+       "io",
+       "ero",
+       "I was"
+      ],
+      [
+       "tu",
+       "eri",
+       "you were"
+      ],
+      [
+       "lui / lei / Lei",
+       "era",
+       "he / she was, you (formal) were"
+      ],
+      [
+       "noi",
+       "eravamo",
+       "we were"
+      ],
+      [
+       "voi",
+       "eravate",
+       "you (plural) were"
+      ],
+      [
+       "loro",
+       "erano",
+       "they were"
+      ],
+      [
+       "c'era",
+       "there was"
+      ],
+      [
+       "c'erano",
+       "there were"
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": true
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Sara": "f",
+     "Pablo": "m"
+    },
+    "phone": false
+   },
+   "pratica": {
+    "title": "All'ufficio oggetti smarriti",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "form",
+      "category": "form"
+     },
+     {
+      "type": "table",
+      "category": "other"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "forecast",
+      "voice": "m"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": true,
+   "writing2": "form",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 5,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  },
+  {
+   "id": "a1-20",
+   "title": "Come ti senti?",
+   "part": 4,
+   "qlang": "it",
+   "headwords": 48,
+   "fields": [
+    {
+     "name": "body",
+     "headwords": 17,
+     "kept": [],
+     "fromA2": [
+      "la testa",
+      "la gola",
+      "la bocca",
+      "lo stomaco",
+      "la schiena",
+      "il braccio",
+      "la gamba"
+     ],
+     "required": [
+      "la mano",
+      "il dito",
+      "l'orecchio",
+      "il ginocchio",
+      "l'occhio",
+      "il naso",
+      "il piede",
+      "il dente"
+     ],
+     "toChoose": 10
+    },
+    {
+     "name": "ailments",
+     "headwords": 11,
+     "kept": [],
+     "fromA2": [
+      "la febbre",
+      "la tosse",
+      "il raffreddore",
+      "il mal di testa",
+      "fare male",
+      "sentirsi"
+     ],
+     "required": [
+      "l'influenza",
+      "respirare",
+      "il dolore"
+     ],
+     "toChoose": 5
+    },
+    {
+     "name": "remedies and pharmacy",
+     "headwords": 13,
+     "kept": [],
+     "fromA2": [
+      "la medicina",
+      "la ricetta",
+      "la pastiglia",
+      "lo sciroppo",
+      "guarire"
+     ],
+     "required": [
+      "consigliare",
+      "il medico",
+      "il farmacista",
+      "riposare",
+      "forte",
+      "l'emergenza"
+     ],
+     "toChoose": 8
+    },
+    {
+     "name": "expressions with avere",
+     "headwords": 7,
+     "kept": [],
+     "fromA2": [],
+     "required": [
+      "avere ragione",
+      "avere torto",
+      "avere fretta",
+      "avere sonno",
+      "avere bisogno di"
+     ],
+     "toChoose": 7
+    }
+   ],
+   "sections": [
+    {
+     "h": "Ho mal di ..., mi fa male; expressions with avere",
+     "tcols": [
+      "mei",
+      "mei",
+      "mei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei",
+      "iei"
+     ],
+     "table": [
+      [
+       "ho mal di (+ part)",
+       "I have a ...ache",
+       "Ho mal di testa."
+      ],
+      [
+       "mi fa male (+ singular)",
+       "my ... hurts",
+       "Mi fa male la gola."
+      ],
+      [
+       "mi fanno male (+ plural)",
+       "my ... hurt",
+       "Mi fanno male le gambe."
+      ],
+      [
+       "avere fame, avere sete",
+       "to be hungry, thirsty",
+       "Ho sete."
+      ],
+      [
+       "avere caldo, avere freddo",
+       "to be hot, cold",
+       "Hai freddo?"
+      ],
+      [
+       "avere sonno",
+       "to be sleepy",
+       "Ho sonno."
+      ],
+      [
+       "avere paura",
+       "to be afraid",
+       "Ha paura del medico."
+      ],
+      [
+       "avere fretta",
+       "to be in a hurry",
+       "Abbiamo fretta."
+      ],
+      [
+       "avere ragione, avere torto",
+       "to be right, to be wrong",
+       "Hai ragione."
+      ],
+      [
+       "avere bisogno di, avere voglia di",
+       "to need, to feel like",
+       "Ho bisogno di dormire."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    },
+    {
+     "h": "Body plurals: le mani, le braccia, le dita, le orecchie, le ginocchia",
+     "tcols": "iie",
+     "table": [
+      [
+       "la mano",
+       "le mani",
+       "hand / hands"
+      ],
+      [
+       "il braccio",
+       "le braccia",
+       "arm / arms"
+      ],
+      [
+       "il dito",
+       "le dita",
+       "finger / fingers"
+      ],
+      [
+       "l'orecchio",
+       "le orecchie",
+       "ear / ears"
+      ],
+      [
+       "il ginocchio",
+       "le ginocchia",
+       "knee / knees"
+      ]
+     ],
+     "verb": null,
+     "pairs": "plural",
+     "beyond": false
+    },
+    {
+     "h": "Cominciare a, continuare a, finire di, cercare di; dal medico; da ieri",
+     "tcols": "iei",
+     "table": [
+      [
+       "cominciare a + infinitive",
+       "to start doing",
+       "Comincio a lavorare alle sette."
+      ],
+      [
+       "continuare a + infinitive",
+       "to go on doing",
+       "Continua a prendere lo sciroppo."
+      ],
+      [
+       "finire di + infinitive",
+       "to finish doing",
+       "Finisco di lavorare alle sei."
+      ],
+      [
+       "cercare di + infinitive",
+       "to try to",
+       "Cerca di dormire."
+      ],
+      [
+       "da + person",
+       "at, to someone's place",
+       "Vado dal medico."
+      ],
+      [
+       "da + time",
+       "since, for",
+       "Ho la febbre da ieri."
+      ]
+     ],
+     "verb": null,
+     "pairs": null,
+     "beyond": false
+    }
+   ],
+   "dialogue": {
+    "cast": {
+     "Sara": "f",
+     "Tom": "m"
+    },
+    "phone": true
+   },
+   "pratica": {
+    "title": "In farmacia",
+    "register": "Lei",
+    "counter": true,
+    "phone": false,
+    "realia": [
+     {
+      "type": "steps",
+      "category": "instructions"
+     },
+     {
+      "type": "table",
+      "category": "timetable or board"
+     }
+    ],
+    "monologues": [
+     {
+      "kind": "machine",
+      "voice": "f"
+     }
+    ]
+   },
+   "reading": {
+    "notPersonal": false
+   },
+   "writing1": false,
+   "writing2": "request",
+   "basi": [],
+   "counts": {
+    "phrases": 20,
+    "drills": 40,
+    "dialogueQuestions": 6,
+    "readingQuestions": 6,
+    "tfMin": 24,
+    "tfTexts": 5,
+    "listenQuestions": 3,
+    "tasks": 12,
+    "orderRuns": 2
+   }
+  }
+ ],
+ "points": {
+  "note": "Parity floor (2026-12-10; rules made strict and points added 2026-12-11): each grammar point the parity audit found thin gets at least `min` drills in its unit that really exercise it: the form or contrast is the answer or among the options. A drill counts when it meets every criterion given: `match` (a regular expression, case-insensitive unless `flags` says otherwise, on the completed sentence), `answer` (on the drill's answer), `answerNot`, `anyOption` (the answer or another option), `otherOption` (another option), `near` (a word within `nearWords`, default 3, of the gap), `contrast` (the answer is one of the words and another option is another of them), `caseContrast`, `orderContrast`; and no blind solver said its gap does not test the point (points.json in the flow folder). `cover`: patterns each matched by the answer of at least one counted drill. tools/coverage.js counts them; a fix round asks for drills on a point with its section (1-based). Added 2026-12-11 (third parity audit): `next` (a pattern on the text right after the gap), `nextNotNoun` (the word right after the gap is no noun of the unit's vocabulary: the adverb in `molto buoni`, not the adjective in `poco sale`), `alternatives` (the forms the point names, each the answer of at least two counted drills: words, or { name, answer } with a pattern on the answer).",
+  "list": [
+   {
+    "id": "a1-02.p01",
+    "unit": "a1-02",
+    "section": 2,
+    "label": "capital letters: a country with a capital, a nationality or language in small letters",
+    "min": 6,
+    "caseContrast": true
+   },
+   {
+    "id": "a1-02.p02",
+    "unit": "a1-02",
+    "section": 3,
+    "label": "in + via / piazza",
+    "min": 6,
+    "match": "\\bin (via|piazza|viale|corso)\\b",
+    "anyOption": "^in$"
+   },
+   {
+    "id": "a1-03.p03",
+    "unit": "a1-03",
+    "section": 1,
+    "label": "nouns in -zione and -tà are feminine",
+    "min": 6,
+    "near": "\\p{L}+(zione|zioni|tà)",
+    "answerNot": "(zione|zioni|tà)$"
+   },
+   {
+    "id": "a1-03.p04",
+    "unit": "a1-03",
+    "section": 3,
+    "label": "vorrei against voglio",
+    "min": 6,
+    "contrast": [
+     "vorrei",
+     "voglio"
+    ]
+   },
+   {
+    "id": "a1-04.p05",
+    "unit": "a1-04",
+    "section": 2,
+    "label": "job nouns, masculine and feminine by ending",
+    "min": 6,
+    "answer": "(tore|trice|tori|trici|ista|isti|iste|iere|iera|ieri|iere|essa|esse|ante|ente|aio|aia)$"
+   },
+   {
+    "id": "a1-05.p06",
+    "unit": "a1-05",
+    "section": 3,
+    "label": "quale / quali",
+    "min": 6,
+    "answer": "^(quale|quali|qual)$"
+   },
+   {
+    "id": "a1-05.p07",
+    "unit": "a1-05",
+    "section": 3,
+    "label": "tu / tuo against Lei / Suo",
+    "min": 6,
+    "match": "\\b(Suo|Sua|Suoi|Sue)\\b",
+    "flags": "u",
+    "anyOption": "^(Suo|Sua|Suoi|Sue)$"
+   },
+   {
+    "id": "a1-06.p08",
+    "unit": "a1-06",
+    "section": 3,
+    "label": "adjective position: after the noun",
+    "min": 6,
+    "orderContrast": true
+   },
+   {
+    "id": "a1-08.p09",
+    "unit": "a1-08",
+    "section": 1,
+    "label": "ci, vi, gli (to them) with piacere",
+    "min": 6,
+    "match": "\\b(ci|vi|gli) piac(e|ciono)\\b",
+    "anyOption": "^(ci|vi|gli)( piac\\p{L}+)?$"
+   },
+   {
+    "id": "a1-08.p10",
+    "unit": "a1-08",
+    "section": 2,
+    "label": "anche a me, neanche a me",
+    "min": 6,
+    "match": "\\b(anche|neanche) (a me|a te|a lui|a lei|a noi|a voi|a loro|io|tu|noi)\\b",
+    "anyOption": "^(anche|neanche)\\b"
+   },
+   {
+    "id": "a1-09.p11",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "ogni against tutti i / tutte le",
+    "min": 6,
+    "answer": "^(ogni|tutti i|tutte le|tutti|tutte)$"
+   },
+   {
+    "id": "a1-09.p12",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "prima di / dopo + noun",
+    "min": 6,
+    "match": "\\bprima (di|del|dello|della|dell'|dei|degli|delle)\\b|\\bdopo (il|lo|la|l'|i|gli|le|cena|pranzo|colazione)\\b",
+    "anyOption": "^(prima|dopo)\\b|^(di|del|dello|della|dell'|dei|degli|delle)$"
+   },
+   {
+    "id": "a1-09.p13",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "una volta al mese, due volte alla settimana",
+    "min": 6,
+    "match": "\\bvolt[ae] (al|alla|all'|l')",
+    "anyOption": "\\bvolt[ae]\\b|^(al|alla|all')$"
+   },
+   {
+    "id": "a1-09.p14",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "raramente in the frequency scale",
+    "min": 6,
+    "match": "\\braramente\\b",
+    "anyOption": "^raramente$"
+   },
+   {
+    "id": "a1-10.p15",
+    "unit": "a1-10",
+    "section": 1,
+    "label": "volere + noun",
+    "min": 6,
+    "match": "\\b(voglio|vuoi|vuole|vogliamo|volete|vogliono) (un|uno|una|un'|il|lo|la|l'|i|gli|le|del|della|dei|delle|questo|questa|qualcosa|un po')\\b",
+    "anyOption": "^(voglio|vuoi|vuole|vogliamo|volete|vogliono)$"
+   },
+   {
+    "id": "a1-10.p16",
+    "unit": "a1-10",
+    "section": 3,
+    "label": "sabato against il sabato",
+    "min": 6,
+    "match": "\\b(lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)\\b",
+    "answer": "^(il|la|il lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|la domenica|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica)$"
+   },
+   {
+    "id": "a1-11.p17",
+    "unit": "a1-11",
+    "section": 3,
+    "label": "qui and lì",
+    "min": 6,
+    "match": "\\b(qui|lì|qua|là)\\b",
+    "anyOption": "^(qui|lì|qua|là)$"
+   },
+   {
+    "id": "a1-13.p18",
+    "unit": "a1-13",
+    "section": 1,
+    "label": "in + article with plural countries (negli Stati Uniti)",
+    "min": 6,
+    "match": "\\b(negli|nei|nelle) (Stati Uniti|Paesi Bassi|Filippine|Emirati)",
+    "anyOption": "^(negli|nei|nelle|in)$"
+   },
+   {
+    "id": "a1-14.p19",
+    "unit": "a1-14",
+    "section": 3,
+    "label": "molto, poco as adverbs",
+    "min": 6,
+    "answer": "^(molto|poco)$",
+    "otherOption": "^(molt|poc)[aieo]$|^poch[ie]$",
+    "nextNotNoun": true,
+    "alternatives": [
+     "molto",
+     "poco"
+    ]
+   },
+   {
+    "id": "a1-15.p20",
+    "unit": "a1-15",
+    "section": 1,
+    "label": "questo, questa, questi, queste",
+    "min": 6,
+    "answer": "^(questo|questa|questi|queste|quest')$"
+   },
+   {
+    "id": "a1-15.p21",
+    "unit": "a1-15",
+    "section": 1,
+    "label": "volevo as a polite phrase",
+    "min": 6,
+    "match": "\\bvolevo\\b",
+    "anyOption": "^volevo$"
+   },
+   {
+    "id": "a1-15.p22",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "pronouns with a modal (le può cambiare, può cambiarle)",
+    "min": 6,
+    "match": "\\b(lo|la|li|le|l') ?(posso|puoi|può|possiamo|potete|possono|devo|devi|deve|dobbiamo|dovete|devono|voglio|vuoi|vuole|vogliamo|volete|vogliono) \\w+(are|ere|ire)\\b|\\b\\w+(ar|er|ir)(lo|la|li|le)\\b",
+    "anyOption": "^(lo|la|li|le|l')$|\\p{L}(lo|la|li|le)$"
+   },
+   {
+    "id": "a1-15.p23",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "formal La",
+    "min": 6,
+    "answer": "^La$",
+    "flags": "u"
+   },
+   {
+    "id": "a1-16.p24",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "dentro",
+    "min": 6,
+    "match": "\\bdentro\\b",
+    "anyOption": "^dentro$"
+   },
+   {
+    "id": "a1-17.p25",
+    "unit": "a1-17",
+    "section": 1,
+    "label": "a / in + months",
+    "min": 6,
+    "match": "\\b(a|in) (gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre)\\b",
+    "anyOption": "^(a|in)$"
+   },
+   {
+    "id": "a1-17.p26",
+    "unit": "a1-17",
+    "section": 1,
+    "label": "nel + year",
+    "min": 6,
+    "match": "\\bnel (\\d{4}|mille|duemila)",
+    "anyOption": "^(nel|in|nell')$"
+   },
+   {
+    "id": "a1-18.p27",
+    "unit": "a1-18",
+    "section": 1,
+    "label": "avere with a direct object in the passato prossimo",
+    "min": 6,
+    "match": "\\b(ho|hai|ha|abbiamo|avete|hanno) (\\w+ )?\\w+(ato|uto|ito)\\b",
+    "answer": "^(ho|hai|ha|abbiamo|avete|hanno)\\b"
+   },
+   {
+    "id": "a1-19.p28",
+    "unit": "a1-19",
+    "section": 2,
+    "label": "ci for a place",
+    "min": 6,
+    "match": "\\bci (vado|vai|va|andiamo|andate|vanno|torno|torni|torna|torniamo|tornate|tornano|resto|rimango|abito|sono stat\\w*|siamo stat\\w*|sei stat\\w*|è stat\\w*|siete stat\\w*)\\b",
+    "anyOption": "^ci\\b"
+   },
+   {
+    "id": "a1-01.p29",
+    "unit": "a1-01",
+    "section": 3,
+    "label": "bene and male (Come stai? Bene.)",
+    "min": 6,
+    "answer": "^(bene|male|benissimo|abbastanza bene|non c'è male)$"
+   },
+   {
+    "id": "a1-01.p30",
+    "unit": "a1-01",
+    "section": 3,
+    "label": "signor + surname against signore",
+    "min": 6,
+    "contrast": [
+     "signor",
+     "signore"
+    ]
+   },
+   {
+    "id": "a1-03.p31",
+    "unit": "a1-03",
+    "section": 1,
+    "label": "nouns in -zione are feminine",
+    "min": 6,
+    "near": "\\p{L}+zion[ei]",
+    "answerNot": "zion[ei]$"
+   },
+   {
+    "id": "a1-04.p32",
+    "unit": "a1-04",
+    "section": 2,
+    "label": "studentessa, dottoressa, medico",
+    "min": 6,
+    "anyOption": "^(studentessa|studentesse|dottoressa|dottoresse|medico|medici)$"
+   },
+   {
+    "id": "a1-08.p33",
+    "unit": "a1-08",
+    "section": 2,
+    "label": "anche against invece",
+    "min": 6,
+    "contrast": [
+     "anche",
+     "invece"
+    ]
+   },
+   {
+    "id": "a1-08.p34",
+    "unit": "a1-08",
+    "section": 3,
+    "label": "uscire (esco, esci, esce ...)",
+    "min": 6,
+    "answer": "^(esco|esci|esce|usciamo|uscite|escono|uscire)$"
+   },
+   {
+    "id": "a1-09.p35",
+    "unit": "a1-09",
+    "section": 1,
+    "label": "the listed reflexive verbs (svegliarsi, alzarsi, lavarsi, vestirsi, chiamarsi)",
+    "min": 6,
+    "answer": "^(mi|ti|si|ci|vi)( \\p{L}+)?$",
+    "match": "\\b(mi|ti|si|ci|vi) (svegli|alz|lav|vest|chiam)\\p{L}*",
+    "cover": [
+     "svegli",
+     "alz",
+     "lav",
+     "vest"
+    ]
+   },
+   {
+    "id": "a1-09.p36",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "prima, dopo, poi, durante",
+    "min": 6,
+    "answer": "^(prima|dopo|poi|durante)$",
+    "otherOption": "^(prima|dopo|poi|durante)$"
+   },
+   {
+    "id": "a1-09.p37",
+    "unit": "a1-09",
+    "section": 3,
+    "label": "frequency expressions (sempre, spesso, qualche volta, di solito, mai, ogni giorno)",
+    "min": 6,
+    "answer": "^(sempre|spesso|qualche volta|a volte|di solito|mai|raramente|ogni giorno|ogni settimana|una volta|due volte)$",
+    "otherOption": "^(sempre|spesso|qualche volta|a volte|di solito|mai|raramente|ogni giorno|ogni settimana|una volta|due volte)$"
+   },
+   {
+    "id": "a1-10.p38",
+    "unit": "a1-10",
+    "section": 1,
+    "label": "dovere in all persons",
+    "min": 6,
+    "answer": "^(devo|devi|deve|dobbiamo|dovete|devono)$",
+    "cover": [
+     "^devo$",
+     "^devi$",
+     "^deve$",
+     "^dobbiamo$",
+     "^dovete$",
+     "^devono$"
+    ]
+   },
+   {
+    "id": "a1-12.p39",
+    "unit": "a1-12",
+    "section": 1,
+    "label": "irregular and two-form imperatives (va'/vai, fa'/fai, da'/dai, sta'/stai, di', sii, abbi)",
+    "min": 6,
+    "answer": "^(va'|vai|fa'|fai|da'|dai|sta'|stai|di'|sii|abbi|siate|abbiate)!?$",
+    "alternatives": [
+     "sii",
+     "abbi"
+    ]
+   },
+   {
+    "id": "a1-12.p40",
+    "unit": "a1-12",
+    "section": 1,
+    "label": "leggi! and rimani!",
+    "min": 6,
+    "answer": "^(leggi|rimani|leggete|rimanete)!?$",
+    "cover": [
+     "^legg",
+     "^riman"
+    ]
+   },
+   {
+    "id": "a1-13.p41",
+    "unit": "a1-13",
+    "section": 3,
+    "label": "in / con + transport, and a piedi",
+    "min": 6,
+    "match": "\\b(in|con (il|la|l'|lo)|col) (treno|autobus|pullman|macchina|aereo|nave|metropolitana|metro|tram|bicicletta|bici|motorino|taxi)\\b|\\ba piedi\\b",
+    "cover": [
+     "^in$",
+     "^con",
+     "^a$"
+    ],
+    "answer": "^(in|con|con il|con la|con l'|col|a)$",
+    "next": "^((il|la|lo|l') ?)?(treno|autobus|pullman|macchina|aereo|nave|metropolitana|metro|tram|bicicletta|bici|motorino|taxi|piedi)\\b"
+   },
+   {
+    "id": "a1-15.p42",
+    "unit": "a1-15",
+    "section": 2,
+    "label": "colours that do not change (blu, rosa, viola, beige)",
+    "min": 6,
+    "answer": "^(blu|rosa|viola|beige)$"
+   },
+   {
+    "id": "a1-16.p43",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "sotto and sopra",
+    "min": 6,
+    "answer": "^(sotto|sopra)$",
+    "cover": [
+     "^sotto$",
+     "^sopra$"
+    ]
+   },
+   {
+    "id": "a1-16.p44",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "da + time (da maggio, da due anni)",
+    "min": 6,
+    "match": "\\bda (un|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|undici|dodici|quindici|venti|trenta|molto|poco|ieri|stamattina|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|gennaio|febbraio|marzo|aprile|maggio|giugno|luglio|agosto|settembre|ottobre|novembre|dicembre|\\d+)\\b",
+    "answer": "^da$"
+   },
+   {
+    "id": "a1-19.p45",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "aperto",
+    "min": 3,
+    "answer": "\\bapert[oaie]$"
+   },
+   {
+    "id": "a1-19.p46",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "detto",
+    "min": 3,
+    "answer": "\\bdett[oaie]$"
+   },
+   {
+    "id": "a1-19.p47",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "perso",
+    "min": 3,
+    "answer": "\\bpers[oaie]$"
+   },
+   {
+    "id": "a1-19.p48",
+    "unit": "a1-19",
+    "section": 1,
+    "label": "scritto",
+    "min": 3,
+    "answer": "\\bscritt[oaie]$"
+   },
+   {
+    "id": "a1-16.p49",
+    "unit": "a1-16",
+    "section": 2,
+    "label": "Da quanto (tempo)?",
+    "min": 6,
+    "match": "\\bda quanto\\b",
+    "answer": "^(da|quanto|da quanto|da quanto tempo)$"
+   },
+   {
+    "id": "a1-03.p50",
+    "unit": "a1-03",
+    "section": 2,
+    "label": "un, uno, una, un'",
+    "min": 8,
+    "answer": "^(un|uno|una|un')$",
+    "otherOption": "^(un|uno|una|un')$",
+    "alternatives": [
+     "un",
+     "uno",
+     "una",
+     "un'"
+    ]
+   },
+   {
+    "id": "a1-04.p51",
+    "unit": "a1-04",
+    "section": 3,
+    "label": "the definite article: il, lo, l', la, i, gli, le",
+    "min": 14,
+    "answer": "^(il|lo|l'|la|i|gli|le)$",
+    "otherOption": "^(il|lo|l'|la|i|gli|le)$",
+    "alternatives": [
+     "il",
+     "lo",
+     "l'",
+     "la",
+     "i",
+     "gli",
+     "le"
+    ]
+   },
+   {
+    "id": "a1-15.p52",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "lo, la, li, le as direct objects (lo prendo, posso provarla)",
+    "min": 8,
+    "flags": "u",
+    "answer": "^(lo|la|li|le|l'|Lo|Li|Le|L')$|(ar|er|ir)(lo|la|li|le)$",
+    "otherOption": "^(lo|la|li|le|l'|Lo|La|Li|Le|L'|mi|ti|ci|vi|gli)$|(ar|er|ir)(lo|la|li|le|La)$",
+    "alternatives": [
+     {
+      "name": "lo",
+      "answer": "^[Ll]o$|(ar|er|ir)lo$"
+     },
+     {
+      "name": "la",
+      "answer": "^la$|(ar|er|ir)la$"
+     },
+     {
+      "name": "li",
+      "answer": "^[Ll]i$|(ar|er|ir)li$"
+     },
+     {
+      "name": "le",
+      "answer": "^[Ll]e$|(ar|er|ir)le$"
+     }
+    ],
+    "note": "case-sensitive: a capital La is the formal pronoun (point a1-15.p23); a capital Lo, Li, Le at the start of a sentence counts"
+   },
+   {
+    "id": "a1-15.p53",
+    "unit": "a1-15",
+    "section": 3,
+    "label": "mi, ti, ci, vi as direct objects",
+    "min": 8,
+    "flags": "u",
+    "answer": "^(mi|ti|ci|vi)$",
+    "otherOption": "^(mi|ti|ci|vi|lo|la|li|le|La|Le|gli|me|te)$",
+    "alternatives": [
+     "mi",
+     "ti",
+     "ci",
+     "vi"
+    ]
+   },
+   {
+    "id": "a1-15.p54",
+    "unit": "a1-15",
+    "section": 1,
+    "label": "quel, quello, quell', quella, quei, quegli, quelle",
+    "min": 14,
+    "answer": "^(quel|quello|quell'|quella|quei|quegli|quelle)$",
+    "otherOption": "^(quel|quello|quell'|quella|quei|quegli|quelle|questo|questa|questi|queste)$",
+    "alternatives": [
+     "quel",
+     "quello",
+     "quell'",
+     "quella",
+     "quei",
+     "quegli",
+     "quelle"
+    ]
+   },
+   {
+    "id": "a1-14.p55",
+    "unit": "a1-14",
+    "section": 3,
+    "label": "molta and poca (adjectives before a feminine noun)",
+    "min": 4,
+    "answer": "^(molta|poca)$",
+    "otherOption": "^(molt|poc)[oaie]$|^poch[ie]$",
+    "alternatives": [
+     "molta",
+     "poca"
+    ]
+   },
+   {
+    "id": "a1-09.p56",
+    "unit": "a1-09",
+    "section": 1,
+    "label": "the present of aprire (apro, apri, apre ...)",
+    "min": 2,
+    "answer": "^(apro|apri|apre|apriamo|aprite|aprono)$"
+   },
+   {
+    "id": "a1-13.p57",
+    "unit": "a1-13",
+    "section": 2,
+    "label": "the present of partire (parto, parti, parte ...)",
+    "min": 2,
+    "answer": "^(parto|parti|parte|partiamo|partite|partono)$"
+   }
+  ]
+ }
+}
