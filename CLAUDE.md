@@ -155,10 +155,10 @@ After touching `server/`, `nginx/`, `public/`, `compose.yml` or `Account`/sync/`
 - Never fake features: voice, microphone, tutor and sync degrade to browser voice, self-rating and local storage.
 
 ## Publishing
-The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
-(https://claude.ai/artifact/LL6HcfUPtHpk4fQKSvYAzZ), shared publicly, declaring the capabilities
-`tts`, `dictation`, `sample`, `db`, `user`. Republish changed files with the claude-artifacts
-`publish_files` tool (pass `shared_live: "public"` and the artifact title). Paths in the artifact mirror this repo.
+The live copy is the self-hosted site (`tools/deploy.sh`, SETUP-CLOUD.md). The public Claude artifact that used to carry the
+course (slug `9c880629-5dbc-4a13-9669-a39b07f5f916`) was deleted on 2026-12-12 at the owner's request, with its saved
+progress; nothing is published there now. The code that runs inside an artifact (device voice, `sample`, the artifact's
+`db`) is still in `js/core.js` and is still what the tests exercise without a backend.
 
 ## Known gaps
 - Basics (js/basics.js) Italian is made by rule and its accepted answers were chosen by rule; Claude read them and three
