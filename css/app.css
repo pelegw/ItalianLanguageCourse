@@ -262,6 +262,7 @@ html.has-note body { padding-bottom: var(--note-h, 64px); } html.has-note #toast
 .basics-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; } .basics-head h2 { font-size: 1.7rem; font-weight: 600; } .basics-head h2 a:hover { color: var(--azzurro); }
 .basics-link { color: var(--muted); font-size: .92rem; } .basics-link .link { font-size: 1rem; }
 .bex { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 8px; width: 100%; }
+.bex .bmore { flex: 1 1 100%; font-size: .95rem; color: var(--muted); }
 .bex li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: 12px; }
 /* n1, n2: every number, one small list per ten; the cells flow with the page (right to left in Hebrew), each reads left to right */
 .bgrid { display: flex; flex-direction: column; gap: 10px; width: 100%; }

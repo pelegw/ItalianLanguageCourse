@@ -1435,7 +1435,7 @@ ITALIANO.register({
           en: "An Italian breakfast for me: a macchiato and two biscuits.",
           g: 0
         },
-        { q: "Tom è ___ straniero qui a Bologna.", a: "uno", options: ["un", "uno", "un'"], en: "Tom is a foreigner here in Bologna.", g: 1 }
+        { q: "Per colazione prendo ___ yogurt.", a: "uno", options: ["un", "uno", "una"], en: "For breakfast I have a yoghurt.", g: 1 }
       ],
       pratica: {
         title: "Alla cassa",
@@ -1736,7 +1736,8 @@ ITALIANO.register({
             ["Il direttore è in ufficio.", "The manager is in the office."],
             ["Gli ingegneri lavorano in fabbrica.", "The engineers work in the factory."],
             ["Lo studente aspetta in segreteria.", "The student is waiting in the school office."],
-            ["Le commesse parlano inglese.", "The shop assistants speak English."]
+            ["Le commesse parlano inglese.", "The shop assistants speak English."],
+            ["L'Italia è grande, ma io abito in Inghilterra.", "Italy is big, but I live in England."]
           ]
         }
       ],
@@ -2092,7 +2093,7 @@ ITALIANO.register({
           g: 1
         },
         { q: "Paola parla con ___ cameriere in italiano.", a: "il", options: ["lo", "l'", "il"], en: "Paola talks to the waiter in Italian.", g: 2 },
-        { q: "Il professore aspetta ___ studente spagnolo.", a: "lo", options: ["il", "l'", "lo"], en: "The teacher is waiting for the Spanish student.", g: 2 },
+        { q: "Scusi, dov'è ___ zucchero?", a: "lo", options: ["il", "l'", "lo"], en: "Excuse me, where is the sugar?", g: 2 },
         { q: "Pablo paga ___ cornetti al bar.", a: "i", options: ["le", "i", "gli"], en: "Pablo pays for the croissants at the café.", g: 2 },
         { q: "Sara cerca ___ amici di Marco in piazza.", a: "gli", options: ["le", "l'", "gli"], en: "Sara is looking for Marco's friends in the square.", g: 2 }
       ],
@@ -2589,7 +2590,7 @@ ITALIANO.register({
           typed: true
         },
         { q: "Ho ventidue ___.", a: "anni", options: ["anno", "hanno", "anni"], en: "I'm twenty-two.", g: 1 },
-        { q: "___ anni ha il professore?", a: "Quanti", options: ["Quante", "Quanto", "Quanti"], en: "How old is the teacher?", g: 1 },
+        { q: "___ lingue parli, Ana? - Tre.", a: "Quante", options: ["Quanti", "Quanto", "Quante"], en: "How many languages do you speak, Ana? - Three. (informal)", g: 1 },
         {
           q: "Qual è la tua nazionalità? - ___ americano.",
           a: "Sono",
@@ -2599,13 +2600,7 @@ ITALIANO.register({
           base: "essere",
           typed: true
         },
-        {
-          q: "Qual è il tuo CAP? - Il ___ CAP è 40123.",
-          a: "mio",
-          options: ["tuo", "mio", "mia"],
-          en: "What is your postcode? - My postcode is 40123. (informal)",
-          g: 1
-        },
+        { q: "Qual è la tua città? - La ___ città è Bologna.", a: "mia", options: ["mio", "tua", "mia"], en: "What is your city? - My city is Bologna. (informal)", g: 1 },
         { q: "Quanti anni ___ Pablo e Ana?", a: "hanno", options: ["avete", "hanno", "ha"], en: "How old are Pablo and Ana?", g: 1, base: "avere", typed: true },
         { q: "Signora, quanti anni ___?", a: "ha", options: ["ha", "hai", "è"], en: "Madam, how old are you? (formal)", g: 1, base: "avere", typed: true },
         {
@@ -3070,7 +3065,7 @@ ITALIANO.register({
           ],
           tcols: "iie",
           pairs: "plural",
-          body: "To describe build and character, use **essere** + adjective: **Marco è alto**, **Sara è simpatica**. To describe hair, use **avere** + **i capelli** + adjective: **Tom ha i capelli corti**.\n\nAdjectives in **-co** need care. The feminine is regular, and its plural always ends in **-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. The masculine plural ends in **-ci** for some words and **-chi** for others: **simpatico** gives **simpatici**, but **tedesco** gives **tedeschi** and **bianco** gives **bianchi**. The singular does not show which ending a word takes, so learn the masculine plural together with the word. Unit 16 explains the general tendency; until then, learn each plural as you meet it.\n\n**Molto** before an adjective never changes: **una ragazza molto alta**, **due amici molto simpatici**.\n\nAdjectives usually come after the noun: **una ragazza simpatica**, **un ragazzo alto**. A few short, common ones often come before it: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
+          body: "To describe build and character, use **essere** + adjective: **Marco è alto**, **Sara è simpatica**. To describe hair, use **avere** + **i capelli** + adjective: **Tom ha i capelli corti**.\n\nAdjectives in **-co** need care. The feminine is regular, and its plural always ends in **-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. The masculine plural ends in **-ci** for some words and **-chi** for others: **simpatico** gives **simpatici**, but **tedesco** gives **tedeschi** and **bianco** gives **bianchi**. The singular does not show which ending a word takes, so learn the masculine plural together with the word. Unit 16 explains the general tendency; until then, learn each plural as you meet it. Adjectives in **-go** add an **h** in the plural: **lungo**, **lunghi**; **lunga**, **lunghe**.\n\n**Molto** before an adjective never changes: **una ragazza molto alta**, **due amici molto simpatici**.\n\nAdjectives usually come after the noun: **una ragazza simpatica**, **un ragazzo alto**. A few short, common ones often come before it: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
           examples: [
             ["Tom è alto e ha i capelli corti e biondi.", "Tom is tall and has short fair hair."],
             ["Le mie sorelle sono alte e magre.", "My sisters are tall and thin."],
@@ -3547,8 +3542,8 @@ ITALIANO.register({
           body: "Regular verbs in **-ere** and **-ire** work like the -are verbs: take off the ending of the infinitive and add a personal ending. **Prendere** (to take, to have) gives **prendo, prendi, prende**; **dormire** (to sleep) gives **dormo, dormi, dorme**.\n\nThe two groups share almost all their endings: **-o, -i, -e, -iamo, -ono**. Only **voi** is different: **prendete** with -ete, **dormite** with -ite.\n\nWatch the third persons. For lui, lei and Lei the ending is **-e** (**prende, dorme**), not -a as in the -are verbs, and for loro it is **-ono** (**prendono, dormono**).",
           examples: [
             ["Che cosa prendi? Prendo il riso con le verdure.", "What are you having? I'm having the rice with vegetables."],
-            ["Noi prendiamo un antipasto misto.", "We're having a mixed starter."],
-            ["Marco e Sara prendono una pizza.", "Marco and Sara are having a pizza."],
+            ["Ragazzi, dormite bene qui a Bologna?", "Guys, do you sleep well here in Bologna?"],
+            ["In questo ristorante servono una pizza molto buona.", "In this restaurant they serve a very good pizza."],
             ["Che cosa prendete di secondo?", "What are you having for the main course?"]
           ]
         },
@@ -4328,7 +4323,7 @@ ITALIANO.register({
             ["con me, con te, con lui, con lei", "with me, you, him, her", "Giochi con me?"]
           ],
           tcols: "iei",
-          body: "After **a** Italian uses the stressed forms **me**, **te**, **lui**, **lei**. Use them for contrast and in short answers: **A me piace il calcio, a lei no.** **E a te?**\n\nTo agree with a like, say **Anche a me** (me too); to agree with a dislike, say **Neanche a me** (me neither). To disagree, say **A me no** after a like and **A me sì** after a dislike. Use one form or the other, never both: say **a me piace** or **mi piace**, never \"a me mi piace\".\n\nThe same forms follow other prepositions: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** and **con loro** work the same way, as in **Vieni con noi?**\n\n**Anch'io** (me too) answers a verb other than piacere: **Gioco a tennis. - Anch'io.**",
+          body: "After **a** Italian uses the stressed forms **me**, **te**, **lui**, **lei**. Use them for contrast and in short answers: **A me piace il calcio, a lei no.** **E a te?**\n\nTo agree with a like, say **Anche a me** (me too); to agree with a dislike, say **Neanche a me** (me neither). To disagree, say **A me no** after a like and **A me sì** after a dislike. Use one form or the other, never both: say **a me piace** or **mi piace**, never \"a me mi piace\".\n\nThe same forms follow other prepositions: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** and **con loro** work the same way, as in **Vieni con noi?**\n\n**Anch'io** (me too) answers a verb other than piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (instead, on the other hand) marks a contrast: **A me piace il calcio; a Giulia, invece, no.** **Anche** also means *also* before a noun or a verb: **Gioco a tennis e anche a calcio.**",
           examples: [["Mi piace lo yoga. - Anche a me.", "I like yoga. - Me too."], ["Non mi piace la corsa. - Neanche a me.", "I don't like running. - Me neither."], ["Fai una passeggiata con me?", "Will you go for a walk with me?"]]
         },
         {
@@ -7173,15 +7168,7 @@ ITALIANO.register({
           typed: true
         },
         { q: "Tom, ___ a Giulia dove sei!", a: "di'", options: ["dire", "dite", "di'"], en: "Tom, tell Giulia where you are! (informal)", g: 0 },
-        {
-          q: "Franco, ___ il semaforo e poi attraversa!",
-          a: "guarda",
-          options: ["guarda", "guardare", "guardate"],
-          en: "Franco, look at the traffic lights and then cross! (informal)",
-          g: 0,
-          base: "guardare",
-          typed: true
-        },
+        { q: "Franco, ___ il semaforo e poi attraversa!", a: "guarda", options: ["guarda", "guardi", "guardate"], en: "Franco, look at the traffic lights and then cross! (informal)", g: 0, base: "guardare" },
         {
           q: "Emma, non ___ alla rotonda: continua dritto!",
           a: "girare",
@@ -7354,15 +7341,7 @@ ITALIANO.register({
           base: "fare",
           typed: true
         },
-        {
-          q: "Marco, ___ fino al semaforo e poi gira a destra!",
-          a: "continua",
-          options: ["continuate", "continua", "continuare"],
-          en: "Marco, carry on as far as the traffic lights and then turn right! (informal)",
-          g: 0,
-          base: "continuare",
-          typed: true
-        },
+        { q: "Marco, ___ fino al semaforo e poi gira a destra!", a: "continua", options: ["continui", "continua", "continuate"], en: "Marco, carry on as far as the traffic lights and then turn right! (informal)", g: 0, base: "continuare" },
         {
           q: "Ragazzi, ___ la piazza e girate a destra!",
           a: "attraversate",
@@ -7507,15 +7486,7 @@ ITALIANO.register({
           base: "leggere",
           typed: true
         },
-        {
-          q: "Laura, non andare in centro: ___ qui con noi!",
-          a: "rimani",
-          options: ["rimanete", "rimani", "rimanere"],
-          en: "Laura, don't go into the centre: stay here with us! (informal)",
-          g: 0,
-          base: "rimanere",
-          typed: true
-        },
+        { q: "Laura, ___ a destra dopo il semaforo!", a: "gira", options: ["giri", "gira", "girate"], en: "Laura, turn right after the traffic lights! (informal)", g: 0, base: "girare" },
         {
           q: "Bambini, ___ a sinistra: c'è l'autobus!",
           a: "guardate",
@@ -7525,15 +7496,7 @@ ITALIANO.register({
           base: "guardare",
           typed: true
         },
-        {
-          q: "Chiara, ___ in classe: la lezione finisce alle quattro!",
-          a: "rimani",
-          options: ["rimanete", "rimani", "rimanere"],
-          en: "Chiara, stay in class: the lesson ends at four! (informal)",
-          g: 0,
-          base: "rimanere",
-          typed: true
-        },
+        { q: "Chiara, ___ la strada qui, davanti alla scuola!", a: "attraversa", options: ["attraversa", "attraversate", "attraversi"], en: "Chiara, cross the road here, in front of the school! (informal)", g: 0, base: "attraversare" },
         {
           q: "Pablo, ___ sempre con te il passaporto!",
           a: "abbi",
@@ -8175,7 +8138,7 @@ ITALIANO.register({
           en: "Chiara and Alessandro are going to the Netherlands by plane.",
           g: 0
         },
-        { q: "Ci sono molti treni ___ Stati Uniti?", a: "negli", options: ["nello", "in", "negli"], en: "Are there many trains in the United States?", g: 0 },
+        { q: "Ci sono molti treni ___ Italia?", a: "in", options: ["nell'", "in", "nella"], en: "Are there many trains in Italy?", g: 0 },
         {
           q: "A Natale Tom torna ___ Stati Uniti, a Boston.",
           a: "negli",
@@ -8183,14 +8146,8 @@ ITALIANO.register({
           en: "At Christmas Tom goes back to the United States, to Boston.",
           g: 0
         },
-        { q: "Che lingua parlano ___ Paesi Bassi?", a: "nei", options: ["negli", "nei", "in"], en: "What language do they speak in the Netherlands?", g: 0 },
-        {
-          q: "Matteo è italiano, ma studia ___ Stati Uniti.",
-          a: "negli",
-          options: ["in", "nelle", "negli"],
-          en: "Matteo is Italian, but he studies in the United States.",
-          g: 0
-        },
+        { q: "Che lingua parlano ___ Germania?", a: "in", options: ["nella", "nel", "in"], en: "What language do they speak in Germany?", g: 0 },
+        { q: "Matteo è italiano, ma studia ___ Francia.", a: "in", options: ["in", "nella", "alla"], en: "Matteo is Italian, but he studies in France.", g: 0 },
         {
           q: "I miei nonni abitano ___ Paesi Bassi, in una piccola città.",
           a: "nei",
@@ -11219,7 +11176,7 @@ ITALIANO.register({
             ["Ieri Sara ha lavorato in ospedale.", "Yesterday Sara worked at the hospital."],
             ["Hai dormito bene?", "Did you sleep well?"],
             ["Abbiamo comprato un regalo per Ana.", "We bought a present for Ana."],
-            ["Marco non ha cenato a casa.", "Marco didn't have dinner at home."]
+            ["Ho ricevuto un messaggio da Marco.", "I got a message from Marco."]
           ]
         },
         {
@@ -11403,15 +11360,7 @@ ITALIANO.register({
           base: "cenare",
           typed: true
         },
-        {
-          q: "Tu ___ il museo con Pablo?",
-          a: "hai visitato",
-          options: ["hanno visitato", "hai visitato", "sei visitato"],
-          en: "Did you visit the museum with Pablo? (informal)",
-          g: 0,
-          base: "visitare",
-          typed: true
-        },
+        { q: "Marco e Sara ___ una mail da Tom.", a: "hanno ricevuto", options: ["hanno ricevuto", "sono ricevuti", "ha ricevuto"], en: "Marco and Sara got an e-mail from Tom.", g: 0, base: "ricevere" },
         {
           q: "Sara e Marta ___ Giulia alla stazione.",
           a: "hanno incontrato",
@@ -11421,15 +11370,7 @@ ITALIANO.register({
           base: "incontrare",
           typed: true
         },
-        {
-          q: "L'anno scorso noi ___ l'italiano a Bologna.",
-          a: "abbiamo studiato",
-          options: ["abbiamo studiato", "siamo studiati", "hanno studiato"],
-          en: "Last year we studied Italian in Bologna.",
-          g: 0,
-          base: "studiare",
-          typed: true
-        },
+        { q: "In classe noi ___ il dialogo.", a: "abbiamo ripetuto", options: ["abbiamo ripetuto", "siamo ripetuti", "hanno ripetuto"], en: "In class we repeated the dialogue.", g: 0, base: "ripetere" },
         {
           q: "Ragazzi, ___ i compiti?",
           a: "avete finito",
@@ -11439,15 +11380,7 @@ ITALIANO.register({
           base: "finire",
           typed: true
         },
-        {
-          q: "Ieri pomeriggio io ___ musica italiana.",
-          a: "ho ascoltato",
-          options: ["ho ascoltato", "sono ascoltato", "ha ascoltato"],
-          en: "Yesterday afternoon I listened to Italian music.",
-          g: 0,
-          base: "ascoltare",
-          typed: true
-        },
+        { q: "Ieri pomeriggio io ___ la sorella di Pablo.", a: "ho conosciuto", options: ["ho conosciuto", "sono conosciuto", "ha conosciuto"], en: "Yesterday afternoon I met Pablo's sister.", g: 0, base: "conoscere" },
         {
           q: "Emma e Daniel ___ una camera matrimoniale.",
           a: "hanno prenotato",

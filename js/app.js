@@ -832,7 +832,7 @@
         })));
     }
     const host = h("div.block-body"), k = tp.steps.indexOf(id), nx = tp.steps[k + 1], state = { quiet: false };
-    const row = (x) => { const c = B().card(x, id); return h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: c.ltr ? "ltr" : "auto" }, c.label), h("span.it", c.it), sayBtn([{ text: c.say, g: c.g }], { name: c.it })); };
+    const row = (x) => { const c = B().card(x, id); return h("li", B().isFace(x) ? B().faceOf(x) : null, h("span.bdig", { dir: c.ltr ? "ltr" : "auto" }, c.label), h("span.it", c.it), sayBtn([{ text: c.say, g: c.g }], { name: c.it }), c.more ? h("span.it.bmore", c.more) : null); };
     // n1 and n2: every number, a small list per ten (B().grid)
     const groups = B().grid(id);
     const card = () => { live = null; clear(host).append(

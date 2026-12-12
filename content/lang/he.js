@@ -380,7 +380,7 @@ ITALIANO.addLanguage({
   "Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.": "לפני **ottanta** בדרך כלל נופלת ה־**o** של **cento**: **centottanta**. לפני **uno** ו־**otto** היא נשארת: **centouno**, **centootto**.",
   "1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**.": "1000 הוא **mille**; מ־2000 והלאה **-mila**: **duemila**, **diecimila**.",
   "Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**.": "שנים נקראות כמו מספרים רגילים: **millenovecentonovanta**, **duemilaventisei**.",
-  "Italian writes a dot in large numbers: **10.000**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "באיטלקית כותבים נקודה במספרים גדולים: **10.000**. מיליון הוא **un milione**, שני מיליון **due milioni**; מיליארד הוא **un miliardo**.",
+  "Italian writes a dot in large numbers: **10.000**. Four-digit numbers and years usually go without it: **9900**, **2026**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "באיטלקית כותבים נקודה במספרים גדולים: **10.000**. מספרים בני ארבע ספרות ושנים נכתבים בדרך כלל בלעדיה: **9900**, **2026**. מיליון הוא **un milione**, שני מיליון **due milioni**; מיליארד הוא **un miliardo**.",
   "The week starts on Monday. Days take a small letter.": "השבוע מתחיל ביום שני. שמות הימים נכתבים באות קטנה.",
   "The five days in **-dì** have an accent on the last letter.": "לחמשת הימים שמסתיימים ב־**-dì** יש סימן טעם על האות האחרונה.",
   "**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.": "**sabato** הוא השבת הזאת; **il sabato** הוא כל שבת. כל הימים בלשון זכר, חוץ מ־**la domenica**.",
@@ -398,8 +398,8 @@ ITALIANO.addLanguage({
   "After that people often say the next hour **meno** the minutes left: **Sono le sette meno venti**. **Sono le sei e quaranta** is also right.": "אחרי חצי אומרים לרוב את השעה הבאה **meno** הדקות שנותרו: **Sono le sette meno venti**. גם **Sono le sei e quaranta** נכון.",
   "For *at* a time say **alle**: **alle otto**; but **all'una**, **a mezzogiorno**, **a mezzanotte**.": "ל״בשעה מסוימת״ אומרים **alle**: **alle otto**; אבל **all'una**, **a mezzogiorno**, **a mezzanotte**.",
   "Timetables, shops and television use the 24-hour clock: **18:30** is **le diciotto e trenta**.": "לוחות זמנים, חנויות וטלוויזיה משתמשים בשעון 24 שעות: **18:30** הוא **le diciotto e trenta**.",
-  "There the minutes are plain numbers: no **quarto**, **mezza** or **meno**.": "שם הדקות הן מספרים פשוטים: בלי **quarto**, **mezza** או **meno**.",
-  "In conversation the same time is **le sei e mezza**.": "בשיחה אותה שעה היא **le sei e mezza**.",
+  "A timetable gives the minutes as plain numbers, without **quarto**, **mezza** or **meno**: **le diciotto e quindici**.": "בלוח זמנים הדקות הן מספרים פשוטים, בלי **quarto**, **mezza** או **meno**: **le diciotto e quindici**.",
+  "In conversation the same time is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.": "בשיחה אותה שעה היא **le sei e mezza**; אפשר לשמוע גם **le diciotto e mezza**, וגם זה מתקבל כאן.",
   "Italian has 21 letters of its own. **j**, **k**, **w**, **x** and **y** appear in words from other languages.": "באיטלקית יש 21 אותיות משלה. **j**, **k**, **w**, **x** ו־**y** מופיעות במילים משפות אחרות.",
   "Say a letter by its name: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).": "אומרים אות בשמה: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).",
   "**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.": "**v** היא **vu** או **vi**; **w** היא **doppia vu**; **y** היא **ipsilon** או **i greca**; **j** היא **i lunga**.",
@@ -419,7 +419,7 @@ ITALIANO.addLanguage({
   "A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.": "לעיר אין תווית: **di Berlino**. יוצא דופן כאן הוא **il Cairo**: **del Cairo**.",
   "The continents: **l'Europa**, **l'Africa**, **l'Asia**, **l'Oceania**, **il Nord America**, **il Sud America**.": "היבשות: **l'Europa**, **l'Africa**, **l'Asia**, **l'Oceania**, **il Nord America**, **il Sud America**.",
   "You will also hear **l'America del Nord** and **l'America del Sud**.": "שומעים גם **l'America del Nord** ו־**l'America del Sud**.",
-  "*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**.": "*ב־*יבשת זה **in**: **in Europa**, **in Asia**, **in Africa**.",
+  "*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**; with the two Americas **nel Nord America**, **nel Sud America**, or **in America del Nord**.": "*ב־*יבשת זה **in**: **in Europa**, **in Asia**, **in Africa**; עם שתי האמריקות **nel Nord America**, **nel Sud America**, או **in America del Nord**.",
   "Each round asks every number from 0 to 20 once.": "כל סבב שואל על כל מספר מ־0 עד 20 פעם אחת.",
   "You have practised all {total} numbers. This time round: {n} of {total}.": "תרגלתם את כל {total} המספרים. בסיבוב הנוכחי: {n} מתוך {total}.",
   "Numbers practised so far: {n} of {total}. The rounds go through all of them before any comes back.": "מספרים שתרגלתם עד עכשיו: {n} מתוך {total}. הסבבים עוברים על כולם לפני שמספר כלשהו חוזר.",
@@ -2558,7 +2558,7 @@ ITALIANO.addLanguage({
     "אני רוצה קפוצ'ינו, לא תה!",
     "בוקר טוב, גברתי. הייתי רוצה כוס חלב חם, בבקשה.",
     "בשבילי ארוחת בוקר איטלקית: מקיאטו ושתי עוגיות.",
-    "טום הוא זר כאן בבולוניה."
+    "לארוחת בוקר אני לוקח יוגורט."
    ],
    "roleplay": {
     "scenario": "אתם נכנסים בבוקר לבית קפה ברומא. הזמינו משהו לשתות ומשהו לאכול, שאלו כמה זה עולה ושלמו."
@@ -3148,7 +3148,8 @@ ITALIANO.addLanguage({
       "המנהל במשרד.",
       "המהנדסים עובדים במפעל.",
       "הסטודנט מחכה במזכירות.",
-      "המוכרות מדברות אנגלית."
+      "המוכרות מדברות אנגלית.",
+      "איטליה גדולה, אבל אני גר באנגליה."
      ]
     }
    ],
@@ -3309,7 +3310,7 @@ ITALIANO.addLanguage({
     "שרה היא אחות, לא רופאה.",
     "טום הוא בריסטה וג'וליה היא פקידה.",
     "פאולה מדברת עם המלצר באיטלקית.",
-    "המורה מחכה לסטודנט הספרדי.",
+    "סליחה, איפה הסוכר?",
     "פבלו משלם על הקרואסונים בבית הקפה.",
     "שרה מחפשת את החברים של מרקו בכיכר."
    ],
@@ -4013,9 +4014,9 @@ ITALIANO.addLanguage({
     "שם המשפחה הוא Fabbri או Fabri?",
     "לטום ולפבלו יש מחברת ועט.",
     "אני בן עשרים ושתיים.",
-    "בן כמה המורה?",
+    "כמה שפות את מדברת, אנה? - שלוש. (לא רשמי)",
     "מה הלאום שלך? - אני אמריקאי. (לא רשמי)",
-    "מה המיקוד שלך? - המיקוד שלי הוא 40123. (לא רשמי)",
+    "מה העיר שלך? - העיר שלי היא בולוניה. (לא רשמי)",
     "בני כמה פבלו ואנה?",
     "גברתי, בת כמה את? (רשמי)",
     "אמה אנגלייה והיא בת שלושים ואחת.",
@@ -4575,7 +4576,7 @@ ITALIANO.addLanguage({
     },
     {
      "h": "תיאור אנשים",
-     "body": "כדי לתאר מבנה גוף ואופי, משתמשים ב־**essere** + שם תואר: **Marco è alto**, **Sara è simpatica**. כדי לתאר שיער, משתמשים ב־**avere** + **i capelli** + שם תואר: **Tom ha i capelli corti**.\n\nבשמות תואר ב־**-co** צריך להיזהר. הנקבה סדירה, והרבים שלה מסתיים תמיד ב־**-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. הרבים בזכר מסתיים ב־**-ci** בחלק מהמילים וב־**-chi** באחרות: **simpatico** נותן **simpatici**, אבל **tedesco** נותן **tedeschi** ו־**bianco** נותן **bianchi**. היחיד אינו מראה איזו סיומת המילה לוקחת, ולכן צריך ללמוד את הרבים בזכר יחד עם המילה. יחידה 16 מסבירה את הנטייה הכללית; עד אז, למדו כל רבים כשאתם פוגשים אותו.\n\n**Molto** לפני שם תואר אינו משתנה לעולם: **una ragazza molto alta**, **due amici molto simpatici**.\n\nשמות תואר באים בדרך כלל אחרי שם העצם: **una ragazza simpatica**, **un ragazzo alto**. כמה שמות תואר קצרים ונפוצים באים לרוב לפניו: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
+     "body": "כדי לתאר מבנה גוף ואופי, משתמשים ב־**essere** + שם תואר: **Marco è alto**, **Sara è simpatica**. כדי לתאר שיער, משתמשים ב־**avere** + **i capelli** + שם תואר: **Tom ha i capelli corti**.\n\nבשמות תואר ב־**-co** צריך להיזהר. הנקבה סדירה, והרבים שלה מסתיים תמיד ב־**-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. הרבים בזכר מסתיים ב־**-ci** בחלק מהמילים וב־**-chi** באחרות: **simpatico** נותן **simpatici**, אבל **tedesco** נותן **tedeschi** ו־**bianco** נותן **bianchi**. היחיד אינו מראה איזו סיומת המילה לוקחת, ולכן צריך ללמוד את הרבים בזכר יחד עם המילה. יחידה 16 מסבירה את הנטייה הכללית; עד אז, למדו כל רבים כשאתם פוגשים אותו. שמות תואר ב־**-go** מקבלים **h** ברבים: **lungo**, **lunghi**; **lunga**, **lunghe**.\n\n**Molto** לפני שם תואר אינו משתנה לעולם: **una ragazza molto alta**, **due amici molto simpatici**.\n\nשמות תואר באים בדרך כלל אחרי שם העצם: **una ragazza simpatica**, **un ragazzo alto**. כמה שמות תואר קצרים ונפוצים באים לרוב לפניו: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
      "table": [
       [
        "alto",
@@ -5257,8 +5258,8 @@ ITALIANO.addLanguage({
      ],
      "examples": [
       "מה אתה לוקח? אני לוקח את האורז עם הירקות.",
-      "אנחנו לוקחים מתאבן מעורב.",
-      "מרקו ושרה לוקחים פיצה.",
+      "חבר'ה, אתם ישנים טוב כאן בבולוניה?",
+      "במסעדה הזו מגישים פיצה טובה מאוד.",
       "מה אתם לוקחים כמנה עיקרית?"
      ]
     },
@@ -5982,7 +5983,7 @@ ITALIANO.addLanguage({
     },
     {
      "h": "A me, a te, a lui, a lei; anche a me, neanche a me",
-     "body": "אחרי **a** באיטלקית משתמשים בצורות המוטעמות **me**, **te**, **lui**, **lei**. משתמשים בהן להבלטת ניגוד ובתשובות קצרות: **A me piace il calcio, a lei no.** **E a te?**\n\nכדי להסכים עם משהו שמישהו אוהב אומרים **Anche a me** (גם אני); כדי להסכים עם משהו שמישהו לא אוהב אומרים **Neanche a me** (גם אני לא). כדי לא להסכים אומרים **A me no** אחרי \"אוהב\" ו־**A me sì** אחרי \"לא אוהב\". משתמשים בצורה אחת או בשנייה, אף פעם לא בשתיהן: אומרים **a me piace** או **mi piace**, לעולם לא \"a me mi piace\".\n\nאותן צורות באות גם אחרי מילות יחס אחרות: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** ו־**con loro** פועלות באותו אופן, כמו ב־**Vieni con noi?**\n\n**Anch'io** (גם אני) עונה על פועל אחר שאינו piacere: **Gioco a tennis. - Anch'io.**",
+     "body": "אחרי **a** באיטלקית משתמשים בצורות המוטעמות **me**, **te**, **lui**, **lei**. משתמשים בהן להבלטת ניגוד ובתשובות קצרות: **A me piace il calcio, a lei no.** **E a te?**\n\nכדי להסכים עם משהו שמישהו אוהב אומרים **Anche a me** (גם אני); כדי להסכים עם משהו שמישהו לא אוהב אומרים **Neanche a me** (גם אני לא). כדי לא להסכים אומרים **A me no** אחרי \"אוהב\" ו־**A me sì** אחרי \"לא אוהב\". משתמשים בצורה אחת או בשנייה, אף פעם לא בשתיהן: אומרים **a me piace** או **mi piace**, לעולם לא \"a me mi piace\".\n\nאותן צורות באות גם אחרי מילות יחס אחרות: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** ו־**con loro** פועלות באותו אופן, כמו ב־**Vieni con noi?**\n\n**Anch'io** (גם אני) עונה על פועל אחר שאינו piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (לעומת זאת, דווקא) מציין ניגוד: **A me piace il calcio; a Giulia, invece, no.** **Anche** לפני שם עצם או פועל פירושו גם *גם*: **Gioco a tennis e anche a calcio.**",
      "table": [
       [
        "a me",
@@ -9043,9 +9044,9 @@ ITALIANO.addLanguage({
     "קרלה, הישארי בבית היום ותישני! (לא רשמי)",
     "ילדים, הישארו בכיכר: אני הולך לבית המרקחת וחוזר מיד! (רבים)",
     "אלנה, קודם קראי את התפריט ואחר כך הזמיני! (לא רשמי)",
-    "לאורה, אל תלכי למרכז: הישארי כאן איתנו! (לא רשמי)",
+    "לאורה, פני ימינה אחרי הרמזור! (לא רשמי)",
     "ילדים, הסתכלו שמאלה: הנה האוטובוס! (רבים)",
-    "קיארה, הישארי בכיתה: השיעור נגמר בארבע! (לא רשמי)",
+    "קיארה, חצי את הכביש כאן, מול בית הספר! (לא רשמי)",
     "פבלו, תמיד תחזיק את הדרכון אצלך! (לא רשמי)",
     "סילביה, תמיד שמרי קצת כסף אצלך! (לא רשמי)",
     "פבלו, היה מוכן בשבע וחצי: ההצגה מתחילה בשמונה! (לא רשמי)",
@@ -9658,10 +9659,10 @@ ITALIANO.addLanguage({
     "אסור לעשן ברכבות.",
     "התחנה נמצאת במרכז העיר.",
     "קיארה ואלסנדרו נוסעים להולנד במטוס.",
-    "יש הרבה רכבות בארצות הברית?",
+    "יש הרבה רכבות באיטליה?",
     "בחג המולד טום חוזר לארצות הברית, לבוסטון.",
-    "איזו שפה מדברים בהולנד?",
-    "מתאו איטלקי, אבל הוא לומד בארצות הברית.",
+    "באיזו שפה מדברים בגרמניה?",
+    "מתאו איטלקי, אבל הוא לומד בצרפת.",
     "סבא וסבתא שלי גרים בהולנד, בעיר קטנה.",
     "שרה נוסעת לבית החולים באוטובוס.",
     "פאולה חוזרת לנאפולי באוטובוס של שבע.",
@@ -12725,7 +12726,7 @@ ITALIANO.addLanguage({
       "אתמול שרה עבדה בבית החולים.",
       "ישנת טוב?",
       "קנינו מתנה בשביל אנה.",
-      "מרקו לא אכל ארוחת ערב בבית."
+      "קיבלתי הודעה ממרקו."
      ]
     },
     {
@@ -12882,11 +12883,11 @@ ITALIANO.addLanguage({
     "סליחה, מילאת את הטופס? (רשמי)",
     "שילמת בכרטיס חיוב? (רשמי)",
     "אתמול בערב לא אכלתי ארוחת ערב עם המשפחה שלי.",
-    "ביקרת במוזיאון עם פבלו? (לא רשמי)",
+    "מרקו ושרה קיבלו מייל מטום.",
     "שרה ומרתה פגשו את ג'וליה בתחנת הרכבת.",
-    "בשנה שעברה למדנו איטלקית בבולוניה.",
+    "בכיתה חזרנו על הדיאלוג.",
     "חבר'ה, סיימתם את שיעורי הבית? (רבים)",
-    "אתמול אחר הצהריים האזנתי למוזיקה איטלקית.",
+    "אתמול אחר הצהריים הכרתי את אחותו של פבלו.",
     "אמה ודניאל הזמינו חדר זוגי.",
     "אתמול בערב ג'וליה יצאה עם מרתה.",
     "אני טום. הבוקר הגעתי לעבודה בשבע.",

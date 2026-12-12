@@ -444,7 +444,7 @@
       t("Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.")],
     n5: () => [t("1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**."),
       t("Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**."),
-      t("Italian writes a dot in large numbers: **10.000**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.")],
+      t("Italian writes a dot in large numbers: **10.000**. Four-digit numbers and years usually go without it: **9900**, **2026**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.")],
     d1: () => [t("The week starts on Monday. Days take a small letter."),
       t("The five days in **-dì** have an accent on the last letter."),
       t("**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.")],
@@ -462,8 +462,8 @@
       t("After that people often say the next hour **meno** the minutes left: **Sono le sette meno venti**. **Sono le sei e quaranta** is also right."),
       t("For *at* a time say **alle**: **alle otto**; but **all'una**, **a mezzogiorno**, **a mezzanotte**.")],
     t4: () => [t("Timetables, shops and television use the 24-hour clock: **18:30** is **le diciotto e trenta**."),
-      t("There the minutes are plain numbers: no **quarto**, **mezza** or **meno**."),
-      t("In conversation the same time is **le sei e mezza**.")],
+      t("A timetable gives the minutes as plain numbers, without **quarto**, **mezza** or **meno**: **le diciotto e quindici**."),
+      t("In conversation the same time is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.")],
     l1: () => [t("Italian has 21 letters of its own. **j**, **k**, **w**, **x** and **y** appear in words from other languages."),
       t("Say a letter by its name: **acca** (h), **cu** (q), **erre** (r), **zeta** (z)."),
       t("**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.")],
@@ -483,7 +483,7 @@
       t("A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.")],
     c4: () => [t("The continents: **l'Europa**, **l'Africa**, **l'Asia**, **l'Oceania**, **il Nord America**, **il Sud America**."),
       t("You will also hear **l'America del Nord** and **l'America del Sud**."),
-      t("*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**.")],
+      t("*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**; with the two Americas **nel Nord America**, **nel Sud America**, or **in America del Nord**.")],
   };
   // a round of ten (n1: 21), recognition first, production last (plan, section 7)
   const NUMS = ["match", "hear", "hear", "hear", "pick", "seq", "dict", "write", "write", "write"], BIGS = ["match", "hear", "hear", "hear", "pick", "pick", "dict", "dict", "write", "write"];
@@ -620,7 +620,8 @@
   // how an item is shown: digits, a price, a date, a time, or (days and months) what it means
   const label = (x) => (named(x) ? meaning(x) : x.show);
   // a row of a step's card: what is shown first (dir: ltr for digits, letters and Italian), the Italian, what is said
-  const card = (x, id) => ({ g: voiceOf(id),  label: x.kind === "nat" ? COUNTRYNAME[x.c]() : label(x), ltr: !named(x) && x.kind !== "nat" && x.kind !== "month" && !!x.show, it: x.kind === "spell" ? x.spelled : x.say || x.text, say: sayOf(x)[0] });
+  const card = (x, id) => ({ g: voiceOf(id),  label: x.kind === "nat" ? COUNTRYNAME[x.c]() : label(x), ltr: !named(x) && x.kind !== "nat" && x.kind !== "month" && !!x.show, it: x.kind === "spell" ? x.spelled : x.say || x.text, say: sayOf(x)[0],
+    more: x.kind === "spell" && x.come ? x.come : null });   // the same word with a city for each letter, as a round can say it
   const isFace = (x) => x.kind === "clock" || x.kind === "noon" || x.kind === "midnight";
 
   /* the clock face: an inline SVG, never mirrored (it is drawn left to right whatever the page's direction) */

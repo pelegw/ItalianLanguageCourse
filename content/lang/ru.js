@@ -380,7 +380,7 @@ ITALIANO.addLanguage({
   "Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.": "Перед **ottanta** гласная **o** в **cento** обычно выпадает: **centottanta**. Перед **uno** и **otto** она остаётся: **centouno**, **centootto**.",
   "1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**.": "1000 — это **mille**; начиная с 2000 — **-mila**: **duemila**, **diecimila**.",
   "Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**.": "Годы читаются как обычные числа: **millenovecentonovanta**, **duemilaventisei**.",
-  "Italian writes a dot in large numbers: **10.000**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "В больших числах итальянцы ставят точку: **10.000**. Миллион — **un milione**, два миллиона — **due milioni**; миллиард — **un miliardo**.",
+  "Italian writes a dot in large numbers: **10.000**. Four-digit numbers and years usually go without it: **9900**, **2026**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "В больших числах итальянцы ставят точку: **10.000**. Четырёхзначные числа и годы обычно пишут без неё: **9900**, **2026**. Миллион — **un milione**, два миллиона — **due milioni**; миллиард — **un miliardo**.",
   "The week starts on Monday. Days take a small letter.": "Неделя начинается с понедельника. Дни пишутся со строчной буквы.",
   "The five days in **-dì** have an accent on the last letter.": "У пяти дней на **-dì** ударение (и знак) на последней букве.",
   "**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.": "**sabato** — в эту субботу; **il sabato** — каждую субботу. Все дни мужского рода, кроме **la domenica**.",
@@ -398,8 +398,8 @@ ITALIANO.addLanguage({
   "After that people often say the next hour **meno** the minutes left: **Sono le sette meno venti**. **Sono le sei e quaranta** is also right.": "После половины часто говорят следующий час **meno** оставшиеся минуты: **Sono le sette meno venti**. **Sono le sei e quaranta** тоже правильно.",
   "For *at* a time say **alle**: **alle otto**; but **all'una**, **a mezzogiorno**, **a mezzanotte**.": "«В» какое-то время — **alle**: **alle otto**; но **all'una**, **a mezzogiorno**, **a mezzanotte**.",
   "Timetables, shops and television use the 24-hour clock: **18:30** is **le diciotto e trenta**.": "В расписаниях, магазинах и на телевидении — 24-часовое время: **18:30** — это **le diciotto e trenta**.",
-  "There the minutes are plain numbers: no **quarto**, **mezza** or **meno**.": "Там минуты — просто числа: без **quarto**, **mezza** и **meno**.",
-  "In conversation the same time is **le sei e mezza**.": "В разговоре то же время — **le sei e mezza**.",
+  "A timetable gives the minutes as plain numbers, without **quarto**, **mezza** or **meno**: **le diciotto e quindici**.": "В расписании минуты — просто числа, без **quarto**, **mezza** и **meno**: **le diciotto e quindici**.",
+  "In conversation the same time is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.": "В разговоре то же время — **le sei e mezza**; можно услышать и **le diciotto e mezza**, здесь это тоже принимается.",
   "Italian has 21 letters of its own. **j**, **k**, **w**, **x** and **y** appear in words from other languages.": "В итальянском алфавите 21 собственная буква. **j**, **k**, **w**, **x** и **y** встречаются в словах из других языков.",
   "Say a letter by its name: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).": "Букву называют по её названию: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).",
   "**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.": "**v** — это **vu** или **vi**; **w** — **doppia vu**; **y** — **ipsilon** или **i greca**; **j** — **i lunga**.",
@@ -419,7 +419,7 @@ ITALIANO.addLanguage({
   "A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.": "У города нет артикля: **di Berlino**. Исключение здесь — **il Cairo**: **del Cairo**.",
   "The continents: **l'Europa**, **l'Africa**, **l'Asia**, **l'Oceania**, **il Nord America**, **il Sud America**.": "Континенты: **l'Europa**, **l'Africa**, **l'Asia**, **l'Oceania**, **il Nord America**, **il Sud America**.",
   "You will also hear **l'America del Nord** and **l'America del Sud**.": "Говорят также **l'America del Nord** и **l'America del Sud**.",
-  "*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**.": "*На* континенте — это **in**: **in Europa**, **in Asia**, **in Africa**.",
+  "*In* a continent is **in**: **in Europa**, **in Asia**, **in Africa**; with the two Americas **nel Nord America**, **nel Sud America**, or **in America del Nord**.": "*На* континенте — это **in**: **in Europa**, **in Asia**, **in Africa**; с двумя Америками — **nel Nord America**, **nel Sud America** или **in America del Nord**.",
   "Each round asks every number from 0 to 20 once.": "В каждом раунде вас спросят о каждом числе от 0 до 20 по одному разу.",
   "You have practised all {total} numbers. This time round: {n} of {total}.": "Вы уже потренировали все {total} чисел. В новом круге: {n} из {total}.",
   "Numbers practised so far: {n} of {total}. The rounds go through all of them before any comes back.": "Чисел потренировано: {n} из {total}. Раунды проходят все числа, прежде чем какое-то из них повторится.",
@@ -2558,7 +2558,7 @@ ITALIANO.addLanguage({
     "Я хочу капучино, а не чай!",
     "Доброе утро, синьора. Я бы хотел чашку горячего молока, пожалуйста.",
     "Для меня итальянский завтрак: макьято и два печенья.",
-    "Том — иностранец здесь, в Болонье."
+    "На завтрак я беру йогурт."
    ],
    "roleplay": {
     "scenario": "Утром вы заходите в бар в Риме. Закажите напиток и что-нибудь поесть, спросите, сколько это стоит, и заплатите."
@@ -3148,7 +3148,8 @@ ITALIANO.addLanguage({
       "Директор в офисе.",
       "Инженеры работают на заводе.",
       "Студент ждёт в секретариате.",
-      "Продавщицы говорят по-английски."
+      "Продавщицы говорят по-английски.",
+      "Италия большая, но я живу в Англии."
      ]
     }
    ],
@@ -3309,7 +3310,7 @@ ITALIANO.addLanguage({
     "Сара работает медсестрой, а не врачом.",
     "Том работает бариста, а Джулия — служащей.",
     "Паола разговаривает с официантом по-итальянски.",
-    "Преподаватель ждёт испанского студента.",
+    "Извините, где сахар?",
     "Пабло платит за круассаны в баре.",
     "Сара ищет друзей Марко на площади."
    ],
@@ -4013,9 +4014,9 @@ ITALIANO.addLanguage({
     "Фамилия Fabbri или Fabri?",
     "У Тома и Пабло есть тетрадь и ручка.",
     "Мне двадцать два года.",
-    "Сколько лет преподавателю?",
+    "На скольких языках ты говоришь, Ана? — На трёх. (на «ты»)",
     "Какая у тебя национальность? — Я американец. (на «ты»)",
-    "Какой у тебя почтовый индекс? — Мой почтовый индекс 40123. (на «ты»)",
+    "Какой твой город? — Мой город — Болонья. (на «ты»)",
     "Сколько лет Пабло и Ане?",
     "Синьора, сколько вам лет? (на «вы»)",
     "Эмма англичанка, ей тридцать один год.",
@@ -4575,7 +4576,7 @@ ITALIANO.addLanguage({
     },
     {
      "h": "Описание людей",
-     "body": "Чтобы описать телосложение и характер, используйте **essere** + прилагательное: **Marco è alto**, **Sara è simpatica**. Чтобы описать волосы, используйте **avere** + **i capelli** + прилагательное: **Tom ha i capelli corti**.\n\nС прилагательными на **-co** нужно быть внимательным. Женский род образуется правильно, а его множественное число всегда оканчивается на **-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. Множественное число мужского рода оканчивается на **-ci** у одних слов и на **-chi** у других: **simpatico** даёт **simpatici**, но **tedesco** даёт **tedeschi**, а **bianco** даёт **bianchi**. По единственному числу не видно, какое окончание у слова, поэтому учите множественное число мужского рода вместе со словом. Общую закономерность объясняет урок 16; до тех пор запоминайте каждую форму множественного числа по мере знакомства.\n\n**Molto** перед прилагательным никогда не меняется: **una ragazza molto alta**, **due amici molto simpatici**.\n\nПрилагательные обычно стоят после существительного: **una ragazza simpatica**, **un ragazzo alto**. Несколько коротких и частых прилагательных часто ставятся перед ним: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
+     "body": "Чтобы описать телосложение и характер, используйте **essere** + прилагательное: **Marco è alto**, **Sara è simpatica**. Чтобы описать волосы, используйте **avere** + **i capelli** + прилагательное: **Tom ha i capelli corti**.\n\nС прилагательными на **-co** нужно быть внимательным. Женский род образуется правильно, а его множественное число всегда оканчивается на **-che**: **simpatica**, **simpatiche**; **tedesca**, **tedesche**. Множественное число мужского рода оканчивается на **-ci** у одних слов и на **-chi** у других: **simpatico** даёт **simpatici**, но **tedesco** даёт **tedeschi**, а **bianco** даёт **bianchi**. По единственному числу не видно, какое окончание у слова, поэтому учите множественное число мужского рода вместе со словом. Общую закономерность объясняет урок 16; до тех пор запоминайте каждую форму множественного числа по мере знакомства. Прилагательные на **-go** во множественном числе добавляют **h**: **lungo**, **lunghi**; **lunga**, **lunghe**.\n\n**Molto** перед прилагательным никогда не меняется: **una ragazza molto alta**, **due amici molto simpatici**.\n\nПрилагательные обычно стоят после существительного: **una ragazza simpatica**, **un ragazzo alto**. Несколько коротких и частых прилагательных часто ставятся перед ним: **bello**, **buono**, **grande**, **piccolo** (**una bella casa**, **una piccola città**).",
      "table": [
       [
        "alto",
@@ -5257,8 +5258,8 @@ ITALIANO.addLanguage({
      ],
      "examples": [
       "Что ты берёшь? Я беру рис с овощами.",
-      "Мы берём ассорти из закусок.",
-      "Марко и Сара берут пиццу.",
+      "Ребята, вам хорошо спится здесь, в Болонье?",
+      "В этом ресторане подают очень вкусную пиццу.",
       "Что вы берёте на второе?"
      ]
     },
@@ -5982,7 +5983,7 @@ ITALIANO.addLanguage({
     },
     {
      "h": "A me, a te, a lui, a lei; anche a me, neanche a me",
-     "body": "После **a** по-итальянски используются ударные формы **me**, **te**, **lui**, **lei**. Они нужны для противопоставления и в коротких ответах: **A me piace il calcio, a lei no.** **E a te?**\n\nЧтобы согласиться с «нравится», скажите **Anche a me** (мне тоже); чтобы согласиться с «не нравится», скажите **Neanche a me** (мне тоже нет). Чтобы возразить, скажите **A me no** после «нравится» и **A me sì** после «не нравится». Используйте одну форму или другую, но не обе сразу: говорите **a me piace** или **mi piace**, но никогда «a me mi piace».\n\nТе же формы стоят и после других предлогов: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** и **con loro** употребляются так же, как в **Vieni con noi?**\n\n**Anch'io** (я тоже) отвечает на глагол, отличный от piacere: **Gioco a tennis. - Anch'io.**",
+     "body": "После **a** по-итальянски используются ударные формы **me**, **te**, **lui**, **lei**. Они нужны для противопоставления и в коротких ответах: **A me piace il calcio, a lei no.** **E a te?**\n\nЧтобы согласиться с «нравится», скажите **Anche a me** (мне тоже); чтобы согласиться с «не нравится», скажите **Neanche a me** (мне тоже нет). Чтобы возразить, скажите **A me no** после «нравится» и **A me sì** после «не нравится». Используйте одну форму или другую, но не обе сразу: говорите **a me piace** или **mi piace**, но никогда «a me mi piace».\n\nТе же формы стоят и после других предлогов: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** и **con loro** употребляются так же, как в **Vieni con noi?**\n\n**Anch'io** (я тоже) отвечает на глагол, отличный от piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (а, зато, напротив) выражает противопоставление: **A me piace il calcio; a Giulia, invece, no.** **Anche** перед существительным или глаголом значит также *тоже, также*: **Gioco a tennis e anche a calcio.**",
      "table": [
       [
        "a me",
@@ -9043,9 +9044,9 @@ ITALIANO.addLanguage({
     "Карла, оставайся сегодня дома и поспи! (на «ты»)",
     "Ребята, оставайтесь на площади: я схожу в аптеку и сразу вернусь! (мн. ч.)",
     "Елена, сначала прочитай меню, а потом заказывай! (на «ты»)",
-    "Лаура, не ходи в центр: оставайся здесь с нами! (на «ты»)",
+    "Лаура, поверни направо после светофора! (на «ты»)",
     "Дети, посмотрите налево: вот автобус! (мн. ч.)",
-    "Кьяра, оставайся в классе: урок заканчивается в четыре! (на «ты»)",
+    "Кьяра, переходи дорогу здесь, перед школой! (на «ты»)",
     "Пабло, всегда носи с собой паспорт! (на «ты»)",
     "Сильвия, всегда имей при себе немного денег! (на «ты»)",
     "Пабло, будь готов в половине восьмого: спектакль начинается в восемь! (на «ты»)",
@@ -9658,10 +9659,10 @@ ITALIANO.addLanguage({
     "В поездах курить запрещено.",
     "Вокзал находится в центре города.",
     "Кьяра и Алессандро летят в Нидерланды на самолёте.",
-    "В Соединённых Штатах много поездов?",
+    "В Италии много поездов?",
     "На Рождество Том возвращается в Соединённые Штаты, в Бостон.",
-    "На каком языке говорят в Нидерландах?",
-    "Маттео итальянец, но учится в Соединённых Штатах.",
+    "На каком языке говорят в Германии?",
+    "Маттео итальянец, но учится во Франции.",
     "Мои бабушка и дедушка живут в Нидерландах, в маленьком городе.",
     "Сара ездит в больницу на автобусе.",
     "Паола возвращается в Неаполь на семичасовом междугородном автобусе.",
@@ -12725,7 +12726,7 @@ ITALIANO.addLanguage({
       "Вчера Сара работала в больнице.",
       "Ты хорошо спал?",
       "Мы купили подарок для Аны.",
-      "Марко не ужинал дома."
+      "Я получил сообщение от Марко."
      ]
     },
     {
@@ -12882,11 +12883,11 @@ ITALIANO.addLanguage({
     "Извините, вы заполнили бланк? (на «вы»)",
     "Вы заплатили дебетовой картой? (на «вы»)",
     "Вчера вечером я не ужинал с семьёй.",
-    "Ты посетил музей с Пабло? (на «ты»)",
+    "Марко и Сара получили письмо по электронной почте от Тома.",
     "Сара и Марта встретили Джулию на вокзале.",
-    "В прошлом году мы изучали итальянский в Болонье.",
+    "На уроке мы повторили диалог.",
     "Ребята, вы закончили домашнее задание? (мн. ч.)",
-    "Вчера днём я слушал итальянскую музыку.",
+    "Вчера днём я познакомился с сестрой Пабло.",
     "Эмма и Даниэль забронировали двухместный номер с двуспальной кроватью.",
     "Вчера вечером Джулия вышла погулять с Мартой.",
     "Я Том. Сегодня утром я пришёл на работу в семь.",
