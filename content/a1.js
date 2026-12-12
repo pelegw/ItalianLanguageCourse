@@ -1116,7 +1116,9 @@ ITALIANO.register({
             ["birra (f.)", "birre", "beer / beers"],
             ["bicchiere (m.)", "bicchieri", "glass / glasses"],
             ["caffè (m.)", "caffè", "coffee / coffees"],
-            ["bar (m.)", "bar", "café / cafés"]
+            ["bar (m.)", "bar", "café / cafés"],
+            ["lezione (f.)", "lezioni", "lesson / lessons"],
+            ["classe (f.)", "classi", "class / classes"]
           ],
           tcols: "iie",
           pairs: "plural",
@@ -1124,7 +1126,9 @@ ITALIANO.register({
           examples: [
             ["Due cappuccini, per favore.", "Two cappuccinos, please."],
             ["Tre panini e due birre, grazie.", "Three sandwiches and two beers, thanks."],
-            ["Quattro caffè e due tè, per favore.", "Four coffees and two teas, please."]
+            ["Quattro caffè e due tè, per favore.", "Four coffees and two teas, please."],
+            ["Una lezione di italiano e due lezioni di inglese.", "One Italian lesson and two English lessons."],
+            ["Un bicchiere d'acqua e due bicchieri di latte.", "One glass of water and two glasses of milk."]
           ]
         },
         {
@@ -1291,16 +1295,8 @@ ITALIANO.register({
           base: "toast",
           typed: true
         },
-        { q: "Vorrei una ___ fredda.", a: "birra", options: ["birra", "birre", "birri"], en: "I'd like a cold beer.", g: 0, base: "birra", typed: true },
-        {
-          q: "Un ___ e due tè, per favore.",
-          a: "macchiato",
-          options: ["macchiati", "macchiato", "macchiate"],
-          en: "A macchiato and two teas, please.",
-          g: 0,
-          base: "macchiato",
-          typed: true
-        },
+        { q: "Due ___ di italiano e una di inglese.", a: "lezioni", options: ["lezioni", "lezione", "leziona"], en: "Two Italian lessons and one English one.", g: 0 },
+        { q: "Qui le ___ sono piccole.", a: "classi", options: ["classe", "classi", "classa"], en: "The classes here are small.", g: 0 },
         {
           q: "Vorrei tre ___, per favore.",
           a: "tramezzini",
@@ -1723,7 +1719,7 @@ ITALIANO.register({
           ],
           tcols: "siii",
           verb: ["fare", "studiare", "abitare"],
-          body: "**Fare** (to do, to make) is irregular, so learn its forms by heart: **faccio, fai, fa, facciamo, fate, fanno**.\n\nTo ask someone's job, say **Che lavoro fai?** (tu) or **Che lavoro fa?** (Lei). To answer, use **faccio** + the article + the job (**Faccio l'infermiera**) or **sono** + the job with no article (**Sono infermiera**). To ask about studies, say **Che cosa studi?**\n\nVerbs whose stem ends in **-i**, like **studiare**, **mangiare** and **cominciare**, keep only one **i**: **tu studi**, **noi studiamo**.\n\nJob nouns follow patterns: **-o / -a** (**impiegato, impiegata**; **commesso, commessa**); **-iere / -iera** (**cameriere, cameriera**; **infermiere, infermiera**); **-tore / -trice** (**attore, attrice**); one form for both in **-ista** and **-ante** (**il barista, la barista**; **l'insegnante**); **-essa** (**studente, studentessa**; **dottore, dottoressa**). **Medico** is used for both men and women.",
+          body: "**Fare** (to do, to make) is irregular, so learn its forms by heart: **faccio, fai, fa, facciamo, fate, fanno**.\n\nTo ask someone's job, say **Che lavoro fai?** (tu) or **Che lavoro fa?** (Lei). To answer, use **faccio** + the article + the job (**Faccio l'infermiera**) or **sono** + the job with no article (**Sono infermiera**). To ask about studies, say **Che cosa studi?**\n\nVerbs whose stem ends in **-i**, like **studiare**, **mangiare** and **cominciare**, keep only one **i**: **tu studi**, **noi studiamo**.\n\nJob nouns follow patterns: **-o / -a** (**impiegato, impiegata**; **commesso, commessa**); **-iere / -iera** (**cameriere, cameriera**; **infermiere, infermiera**); **-tore / -trice** (**attore, attrice**); one form for both in **-ista** and **-ante** (**il barista, la barista**; **l'insegnante**; in the plural **-ista** splits into **i giornalisti** and **le giornaliste**, while **gli insegnanti** and **le insegnanti** stay the same); **-essa** (**studente, studentessa**; **dottore, dottoressa**). **Medico** is used for both men and women.",
           examples: [
             ["Che lavoro fai? - Faccio il cuoco.", "What do you do? - I'm a cook."],
             ["Luigi è impiegato in un'azienda piccola.", "Luigi is an office worker at a small company."],
@@ -2085,8 +2081,8 @@ ITALIANO.register({
         },
         { q: "Marco è uno ___ di Milano.", a: "studente", options: ["studenti", "studentessa", "studente"], en: "Marco is a student from Milan.", g: 1 },
         { q: "Pablo e Ana sono ___.", a: "studenti", options: ["studentessa", "studentesse", "studenti"], en: "Pablo and Ana are students.", g: 1 },
-        { q: "Emma non lavora: è ___.", a: "studentessa", options: ["studenti", "studentesse", "studentessa"], en: "Emma doesn't work: she's a student.", g: 1 },
-        { q: "Buongiorno, ___ Neri!", a: "dottoressa", options: ["dottoresse", "dottori", "dottoressa"], en: "Good morning, Dr Neri!", g: 1 },
+        { q: "L'___ di spagnolo è una signora di Madrid.", a: "insegnante", options: ["insegnanta", "insegnante", "insegnantessa"], en: "The Spanish teacher is a lady from Madrid.", g: 1 },
+        { q: "Qui lavorano due ___ di inglese.", a: "insegnanti", options: ["insegnante", "insegnantesse", "insegnanti"], en: "Two English teachers work here.", g: 1 },
         { q: "Sara fa l'infermiera, non il ___.", a: "medico", options: ["dottoressa", "medici", "medico"], en: "Sara is a nurse, not a doctor.", g: 1 },
         {
           q: "Tom fa il barista e Giulia fa l'___.",
@@ -3174,9 +3170,9 @@ ITALIANO.register({
         { q: "___ amici sono simpatici.", a: "I miei", options: ["I miei", "Miei", "Le mie"], en: "My friends are nice.", g: 0 },
         { q: "Elena cerca ___ penne.", a: "le sue", options: ["le sue", "sue", "i suoi"], en: "Elena is looking for her pens.", g: 0 },
         { q: "___ genitori abitano a Bologna.", a: "I miei", options: ["Miei", "I miei", "Le mie"], en: "My parents live in Bologna.", g: 1 },
-        { q: "Giulia, ___ fratelli lavorano?", a: "i tuoi", options: ["le tue", "tuoi", "i tuoi"], en: "Giulia, do your brothers work?", g: 1 },
+        { q: "Giulia, ___ fratello lavora?", a: "tuo", options: ["il tuo", "tuo", "tua"], en: "Giulia, does your brother work?", g: 1 },
         { q: "Elena, come si chiama ___ fidanzato?", a: "il tuo", options: ["la tua", "tuo", "il tuo"], en: "Elena, what's your boyfriend's name? (informal)", g: 1 },
-        { q: "___ zii abitano in Spagna.", a: "I nostri", options: ["I nostri", "Nostri", "Le nostre"], en: "Our uncles live in Spain.", g: 1 },
+        { q: "___ zio abita in Spagna.", a: "Nostro", options: ["Il nostro", "Nostra", "Nostro"], en: "Our uncle lives in Spain.", g: 1 },
         {
           q: "Chiara e Alessandro hanno una figlia. ___ figlia ha tre anni.",
           a: "La loro",
@@ -3192,8 +3188,8 @@ ITALIANO.register({
           en: "Silvia and Lorenzo are married. Their children are cheerful.",
           g: 1
         },
-        { q: "Ho due sorelle. ___ sorelle abitano a Roma.", a: "Le mie", options: ["Le mie", "Mie", "Mia"], en: "I have two sisters. My sisters live in Rome.", g: 1 },
-        { q: "Federica abita con ___ nonni.", a: "i suoi", options: ["i suoi", "i loro", "suoi"], en: "Federica lives with her grandparents.", g: 1 },
+        { q: "Ho una sorella. ___ sorella abita a Roma.", a: "Mia", options: ["La mia", "Mia", "Mio"], en: "I have a sister. My sister lives in Rome.", g: 1 },
+        { q: "Federica abita con ___ nonna.", a: "sua", options: ["la sua", "suo", "sua"], en: "Federica lives with her grandmother.", g: 1 },
         { q: "Mio fratello è molto ___.", a: "alto", options: ["alti", "alta", "alto"], en: "My brother is very tall.", g: 2, base: "alto", typed: true },
         { q: "La moglie di Luca è ___ e magra.", a: "alta", options: ["alte", "alto", "alta"], en: "Luca's wife is tall and thin.", g: 2, base: "alto", typed: true },
         { q: "I miei fratelli sono ___.", a: "alti", options: ["alte", "alto", "alti"], en: "My brothers are tall.", g: 2, base: "alto", typed: true },
@@ -3282,13 +3278,7 @@ ITALIANO.register({
         },
         { q: "Mio zio ha i capelli ___.", a: "bianchi", options: ["bianchi", "bianche", "bianci"], en: "My uncle has white hair.", g: 2, base: "bianco", typed: true },
         { q: "Mia figlia ha i capelli ___.", a: "lunghi", options: ["lunghe", "lunghi", "lungo"], en: "My daughter has long hair.", g: 2, base: "lungo", typed: true },
-        {
-          q: "Paola e Luigi sono fratelli. ___ padre è ingegnere.",
-          a: "Il loro",
-          options: ["Suo", "Loro", "Il loro"],
-          en: "Paola and Luigi are brother and sister. Their father is an engineer.",
-          g: 1
-        },
+        { q: "Marco, come si chiama ___ padre?", a: "tuo", options: ["tuo", "il tuo", "tua"], en: "Marco, what's your father's name? (informal)", g: 1 },
         { q: "___ suocero lavora in un ospedale.", a: "Mio", options: ["Il mio", "Mio", "Mia"], en: "My father-in-law works in a hospital.", g: 1 },
         { q: "Giulia ha una zia. ___ zia abita a Napoli.", a: "Sua", options: ["Suo", "La sua", "Sua"], en: "Giulia has an aunt. Her aunt lives in Naples.", g: 1 },
         { q: "Paola ha ___.", a: "un gatto nero", options: ["un gatto nero", "un nero gatto", "un gatto nera"], en: "Paola has a black cat.", g: 2 },
@@ -5332,8 +5322,8 @@ ITALIANO.register({
           g: 2
         },
         { q: "Mi faccio la doccia una ___ al giorno.", a: "volta", options: ["volte", "giorno", "volta"], en: "I have a shower once a day.", g: 2 },
-        { q: "Vado ___ in discoteca.", a: "raramente", options: ["spesso", "sempre", "raramente"], en: "I rarely go to the disco.", g: 2 },
-        { q: "Pablo cucina ___.", a: "raramente", options: ["spesso", "raramente", "mai"], en: "Pablo rarely cooks.", g: 2 },
+        { q: "Non vado ___ in discoteca.", a: "mai", options: ["sempre", "mai", "spesso"], en: "I never go to the disco.", g: 2 },
+        { q: "Pablo cucina ___: tutti i giorni.", a: "sempre", options: ["sempre", "raramente", "mai"], en: "Pablo always cooks: every day.", g: 2 },
         {
           q: "Marco ascolta la musica ogni giorno, ma va ___ ai concerti.",
           a: "raramente",
@@ -5341,14 +5331,8 @@ ITALIANO.register({
           en: "Marco listens to music every day, but he rarely goes to concerts.",
           g: 2
         },
-        {
-          q: "Sara lavora in ospedale e torna ___ a casa presto.",
-          a: "raramente",
-          options: ["sempre", "spesso", "raramente"],
-          en: "Sara works at the hospital and rarely gets home early.",
-          g: 2
-        },
-        { q: "Emma parla ___ inglese in classe.", a: "raramente", options: ["spesso", "raramente", "sempre"], en: "Emma rarely speaks English in class.", g: 2 },
+        { q: "Sara lavora molto e torna ___ a casa tardi: tre o quattro volte alla settimana.", a: "spesso", options: ["mai", "raramente", "spesso"], en: "Sara works a lot and often gets home late: three or four times a week.", g: 2 },
+        { q: "In classe Emma parla ___ italiano, mai inglese.", a: "sempre", options: ["raramente", "sempre", "mai"], en: "In class Emma always speaks Italian, never English.", g: 2 },
         {
           q: "Giulia va ___ a Napoli: una o due volte all'anno.",
           a: "raramente",
@@ -9989,11 +9973,14 @@ ITALIANO.register({
         {
           h: "Plurals that change spelling or do not change",
           table: [
+            ["il parco", "i parchi", "park / parks"],
+            ["il medico", "i medici", "doctor / doctors"],
             ["l'amico", "gli amici", "friend / friends (m.)"],
             ["l'amica", "le amiche", "friend / friends (f.)"],
             ["la banca", "le banche", "bank / banks"],
             ["l'albergo", "gli alberghi", "hotel / hotels"],
             ["largo, larga", "larghi, larghe", "wide"],
+            ["simpatico, simpatica", "simpatici, simpatiche", "nice"],
             ["la città", "le città", "city / cities"],
             ["il cinema", "i cinema", "cinema / cinemas"],
             ["l'autobus", "gli autobus", "bus / buses"],
@@ -10007,7 +9994,9 @@ ITALIANO.register({
             ["In centro ci sono due alberghi e tre banche.", "In the centre there are two hotels and three banks."],
             ["Marco ha molti amici e molte amiche.", "Marco has a lot of male friends and a lot of female friends."],
             ["Nel quartiere ci sono due cinema.", "There are two cinemas in the neighbourhood."],
-            ["Per la torta ci vogliono sei uova.", "For the cake you need six eggs."]
+            ["Per la torta ci vogliono sei uova.", "For the cake you need six eggs."],
+            ["A Bologna ci sono molti parchi.", "There are a lot of parks in Bologna."],
+            ["I medici di questo ospedale sono molto simpatici.", "The doctors at this hospital are very nice."]
           ]
         }
       ],
@@ -10639,6 +10628,7 @@ ITALIANO.register({
             ["è vietato + infinitive", "it is forbidden to", "È vietato entrare."],
             ["è permesso / non è permesso", "it is allowed / not allowed", "Non è permesso portare animali."],
             ["non puoi + infinitive", "you cannot", "Qui non puoi fumare."],
+            ["non si può + infinitive", "you cannot (anybody)", "Non si può entrare."],
             ["si prega di + infinitive", "please (written, formal)", "Si prega di chiudere la porta."]
           ],
           tcols: "iei",
@@ -10647,7 +10637,9 @@ ITALIANO.register({
             ["È vietato fumare in tutto l'albergo.", "Smoking is forbidden in the whole hotel."],
             ["In questo ristorante è permesso portare i cani.", "In this restaurant you are allowed to bring dogs."],
             ["Tom, qui non puoi parcheggiare la macchina.", "Tom, you can't park the car here."],
-            ["Si prega di fare colazione prima delle dieci.", "Please have breakfast before ten."]
+            ["Si prega di fare colazione prima delle dieci.", "Please have breakfast before ten."],
+            ["Scusi, qui non si può parcheggiare.", "Excuse me, you can't park here."],
+            ["Vietata la sosta davanti alla scuola.", "No stopping in front of the school."]
           ]
         }
       ],
@@ -10835,20 +10827,8 @@ ITALIANO.register({
           base: "portare",
           typed: true
         },
-        {
-          q: "Franco, in questo hotel non ___ fumare.",
-          a: "puoi",
-          options: ["puoi", "vietato", "permesso"],
-          en: "Franco, you (informal) can't smoke in this hotel.",
-          g: 2
-        },
-        {
-          q: "In questo parcheggio è ___ parcheggiare di notte.",
-          a: "vietato",
-          options: ["vietato", "permesso", "prega"],
-          en: "Parking at night is forbidden in this car park.",
-          g: 2
-        },
+        { q: "In biblioteca non si ___ mangiare.", a: "può", options: ["puoi", "può", "prega"], en: "You can't eat in the library.", g: 2 },
+        { q: "___ la sosta davanti al garage.", a: "Vietata", options: ["Vietato", "Vietata", "Vietati"], en: "No stopping in front of the garage.", g: 2 },
         { q: "___ l'ingresso ai cani.", a: "Vietato", options: ["Vietato", "Vietati", "Vietata"], en: "No entry for dogs.", g: 2 },
         {
           q: "Luca, con il semaforo rosso non ___ attraversare.",
@@ -10867,13 +10847,7 @@ ITALIANO.register({
           typed: true
         },
         { q: "___ vietato entrare con il gelato.", a: "È", options: ["È", "Non", "Si"], en: "It is forbidden to come in with an ice cream.", g: 2 },
-        {
-          q: "Si ___ di non parlare al telefono in biblioteca.",
-          a: "prega",
-          options: ["puoi", "prega", "permesso"],
-          en: "Please do not talk on the phone in the library.",
-          g: 2
-        },
+        { q: "Qui non ___ può fumare: è vietato.", a: "si", options: ["si", "è", "di"], en: "You can't smoke here: it is forbidden.", g: 2 },
         { q: "Il corso di yoga comincia ___ gennaio.", a: "a", options: ["a", "ad", "il"], en: "The yoga course starts in January.", g: 0, also: ["in"] },
         {
           q: "La biblioteca è chiusa una settimana ___ dicembre.",
