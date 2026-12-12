@@ -380,7 +380,7 @@ ITALIANO.addLanguage({
   "Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.": "Перед **ottanta** гласная **o** в **cento** обычно выпадает: **centottanta**. Перед **uno** и **otto** она остаётся: **centouno**, **centootto**.",
   "1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**.": "1000 — это **mille**; начиная с 2000 — **-mila**: **duemila**, **diecimila**.",
   "Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**.": "Годы читаются как обычные числа: **millenovecentonovanta**, **duemilaventisei**.",
-  "Italian writes a dot in large numbers: **10.000**. Four-digit numbers and years usually go without it: **9900**, **2026**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "В больших числах итальянцы ставят точку: **10.000**. Четырёхзначные числа и годы обычно пишут без неё: **9900**, **2026**. Миллион — **un milione**, два миллиона — **due milioni**; миллиард — **un miliardo**.",
+  "Italian writes a dot in large numbers: **10.000**. Four-digit numbers often go without it (**9900**), and years never take it (**2026**). A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "В больших числах итальянцы ставят точку: **10.000**. Четырёхзначные числа часто пишут без неё (**9900**), а годы — всегда без точки (**2026**). Миллион — **un milione**, два миллиона — **due milioni**; миллиард — **un miliardo**.",
   "The week starts on Monday. Days take a small letter.": "Неделя начинается с понедельника. Дни пишутся со строчной буквы.",
   "The five days in **-dì** have an accent on the last letter.": "У пяти дней на **-dì** ударение (и знак) на последней букве.",
   "**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.": "**sabato** — в эту субботу; **il sabato** — каждую субботу. Все дни мужского рода, кроме **la domenica**.",
@@ -399,7 +399,7 @@ ITALIANO.addLanguage({
   "For *at* a time say **alle**: **alle otto**; but **all'una**, **a mezzogiorno**, **a mezzanotte**.": "«В» какое-то время — **alle**: **alle otto**; но **all'una**, **a mezzogiorno**, **a mezzanotte**.",
   "Timetables, shops and television use the 24-hour clock: **18:30** is **le diciotto e trenta**.": "В расписаниях, магазинах и на телевидении — 24-часовое время: **18:30** — это **le diciotto e trenta**.",
   "A timetable gives the minutes as plain numbers, without **quarto**, **mezza** or **meno**: **le diciotto e quindici**.": "В расписании минуты — просто числа, без **quarto**, **mezza** и **meno**: **le diciotto e quindici**.",
-  "In conversation the same time is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.": "В разговоре то же время — **le sei e mezza**; можно услышать и **le diciotto e mezza**, здесь это тоже принимается.",
+  "In conversation **18:30** is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.": "В разговоре **18:30** — это **le sei e mezza**; можно услышать и **le diciotto e mezza**, здесь это тоже принимается.",
   "Italian has 21 letters of its own. **j**, **k**, **w**, **x** and **y** appear in words from other languages.": "В итальянском алфавите 21 собственная буква. **j**, **k**, **w**, **x** и **y** встречаются в словах из других языков.",
   "Say a letter by its name: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).": "Букву называют по её названию: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).",
   "**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.": "**v** — это **vu** или **vi**; **w** — **doppia vu**; **y** — **ipsilon** или **i greca**; **j** — **i lunga**.",
@@ -5983,7 +5983,7 @@ ITALIANO.addLanguage({
     },
     {
      "h": "A me, a te, a lui, a lei; anche a me, neanche a me",
-     "body": "После **a** по-итальянски используются ударные формы **me**, **te**, **lui**, **lei**. Они нужны для противопоставления и в коротких ответах: **A me piace il calcio, a lei no.** **E a te?**\n\nЧтобы согласиться с «нравится», скажите **Anche a me** (мне тоже); чтобы согласиться с «не нравится», скажите **Neanche a me** (мне тоже нет). Чтобы возразить, скажите **A me no** после «нравится» и **A me sì** после «не нравится». Используйте одну форму или другую, но не обе сразу: говорите **a me piace** или **mi piace**, но никогда «a me mi piace».\n\nТе же формы стоят и после других предлогов: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** и **con loro** употребляются так же, как в **Vieni con noi?**\n\n**Anch'io** (я тоже) отвечает на глагол, отличный от piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (а, зато, напротив) выражает противопоставление: **A me piace il calcio; a Giulia, invece, no.** **Anche** перед существительным или глаголом значит также *тоже, также*: **Gioco a tennis e anche a calcio.**",
+     "body": "После **a** по-итальянски используются ударные формы **me**, **te**, **lui**, **lei**. Они нужны для противопоставления и в коротких ответах: **A me piace il calcio, a lei no.** **E a te?**\n\nЧтобы согласиться с «нравится», скажите **Anche a me** (мне тоже); чтобы согласиться с «не нравится», скажите **Neanche a me** (мне тоже нет). Чтобы возразить, скажите **A me no** после «нравится» и **A me sì** после «не нравится». Используйте одну форму или другую, но не обе сразу: говорите **a me piace** или **mi piace**, но никогда «a me mi piace».\n\nТе же формы стоят и после других предлогов: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** и **con loro** употребляются так же, как в **Vieni con noi?**\n\n**Anch'io** (я тоже) отвечает на глагол, отличный от piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (а, зато, напротив) выражает противопоставление: **A me piace il calcio; a Giulia, invece, no.** **Anche** (тоже, также) ставится перед словом, которое оно добавляет: **Gioco a tennis e anche a calcio.**",
      "table": [
       [
        "a me",
@@ -9662,7 +9662,7 @@ ITALIANO.addLanguage({
     "В Италии много поездов?",
     "На Рождество Том возвращается в Соединённые Штаты, в Бостон.",
     "На каком языке говорят в Германии?",
-    "Маттео итальянец, но учится во Франции.",
+    "Эмма англичанка, но у неё много друзей во Франции.",
     "Мои бабушка и дедушка живут в Нидерландах, в маленьком городе.",
     "Сара ездит в больницу на автобусе.",
     "Паола возвращается в Неаполь на семичасовом междугородном автобусе.",

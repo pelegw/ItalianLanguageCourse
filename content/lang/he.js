@@ -380,7 +380,7 @@ ITALIANO.addLanguage({
   "Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.": "לפני **ottanta** בדרך כלל נופלת ה־**o** של **cento**: **centottanta**. לפני **uno** ו־**otto** היא נשארת: **centouno**, **centootto**.",
   "1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**.": "1000 הוא **mille**; מ־2000 והלאה **-mila**: **duemila**, **diecimila**.",
   "Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**.": "שנים נקראות כמו מספרים רגילים: **millenovecentonovanta**, **duemilaventisei**.",
-  "Italian writes a dot in large numbers: **10.000**. Four-digit numbers and years usually go without it: **9900**, **2026**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "באיטלקית כותבים נקודה במספרים גדולים: **10.000**. מספרים בני ארבע ספרות ושנים נכתבים בדרך כלל בלעדיה: **9900**, **2026**. מיליון הוא **un milione**, שני מיליון **due milioni**; מיליארד הוא **un miliardo**.",
+  "Italian writes a dot in large numbers: **10.000**. Four-digit numbers often go without it (**9900**), and years never take it (**2026**). A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.": "באיטלקית כותבים נקודה במספרים גדולים: **10.000**. מספרים בני ארבע ספרות נכתבים לעיתים קרובות בלעדיה (**9900**), ושנים אף פעם לא מקבלות אותה (**2026**). מיליון הוא **un milione**, שני מיליון **due milioni**; מיליארד הוא **un miliardo**.",
   "The week starts on Monday. Days take a small letter.": "השבוע מתחיל ביום שני. שמות הימים נכתבים באות קטנה.",
   "The five days in **-dì** have an accent on the last letter.": "לחמשת הימים שמסתיימים ב־**-dì** יש סימן טעם על האות האחרונה.",
   "**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.": "**sabato** הוא השבת הזאת; **il sabato** הוא כל שבת. כל הימים בלשון זכר, חוץ מ־**la domenica**.",
@@ -399,7 +399,7 @@ ITALIANO.addLanguage({
   "For *at* a time say **alle**: **alle otto**; but **all'una**, **a mezzogiorno**, **a mezzanotte**.": "ל״בשעה מסוימת״ אומרים **alle**: **alle otto**; אבל **all'una**, **a mezzogiorno**, **a mezzanotte**.",
   "Timetables, shops and television use the 24-hour clock: **18:30** is **le diciotto e trenta**.": "לוחות זמנים, חנויות וטלוויזיה משתמשים בשעון 24 שעות: **18:30** הוא **le diciotto e trenta**.",
   "A timetable gives the minutes as plain numbers, without **quarto**, **mezza** or **meno**: **le diciotto e quindici**.": "בלוח זמנים הדקות הן מספרים פשוטים, בלי **quarto**, **mezza** או **meno**: **le diciotto e quindici**.",
-  "In conversation the same time is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.": "בשיחה אותה שעה היא **le sei e mezza**; אפשר לשמוע גם **le diciotto e mezza**, וגם זה מתקבל כאן.",
+  "In conversation **18:30** is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.": "בשיחה **18:30** היא **le sei e mezza**; אפשר לשמוע גם **le diciotto e mezza**, וגם זה מתקבל כאן.",
   "Italian has 21 letters of its own. **j**, **k**, **w**, **x** and **y** appear in words from other languages.": "באיטלקית יש 21 אותיות משלה. **j**, **k**, **w**, **x** ו־**y** מופיעות במילים משפות אחרות.",
   "Say a letter by its name: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).": "אומרים אות בשמה: **acca** (h), **cu** (q), **erre** (r), **zeta** (z).",
   "**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.": "**v** היא **vu** או **vi**; **w** היא **doppia vu**; **y** היא **ipsilon** או **i greca**; **j** היא **i lunga**.",
@@ -5983,7 +5983,7 @@ ITALIANO.addLanguage({
     },
     {
      "h": "A me, a te, a lui, a lei; anche a me, neanche a me",
-     "body": "אחרי **a** באיטלקית משתמשים בצורות המוטעמות **me**, **te**, **lui**, **lei**. משתמשים בהן להבלטת ניגוד ובתשובות קצרות: **A me piace il calcio, a lei no.** **E a te?**\n\nכדי להסכים עם משהו שמישהו אוהב אומרים **Anche a me** (גם אני); כדי להסכים עם משהו שמישהו לא אוהב אומרים **Neanche a me** (גם אני לא). כדי לא להסכים אומרים **A me no** אחרי \"אוהב\" ו־**A me sì** אחרי \"לא אוהב\". משתמשים בצורה אחת או בשנייה, אף פעם לא בשתיהן: אומרים **a me piace** או **mi piace**, לעולם לא \"a me mi piace\".\n\nאותן צורות באות גם אחרי מילות יחס אחרות: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** ו־**con loro** פועלות באותו אופן, כמו ב־**Vieni con noi?**\n\n**Anch'io** (גם אני) עונה על פועל אחר שאינו piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (לעומת זאת, דווקא) מציין ניגוד: **A me piace il calcio; a Giulia, invece, no.** **Anche** לפני שם עצם או פועל פירושו גם *גם*: **Gioco a tennis e anche a calcio.**",
+     "body": "אחרי **a** באיטלקית משתמשים בצורות המוטעמות **me**, **te**, **lui**, **lei**. משתמשים בהן להבלטת ניגוד ובתשובות קצרות: **A me piace il calcio, a lei no.** **E a te?**\n\nכדי להסכים עם משהו שמישהו אוהב אומרים **Anche a me** (גם אני); כדי להסכים עם משהו שמישהו לא אוהב אומרים **Neanche a me** (גם אני לא). כדי לא להסכים אומרים **A me no** אחרי \"אוהב\" ו־**A me sì** אחרי \"לא אוהב\". משתמשים בצורה אחת או בשנייה, אף פעם לא בשתיהן: אומרים **a me piace** או **mi piace**, לעולם לא \"a me mi piace\".\n\nאותן צורות באות גם אחרי מילות יחס אחרות: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** ו־**con loro** פועלות באותו אופן, כמו ב־**Vieni con noi?**\n\n**Anch'io** (גם אני) עונה על פועל אחר שאינו piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (לעומת זאת, דווקא) מציין ניגוד: **A me piace il calcio; a Giulia, invece, no.** **Anche** (גם) באה לפני המילה שהיא מוסיפה: **Gioco a tennis e anche a calcio.**",
      "table": [
       [
        "a me",
@@ -9662,7 +9662,7 @@ ITALIANO.addLanguage({
     "יש הרבה רכבות באיטליה?",
     "בחג המולד טום חוזר לארצות הברית, לבוסטון.",
     "באיזו שפה מדברים בגרמניה?",
-    "מתאו איטלקי, אבל הוא לומד בצרפת.",
+    "אמה אנגלייה, אבל יש לה הרבה חברים בצרפת.",
     "סבא וסבתא שלי גרים בהולנד, בעיר קטנה.",
     "שרה נוסעת לבית החולים באוטובוס.",
     "פאולה חוזרת לנאפולי באוטובוס של שבע.",

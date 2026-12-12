@@ -444,7 +444,7 @@
       t("Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.")],
     n5: () => [t("1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**."),
       t("Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**."),
-      t("Italian writes a dot in large numbers: **10.000**. Four-digit numbers and years usually go without it: **9900**, **2026**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.")],
+      t("Italian writes a dot in large numbers: **10.000**. Four-digit numbers often go without it (**9900**), and years never take it (**2026**). A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.")],
     d1: () => [t("The week starts on Monday. Days take a small letter."),
       t("The five days in **-dì** have an accent on the last letter."),
       t("**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.")],
@@ -463,7 +463,7 @@
       t("For *at* a time say **alle**: **alle otto**; but **all'una**, **a mezzogiorno**, **a mezzanotte**.")],
     t4: () => [t("Timetables, shops and television use the 24-hour clock: **18:30** is **le diciotto e trenta**."),
       t("A timetable gives the minutes as plain numbers, without **quarto**, **mezza** or **meno**: **le diciotto e quindici**."),
-      t("In conversation the same time is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.")],
+      t("In conversation **18:30** is **le sei e mezza**; you will also hear **le diciotto e mezza**, and it is accepted here.")],
     l1: () => [t("Italian has 21 letters of its own. **j**, **k**, **w**, **x** and **y** appear in words from other languages."),
       t("Say a letter by its name: **acca** (h), **cu** (q), **erre** (r), **zeta** (z)."),
       t("**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.")],
@@ -516,7 +516,7 @@
     t4: ["01:30", "09:05", "13:00", "18:30", "20:20", "21:15", "23:45"],
     // by index: l1 every letter; c1 every country; c2 every nationality (for him and for her: a sample showed mostly
     // -ese, which never changes, and hid the -o / -a pairs); c3 every capital; c4 every continent
-    l1: null, l2: [10, 0, 22, 25, 27, 28, 29, 30, 32], c1: null, c2: null, c3: null, c4: null,
+    l1: null, l2: [10, 0, 3, 4, 5, 6, 7, 22, 25, 27, 28, 29, 30, 32], c1: null, c2: null, c3: null, c4: null,
   };
   // the steps a unit's lessons teach, linked from the unit and drawn into its practice round (the rebuilt A1's links,
   // tools/content/specs/a1/README.md: hundreds, thousands and the 24-hour clock are A1 now, from a1-13, a1-16 and a1-17)

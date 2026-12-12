@@ -4323,7 +4323,7 @@ ITALIANO.register({
             ["con me, con te, con lui, con lei", "with me, you, him, her", "Giochi con me?"]
           ],
           tcols: "iei",
-          body: "After **a** Italian uses the stressed forms **me**, **te**, **lui**, **lei**. Use them for contrast and in short answers: **A me piace il calcio, a lei no.** **E a te?**\n\nTo agree with a like, say **Anche a me** (me too); to agree with a dislike, say **Neanche a me** (me neither). To disagree, say **A me no** after a like and **A me sì** after a dislike. Use one form or the other, never both: say **a me piace** or **mi piace**, never \"a me mi piace\".\n\nThe same forms follow other prepositions: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** and **con loro** work the same way, as in **Vieni con noi?**\n\n**Anch'io** (me too) answers a verb other than piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (instead, on the other hand) marks a contrast: **A me piace il calcio; a Giulia, invece, no.** **Anche** also means *also* before a noun or a verb: **Gioco a tennis e anche a calcio.**",
+          body: "After **a** Italian uses the stressed forms **me**, **te**, **lui**, **lei**. Use them for contrast and in short answers: **A me piace il calcio, a lei no.** **E a te?**\n\nTo agree with a like, say **Anche a me** (me too); to agree with a dislike, say **Neanche a me** (me neither). To disagree, say **A me no** after a like and **A me sì** after a dislike. Use one form or the other, never both: say **a me piace** or **mi piace**, never \"a me mi piace\".\n\nThe same forms follow other prepositions: **con me**, **con te**, **con lui**, **con lei**, **per te**. **Con noi**, **con voi** and **con loro** work the same way, as in **Vieni con noi?**\n\n**Anch'io** (me too) answers a verb other than piacere: **Gioco a tennis. - Anch'io.**\n\n**Invece** (instead, on the other hand) marks a contrast: **A me piace il calcio; a Giulia, invece, no.** **Anche** (also) goes before the word it adds: **Gioco a tennis e anche a calcio.**",
           examples: [["Mi piace lo yoga. - Anche a me.", "I like yoga. - Me too."], ["Non mi piace la corsa. - Neanche a me.", "I don't like running. - Me neither."], ["Fai una passeggiata con me?", "Will you go for a walk with me?"]]
         },
         {
@@ -7168,7 +7168,7 @@ ITALIANO.register({
           typed: true
         },
         { q: "Tom, ___ a Giulia dove sei!", a: "di'", options: ["dire", "dite", "di'"], en: "Tom, tell Giulia where you are! (informal)", g: 0 },
-        { q: "Franco, ___ il semaforo e poi attraversa!", a: "guarda", options: ["guarda", "guardi", "guardate"], en: "Franco, look at the traffic lights and then cross! (informal)", g: 0, base: "guardare" },
+        { q: "Franco, ___ il semaforo e poi attraversa!", a: "guarda", options: ["guarda", "guardi", "guardate"], en: "Franco, look at the traffic lights and then cross! (informal)", g: 0, base: "guardare", typed: true },
         {
           q: "Emma, non ___ alla rotonda: continua dritto!",
           a: "girare",
@@ -7341,7 +7341,7 @@ ITALIANO.register({
           base: "fare",
           typed: true
         },
-        { q: "Marco, ___ fino al semaforo e poi gira a destra!", a: "continua", options: ["continui", "continua", "continuate"], en: "Marco, carry on as far as the traffic lights and then turn right! (informal)", g: 0, base: "continuare" },
+        { q: "Marco, ___ fino al semaforo e poi gira a destra!", a: "continua", options: ["continui", "continua", "continuate"], en: "Marco, carry on as far as the traffic lights and then turn right! (informal)", g: 0, base: "continuare", typed: true },
         {
           q: "Ragazzi, ___ la piazza e girate a destra!",
           a: "attraversate",
@@ -8147,7 +8147,7 @@ ITALIANO.register({
           g: 0
         },
         { q: "Che lingua parlano ___ Germania?", a: "in", options: ["nella", "nel", "in"], en: "What language do they speak in Germany?", g: 0 },
-        { q: "Matteo è italiano, ma studia ___ Francia.", a: "in", options: ["in", "nella", "alla"], en: "Matteo is Italian, but he studies in France.", g: 0 },
+        { q: "Emma è inglese, ma ha molti amici ___ Francia.", a: "in", options: ["in", "nella", "alla"], en: "Emma is English, but she has a lot of friends in France.", g: 0 },
         {
           q: "I miei nonni abitano ___ Paesi Bassi, in una piccola città.",
           a: "nei",

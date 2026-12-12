@@ -184,7 +184,7 @@ The live copy is a Claude artifact: slug `9c880629-5dbc-4a13-9669-a39b07f5f916`
   gets its own (a later slice): the model answer, once shown, ends tutor marking for that section, and the tutor is told the
   model answer and to give no pass to a copy of it.
 - Typed answers (gaps, verb forms, pairs, missing letters) accept only the course's form plus a drill's `also`; no
-  native speaker has checked them. 716 of 2,340 drills are typed: in A1 681 (452 with `base` and `typed: true` from the
+  native speaker has checked them. 709 of 2,340 drills are typed: in A1 674 (445 with `base` and `typed: true` from the
   rebuild's blind solve, the rest by the closed-set rule); in A2-B2 by the closed-set rule only (the open blind solve that
   sets `typed` has not run there). Their English decides between articles and prepositions; known second answers are in
   `also`. Tables marked with `verb`/`pairs` were marked by Claude. That includes the items added through
