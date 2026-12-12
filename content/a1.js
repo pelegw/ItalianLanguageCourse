@@ -3170,7 +3170,7 @@ ITALIANO.register({
         { q: "___ amici sono simpatici.", a: "I miei", options: ["I miei", "Miei", "Le mie"], en: "My friends are nice.", g: 0 },
         { q: "Elena cerca ___ penne.", a: "le sue", options: ["le sue", "sue", "i suoi"], en: "Elena is looking for her pens.", g: 0 },
         { q: "___ genitori abitano a Bologna.", a: "I miei", options: ["Miei", "I miei", "Le mie"], en: "My parents live in Bologna.", g: 1 },
-        { q: "Giulia, ___ fratello lavora?", a: "tuo", options: ["il tuo", "tuo", "tua"], en: "Giulia, does your brother work?", g: 1 },
+        { q: "Giulia, ___ sorella lavora?", a: "tua", options: ["la tua", "tua", "tuo"], en: "Giulia, does your sister work?", g: 1 },
         { q: "Elena, come si chiama ___ fidanzato?", a: "il tuo", options: ["la tua", "tuo", "il tuo"], en: "Elena, what's your boyfriend's name? (informal)", g: 1 },
         { q: "___ zio abita in Spagna.", a: "Nostro", options: ["Il nostro", "Nostra", "Nostro"], en: "Our uncle lives in Spain.", g: 1 },
         {
@@ -3278,7 +3278,7 @@ ITALIANO.register({
         },
         { q: "Mio zio ha i capelli ___.", a: "bianchi", options: ["bianchi", "bianche", "bianci"], en: "My uncle has white hair.", g: 2, base: "bianco", typed: true },
         { q: "Mia figlia ha i capelli ___.", a: "lunghi", options: ["lunghe", "lunghi", "lungo"], en: "My daughter has long hair.", g: 2, base: "lungo", typed: true },
-        { q: "Marco, come si chiama ___ padre?", a: "tuo", options: ["tuo", "il tuo", "tua"], en: "Marco, what's your father's name? (informal)", g: 1 },
+        { q: "Federica va al mare con ___ nonni.", a: "i suoi", options: ["i suoi", "i loro", "suoi"], en: "Federica goes to the seaside with her grandparents.", g: 1 },
         { q: "___ suocero lavora in un ospedale.", a: "Mio", options: ["Il mio", "Mio", "Mia"], en: "My father-in-law works in a hospital.", g: 1 },
         { q: "Giulia ha una zia. ___ zia abita a Napoli.", a: "Sua", options: ["Suo", "La sua", "Sua"], en: "Giulia has an aunt. Her aunt lives in Naples.", g: 1 },
         { q: "Paola ha ___.", a: "un gatto nero", options: ["un gatto nero", "un nero gatto", "un gatto nera"], en: "Paola has a black cat.", g: 2 },
@@ -5332,7 +5332,7 @@ ITALIANO.register({
           g: 2
         },
         { q: "Sara lavora molto e torna ___ a casa tardi: tre o quattro volte alla settimana.", a: "spesso", options: ["mai", "raramente", "spesso"], en: "Sara works a lot and often gets home late: three or four times a week.", g: 2 },
-        { q: "In classe Emma parla ___ italiano, mai inglese.", a: "sempre", options: ["raramente", "sempre", "mai"], en: "In class Emma always speaks Italian, never English.", g: 2 },
+        { q: "In classe Emma parla ___ italiano: tutti i giorni, con tutti.", a: "sempre", options: ["raramente", "sempre", "mai"], en: "In class Emma always speaks Italian: every day, with everybody.", g: 2 },
         {
           q: "Giulia va ___ a Napoli: una o due volte all'anno.",
           a: "raramente",
@@ -10639,7 +10639,7 @@ ITALIANO.register({
             ["Tom, qui non puoi parcheggiare la macchina.", "Tom, you can't park the car here."],
             ["Si prega di fare colazione prima delle dieci.", "Please have breakfast before ten."],
             ["Scusi, qui non si può parcheggiare.", "Excuse me, you can't park here."],
-            ["Vietata la sosta davanti alla scuola.", "No stopping in front of the school."]
+            ["Vietata la sosta davanti alla scuola.", "No parking in front of the school."]
           ]
         }
       ],
@@ -10828,7 +10828,7 @@ ITALIANO.register({
           typed: true
         },
         { q: "In biblioteca non si ___ mangiare.", a: "può", options: ["puoi", "può", "prega"], en: "You can't eat in the library.", g: 2 },
-        { q: "___ la sosta davanti al garage.", a: "Vietata", options: ["Vietato", "Vietata", "Vietati"], en: "No stopping in front of the garage.", g: 2 },
+        { q: "___ la sosta davanti al garage.", a: "Vietata", options: ["Vietato", "Vietata", "Vietati"], en: "No parking in front of the garage.", g: 2 },
         { q: "___ l'ingresso ai cani.", a: "Vietato", options: ["Vietato", "Vietati", "Vietata"], en: "No entry for dogs.", g: 2 },
         {
           q: "Luca, con il semaforo rosso non ___ attraversare.",

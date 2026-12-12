@@ -477,7 +477,7 @@
     c2: () => [t("Nationalities take a small letter: **tedesco**, **italiana**."),
       t("Those in **-o** have a feminine in **-a**: **lui è russo**, **lei è russa**. Those in **-e** stay the same: **lui è francese**, **lei è francese**."),
       t("For the United States the exact word is **statunitense**; **americano** is also common. **belga** is the same for him and her."),
-      t("*From* a city is **di**: **Lui è di Berlino.** Only **il Cairo** keeps its article: **Lei è del Cairo.**")],
+      t("*From* a city is **di**: **Lui è di Berlino.** Of the cities here only **il Cairo** keeps its article: **Lei è del Cairo.**")],
     c3: () => [t("**di** and the article make one word: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i)."),
       t("For example: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**"),
       t("A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.")],
@@ -897,7 +897,7 @@
       if (mode === "write") {
         return Object.assign(it, { type: "type", ask: t("Spell it: write the names of the letters, one by one"), prompt: words, promptIt: true, answer: x.spelled, after: x.spelled, sayAfter: x.spelled,
           grade: (g) => checkSpelling(x, g),
-          about: "The learner saw " + quote(words) + " and had to spell it with the names of the letters. Correct answer: " + quote(x.spelled) + ". Also accepted: vi for v, i greca for y, doppia vu variants, \"doppia\" + a letter for two the same; any separator." });
+          about: "The learner saw " + quote(words) + " and had to spell it with the names of the letters. Correct answer: " + quote(x.spelled) + ". Also accepted: vi for v, i greca for y, doppia vu variants, \"doppia\" + a letter for two the same; \"maiuscola\" after the first letter when it is a capital; any separator." });
       }
     }
     throw new RangeError("Basics: no mode " + mode + " for " + K);

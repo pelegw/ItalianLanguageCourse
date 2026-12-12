@@ -413,7 +413,7 @@ ITALIANO.addLanguage({
   "Nationalities take a small letter: **tedesco**, **italiana**.": "לאומים נכתבים באות קטנה: **tedesco**, **italiana**.",
   "Those in **-o** have a feminine in **-a**: **lui è russo**, **lei è russa**. Those in **-e** stay the same: **lui è francese**, **lei è francese**.": "למילים ב־**-o** יש צורת נקבה ב־**-a**: **lui è russo**, **lei è russa**. מילים ב־**-e** לא משתנות: **lui è francese**, **lei è francese**.",
   "For the United States the exact word is **statunitense**; **americano** is also common. **belga** is the same for him and her.": "לארצות הברית המילה המדויקת היא **statunitense**; גם **americano** נפוצה. **belga** זהה לגבר ולאישה.",
-  "*From* a city is **di**: **Lui è di Berlino.** Only **il Cairo** keeps its article: **Lei è del Cairo.**": "*מ*עיר אומרים **di**: **Lui è di Berlino.** רק **il Cairo** שומרת על התווית: **Lei è del Cairo.**",
+  "*From* a city is **di**: **Lui è di Berlino.** Of the cities here only **il Cairo** keeps its article: **Lei è del Cairo.**": "*מ*עיר אומרים **di**: **Lui è di Berlino.** מבין הערים כאן רק **il Cairo** שומרת על התווית: **Lei è del Cairo.**",
   "**di** and the article make one word: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i).": "**di** והתווית מתחברות למילה אחת: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i).",
   "For example: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**": "לדוגמה: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**",
   "A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.": "לעיר אין תווית: **di Berlino**. יוצא דופן כאן הוא **il Cairo**: **del Cairo**.",
@@ -4727,7 +4727,7 @@ ITALIANO.addLanguage({
     "החברים שלי נחמדים.",
     "אלנה מחפשת את העטים שלה.",
     "ההורים שלי גרים בבולוניה.",
-    "ג'וליה, אח שלך עובד?",
+    "ג'וליה, אחותך עובדת?",
     "אלנה, איך קוראים לחבר שלך? (לא רשמי)",
     "הדוד שלנו גר בספרד.",
     "לקיארה ולאלסנדרו יש בת. הבת שלהם בת שלוש.",
@@ -4751,7 +4751,7 @@ ITALIANO.addLanguage({
     "ההורים של מרקו צעירים.",
     "לדוד שלי יש שיער לבן.",
     "לבת שלי יש שיער ארוך.",
-    "מרקו, איך קוראים לאבא שלך? (לא רשמי)",
+    "פדריקה נוסעת לים עם סבא וסבתא שלה.",
     "חמי עובד בבית חולים.",
     "לג'וליה יש דודה. הדודה שלה גרה בנאפולי.",
     "לפאולה יש חתול שחור.",
@@ -6966,7 +6966,7 @@ ITALIANO.addLanguage({
     "פבלו תמיד מבשל: כל יום.",
     "מרקו מקשיב למוזיקה כל יום, אבל הולך לעיתים רחוקות לקונצרטים.",
     "שרה עובדת הרבה ולעיתים קרובות חוזרת הביתה מאוחר: שלוש או ארבע פעמים בשבוע.",
-    "בכיתה אמה תמיד מדברת איטלקית, אף פעם לא אנגלית.",
+    "בכיתה אמה תמיד מדברת איטלקית: כל יום, עם כולם.",
     "ג'וליה הולכת לעיתים רחוקות לנאפולי: פעם או פעמיים בשנה.",
     "אמה ודניאל הולכים לטייל לפני ארוחת הערב.",
     "הערב קרלה אוכלת פיצה אחרי הקולנוע.",
@@ -12220,7 +12220,7 @@ ITALIANO.addLanguage({
       "טום, כאן אתה לא יכול להחנות את המכונית.",
       "נא לאכול ארוחת בוקר לפני עשר.",
       "סליחה, אי אפשר לחנות כאן.",
-      "העצירה מול בית הספר אסורה."
+      "החניה מול בית הספר אסורה."
      ]
     }
    ],
@@ -12327,7 +12327,7 @@ ITALIANO.addLanguage({
     "אסור לחנות מול בית הספר.",
     "נא להביא את המפתח לקבלה.",
     "אסור לאכול בספרייה.",
-    "העצירה מול המוסך אסורה.",
+    "החניה מול המוסך אסורה.",
     "הכניסה לכלבים אסורה.",
     "לוקה, ברמזור אדום אתה לא יכול לחצות. (לא רשמי)",
     "נא לא לפתוח את החלונות.",

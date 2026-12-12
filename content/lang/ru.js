@@ -413,7 +413,7 @@ ITALIANO.addLanguage({
   "Nationalities take a small letter: **tedesco**, **italiana**.": "Национальности пишутся с маленькой буквы: **tedesco**, **italiana**.",
   "Those in **-o** have a feminine in **-a**: **lui è russo**, **lei è russa**. Those in **-e** stay the same: **lui è francese**, **lei è francese**.": "У слов на **-o** женский род на **-a**: **lui è russo**, **lei è russa**. Слова на **-e** не меняются: **lui è francese**, **lei è francese**.",
   "For the United States the exact word is **statunitense**; **americano** is also common. **belga** is the same for him and her.": "Для США точное слово — **statunitense**; часто говорят и **americano**. **belga** одинаково для него и для неё.",
-  "*From* a city is **di**: **Lui è di Berlino.** Only **il Cairo** keeps its article: **Lei è del Cairo.**": "*Из* города — **di**: **Lui è di Berlino.** Только **il Cairo** сохраняет артикль: **Lei è del Cairo.**",
+  "*From* a city is **di**: **Lui è di Berlino.** Of the cities here only **il Cairo** keeps its article: **Lei è del Cairo.**": "*Из* города — **di**: **Lui è di Berlino.** Из городов этого шага только **il Cairo** сохраняет артикль: **Lei è del Cairo.**",
   "**di** and the article make one word: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i).": "**di** и артикль сливаются в одно слово: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i).",
   "For example: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**": "Например: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**",
   "A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.": "У города нет артикля: **di Berlino**. Исключение здесь — **il Cairo**: **del Cairo**.",
@@ -4727,7 +4727,7 @@ ITALIANO.addLanguage({
     "Мои друзья милые.",
     "Елена ищет свои ручки.",
     "Мои родители живут в Болонье.",
-    "Джулия, твой брат работает?",
+    "Джулия, твоя сестра работает?",
     "Елена, как зовут твоего парня? (на «ты»)",
     "Наш дядя живёт в Испании.",
     "У Кьяры и Алессандро есть дочь. Их дочери три года.",
@@ -4751,7 +4751,7 @@ ITALIANO.addLanguage({
     "Родители Марко молодые.",
     "У моего дяди седые волосы.",
     "У моей дочери длинные волосы.",
-    "Марко, как зовут твоего отца? (на «ты»)",
+    "Федерика ездит на море со своими дедушкой и бабушкой.",
     "Мой тесть работает в больнице.",
     "У Джулии есть тётя. Её тётя живёт в Неаполе.",
     "У Паолы чёрный кот.",
@@ -6966,7 +6966,7 @@ ITALIANO.addLanguage({
     "Пабло всегда готовит: каждый день.",
     "Марко слушает музыку каждый день, но редко ходит на концерты.",
     "Сара много работает и часто возвращается домой поздно: три-четыре раза в неделю.",
-    "На уроке Эмма всегда говорит по-итальянски, никогда по-английски.",
+    "На уроке Эмма всегда говорит по-итальянски: каждый день, со всеми.",
     "Джулия редко ездит в Неаполь: один или два раза в год.",
     "Эмма и Даниэль гуляют перед ужином.",
     "Сегодня вечером Карла ест пиццу после кино.",
@@ -12220,7 +12220,7 @@ ITALIANO.addLanguage({
       "Том, здесь ты не можешь парковать машину.",
       "Просим завтракать до десяти часов.",
       "Извините, здесь нельзя парковаться.",
-      "Остановка перед школой запрещена."
+      "Стоянка перед школой запрещена."
      ]
     }
    ],
@@ -12327,7 +12327,7 @@ ITALIANO.addLanguage({
     "Парковаться перед школой не разрешается.",
     "Просим сдавать ключ на ресепшен.",
     "В библиотеке нельзя есть.",
-    "Остановка перед гаражом запрещена.",
+    "Стоянка перед гаражом запрещена.",
     "Вход с собаками запрещён.",
     "Лука, на красный свет тебе нельзя переходить дорогу. (на «ты»)",
     "Просим не открывать окна.",
