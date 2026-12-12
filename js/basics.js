@@ -162,13 +162,13 @@
   const SIGN = { ".": "punto", "@": "chiocciola", "-": "trattino", "'": "apostrofo", " ": "spazio" };
   const DOMAIN = "esempio.it", DOMAIN_SAID = "esempio punto it";   // an address's domain is said as words, not spelled
   // a word as units to say: { L letter or null, v: [the course's form, other accepted forms] }; a capital letter after
-  // the first is "maiuscola" (D'Amico: di, apostrofo, a maiuscola, ...)
+  // the first is "maiuscola" (D'Amico: di, apostrofo, a maiuscola, ...); for the first letter it is accepted, never asked
   function spellUnits(word) {
     const at = word.indexOf("@"), local = at < 0 ? word : word.slice(0, at), out = [];
     need(at < 0 || word.slice(at + 1) === DOMAIN, "no spelling for " + word);
     [...local].forEach((ch, k) => {
       const L = ch.toUpperCase();
-      if (LNAME[L]) { const big = k > 0 && ch !== ch.toLowerCase(), v = [LNAME[L]].concat(LETTER_ALT[L] || []); out.push({ L, big, v: big ? v.map((s) => s + " maiuscola") : v }); }
+      if (LNAME[L]) { const big = k > 0 && ch !== ch.toLowerCase(), v = [LNAME[L]].concat(LETTER_ALT[L] || []); out.push({ L, big, v: big ? v.map((s) => s + " maiuscola") : k === 0 && ch !== ch.toLowerCase() ? v.concat(v.map((s) => s + " maiuscola")) : v }); }
       else { need(SIGN[ch], "no spelling for " + ch); out.push({ L: null, v: [SIGN[ch]] }); }
     });
     if (at >= 0) out.push({ L: null, v: ["chiocciola"] }, { L: null, v: [DOMAIN_SAID] });
@@ -438,13 +438,13 @@
       t("A number that ends in **-tré** has an accent: **ventitré**. On its own, **tre** has none.")],
     n3: () => [t("The word **euro** never changes: **un euro**, **due euro**."),
       t("Cents follow with **e**: **due euro e cinquanta** is **2,50 €**. Italian writes prices with a comma."),
-      t("One cent is **un centesimo**, more are **centesimi**: **cinquanta centesimi** is **0,50 €**.")],
+      t("Under one euro people say **centesimi**: **cinquanta centesimi** is **0,50 €**. This step practises prices from one euro up.")],
     n4: () => [t("**cento** never changes: **duecento**, **trecento**, **novecento**."),
       t("The rest follows in the same word: **centoventi**, **duecentocinquanta**."),
       t("Before **ottanta** the **o** of **cento** is usually dropped: **centottanta**. Before **uno** and **otto** it stays: **centouno**, **centootto**.")],
     n5: () => [t("1000 is **mille**; from 2000 it is **-mila**: **duemila**, **diecimila**."),
       t("Years are read as ordinary numbers: **millenovecentonovanta**, **duemilaventisei**."),
-      t("Italian writes a dot in large numbers: **10.000**. A million is **un milione**, two million **due milioni**.")],
+      t("Italian writes a dot in large numbers: **10.000**. A million is **un milione**, two million **due milioni**; a billion is **un miliardo**.")],
     d1: () => [t("The week starts on Monday. Days take a small letter."),
       t("The five days in **-dì** have an accent on the last letter."),
       t("**sabato** is this Saturday; **il sabato** is every Saturday. All days are masculine except **la domenica**.")],
@@ -469,13 +469,15 @@
       t("**v** is **vu** or **vi**; **w** is **doppia vu**; **y** is **ipsilon** or **i greca**; **j** is **i lunga**.")],
     l2: () => [t("To spell, say the letters one by one: **Rossi** is **erre, o, esse, esse, i**. For two the same you can also say **doppia esse**."),
       t("On the phone people add a city to each letter: **erre come Roma**, **a come Ancona**."),
-      t("In an e-mail address **@** is **chiocciola**, **.** is **punto** and **-** is **trattino**. A capital letter is **maiuscola**.")],
+      t("In an e-mail address **@** is **chiocciola**, **.** is **punto** and **-** is **trattino**; the part after **@** is read as words: **esempio punto it**."),
+      t("In a name **'** is **apostrofo** and a space is **spazio**. Say **maiuscola** for a capital letter inside the name: **D'Amico** is **di, apostrofo, a maiuscola, emme, i, ci, o**. The first letter needs nothing.")],
     c1: () => [t("A country takes the article: **la Germania**, **il Brasile**, **l'Italia**, **gli Stati Uniti**, **i Paesi Bassi**."),
       t("Most countries ending in **-a** are feminine: **la Francia**, **la Spagna**. Not all: **il Canada**."),
       t("*In* a country is **in**, without the article: **in Italia**, **in Germania**; but **negli Stati Uniti**, **nei Paesi Bassi**.")],
     c2: () => [t("Nationalities take a small letter: **tedesco**, **italiana**."),
       t("Those in **-o** have a feminine in **-a**: **lui è russo**, **lei è russa**. Those in **-e** stay the same: **lui è francese**, **lei è francese**."),
-      t("For the United States the exact word is **statunitense**; **americano** is also common. **belga** is the same for him and her.")],
+      t("For the United States the exact word is **statunitense**; **americano** is also common. **belga** is the same for him and her."),
+      t("*From* a city is **di**: **Lui è di Berlino.** Only **il Cairo** keeps its article: **Lei è del Cairo.**")],
     c3: () => [t("**di** and the article make one word: **della** (la), **del** (il), **dell'** (l'), **degli** (gli), **dei** (i)."),
       t("For example: **Parigi è la capitale della Francia.** **Roma è la capitale dell'Italia.** **Washington è la capitale degli Stati Uniti.**"),
       t("A city has no article: **di Berlino**. One exception here is **il Cairo**: **del Cairo**.")],
@@ -508,13 +510,13 @@
     n1: null, n2: null,
     n3: ["1,00 €", "1,50 €", "2,50 €", "4,20 €", "10,00 €", "21,00 €", "23,90 €", "50,00 €"],
     n4: ["101", "108", "115", "180", "200", "288", "350", "500", "808", "999"],
-    n5: ["1000", "1100", "2000", "9900", "1990", "2001", "2026", "10.000", "100.000", "1.000.000", "1.000.000.000"],
+    n5: ["1000", "1100", "2000", "9900", "1990", "2001", "2026", "10.000", "100.000", "1.000.000", "2.000.000", "1.000.000.000"],
     d1: null, m1: null, m2: ["1/5", "2/6", "8/3", "11/6", "18/8", "3/10", "23/12", "25/12"],
     t1: null, t2: ["1:15", "1:30", "1:45", "6:15", "6:30", "6:45", "12:30", "12:45"], t3: ["3:05", "3:25", "6:20", "6:35", "6:40", "9:50", "11:55"],
     t4: ["01:30", "09:05", "13:00", "18:30", "20:20", "21:15", "23:45"],
     // by index: l1 every letter; c1 every country; c2 every nationality (for him and for her: a sample showed mostly
     // -ese, which never changes, and hid the -o / -a pairs); c3 every capital; c4 every continent
-    l1: null, l2: [10, 0, 22, 25, 28, 29, 32], c1: null, c2: null, c3: null, c4: null,
+    l1: null, l2: [10, 0, 22, 25, 27, 28, 29, 30, 32], c1: null, c2: null, c3: null, c4: null,
   };
   // the steps a unit's lessons teach, linked from the unit and drawn into its practice round (the rebuilt A1's links,
   // tools/content/specs/a1/README.md: hundreds, thousands and the 24-hour clock are A1 now, from a1-13, a1-16 and a1-17)
