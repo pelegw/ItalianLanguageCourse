@@ -2,6 +2,7 @@
 // typed-answer check, and the frozen decks. A learner must never be taught "ventiuno", "sono l'una" or "il otto marzo",
 // and a right answer must never be marked wrong.
 const { chromium } = require('playwright');
+const fakeBackend = require('./fake-backend');
 const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; require('fs').mkdirSync(OUT, { recursive: true });
 
 // the words for 0–99, typed out
@@ -596,7 +597,7 @@ TYPED.push(
   if (await p.evaluate(() => 'basics' in ITALIANO.Store.s || 'deal' in ITALIANO.Store.s || ITALIANO.Store.s.xp !== 120)) errs.push('test setup: the old saved state did not load');
   await p.evaluate(() => {
     const S = ITALIANO.Speech; window.__said = [];
-    S.remote = { voice: true, listen: false }; S.ttsOff = false;
+    S.remote = { voice: true, listen: false };
     // each line with its voice: what is said must be in sayable() with that same voice
     S.sayRemote = (lines) => { for (const l of lines) window.__said.push(l.g + '\n' + String(l.text || '').normalize('NFC').replace(/\s+/g, ' ').trim()); return Promise.resolve(true); };
   });
@@ -735,7 +736,7 @@ TYPED.push(
   // one voice per topic, as heard: every Listen button on every step's card, and a mix and a unit's extras played
   // through the runner, give the voice only lines in their topic's voice (VOICE)
   await sec('one voice per topic', async () => {
-  await p.evaluate(() => { const S = ITALIANO.Speech; S.__sayV = S.sayRemote; S.remote = { voice: true, listen: false }; S.ttsOff = false; window.__heard = []; S.sayRemote = (lines) => { window.__heard.push(...lines.map((l) => l.g)); return Promise.resolve(true); }; });
+  await p.evaluate(() => { const S = ITALIANO.Speech; S.__sayV = S.sayRemote; S.remote = { voice: true, listen: false }; window.__heard = []; S.sayRemote = (lines) => { window.__heard.push(...lines.map((l) => l.g)); return Promise.resolve(true); }; });
   for (const [id, hash] of STEPS) {
     await p.goto(base + '#basics-' + hash); await p.waitForTimeout(120);
     const r = await p.evaluate(async (id) => { window.__heard = []; const bs = [...document.querySelectorAll('.bcard .bex button.say')]; bs.forEach((b) => b.click()); await new Promise((go) => setTimeout(go, 60)); return [bs.length, window.__heard.splice(0), ITALIANO.Basics.voiceOf(id)]; }, id);
@@ -825,16 +826,17 @@ TYPED.push(
   if (await p.$('.rfoot.show button:has-text("Why?")')) errs.push('without the tutor there must be no "Why?"');
   });
 
-  /* H. "Why?" with the artifact's tutor (a stand-in for `sample`, as in tests/tutor.test.js) */
+  /* H. "Why?" with the course server's tutor, answered in the page (tests/fake-backend.js, as in tests/tutor.test.js) */
   await sec('H tutor', async () => {
   const p2 = await b.newPage();
   p2.on('pageerror', (e) => errs.push('PAGEERR(tutor) ' + e.message));
   await p2.addInitScript(() => {
     window.__calls = [];
-    const sample = async (input, opts) => { window.__calls.push({ keys: Object.keys(opts || {}).sort(), prompt: String(input) }); if (opts && opts.onText) opts.onText({ text: 'Perché sì.' }); return { text: 'Perché sì.' }; };
+    const sample = async (input, opts) => { window.__calls.push({ kind: opts && opts.kind, prompt: String(input) }); if (opts && opts.onText) opts.onText({ text: 'Perché sì.' }); return { text: 'Perché sì.' }; };
     sample.json = async () => ({});
-    window.claude = { use: (n) => (n === 'sample' ? Promise.resolve(sample) : Promise.reject(new Error('not here'))) };
+    window.__tutor = sample;
   });
+  await fakeBackend(p2);
   await p2.goto(base + '#basics'); await p2.waitForFunction(() => ITALIANO.AI.can('explain'));
   for (const [mode, wrong] of [['pick', 'option'], ['write', 'ventiuno'], ['hear', 'option']]) {
     const at = await p2.evaluate((mode) => { const B = ITALIANO.Basics, host = document.getElementById('main'), it = B.make(mode === 'write' ? 'n2' : 'n1', mode === 'write' ? 7 : 13, mode); host.textContent = ''; ITALIANO.run(host, [it], {}); return it.type === 'choice' ? (it.answer + 1) % 4 : -1; }, mode);
@@ -847,7 +849,7 @@ TYPED.push(
     const call = await p2.evaluate(() => window.__calls[window.__calls.length - 1]);
     const want = mode === 'write' ? ['level A1', '"ventotto"', 'The learner answered: "ventiuno"', 'Rules that apply: Tens and units are one word'] : ['level A1', 'Correct answer:', 'The learner answered: "', 'Rules that apply: Learn 0 to 20 by heart'];
     want.forEach((w) => { if (call.prompt.indexOf(w) < 0) errs.push('tutor prompt (' + mode + ') lacks ' + w + ': ' + call.prompt); });
-    if (/undefined|\[object|\*\*/.test(call.prompt) || call.prompt.length >= 3200 || call.keys.includes('kind')) errs.push('tutor prompt (' + mode + ') is malformed: ' + call.prompt.length + ' ' + call.prompt);
+    if (/undefined|\[object|\*\*/.test(call.prompt) || call.prompt.length >= 3200 || call.kind !== 'explain') errs.push('tutor prompt (' + mode + ') is malformed: ' + call.prompt.length + ' ' + call.prompt);
   }
   await p2.close();
   });

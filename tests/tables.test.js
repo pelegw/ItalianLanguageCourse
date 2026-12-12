@@ -80,7 +80,7 @@ const { chromium } = require('playwright');
 
   // 3. A line that cleans to nothing is not sent to the voice, and the others keep their numbers for highlighting.
   const sent = await p.evaluate(async () => {
-    const S = ITALIANO.Speech; S.remote = { voice: true, listen: false }; S.ttsOff = false;
+    const S = ITALIANO.Speech; S.remote = { voice: true, listen: false };
     let got = null, marked = [];
     S.sayRemote = async (lines, rate, opts) => { got = lines.map((l) => l.text); lines.forEach((l, i) => opts.onLine && opts.onLine(i)); return true; };
     await S.say([{ text: 'Ciao!' }, { text: ' → ' }, { text: 'lui / lei' }, { text: 'Titolo\n\nC\'era' }], { onLine: (i) => marked.push(i) });

@@ -86,7 +86,7 @@ server {
     error_page 401 = @signin;
     include /etc/nginx/headers.inc;
     add_header Cache-Control no-store;
-    # Tells the page that it runs on its own server (the published artifact has no such tag), and which version of
+    # Tells the page that it runs on its own server (account, sync, server voice, tutor), and which version of
     # the course files it is (the same value as /api/version).
     sub_filter '<head>' '<head><meta name="italiano-backend" content="api/"><meta name="italiano-version" content="${COURSE_VERSION}">';
     include /etc/nginx/asset-version.inc;

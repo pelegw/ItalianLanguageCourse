@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /* Captures the tutor's real prompts for every case in cases.json by driving the real app in headless Chromium.
    The app is taken from a clean snapshot of a git ref (default HEAD), never from the working tree, so edits in
-   progress cannot leak in. A fake window.claude.use("sample") records what the app sends and answers with canned
-   replies so each flow carries on (earlier chat turns get the case's own scripted tutor replies).
+   progress cannot leak in. The course server's tutor is answered in the page (tests/fake-backend.js, from the working
+   tree): window.__tutor records what the app sends and answers with canned replies so each flow carries on (earlier
+   chat turns get the case's own scripted tutor replies).
 
      node tools/tutor-eval/capture.js [--ref HEAD] [--only id,id] [--out tools/tutor-eval/captured.json]
 
@@ -11,6 +12,7 @@
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path"), os = require("node:os");
 const { execSync } = require("node:child_process");
 const { chromium } = require("playwright");
+const fakeBackend = require("../../tests/fake-backend");
 const REPO = path.join(__dirname, "..", "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const REF = arg("--ref", "HEAD"), OUT = path.resolve(arg("--out", path.join(__dirname, "captured.json")));
@@ -33,7 +35,7 @@ function initScript() {
   window.__seed = (n) => { s = n >>> 0 || 1; };
   Math.random = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
   window.__calls = []; window.__queue = [];
-  const opts = (o) => ({ modelTier: o && o.modelTier, cache: o && o.cache });
+  const opts = (o) => ({ kind: o && o.kind });
   const fn = (input, o) => {
     window.__calls.push({ mode: "text", input: JSON.parse(JSON.stringify(input)), opts: opts(o) });
     const text = window.__queue.length ? window.__queue.shift() : "Va bene.\n---\nEN: OK\nFIX: OK\nNOTE: ";
@@ -45,7 +47,7 @@ function initScript() {
     if (/"score"/.test(input)) return Promise.resolve({ score: 12, corrected: "Va bene.", strengths: "OK", fixes: [] });
     return Promise.resolve({ title: "Storia", sentences: [{ it: "Ciao.", tr: "Hi." }], questions: [] });
   };
-  window.claude = { use: (n) => (n === "sample" ? Promise.resolve(fn) : Promise.reject(new Error("not in capture"))) };
+  window.__tutor = fn;
 }
 
 const seedOf = (id) => [...id].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
@@ -172,6 +174,7 @@ async function drive(page, base, c) {
       const ctx = await browser.newContext();
       await ctx.addInitScript(initScript);
       const page = await ctx.newPage();
+      await fakeBackend(page);
       const errs = []; page.on("pageerror", (e) => errs.push(e.message));
       try {
         const call = await drive(page, base, c);

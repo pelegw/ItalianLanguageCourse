@@ -32,7 +32,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
     const list = await page.evaluate(async (LEVEL) => {
       const I = ITALIANO, S = I.Speech, seen = new Map();
       // Pretend the course server's voice is there, and note what would be fetched instead of fetching it.
-      S.remote = { voice: true, listen: false }; S.ttsOff = false;
+      S.remote = { voice: true, listen: false };
       S.sayRemote = (lines) => { for (const l of lines) { const t = String(l.text || "").normalize("NFC").replace(/\s+/g, " ").trim(); if (t) seen.set(l.g + (l.alt ? "2" : "") + "\n" + t, { t, g: l.g, alt: !!l.alt }); } return Promise.resolve(true); };
       if (!S.useRemote()) throw new Error("the app would not use the course voice; is the voice set to this device only?");
       const say = (x) => { if (x && (typeof x === "string" || x.length)) S.say(x); };

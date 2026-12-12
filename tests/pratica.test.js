@@ -14,6 +14,7 @@
 //   and the weekly-check fit on a unit that has them.
 const { chromium } = require('playwright');
 const fs = require('fs');
+const fakeBackend = require('./fake-backend');
 const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; fs.mkdirSync(OUT, { recursive: true });
 const FIX = fs.readFileSync(require('path').join(__dirname, 'fixtures', 'pratica-unit.js'), 'utf8');
 (async () => {
@@ -35,9 +36,10 @@ const FIX = fs.readFileSync(require('path').join(__dirname, 'fixtures', 'pratica
         window.__marks = [];
         const sample = async () => ({ text: 'Bene.' });
         sample.json = async (input) => (/"score"/.test(input) ? { score: window.__marks.shift(), corrected: 'Va bene.', strengths: 'Clear.', fixes: [] } : {});
-        window.claude = { use: (n) => (n === 'sample' ? Promise.resolve(sample) : Promise.reject(new Error('not here'))) };
+        window.__tutor = sample;
       }
     }, o);
+    if (o.tutor) await fakeBackend(p); // the course server's tutor, answered in the page (tests/fake-backend.js)
     await p.goto(base); await p.waitForTimeout(500);
     if (o.voice) await p.evaluate(() => { const S = ITALIANO.Speech; S.canSpeak = () => true; S.say = () => {}; S.stop = () => {}; });
     // every round's items, to answer them right by keyboard

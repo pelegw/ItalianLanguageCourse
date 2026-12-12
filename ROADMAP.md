@@ -27,4 +27,3 @@ Things asked for and not built yet. Known gaps in what exists are in `CLAUDE.md`
 - A second writing round for the ten A2-B2 grammar sections still under twelve drills.
 - Pre-record audio for the new content and "Le basi" on the server.
 - A native speaker's read of a sample of the Italian, starting from the review sheets.
-- Republish the Claude artifact copy with the new content.

@@ -416,7 +416,7 @@
   ];
   // One voice per topic for everything a topic says (cards, step rounds, the mix, the extras in unit rounds): going down
   // the letters or the numbers the voice never changes. The same for all six: no Basics text has a speaker of its own
-  // (no dialogue), and "f" is the voice Speech falls back to (Speech.claudeVoice). Unit content keeps Speech.say's rule.
+  // (no dialogue). Unit content keeps Speech.say's rule.
   const VOICE = { alphabet: "f", numbers: "f", countries: "f", days: "f", dates: "f", time: "f" };
   const voiceOf = (id) => VOICE[TOPICS.find((tp) => tp.steps.includes(id)).id];
   const TITLE = { n1: "Da 0 a 20", n2: "Da 21 a 100", n3: "I prezzi", n4: "Da 101 a 999", n5: "Migliaia e anni", d1: "I giorni della settimana",

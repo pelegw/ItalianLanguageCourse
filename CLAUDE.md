@@ -49,7 +49,9 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   translation only where the Italian and English are unchanged (LANGUAGE-PACKS.md).
 - `server/` (Node + Postgres), `nginx/`, `public/` (sign-in page), `compose.yml`, `.env.example` — the self-hosted
   stack: Google sign-in, invite code (only its SHA-512 is kept), per-learner progress. `Account` in `js/core.js` is
-  its client side and is inert on the artifact (nginx marks its page with `<meta name="italiano-backend">`).
+  its client side and is inert on a page without `<meta name="italiano-backend">` (nginx adds it); such a page (the
+  files served some other way, as `tests/run.sh` does) has no account, sync, server voice, speaking check or tutor, and
+  keeps progress in the browser, reads Italian with the device's voice and offers self-rating.
   `server/src/speech.js` is the Azure Speech side (voice with an on-disk cache, speaking check, daily limits per
   learner); `Speech.sayRemote`/`listenRemote` in `js/core.js` are its client. `server/src/recorded.js` serves the
   ElevenLabs recordings (made by `tools/record.js`, uploaded to a private S3 bucket, `AUDIO_BUCKET`) in place of Azure
@@ -79,9 +81,8 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   output size from `KINDS`, streams the reply as server-sent events, and keeps amounts only in `tutor_usage` (daily and
   monthly dollar limits). `SERVED` lists the tasks it answers (all seven); `AI.can(task)` in `js/core.js` reads it
   from `GET /api/tutor/config` and is the one rule for whether a task is offered; screens draw tutor parts through
-  `AI.slot(task, on, off)`, which swaps them in place when the answer (or the artifact's `sample`) arrives after first
-  paint. On the artifact `kind` never reaches
-  `sample`. Every tutor call takes `AI.signal()`, aborted on navigation (`AI.leave` in `render`); the server also
+  `AI.slot(task, on, off)`, which swaps them in place when the answer arrives after first paint; without the backend
+  there is no tutor (`AI.can` false, the screens' "not available" state). Every tutor call takes `AI.signal()`, aborted on navigation (`AI.leave` in `render`); the server also
   checks a parsed reply's sense (`fits`) before sending it. Tutor-written text read aloud goes by `POST
   /api/speech/say` (`opts.tutor` on `Speech.say`/`sayBtn`): made in memory, never cached on disk or by browsers. nginx
   logs paths without query strings (`log_format noquery`). To make all course audio ahead of time: `node tools/voice-list.js | docker compose exec -T app node
@@ -96,9 +97,9 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   hidden and idle (`idle()` in `js/app.js`: no round, typed text, audio, recording, tutor call or reply, flashcards, result
   screen, sign-out), after asking for the version and `GET /api/me` again and `Store.settle`; after an automatic attempt that failed
   no automatic one is tried for a minute (Reload still works). Otherwise a short notice fixed at the bottom with Reload
-  and a close (closed for that version in that tab, until a reload that did not bring the version). Inert on the
-  artifact. Screen parts that need the microphone go through `Speech.slot(on, off, back)` (like `AI.slot`), so they
-  appear in place when the speaking check or dictation arrives after the first paint; the exception is a round's own
+  and a close (closed for that version in that tab, until a reload that did not bring the version). Inert without the
+  backend tag. Screen parts that need the microphone go through `Speech.slot(on, off, back)` (like `AI.slot`), so they
+  appear in place when the speaking check arrives after the first paint; the exception is a round's own
   speaking question (`js/exercises.js`), which reads `Speech.canListen()` when each question is drawn.
 - `tools/validate.js`, `tools/make-pack.js`, `LANGUAGE-PACKS.md` — content check and language-pack tooling
   (make-pack keeps the translations of a list that grew at the end; drills may number 20-84; `--level a1` limits it to one level).
@@ -157,8 +158,7 @@ After touching `server/`, `nginx/`, `public/`, `compose.yml` or `Account`/sync/`
 ## Publishing
 The live copy is the self-hosted site (`tools/deploy.sh`, SETUP-CLOUD.md). The public Claude artifact that used to carry the
 course (slug `9c880629-5dbc-4a13-9669-a39b07f5f916`) was deleted on 2026-12-12 at the owner's request, with its saved
-progress; nothing is published there now. The code that runs inside an artifact (device voice, `sample`, the artifact's
-`db`) is still in `js/core.js` and is still what the tests exercise without a backend.
+progress; nothing is published there now.
 
 ## Known gaps
 - Basics (js/basics.js) Italian is made by rule and its accepted answers were chosen by rule; Claude read them and three
@@ -196,7 +196,7 @@ progress; nothing is published there now. The code that runs inside an artifact 
   and dialogue lines) were chosen by rule and read once by Claude; no native speaker has reviewed them. A gap-fill is
   decided by the translation shown under it, and its wrong options were picked by rule, not by a person. Word order
   accepts only the course's order and shows any other order of the same words, unscored.
-- On the artifact, real male and female Italian voices depend on the device. The self-hosted copy uses Azure
+- Without Azure or a recording, real male and female Italian voices depend on the device. The self-hosted copy uses Azure
   Speech when a key is set. The automated tests use stand-ins (`tests/mock-services.js`); both Google sign-in and
   Azure (four voices, scored and free speaking check) were also tried by hand against the real services on 2026-12-08.
 - In a scored speaking check Azure's "heard" text leans towards the expected sentence, and a wrong short word
@@ -244,15 +244,14 @@ progress; nothing is published there now. The code that runs inside an artifact 
   copies of a unit's own sentences were the main reason among the 144 items the whole-level read held back.
   The whole-level read's holds and English fixes (`hold.json`) and the pipeline's other working files live under
   `tests/out/content/`, outside the repo.
-- Tutor prompts (shared by both copies) were reworded after a 50-case model test (`tools/tutor-eval/`: feedback and
+- Tutor prompts (built in the browser) were reworded after a 50-case model test (`tools/tutor-eval/`: feedback and
   chat "corrected" correct Italian, rules stated as "always"); the new wording has not been re-run against a model.
-- Self-hosted copy: the tutor answers every task (models default to `claude-sonnet-5-5`). The automated tests use the stand-in in `tests/mock-services.js`; against the real Claude API it was tried once by hand on 2026-12-10 (one call per task on the local stack: all seven answered, fallback beta and structured outputs accepted, 2 to 10 seconds each, about 4.5 cents in all), not under load and not through Cloudflare; the dollar
+- The tutor answers every task (models default to `claude-sonnet-5-5`). The automated tests use the stand-in in `tests/mock-services.js` (and, for the screens in `tests/run.sh`, the in-page server stand-in `tests/fake-backend.js`); against the real Claude API it was tried once by hand on 2026-12-10 (one call per task on the local stack: all seven answered, fallback beta and structured outputs accepted, 2 to 10 seconds each, about 4.5 cents in all), not under load and not through Cloudflare; the dollar
   amounts are estimates from list prices (a server-side fallback is priced as the requested model; a call cut before the API reports its usage is estimated from its length; deleting a learner also removes their usage from the month's total). The stand-in does not check JSON-schema
   keywords, so a schema the real API would refuse can pass the tests; in the one trial by hand the slowest first event
   (writing feedback, schema and fallback beta together) took about 10 seconds against the 45-second deadline.
 - Not yet tried by hand: on an iPhone, Listen on tutor text starts playback after a network round trip, which iOS
-  Safari may refuse (the page then falls back to the device voice); on the artifact, `sample`'s JSON calls now get a
-  `signal` option, which the tests' stand-in accepts but the real capability has not been tried with. Free speaking tasks get the transcript only after the learner stops, not live. The sign-in page (`public/login.js`) is in
+  Safari may refuse (the page then falls back to the device voice). Free speaking tasks get the transcript only after the learner stops, not live. The sign-in page (`public/login.js`) is in
   English, Russian and Hebrew.
 - The course version changes only when nginx starts: files changed without restarting nginx are not announced, and a
   server-only change (`server/`, `.env`) reloads nobody, and a page reads `tutor/config` and `speech/config` once per load.

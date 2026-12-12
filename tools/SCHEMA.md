@@ -18,7 +18,7 @@ ITALIANO.register({
 same items (units renumbered, lists reordered). Each saved document keeps the number it last saw per level (`ep: { A1: 2 }`
 in the progress and the cards documents; numbers above 1 only). When the loaded level's number is higher, that level's
 unit marks, deal records (with their misses), mock-exam result and flashcards are dropped, in the browser at start and in
-the synced copy (the artifact's database, the self-hosted server); XP, the streak, the days, settings, Le basi and the other
+the synced copy (the self-hosted server); XP, the streak, the days, settings, Le basi and the other
 levels stay. Between two copies of a document the level's part always comes from the copy with the higher number, whichever
 is newer (newest wins for everything else), so a device that still holds the old level cannot bring it back. Never lower it.
 A1 is at 2 (the 20-unit rebuild of 2026-12-11; the 12-unit A1 before it is kept only as a test fixture,
