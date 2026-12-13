@@ -3,7 +3,8 @@
 Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CSS/JS, no build step.
 
 ## Layout
-- `index.html`, `css/app.css` — shell and styles. Italian text uses the `.it` class (serif); explanations use the sans.
+- `index.html`, `css/app.css` — shell and styles. `css/icons/` holds the site icons and the web manifest (`manifest.json`: installable, opens
+  standalone; under `css/` because nginx serves that folder before sign-in; no service worker, so nothing works offline). Italian text uses the `.it` class (serif); explanations use the sans.
 - `js/core.js` — content registry, saved progress (`Store`), speech (`Speech`), tutor access (`AI`), helpers. All platform-specific features go through this file.
 - `js/i18n.js` — language packs; every English UI string goes through `I.t("...")` (the English text is the key).
 - `js/exercises.js` — question builders (`Q`, `Rounds`), the round runner (`I.run`), `Pool` (sentences, gap-fills and
@@ -250,6 +251,8 @@ progress; nothing is published there now.
   amounts are estimates from list prices (a server-side fallback is priced as the requested model; a call cut before the API reports its usage is estimated from its length; deleting a learner also removes their usage from the month's total). The stand-in does not check JSON-schema
   keywords, so a schema the real API would refuse can pass the tests; in the one trial by hand the slowest first event
   (writing feedback, schema and fallback beta together) took about 10 seconds against the 45-second deadline.
+- The installable site (web manifest, 2026-12-13) was not tried on any phone: installing, Google sign-in and audio inside
+  the home-screen app (iPhone above all), and how the maskable icon is cropped, are unchecked.
 - Not yet tried by hand: on an iPhone, Listen on tutor text starts playback after a network round trip, which iOS
   Safari may refuse (the page then falls back to the device voice). Free speaking tasks get the transcript only after the learner stops, not live. The sign-in page (`public/login.js`) is in
   English, Russian and Hebrew.
