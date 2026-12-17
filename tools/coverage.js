@@ -420,8 +420,10 @@ for (const [verb, ref] of Object.entries((tot.irregularParticiples || {}).verbs 
   if (!g) { miss(ref, "no section for the participle of " + verb); continue; }
   if (want && !cells(g).some((c) => c === want || c.split(/\s+/).indexOf(want) >= 0)) miss(ref, "the participle " + want + " (" + verb + ") is not in its table");
 }
-// the parity floor's forms: each in a cell of the table of the section named
-(forms.parity || []).forEach((x) => { const g = sectionOf(x.ref); if (!g) return miss(x.ref, "no section for " + x.forms.join(", ")); x.forms.forEach((f) => { if (!cells(g).some((c) => c === f || c.split(/\s+/).indexOf(f) >= 0)) miss(x.ref, f + " is not in the table (" + x.what + ")"); }); });
+// the parity floor's forms: each in a cell of the table of the section named, or written out in that section's body (a
+// table has at most four columns, validate.js: a fourth verb's six forms go in the body as a line of their own)
+const bodyHas = (g, f) => String(g.body || "").replace(/\*\*|`/g, "").split(/[^\p{L}']+/u).indexOf(f) >= 0;
+(forms.parity || []).forEach((x) => { const g = sectionOf(x.ref); if (!g) return miss(x.ref, "no section for " + x.forms.join(", ")); x.forms.forEach((f) => { if (!cells(g).some((c) => c === f || c.split(/\s+/).indexOf(f) >= 0) && !bodyHas(g, f)) miss(x.ref, f + " is not in the table or the body (" + x.what + ")"); }); });
 // the cast check (tools/content/cast.js on specs/<level>/cast.json): candidates are listed for the fix rounds to judge,
 // so they are counted here, not as missing
 const castFile = path.join(path.dirname(tfile), "cast.json");
