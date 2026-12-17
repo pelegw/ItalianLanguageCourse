@@ -194,7 +194,25 @@ function pointsLedger(file) { try { return fs.existsSync(file) ? JSON.parse(fs.r
 // Required phrases (specs/<level>/required-phrases.json: { units: { id: [{ it, match? }] } }): taught when a phrase of the
 // unit or a useful phrase of its transaction matches (`match`, a regular expression, or the expression's own words in
 // order, punctuation and case ignored, "..." standing for any words)
-function phraseRe(r) { return r.match ? uniRe(r.match, r.flags !== undefined ? r.flags : "iu") : new RegExp("(^| )" + pnormC(r.it).split(/ ?\.\.\.? ?| … /).map((x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean).join("( .*)? ") + "( |$)", "u"); }
+// A required phrase that ends in a simple preposition before "..." (`Sono allergico a ...`): the preposition joined to its
+// article counts as well (alle fragole, dell'acqua), in the expression's own words and in a `match` that ends with it.
+// Nothing else is widened (an adjective's agreement only where a `match` allows it).
+const ARTICLED = { a: "al allo alla all' ai agli alle", di: "del dello della dell' dei degli delle", da: "dal dallo dalla dall' dai dagli dalle",
+  in: "nel nello nella nell' nei negli nelle", su: "sul sullo sulla sull' sui sugli sulle", con: "col coi", per: "" };
+function prepTail(it) {
+  const m = /(?:^|\s)(a|di|da|in|su|con|per)\s*(?:\.\.\.|…)\s*$/i.exec(String(it || "")); if (!m) return null;
+  const p = m[1].toLowerCase(), f = ARTICLED[p].split(" ").filter(Boolean), whole = [p].concat(f.filter((x) => !/'$/.test(x))), el = f.filter((x) => /'$/.test(x)).map((x) => x.slice(0, -1));
+  // the preposition as a regular-expression piece, `end` what must follow a whole word
+  return { prep: p, src: (end) => "(?:(?:" + whole.join("|") + ")" + end + (el.length ? "|(?:" + el.join("|") + ")['’]" : "") + ")" };
+}
+function phraseRe(r) {
+  const tail = prepTail(r.it);
+  if (r.match) { let src = r.match; const m = tail && new RegExp("(^|[\\s(|])" + tail.prep + "(\\\\b)?$", "i").exec(src); if (m) src = src.slice(0, m.index + m[1].length) + tail.src("\\b"); return uniRe(src, r.flags !== undefined ? r.flags : "iu"); }
+  const esc = (x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), ch = pnormC(r.it).split(/ ?\.\.\.? ?| … /).filter((x) => x.trim());
+  if (tail && ch.length) { const last = ch[ch.length - 1].trim().split(" "); if (last[last.length - 1] === tail.prep) { const head = ch.slice(0, -1).map(esc).concat(last.length > 1 ? [esc(last.slice(0, -1).join(" "))] : []);
+    return new RegExp("(^| )" + head.join("( .*)? ") + (head.length ? " " : "") + tail.src("(?= |$)"), "u"); } }
+  return new RegExp("(^| )" + ch.map(esc).join("( .*)? ") + "( |$)", "u");
+}
 function phraseTaught(u, r) { const re = phraseRe(r); return (u.phrases || []).map((p) => p[0]).concat(((u.pratica || {}).phrases || []).map((p) => p[1])).some((t) => re.test(r.match ? t : pnormC(t))); }
 // The quotes of the exercises (validate.js checks a true-or-false proof, not a question's evidence): every question's
 // evidence and every quoted proof must be words of its text, compared with case, punctuation, a table's "|" and spaces
@@ -287,7 +305,7 @@ function recyclePlaces(u) {
 function recycleWhere(u, entry, places) { const test = recycleTest(entry); return (places || recyclePlaces(u)).filter(([, s]) => test(rvTokens(s))).map(([p]) => p); }
 // the words of a specification's must-recycle list the unit does not use
 function recycleGaps(u, md) { const places = recyclePlaces(u); return recycleList(md).filter((w) => !recycleWhere(u, w, places).length); }
-module.exports = { uniRe, uniSrc, alternativesOf, answeredWith, nounsOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems,
+module.exports = { prepTail, uniRe, uniSrc, alternativesOf, answeredWith, nounsOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems,
   recycleList, recycleForms, recycleWhere, recycleGaps };
 if (require.main === module) main();
 

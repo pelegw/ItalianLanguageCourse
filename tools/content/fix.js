@@ -185,8 +185,14 @@ function namedMissing(u, f) {
   ((RP0.units || {})[u.id] || []).filter((r) => isS(r.it) && flat(r.it).trim().length >= 3 && P.includes(flat(r.it))).forEach((r) => out.push({ what: r.it, at: COV.phraseTaught(u, r) ? ["a phrase of the unit"] : [] }));
   return out.length ? out : null;
 }
-// a missing-something finding whose every named word or phrase is in the unit now: answered, whatever its quote
-const settledMissing = (u, f) => { const n = namedMissing(u, f); return !!n && n.every((x) => x.at.length > 0); };
+// a missing-something finding whose every named word or phrase is in the unit now: answered, whatever its quote. Only a
+// finding that says a word or phrase is absent from the unit (`ABSENT`: the must-recycle list, a required word or phrase,
+// "appears nowhere") or whose `where` names no piece of the unit: a finding on a piece that says something of that piece
+// is missing (a2-03.w14: a form's fields, "the two printed lines are missing") is not answered by one of its words turning
+// up elsewhere ("Quota d'iscrizione" named l'iscrizione)
+const ABSENT = /appears? nowhere|nowhere in the unit|\b(is|are) (used )?nowhere\b|used nowhere|must[- ]recycle|recycle list|required (phrase|formula|expression|word)s?\b|\bin no (italian )?(text|piece|phrase)|not in a text|\b(is|are) not used\b|does not use|never uses/i;
+const settledMissing = (u, f) => { const n = namedMissing(u, f); if (!n || !n.every((x) => x.at.length > 0)) return false;
+  return ABSENT.test(String(f.problem || "")) || !parseWhere(f.where).some((p) => getAt(u, p) !== undefined); };
 // where a writer's `resolved` on a missing-something finding says it is now: `found` [{ path, text }], or the paths and the
 // quoted words of its `why` (each path must then hold one of the words, and each word be in one of the paths)
 function foundOf(c) {
@@ -744,8 +750,9 @@ function buildStep(units) {
     const newId = (key) => { const k = ids[key]; if (k && idOwner.get(k) === key && !(beforeById.has(k) && beforeById.get(k).key !== key)) return k; const n = id + ".w" + pad(++top); ids[key] = n; idOwner.set(n, key); return n; };
     const next = items.map((it) => {
       const o = was.get(it.key);
-      // closed by the orchestrator's decision (accepted-<unit>.json), unless it is done already
-      if (ACC.byKey.has(it.key) && !(o && o.status === "done") && it.status !== "closed") { it.status = "closed"; it.closed = ACC.byKey.get(it.key); delete it.decide; }
+      // closed by the orchestrator's decision (accepted-<unit>.json), unless it is done already (a coverage gap listed now is
+      // not done, whatever a round recorded: a2-04.w26, `phrase:Sono allergico a ...`)
+      if (ACC.byKey.has(it.key) && !(o && o.status === "done" && !COVERAGE_KEY.test(it.key)) && it.status !== "closed") { it.status = "closed"; it.closed = ACC.byKey.get(it.key); delete it.decide; }
       const y = Object.assign({ id: o ? o.id : newId(it.key) }, it); if (!y.status) y.status = "open";
       // a `resolved` verdict an earlier build lost (it kept only status and history) is read back from its round's result
       if (o && !o.resolved) { const back = resolvedFromRounds(id, o); if (back) o.resolved = back; }
@@ -769,7 +776,7 @@ function buildStep(units) {
     ((before && before.items) || []).forEach((o) => { if (next.some((y) => y.key === o.key)) return; if (/^(need|point|phrase|present|parityform):/.test(o.key)) { if (o.status === "open") { const y = clone(o); y.status = "done"; y.history = (y.history || []).concat([{ round: "build", result: "coverage no longer lists it" }]); next.push(y); } else next.push(o); return; } if (/^(clash|dep|validator|note):/.test(o.key) || o.status !== "open") next.push(o); });
     // a gap coverage lists today is open, whatever an earlier round recorded (an addition merged in part)
     const listed = new Set(items.map((x) => x.key));
-    next.forEach((y) => { if (listed.has(y.key) && /^(need|point|phrase|present|parityform):/.test(y.key) && y.status !== "open" && y.status !== "accepted") { y.status = "open"; y.history = (y.history || []).concat([{ round: "build", result: "coverage still lists it: " + y.finding[0].problem }]); } });
+    next.forEach((y) => { if (listed.has(y.key) && COVERAGE_KEY.test(y.key) && !["open", "accepted", "closed"].includes(y.status)) { y.status = "open"; y.history = (y.history || []).concat([{ round: "build", result: "coverage still lists it: " + y.finding[0].problem }]); } });
     // a keep on a kept vocabulary example that contradicts the cast sheet is asked again: its example may be replaced now
     next.forEach((y) => { const t = y.targets[0]; if (y.status === "done" && (y.history || []).some((h) => /kept by the writer/.test(h.result)) && t && t.kind === "vocab" && keptEntry(getAt(u, t.path)) && y.finding.some((f) => /cast/.test(f.kind || ""))) { y.status = "open"; y.history = y.history.concat([{ round: "build", result: "asked again: a kept example that contradicts the cast sheet may now be replaced (headword and English stay)" }]); } });
     // an item grouped into another (one answer for the pieces they share) follows it: done with it (then checked like any
@@ -1206,11 +1213,13 @@ function capItem(u, max, safe) {
     targets: pick.map((i) => ({ path: "drills[" + i + "]", kind: "drill", old: ds[i] })) }];
 }
 // after a merge: the worklist follows coverage (a gap still there is open with its count, a gap gone closes its item)
+// (an item closed by a decision stays closed: the next build closes it again or, the decision gone, opens it)
+const COVERAGE_KEY = /^(need|point|phrase|present|parityform):/;
 function syncCoverage(W, u) {
   const now = coverageItems(u), keys = new Set(now.map((x) => x.key));
   now.forEach((x) => { const o = W.items.find((y) => y.key === x.key);
     if (!o) { W.items.push(Object.assign({ id: nextId(W), status: "open", history: [{ round: "merge", result: "coverage lists it after the merge" }] }, x)); return; }
-    o.add = x.add; o.finding = x.finding; if (o.status !== "open" && o.status !== "accepted") { o.status = "open"; o.history = (o.history || []).concat([{ round: "merge", result: "coverage still lists it: " + x.finding[0].problem }]); } });
+    o.add = x.add; o.finding = x.finding; if (!["open", "accepted", "closed"].includes(o.status)) { o.status = "open"; o.history = (o.history || []).concat([{ round: "merge", result: "coverage still lists it: " + x.finding[0].problem }]); } });
   W.items.filter((y) => /^(need|point|phrase|present|parityform|cap):/.test(y.key) && !keys.has(y.key) && y.status === "open").forEach((y) => { y.status = "done"; y.history = (y.history || []).concat([{ round: "merge", result: "coverage no longer lists it" }]); });
 }
 // validate.js's problems as it prints them (also the counts that validateStaged leaves to coverage)
@@ -1677,8 +1686,7 @@ function importStep(id) {
   // a group (one text with its exercises, a task's parts, one change alone; groupsOf) with a refused change is refused whole
   { const bad = dropped.map((d) => { const c = d.change || {}, pp = c.path ? piecePath(c.path) : null, it = live(c.id), kind = c.kind || (pp ? kindOf(pp) : null);
       return Object.assign({ id: it ? it.id : c.id, path: pp, to: c.to, action: c.action, kind, bad: true, ties: c.ties, tiedTo: c.tiedTo || (kind === "task" && c.new ? textsQuotedBy([u0], c.new) : undefined) }, wholeItem(it) ? { whole: true } : {}); });
-    const mixed = groupsOf(ok.filter((g) => g.action !== "keep").concat(bad.filter((b) => b.action !== "keep" && b.action !== "resolved")));
-    const out = new Set(); mixed.filter((gr) => gr.some((g) => g.bad)).forEach((gr) => gr.filter((g) => !g.bad).forEach((g) => { out.add(g); refuse(g, "goes with a refused change on the same text or piece (" + gr.filter((y) => y.bad).map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + "): a group goes in whole or not at all"); }));
+    const out = new Set(); goesWith(ok.filter((g) => g.action !== "keep").concat(bad.filter((b) => b.action !== "keep" && b.action !== "resolved")), (g) => !!g.bad).forEach(([g, b]) => { out.add(g); refuse(g, "goes with a refused change on the same text or piece (" + b.map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + "): a group goes in whole or not at all"); });
     ok = ok.filter((g) => !out.has(g)); }
   // validate.js and the quotes of the exercises: no group may add a problem, checked with the whole group applied
   { const acc = [], keeps = ok.filter((g) => g.action === "keep"), base = S.staged;
@@ -1813,6 +1821,16 @@ function groupsOf(changes) {
   changes.forEach((g, i) => groupKeys(g).forEach((k) => { if (seen.has(k)) par[f(i)] = f(seen.get(k)); else seen.set(k, i); }));
   const out = new Map(); changes.forEach((g, i) => { const r = f(i); out.set(r, (out.get(r) || []).concat([g])); });
   return [...out.values()];
+}
+// The changes that go with a refused one ([change, the refused ones of its group]): the real changes by their groups
+// (groupsOf). A `resolved` is no change: it goes with the texts it was judged on (refused when one of their changes is),
+// but its own refusal leaves the item open and takes nothing with it, and it ties no two groups together (a2-04 r3: one
+// refused claim on the English sort instruction sank a line, a statement and a task both readers and solvers accepted)
+function goesWith(changes, isBad) {
+  const real = changes.filter((g) => g.action !== "keep" && g.action !== "resolved"), out = [];
+  groupsOf(real).forEach((gr) => { const b = gr.filter(isBad); if (b.length) gr.filter((g) => !isBad(g)).forEach((g) => out.push([g, b])); });
+  changes.filter((g) => g.action === "resolved" && !isBad(g)).forEach((g) => { const mine = groupsOf(real.concat([g])).find((gr) => gr.includes(g)), b = mine.filter((y) => y !== g && isBad(y)); if (b.length) out.push([g, b]); });
+  return out;
 }
 // the texts a task quotes (a whole line, or a sentence of 12+ characters, of the text in any of `units`), or names by `about`
 function textsQuotedBy(units, v) {
@@ -1975,11 +1993,15 @@ function gateAdd(id, u0, it, c, lex, said) {
   }
   return { why: "nothing to add" };
 }
-// the options of a new drill or question in an order of their own (as practice merge: a seeded shuffle), the right one
-// never first (validate.js: the right option may not be first too often)
-function placed(q) {
+// the options of a new drill or question in an order of their own (as practice merge: a seeded shuffle). A drill's right
+// option is never first (validate.js: the right option of a unit's drills may not be first too often); a question of a
+// set (`taken`: the right answers' positions of the other questions of its text) goes where the set's right answers are
+// fewest (L.spreadPlaced), first place included, so that a writer's reorder of a set is not undone into second or third
+function placed(q, taken) {
   if (!q || !Array.isArray(q.options) || q.options.length < 2) return q;
-  const key = q.q + "|" + q.options.join("|"), order = L.shuffled(q.options.map((o, i) => i), "fix|" + key), drill = typeof q.a === "string";
+  const key = q.q + "|" + q.options.join("|");
+  if (typeof q.a === "number" && Array.isArray(taken)) { const s = L.spreadPlaced(q.options, q.a, taken, "fix|" + key); return Object.assign({}, q, s); }
+  const order = L.shuffled(q.options.map((o, i) => i), "fix|" + key), drill = typeof q.a === "string";
   let o = order.map((i) => q.options[i]); const right = drill ? q.a : q.options[q.a];
   if (o[0] === right) o.push(o.shift());
   return Object.assign({}, q, { options: o }, drill ? {} : { a: o.indexOf(right) });
@@ -1988,7 +2010,7 @@ function placed(q) {
 // a drill that is never typed carries no base or also (validate.js): a writer's `typed: false` with a base is evened out
 const untyped = (d) => { if (d && typeof d === "object" && d.typed === false) { delete d.base; delete d.also; } return d; };
 function applyAll(u0, changes0) {
-  const u = clone(u0);
+  const u = clone(u0), pend = new Set();
   // what went through the practice gate is what goes in (a true-or-false proof as the text reads it, a drill's fields)
   const changes = changes0.map((g) => (g.gatedItem ? Object.assign({}, g, { new: g.gatedItem }) : g)).map((g) => (g.kind === "drill" && g.new && typeof g.new === "object" ? Object.assign({}, g, { new: untyped(clone(g.new)) }) : g));
   changes.filter((g) => g.action === "replace" || g.action === "restore").forEach((g) => {
@@ -1997,12 +2019,12 @@ function applyAll(u0, changes0) {
       // added in another round was lost this way: a1-07 round 4); a run past the restored lines goes (validate then names it)
       if (g.action === "restore") { const t = getAt(u, g.path), n = (t.lines || []).length; if (Array.isArray(t.order)) { t.order = t.order.filter((r) => Array.isArray(r) && r[1] < n); if (!t.order.length) delete t.order; } } }
     else if (kindOf(g.path) === "table") { const gg = getAt(u, g.path.replace(/\.table$/, "")), v = Array.isArray(g.new) ? { table: g.new } : g.new; gg.table = clone(v.table); ["tcols", "verb", "pairs"].forEach((k) => { if (v[k] !== undefined) { if (v[k] === null) delete gg[k]; else gg[k] = clone(v[k]); } }); }
-    else { const v = (g.kind === "drill" || g.kind === "question") && g.action === "replace" ? placed(clone(g.new)) : clone(g.new); if (g.kind === "drill" && v && typeof v === "object") delete v.why; setAt(u, g.path, v); }
+    else { const v = g.kind === "drill" && g.action === "replace" ? placed(clone(g.new)) : clone(g.new); if (g.kind === "drill" && v && typeof v === "object") delete v.why; if (g.kind === "question" && g.action === "replace" && v && typeof v === "object") pend.add(v); setAt(u, g.path, v); }
   });
   changes.filter((g) => g.action === "sync").forEach((g) => { const gg = getAt(u, g.path.replace(/\.table$/, "")); if (g.new.h) gg.h = g.new.h; if (g.new.table) { gg.table = clone(g.new.table); gg.tcols = clone(g.new.tcols); } });
   changes.filter((g) => g.action === "add").forEach((g) => {
     if (g.kind === "drill") { const d = placed(clone(g.new)); delete d.why; u.drills = (u.drills || []).concat([d]); }
-    else if ((g.kind === "question" || g.kind === "tf" || g.kind === "order") && g.to) { const h = getAt(u, g.to.replace(/\.(questions|tf|order)$/, "")), k = g.to.split(".").pop(); h[k] = (h[k] || []).concat([g.kind === "question" ? placed(clone(g.new)) : clone(g.new)]); }
+    else if ((g.kind === "question" || g.kind === "tf" || g.kind === "order") && g.to) { const h = getAt(u, g.to.replace(/\.(questions|tf|order)$/, "")), k = g.to.split(".").pop(); const v = clone(g.new); if (g.kind === "question" && v && typeof v === "object") pend.add(v); h[k] = (h[k] || []).concat([v]); }
     else if (g.kind === "phrase") u.phrases = (u.phrases || []).concat([clone(g.new)]);
     else if (g.kind === "task" && g.to === "tasks") u.tasks = (u.tasks || []).concat([clone(g.new)]);
     else if (g.kind === "vocab" && g.field) { const fi = (u.fields || []).findIndex((f) => f.en === g.field), at = fi >= 0 ? u.fields[fi].to + 1 : u.vocab.length; u.vocab.splice(at, 0, clone(g.new)); if (fi >= 0) u.fields.forEach((f, k) => { if (k === fi) f.to++; else if (f.from >= at) { f.from++; f.to++; } }); }
@@ -2012,6 +2034,10 @@ function applyAll(u0, changes0) {
   });
   changes.filter((g) => g.action === "join").forEach((g) => { const h = holderPath(g.path), j = toks(g.path).pop(); getAt(u, h).lines[j] = clone(g.new); removeLine(u, h, j + 1, j); });
   changes.filter((g) => g.action === "drop").sort((a, b) => b.path.localeCompare(a.path, undefined, { numeric: true })).forEach((g) => { if (g.kind === "line") removeLine(u, holderPath(g.path), toks(g.path).pop()); else delAt(u, g.path); });
+  // the questions replaced or added, placed last, each against the questions of its text as they stand (those not changed,
+  // and the changed ones placed before it): the right answers of a text spread over the positions
+  if (pend.size) ["dialogue", "reading", "pratica"].map((k) => u[k]).concat(u.listen || [], u.realia || []).forEach((h) => { const qs = h && h.questions; if (!Array.isArray(qs)) return;
+    qs.forEach((q, j) => { if (!pend.has(q)) return; qs[j] = placed(q, qs.filter((x, i) => i !== j && !pend.has(x)).map((x) => x.a)); pend.delete(q); }); });
   return u;
 }
 
@@ -2115,8 +2141,8 @@ function readImportStep(id) {
 const GOES_WITH = /goes with a refused change/;
 // the changes of a round's result that are accepted in a group where another is refused move to `refused` (groupsOf)
 function regroup(changes, result) {
-  const bad = new Set(result.refused.map((x) => x.change.seq)), gs = groupsOf(changes.filter((g) => g.action !== "keep"));
-  gs.filter((gr) => gr.some((g) => bad.has(g.seq))).forEach((gr) => gr.filter((g) => !bad.has(g.seq)).forEach((g) => { const at = result.accepted.findIndex((y) => y.seq === g.seq); if (at >= 0) { result.accepted.splice(at, 1); result.refused.push({ change: g, why: ["goes with a refused change on the same text or piece (" + gr.filter((y) => bad.has(y.seq)).map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + ")"] }); } }));
+  const bad = new Set(result.refused.map((x) => x.change.seq));
+  goesWith(changes.filter((g) => g.action !== "keep"), (g) => bad.has(g.seq)).forEach(([g, b]) => { const at = result.accepted.findIndex((y) => y.seq === g.seq); if (at >= 0) { result.accepted.splice(at, 1); result.refused.push({ change: g, why: ["goes with a refused change on the same text or piece (" + b.map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + ")"] }); } });
 }
 // a sort's "unsure of 4" (recorded before the solvers' reason named the entry: a2-01 r2) said with the entry's text, from the
 // task as the writer sent it (`g`: the refused change)
@@ -2277,8 +2303,10 @@ function revertStep(id, iid) {
     // a column added to a table comes out again (and targets.json follows)
     const tcols = [];
     merged.filter((g) => g.action === "add" && g.kind === "table" && g.column).forEach((g) => { const gi = toks(g.to)[1], gg = u.grammar[gi], last = gg.table.map((r) => r[r.length - 1]); if (!same(last, g.column)) return; gg.table = gg.table.map((r) => r.slice(0, -1)); gg.tcols = Array.isArray(gg.tcols) ? gg.tcols.map((t) => t.slice(0, -1)) : gg.tcols.slice(0, -1); if (Array.isArray(gg.verb) && gg.verb[gg.verb.length - 1] === g.verb) gg.verb = gg.verb.slice(0, -1); tcols.push(gi); back.push(g); });
-    const asStored = (g) => { const v = g.kind === "drill" || g.kind === "question" ? placed(clone(g.new)) : clone(g.new); if (g.kind === "drill") delete v.why; return v; };
-    merged.filter((g) => back.indexOf(g) < 0).forEach((g) => { if (g.action === "replace" && g.path && (same(pieceOf(u, g.path), asStored(g)) || same(pieceOf(u, g.path), g.new) || same(pieceOf(u, g.path), (() => { const v = clone(g.new); delete v.why; return v; })()))) { setAt(u, g.path, kindOf(g.path) === "text" ? Object.assign({}, g.old, (() => { const k = {}; DEPKEYS.forEach((d) => { const c = getAt(u, g.path)[d]; if (c !== undefined) k[d] = c; }); return k; })()) : clone(g.old)); back.push(g); } else left.push(g); });
+    const asStored = (g) => { const v = g.kind === "drill" ? placed(clone(g.new)) : clone(g.new); if (g.kind === "drill") delete v.why; return v; };
+    // a question was placed against its text's other questions: as merged, its options in any order with the same right one
+    const asPlaced = (g, now) => g.kind === "question" && now && g.new && now.q === g.new.q && Array.isArray(now.options) && same(now.options.slice().sort(), (g.new.options || []).slice().sort()) && now.options[now.a] === g.new.options[g.new.a];
+    merged.filter((g) => back.indexOf(g) < 0).forEach((g) => { if (g.action === "replace" && g.path && (same(pieceOf(u, g.path), asStored(g)) || asPlaced(g, pieceOf(u, g.path)) || same(pieceOf(u, g.path), g.new) || same(pieceOf(u, g.path), (() => { const v = clone(g.new); delete v.why; return v; })()))) { setAt(u, g.path, kindOf(g.path) === "text" ? Object.assign({}, g.old, (() => { const k = {}; DEPKEYS.forEach((d) => { const c = getAt(u, g.path)[d]; if (c !== undefined) k[d] = c; }); return k; })()) : clone(g.old)); back.push(g); } else left.push(g); });
     if (left.length) stop(iid + ": " + left.map((g) => g.uid + " (" + g.action + " " + (g.path || g.to) + ")").join(", ") + " cannot be reverted (not a replacement, or changed since): nothing done");
     const added = addedProblems(mod, id, u0, u); if (added.length) stop("the revert would add problems: " + added.join("; "));
     mod.units = mod.units.map((y) => (y.id === id ? u : y));
@@ -2314,8 +2342,8 @@ function rejudgeStep(id) {
         const gone = was.filter((f) => !now.some((n) => sameFact(n, f))), tie = gone.length ? dependentsOf(u, g.path, gone).map((d) => d.path).filter((p) => paths.has(p) && p !== g.path) : [];
         if (tie.length) g.ties = uniq(tie); } });
     const own = new Set(res.refused.filter((x) => x.why.some((w) => !GOES_WITH.test(w))).map((x) => x.change.seq));
-    groupsOf(all.filter((g) => g.action !== "keep")).forEach((gr) => { if (gr.some((g) => own.has(g.seq))) return;
-      gr.forEach((g) => { const i = res.refused.findIndex((x) => x.change.seq === g.seq); if (i < 0) return; res.refused.splice(i, 1); res.accepted.push(Object.assign({}, g, { rejudged: "today's groups (by text): it went with a refused change of its item, on another text" })); moved.push(g); }); }); }
+    const held = new Set(goesWith(all.filter((g) => g.action !== "keep"), (g) => own.has(g.seq)).map(([g]) => g.seq));
+    all.filter((g) => g.action !== "keep" && !own.has(g.seq) && !held.has(g.seq)).forEach((g) => { const i = res.refused.findIndex((x) => x.change.seq === g.seq); if (i < 0) return; res.refused.splice(i, 1); res.accepted.push(Object.assign({}, g, { rejudged: "today's groups (by text): it went with a refused change of its item, on another text, or with a refused `resolved`" })); moved.push(g); }); }
   const lf = S.P("log", "fix-" + id + ".r" + r + ".json");
   settleItems(W, res, stagedU(id), r, id, itemOf, { gate: exists(lf) ? readJ(lf) : [], only: new Set(moved.map((g) => g.id)), note: " on rejudge (today's groups, by text)" });
   E.write(rf, res); saveWork(W);
@@ -2516,4 +2544,4 @@ module.exports.sweepOf = sweepOf;
 // the tests' way to give the pure functions a context (a fake S, I, E) without running a step
 module.exports._state = (S0, I0, E0) => { S = S0; I = I0; E = E0; };
 module.exports.unanswered = unanswered;
-module.exports._internals = { MISSING, namedMissing, settledMissing, foundOf, foundProblems, stillToDo, acceptedCloses, SPEC_CHANGE, ownProse, origParts, ORIG_RUNS, unsureNamed, textsQuotedBy, partOf, wholeItem, settleItems, regroup, readPieces, groupKeys, origEntries, GRAMMAR_TALK, textBounds, addsOf, addRoom, gateExtra, WHOLE_KINDS, stringsOf, altLost, DECISIONS, origTerms, origHit, holdOrig, flat, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { goesWith, MISSING, namedMissing, settledMissing, foundOf, foundProblems, stillToDo, acceptedCloses, SPEC_CHANGE, ownProse, origParts, ORIG_RUNS, unsureNamed, textsQuotedBy, partOf, wholeItem, settleItems, regroup, readPieces, groupKeys, origEntries, GRAMMAR_TALK, textBounds, addsOf, addRoom, gateExtra, WHOLE_KINDS, stringsOf, altLost, DECISIONS, origTerms, origHit, holdOrig, flat, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

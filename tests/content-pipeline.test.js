@@ -507,6 +507,8 @@ staged = L.loadFile(path.join(root, "content/next/a1.js"));
 const u1 = staged.units[0];
 ok(u1.drills.length === 5 && u1.drills.filter((d) => d.typed).length === 1 && u1.pratica.tf.length === 4 && u1.realia[0].tf.length === 5 && u1.dialogue.order.length === 1 && u1.tasks.length === 2 && u1.dialogue.questions.length === 2, "practice merged into the unit: " + JSON.stringify({ d: u1.drills.length, tf: (u1.pratica.tf || []).length, tasks: (u1.tasks || []).length }));
 ok(N.stageProblems(staged).length === 0, "the staged level is valid: " + N.stageProblems(staged).join("; "));
+ok(u1.dialogue.questions[0].a !== u1.dialogue.questions[1].a && u1.reading.questions.slice(-2)[0].a !== u1.reading.questions.slice(-1)[0].a,
+  "practice merge: the right answers of a text's merged questions spread over the positions: " + JSON.stringify([u1.dialogue.questions.map((q) => q.a), u1.reading.questions.map((q) => q.a)]));
 { const m2 = JSON.parse(JSON.stringify(staged)); delete m2.units[0].realia[0].tf; ok(N.stageProblems(m2).length === 0, "an everyday text without true or false yet does not block the staged file: " + N.stageProblems(m2).join("; "));
   ok(N._internals.stageWarnings(m2).some((w) => /realia 0 \(card "Tessera"\) has no true or false or questions yet/.test(w)), "and it is listed as still needed"); }
 must(run("practice", "merge", "a1-01"), "practice merge again (nothing new)");
@@ -1355,6 +1357,61 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   must(runG("fix", "build", "--units", "a1-01"), "group: fix build with E's finding back");
   ok(byKey(4).id === E.id && byKey(5).id === Fi.id && new Set(WG().items.map((y) => y.id)).size === WG().items.length, "group: a finding back on the list gets its id again: " + JSON.stringify([E.id, byKey(4).id]));
 }
+// 3c. five faults of the a2-03 and a2-04 fix rounds (2026-12-17)
+{ const FXM = require(path.join(REPO, "tools/content/fix.js")), FX = FXM._internals, COV = require(path.join(REPO, "tools/coverage.js"));
+  // (1) a refused `resolved` leaves its item open but takes none of the item's changes with it (a2-04 r3, r4)
+  const rv = { seq: 3, id: "a2-04.w05", action: "resolved", resolve: { quotes: ["Le bottiglie vuote"], pieces: [{ path: "tasks[1]" }, { path: "dialogue.lines[2]" }, { path: "pratica.lines[3]" }] } };
+  const ln = { seq: 0, id: "a2-04.w05", action: "replace", kind: "line", path: "pratica.lines[9]", new: ["Tiago", "Sì.", "Yes."] }, tf = { seq: 1, id: "a2-04.w05", action: "replace", kind: "tf", path: "pratica.tf[7]", new: ["x", true, "x", 9] };
+  const tk = { seq: 2, id: "a2-04.w05", action: "replace", kind: "task", path: "tasks[2]", tiedTo: ["pratica"], new: { t: "match" } }, dl = { seq: 4, id: "a2-04.w07", action: "replace", kind: "line", path: "dialogue.lines[5]", new: ["Efisio", "No.", "No."] };
+  const res1 = { accepted: [ln, tf, tk, dl], refused: [{ change: rv, why: ["readers: r1 still the fault: yes (the sort is English-only)"] }] };
+  FX.regroup([ln, tf, tk, rv, dl], res1);
+  ok(same(res1.accepted.map((g) => g.seq).sort(), [0, 1, 2, 4]) && res1.refused.length === 1,
+    "regroup: a refused `resolved` takes none of its item's changes with it (nor a change on another text it was judged with): " + JSON.stringify(res1.refused.map((x) => [x.change.seq, x.why])));
+  const it1 = { id: "a2-04.w05", status: "open", history: [] }, W1 = { items: [it1] };
+  FX.settleItems(W1, res1, {}, 3, "a2-04", new Map([[it1.id, it1]]), { gate: [] });
+  ok(it1.status === "accepted" && it1.accepted.part === true && it1.partial.todo.length === 1 && it1.partial.todo[0].action === "resolved", "the item is accepted in part: its changes go in, the refused `resolved` stays to do (the item stays open after the merge): " + JSON.stringify(it1));
+  const res2 = { accepted: [tf, tk, rv, dl], refused: [{ change: ln, why: ["readers: r2 not natural"] }] };
+  FX.regroup([ln, tf, tk, rv, dl], res2);
+  ok(same(res2.accepted.map((g) => g.seq).sort(), [4]) && same(res2.refused.map((x) => x.change.seq).sort(), [0, 1, 2, 3]),
+    "regroup: a refused line still takes its text's statement and tied task with it, and the `resolved` judged on that text; the other text's change stays: " + JSON.stringify(res2.refused.map((x) => x.change.seq)));
+  // (2) a changed question of a text is placed where the text's right answers are fewest, first place included
+  const q3 = (n) => ({ q: "Domanda " + n + "?", options: ["giusta " + n, "falsa " + n, "altra " + n], a: 0, evidence: "x" });
+  const uQ = { listen: [{ text: "x", questions: [q3(1), q3(2), q3(3)].map((q) => Object.assign({}, q, { options: [q.options[1], q.options[2], q.options[0]], a: 2 })) }], drills: [] };
+  const all3 = FX.applyAll(uQ, [0, 1, 2].map((i) => ({ action: "replace", kind: "question", path: "listen[0].questions[" + i + "]", new: q3(i + 1) })));
+  const one = FX.applyAll(Object.assign({}, uQ, { listen: [{ text: "x", questions: [Object.assign({}, uQ.listen[0].questions[0], { options: ["falsa 1", "giusta 1", "altra 1"], a: 1 }), uQ.listen[0].questions[1], uQ.listen[0].questions[2]] }] }),
+    [{ action: "replace", kind: "question", path: "listen[0].questions[2]", new: q3(3) }]);
+  ok(same(all3.listen[0].questions.map((q) => q.a).sort(), [0, 1, 2]) && all3.listen[0].questions.every((q, i) => q.options[q.a] === "giusta " + (i + 1)) && one.listen[0].questions[2].a === 0 &&
+    same(FX.applyAll(uQ, [0, 1, 2].map((i) => ({ action: "replace", kind: "question", path: "listen[0].questions[" + i + "]", new: q3(i + 1) }))), all3),
+    "applyAll: the right answers of a text's changed questions spread over the positions (first included), the same every time: " + JSON.stringify([all3.listen[0].questions.map((q) => q.a), one.listen[0].questions.map((q) => q.a)]));
+  ok(L.spreadPlaced(["a", "b", "c"], 0, [1, 2], "s").a === 0 && L.spreadPlaced(["a", "b", "c"], 0, [1, 2], "s").options[0] === "a" && L.spreadPlaced(["b", "a", "c"], 1, [0, 0, 2], "s").a === 1 &&
+    FX.placed({ q: "Io ___ qui.", a: "sono", options: ["sono", "sei", "è"] }).options[0] !== "sono", "L.spreadPlaced (practice merge and fix): the free position; a drill's right option is still never first");
+  // (3) a required phrase ending in a preposition: the preposition joined to its article counts (coverage.js and the fix gate)
+  const rp = { it: "Sono allergico a ...", match: "\\bsono allergic[oa] a\\b" }, has = (r, t) => COV.phraseTaught({ phrases: [[t, "x"]] }, r);
+  ok(has(rp, "Sono allergico alle fragole.") && has(rp, "Sono allergica all'uovo.") && has(rp, "Sono allergico a tutto.") && !has(rp, "Sono allergico allora.") &&
+    has({ it: "Non ho voglia di ..." }, "Non ho voglia della pizza.") && has({ it: "Non ho voglia di ..." }, "Non ho voglia dell'acqua.") && !has({ it: "Non ho voglia di ..." }, "Non ho voglia delta.") &&
+    !has({ it: "Sono allergico a ..." }, "Sono allergica alle fragole.") && has({ it: "Sono in fila da ..." }, "Sono in fila dalle otto.") && COV.phraseRe({ it: "Sono allergico a ...", match: rp.match }).test("sono allergico alle fragole"),
+    "required phrase `... a ...`: al, alla, alle, all' count (a `match` and the expression's own words); agreement only where the `match` allows it");
+  // (4) the build's "missing thing is in the unit now" rule: only a finding that says a word is absent from the unit
+  const SPEC4 = "# a2-03\n\n## Progression\n\n- Must recycle, each at least once in the new texts or phrases: `l'iscrizione`, `il nuoto`.\n";
+  FXM._state({ md: () => SPEC4, lv: "a2", P: (...a) => path.join(tmp, "st4", ...a) }, { requiredPhrases: () => ({ units: {} }) }, { readJson: (p) => J(p), rel: (p) => p });
+  const u4 = { id: "a2-03", phrases: [["La quota d'iscrizione è di dieci euro.", "x"], ["Mi piace il nuoto.", "x"]], realia: [{ kind: "form", title: "Banca del tempo", fields: [{ label: "Nome", a: ["Ingrid"] }, { label: "Pagamento della quota", a: ["in contanti"] }] }] };
+  const fForm = { kind: "spec", where: "realia[0].fields", quote: "Pagamento della quota", problem: "Six of the ten fields are personal data; the two printed lines (Quota d'iscrizione: 10 euro all'anno) are missing." };
+  const fWord = { kind: "spec", where: "realia[0].fields", quote: "Pagamento della quota", problem: "The must-recycle word l'iscrizione appears nowhere in the unit." };
+  const it4 = { id: "a2-03.w14", kind: "replace", status: "open", finding: [fForm], targets: [{ path: "realia[0].fields", kind: "form", old: u4.realia[0].fields }], history: [] };
+  ok(!FX.settledMissing(u4, fForm) && FX.settledMissing(u4, fWord) && FX.settledMissing(u4, Object.assign({}, fForm, { where: "the whole unit" })) && FX.remainsOf(u4, it4, { list: [] }).some((r) => /still in the unit/.test(r)),
+    "a finding on a piece that says something of it is missing is not answered by one of its words elsewhere (a2-03.w14); a must-recycle finding, or one on no piece, is");
+  FXM._state(undefined, undefined, undefined);
+  // (5) an added item closed by its id in accepted-<unit>.json stays closed (a2-04.w26, `phrase:Sono allergico a ...`)
+  const rg = path.join(tmp, "root-acc"), fl = path.join(tmp, "flow-acc"); fs.cpSync(root, rg, { recursive: true }); fs.cpSync(flow, fl, { recursive: true });
+  put(path.join(rg, "tools/content/specs/a1/required-phrases.json"), { units: { "a1-01": [{ it: "il cane è in giardino" }, { it: "Sono allergico a ..." }] } });
+  const runA = (...args) => { const r = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...args, "--root", rg, "--flow", fl, "--level", "a1", "--file", "content/next/a1.js"], { encoding: "utf8" }); return { code: r.status, out: (r.stdout || "") + (r.stderr || "") }; };
+  const WA = () => J(path.join(fl, "fix/a1-01.work.json")), ph = () => WA().items.find((y) => y.key === "phrase:Sono allergico a ...") || {};
+  must(runA("fix", "build", "--units", "a1-01"), "accepted: fix build");
+  const pid = ph().id, Wd = WA(); Wd.items.find((y) => y.id === pid).status = "done"; put(path.join(fl, "fix/a1-01.work.json"), Wd);
+  put(path.join(fl, "levelread/accepted-a1-01.json"), [{ what: "the phrase is there", why: "ACC-WHY the check missed it", finding: pid }]);
+  must(runA("fix", "build", "--units", "a1-01"), "accepted: fix build with the item closed"); const s1 = ph().status;
+  must(runA("fix", "build", "--units", "a1-01"), "accepted: fix build again"); must(runA("fix", "build", "--units", "a1-01"), "accepted: fix build a third time");
+  ok(pid && ph().kind === "add" && s1 === "closed" && ph().status === "closed" && /ACC-WHY/.test(ph().closed) && ph().id === pid, "an added item (a coverage gap) closed by its id stays closed over repeated builds, even one a round had made done: " + JSON.stringify([pid, s1, ph().status, (ph().history || []).slice(-2)])); }
 // 7. the solver packets: known-faulty items, an answer worked out first, the proof sentence decides a true or false
 { const sp = path.join(flow, "packets/solve/s1"), any = fs.existsSync(sp) ? fs.readdirSync(sp).filter((f) => /\.md$/.test(f)) : [];
   ok(any.length && any.every((f) => { const t = fs.readFileSync(path.join(sp, f), "utf8"); return /known to be faulty/.test(t) && /work out your own answer first/.test(t) && /that sentence, not the statement's wording/.test(t); }), "every solver packet says some items are known to be faulty, to answer before reading the options, and that the proof sentence decides"); }

@@ -440,7 +440,14 @@ Rules of 2026-12-17 (the a2-01 pilot's backlog):
   names is in the unit by coverage.js's rules (`recycleWhere`: the specification's "Must recycle" line, a word in any
   regular form in a text or phrase; `phraseTaught`), the finding is answered: `fix build` makes its item `done` with no
   reader (its quote no longer keeps it open, nor reopens it in the sweep), and the writer's packet shows per word where
-  it is or that it is still missing.
+  it is or that it is still missing. Only a finding that says a word or phrase is absent from the unit (`ABSENT`: the
+  must-recycle list, a required word or phrase, "appears nowhere", "is not used") or whose `where` names no piece is
+  answered so; a finding on a piece that says something of that piece is missing (a2-03.w14: a form's fields, "the two
+  printed lines are missing") is not, when one of its words turns up elsewhere (2026-12-17).
+- **Required phrases ending in a preposition** (`Sono allergico a ...`, `Non ho voglia di ...`): the preposition joined
+  to its article counts too (al, allo, alla, all', ai, agli, alle; del ...; dal ...; nel ...; sul ...; col, coi), in the
+  expression's own words and in a `match` that ends with the preposition (`prepTail`/`phraseRe` in coverage.js, which
+  the fix gate and the build use too); nothing else is widened (an adjective's agreement only where the `match` allows).
 - **"Still to do"** shows, per piece of an item accepted in part, the latest refusal (a later round may refuse a newer
   version for another reason) and the earlier ones one line each, so that an old fault is not repeated.
 - **From A2 on, `decide` is only for a finding that says the specification should change** (`SPEC_CHANGE`); a note whose
@@ -489,7 +496,9 @@ transformation may have, and (practice) the items of earlier rounds dropped at t
   group while the lead is open (regrouped at each build); if the lead is closed, the others come back open under their own
   ids (grouped again under the lowest of them where they still share a piece). An item grouped into one that a build makes done follows it in the same build (checked like any done
   item), so it is never regrouped as an item of its own. An item closed through `accepted-<unit>.json` by its id stays
-  closed at every later build (its id never moves to another finding).
+  closed at every later build (its id never moves to another finding), whatever its kind: a coverage gap (`phrase:`,
+  `point:`, `need:` ...) closed so is not reopened because coverage still lists it, at build or after a merge, even when
+  a round had made it done (a2-04.w26).
 - **prepare** writes one packet per unit and round with every open item that needs a writer: the finding, the piece as
   it stands with its context (a line within its text, a drill with its section's table), the exercises on a text that
   will be solved again, what to add (drills on a named point, a phrase with an expression, a table column or rows,
@@ -513,7 +522,11 @@ transformation may have, and (practice) the items of earlier rounds dropped at t
   `about` or by quoting its lines, `tiedTo`), whichever items they come from, so an exercise never goes in without the
   text version it was solved against; the parts of one task or of the role-play, and the body and table of one grammar
   section, are one group; a change that takes away a fact (a day, a time, a price, a place) and the change that brings a
-  piece stating it into step are one group (`ties`); a `resolved` goes with the texts of the pieces holding its quote.
+  piece stating it into step are one group (`ties`); a `resolved` goes with the texts of the pieces holding its quote:
+  it is refused when a change of those texts is, but a refused `resolved` takes nothing with it and ties no two groups
+  together (`goesWith`; a2-04 r3: one refused claim sank a line, a statement and a task both readers and solvers
+  accepted): the item's changes are accepted and merged if they pass on their own, and the item stays open (accepted in
+  part) with its unanswered findings. `fix rejudge` applies the same rule.
   Every other change (a drill, a phrase, a useful phrase, a vocabulary or grammar example, a task tied to no text) is a
   group of its own. An item whose findings ask for one answer (`WHOLE_ITEM`: "in one answer", "together", "agree(s)",
   "everywhere in the unit", "in step", "the same example", "goes with this item": the owner's rulings of A1 that tie
@@ -540,8 +553,11 @@ transformation may have, and (practice) the items of earlier rounds dropped at t
   auxiliary) is in `also` (wording in the practice and fix packets; no gate). A dialogue or transaction
   line may be dropped or joined with the next line of its speaker (`join`); the proofs and order runs after it are
   renumbered and the exercises on the text solved again. An exercise the solvers cannot settle against a changed text in
-  two rounds becomes an item of its own. Drills and questions added or replaced get their options shuffled, the right
-  one never first; options that differ only by a capital letter make a choice drill (`typed: false`).
+  two rounds becomes an item of its own. Drills added or replaced get their options shuffled, the right one never first;
+  a question added or replaced is placed against the other questions of its text (`L.spreadPlaced`, seeded): its right
+  option goes to a position the text's right answers use least, first place included (validate.js's "first too often"
+  counts drills only), so a set's right answers spread and a writer's reorder of a set holds; practice merge places a
+  text's new questions the same way. Options that differ only by a capital letter make a choice drill (`typed: false`).
 - **Coverage.** After each merge the worklist follows coverage.js: every gap it lists (grammar points, required phrases,
   forms, drills of a section, questions, true or false, order runs) is an open addition with what it still lacks; a gap
   gone closes its item. `fix build` does the same and keeps the items the rounds made and the ids it gave.

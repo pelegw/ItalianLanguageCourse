@@ -596,6 +596,16 @@ function uniqueIds(items, where) {
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 const hash = (str) => { let x = 2166136261; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
 function shuffled(a, seedText) { const r = rng(hash(seedText)); a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// The options of a question of a set (the questions of one text) placed so that the right answers of the set spread over
+// the positions: the right one goes to a position the fewest of the others (`taken`: their right answers' indexes) use,
+// chosen by the seed among equals, the wrong ones in a seeded order around it. First place is allowed (validate.js counts
+// the right option first only for drills). Returns { options, a }.
+function spreadPlaced(options, a, taken, seedText) {
+  const n = options.length, count = Array.from({ length: n }, (x, i) => (taken || []).filter((t) => t === i).length), min = Math.min(...count);
+  const pos = shuffled(count.map((c, i) => (c === min ? i : -1)).filter((i) => i >= 0), "pos|" + seedText)[0];
+  const out = shuffled(options.filter((o, i) => i !== a), seedText); out.splice(pos, 0, options[a]);
+  return { options: out, a: pos };
+}
 // each solver its own letters, so a verdict file given to the wrong solver (or copied) is refused
 const LETTERS = { s1: ["A", "B", "C", "D"], s2: ["X", "Y", "Z", "W"] };
 const keyIndex = (it) => (it.kind === "drills" ? it.options.indexOf(it.a) : it.a);
@@ -795,5 +805,5 @@ function withSpecTables(sections, md) {
 }
 
 module.exports = { specSection, specGrammarParts, withSpecTables, LEVELS, Stop, stop, loadSource, loadFile, loadCourse, norm, fill, sentencesOf, ODD, closeOf, elements, listSpan, unitSpan, appendText, replaceText, tagText, sameAs, clone,
-  unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
+  unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, spreadPlaced, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
   langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, NEAR_STOP, nearWords, nstem, lcsLen, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS, tokens };

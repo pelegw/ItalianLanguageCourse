@@ -147,12 +147,27 @@ function part(md, name) {
 const grammarParts = (md) => part(md, "Grammar").split(/^### /m).slice(1).map((x) => "### " + x.trim());
 // kept material named in a specification: { grammar: [{ s, from, g }], dialogue, reading, writing, speaking, roleplay, culture }
 function keptRefs(md) {
-  const out = { grammar: [] }, ref = (t) => { const m = /\bkept\b[^.]*?\bold (a[12]-\d\d)\b/.exec(t); return m ? m[1] : null; };
-  grammarParts(md).forEach((t, s) => { const m = /\bfrom (?:old )?(a[12]-\d\d) g(\d)/.exec(t); if (m) out.grammar.push({ s, from: m[1], g: Number(m[2]) }); });
+  const out = { grammar: [] }, ref = (t) => { const m = /\bkept\b[^.]*?\bold (a[12]-\d\d)\b/.exec(t) || /\bkept\b[^.]*?\btoday's [^.]*?\b(a[12]-\d\d)\b/.exec(t); return m ? m[1] : null; };
+  grammarParts(md).forEach((t, s) => { const m = /\bfrom (?:old )?(a[12]-\d\d) g(\d)/.exec(t) || /\bbase today's (a[12]-\d\d) g(\d)/.exec(t); if (m) out.grammar.push({ s, from: m[1], g: Number(m[2]) }); });
   out.dialogue = ref(part(md, "Dialogue")); out.reading = ref(part(md, "Reading"));
   const w = part(md, "Writing"), sp = part(md, "Speaking");
   out.writing = ref((w.match(/^- Task 1.*$/m) || [""])[0]);
   out.speaking = ref((sp.match(/^- Speaking:.*$/m) || [""])[0]); out.roleplay = ref((sp.match(/^- Role-play:.*$/m) || [""])[0]); out.culture = ref((sp.match(/^- Culture note:.*$/m) || [""])[0]);
+  return out;
+}
+// kept headwords whose example the specification itself says to write anew ("`la maestra` (...: write a new one)", or a
+// whole group, "Kept (4, ...; every example ... is rewritten ...): `a`, `b`"): the word stays, today's example does not
+function rewriteNamed(md) {
+  const out = new Set(), v = part(md, "Lexical fields") || part(md, "Vocabulary"), NEW = /\bwrite a new\b|\brewritten\b/;
+  const paren = (t, at) => { let d = 0; for (let i = at; i < t.length; i++) { if (t[i] === "(") d++; else if (t[i] === ")" && --d === 0) return t.slice(at + 1, i); } return ""; };
+  for (const line of v.split("\n")) {
+    for (const m of line.matchAll(/`([^`]+)` \(/g)) if (NEW.test(paren(line, m.index + m[0].length - 1))) out.add(m[1]);
+    for (const m of line.matchAll(/\bKept \(/g)) {
+      const at = m.index + m[0].length - 1, head = paren(line, at); if (!NEW.test(head)) continue;
+      const rest = line.slice(at + head.length + 2), end = rest.search(/\bRequired \(|\bKept \(|\bMoved \(/);
+      for (const w of (end < 0 ? rest : rest.slice(0, end)).matchAll(/`([^`]+)`/g)) out.add(w[1]);
+    }
+  }
   return out;
 }
 // the transaction's roles: `Bibliotecario` (m) and `Emma` (f); the learner speaks Emma's lines
@@ -1187,7 +1202,8 @@ function corePrepare(S, id) {
   const K = keptOf(S, id), lex = lexFor(S, Lg, id, { kept: K.known }), roles = rolesOf(md), mono = monologuesOf(S, id);
   const words = unitWords(Lg, id), earlier = S.ids.slice(0, S.ids.indexOf(id)), KC = countsOf(S, id);
   const me = S.P("packets", "core", id + ".r" + R + ".md"), out = S.P("raw", "core", id + ".r" + R + ".json");
-  const keptLine = (w) => { if (!w.entry) return ""; const un = unknownIn(lex, w.entry[2]); return un.length ? " - today's example breaks the progression here (" + un.join(", ") + "): write a new example" : " - keep today's entry word for word: " + JSON.stringify(w.entry); };
+  const RW = rewriteNamed(md);
+  const keptLine = (w) => { if (!w.entry) return ""; if (RW.has(w.it)) return " - write a new example, as the specification says (today's is not kept)"; const un = unknownIn(lex, w.entry[2]); return un.length ? " - today's example breaks the progression here (" + un.join(", ") + "): write a new example" : " - keep today's entry word for word: " + JSON.stringify(w.entry); };
   let mdx = "# Core writer packet: unit " + id + " (" + S.Lv + "), round " + R + "\n\n## Your job\n\n" +
     "You write the core of one unit of a rebuilt Italian course (" + S.Lv + ", adult learners, aimed at the CILS/CELI exams): " + (need ? "only the parts listed under \"What to write in this round\"" : "the vocabulary entries, the three grammar sections, the phrases, two candidates each of the dialogue, the transaction and the reading, the everyday texts, the monologues, the writing and speaking tasks, the role-play and the culture note") + ". " +
     "Two readers (other models) will judge every Italian line and every translation; nothing is ever corrected by them. A text whose Italian is faulted in one line is dropped whole and the other candidate is used, so make both candidates good and clearly different. A text or sentence whose Italian both readers accept and whose English one faults is kept, and its English alone is asked again in the next round.\n\n" +
@@ -1401,10 +1417,11 @@ function coreImport(S, id) {
     if (extraCheck) { const w = extraCheck(); if (w) return drop(key, w), false; }
     mine.set(k, key); return true;
   };
+  const RWG = rewriteNamed(md);
   (Array.isArray(vocab) ? vocab : []).forEach((v) => {
     const key = "vocab:" + v[0], w = words.find((y) => y.it === v[0]);
     if (!Array.isArray(v) || v.length !== 4 || !v.every(isS)) return drop(key, "an entry is [Italian, English, example, translation]");
-    if (w.entry && !unknownIn(lex, w.entry[2]).length && !same(v, w.entry)) return drop(key, "a kept entry is copied word for word: " + JSON.stringify(w.entry));
+    if (w.entry && !RWG.has(v[0]) && !unknownIn(lex, w.entry[2]).length && !same(v, w.entry)) return drop(key, "a kept entry is copied word for word: " + JSON.stringify(w.entry));
     if (w.entry && same(v, w.entry)) { pieces[key] = v; return; }
     if (listItem(key, v[2], v[3])) pieces[key] = v;
   });
@@ -2351,7 +2368,6 @@ function practiceMerge(S, id) {
   if (!acc.length) { NOTE(id + ": nothing accepted and not merged yet"); return; }
   const mod = stagedModule(S), u = mod.units.find((y) => y.id === id), log = [], took = [], KC = countsOf(S, id), keepSec = KC.perSection + 4;
   const take = (x, ok, why) => { if (ok) took.push(x.id); else log.push({ id: x.id, why }); return ok; };
-  const shuffle = (q, seed, key) => { const order = L.shuffled(q.options.map((o, i) => i), "merge|" + seed); return { options: order.map((i) => q.options[i]), a: key === undefined ? order.indexOf(q.a) : q.a }; };
   // drills: up to 16 a section, 84 in all (targets.json)
   acc.filter((x) => x.kind === "drill").forEach((x) => {
     const d = x.item, n = u.drills.filter((y) => y.g === d.g).length;
@@ -2378,7 +2394,8 @@ function practiceMerge(S, id) {
   acc.filter((x) => x.kind === "question").forEach((x) => {
     const h = holder(x.text); h.questions = h.questions || [];
     if (!take(x, h.questions.length < qMax(x.text), "spare: " + x.text + " has its questions")) return;
-    const s = shuffle(x.item, x.id), q = { q: x.item.q, options: s.options, a: s.a }; if (x.item.en) q.en = x.item.en;
+    // the right answers of a text's questions spread over the positions (L.spreadPlaced: where the text's others are fewest)
+    const s = L.spreadPlaced(x.item.options, x.item.a, h.questions.map((y) => y.a), "merge|" + x.id), q = { q: x.item.q, options: s.options, a: s.a }; if (x.item.en) q.en = x.item.en;
     h.questions.push(q);
   });
   acc.filter((x) => x.kind === "order").forEach((x) => {
