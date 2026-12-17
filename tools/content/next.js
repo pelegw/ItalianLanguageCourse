@@ -59,6 +59,13 @@ const ASK = { exam: { writing: 4, forms: 3, speaking: 4, questions: 12 }, examKe
 const CLOCK_RULE = "Clock times: on an everyday text, in digits the 24-hour way Italians write them (`8:10`, `15:00`, `16:30`), never `3:00` or `4:30` for the afternoon; in a spoken line, in words (`alle tre`, `alle quattro e mezza`), never a 24-hour time before a1-13.";
 const ORIGINALITY_RULE = "Write from the unit specification and this course's own people and places, and from nothing else. Do not try to recall or imitate any published course, and do not reproduce or closely paraphrase any published course's dialogues, texts, characters, exercise sentences, titles or page design. Everyday formulas of the language (\"Il conto, per favore\") belong to nobody and may be used.";
 
+// what each `how` of a transformation asks (validate.js HOW, the instruction js/exercises.js shows the learner): a rewrite
+// of another kind has no `how` and is refused at the gate
+const HOW_SAYS = { formal: "tu to Lei (\"Say it formally, with Lei\")", informal: "Lei to tu (\"Say it informally, with tu\")", plural: "singular to plural (\"Put it in the plural\")", singular: "plural to singular (\"Put it in the singular\")",
+  negative: "make it negative (\"Make it negative\"; già to non ... ancora)", past: "into the passato prossimo (\"Put it in the passato prossimo\"; from the present, or from devo + infinitive)", imperfect: "into the imperfetto (\"Put it in the imperfetto\")",
+  pronoun: "replace a noun with a pronoun (\"Rewrite it with a pronoun\")", question: "make it a question (\"Make it a question\")" };
+const HOW_RULE = "Transformations (`transform`): `how` is one of " + V.HOW.map((h) => "`" + h + "` (" + (HOW_SAYS[h] || h) + ")").join(", ") + "; the learner sees the instruction in brackets. No other value is accepted, and a rewrite none of them names (such as moving a pronoun from one place to another around a modal) is no transformation task: drill it instead.";
+
 /* ------------------------------------------------------------ helpers */
 let E; // the environment from run.js: { argv, pos, opt, ROOT, REPO, readJson, write, fence, rel, listFiles }
 const read = (p) => fs.readFileSync(p, "utf8");
@@ -1209,8 +1216,7 @@ function corePrepare(S, id) {
   mdx += "## The unit's headwords (from the ledger)\n\n" + Lg.units[id].fields.map((f) => "### " + f.name + "\n\n" + f.words.map((w) => "- `" + w.it + "` (" + w.en + ")" + (w.src === "kept" || w.src === "a2" ? keptLine(w) : "")).join("\n")).join("\n\n") + "\n\n" +
     "Every headword gets exactly one vocabulary entry [Italian, English, example, translation of the example]: the headword as written, a short English gloss (no two the same), an example sentence that uses the headword, and its faithful English.\n\n";
   // the published levels below (A1 before a staged A2): known whole, their headwords and grammar listed
-  const lower = L.LEVELS.slice(0, L.LEVELS.indexOf(S.lv)).filter((l) => S.old[l]);
-  const lowerWords = lower.map((l) => "All of " + l.toUpperCase() + " (published; every word and form in it is known, not only these headwords): " + uniq(S.old[l].units.flatMap((u) => u.vocab.map((v) => v[0]))).join(", ")).join("\n\n");
+  const lower = lowerLevels(S), lowerWords = lowerWordsMd(S);
   mdx += "## Words known before this unit\n\n" + [lowerWords, earlier.map((u) => u + ": " + unitWords(Lg, u).map((w) => w.it).join(", ")).join("\n\n") || (lower.length ? "" : "(none: this is the first unit)")].filter(Boolean).join("\n\n") + "\n\n" +
     "Also always allowed: articles, prepositions (with and without the article), subject and object pronouns, e, o, ma, che, non, se; the forms in the tables and in backticks in this unit's specification; numbers, days, months and times from the unit that links them in Le basi (see the rules)" + (BASI_DECKS[S.lv] && S.ids.indexOf(BASI_DECKS[S.lv].alphabet) >= 0 && S.ids.indexOf(BASI_DECKS[S.lv].alphabet) <= S.ids.indexOf(id) ? "; the names of the letters and `chiocciola`, `punto`, `trattino` (Le basi, the alphabet)" : "") + (BASI_DECKS[S.lv] && S.ids.indexOf(BASI_DECKS[S.lv].countries) >= 0 && S.ids.indexOf(BASI_DECKS[S.lv].countries) <= S.ids.indexOf(id) ? "; the countries, nationalities and capitals of Le basi" : "") +
       fixedPhrases(S).filter((f) => S.ids.indexOf(f.from) <= S.ids.indexOf(id)).map((f) => "; " + f.phrases.map((p) => "`" + p + "`").join(", ") + " as fixed phrases (from " + f.from + ")").join("") + "; the names of the cast sheet.\n\n" +
@@ -1777,6 +1783,22 @@ function keptDrillsOk(S, id, R) {
   const kept = res.passed.map((p) => kd[Number(p.id.split(".d")[1]) - 1]);
   return { kept, left: kd.length - kept.length };
 }
+// the published levels below the staged one (A1 before a staged A2): every word and form in them is known
+const lowerLevels = (S) => L.LEVELS.slice(0, L.LEVELS.indexOf(S.lv)).filter((l) => S.old[l]);
+const lowerWordsMd = (S) => lowerLevels(S).map((l) => "All of " + l.toUpperCase() + " (published; every word and form in it is known, not only these headwords): " + uniq(S.old[l].units.flatMap((u) => u.vocab.map((v) => v[0]))).join(", ")).join("\n\n");
+// the known words of a practice or fix packet: the levels below (as the core packet gives them), then this level's
+// headwords unit by unit up to this one
+function knownWordsMd(S, Lg, id) {
+  const low = lowerWordsMd(S), mine = S.ids.slice(0, S.ids.indexOf(id) + 1).map((x) => x + ": " + unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n");
+  return "## Known words\n\n" + (low ? low + "\n\n" + S.Lv + ", every word of the earlier units and of this one (headwords up to this unit):\n\n" : "Headwords up to this unit:\n\n") + mine + "\n\n";
+}
+// the items of earlier rounds that were dropped, with why: at the practice gate (log/practice-<unit>.rN.json) and at the
+// solve (log/solve-<unit>.rN.json); the item is the writer's own text, so it may be shown
+function earlierDrops(S, id, R) {
+  const rows = [];
+  for (let r = 1; r < R; r++) [["practice", "the gate"], ["solve", "the solvers"]].forEach(([k, by]) => { const f = S.P("log", k + "-" + id + ".r" + r + ".json"); if (!exists(f)) return; const l = readJ(f); (Array.isArray(l) ? l : []).filter((d) => d && d.kind !== "note").forEach((d) => rows.push("- round " + r + ", dropped by " + by + " (" + d.kind + "): `" + JSON.stringify(d.item) + "`: " + [].concat(d.why || []).join("; "))); });
+  return rows.length ? "## Dropped in earlier rounds (and why: do not write them again as they were)\n\n" + rows.slice(-60).join("\n") + "\n\n" : "";
+}
 // the part of a unit a practice text key names (dialogue, pratica, reading, realia N, listen N)
 const holderOf = (u, k) => (k === "dialogue" ? u.dialogue : k === "pratica" ? u.pratica : k === "reading" ? u.reading : k.startsWith("realia") ? (u.realia || [])[Number(k.split(" ")[1])] : (u.listen || [])[Number(k.split(" ")[1])]);
 // why earlier versions of a form's fields were dropped (the practice gate and the solvers), quoted when it is asked again
@@ -1817,8 +1839,8 @@ function practicePrepare(S, id) {
     "- True or false (`tf`): statements in Italian, [statement, true or false, English, proof]: the proof is the line index on a dialogue or transaction; on an everyday text one of its lines quoted whole as shown under \"Texts with their line numbers\" (a sign, a row such as `Caffè: 1,10` on a card or ticket or `Caffè | 1,10` on a table, a route), or three or more words quoted exactly; on any other text three or more words quoted exactly. A table's heading row (its column names) is not a row: a statement whose only proof is the heading is refused at the gate, so prove it by a row. 30-70% true; a false statement is plausible and plainly false by the text.\n" +
     "- Questions: " + (it ? "in Italian, with `en` (their English) and Italian options" : "in English, with English options, no `en`") + "; 3 options, `a` the right one (vary it), `evidence` words copied exactly from one line or sentence of the text (20+ characters, or a whole line or a whole sentence of a line, of any length), a `why` for each wrong option. Each turns on its own fact.\n" +
     "- `order`: runs [from, to] of 4-6 lines (on a reading: sentences) that have only one possible order.\n" +
-    "- Tasks: `match` (4-6 pairs, kinds qa, halves, colloc, opposites, signs; no right side may fit another left side), `sort` (6-10 items, 2-3 bins, at least 2 per bin, each item in exactly one bin), `passage` (a short text with 4-6 `___` gaps, each `{a, options}` or typed `{a, base, also}`, and its English `en`), `transform` (how: formal, informal, plural, singular, negative, question; from, a, also, en): only the keys shown in the example. A task or drill about the transaction itself (who says it, what is asked at the counter) carries `\"about\": \"pratica\"`: only then may it use the transaction's formula words. No other answer: leave `also` out.\n" +
-    "- Transformations: choose sentences whose rewrite has one natural answer (a rewrite where a subject pronoun, a word order or a synonym could change is a poor item), and list in `also` every variant a careful solver could foresee (with or without the subject pronoun: `Quanti anni ha?` and `Lei quanti anni ha?`).\n" +
+    "- Tasks: `match` (4-6 pairs, kinds qa, halves, colloc, opposites, signs; no right side may fit another left side), `sort` (6-10 items, 2-3 bins, at least 2 per bin, each item in exactly one bin), `passage` (a short text with 4-6 `___` gaps, each `{a, options}` or typed `{a, base, also}`, and its English `en`), `transform` (how, from, a, also, en; `how` as below): only the keys shown in the example. A task or drill about the transaction itself (who says it, what is asked at the counter) carries `\"about\": \"pratica\"`: only then may it use the transaction's formula words. No other answer: leave `also` out.\n" +
+    "- " + HOW_RULE + "\n- Transformations: choose sentences whose rewrite has one natural answer (a rewrite where a subject pronoun, a word order or a synonym could change is a poor item), and list in `also` every variant a careful solver could foresee (with or without the subject pronoun: `Quanti anni ha?` and `Lei quanti anni ha?`).\n" +
     "- Forms: for each everyday text of type form that has no fields yet, its `fields` [printed label, answer, also?] filled from its source (3-12 fields; every answer is in the source).\n- " + CLOCK_RULE + "\n- Straight apostrophes and quotes only.\n\n" +
     "## Counts to write\n\n" + (R > 1 ? "Write exactly what is listed here: a part marked 0 or \"none\" is left out of your answer; a part marked REQUIRED must be in it. What earlier rounds accepted is listed below.\n\n" : "") +
     u.grammar.map((g, gi) => "- Drills for section " + gi + " (" + g.h + (g.beyond ? ", beyond" : "") + "): " + perSec[gi]).join("\n") + "\n" +
@@ -1828,8 +1850,9 @@ function practicePrepare(S, id) {
   md += "## The unit\n\n" + E.fence(js(Object.assign({}, u, { drills: undefined })), "js") + "\n\n## Texts with their line numbers\n\n" + Object.entries(X).map(([k, t]) => "### " + k + ": " + t.title + "\n\n" + E.fence(textShow(t), "text")).join("\n\n") + "\n\n";
   const KD = keptDrillsOk(S, id, R), kd = KD.kept;
   if (kd.length) md += "## Kept drills (today's course, for these sections; you may carry any of them over word for word, counted in the section; add a `why` for each wrong option)\n\n" + kd.map((d) => "- " + JSON.stringify(d)).join("\n") + "\n\n" + (KD.left ? "(" + KD.left + " more of today's drills for these sections are not shown: the gate would drop them.)\n\n" : "");
-  md += "## Known words (headwords up to this unit)\n\n" + S.ids.slice(0, S.ids.indexOf(id) + 1).map((x) => unitWords(Lg, x).map((w) => w.it).join(", ")).join("\n") + "\n\n";
+  md += knownWordsMd(S, Lg, id);
   if (acc.length) md += "## Accepted in earlier rounds (do not repeat)\n\n" + acc.map((x) => "- " + JSON.stringify(x.item)).join("\n") + "\n\n";
+  md += earlierDrops(S, id, R);
   // the spare names' identities (cast.json, authoritative): the practice gate refuses a sentence that gives one of them
   // another nationality, origin, home or job
   { const cf = path.join(S.specs, "cast.json"), ids = exists(cf) ? (readJ(cf).identities || null) : null;
@@ -2556,4 +2579,4 @@ module.exports = function next(env) {
 module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast", "unitread"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { digitsRule, phoneDigits, stageBounds, dialogueCast, chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { HOW_RULE, HOW_SAYS, knownWordsMd, earlierDrops, lowerWordsMd, digitsRule, phoneDigits, stageBounds, dialogueCast, chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

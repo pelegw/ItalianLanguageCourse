@@ -418,6 +418,20 @@ file there (a `check-*` finding is an item of its own, as fixcheck7 on). The own
 are kept per level, so a level being rebuilt starts with none. A staged A2's word check knows the published A1 whole
 (`lexFor`), Le basi from a2-01, and its own endings from the units in `TAUGHT_NEXT.a2`.
 
+What the fix rounds learned on a2-01 (2026-12-17): a finding's `where` may name a piece inside a text (`listen[0].text`,
+`realia[1].rows[7]`: the whole text, with the exercises on it) and the parts of the role-play and the tasks
+(`roleplay.scenario`/`role`/`starter`, `writing.prompt`/`model`, `speaking.prompt`/`points`/`model`); such a piece stays
+a target even when the finding quotes only another piece. A finding whose fix needs new pieces carries `add` (the
+unit-read packet asks for it: `["drills"]`, `["tasks"]`, `["reading.tf"]`, `["listen[0].questions"]`), or says "Add two
+... drills"; its item carries `adds` (and `addSections`, from the `grammar[N]` or drills its `where` names), and the
+writer may add to those lists up to the unit's maximum (targets.json), through the same gate and solvers. A replaced
+text keeps the core gate's lengths (`textBounds`: countsOf, a reading also within validate.js's range for the level);
+an exercise sent with a refused text is judged against that new text, and its refusal says which wording it was
+judged against. A useful phrase of the transaction is not grouped with the transaction's text. The leak filter takes
+runs of an entry's `scene` only, never a run of grammar talk and stop words ("tu and Lei"). The practice and fix packets
+list every known word (all of the published lower level, as the core packet, then the level's units), every `how` a
+transformation may have, and (practice) the items of earlier rounds dropped at the gate or by the solvers with why.
+
 - **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key) gathers: the
   whole-level read (`<flow>/levelread/part*.json`: every `must` and `should`, a `note` only when it touches cheap pieces
   such as drills, phrases, lines or statements; a reader's own text kept as `suggestion`; `where` parsed into piece paths,

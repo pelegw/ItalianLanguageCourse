@@ -40,6 +40,8 @@ const KNOWN_A1_1 = new Set(["a1-01|Come ti chiami?", "a1-01|Sto molto bene, graz
   "a1-10|Il latte è nel frigorifero.", "a1-10|Il giardino è dietro la casa.", "a1-10|I vestiti sono nell'armadio.", "a1-11|Mi dispiace, non posso.", "a1-11|Che tempo fa oggi?"]);
 // The written formats (tools/SCHEMA.md): a unit's `tasks` (F3 match, F5 sort, F7 passage, F10 transform), `tf` (F4) and
 // `order` (F6) on its dialogue and reading. p(message) reports a problem. Exported for tests/formats.test.js.
+// a reading's length in words by level (the content pipeline's fix gate keeps a rebuilt reading within it)
+const READING_WORDS = { A1: [50, 100], A2: [90, 155], B1: [155, 240], B2: [220, 320] };
 const MATCH = ["qa", "halves", "colloc", "opposites", "signs"], HOW = ["formal", "informal", "plural", "singular", "negative", "past", "imperfect", "pronoun", "question"];
 // a text's sentences as `order` on a reading counts them: the same rule as Pool.textSentences in js/exercises.js
 const textSentences = (text) => String(text).split(/\n{2,}/).flatMap((x) => x.trim().split(/(?<=[.!?])\s+(?=\p{Lu})/u)).filter(Boolean);
@@ -300,7 +302,7 @@ function checkExam(ex, p) {
   if (!Array.isArray(ex.speaking) || !ex.speaking.length || !ex.speaking.every((s) => s && isS(s.prompt) && isS(s.model) && Array.isArray(s.points) && s.points.length >= 2 && s.points.every(isS))) p("exam speaking must be 1+ of { prompt, points (2+), model }");
   if (ex.questions !== undefined && (!Array.isArray(ex.questions) || ex.questions.length < 3 || !ex.questions.every((q) => Array.isArray(q) && q.length === 3 && q.every(isS)))) p("exam questions must be 3+ of [Italian question, English, model answer]");
 }
-if (require.main !== module) { module.exports = { checkFormats, checkPractice, checkExam, textSentences, realiaText, REALIA, MAP }; return; }
+if (require.main !== module) { module.exports = { checkFormats, checkPractice, checkExam, textSentences, realiaText, REALIA, MAP, HOW, READING_WORDS }; return; }
 for (const f of process.argv.slice(2).filter((a, i, all) => a !== "--full" && a !== "--targets" && all[i - 1] !== "--targets")) {
   let mod = null;
   global.ITALIANO = { register: (m) => { if (mod) err("register called twice"); mod = m; } };
@@ -446,7 +448,7 @@ for (const f of process.argv.slice(2).filter((a, i, all) => a !== "--full" && a 
       const said = new Set((u.vocab || []).map((v) => norm(v[2])).concat((d.lines || []).map((l) => norm(l[1]))));
       u.phrases.forEach((ph) => { if (said.has(norm(ph[0])) && !known(u.id + "|" + ph[0])) p("phrase is already a vocab example or dialogue line: " + ph[0]); });
       if ((d.questions || []).length > 6) p("dialogue questions (want 3-6) " + d.questions.length);
-      const rd = u.reading || {}, range = { A1: [50, 100], A2: [90, 155], B1: [155, 240], B2: [220, 320] }[mod.level];
+      const rd = u.reading || {}, range = READING_WORDS[mod.level];
       if (!isS(rd.title) || !isS(rd.text)) p("reading title/text");
       else { const n = wc(rd.text); if (n < range[0] || n > range[1]) p("reading length " + n + " words, want " + range); }
       if (lo && !isS(rd.en)) p("reading.en missing"); if (!lo && rd.en) p("reading.en should be omitted");

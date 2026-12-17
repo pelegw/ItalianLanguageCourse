@@ -577,6 +577,10 @@ must(run("practice", "prepare", "a1-02", "--round", "2"), "practice prepare a1-0
 { const p2 = fs.readFileSync(F("packets/practice/a1-02.r2.md"), "utf8"), c2 = p2.split("## Counts to write")[1].split("\n## ")[0];
   ok(/- forms: REQUIRED in this round: the fields of the form titled "Modulo" \(everyday text `realia 0`/.test(c2) && /"forms": \{"realia 0": \[\["Cognome"/.test(c2) && !/forms: realia 0/.test(p2) && /a part marked REQUIRED must be in it/.test(c2) && /Drills for section 0 \(Abitare\): 0\n/.test(c2) && /one natural answer/.test(p2),
     "round 2 names the form's fields as REQUIRED, with their shape, and asks for nothing already merged: " + c2); }
+{ const p2 = fs.readFileSync(F("packets/practice/a1-02.r2.md"), "utf8"), dr = (p2.split("## Dropped in earlier rounds")[1] || "").split("\n## ")[0];
+  ok(/round 1, dropped by the gate \(question\): `\{"q":"Where is the dog\?"[^\n]*must be in Italian/.test(dr) && /round 1, dropped by the solvers \(task\): [^\n]*È in giardino\?[^\n]*also accepts/.test(dr) && !/dropped by [^\n]*\(note\)/.test(dr),
+    "round 2's practice packet lists the items of round 1 dropped at the gate and by the solvers, each with its why: " + dr.slice(0, 600));
+  ok(/## Known words\n\nHeadwords up to this unit:\n\na1-01: /.test(p2) && /`past` \(into the passato prossimo/.test(p2) && /No other value is accepted/.test(p2), "the practice packet: the known words unit by unit, and every `how` of a transformation"); }
 put(F("raw/practice/a1-02.r2.json"), { unit: "a1-02", forms: { "realia 0": [["Nome", "Tom"], ["Cognome", "Harris"], ["Città", "Bologna", ["Bologna."]], ["Zona", "in centro"]] } });
 must(run("practice", "import", "a1-02", "--round", "2"), "practice import a1-02, round 2");
 ok(J(F("practice/a1-02.r2.json")).some((x) => x.kind === "form") && J(F("log/practice-a1-02.r2.json")).some((d) => d.kind === "note" && /also of "Città"/.test(d.why.join())), "an also equal to the key is left out, the form kept");
@@ -664,6 +668,7 @@ must(run("fix", "import", "a1-01"), "fix import a1-01");
   ok(gt.changes.find((g) => g.path === "dialogue.lines[5]").deps.map((d) => d.path).join() === "dialogue.questions[0],dialogue.questions[1],dialogue.order[0]", "a changed line carries the exercises on its text"); }
 { const p = fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8");
   ok(/As a proof quotes it/.test(p) && /NO bracketed hint/.test(p) && /`dialogue\.questions\[1\]` \(question, shape/.test(p) && /A drill counts for the point only when the completed sentence matches the pattern `\\btu sei\\b`/.test(p), "the packet shows the proof lines of an everyday text, the phrase rule, each exercise on a changed text in full and the point's rule"); }
+ok(/`past` \(into the passato prossimo/.test(fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8")) && /never `listen\[0\]\.text`\); the role-play's parts are `roleplay\.scenario`/.test(fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8")), "the fix packet lists the `how` of a transformation and the paths of texts and task parts");
 must(run("fix", "read-prepare", "a1-01"), "fix read-prepare a1-01");
 readers("fix-a1-01.r1");
 // the question about the garden no longer holds against the new line: a solver finds no right option
@@ -1125,7 +1130,79 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
     ok(held.map((x) => x.finding.problem.split(" ")[0]).join() === "MARK-ORIG,MARK-ACCENT,MARK-SCENE,MARK-KIND,MARK-NAME" && held[0].orig === "S1" && held[1].orig === null, "held: the orig finding, an unaccented title, three words of a scene, the kind, a capitalised name: " + JSON.stringify(held.map((x) => [x.finding.problem, x.why])));
     ok(rp.status === 0 && pk.length && pk.every((t) => !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)|"S1"|\bS1\b(?!\w)|umbrella|Fantasia/.test(t.split(path.dirname(flow2)).join("<tmp>"))) && !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)/.test(work) && pk.some((t) => /MARK-ROSA/.test(t)),
       "no held finding reaches the worklist or a packet; rosa (an ordinary word) goes on: " + (rp.stdout + rp.stderr).slice(-400)); }
+  // a2-01 fix round 1 (2026-12-17): a finding names the role-play's parts and a text inside it (`reading.text`) while
+  // quoting only the opening line; a finding asks for drills that are not there (`add`, or a fix that says "Add two ...
+  // drills"); an exercise sent with a refused text is judged against the new text, and says so
+  { const g2 = a1u[0].grammar[2].body.slice(0, 40), RX = (...a) => spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...a, ...BASE2], { encoding: "utf8" });
+    put(path.join(rdir, "unit-a2-01.r3.json"), { units: { "a2-01": [
+      { where: "roleplay.scenario, roleplay.starter, reading.text", quote: a1u[0].roleplay.starter, kind: "other", severity: "should", problem: "MARK-RP the role-play and the reading repeat the dialogue's people", fix: "change the scenario, the opening line and the reading" },
+      { where: "grammar[1]", quote: "", kind: "spec", severity: "must", problem: "MARK-ADD the section's point has too few drills", fix: "Add two drills on it", add: ["drills"] },
+      { where: "grammar[2].body, drills", quote: g2, kind: "spec", severity: "must", problem: "MARK-ADD2 the section's rule is drilled nowhere", fix: "Add two section-3 drills with it, for example ..." },
+      { where: "tasks[0]", quote: a1u[0].tasks[0].pairs[0][0] + " / " + a1u[0].tasks[0].pairs[1][0], kind: "exercise", severity: "should", problem: "MARK-ALSO a second answer", fix: "Add \"Mi chiamo Luca.\" to the task's other answers" }] }, level: [] });
+    const rb3 = RX("fix", "build", "--units", "a2-01"), W3 = fs.existsSync(path.join(flow2, "fix/a2-01.work.json")) ? J(path.join(flow2, "fix/a2-01.work.json")) : { items: [] }, by = (m) => W3.items.find((y) => (y.finding || []).some((f) => (f.problem || "").startsWith(m))) || {};
+    ok(rb3.status === 0 && JSON.stringify((by("MARK-RP").targets || []).map((t) => t.path).sort()) === JSON.stringify(["reading", "roleplay.scenario", "roleplay.starter"]),
+      "a finding's pieces that hold no quoted text of their kind stay its targets (the role-play's scenario, the reading named by reading.text): " + JSON.stringify(by("MARK-RP").targets) + rb3.stderr);
+    ok(by("MARK-ADD").status === "open" && by("MARK-ADD").kind === "replace" && JSON.stringify(by("MARK-ADD").adds) === '["drills"]' && JSON.stringify(by("MARK-ADD").addSections) === "[1]" &&
+      JSON.stringify(by("MARK-ADD2").adds) === '["drills"]' && JSON.stringify(by("MARK-ADD2").addSections) === "[2]" && !by("MARK-ALSO").adds,
+      "the worklist carries what a finding may add (the reader's `add`, or a fix that adds drills) and to which section; an addition to an also list adds no piece: " + JSON.stringify(W3.items.map((y) => [y.id, y.kind, y.status, y.adds, y.addSections])));
+    const rp3 = RX("fix", "prepare", "a2-01"), pk3 = fs.existsSync(path.join(flow2, "packets/fix/a2-01.r1.md")) ? fs.readFileSync(path.join(flow2, "packets/fix/a2-01.r1.md"), "utf8") : "";
+    ok(rp3.status === 0 && /This item may also ADD new pieces[^\n]*`drills` \(room for \d+ more/.test(pk3) && /Added drills take `"g": 1`/.test(pk3) && /All of A1 \(published; every word and form in it is known/.test(pk3.split("## Known words")[1] || ""),
+      "the fix packet says what an item may add, the room left and the section; its known words start with all of A1: " + rp3.stdout + rp3.stderr);
+    const old = Object.assign({}, a1u[0].reading); delete old.tf; delete old.questions;
+    put(path.join(flow2, "raw/fix/a2-01.r1.json"), { unit: "a2-01", changes: [
+      { id: by("MARK-RP").id, action: "replace", path: "roleplay.scenario", new: "You meet a new colleague at work. Greet them, say your name and ask theirs." },
+      { id: by("MARK-RP").id, action: "replace", path: "reading", new: Object.assign({}, old, { text: "Ciao, io sono Sara." }) },
+      { id: by("MARK-RP").id, action: "replace", path: "reading.tf[0]", new: ["Sara è a Roma.", false, "Sara is in Rome.", "parole che non ci sono"] },
+      { id: by("MARK-ADD").id, action: "add", to: "drills", new: { g: 1, q: "Lui ___ Paolo, e tu?", a: "si chiama", options: ["mi chiamo", "si chiama", "ti chiami"], en: "His name is Paolo, and yours?", why: { "mi chiamo": "io", "ti chiami": "tu" } } },
+      { id: by("MARK-ADD").id, action: "add", to: "drills", new: { g: 0, q: "Io ___ di Roma.", a: "sono", options: ["sono", "sei", "è"], en: "I am from Rome.", why: { sei: "tu", "è": "lui" } } },
+      { id: by("MARK-ADD").id, action: "add", to: "tasks", new: { t: "match", kind: "qa", pairs: [["a", "b"]] } }] });
+    const ri3 = RX("fix", "import", "a2-01"), lg3 = fs.existsSync(path.join(flow2, "log/fix-a2-01.r1.json")) ? J(path.join(flow2, "log/fix-a2-01.r1.json")) : [], why3 = (f) => (lg3.find((d) => f(d.change || {})) || { why: [] }).why.join(" | ");
+    const gt3 = fs.existsSync(path.join(flow2, "fix/a2-01.r1.gated.json")) ? J(path.join(flow2, "fix/a2-01.r1.gated.json")).changes : [];
+    ok(ri3.status === 0 && !/not one of this item's pieces/.test(why3((c) => c.path === "roleplay.scenario")) && /90-110/.test(why3((c) => c.path === "reading")),
+      "the scenario is one of the item's pieces (it goes or stays with its item); the reading's range is the specification's within validate.js's A2 range: " + JSON.stringify(lg3).slice(0, 900));
+    ok(/the proof is not three or more words of the text/.test(why3((c) => c.path === "reading.tf[0]")) && /judged against the NEW text `reading` of this answer, which was itself refused/.test(why3((c) => c.path === "reading.tf[0]")),
+      "a statement sent with a refused text is judged against that new text, and its refusal says which text: " + why3((c) => c.path === "reading.tf[0]"));
+    ok(!/asks for no addition|may add to/.test(why3((c) => c.to === "drills" && c.new.g === 1)) && (gt3.some((g) => g.action === "add" && g.kind === "drill") || lg3.some((d) => d.change.to === "drills" && d.change.new.g === 1)) &&
+      /g must be 1 \(the section the finding names\)/.test(why3((c) => c.to === "drills" && c.new.g === 0)) && /this item may add to drills; the change names "tasks"/.test(why3((c) => c.to === "tasks")),
+      "an item whose finding asks for drills adds them to the section it names (through the practice gate); another section or list is refused: " + JSON.stringify(lg3.map((d) => [d.change.to || d.change.path, d.why])).slice(0, 900));
+  }
 }
+
+/* ---------------------------------------------------------------- fix gate, A2 (2026-12-17) */
+{ const FX = require(path.join(REPO, "tools/content/fix.js"))._internals, V = require(path.join(REPO, "tools/validate.js")), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // 1. the text lengths of the fix gate come from the core gate's source, for every unit of the real A2 specifications, and
+  // agree with what each specification says; A1's reading keeps 60-100 (its specification's 60-110 within validate.js's)
+  const envOf = (lv) => { const B = ["--level", lv, "--file", "content/next/" + lv + ".js", "--flow", path.join(tmp, "flow-real-" + lv)]; return { argv: B, pos: [], opt: (k, d) => { const i = B.indexOf(k); return i >= 0 ? B[i + 1] : d; }, ROOT: REPO, REPO, readJson: J, write: put, fence: (t) => t, rel: (p) => p, listFiles: () => [] }; };
+  const SA = N._internals.setup(envOf("a2")), bad = [];
+  SA.ids.forEach((id) => { const K = N._internals.countsOf(SA, id), B = FX.textBounds(K, "A2"), md = SA.md(id);
+    const rd = /(\d+)-(\d+) words/.exec((/\n## Reading\n([\s\S]*?)(?=\n## |$)/.exec(md) || [])[1] || ""), mo = /Monologue 1 \(`listen`\)[^\n]*?(\d+)-(\d+) words/.exec(md);
+    if (!same(B.reading, K.readingWords) || !same(B.listen, K.listenWords) || !same(B.dialogue, K.dlines) || !same(B.pratica, K.plines) || !same(B.useful, K.useful)) bad.push(id + ": fix " + JSON.stringify(B) + " vs core " + JSON.stringify([K.readingWords, K.listenWords, K.dlines, K.plines, K.useful]));
+    if (!rd || !same(B.reading, [Number(rd[1]), Number(rd[2])])) bad.push(id + ": reading " + JSON.stringify(B.reading) + " vs the specification " + (rd ? rd[1] + "-" + rd[2] : "none"));
+    if (!mo || !same(B.listen, [Number(mo[1]), Number(mo[2])])) bad.push(id + ": monologue " + JSON.stringify(B.listen) + " vs the specification " + (mo ? mo[1] + "-" + mo[2] : "none")); });
+  ok(SA.ids.length === 16 && !bad.length, "the fix gate's text lengths are the core gate's and the specification's in all sixteen A2 units: " + bad.join("; "));
+  const S1 = N._internals.setup(envOf("a1"));
+  ok(same(FX.textBounds(N._internals.countsOf(S1, "a1-01"), "A1").reading, [60, 100]) && same(V.READING_WORDS.A2, [90, 155]), "A1's fix gate keeps the reading at 60-100");
+  // 3. paths a reader names: inside a text, the role-play's and the tasks' parts
+  ok(same(FX.parseWhere("roleplay.scenario, roleplay.starter, listen[0].text"), ["roleplay.scenario", "roleplay.starter", "listen[0]"]) && same(FX.parseWhere("realia[1].rows[7], reading.text, speaking.points, writing.prompt, roleplay.role"), ["realia[1]", "reading", "speaking.points", "writing.prompt", "roleplay.role"]) &&
+    FX.kindOf("roleplay.role") === "scenario" && FX.kindOf("speaking.points") === "points" && FX.kindOf("listen[0]") === "text" && ["text", "scenario", "starter", "points", "prompt"].every((k) => FX.WHOLE_KINDS.has(k)) && !FX.WHOLE_KINDS.has("drill"),
+    "where: a path inside a text names the text; the role-play's and the tasks' parts are pieces: " + JSON.stringify(FX.parseWhere("realia[1].rows[7], reading.text, speaking.points, writing.prompt, roleplay.role")));
+  // 2. what a finding may add
+  const u = { grammar: [{}, {}, {}], drills: [{ g: 0 }, { g: 2 }], tasks: [{}], reading: { tf: [] }, listen: [{ questions: [] }] };
+  ok(same(FX.addsOf(u, { where: "grammar[2].body, drills", fix: "Add two section-3 drills with it" }), ["drills"]) && same(FX.addsOf(u, { where: "drills[0], drills[1]", fix: "Add or swap in, for example: ..." }), ["drills"]) &&
+    same(FX.addsOf(u, { where: "tasks[0]", fix: "Add \"x\" to the two tasks' 'also' lists" }), []) && same(FX.addsOf(u, { where: "reading", fix: "Add three true-or-false statements on it" }), ["reading.tf"]) &&
+    same(FX.addsOf(u, { where: "x", add: ["listen 0.questions", "drills", "realia[4].tf"] }), ["listen[0].questions", "drills"]) && same(FX.addsOf(u, { where: "drills[1]", fix: "Use another participle" }), []),
+    "a finding may add what its reader names (`add`) or what its fix adds; an addition to a piece's also list adds no piece");
+  ok(FX.addRoom(u, "drills", { drillsMax: 72 }) === 70 && FX.addRoom(u, "tasks", { tasks: { max: 14 } }) === 13 && FX.addRoom(u, "reading.tf", { tfText: 8 }) === 8 && FX.addRoom(u, "listen[0].questions", { lq: 3 }) === 3, "the room under the unit's maximum");
+  // 5. the leak filter: runs of an entry's scene only, and never a run of grammar talk
+  const o = { situations: [{ id: "S1", scene: "At the lost umbrella office a clerk switches between tu and Lei with a tourist", grammar: "the passato prossimo with essere", note: "ancora non with the passato prossimo" }], titles: [], names: [], places: [] };
+  const terms = FX.origTerms(o), hit = (t) => FX.origHit({ problem: t }, terms);
+  ok(FX.origEntries(o)[0].text === o.situations[0].scene && !hit("Nothing goes from the present to the passato prossimo; three tasks switch between tu and Lei.") && !hit("the passato prossimo with essere") && !hit("ancora non with the passato prossimo") &&
+    hit("the scene at the lost umbrella office is theirs") && hit("a clerk switches between registers"),
+    "the leak filter takes runs from the scene only, and a run of grammar talk and stop words (\"tu and Lei\", \"the passato prossimo\") holds nothing back");
+  // 8. the transformations' `how`: the packets' list is validate.js's, and the gate refuses another with that list
+  const why8 = []; V.checkFormats({ tasks: [{ t: "transform", how: "tense", from: "Mi alzo alle sei.", a: "Mi sono alzata alle sei.", en: "I got up at six." }] }, (m) => why8.push(m));
+  ok(V.HOW.every((h) => N._internals.HOW_RULE.includes("`" + h + "` (")) && V.HOW.every((h) => N._internals.HOW_SAYS[h]) && /how must be one of formal, informal, plural, singular, negative, past, imperfect, pronoun, question/.test(why8.join()),
+    "every `how` validate.js accepts is in the packets' rule, and another is refused with the list: " + why8.join()); }
 
 /* ---------------------------------------------------------------- isolation */
 refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");
