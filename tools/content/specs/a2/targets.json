@@ -1,11 +1,11 @@
 {
- "note": "Measurable targets for the rebuilt A2 (plan sections 1.2-1.4, 3, 3.1-3.3, 5.1), for tools/coverage.js and tools/content/next.js; same keys as A1's targets.json where the tools read them. A1's defaults do not apply: `perUnit` and each unit's `counts` are written out. The unit specifications (a2-01.md ...) give each section's heading, table, tcols and verb; until they exist `sections` carries working headings and the plan's grammar lines (1.2), and `pratica.realia` only the category of each everyday text. Required headwords and kept words are those of required-words.json; required phrases are in required-phrases.json.",
+ "note": "Measurable targets for the rebuilt A2 (plan sections 1.2-1.4, 3, 3.1-3.3, 5.1), for tools/coverage.js and tools/content/next.js; same keys as A1's targets.json where the tools read them. A1's defaults do not apply: `perUnit` and each unit's `counts` are written out. The unit specifications (a2-01.md ... a2-16.md) give each section's heading, table, tcols and verb; `sections` carries their headings with the plan's grammar lines (1.2), and `pratica` their transaction titles, everyday-text types and monologues. Required headwords and kept words are those of required-words.json; required phrases are in required-phrases.json.",
  "level": "A2",
  "units": 16,
  "totals": {
   "headwords": {
    "min": 600,
-   "plan": 665,
+   "plan": 684,
    "newMin": 480,
    "note": "new headwords (not A1 headwords) plus today's A2 entries kept; every A1 headword and Le basi word is known from a2-01 and is no A2 headword"
   },
@@ -1714,7 +1714,7 @@
   },
   {
    "area": "grammar line 41",
-   "item": "è meglio, bisogna, ci vuole + infinitive",
+   "item": "è meglio, bisogna + infinitive; ci vuole / ci vogliono + noun",
    "unit": "a2-13",
    "section": 1
   },
@@ -1797,7 +1797,7 @@
    "title": "Scatoloni e chiavi",
    "part": 1,
    "qlang": "it",
-   "headwords": 36,
+   "headwords": 39,
    "fields": [
     {
      "name": "moving and the new flat",
@@ -1846,7 +1846,7 @@
     },
     {
      "name": "residence and home services",
-     "headwords": 10,
+     "headwords": 13,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -1859,9 +1859,12 @@
       "il gas",
       "il codice fiscale",
       "l'anagrafe",
-      "il cambio di residenza"
+      "il cambio di residenza",
+      "la richiesta",
+      "l'operatore",
+      "l'oggetto"
      ],
-     "toChoose": 10
+     "toChoose": 13
     }
    ],
    "sections": [
@@ -1939,14 +1942,16 @@
    "title": "Il vicino del piano terra",
    "part": 1,
    "qlang": "it",
-   "headwords": 39,
+   "headwords": 45,
    "fields": [
     {
      "name": "the building and its people",
-     "headwords": 15,
+     "headwords": 18,
      "kept": [
       "il vicino di casa",
-      "il cortile"
+      "il cortile",
+      "mandare",
+      "la sorpresa"
      ],
      "fromA2": [],
      "required": [
@@ -1962,9 +1967,10 @@
       "la bacheca",
       "la chat",
       "il vicinato",
-      "rispondere"
+      "rispondere",
+      "l'uomo"
      ],
-     "toChoose": 13
+     "toChoose": 14
     },
     {
      "name": "character",
@@ -1993,8 +1999,10 @@
     },
     {
      "name": "keys and the hardware shop",
-     "headwords": 8,
-     "kept": [],
+     "headwords": 11,
+     "kept": [
+      "prestare"
+     ],
      "fromA2": [],
      "required": [
       "la ferramenta",
@@ -2004,9 +2012,11 @@
       "la targhetta",
       "il portachiavi",
       "il cacciavite",
-      "il martello"
+      "il martello",
+      "riparare",
+      "ritirare"
      ],
-     "toChoose": 8
+     "toChoose": 10
     }
    ],
    "sections": [
@@ -2080,11 +2090,11 @@
    "title": "La banca del tempo",
    "part": 1,
    "qlang": "it",
-   "headwords": 39,
+   "headwords": 37,
    "fields": [
     {
      "name": "skills and abilities",
-     "headwords": 14,
+     "headwords": 13,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -2096,18 +2106,17 @@
       "sciare",
       "guidare",
       "cucire",
-      "riparare",
       "scherzare",
       "parlare in pubblico",
       "riuscire a",
       "offrire",
       "scambiare"
      ],
-     "toChoose": 14
+     "toChoose": 13
     },
     {
      "name": "volunteering and helping out",
-     "headwords": 10,
+     "headwords": 9,
      "kept": [
       "ricordarsi"
      ],
@@ -2116,14 +2125,13 @@
       "il volontario",
       "l'associazione",
       "occuparsi",
-      "la richiesta",
       "iscriversi",
       "la quota d'iscrizione",
       "il principiante",
       "migliorare",
       "smettere"
      ],
-     "toChoose": 9
+     "toChoose": 8
     },
     {
      "name": "sport and coaching",
@@ -2221,11 +2229,11 @@
    "title": "Cena in cortile",
    "part": 1,
    "qlang": "it",
-   "headwords": 35,
+   "headwords": 36,
    "fields": [
     {
      "name": "food, tastes and the market",
-     "headwords": 15,
+     "headwords": 16,
      "kept": [
       "le pesche",
       "l'uva",
@@ -2244,9 +2252,10 @@
       "vegano",
       "la frutta secca",
       "il peperone",
-      "gli spinaci"
+      "gli spinaci",
+      "il porto"
      ],
-     "toChoose": 7
+     "toChoose": 8
     },
     {
      "name": "party things and quantities",
@@ -2358,10 +2367,10 @@
    "title": "Com'era il quartiere",
    "part": 2,
    "qlang": "it",
-   "headwords": 45,
+   "headwords": 46,
    "fields": [
     {
-     "name": "phases of life",
+     "name": "growing up and growing old",
      "headwords": 8,
      "kept": [
       "l'infanzia",
@@ -2380,7 +2389,7 @@
     },
     {
      "name": "the area then",
-     "headwords": 12,
+     "headwords": 13,
      "kept": [
       "l'abitante",
       "affollato",
@@ -2396,9 +2405,10 @@
       "la fontana",
       "il mestiere",
       "costruire",
-      "sparire"
+      "sparire",
+      "la gente"
      ],
-     "toChoose": 8
+     "toChoose": 9
     },
     {
      "name": "old times and old photos",
@@ -2427,7 +2437,7 @@
      "toChoose": 6
     },
     {
-     "name": "eating places and gelato",
+     "name": "the street's food shops, then and now",
      "headwords": 9,
      "kept": [
       "il gusto"
@@ -2472,18 +2482,21 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Le vecchie diapositive dal fotografo",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "table",
       "category": "menu or price list"
      },
      {
+      "type": "form",
       "category": "form"
      },
      {
+      "type": "card",
       "category": "other"
      }
     ],
@@ -2517,11 +2530,11 @@
    "title": "La notte del maestrale",
    "part": 2,
    "qlang": "it",
-   "headwords": 41,
+   "headwords": 46,
    "fields": [
     {
      "name": "storms and weather alerts",
-     "headwords": 10,
+     "headwords": 13,
      "kept": [
       "le previsioni del tempo"
      ],
@@ -2535,13 +2548,16 @@
       "la protezione civile",
       "soffiare",
       "allagato",
-      "il maestrale"
+      "il maestrale",
+      "la torcia",
+      "la candela",
+      "la pioggia"
      ],
-     "toChoose": 9
+     "toChoose": 12
     },
     {
      "name": "mishaps",
-     "headwords": 15,
+     "headwords": 17,
      "kept": [
       "succedere",
       "cadere",
@@ -2556,13 +2572,15 @@
       "strano",
       "mentre",
       "all'improvviso",
-      "per fortuna"
+      "per fortuna",
+      "in ritardo"
      ],
      "fromA2": [],
      "required": [
-      "correre"
+      "correre",
+      "il pavimento"
      ],
-     "toChoose": 1
+     "toChoose": 2
     },
     {
      "name": "appliances and the home's systems",
@@ -2615,15 +2633,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Una chiamata all'elettricista",
     "register": "Lei",
     "counter": false,
     "phone": true,
     "realia": [
      {
+      "type": "notice",
       "category": "notice or signs"
      },
      {
+      "type": "ticket",
       "category": "ticket or receipt"
      }
     ],
@@ -2657,11 +2677,11 @@
    "title": "Quale offerta?",
    "part": 2,
    "qlang": "it",
-   "headwords": 38,
+   "headwords": 44,
    "fields": [
     {
      "name": "phone, internet and contracts",
-     "headwords": 14,
+     "headwords": 15,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -2678,13 +2698,14 @@
       "scaricare",
       "illimitato",
       "mensile",
-      "disdire"
+      "disdire",
+      "gratuito"
      ],
-     "toChoose": 14
+     "toChoose": 15
     },
     {
      "name": "films and series",
-     "headwords": 14,
+     "headwords": 15,
      "kept": [
       "ridere",
       "annoiarsi"
@@ -2702,13 +2723,14 @@
       "la trama",
       "il personaggio",
       "la recensione",
-      "lo schermo"
+      "lo schermo",
+      "originale"
      ],
-     "toChoose": 12
+     "toChoose": 13
     },
     {
      "name": "comparing and judging",
-     "headwords": 10,
+     "headwords": 14,
      "kept": [
       "il costo della vita"
      ],
@@ -2722,9 +2744,13 @@
       "valere la pena",
       "uguale",
       "simile",
-      "adatto"
+      "adatto",
+      "veloce",
+      "lento",
+      "la velocità",
+      "la scelta"
      ],
-     "toChoose": 9
+     "toChoose": 13
     }
    ],
    "sections": [
@@ -2753,18 +2779,21 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Un contratto per la fibra",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "ad",
       "category": "advert"
      },
      {
+      "type": "ad",
       "category": "advert"
      },
      {
+      "type": "card",
       "category": "other"
      }
     ],
@@ -2798,7 +2827,7 @@
    "title": "Una targa per Assunta",
    "part": 2,
    "qlang": "it",
-   "headwords": 44,
+   "headwords": 46,
    "fields": [
     {
      "name": "a life",
@@ -2866,7 +2895,7 @@
     },
     {
      "name": "music and festivities",
-     "headwords": 8,
+     "headwords": 10,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -2877,9 +2906,11 @@
       "la musica classica",
       "la musica leggera",
       "il festival",
-      "la sagra"
+      "la sagra",
+      "il centinaio",
+      "il migliaio"
      ],
-     "toChoose": 8
+     "toChoose": 10
     }
    ],
    "sections": [
@@ -2907,15 +2938,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Una richiesta all'archivio del Comune",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "notice",
       "category": "notice or signs"
      },
      {
+      "type": "card",
       "category": "card or document"
      }
     ],
@@ -2932,7 +2965,7 @@
    "writing1": true,
    "writing2": "request",
    "basi": [
-    "Le basi: numbers 10,000 to a billion; ordinals from undicesimo (centuries, years, population)"
+    "Le basi: numbers 10,000 to a billion (years, population, the archive's twenty thousand photographs)"
    ],
    "counts": {
     "phrases": 20,
@@ -2955,13 +2988,12 @@
    "fields": [
     {
      "name": "the port and ferries",
-     "headwords": 14,
+     "headwords": 13,
      "kept": [
       "la coda"
      ],
      "fromA2": [],
      "required": [
-      "il porto",
       "il traghetto",
       "la traversata",
       "la cabina",
@@ -2975,7 +3007,7 @@
       "il veicolo",
       "il mal di mare"
      ],
-     "toChoose": 13
+     "toChoose": 12
     },
     {
      "name": "flying and the airport",
@@ -3019,7 +3051,7 @@
     },
     {
      "name": "plans",
-     "headwords": 8,
+     "headwords": 9,
      "kept": [
       "il progetto",
       "dopodomani",
@@ -3031,9 +3063,10 @@
      "fromA2": [],
      "required": [
       "organizzare",
-      "le ferie"
+      "le ferie",
+      "l'agenzia di viaggi"
      ],
-     "toChoose": 2
+     "toChoose": 3
     }
    ],
    "sections": [
@@ -3062,15 +3095,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Alla biglietteria del porto",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "ticket",
       "category": "ticket or receipt"
      },
      {
+      "type": "table",
       "category": "timetable or board"
      }
     ],
@@ -3104,14 +3139,12 @@
    "title": "Mi faresti un favore?",
    "part": 3,
    "qlang": "it",
-   "headwords": 42,
+   "headwords": 35,
    "fields": [
     {
      "name": "plants, pets and a flat while away",
      "headwords": 14,
-     "kept": [
-      "prestare"
-     ],
+     "kept": [],
      "fromA2": [],
      "required": [
       "la pianta",
@@ -3126,32 +3159,26 @@
       "la lettiera",
       "il guinzaglio",
       "il veterinario",
-      "prendersi cura di"
+      "prendersi cura di",
+      "il consiglio"
      ],
-     "toChoose": 13
+     "toChoose": 14
     },
     {
-     "name": "objects, shapes, materials",
-     "headwords": 14,
+     "name": "pots and materials",
+     "headwords": 7,
      "kept": [],
      "fromA2": [],
      "required": [
-      "l'oggetto",
-      "la forma",
       "il materiale",
       "il legno",
       "il metallo",
-      "morbido",
-      "duro",
-      "liscio",
-      "ruvido",
       "rotondo",
       "quadrato",
-      "rettangolare",
       "il centimetro",
       "la spugna"
      ],
-     "toChoose": 14
+     "toChoose": 7
     },
     {
      "name": "Christmas and the holidays",
@@ -3204,15 +3231,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Un consiglio al vivaio",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "steps",
       "category": "instructions"
      },
      {
+      "type": "card",
       "category": "other"
      }
     ],
@@ -3246,7 +3275,7 @@
    "title": "Sicurezza a bordo",
    "part": 3,
    "qlang": "it",
-   "headwords": 38,
+   "headwords": 40,
    "fields": [
     {
      "name": "the boat and the lab",
@@ -3273,10 +3302,11 @@
     },
     {
      "name": "safety signs and rules",
-     "headwords": 13,
+     "headwords": 15,
      "kept": [
       "sicuro",
-      "l'incidente"
+      "l'incidente",
+      "preoccuparsi"
      ],
      "fromA2": [],
      "required": [
@@ -3290,9 +3320,10 @@
       "il salvagente",
       "il giubbotto di salvataggio",
       "indossare",
-      "togliere"
+      "togliere",
+      "i guanti"
      ],
-     "toChoose": 11
+     "toChoose": 12
     },
     {
      "name": "the body beyond A1",
@@ -3341,18 +3372,21 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Le istruzioni di sicurezza prima di salpare",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "signs",
       "category": "notice or signs"
      },
      {
+      "type": "steps",
       "category": "instructions"
      },
      {
+      "type": "form",
       "category": "form"
      }
     ],
@@ -3386,13 +3420,12 @@
    "title": "Febbre di notte",
    "part": 3,
    "qlang": "it",
-   "headwords": 42,
+   "headwords": 43,
    "fields": [
     {
      "name": "symptoms, illness and intolerances",
-     "headwords": 17,
+     "headwords": 16,
      "kept": [
-      "preoccuparsi",
       "riposarsi"
      ],
      "fromA2": [],
@@ -3417,7 +3450,7 @@
     },
     {
      "name": "medicines and doses",
-     "headwords": 12,
+     "headwords": 13,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -3432,13 +3465,14 @@
       "la dose",
       "il foglietto illustrativo",
       "a digiuno",
-      "la camomilla"
+      "la camomilla",
+      "misurare"
      ],
-     "toChoose": 12
+     "toChoose": 13
     },
     {
      "name": "health services",
-     "headwords": 13,
+     "headwords": 14,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -3454,9 +3488,10 @@
       "la tessera sanitaria",
       "urgente",
       "grave",
-      "il codice"
+      "il codice",
+      "il turno"
      ],
-     "toChoose": 13
+     "toChoose": 14
     }
    ],
    "sections": [
@@ -3484,15 +3519,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Una chiamata alla guardia medica",
     "register": "Lei",
     "counter": false,
     "phone": true,
     "realia": [
      {
+      "type": "table",
       "category": "other"
      },
      {
+      "type": "card",
       "category": "instructions"
      }
     ],
@@ -3533,8 +3570,7 @@
      "headwords": 14,
      "kept": [
       "la sveglia",
-      "sbrigarsi",
-      "in ritardo"
+      "sbrigarsi"
      ],
      "fromA2": [],
      "required": [
@@ -3548,9 +3584,10 @@
       "assumere",
       "licenziarsi",
       "stagionale",
-      "a tempo pieno"
+      "a tempo pieno",
+      "il tirocinio"
      ],
-     "toChoose": 11
+     "toChoose": 12
     },
     {
      "name": "studies and languages",
@@ -3622,7 +3659,7 @@
      ]
     },
     {
-     "h": "Clothes: come mi sta, di cotone, a righe, un paio di",
+     "h": "Clothes: how they fit, di cotone, a righe, un paio di",
      "lines": [
       58
      ]
@@ -3639,15 +3676,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Un colloquio al chiosco",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "ad",
       "category": "advert"
      },
      {
+      "type": "notice",
       "category": "notice or signs"
      }
     ],
@@ -3681,21 +3720,18 @@
    "title": "Il pacco non arriva",
    "part": 4,
    "qlang": "it",
-   "headwords": 43,
+   "headwords": 40,
    "fields": [
     {
      "name": "phone and e-mail formulas",
-     "headwords": 12,
-     "kept": [
-      "mandare"
-     ],
+     "headwords": 10,
+     "kept": [],
      "fromA2": [],
      "required": [
       "richiamare",
       "la segreteria telefonica",
       "il centralino",
       "l'interno",
-      "l'operatore",
       "l'allegato",
       "allegare",
       "inoltrare",
@@ -3703,18 +3739,17 @@
       "la risposta",
       "la linea"
      ],
-     "toChoose": 11
+     "toChoose": 10
     },
     {
      "name": "deliveries and couriers",
-     "headwords": 12,
+     "headwords": 11,
      "kept": [],
      "fromA2": [],
      "required": [
       "il corriere",
       "la consegna",
       "consegnare",
-      "ritirare",
       "il ritiro",
       "la spedizione",
       "il tracciamento",
@@ -3724,7 +3759,7 @@
       "il reso",
       "il fattorino"
      ],
-     "toChoose": 12
+     "toChoose": 11
     },
     {
      "name": "accessories and contents",
@@ -3791,15 +3826,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Una chiamata al servizio clienti",
     "register": "Lei",
     "counter": false,
     "phone": true,
     "realia": [
      {
+      "type": "notice",
       "category": "notice or signs"
      },
      {
+      "type": "card",
       "category": "other"
      }
     ],
@@ -3833,7 +3870,7 @@
    "title": "Coinquilini",
    "part": 4,
    "qlang": "it",
-   "headwords": 42,
+   "headwords": 47,
    "fields": [
     {
      "name": "room and flat adverts",
@@ -3863,7 +3900,7 @@
     },
     {
      "name": "the flat and furniture beyond A1",
-     "headwords": 12,
+     "headwords": 18,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -3878,13 +3915,19 @@
       "il tappeto",
       "il corridoio",
       "il ripostiglio",
-      "la vasca da bagno"
+      "la vasca da bagno",
+      "la forma",
+      "rettangolare",
+      "morbido",
+      "duro",
+      "liscio",
+      "ruvido"
      ],
-     "toChoose": 12
+     "toChoose": 18
     },
     {
      "name": "living together and house rules",
-     "headwords": 10,
+     "headwords": 9,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -3896,10 +3939,9 @@
       "disturbare",
       "ospitare",
       "il silenzio",
-      "la convivenza",
-      "il turno"
+      "la convivenza"
      ],
-     "toChoose": 10
+     "toChoose": 9
     },
     {
      "name": "young people and home",
@@ -3940,15 +3982,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Una visita alla stanza in affitto",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "ad",
       "category": "advert"
      },
      {
+      "type": "notice",
       "category": "notice or signs"
      }
     ],
@@ -3965,7 +4009,7 @@
    "writing1": true,
    "writing2": "request",
    "basi": [
-    "Le basi: numbers 10,000 to a billion; ordinals from undicesimo (floors, prices)"
+    "Le basi: ordinals from undicesimo (floors, adverts)"
    ],
    "counts": {
     "phrases": 20,
@@ -3984,7 +4028,7 @@
    "title": "Benvenuta, Lia!",
    "part": 4,
    "qlang": "it",
-   "headwords": 52,
+   "headwords": 51,
    "fields": [
     {
      "name": "birth and babies",
@@ -4010,7 +4054,7 @@
      "toChoose": 14
     },
     {
-     "name": "extended family",
+     "name": "relatives and godparents",
      "headwords": 12,
      "kept": [],
      "fromA2": [],
@@ -4053,7 +4097,7 @@
     },
     {
      "name": "presents and wishes",
-     "headwords": 10,
+     "headwords": 9,
      "kept": [
       "regalare",
       "il mazzo di fiori",
@@ -4061,8 +4105,7 @@
       "il pensiero",
       "l'anniversario",
       "il profumo",
-      "la candelina",
-      "la sorpresa"
+      "la candelina"
      ],
      "fromA2": [],
      "required": [
@@ -4099,7 +4142,7 @@
      ]
     },
     {
-     "h": "Other uses of ci: ci penso io, non ci credo, ci riesco",
+     "h": "Ci for a + something: ci penso io, non ci credo, ci riesco",
      "lines": [
       35
      ]
@@ -4110,15 +4153,17 @@
     "phone": false
    },
    "pratica": {
-    "title": null,
+    "title": "Un regalo dalla lista nascita",
     "register": "Lei",
     "counter": true,
     "phone": false,
     "realia": [
      {
+      "type": "card",
       "category": "card or document"
      },
      {
+      "type": "table",
       "category": "other"
      }
     ],

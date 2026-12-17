@@ -2,7 +2,7 @@
  "note": "Headwords the A2 ledger step must include, per unit and lexical field (plan sections 1.3, 3.1, 3.3): nouns with article, verbs in the infinitive. `required`: new headwords, none of them an A1 headword (checked against content/a1.js by script); `kept`: today's A2 entries kept (their entry is today's, found by tools/content/next.js as `kept`). A field's size (`headwords`) is the plan's target or kept + required, whichever is larger. Book-specific proper names are left out; the generic word stays.",
  "units": {
   "a2-01": {
-   "headwords": 36,
+   "headwords": 39,
    "fields": [
     {
      "name": "moving and the new flat",
@@ -125,7 +125,7 @@
     },
     {
      "name": "residence and home services",
-     "headwords": 10,
+     "headwords": 13,
      "kept": [],
      "required": [
       [
@@ -167,17 +167,29 @@
       [
        "il cambio di residenza",
        "change of residence"
+      ],
+      [
+       "la richiesta",
+       "request"
+      ],
+      [
+       "l'operatore",
+       "operator"
+      ],
+      [
+       "l'oggetto",
+       "object"
       ]
      ]
     }
    ]
   },
   "a2-02": {
-   "headwords": 39,
+   "headwords": 45,
    "fields": [
     {
      "name": "the building and its people",
-     "headwords": 15,
+     "headwords": 18,
      "kept": [
       [
        "il vicino di casa",
@@ -186,6 +198,14 @@
       [
        "il cortile",
        "courtyard"
+      ],
+      [
+       "mandare",
+       "to send"
+      ],
+      [
+       "la sorpresa",
+       "surprise"
       ]
      ],
      "required": [
@@ -240,6 +260,10 @@
       [
        "rispondere",
        "to answer, to reply"
+      ],
+      [
+       "l'uomo",
+       "man"
       ]
      ]
     },
@@ -316,8 +340,13 @@
     },
     {
      "name": "keys and the hardware shop",
-     "headwords": 8,
-     "kept": [],
+     "headwords": 11,
+     "kept": [
+      [
+       "prestare",
+       "to lend"
+      ]
+     ],
      "required": [
       [
        "la ferramenta",
@@ -350,17 +379,25 @@
       [
        "il martello",
        "hammer"
+      ],
+      [
+       "riparare",
+       "to repair"
+      ],
+      [
+       "ritirare",
+       "to collect"
       ]
      ]
     }
    ]
   },
   "a2-03": {
-   "headwords": 39,
+   "headwords": 37,
    "fields": [
     {
      "name": "skills and abilities",
-     "headwords": 14,
+     "headwords": 13,
      "kept": [],
      "required": [
       [
@@ -396,10 +433,6 @@
        "to sew"
       ],
       [
-       "riparare",
-       "to repair"
-      ],
-      [
        "scherzare",
        "to joke"
       ],
@@ -423,7 +456,7 @@
     },
     {
      "name": "volunteering and helping out",
-     "headwords": 10,
+     "headwords": 9,
      "kept": [
       [
        "ricordarsi",
@@ -442,10 +475,6 @@
       [
        "occuparsi",
        "to take care of, to deal with (occuparsi di)"
-      ],
-      [
-       "la richiesta",
-       "request"
       ],
       [
        "iscriversi",
@@ -539,11 +568,11 @@
    ]
   },
   "a2-04": {
-   "headwords": 35,
+   "headwords": 36,
    "fields": [
     {
      "name": "food, tastes and the market",
-     "headwords": 15,
+     "headwords": 16,
      "kept": [
       [
        "le pesche",
@@ -606,6 +635,10 @@
       [
        "gli spinaci",
        "spinach"
+      ],
+      [
+       "il porto",
+       "port"
       ]
      ]
     },
@@ -707,10 +740,10 @@
    ]
   },
   "a2-05": {
-   "headwords": 45,
+   "headwords": 46,
    "fields": [
     {
-     "name": "phases of life",
+     "name": "growing up and growing old",
      "headwords": 8,
      "kept": [
       [
@@ -751,7 +784,7 @@
     },
     {
      "name": "the area then",
-     "headwords": 12,
+     "headwords": 13,
      "kept": [
       [
        "l'abitante",
@@ -802,6 +835,10 @@
       [
        "sparire",
        "to disappear"
+      ],
+      [
+       "la gente",
+       "people"
       ]
      ]
     },
@@ -878,7 +915,7 @@
      ]
     },
     {
-     "name": "eating places and gelato",
+     "name": "the street's food shops, then and now",
      "headwords": 9,
      "kept": [
       [
@@ -924,11 +961,11 @@
    ]
   },
   "a2-06": {
-   "headwords": 41,
+   "headwords": 46,
    "fields": [
     {
      "name": "storms and weather alerts",
-     "headwords": 10,
+     "headwords": 13,
      "kept": [
       [
        "le previsioni del tempo",
@@ -971,12 +1008,24 @@
       [
        "il maestrale",
        "mistral (north-west wind)"
+      ],
+      [
+       "la torcia",
+       "torch, flashlight"
+      ],
+      [
+       "la candela",
+       "candle"
+      ],
+      [
+       "la pioggia",
+       "rain"
       ]
      ]
     },
     {
      "name": "mishaps",
-     "headwords": 15,
+     "headwords": 17,
      "kept": [
       [
        "succedere",
@@ -1033,12 +1082,20 @@
       [
        "per fortuna",
        "luckily"
+      ],
+      [
+       "in ritardo",
+       "late (behind schedule)"
       ]
      ],
      "required": [
       [
        "correre",
        "to run"
+      ],
+      [
+       "il pavimento",
+       "floor"
       ]
      ]
     },
@@ -1116,11 +1173,11 @@
    ]
   },
   "a2-07": {
-   "headwords": 38,
+   "headwords": 44,
    "fields": [
     {
      "name": "phone, internet and contracts",
-     "headwords": 14,
+     "headwords": 15,
      "kept": [],
      "required": [
       [
@@ -1178,12 +1235,16 @@
       [
        "disdire",
        "to cancel"
+      ],
+      [
+       "gratuito",
+       "free of charge"
       ]
      ]
     },
     {
      "name": "films and series",
-     "headwords": 14,
+     "headwords": 15,
      "kept": [
       [
        "ridere",
@@ -1242,12 +1303,16 @@
       [
        "lo schermo",
        "screen"
+      ],
+      [
+       "originale",
+       "original"
       ]
      ]
     },
     {
      "name": "comparing and judging",
-     "headwords": 10,
+     "headwords": 14,
      "kept": [
       [
        "il costo della vita",
@@ -1290,13 +1355,29 @@
       [
        "adatto",
        "suitable"
+      ],
+      [
+       "veloce",
+       "fast, quick"
+      ],
+      [
+       "lento",
+       "slow"
+      ],
+      [
+       "la velocità",
+       "speed"
+      ],
+      [
+       "la scelta",
+       "choice"
       ]
      ]
     }
    ]
   },
   "a2-08": {
-   "headwords": 44,
+   "headwords": 46,
    "fields": [
     {
      "name": "a life",
@@ -1466,7 +1547,7 @@
     },
     {
      "name": "music and festivities",
-     "headwords": 8,
+     "headwords": 10,
      "kept": [],
      "required": [
       [
@@ -1500,6 +1581,14 @@
       [
        "la sagra",
        "local food festival"
+      ],
+      [
+       "il centinaio",
+       "about a hundred"
+      ],
+      [
+       "il migliaio",
+       "about a thousand"
       ]
      ]
     }
@@ -1510,7 +1599,7 @@
    "fields": [
     {
      "name": "the port and ferries",
-     "headwords": 14,
+     "headwords": 13,
      "kept": [
       [
        "la coda",
@@ -1518,10 +1607,6 @@
       ]
      ],
      "required": [
-      [
-       "il porto",
-       "port"
-      ],
       [
        "il traghetto",
        "ferry"
@@ -1670,7 +1755,7 @@
     },
     {
      "name": "plans",
-     "headwords": 8,
+     "headwords": 9,
      "kept": [
       [
        "il progetto",
@@ -1705,23 +1790,22 @@
       [
        "le ferie",
        "holidays (from work)"
+      ],
+      [
+       "l'agenzia di viaggi",
+       "travel agency"
       ]
      ]
     }
    ]
   },
   "a2-10": {
-   "headwords": 42,
+   "headwords": 35,
    "fields": [
     {
      "name": "plants, pets and a flat while away",
      "headwords": 14,
-     "kept": [
-      [
-       "prestare",
-       "to lend"
-      ]
-     ],
+     "kept": [],
      "required": [
       [
        "la pianta",
@@ -1774,22 +1858,18 @@
       [
        "prendersi cura di",
        "to take care of"
+      ],
+      [
+       "il consiglio",
+       "piece of advice"
       ]
      ]
     },
     {
-     "name": "objects, shapes, materials",
-     "headwords": 14,
+     "name": "pots and materials",
+     "headwords": 7,
      "kept": [],
      "required": [
-      [
-       "l'oggetto",
-       "object"
-      ],
-      [
-       "la forma",
-       "shape"
-      ],
       [
        "il materiale",
        "material"
@@ -1803,32 +1883,12 @@
        "metal"
       ],
       [
-       "morbido",
-       "soft"
-      ],
-      [
-       "duro",
-       "hard"
-      ],
-      [
-       "liscio",
-       "smooth"
-      ],
-      [
-       "ruvido",
-       "rough"
-      ],
-      [
        "rotondo",
        "round"
       ],
       [
        "quadrato",
        "square"
-      ],
-      [
-       "rettangolare",
-       "rectangular"
       ],
       [
        "il centimetro",
@@ -1907,7 +1967,7 @@
    ]
   },
   "a2-11": {
-   "headwords": 38,
+   "headwords": 40,
    "fields": [
     {
      "name": "the boat and the lab",
@@ -1974,7 +2034,7 @@
     },
     {
      "name": "safety signs and rules",
-     "headwords": 13,
+     "headwords": 15,
      "kept": [
       [
        "sicuro",
@@ -1983,6 +2043,10 @@
       [
        "l'incidente",
        "accident"
+      ],
+      [
+       "preoccuparsi",
+       "to worry"
       ]
      ],
      "required": [
@@ -2029,6 +2093,10 @@
       [
        "togliere",
        "to take off, to remove"
+      ],
+      [
+       "i guanti",
+       "gloves"
       ]
      ]
     },
@@ -2086,16 +2154,12 @@
    ]
   },
   "a2-12": {
-   "headwords": 42,
+   "headwords": 43,
    "fields": [
     {
      "name": "symptoms, illness and intolerances",
-     "headwords": 17,
+     "headwords": 16,
      "kept": [
-      [
-       "preoccuparsi",
-       "to worry"
-      ],
       [
        "riposarsi",
        "to rest"
@@ -2166,7 +2230,7 @@
     },
     {
      "name": "medicines and doses",
-     "headwords": 12,
+     "headwords": 13,
      "kept": [],
      "required": [
       [
@@ -2216,12 +2280,16 @@
       [
        "la camomilla",
        "camomile tea"
+      ],
+      [
+       "misurare",
+       "to measure (misurare la febbre: to take someone's temperature)"
       ]
      ]
     },
     {
      "name": "health services",
-     "headwords": 13,
+     "headwords": 14,
      "kept": [],
      "required": [
       [
@@ -2275,6 +2343,10 @@
       [
        "il codice",
        "code (triage colour)"
+      ],
+      [
+       "il turno",
+       "turn, shift"
       ]
      ]
     }
@@ -2294,10 +2366,6 @@
       [
        "sbrigarsi",
        "to hurry up"
-      ],
-      [
-       "in ritardo",
-       "late (behind schedule)"
       ]
      ],
      "required": [
@@ -2344,6 +2412,10 @@
       [
        "a tempo pieno",
        "full-time"
+      ],
+      [
+       "il tirocinio",
+       "placement, traineeship"
       ]
      ]
     },
@@ -2504,17 +2576,12 @@
    ]
   },
   "a2-14": {
-   "headwords": 43,
+   "headwords": 40,
    "fields": [
     {
      "name": "phone and e-mail formulas",
-     "headwords": 12,
-     "kept": [
-      [
-       "mandare",
-       "to send"
-      ]
-     ],
+     "headwords": 10,
+     "kept": [],
      "required": [
       [
        "richiamare",
@@ -2531,10 +2598,6 @@
       [
        "l'interno",
        "extension (phone)"
-      ],
-      [
-       "l'operatore",
-       "operator"
       ],
       [
        "l'allegato",
@@ -2564,7 +2627,7 @@
     },
     {
      "name": "deliveries and couriers",
-     "headwords": 12,
+     "headwords": 11,
      "kept": [],
      "required": [
       [
@@ -2578,10 +2641,6 @@
       [
        "consegnare",
        "to deliver"
-      ],
-      [
-       "ritirare",
-       "to collect"
       ],
       [
        "il ritiro",
@@ -2712,7 +2771,7 @@
    ]
   },
   "a2-15": {
-   "headwords": 42,
+   "headwords": 47,
    "fields": [
     {
      "name": "room and flat adverts",
@@ -2788,7 +2847,7 @@
     },
     {
      "name": "the flat and furniture beyond A1",
-     "headwords": 12,
+     "headwords": 18,
      "kept": [],
      "required": [
       [
@@ -2838,12 +2897,36 @@
       [
        "la vasca da bagno",
        "bathtub"
+      ],
+      [
+       "la forma",
+       "shape"
+      ],
+      [
+       "rettangolare",
+       "rectangular"
+      ],
+      [
+       "morbido",
+       "soft"
+      ],
+      [
+       "duro",
+       "hard"
+      ],
+      [
+       "liscio",
+       "smooth"
+      ],
+      [
+       "ruvido",
+       "rough"
       ]
      ]
     },
     {
      "name": "living together and house rules",
-     "headwords": 10,
+     "headwords": 9,
      "kept": [],
      "required": [
       [
@@ -2881,10 +2964,6 @@
       [
        "la convivenza",
        "living together"
-      ],
-      [
-       "il turno",
-       "turn, shift"
       ]
      ]
     },
@@ -2914,7 +2993,7 @@
    ]
   },
   "a2-16": {
-   "headwords": 52,
+   "headwords": 51,
    "fields": [
     {
      "name": "birth and babies",
@@ -2980,7 +3059,7 @@
      ]
     },
     {
-     "name": "extended family",
+     "name": "relatives and godparents",
      "headwords": 12,
      "kept": [],
      "required": [
@@ -3091,7 +3170,7 @@
     },
     {
      "name": "presents and wishes",
-     "headwords": 10,
+     "headwords": 9,
      "kept": [
       [
        "regalare",
@@ -3120,10 +3199,6 @@
       [
        "la candelina",
        "birthday candle"
-      ],
-      [
-       "la sorpresa",
-       "surprise"
       ]
      ],
      "required": [
@@ -3163,7 +3238,7 @@
    ]
   }
  },
- "levelHeadwords": 665,
- "newHeadwords": 570,
+ "levelHeadwords": 684,
+ "newHeadwords": 589,
  "keptHeadwords": 95
 }
