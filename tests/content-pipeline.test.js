@@ -875,7 +875,7 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   const yA = { key: "present:aprire", status: "open", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-07", yA, {});
   const yD = { key: "read:part6:a1-20:2", status: "open", finding: [{ problem: "p" }], targets: [{ path: "writing2.model", old: "x" }], history: [] }; FX.ownerRule("a1-20", yD, { writing2: { prompt: "p", model: "m" } });
   ok(yA.status === "closed" && yD.targets.map((t) => t.path).join() === "writing2.model,writing2.prompt" && yD.ownerPaths, "the owner's rulings: a1-07's aprire item closed; a ruling's paths join the item's pieces once: " + JSON.stringify([yA.status, yD.targets]));
-  ok(FX.OWNER_ITEMS["a1-17"] && FX.OWNER_ITEMS["a1-13"][0].also.length, "new owner items with their quotes");
+  ok(FX.OWNER_ITEMS.a1["a1-17"] && FX.OWNER_ITEMS.a1["a1-13"][0].also.length, "new owner items with their quotes");
   // a quoted line ["Speaker", "Italian"]: the speaker's name is no quoted text
   ok(JSON.stringify(FX.quoteFrags({ quote: JSON.stringify(["Bibliotecario", "Grazie. Ecco il passaporto e la Sua tessera."]) })) === JSON.stringify(["Grazie. Ecco il passaporto e la Sua tessera."]), "a speaker's name in a quoted line is not a quoted text");
   // a line moved up in the same answer as the drop of its old place is in the file
@@ -955,20 +955,93 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   { const P = [{ id: "p", unit: "a1-12", label: "sii and abbi", answer: "^(sii|abbi)$" }], d = (a, q) => ({ q: q + " ___ qui!", a, options: [a, "x", "y"], en: "e", g: 0 }), U = { id: "a1-12", vocab: [], drills: [d("abbi", "A,"), d("abbi", "B,"), d("sii", "C,"), d("sii", "D,"), d("sii", "E,")] };
     ok(/keeps the answer `abbi`/.test(FX.altLost(U, "drills[1]", d("abbiate", "F,"), P) || "") && FX.altLost(U, "drills[1]", d("abbi", "F,"), P) === null && FX.altLost(U, "drills[2]", d("abbi", "F,"), P) === null,
       "a drill replaced in place keeps an alternative its point needs twice (and may change one the point has to spare)"); }
-  ok(FX.OWN_ITEM_CHECKS.test("fixcheck10:a1-14:0") && !FX.OWN_ITEM_CHECKS.test("fixcheck1:a1-14:0") && /dare da mangiare.*allowed/.test(FX.EXAM_RULINGS["fixcheck10:exam:1"].close) && FX.OWNER["a1-12|read:fixcheck10:a1-12:0"].close, "fixcheck10 findings are items of their own, with the exam's rulings (the owner's closures before the switch)");
+  ok(FX.OWN_ITEM_CHECKS.test("fixcheck10:a1-14:0") && !FX.OWN_ITEM_CHECKS.test("fixcheck1:a1-14:0") && /dare da mangiare.*allowed/.test(FX.EXAM_RULINGS.a1["fixcheck10:exam:1"].close) && FX.OWNER.a1["a1-12|read:fixcheck10:a1-12:0"].close, "fixcheck10 findings are items of their own, with the exam's rulings (the owner's closures before the switch)");
   const yV = { key: "read:fixcheck7:a1-03:0", status: "open", finding: [{ problem: "p" }], targets: [{ path: "drills[59]", old: "x" }], history: [] }; FX.ownerRule("a1-03", yV, { grammar: [{}, {}, { body: "b" }], drills: [] });
   const yN = { key: "read:fixcheck9:a1-16:0", status: "open", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-16", yN, {});
   ok(yV.targets.map((t) => t.path).join() === "drills[59],grammar[2].body" && /voglio/.test(yV.finding.slice(-1)[0].problem) && yN.status === "open" && /names task/.test(yN.finding.slice(-1)[0].problem), "the fifth pass's rulings: voglio's body sentence joins its item; the names once deferred are live items of the names task");
   const yW = { key: "read:fixcheck7:a1-03:0", status: "open", finding: [{ problem: "p" }], targets: [{ path: "drills[59]", old: "x" }], history: [], ownerPaths: true }; FX.ownerRule("a1-03", yW, { grammar: [{}, {}, { body: "b" }], drills: [] });
   ok(yW.targets.some((t) => t.path === "grammar[2].body"), "a ruling's paths come back while no round has worked on the item");
-  ok(FX.EXAM_RULINGS["fixcheck9:exam:2"].paths.length === 4 && /neighbour/.test(FX.EXAM_RULINGS["fixcheck9:exam:1"].ruling), "the exam's rulings, with the pieces of the examiner's questions");
+  ok(FX.EXAM_RULINGS.a1["fixcheck9:exam:2"].paths.length === 4 && /neighbour/.test(FX.EXAM_RULINGS.a1["fixcheck9:exam:1"].ruling), "the exam's rulings, with the pieces of the examiner's questions");
   // sixth pass: a later ruling replaces an earlier one's wording and the reader's suggestion; the exam's candidate is no cast name
   const yS = { key: "read:fixcheck8:a1-08:0", status: "open", suggestion: "bottle", finding: [{ kind: "progression", problem: "p", fix: "lines[8] -> bottle" }, { kind: "decision", problem: "owner, 2026-12-11 (ruling d): `serve / servono` old" }], targets: [], history: [] };
   FX.ownerRule("a1-08", yS, {}); FX.ownerRule("a1-08", yS, {});
   ok(!yS.suggestion && !yS.finding[0].fix && yS.finding.length === 2 && /need NOT say/.test(yS.finding[1].problem), "a later ruling supersedes the earlier ruling and the reader's suggestion, once: " + JSON.stringify(yS.finding));
   const exQ = { questions: [["Come ti chiami?", "What's your name?", "Mi chiamo Marie."], ["Di dove sei?", "Where are you from?", "Sono di Parigi."]], speaking: [{ model: "Marie è mia amica." }] };
-  ok(FX.examHolding(exQ, FX.EXAM_OWNER_ITEMS[0]).join() === "0" && !FX.examHolding({ questions: [["a", "b", "Mi chiamo Mariella."]] }, FX.EXAM_OWNER_ITEMS[0]).length && /Sophie/.test(FX.EXAM_OWNER_ITEMS[0].ruling),
+  ok(FX.examHolding(exQ, FX.EXAM_OWNER_ITEMS.a1[0]).join() === "0" && !FX.examHolding({ questions: [["a", "b", "Mi chiamo Mariella."]] }, FX.EXAM_OWNER_ITEMS.a1[0]).length && /Sophie/.test(FX.EXAM_OWNER_ITEMS.a1[0].ruling),
     "the exam's candidate item opens on the examiner's questions that name Marie (whole word), not on the speaking models");
+}
+
+/* ---------------------------------------------------------------- a staged A2 after the published A1 */
+// the pipeline made level-aware: A2's word check knows all of the published A1 (its words, endings and the imperative)
+// and Le basi from a2-01, its own endings from the units that teach them; the originality list's `situations` reach only
+// the whole-unit read; per-unit level-read files; the owner's A1 rulings stay A1's
+{
+  const t2 = path.join(tmp, "a2"), root2 = path.join(t2, "root"), flow2 = path.join(t2, "flow"), S2 = path.join(root2, "tools/content/specs/a2");
+  fs.cpSync(path.join(REPO, "content/a1.js"), path.join(root2, "content/a1.js"));
+  put(path.join(root2, "content/a2.js"), "ITALIANO.register(" + JSON.stringify({ level: "A2", title: "A2", blurb: "Old A2.", units: [{ id: "a2-01", title: "A2", subtitle: "A2", goals: ["One", "Two"],
+    vocab: [["il criceto", "hamster", "Il criceto è qui.", "The hamster is here."]], grammar: [], phrases: [], dialogue: { title: "x", setting: "x", lines: [], questions: [] }, drills: [], roleplay: { scenario: "x", role: "x", starter: "x" }, culture: "x" }] }) + ");\n");
+  fs.cpSync(path.join(REPO, "tools/content/specs/a1/basics-countries.json"), path.join(root2, "tools/content/specs/a1/basics-countries.json"));
+  const ids = ["a2-01", "a2-02", "a2-03", "a2-04", "a2-05"];
+  put(path.join(S2, "README.md"), "# Test specifications A2\n\n## 2. Rules that hold in every unit\n\n- People: Nora.\n\n## 3. Cast sheet\n\nNora.\n");
+  put(path.join(S2, "targets.json"), { level: "A2", unitList: ids.map((id) => ({ id, title: id, sections: [], fields: [] })) });
+  ids.forEach((id) => put(path.join(S2, id + ".md"), "# " + id + " · Test\n\n## Grammar\n\n### 1. Spec of " + id + "\n\n- new.\n"));
+  put(path.join(S2, "cast.json"), { people: { Nora: { from: ["Cagliari"], lives: ["Cagliari"] } } });
+  put(path.join(flow2, "ledger.json"), { units: Object.fromEntries(ids.map((id) => [id, { fields: [{ name: "f", words: id === "a2-01" ? [{ it: "il vicino", en: "neighbour" }] : [] }] }])) });
+  put(path.join(root2, "tests/out/content/originality/a2.json"), { titles: ["Titolo vietato"], names: ["Zorro"], places: ["Hotel Fantasia"], situations: ["A scene to avoid: a lost umbrella at the opera, with the imperfetto"] });
+  const a1u = L.loadFile(path.join(REPO, "content/a1.js")).units;
+  put(path.join(root2, "content/next/a2.js"), "ITALIANO.register(" + JSON.stringify({ level: "A2", next: true, title: "A2", blurb: "Staged.", units: [Object.assign(L.clone(a1u[0]), { id: "a2-01" })] }) + ");\n");
+  const BASE2 = ["--root", root2, "--flow", flow2, "--level", "a2", "--file", "content/next/a2.js"];
+  const env = { argv: BASE2, pos: [], opt: (k, d) => { const i = BASE2.indexOf(k); return i >= 0 ? BASE2[i + 1] : d; }, ROOT: root2, REPO, readJson: J, write: put, fence: (t) => t, rel: (p) => p, listFiles: () => [] };
+  const I = N._internals, S = I.setup(env), Lg = I.ledgerOf(S), un = (id, t) => I.unknownIn(I.lexFor(S, Lg, id, {}), t).join(",");
+  ok(un("a2-01", "Ciao, il vicino ha parlato con la signora. Dammi il libro.") === "", "A2: the published A1 is known from a2-01 (words, participles, the imperative): " + un("a2-01", "Ciao, il vicino ha parlato con la signora. Dammi il libro."));
+  ok(un("a2-01", "Il criceto.") === "criceto", "A2: today's A2, which the rebuild replaces, gives no known words");
+  ok(un("a2-01", "Lunedì a mezzogiorno, a gennaio. Sono argentino. Elle, emme, chiocciola.") === "", "A2: Le basi (days, times, months, countries, letters) known from a2-01: " + un("a2-01", "Lunedì a mezzogiorno, a gennaio. Sono argentino. Elle, emme, chiocciola."));
+  ok(un("a2-01", "Voglio vederlo.") === "vederlo" && un("a2-02", "Voglio vederlo.") === "" && un("a2-04", "Parlavamo sempre.") === "parlavamo" && un("a2-05", "Parlavamo sempre.") === "" && un("a2-05", "Parlerò domani.") === "parlerò",
+    "A2: its own endings from the unit that teaches each (clitic a2-02, imperfetto a2-05, futuro later)");
+  ok(S.orig && S.orig.titles.length === 1 && S.orig.situations === undefined, "the gates' originality list has no situations");
+  const onlyA1 = "Più comunale nubile risposta cartina viale basta veloce massimo guarigione.";
+  ok(un("a2-01", onlyA1) === "", "A2: words A1 has only in its transactions, everyday texts, monologues, statements or tasks are known: " + un("a2-01", onlyA1));
+  // a staged unit's weekly check of 20 (tasks, true or false) is not asked for before its practice is complete
+  { const COVm = require(path.join(REPO, "tools/coverage.js")), keep = COVm.practiceNeeds, a7 = L.clone(a1u.find((x) => x.id === "a1-07"));
+    a7.id = "a2-01"; a7.tasks = a7.tasks.filter((x) => x.t !== "sort"); const m7 = { level: "A2", next: true, title: "A2", blurb: "S.", units: [a7] }, wk = () => I.validateStaged(S, m7).filter((x) => /weekly check of 20/.test(x));
+    try {
+      COVm.practiceNeeds = () => [{ kind: "task", have: 0, want: 2 }]; const open = wk();
+      COVm.practiceNeeds = () => []; const done = wk();
+      const bare = L.clone(m7); bare.units[0].drills = []; const core = I.validateStaged(S, bare).filter((x) => /weekly check of 20/.test(x));
+      ok(!open.length && !core.length && done.join() === "a2-01: weekly check of 20: no sort task", "the weekly check's material is tolerated until practice is complete, a fault after: " + JSON.stringify([open, core, done]));
+    } finally { COVm.practiceNeeds = keep; } }
+  const r2 = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "unitread", "prepare", "a2-01", ...BASE2], { encoding: "utf8" });
+  ok(r2.status === 0, "unitread prepare should pass: " + (r2.stdout || "") + (r2.stderr || ""));
+  const up = fs.existsSync(path.join(flow2, "packets/unitread/a2-01.r1.md")) ? fs.readFileSync(path.join(flow2, "packets/unitread/a2-01.r1.md"), "utf8") : "";
+  ok(/"id": "S1"/.test(up) && /"orig"/.test(up) && /Never quote, name or paraphrase the list entry/.test(up), "the unit reader names an originality match by the entry's id");
+  { const FXi = require(path.join(REPO, "tools/content/fix.js"))._internals, o = J(path.join(root2, "tests/out/content/originality/a2.json")), terms = FXi.origTerms(o);
+    const j = FXi.scrubRead({ units: { "a2-01": [
+      { where: "dialogue", quote: "Ciao.", kind: "originality", severity: "must", orig: "S1", problem: "Same as: a lost umbrella at the opera, with the imperfetto", fix: "Use another scene than Hotel Fantasia." },
+      { where: "drills[2]", quote: "Va all'Hotel Fantasia.", kind: "originality", severity: "must", orig: "P1", problem: "the place of the drill is not ours", fix: "another place" },
+      { where: "drills[3]", quote: "x", kind: "italian", severity: "should", problem: "a plain fault", fix: "y" }] } }, terms), f = j.units["a2-01"];
+    ok(f[0].problem === FXi.ORIG_WITHHELD && f[0].fix === null && f[0].orig === undefined && f[1].quote === null && f[1].problem === "the place of the drill is not ours" && f[1].orig === undefined && f[2].problem === "a plain fault" && f[2].fix === "y" && !/umbrella|Fantasia|Titolo vietato|S1|P1/.test(JSON.stringify(j)),
+      "fix build strips the originality list's text and the entry ids from findings: " + JSON.stringify(f)); }
+  ok(/lost umbrella at the opera/.test(up) && /Spec of a2-01/.test(up) && /"Cagliari"/.test(up) && /this is the first unit/.test(up) && up.includes(JSON.stringify(a1u[0].vocab[0][2])) && /levelread\/unit-a2-01\.r1\.json/.test(up),
+    "the unit-read packet holds the originality list with its situations, the specification, the cast sheet, the earlier units and the unit");
+  const r3 = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "unitread", "prepare", "a2-02", ...BASE2], { encoding: "utf8" });
+  ok(r3.status === 1 && /not staged/.test(r3.stdout + r3.stderr), "unitread prepare refuses a unit that is not staged");
+  // per-unit level-read files beside A1's names; the specification check's file is no finding
+  const rdir = path.join(flow2, "levelread"), q = a1u[0].vocab[1][2], mod = { level: "A2", units: [Object.assign(L.clone(a1u[0]), { id: "a2-01" })] };
+  put(path.join(rdir, "unit-a2-01.r1.json"), { units: { "a2-01": [{ where: "vocab[1]", quote: q, kind: "italian", severity: "must", problem: "p" }] }, level: [] });
+  put(path.join(rdir, "check-a2-01.r1.json"), { units: { "a2-01": [{ where: "vocab[1]", quote: q, kind: "new-fault", severity: "should", problem: "p" }] } });
+  put(path.join(rdir, "part1.json"), { units: { "a2-01": [{ where: "vocab[1]", quote: q, kind: "italian", severity: "note", problem: "p" }] } });
+  put(path.join(rdir, "orig-a2-01.json"), { units: { "a2-01": [{ where: "vocab[1]", quote: q, kind: "originality", severity: "must", problem: "p" }] } });
+  const FXM = require(path.join(REPO, "tools/content/fix.js")), FX2 = FXM._internals, sw = FXM.sweepOf(mod, rdir, null);
+  ok(sw.map((x) => x.key).join() === "part1:a2-01:0,unit-a2-01.r1:a2-01:0,check-a2-01.r1:a2-01:0" && sw.every((x) => x.present), "the sweep reads part*, then unit-<unit>.rN and check-<unit>.rN, not orig-<unit>: " + sw.map((x) => x.key));
+  ok(FX2.OWN_ITEM_CHECKS.test("check-a2-01.r2:a2-01:0") && !FX2.OWN_ITEM_CHECKS.test("unit-a2-01.r1:a2-01:0"), "a check of a unit's fixes makes items of its own");
+  const fm = { kind: "other", quote: "Come ti chiami?", problem: "the tu form" };
+  ok(FX2.decisionFor("exam", fm, true) && !FX2.decisionFor("exam", fm, true, "a2") && FX2.OWNER.a1 && !FX2.OWNER.a2 && FX2.EXAM_RULINGS.a1 && !FX2.EXAM_RULINGS.a2 && Array.isArray(FX2.DECISIONS.a1), "the owner's decisions and rulings are A1's: A2 starts with none");
+  // cast.js: the level from the file, its cast sheet by default; a class nobody has is a clash
+  const C = require(path.join(REPO, "tools/content/cast.js"));
+  ok(C._internals.conflict({ people: { Nora: { from: ["Cagliari"] } } }, "Nora", { kind: "class", value: "A2" }) === "Nora is not in the A2 class" && C._internals.conflict({ people: { Pablo: { class: "A1" } } }, "Pablo", { kind: "class", value: "A1" }) === null,
+    "cast: a class from the text; a cast without classes makes any class a clash");
+  const rc = spawnSync(process.execPath, [path.join(REPO, "tools/content/cast.js"), path.join(root2, "content/next/a2.js")], { encoding: "utf8", cwd: root2 });
+  ok(/specs\/a2\/cast\.json/.test(rc.stdout + rc.stderr), "cast.js takes the level from the file (its default cast sheet is specs/a2/cast.json): " + (rc.stdout + rc.stderr).slice(0, 200));
 }
 
 /* ---------------------------------------------------------------- isolation */

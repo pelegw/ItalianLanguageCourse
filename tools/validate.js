@@ -1,9 +1,11 @@
-// usage: node tools/validate.js content/a1.js [...]
-const fs = require("fs");
+// usage: node tools/validate.js [--full] [--targets FILE] content/a1.js [...]
+const fs = require("fs"), path = require("path");
 let bad = 0;
 const err = (m) => { bad++; console.log("  ✗ " + m); };
 const warn = (m) => console.log("  ! " + m); // reported, not a failure
 const FULL = process.argv.includes("--full");
+// --targets FILE: the level's targets.json (default tools/content/specs/<level>/targets.json, read only if present)
+const TARGETS_AT = process.argv.indexOf("--targets"), TARGETS = TARGETS_AT > 0 ? process.argv[TARGETS_AT + 1] : null;
 // a word holds a letter or a digit (a lone dash between a signature and its text is no word)
 const wc = (t) => t.trim().split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
 // the same comparison as ITALIANO.norm in js/core.js: case, punctuation and spacing do not make two sentences different
@@ -12,6 +14,19 @@ const norm = (s) => String(s || "").normalize("NFC").toLowerCase().replace(/[‘
 // FLOOR tagged drills per grammar section, so tagging the existing drills can land before the new ones (tools/content/README.md).
 // The target is 12 per section; a narrow one-rule section may honestly stop short of it, but not under FLOOR.
 const GROWN = 22, FLOOR = 6;
+// A rebuilt unit (In pratica material) of a level after A1: its monologues' length and its phrases come from the level's
+// targets.json (totals.monologues.words [min, max]; perUnit.phrases, a minimum or [min, max]); without them these
+// defaults. A1's rebuilt units keep their bounds (monologues 20-120 words in checkPractice, phrases 20-32).
+const REBUILT_DEFAULT = { listen: [30, 90], phrases: [20, 32] };
+function rebuiltBounds(level, file) {
+  if (level === "A1") return null;
+  const f = file || path.join(__dirname, "content", "specs", level.toLowerCase(), "targets.json");
+  let t = {}; if (fs.existsSync(f)) { try { t = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { err(f + ": " + e.message); } } else if (file) err(f + ": no such file");
+  const pair = (x) => Array.isArray(x) && x.length === 2 && x.every(Number.isInteger) && x[0] <= x[1];
+  const words = ((t.totals || {}).monologues || {}).words, ph = (t.perUnit || {}).phrases;
+  return { listen: pair(words) ? words : REBUILT_DEFAULT.listen,
+    phrases: pair(ph) ? ph : Number.isInteger(ph) ? [ph, Math.max(ph, REBUILT_DEFAULT.phrases[1])] : REBUILT_DEFAULT.phrases };
+}
 // Repeats written before these checks existed ("unit|Italian"; the rebuilt A1 kept one): a drill whose completed sentence is another drill's, a phrase
 // that is a vocab example or dialogue line. Left as they are (indices must not move); nothing new may join them.
 const KNOWN = new Set(["a1-01|Sto molto bene, grazie.", "a2-01|Siamo partiti venerdì sera.", "a2-01|Ho perso il treno delle otto.",
@@ -284,7 +299,7 @@ function checkExam(ex, p) {
   if (ex.questions !== undefined && (!Array.isArray(ex.questions) || ex.questions.length < 3 || !ex.questions.every((q) => Array.isArray(q) && q.length === 3 && q.every(isS)))) p("exam questions must be 3+ of [Italian question, English, model answer]");
 }
 if (require.main !== module) { module.exports = { checkFormats, checkPractice, checkExam, textSentences, realiaText, REALIA, MAP }; return; }
-for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
+for (const f of process.argv.slice(2).filter((a, i, all) => a !== "--full" && a !== "--targets" && all[i - 1] !== "--targets")) {
   let mod = null;
   global.ITALIANO = { register: (m) => { if (mod) err("register called twice"); mod = m; } };
   try { new Function(fs.readFileSync(f, "utf8"))(); } catch (e) { err(f + ": " + e.message); continue; }
@@ -299,6 +314,7 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
   if (mod.exam && !mod.units.some((u) => u.pratica || u.realia || u.listen)) err(mod.level + ": exam (the level's own tasks) needs units with In pratica material");
   const known = (k) => KNOWN.has(k) || (mod.level === "A1" && !(mod.epoch > 1) && KNOWN_A1_1.has(k));
   const filled = new Map(); // a completed drill sentence -> where it first appears in the level
+  const RB = mod.units.some((u) => u.pratica || u.realia || u.listen) ? rebuiltBounds(mod.level, TARGETS) : null;
   mod.units.forEach((u, i) => {
     const p = (m) => err(u.id + ": " + m);
     const want = mod.level.toLowerCase() + "-" + String(i + 1).padStart(2, "0");
@@ -423,7 +439,7 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
         const k = norm(x.q.replace("___", x.a));
         if (filled.has(k) && !known(u.id + "|" + x.q.replace("___", x.a))) p("drill " + i + " repeats " + filled.get(k) + ": " + x.q.replace("___", x.a)); else filled.set(k, u.id + " drill " + i);
       });
-      const PH = rebuilt ? [20, 32] : [10, 18];
+      const PH = rebuilt ? (RB ? RB.phrases : [20, 32]) : [10, 18];
       if (u.phrases.length < PH[0] || u.phrases.length > PH[1]) p("phrases count (want " + PH.join("-") + ") " + u.phrases.length);
       const said = new Set((u.vocab || []).map((v) => norm(v[2])).concat((d.lines || []).map((l) => norm(l[1]))));
       u.phrases.forEach((ph) => { if (said.has(norm(ph[0])) && !known(u.id + "|" + ph[0])) p("phrase is already a vocab example or dialogue line: " + ph[0]); });
@@ -440,6 +456,17 @@ for (const f of process.argv.slice(2).filter((a) => a !== "--full")) {
       else if (!isS(w.prompt) || !isS(w.model) || !Array.isArray(w.words) || w.words.length !== 2) p("writing");
       else { const n = wc(w.model); if (n < w.words[0] * 0.8 || n > w.words[1] * 1.25) p("writing model length " + n + " vs " + w.words); }
       const sp2 = u.speaking || {}; if (!isS(sp2.prompt) || !isS(sp2.model) || !Array.isArray(sp2.points) || sp2.points.length < 3) p("speaking");
+      if (rebuilt && RB) {
+        // after A1 a rebuilt unit has the whole fourth session (In pratica): a transaction, everyday texts and a monologue
+        if (!u.pratica || !(u.realia || []).length || !(u.listen || []).length) p("In pratica: a rebuilt unit needs pratica, realia and listen");
+        (u.listen || []).forEach((x, k) => { const n = x && typeof x.text === "string" ? wc(x.text) : 0; if (n && (n < RB.listen[0] || n > RB.listen[1])) p("listen " + k + ": " + n + " words, want " + RB.listen.join("-") + " (" + mod.level + ")"); });
+        // and what its weekly check of 20 takes from the unit's own material (js/exercises.js quiz20): two true or false on
+        // one of its first four everyday texts or on the transaction, and a match, a sort and a transformation among its tasks
+        const tf2 = (u.realia || []).slice(0, 4).some((x) => ((x && x.tf) || []).length >= 2) || ((u.pratica || {}).tf || []).length >= 2;
+        if (!tf2) p("weekly check of 20: no everyday text among the first four (or transaction) with 2+ true or false");
+        const kinds = new Set((u.tasks || []).map((x) => x && x.t));
+        ["match", "sort", "transform"].forEach((k) => { if (!kinds.has(k)) p("weekly check of 20: no " + k + " task"); });
+      }
     }
     if (/[‘’“”]/.test(JSON.stringify(u))) p("curly quotes present");
   });

@@ -409,6 +409,15 @@ node tools/content/run.js cast identities         (once: the spare names' one id
 node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a packet of exam pieces to replace)
 ```
 
+From A2 on the reads go unit by unit: `node tools/content/run.js unitread prepare <unit>` (same options; `--round N`)
+writes `packets/unitread/<unit>.rN.md` (the staged unit, its specification, a summary of the earlier units, the cast
+sheet and the originality list with its `situations`, which no other packet carries) for one reader, who writes
+`levelread/unit-<unit>.rN.json` in the level-read shape; a check of the fixes against it goes to
+`levelread/check-<unit>.rN.json`. `fix build` and `fix sweep` read every `part*`, `fixcheck*`, `unit-*` and `check-*`
+file there (a `check-*` finding is an item of its own, as fixcheck7 on). The owner's decisions and rulings in fix.js
+are kept per level, so a level being rebuilt starts with none. A staged A2's word check knows the published A1 whole
+(`lexFor`), Le basi from a2-01, and its own endings from the units in `TAUGHT_NEXT.a2`.
+
 - **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key) gathers: the
   whole-level read (`<flow>/levelread/part*.json`: every `must` and `should`, a `note` only when it touches cheap pieces
   such as drills, phrases, lines or statements; a reader's own text kept as `suggestion`; `where` parsed into piece paths,

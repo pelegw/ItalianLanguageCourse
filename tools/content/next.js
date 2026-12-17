@@ -24,23 +24,29 @@ const { stop } = L;
 /* ------------------------------------------------------------ constants */
 // Where each kind of ending is taught in a staged level (for A1 the same map as lib.js TAUGHT since the switch). Keys of
 // lib.js; a unit id the level does not have switches the ending off.
-const TAUGHT_NEXT = { a1: { nominal: "a1-02", numerals: "a1-02", presentAre: "a1-04", presentEreIre: "a1-07", isc: "a1-07", reflexive: "a1-09", ordinals: "a1-12", participle: "a1-18" } };
+// A2 is staged after the published A1 (lexFor), so A1's endings are known from its first unit, and so is the imperative
+// (a1-12); its own: the unit whose specification teaches each.
+const TAUGHT_A1 = { nominal: "a1-02", numerals: "a1-02", presentAre: "a1-04", presentEreIre: "a1-07", isc: "a1-07", reflexive: "a1-09", ordinals: "a1-12", participle: "a1-18" };
+const TAUGHT_NEXT = { a1: TAUGHT_A1,
+  a2: Object.assign({}, TAUGHT_A1, { imperative: "a1-12", clitic: "a2-02", imperfetto: "a2-05", issimo: "a2-07", futuro: "a2-09", condizionale: "a2-10", gerundio: "a2-12", mente: "a2-12", clitic2: "a2-14" }) };
 // Function words every unit may use (articles, prepositions with and without the article, pronouns, conjunctions), and
 // the stubs an apostrophe leaves (dov'è, com'è, cos'è).
 const FUNCTION = new Set(("il lo la i gli le l un uno una di d a ad da in con su per tra fra e ed o ma che non se io tu lui lei noi voi loro mi ti si ci vi me te " +
   "del dello della dei degli delle al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle " +
   "dov com cos quant").split(" "));
 // Words of Le basi a unit may use from the unit that links the deck (README of the specifications, "Numbers, time, dates")
-const BASI = { a1: [
+const BASI_A1 = [
   { from: "a1-04", words: ["c"] }, // c'è, ci sono as ready-made phrases from a1-04
   { from: "a1-08", words: ["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"] },
   { from: "a1-09", words: ["mezzo", "mezza", "meno", "quarto", "mezzogiorno", "mezzanotte"] },
   { from: "a1-10", words: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"] },
-] };
+];
+// at A2 every word of Le basi is known from the first unit
+const BASI = { a1: BASI_A1, a2: [{ from: "a2-01", words: BASI_A1.flatMap((b) => b.words) }] };
 // Le basi decks whose words a unit may use from the unit that links the deck (besides BASI): the alphabet (the letter
 // names of js/basics.js LETTERS and LETTER_ALT, and the signs of an e-mail address) and the countries (the specification's
 // basics-countries.json: countries, nationalities with their plurals, capitals, continents)
-const BASI_DECKS = { a1: { alphabet: "a1-01", countries: "a1-02" } };
+const BASI_DECKS = { a1: { alphabet: "a1-01", countries: "a1-02" }, a2: { alphabet: "a2-01", countries: "a2-01" } };
 const SIGNS_SAID = ["chiocciola", "punto", "trattino", "maiuscola"];
 const KINDS_NEXT = ["drill", "tf", "question", "order", "task", "form"];
 const READERS = ["r1", "r2"], SOLVERS = ["s1", "s2"];
@@ -101,9 +107,12 @@ function setup() {
   S.md = (id) => { const f = path.join(specs, id + ".md"); if (!exists(f)) stop("no specification " + E.rel(f)); return readT(f); };
   S.P = (...a) => path.join(flow, ...a);
   S.names = castNames(S);
-  S.orig = exists(origFile) ? readJ(origFile, "the originality list") : null;
+  // the gates read the titles, names and places; `situations` (the scenes and grammar pairings to avoid) is only for the
+  // specification check and the whole-unit read (fix.js unitread), never for a writer's, reader's or solver's packet
+  S.orig = exists(origFile) ? withoutSituations(readJ(origFile, "the originality list")) : null;
   return S;
 }
+function withoutSituations(o) { if (!o || typeof o !== "object" || Array.isArray(o)) return o; const x = Object.assign({}, o); delete x.situations; return x; }
 function unitArg(S, id) {
   if (!S.T(id)) stop("give a unit of the specifications: " + S.ids.join(", "));
   return id;
@@ -247,8 +256,8 @@ const INFINITIVE = /^\p{Ll}+(are|ere|ire|rre|arsi|ersi|irsi|rsi)$/u;
 function basiRefuse(S) {
   const out = new Set(["zero", "uno", "due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici", "tredici", "quattordici", "quindici", "sedici", "diciassette", "diciotto", "diciannove", "venti"]);
   (BASI[S.lv] || []).forEach((b) => b.words.forEach((w) => { if (w.length > 2) out.add(w); }));
-  const f = path.join(S.specs, "basics-countries.json");
-  if (exists(f)) { const j = readJ(f); (j.pairs || []).forEach((p) => (Array.isArray(p) ? p : Object.values(p)).forEach((x) => { if (typeof x === "string" && !/\s/.test(bare(x))) out.add(bare(x)); })); (j.continents || []).forEach((p) => (Array.isArray(p) ? p : Object.values(p)).forEach((x) => { if (typeof x === "string") out.add(bare(x)); })); }
+  const f = countriesFile(S);
+  if (f) { const j = readJ(f); (j.pairs || []).forEach((p) => (Array.isArray(p) ? p : Object.values(p)).forEach((x) => { if (typeof x === "string" && !/\s/.test(bare(x))) out.add(bare(x)); })); (j.continents || []).forEach((p) => (Array.isArray(p) ? p : Object.values(p)).forEach((x) => { if (typeof x === "string") out.add(bare(x)); })); }
   return out;
 }
 function ledgerStep(S, sub) {
@@ -405,10 +414,12 @@ function alphabetWords() {
   if (names.length < 26) stop(E.rel(f) + ": LETTERS has " + names.length + " names (want 26 and more)");
   return uniq(names.flatMap(words0).concat(SIGNS_SAID));
 }
+// the countries deck's list: the level's own specification, else A1's (the level that brings the deck in)
+function countriesFile(S) { return [path.join(S.specs, "basics-countries.json"), path.join(E.ROOT, "tools", "content", "specs", "a1", "basics-countries.json")].find(exists) || null; }
 // the countries deck: every Italian word of basics-countries.json, nationalities also in the plural
 function countryWords(S) {
-  const f = path.join(S.specs, "basics-countries.json");
-  if (!exists(f)) return [];
+  const f = countriesFile(S);
+  if (!f) return [];
   const j = readJ(f), out = [];
   (j.pairs || []).forEach((p) => Object.entries(p).forEach(([k, v]) => { if (/^en/.test(k) || typeof v !== "string") return; words0(v).forEach((w) => { out.push(w); if (/^nationality|^also/.test(k)) out.push(w.replace(/[oe]$/, "i").replace(/a$/, "e")); }); }));
   (j.continents || []).forEach((c) => words0(Array.isArray(c) ? c[0] : c).forEach((w) => out.push(w)));
@@ -506,6 +517,30 @@ function chunkWords(S, id) {
   return uniq(out.flatMap((x) => L.tokens(norm(x))).filter((w) => /\p{L}/u.test(w)));
 }
 function allowOf(S, id) { const f = S.P("allow", id + ".json"); if (!exists(f)) return new Set(); const a = readJ(f); return new Set((a.words || []).map((w) => String(w).toLowerCase())); }
+// A published lower level as the lexicon reads it: each unit with every Italian text it has beyond what lib.js knownWords
+// reads (the transaction, everyday texts, monologues, true or false, Italian questions, tasks, ordering lines, writing
+// task 2) as extra lines, and the level's exam on its last unit, so that every word and form of it is known.
+function publishedItalian(u) {
+  const out = [], put = (t) => { if (isS(t)) out.push(t); }, it = u.qlang === "it";
+  const onText = (x) => { if (!x) return; (x.tf || []).forEach((y) => put(y[0])); if (it) (x.questions || []).forEach((q) => { put(q.q); (q.options || []).forEach(put); }); };
+  [u.dialogue, u.pratica, u.reading].concat(u.realia || [], u.listen || []).forEach(onText);
+  (u.tasks || []).forEach((k) => {
+    if (k.t === "match") (k.pairs || []).forEach((p) => { put(p[0]); if (k.kind !== "signs") put(p[1]); });
+    if (k.t === "sort") { (k.items || []).forEach((y) => put(y[0])); (k.binsIt || []).forEach(put); }
+    if (k.t === "passage") { put(k.title); put(String(k.text || "").replace(/___/g, " ")); (k.gaps || []).forEach((g) => { put(g.a); (g.options || []).forEach(put); }); }
+    if (k.t === "transform") { put(k.from); put(k.a); (k.also || []).forEach(put); }
+  });
+  (u.realia || []).forEach((r) => (r.questions || []).forEach((q) => { if (it) put(q.q); }));
+  if (u.writing2) put(u.writing2.model);
+  return out;
+}
+function publishedLevel(mod) {
+  const units = mod.units.map((u) => { const x = asOld(u); publishedItalian(u).forEach((t, j) => x.dialogue.lines.push(["", t, "", u.id + " text " + j])); return x; });
+  const ex = mod.exam, last = units[units.length - 1];
+  if (ex && last) [].concat((ex.writing || []).map((w) => w.model), (ex.speaking || []).map((w) => w.model), (ex.forms || []).flatMap((f) => [f.title, f.source].concat((f.fields || []).map((y) => y[0] + " " + (y[1] || "")))), (ex.questions || []).flatMap((q) => [q[0], q[2]]))
+    .forEach((t, j) => { if (isS(t)) last.dialogue.lines.push(["", t, "", "exam " + j]); });
+  return Object.assign({}, mod, { units });
+}
 function lexFor(S, Lg, id, opts) {
   opts = opts || {};
   const units = [];
@@ -514,7 +549,9 @@ function lexFor(S, Lg, id, opts) {
     if (uid === id) { units.push(opts.whole && st ? asOld(st) : synthetic(S, Lg, uid, opts.kept, opts.noSpec)); break; }
     units.push(st ? asOld(st) : synthetic(S, Lg, uid, [], opts.noSpec));
   }
-  const lex = L.lexicon({ [S.lv]: { units } }, id, { taught: TAUGHT_NEXT[S.lv] || {} });
+  // the published levels below this one come first (A1 before a staged A2): every word and form they have is known
+  const below = {}; for (const l of L.LEVELS.slice(0, L.LEVELS.indexOf(S.lv))) if (S.old[l]) below[l] = publishedLevel(S.old[l]);
+  const lex = L.lexicon(Object.assign(below, { [S.lv]: { units } }), id, { taught: TAUGHT_NEXT[S.lv] || {} });
   const rank = S.ids.indexOf(id), basi = new Set(basiKnown(S).filter((b) => S.ids.indexOf(b.from) >= 0 && S.ids.indexOf(b.from) <= rank).flatMap((b) => b.words));
   const allow = allowOf(S, id), chunks = new Set(chunkWords(S, id)), names = new Set([...S.names].map((n) => n.toLowerCase()).concat(placeWords(S, Lg)));
   // the speaker labels of the unit's own texts (Bibliotecario, Barista) are known for its practice items
@@ -683,7 +720,7 @@ function validateStaged(S, mod) {
   const tmpF = S.P(".validate-" + process.pid + ".js");
   fs.mkdirSync(path.dirname(tmpF), { recursive: true });
   fs.writeFileSync(tmpF, "ITALIANO.register(" + JSON.stringify(mod) + ");\n");
-  const r = require("node:child_process").spawnSync(process.execPath, [path.join(E.REPO, "tools", "validate.js"), "--full", tmpF], { encoding: "utf8" });
+  const r = require("node:child_process").spawnSync(process.execPath, [path.join(E.REPO, "tools", "validate.js"), "--full"].concat(exists(path.join(S.specs, "targets.json")) ? ["--targets", path.join(S.specs, "targets.json")] : [], [tmpF]), { encoding: "utf8" });
   fs.rmSync(tmpF, { force: true });
   const out = [];
   for (const line of String(r.stdout || "").split("\n")) {
@@ -693,6 +730,9 @@ function validateStaged(S, mod) {
     // what stageProblems takes as warnings (a form without its fields, a text without true or false yet) and the order of
     // units (a unit merged before an earlier one)
     if (/needs tf or questions|^id should be /.test(msg)) continue;
+    // what the weekly check of 20 takes from a unit (tasks, true or false) comes with the practice step: tolerated until the
+    // unit's practice is complete (coverage.js lists nothing for it), a fault after
+    if (u && /^weekly check of 20: /.test(msg) && (!(u.drills || []).length || COV.practiceNeeds(u, T, S.targets).some((n) => !n.soft))) continue;
     if (u && (!(u.drills || []).length || fieldlessForms(u).length) && /fields must be 3-12|form with answers needs its source|is not in the source/.test(msg)) continue;
     if (SPEC_OVERRIDES.test(msg)) {
       const nm = /^(?:reading length|writing model length) (\d+)/.exec(msg), n = nm ? Number(nm[1]) : NaN, c = countsOf(S, m[1]);
@@ -2442,7 +2482,7 @@ module.exports = function next(env) {
   const [step, sub, unit] = env.pos, S = setup();
   if (step === "ledger") return ledgerStep(S, sub);
   if (step === "status") return statusStep(S);
-  if (step === "fix" || step === "cast") return require("./fix.js")(S, step, sub, unit, module.exports._internals, E);
+  if (step === "fix" || step === "cast" || step === "unitread") return require("./fix.js")(S, step, sub, unit, module.exports._internals, E);
   if (step === "exam") return sub === "merge" ? withMergeLock(S, () => examStep(S, sub)) : examStep(S, sub);
   if (step === "core") {
     const id = unitArg(S, unit);
@@ -2467,7 +2507,7 @@ module.exports = function next(env) {
   }
   stop("unknown step " + step);
 };
-module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast"];
+module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast", "unitread"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
 module.exports._internals = { chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

@@ -11,6 +11,7 @@
      node tools/content/run.js fix read-import <unit>    [--round N]
      node tools/content/run.js fix merge <unit>
      node tools/content/run.js cast                      (the cast check: candidates per unit)
+     node tools/content/run.js unitread prepare <unit>   (same options) [--round N]: the whole-unit read's packet
 
    Nothing here writes Italian: a change comes from a writer's reply, or is copied from the course (a kept item restored
    word for word, a table synchronised with targets.json). */
@@ -170,31 +171,34 @@ const ARTPREP = uRe("\\b(al|allo|alla|all'|ai|agli|alle|dal|dallo|dalla|dall'|da
 // quoted text it names (rule: a closure must match the finding's own subject). `units` (a pattern on the unit id), `kinds`
 // (the finding's kind), `quote` (every quoted text of the finding must match; a finding with no quoted text is closed only
 // with `noQuote`), `problem` (the finding's problem must match), `level` (only a level finding, one naming several units).
-const DECISIONS = [
+// The owner's decisions and rulings below are kept per level ({ a1: ... }): a level being rebuilt starts with none. The
+// level is the one being worked on (S.lv), else the one given (a staged module's), else a1 (the tests call these alone).
+const ofLevel = (m, empty, lv) => m[lv || (S && S.lv) || "a1"] || empty;
+const DECISIONS = { a1: [
   { id: "a", units: /^a1-0[89]$/, kinds: /progression|rule|spec|consistency/, quote: DAY, problem: /habit|article|il \+ day|a1-10/i, why: "decision (a): `il` + day for a habit is a pattern introduced in a1-08 (a1-08 specification); a1-10 keeps the section with the contrast" },
   { id: "g", units: /^a1-0[1-5]$/, kinds: /progression|rule/, quote: ARTPREP, problem: /preposition \+ article|articulated/i, level: true, why: "decision (g): preposition + article forms in a1-01 to a1-05 are fixed chunks there (README section 7, 2026-12-10); the cast candidates once bundled with this finding are items of their own" },
   { id: "b", units: /^a1-12$/, kinds: /progression|rule/, quote: ARTPREP, problem: /preposition \+ article|articulated|nella|dalla|fixed chunk/i, why: "decision (b): preposition + article in a1-12's directions are fixed chunks listed in the a1-12 specification" },
   { id: "h", units: /^a1-(1[3-9]|20)$/, kinds: /progression|rule/, quote: /(^|[^\p{L}])[Ss]e\b/u, problem: /\b'?se'?\b|condition|whether/i, why: "decision (h): `se` is taught in a1-13 as a headword with one fixed pattern (`Se piove, resto a casa.`); sentences with se from a1-13 on stay, before a1-13 they are rewritten" },
   { id: "pomodoro", units: /^a1-07$/, kinds: /progression/, quote: /^Oggi abbiamo la pasta al pomodoro e il pesce con le verdure\.?$/, problem: /pomodoro/i, why: "owner, 2026-12-11: `pomodoro` is allowed in a1-07 as a dish name on the menu (allow/a1-07.json, a1-07 specification): line 4 of the kept dialogue stays word for word" },
   { id: "m", units: /^exam$/, kinds: /other/, quote: /\bti\b|Come ti chiami/, problem: /tu form|in the tu/i, noQuote: false, why: "decision (m): the examiner's questions stay in tu" },
-];
-function decisionFor(id, f, level) {
+] };
+function decisionFor(id, f, level, lv) {
   const frags = quoteFrags(f), t = String(f.problem || "") + " " + String(f.fix || "");
-  return DECISIONS.find((d) => d.units.test(id) && d.kinds.test(String(f.kind || "")) && (!d.level || level) && (!d.problem || d.problem.test(t)) &&
+  return ofLevel(DECISIONS, [], lv).find((d) => d.units.test(id) && d.kinds.test(String(f.kind || "")) && (!d.level || level) && (!d.problem || d.problem.test(t)) &&
     (frags.length ? frags.every((q) => d.quote.test(q)) : d.quote.test(String(f.quote || "")) && String(f.quote || "").trim().length > 0)) || null;
 }
 // a finding a decision closes (the decision's own words), or null
-function closedBy(id, f, level) { const d = decisionFor(id, f, level); return d ? d.why : null; }
+function closedBy(id, f, level, lv) { const d = decisionFor(id, f, level, lv); return d ? d.why : null; }
 // the owner's rulings that do not close a finding but tell the writer how to fix it (README section 7, 2026-12-11); each
 // is added to every item whose finding it matches
-const RULINGS = [
+const RULINGS = { a1: [
   { id: "i", units: /^a1-13$/, where: /grammar\[2\]\.body/, problem: /ci vuole|ci vogliono/i, why: "decision (i): the a1-13 body explains both uses of ci vuole / ci vogliono: time (`Ci vuole un'ora.`) and what is needed (`Per la torta ci vogliono sei uova.`)" },
   { id: "j", units: /./, problem: /guarisca|Lei imperative/i, why: "decision (j): Lei imperatives beyond the fixed formulas scusi, senta, mi dica, prego are not used: `Auguri, guarisca presto!` becomes `Buona guarigione!`" },
   { id: "k", units: /^a1-04$/, where: /grammar\[2\]\.body/, problem: /after di|\bdi\b.*article|over-general/i, why: "decision (k): the a1-04 rule is rewritten to agree with Le basi: after di the article stays (`la capitale della Francia`, `il nord della Spagna`); only a few set phrases drop it" },
   { id: "l", units: /^a1-(10|13|18)$/, where: /grammar\[\d\]\.(body|h)|grammar\[\d\]\.table/, problem: /sentire|partire|avuto|neither the heading|five rows|regular/i, why: "decision (l): a table that carries an extra prescribed row (sentire in a1-10, partire in a1-13, avuto in a1-18) gets one sentence in the body naming it and saying it is regular; the heading is corrected in targets.json (`Irregular participles, avuto, and past time words` in a1-18) and goes in by itself" },
   { id: "n", units: /^a1-(1[1-9]|20)$/, problem: /palestra|gym|Giulia's (house|door|flat)|talked to the door|step by step|discovers/i, why: "decision (n): Tom knows Giulia's house from a1-11 on and the gym (Palestra Energia, via Mazzini) from a1-08 on: rewrite the setting or lines so that they fit (he does not ask the way to either)" },
   { id: "n8", units: /^a1-(09|1\d|20)$/, problem: /palestra|gym/i, why: "decision (n): Tom knows the gym (Palestra Energia, via Mazzini) from a1-08 on" },
-];
+] };
 // The owner's rulings on single items (README section 7, 2026-12-11), by unit and item key (the key of a level-read
 // finding is stable across builds): `close` closes the item with the ruling's words; `open` sends it to the writer with the
 // ruling as a decision finding (and `paths` as its pieces when it has none); `done` closes it the same way where the unit
@@ -204,7 +208,7 @@ const RULINGS = [
 const NAMES_TASK = "owner, 2026-12-11 (the names task): the spare names' identity table was rewritten by hand (cast.json `identities`, shown in this packet, with a `family` note per name); follow it and the names task's finding on each piece (levelread fixcheck11): the person named keeps that identity, or the sentence moves to the name the finding gives";
 const NAMES_SUPERSEDED = "owner, 2026-12-11 (the names task): superseded: the identity table was rewritten by hand (cast.json `identities`), under which some of this finding's sentences are right as they are (Paola the cook); every clash it named is a live item of its own (spare:<unit> and the names task's findings, levelread fixcheck11)";
 const SPARE_RULING ="owner, 2026-12-11: the spare names keep ONE identity each (the table `identities` in cast.json, shown in this packet); change the sentences so that each person keeps it, or use a name whose identity fits, or a name of the unused list";
-const OWNER = {
+const OWNER = { a1: {
   "a1-08|read:part2:a1-08:11": { open: "owner, 2026-12-11: the writer kept this twice while its quoted text is still in the unit: fix it, or, if the text is no longer the fault given the unit as it stands, answer `resolved` with why (two readers judge it)" },
   "a1-01|read:part1:a1-01:6": { close: "decision (g): preposition + article forms in a1-01 to a1-05 are fixed chunks there; this finding (nella and the other articulated prepositions used as chunks from the first unit) is closed by it" },
   "a1-08|read:part2:a1-08:10": { close: "owner, 2026-12-11: \"Vi aspettiamo!\" is a poster formula, listed as a fixed formula of a1-08 (a1-08 specification)" },
@@ -283,16 +287,18 @@ const OWNER = {
   // the last two closures before the switch (owner, 2026-12-11; README section 7)
   "a1-12|read:fixcheck10:a1-12:0": { close: "owner, 2026-12-11 (before the switch): drills[55] stays as it is: its English (an imperative, `always have ...`) decides between abbi and hai" },
   "a1-07|need:question:dialogue": { open: "owner, 2026-12-11: each question's `evidence` is a whole line of the dialogue, or a whole sentence of one, copied exactly (any length; \"Un tavolo per uno?\" is accepted), or 20+ characters copied exactly from one line" },
-};
+} };
 function ownerRule(id, y, u) {
   // a level-read finding on the spare names (decision (o)) that went to the owner is answered by the identity table now:
   // one with a piece goes to the writer with the table; one about the old `spare` sheet itself is closed
-  if (!OWNER[id + "|" + y.key] && y.status === "decide" && (y.finding || []).some((f) => /spare.name|decision \(?o\)?|spare sheet|cast\.json spare/i.test(String(f.problem || "")))) {
+  // (A1's spare names, 2026-12-11)
+  const OW = ofLevel(OWNER, {});
+  if ((S ? S.lv : "a1") === "a1" && !OW[id + "|" + y.key] && y.status === "decide" && (y.finding || []).some((f) => /spare.name|decision \(?o\)?|spare sheet|cast\.json spare/i.test(String(f.problem || "")))) {
     if ((y.targets || []).length) { y.finding = y.finding.concat([{ kind: "decision", problem: SPARE_RULING, quote: null }]); y.status = "open"; delete y.decide; y.history = (y.history || []).concat([{ round: "build", owner: SPARE_RULING, result: "set open: the spare names' identity table answers it" }]); }
     else { y.status = "closed"; y.closed = "owner, 2026-12-11: the spare names' table is now `identities` in cast.json, written once and authoritative; the clashes with it are the unit's `spare:` item"; delete y.decide; }
     return;
   }
-  const r = OWNER[id + "|" + y.key]; if (!r) return;
+  const r = OW[id + "|" + y.key]; if (!r) return;
   const mark = (txt) => { if (!(y.history || []).some((h) => h.owner === txt)) y.history = (y.history || []).concat([{ round: "build", owner: txt, result: txt }]); };
   if (r.close) { if (y.status !== "closed") { y.status = "closed"; y.closed = r.close; delete y.decide; mark(r.close); } return; }
   // the unit already does what the ruling asks: closed with the ruling's words (a "done" whose quoted text is still there
@@ -309,7 +315,7 @@ function ownerRule(id, y, u) {
     if (y.status === "decide") { y.status = "open"; delete y.decide; mark("set open by the owner's ruling"); }
   }
 }
-const rulingsFor = (id, f) => RULINGS.filter((r) => r.units.test(id) && (!r.where || r.where.test(String(f.where || ""))) && (!r.problem || r.problem.test(String(f.problem || "") + " " + String(f.quote || ""))));
+const rulingsFor = (id, f) => ofLevel(RULINGS, []).filter((r) => r.units.test(id) && (!r.where || r.where.test(String(f.where || ""))) && (!r.problem || r.problem.test(String(f.problem || "") + " " + String(f.quote || ""))));
 // The alternative of a point (coverage.js `alternativesOf`) that replacing the drill at `path` with `nd` takes below two
 // drills: the refusal's text, or null. A drill counts as coverage.js counts it (on the point, answered with the alternative).
 function altLost(u, path, nd, list) {
@@ -325,7 +331,7 @@ function altLost(u, path, nd, list) {
   }
   return null;
 }
-const OWN_ITEM_CHECKS = /^fixcheck([7-9]|1\d):/;
+const OWN_ITEM_CHECKS = /^(fixcheck([7-9]|1\d)|check-[a-z]\d-\d\d\.r\d+):/;
 // the cast-check clashes the user did not defer to the names task (deferred-names.json `castCandidates`, by unit and quote)
 function undeferred(list, def) {
   const key = (c) => c.unit + "\u0000" + String(c.quote || "").trim(), d = new Set(((def && def.castCandidates) || []).map(key));
@@ -365,8 +371,51 @@ const DIGIT_SPOKEN = /\b\d{1,2}[:.]\d{2}\b|\b\d+,\d{1,2}\b|\b\d+ (euro|€)|€ 
 // spelling aloud as bare capitals ("W, A, L, K", "H-A-R-R-I-S"), or with the letter names of another convention
 const SPELL_CAPS = /\b[A-Z]\b(?:[,.\-]? *\b[A-Z]\b){2,}/;
 const SPELL_OTHER = /\bvu doppia\b|\bkappa\b/i;
-// the level-read files: part1..9 (whole-level reads) and fixcheck1..19 (checks of each fix against its finding)
-const readFiles = () => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => "part" + n).concat(Array.from({ length: 19 }, (_, k) => "fixcheck" + (k + 1))).map((n) => S.P("levelread", n + ".json")).filter(exists).map((f) => [path.basename(f, ".json"), readJ(f)]);
+// the level-read files in levelread/: partN (whole-level reads, A1) and fixcheckN (checks of each fix against its finding,
+// A1); per unit unit-<unit>.rN (the whole-unit read) and check-<unit>.rN (a check of its fixes). Other files there (the
+// specification check, orig-<unit>.json) are not findings. In that order, by number.
+const READ_FILE = /^(part\d+|fixcheck\d+|unit-[a-z]\d-\d\d\.r\d+|check-[a-z]\d-\d\d\.r\d+)\.json$/;
+const READ_ORDER = ["part", "fixcheck", "unit-", "check-"];
+function readFileNames(dir) {
+  const rank = (f) => READ_ORDER.findIndex((x) => f.startsWith(x));
+  return exists(dir) ? fs.readdirSync(dir).filter((f) => READ_FILE.test(f)).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, undefined, { numeric: true })) : [];
+}
+const readFiles = () => { const terms = origTerms(); return readFileNames(S.P("levelread")).map((f) => [path.basename(f, ".json"), scrubRead(readJ(S.P("levelread", f)), terms)]); };
+// The originality list never reaches a writer, reader or solver through a finding: a finding's text (problem, fix, quote)
+// that holds one of its titles, names (not the cast's), places or situations' scenes is replaced or dropped, and the
+// entry's id (`orig`, which the unit reader gives for an originality finding) stays in the level-read file only.
+const ORIG_WITHHELD = "originality: this piece matches a published course (the entry is held by the orchestrator, not shown here). Change its scene, people, place or wording so that it is this course's own; keep what the piece teaches";
+function origEntries(o) {
+  const out = [], add = (list, pre, text) => (Array.isArray(list) ? list : []).forEach((x, i) => { const t = text(x); if (isS(t)) out.push({ id: (x && typeof x === "object" && isS(x.id)) ? x.id : pre + (i + 1), part: pre, entry: x, text: t }); });
+  if (!o || typeof o !== "object") return out;
+  add(o.titles, "T", (x) => (typeof x === "string" ? x : x && x.title)); add(o.names, "N", (x) => (typeof x === "string" ? x : x && x.name));
+  add(o.places, "P", (x) => (typeof x === "string" ? x : x && x.place)); add(o.situations, "S", (x) => (typeof x === "string" ? x : x && x.scene));
+  return out;
+}
+function origTerms(o) {
+  if (o === undefined) o = S && S.origFile && exists(S.origFile) ? readJ(S.origFile, "the originality list") : null;
+  const cast = (S && S.names) || new Set(), esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), words = (t) => norm(t).split(" ").filter(Boolean);
+  // an entry whole (a word on its own), or for a longer entry (a scene) any run of four of its words in a row
+  return origEntries(o).filter((e) => e.text.trim().length >= 3 && !(e.part === "N" && cast.has(e.text))).flatMap((e) => {
+    const whole = new RegExp("(^|[^\\p{L}])" + esc(e.text.trim()) + "(?![\\p{L}])", "iu"), w = words(e.text), runs = [];
+    for (let k = 0; k + 4 <= w.length; k++) runs.push(" " + w.slice(k, k + 4).join(" ") + " ");
+    return [{ test: (t) => whole.test(t) || (runs.length > 0 && runs.some((r) => (" " + words(t).join(" ") + " ").includes(r))) }];
+  });
+}
+function scrubFinding(f, terms) {
+  if (!f || typeof f !== "object") return f;
+  const g = Object.assign({}, f), leak = (t) => isS(t) && terms.some((re) => re.test(t));
+  delete g.orig;
+  if (leak(g.problem) || (f.orig && !isS(g.problem))) g.problem = ORIG_WITHHELD;
+  if (leak(g.fix)) g.fix = null;
+  if (leak(g.quote)) g.quote = null;
+  return g;
+}
+function scrubRead(j, terms) {
+  if (!j || typeof j !== "object" || (!terms.length && !JSON.stringify(j).includes("\"orig\""))) return j;
+  const units = {}; Object.entries(j.units || {}).forEach(([k, l]) => { units[k] = Array.isArray(l) ? l.map((f) => scrubFinding(f, terms)) : l; });
+  return Object.assign({}, j, { units }, Array.isArray(j.level) ? { level: j.level.map((f) => scrubFinding(f, terms)) } : {});
+}
 // the findings of a level-read file that concern one unit: [key, finding, level?]
 const findingsFor = (pn, j, id) => ((j.units || {})[id] || []).map((f, k) => [pn + ":" + id + ":" + k, f, false]).concat((j.level || []).map((f, k) => [pn + ":level:" + k, f, true]).filter(([, f]) => namesUnit(String(f.where), id)));
 function buildStep(units) {
@@ -524,7 +573,7 @@ function buildStep(units) {
         // kept twice by the writer: it stays with the owner (a build does not send it back to the writer)
         { const hs = o.history || [], sw = hs.findIndex((h) => h.sweep), kk = sw >= 0 && hs.slice(sw).some((h) => /kept by the writer/.test(h.result || ""));
           if (y.status === "open" && ((o.status === "decide" && /^kept twice/.test(String(o.decide || ""))) || (kk && o.status === "open" && (it.finding || []).some((f) => quoteFrags(f).some((q) => whereQuoted(u, q, allStrings(u)).length))))) { y.status = "decide"; y.decide = o.decide || "kept twice by the writer while its quoted text is still in the unit (" + hs[sw].sweep + ")"; } }
-        if (o.status === "closed" && y.status !== "closed" && !(OWNER[id + "|" + it.key] || {}).close) y.history = (o.history || []).concat([{ round: "build", result: "reopened: the decision that closed it (" + String(o.closed || "").slice(0, 120) + ") does not name this finding's kind and quoted text" }]);
+        if (o.status === "closed" && y.status !== "closed" && !(ofLevel(OWNER, {})[id + "|" + it.key] || {}).close) y.history = (o.history || []).concat([{ round: "build", result: "reopened: the decision that closed it (" + String(o.closed || "").slice(0, 120) + ") does not name this finding's kind and quoted text" }]);
       }
       y.history = y.history || [];
       // an owner's decision added to an item already done asks for it again
@@ -546,7 +595,7 @@ function buildStep(units) {
     // "done" means the finding is gone (rule 2): every done item is checked again; what remains reopens it and is said
     const ctx = mergedCtx(id);
     next.forEach((y) => { if (y.status !== "done") return; const rem = remainsOf(u, y, ctx); if (!rem.length) return; y.status = "open"; y.history = (y.history || []).concat([{ round: "build", result: "reopened: what the finding names is still there", why: rem }]); (reopened[id] = reopened[id] || []).push(y.id); });
-    next.forEach((y) => { if (y.status === "open" && !(OWNER[id + "|" + y.key] || {}).close && (y.history || []).some((h) => /^reopened: the decision/.test(h.result)) && !(reopened[id] || []).includes(y.id)) (reopened[id] = reopened[id] || []).push(y.id); });
+    next.forEach((y) => { if (y.status === "open" && !(ofLevel(OWNER, {})[id + "|" + y.key] || {}).close && (y.history || []).some((h) => /^reopened: the decision/.test(h.result)) && !(reopened[id] || []).includes(y.id)) (reopened[id] = reopened[id] || []).push(y.id); });
     // the sweep (rule 4): a finding whose quoted text is still in the unit, that no live item answers for and no decision
     // closes, opens its item again (a writer's keep of it included: kept a second time, it goes to the owner)
     { const sw = sweepOf({ units: [u] }, S.P("levelread"), null, next).filter(unanswered);
@@ -636,7 +685,7 @@ function groupItems(u, items) {
 // number used twice are replaced; the examiner's questions stay in tu.
 // the owner's rulings on the exam findings of the third check (fixcheck9; README section 7, ruling b), by finding key: the
 // ruling goes with the finding to the writer; `paths` names the pieces when the finding's `where` does not
-const EXAM_RULINGS = {
+const EXAM_RULINGS = { a1: {
   "fixcheck9:exam:0": { ruling: "owner, 2026-12-11 (ruling b): the model drops the reflexive passato prossimo (not taught at A1): `È stata una bella serata.` in place of `Mi sono divertita tanto.`" },
   "fixcheck9:exam:1": { ruling: "owner, 2026-12-11 (ruling b): writing[2] becomes a task no unit sets: a note to a neighbour while you are away (what to do, when you are back, thanks); its model is near none of the units' sentences" },
   "fixcheck9:exam:2": { paths: ["exam.questions[0]", "exam.questions[1]", "exam.questions[3]", "exam.questions[9]"], ruling: "owner, 2026-12-11 (ruling b): the model answers of the examiner's questions are one consistent candidate who is not a person of the cast's stories or of the identity table: French, from Parigi, a nurse (infermiera), 32, who speaks French and English; every answer agrees with the others (the name: EXAM_OWNER_ITEMS, sixth pass)" },
@@ -646,19 +695,19 @@ const EXAM_RULINGS = {
   // owner, 2026-12-11 (before the switch): supersedes the lead's ruling ("not allowed as an exam chunk") and closes the item
   "fixcheck10:exam:1": { close: "owner, 2026-12-11 (before the switch): `dare da mangiare a` is allowed in the exam's model as a fixed everyday chunk (allow/exam.json); the model stays as it is" },
   "fixcheck9:exam:4": { ruling: "owner, 2026-12-11 (ruling b): the speaking model does not open with a unit's example sentence (a1-02: `Il Portogallo è piccolo, ma molto bello.`): another country or another opening" },
-};
+} };
 // The owner's items on the exam that no finding names (sixth pass, 2026-12-11; README section 7): `part` and the `quote`
 // (a whole word) the pieces of that part must lose. The speaking models are separate sample answers, not the candidate of
 // the examiner's questions, so only `questions` is named.
-const EXAM_OWNER_ITEMS = [
+const EXAM_OWNER_ITEMS = { a1: [
   { key: "candidate", part: "questions", quote: "Marie", ruling: "owner, 2026-12-11 (sixth pass): the model candidate of the examiner's questions is not a person of the cast. Marie is a cast classmate (a1-01, a1-02): the candidate takes a name that is neither on the cast sheet nor in the identity table nor in its unused list: Sophie (allowed for the exam only, allow/exam.json). The candidate stays French, from Parigi, infermiera, 32; change only the name (`Mi chiamo Sophie.`)" },
-];
+] };
 const examHolding = (ex, x) => ((ex || {})[x.part] || []).map((w, i) => (new RegExp("(^|[^\\p{L}])" + x.quote + "(?![\\p{L}])", "u").test(JSON.stringify(w)) ? i : -1)).filter((i) => i >= 0);
 function examBuild(parts) {
   const ex = S.staged.exam, keys = I.examKeys(S), f = S.P("fix", "exam.work.json"), before = exists(f) ? readJ(f) : { items: [] }, was = new Map(before.items.map((x) => [x.key, x]));
   const PART = { writing: "examwriting", forms: "examform", speaking: "examspeaking", questions: "examq" }, items = [], js = (v) => xnorm(JSON.stringify(v));
   for (const [pn, j] of parts) [].concat(((j.units || {}).exam || []).map((x, k) => [pn + ":exam:" + k, x]), (j.level || []).map((x, k) => [pn + ":level:" + k, x]).filter(([, x]) => /\bexam\./.test(String(x.where)))).forEach(([key, x]) => {
-    const rul = EXAM_RULINGS[key], dec = decisionFor("exam", x, true), refs = [...String(rul && rul.paths ? rul.paths.join(" ") : x.where).matchAll(/exam\.(writing|forms|speaking|questions)\[(\d+)\]/g)];
+    const rul = ofLevel(EXAM_RULINGS, {})[key], dec = decisionFor("exam", x, true), refs = [...String(rul && rul.paths ? rul.paths.join(" ") : x.where).matchAll(/exam\.(writing|forms|speaking|questions)\[(\d+)\]/g)];
     const frags = quoteFrags(x), there = frags.filter((q) => js(ex).includes(xnorm(q).replace(/"/g, '\\"')));
     refs.forEach((m, n) => {
       const part = m[1], i = Number(m[2]), piece = (keys[part] || [])[i] || PART[part] + ":" + i, k = key + (refs.length > 1 ? ":" + n : "");
@@ -682,7 +731,7 @@ function examBuild(parts) {
     phoneClashes(S.staged.units, ex).forEach((x) => { if (!items.some((y) => y.path === "exam." + x.part + "[" + x.i + "]" && y.status === "open")) gate("gate:phone:" + x.n + ":" + x.part + "[" + x.i + "]", x.part, x.i, "the telephone number " + x.n + " is used already (" + x.first + "): every number is used once", x.n); });
     // the owner's items on the exam (EXAM_OWNER_ITEMS): open on each piece of the part that still holds the quoted text;
     // an earlier item whose piece no longer holds it is done
-    EXAM_OWNER_ITEMS.forEach((x) => { const hold = examHolding(ex, x);
+    ofLevel(EXAM_OWNER_ITEMS, []).forEach((x) => { const hold = examHolding(ex, x);
       hold.forEach((i) => { const k = "owner:" + x.key + ":" + x.part + "[" + i + "]", o = was.get(k), old = ex[x.part][i];
         items.push({ id: o ? o.id : nextId(), key: k, piece: (keys[x.part] || [])[i] || PART[x.part] + ":" + i, path: "exam." + x.part + "[" + i + "]", severity: "must", finding: [{ from: "owner ruling", kind: "decision", severity: "must", problem: x.ruling, quote: x.quote }], first: o && o.first !== undefined ? o.first : old, old, status: "open", history: (o && o.history) || [] }); });
       before.items.filter((o) => o.key.startsWith("owner:" + x.key + ":") && !items.some((y) => y.key === o.key)).forEach((o) => items.push(Object.assign({}, o, { status: "done" }))); }); }
@@ -701,12 +750,12 @@ function phoneClashes(units, ex) {
 }
 // The owner's rulings of 2026-12-11 (g) that open new items: each on the pieces that hold its quoted texts (`quotes`: the
 // faulty texts, gone when it is done; `also`: texts whose pieces go with it, which may stay)
-const OWNER_ITEMS = {
+const OWNER_ITEMS = { a1: {
   "a1-20": [{ key: "dire-di", quotes: ["Il medico le ha detto di restare a letto"], problem: "owner, 2026-12-11 (ruling g): \"Il medico le ha detto di restare a letto e di ___ molto\": dire di + infinitive is not A1: rewrite the text with gaps so that it says this within A1 (the gaps and their options change with it)" }],
   "a1-12": [{ key: "entri", quotes: ["Entri da qui."], problem: "owner, 2026-12-11 (ruling g): \"Entri da qui.\" is a Lei form among tu answers (\"Esci da qui.\", \"Qui non puoi fumare.\"): make the answers consistent, in tu" }],
   "a1-13": [{ key: "trip-time", quotes: ["quaranta minuti"], also: ["trentotto minuti", "8:48", "otto e quarantotto"], problem: "owner, 2026-12-11 (ruling g): the train leaves at 8:10 and arrives at 8:48 (thirty-eight minutes), but the unit also calls the trip \"quaranta minuti\": make the times and the phrase agree everywhere in the unit (the dialogue, the transaction, the ticket and its statements, the table's example), changing what must change in one answer" }],
   "a1-17": [{ key: "reviews", quotes: ["Roberto, Torino", "ad agosto fa caldo", "Chiara, Milano"], problem: "owner, 2026-12-11 (ruling g): the reviews' signatures keep the identity table (Roberto and Chiara: see the table; Chiara is from Roma), and \"ad agosto fa caldo\" is weather, taught in a1-19: say it within a1-17 (the reading, its English and its exercises change together)" }],
-};
+} };
 // The owner's decisions of 2026-12-11 that name a piece (README section 7): each adds its finding to the item already on
 // that piece, or makes an item. Headings that targets.json corrected go in by themselves (`sync-h`).
 function decisionItems(u) {
@@ -725,7 +774,7 @@ function decisionItems(u) {
   // body sentence naming it
   if (id === "a1-09") body(0, "decision:a:body", "owner, 2026-12-11 (ruling a): the present of **aprire** (to open) is taught in this section (its table takes a column or rows for it): one body sentence names aprire and says it is a regular -ire verb (**apro, apri, apre**), not a reflexive one", "must");
   // owner, 2026-12-11 (ruling g): new items, each on the pieces that hold its quoted text (found over the whole unit)
-  (OWNER_ITEMS[id] || []).forEach((x) => { const all = allStrings(u), ps = uniq(x.quotes.concat(x.also || []).flatMap((q) => whereQuoted(u, q, all).map((p) => [piecePath(p) || p, q])).filter(([p]) => kindOf(p)).map((z) => z.join("\u0000"))).map((z) => z.split("\u0000")), seen = new Set();
+  (ofLevel(OWNER_ITEMS, {})[id] || []).forEach((x) => { const all = allStrings(u), ps = uniq(x.quotes.concat(x.also || []).flatMap((q) => whereQuoted(u, q, all).map((p) => [piecePath(p) || p, q])).filter(([p]) => kindOf(p)).map((z) => z.join("\u0000"))).map((z) => z.split("\u0000")), seen = new Set();
     const targets = ps.filter(([p]) => (seen.has(p) ? false : seen.add(p))).map(([p, q]) => Object.assign(t(p), { anchor: q }));
     if (targets.length) out.push({ key: "owner:" + x.key, from: "owner ruling (2026-12-11)", kind: "replace", severity: "must", cheap: targets.every((y) => CHEAP_KINDS.has(y.kind)), finding: [{ kind: "decision", problem: x.problem, quote: x.quotes.join(" / ") }], targets }); });
   if (id === "a1-16") body(1, "decision:q:body", "parity (2026-12-11): one sentence in this body teaches the question of da + time, **Da quanto tempo ...?** (How long have you ...?), answered with da + time (**Da quanto tempo abiti qui? Da due mesi.**)", "must");
@@ -1847,10 +1896,11 @@ function rejudgeStep(id) {
 }
 
 /* ------------------------------------------------------------ the sweep: is every finding's quoted text gone? */
-// For every finding of every level-read file (part*, fixcheck*), whether its quoted text is still in the staged unit it
+// For every finding of every level-read file (part*, fixcheck*, unit-*, check-*), whether its quoted text is still in the staged unit it
 // concerns, and the item that answers for it. Pure: the staged module, the level-read folder and the worklists' folder.
 function sweepOf(mod, readDir, workDir, items) {
-  const files = fs.existsSync(readDir) ? fs.readdirSync(readDir).filter((f) => /^(part|fixcheck)\d+\.json$/.test(f)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((f) => [path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(readDir, f), "utf8"))]) : [];
+  const lv = mod.level ? String(mod.level).toLowerCase() : null;
+  const files = readFileNames(readDir).map((f) => [path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(readDir, f), "utf8"))]);
   const out = [];
   for (const u of mod.units || []) {
     const all = allStrings(u), wf = workDir && path.join(workDir, u.id + ".work.json"), W = items ? { items } : wf && fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, "utf8")) : { items: [] };
@@ -1866,7 +1916,7 @@ function sweepOf(mod, readDir, workDir, items) {
       const res = rv ? "resolved (" + rv.id + ", round " + rv.resolved.round + "): " + rv.resolved.why : null;
       // a finding whose remaining quoted piece the writer kept (a keep-only round after the merge that found it still there)
       const kp = cands.map(prim).find((y) => y && y.status === "done" && keptAfterMerge(y)), kept = kp ? "kept by the writer (" + kp.id + ")" : null;
-      const dec = closedBy(u.id, f, level) || res || kept;
+      const dec = closedBy(u.id, f, level, lv) || res || kept;
       out.push({ unit: u.id, key, severity: f.severity || "should", kind: f.kind, quoted: frags.length > 0, present, where: here.map(([q, ps]) => ({ quote: q, at: ps })), item: item ? { id: item.id, status: item.status } : null, closed: dec || (item && item.status === "closed" ? item.closed : null) });
     }
   }
@@ -1888,6 +1938,39 @@ function sweepStep() {
   const tot = list.filter((x) => x.present).length, un = list.filter(unanswered).length;
   NOTE("sweep: " + list.length + " findings, " + tot + " still quoted in the staged file, " + un + " of them with no live item and no decision (" + E.rel(S.P("fix", "sweep.json")) + ")" + (un ? "; run fix build" : ""));
 }
+/* ------------------------------------------------------------ the whole-unit read */
+// `unitread prepare <unit>`: the packet for one careful read of a whole staged unit (README "Fix rounds"): the unit as
+// staged, its specification, a short summary of the earlier staged units, the cast sheet and the originality list (with
+// its `situations`, which no writer, reader or solver ever sees). The reader writes levelread/unit-<unit>.rN.json, which
+// fix build reads like a level-read file.
+const UNITREAD_KINDS = ["italian", "english", "exercise", "progression", "spec", "consistency", "cast", "originality", "other"];
+function earlierSummary(id) {
+  const ids = S.ids.slice(0, S.ids.indexOf(id));
+  return ids.map((x) => {
+    const u = S.staged.units.find((y) => y.id === x);
+    if (!u) return "- " + x + ": not staged yet";
+    const texts = [u.dialogue && "dialogue \"" + u.dialogue.title + "\" (" + u.dialogue.setting + ")", u.pratica && "transaction \"" + u.pratica.title + "\"", u.reading && "reading \"" + u.reading.title + "\""].filter(Boolean);
+    return "- " + x + " " + u.title + " (" + u.subtitle + "). Can: " + (u.goals || []).join("; ") + ". Grammar: " + (u.grammar || []).map((g) => g.h).join(" | ") + ". Texts: " + texts.join("; ") + ".";
+  }).join("\n") || "(none: this is the first unit)";
+}
+function unitReadPrepare(id) {
+  const u = stagedU(id), r = R(), me = S.P("packets", "unitread", id + ".r" + r + ".md"), out = S.P("levelread", "unit-" + id + ".r" + r + ".json");
+  const castF = path.join(S.specs, "cast.json"), orig = exists(S.origFile) ? readJ(S.origFile, "the originality list") : null;
+  const listed = origEntries(orig).map((e) => ({ id: e.id, [{ T: "title", N: "name", P: "place", S: "situation" }[e.part]]: e.entry }));
+  const example = { units: { [id]: [{ where: "drills[3]", quote: "the exact text of the piece, copied", kind: "italian", severity: "must", problem: "what is wrong, in one or two sentences", fix: "what to do, or the corrected Italian with its English" }] }, level: [] };
+  const md = "# Whole-unit read: " + id + " (" + S.Lv + "), round " + r + "\n\n## Your job\n\nRead the whole unit below as a careful teacher and native-level reader of Italian would, and report every fault. Check: the Italian (correct, natural, what a person would say there); the English (faithful to the Italian); every exercise (one right answer, decided by what the learner sees; proofs and evidence are words of their text); the progression (only words and grammar the unit and the earlier units teach; the specification's limits); the unit against its specification (what it must teach and contain); consistency with the earlier units and the cast sheet (people, places, dates, facts); and originality (below).\n\n" +
+    "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer file.\n- Write `" + out + "` containing only the JSON described at the end.\n\n" +
+    "## Originality\n\nThe originality list below names titles, people, places and situations (scenes, and the grammar each is paired with) of a published course, each with an `id`. Any scene, grammar-scene pairing, title, name, place or plot element of this unit that matches an entry of the list is a `must` of kind `originality`: give the entry's id in `orig` (for example `\"orig\": \"S3\"`), and in `problem` and `fix` say in your own words only what in OUR unit must change (\"the dialogue's scene and its turn of events\", \"another first name for the neighbour\"). Never quote, name or paraphrase the list entry anywhere in your answer: your findings are passed on to writers who must not see the list (a finding that holds a title, name, place or scene of the list loses that text). Everyday formulas of the language belong to nobody and are no match.\n\n" +
+    "## The unit's specification\n\n" + S.md(id).trim() + "\n\n" +
+    "## The earlier units (summary)\n\n" + earlierSummary(id) + "\n\n" +
+    "## The cast sheet\n\n" + (exists(castF) ? E.fence(JSON.stringify(readJ(castF, "the cast sheet"), null, 1), "json") : "(none)") + "\n\n" +
+    "## The originality list\n\n" + (orig ? E.fence(JSON.stringify(listed, null, 1), "json") : "(none)") + "\n\n" +
+    "## The unit as staged\n\nPaths count from 0: `drills[3]` is the fourth drill, `dialogue.lines[2]` the third line, `realia[0].tf[1]` the second statement on the first everyday text.\n\n" + E.fence(JSON.stringify(u, null, 1), "json") + "\n\n" +
+    "## Output format\n\n" + E.fence(JSON.stringify(example, null, 1), "json") + "\n\nOne entry per fault under `units` → `" + id + "`. `where`: the piece's path (several separated by commas); `quote`: the faulty text copied exactly from the unit (it is how the fault is found again; several separated by \" / \"); `kind`: one of " + UNITREAD_KINDS.join(", ") + "; `severity`: `must` (wrong: an error, two right answers, a broken rule, an originality match), `should` (unnatural, unclear, a weak exercise) or `note`; `fix`: what to do, or the corrected text; `orig` only on an originality finding (the list entry's id). `level` stays empty. An empty list under the unit means no fault was found.\n";
+  I.packetOf(me, md);
+  NOTE(id + " unit read, round " + r + ": " + E.rel(me) + " -> " + E.rel(out) + (orig ? "" : " (no originality list at " + E.rel(S.origFile) + ")"));
+}
+
 /* ------------------------------------------------------------ the cast check */
 const identityLine = (e) => [e.nationalityEn ? e.nationalityEn : null, e.from ? "from " + e.from : null, e.lives ? "lives in " + e.lives : null, e.job ? "job " + [].concat(e.job).slice(0, 2).join("/") + (e.jobEn ? " (" + [].concat(e.jobEn).join("/") + ")" : "") : null, e.studies ? "studies " + e.studies : null, e.surname ? "surname " + e.surname : null, e.secondOf ? "the second " + e.secondOf + " (renamed in " + (e.units || []).join(", ") + ")" : null].filter(Boolean).join("; ") || "(no fact yet: the first use sets them)";
 function castStep(sub) {
@@ -1922,6 +2005,7 @@ function castStep(sub) {
 module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
   S = S0; I = I0; E = E0;
   if (step === "cast") return castStep(sub);
+  if (step === "unitread") { if (sub !== "prepare" || !S.T(unit)) stop("unitread prepare <unit>"); return unitReadPrepare(unit); }
   const units = () => { const o = E.opt("--units"); const l = o ? String(o).split(",").map((x) => x.trim()) : S.ids; l.forEach((x) => { if (!S.T(x)) stop("unknown unit " + x); }); return l; };
   const one = () => { if (!S.T(unit)) stop("give a unit: fix " + sub + " <unit>"); return unit; };
   if (sub === "build") return buildStep(units());
@@ -1937,4 +2021,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
 };
 module.exports.sweepOf = sweepOf;
 module.exports.unanswered = unanswered;
-module.exports._internals = { altLost, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { altLost, DECISIONS, origTerms, scrubFinding, scrubRead, ORIG_WITHHELD, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
