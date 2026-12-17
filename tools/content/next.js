@@ -524,6 +524,9 @@ function publishedItalian(u) {
   const out = [], put = (t) => { if (isS(t)) out.push(t); }, it = u.qlang === "it";
   const onText = (x) => { if (!x) return; (x.tf || []).forEach((y) => put(y[0])); if (it) (x.questions || []).forEach((q) => { put(q.q); (q.options || []).forEach(put); }); };
   [u.dialogue, u.pratica, u.reading].concat(u.realia || [], u.listen || []).forEach(onText);
+  // the Italian titles of its texts and the speakers' labels (Bigliettaio); never an English gloss
+  [u.dialogue, u.pratica, u.reading].concat(u.listen || []).forEach((x) => { if (x) put(x.title); });
+  [u.dialogue, u.pratica].forEach((x) => ((x && x.lines) || []).forEach((l) => put(l[0])));
   (u.tasks || []).forEach((k) => {
     if (k.t === "match") (k.pairs || []).forEach((p) => { put(p[0]); if (k.kind !== "signs") put(p[1]); });
     if (k.t === "sort") { (k.items || []).forEach((y) => put(y[0])); (k.binsIt || []).forEach(put); }

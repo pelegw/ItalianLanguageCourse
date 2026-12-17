@@ -353,8 +353,9 @@ function namesUnit(w, id) {
 // the part of a level finding's `where` about one unit
 function whereFor(w, id) { return w.split(/(?=\b[a-z]\d-\d\d\b)/).filter((x) => x.startsWith(id) || /^[a-z]\d-\d\d to /.test(x)).join(" "); }
 const CHEAP_KINDS = new Set(["drill", "phrase", "vocab", "gex", "tf", "question", "line", "useful", "order", "setting", "starter", "scenario", "prompt"]);
-// the restorations of decision (c): what the specifications keep and the first build replaced
+// the restorations of decision (c) of A1: what the specifications keep and the first build replaced
 function restores(S0) {
+  if (S0.lv !== "a1") return []; // A1's decision (c); another level has its own decisions, none yet
   const old = (lv, id) => (S0.old[lv] || { units: [] }).units.find((u) => u.id === id);
   const md = (id, part) => { const t = S0.md(id), a = t.search(new RegExp("^## " + part, "m")); if (a < 0) return ""; const r = t.slice(a + 3), b = r.search(/^## /m); return "## " + (b < 0 ? r : r.slice(0, b)).trim(); };
   const out = [];
@@ -380,11 +381,22 @@ function readFileNames(dir) {
   const rank = (f) => READ_ORDER.findIndex((x) => f.startsWith(x));
   return exists(dir) ? fs.readdirSync(dir).filter((f) => READ_FILE.test(f)).sort((a, b) => rank(a) - rank(b) || a.localeCompare(b, undefined, { numeric: true })) : [];
 }
-const readFiles = () => { const terms = origTerms(); return readFileNames(S.P("levelread")).map((f) => [path.basename(f, ".json"), scrubRead(readJ(S.P("levelread", f)), terms)]); };
-// The originality list never reaches a writer, reader or solver through a finding: a finding's text (problem, fix, quote)
-// that holds one of its titles, names (not the cast's), places or situations' scenes is replaced or dropped, and the
-// entry's id (`orig`, which the unit reader gives for an originality finding) stays in the level-read file only.
-const ORIG_WITHHELD = "originality: this piece matches a published course (the entry is held by the orchestrator, not shown here). Change its scene, people, place or wording so that it is this course's own; keep what the piece teaches";
+// The originality list never reaches a writer, reader or solver through a finding. A finding that carries `orig` (the list
+// entry's id, which the unit reader must give on every originality finding) is held out of the build whole; so is any
+// other finding one of whose strings holds a title, name (not the cast's), place or three words in a row of a scene of the
+// list. Held findings go to levelread/held-orig-<unit>.json for the orchestrator only, who may add an instruction of their
+// own as an ordinary finding. A held finding's place in its list is kept empty (null), so the other findings keep their keys.
+function readFiles() {
+  const terms = origTerms(), held = {};
+  const out = readFileNames(S.P("levelread")).map((f) => { const pn = path.basename(f, ".json"); return [pn, holdOrig(pn, readJ(S.P("levelread", f)), terms, held)]; });
+  const n = Object.values(held).reduce((a, l) => a + l.length, 0);
+  Object.entries(held).forEach(([u, l]) => E.write(S.P("levelread", "held-orig-" + u + ".json"), { made: new Date().toISOString(), note: "orchestrator only: never put into a packet", findings: l }));
+  if (n) NOTE(n + " originality finding(s) held for the orchestrator: " + Object.keys(held).map((u) => E.rel(S.P("levelread", "held-orig-" + u + ".json"))).join(", "));
+  return out;
+}
+const flat = (t) => " " + String(t || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^\p{L}\d]+/gu, " ").trim() + " ";
+const STOP = new Set(("a ad al alla alle ai agli all allo da dal dalla dai di del della dei degli delle in nel nella nei negli su sul sulla e ed o ma che non se il lo la i gli le l un una uno per con tra fra " +
+  "the a an of to in on at for with and or but by from is are was be it its as his her their this that").split(" "));
 function origEntries(o) {
   const out = [], add = (list, pre, text) => (Array.isArray(list) ? list : []).forEach((x, i) => { const t = text(x); if (isS(t)) out.push({ id: (x && typeof x === "object" && isS(x.id)) ? x.id : pre + (i + 1), part: pre, entry: x, text: t }); });
   if (!o || typeof o !== "object") return out;
@@ -392,32 +404,41 @@ function origEntries(o) {
   add(o.places, "P", (x) => (typeof x === "string" ? x : x && x.place)); add(o.situations, "S", (x) => (typeof x === "string" ? x : x && x.scene));
   return out;
 }
+// the words the course uses in lower case (Italian and English): a one-word entry that is one of them (Rosa, Sport) counts
+// only as a name, capitalised inside a sentence
+function ordinaryWords() {
+  if (!S || !S.old) return new Set();
+  if (S.ordinary) return S.ordinary;
+  const w = new Set(); for (const l of Object.keys(S.old)) for (const m of JSON.stringify(S.old[l]).matchAll(/\p{L}+/gu)) if (/^\p{Ll}/u.test(m[0])) w.add(flat(m[0]).trim());
+  return (S.ordinary = w);
+}
+// one test per entry of the list: (text) -> true when the text holds it
 function origTerms(o) {
   if (o === undefined) o = S && S.origFile && exists(S.origFile) ? readJ(S.origFile, "the originality list") : null;
-  const cast = (S && S.names) || new Set(), esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), words = (t) => norm(t).split(" ").filter(Boolean);
-  // an entry whole (a word on its own), or for a longer entry (a scene) any run of four of its words in a row
-  return origEntries(o).filter((e) => e.text.trim().length >= 3 && !(e.part === "N" && cast.has(e.text))).flatMap((e) => {
-    const whole = new RegExp("(^|[^\\p{L}])" + esc(e.text.trim()) + "(?![\\p{L}])", "iu"), w = words(e.text), runs = [];
-    for (let k = 0; k + 4 <= w.length; k++) runs.push(" " + w.slice(k, k + 4).join(" ") + " ");
-    return [{ test: (t) => whole.test(t) || (runs.length > 0 && runs.some((r) => (" " + words(t).join(" ") + " ").includes(r))) }];
+  const cast = (S && S.names) || new Set(), ord = ordinaryWords();
+  return origEntries(o).filter((e) => flat(e.text).trim().length >= 3 && !(e.part === "N" && cast.has(e.text.trim()))).map((e) => {
+    const w = flat(e.text).trim().split(" ");
+    if (w.length === 1 && ord.has(w[0])) {
+      // an ordinary word: only capitalised and not first in its sentence
+      const word = e.text.trim().replace(/[^\p{L}\d]+/gu, ""), re = new RegExp("(?<![.!?:]\\s*|^\\s*|\\p{L})" + word.charAt(0).toUpperCase() + word.slice(1).toLowerCase() + "(?!\\p{L})", "u");
+      return (t) => re.test(String(t).normalize("NFC"));
+    }
+    const whole = " " + w.join(" ") + " ", runs = [];
+    if (e.part === "S") for (let k = 0; k + 3 <= w.length; k++) { const r = w.slice(k, k + 3); if (r.some((x) => !STOP.has(x))) runs.push(" " + r.join(" ") + " "); }
+    return (t) => { const f = flat(t); return f.includes(whole) || runs.some((r) => f.includes(r)); };
   });
 }
-function scrubFinding(f, terms) {
-  if (!f || typeof f !== "object") return f;
-  const g = Object.assign({}, f), leak = (t) => isS(t) && terms.some((re) => re.test(t));
-  delete g.orig;
-  if (leak(g.problem) || (f.orig && !isS(g.problem))) g.problem = ORIG_WITHHELD;
-  if (leak(g.fix)) g.fix = null;
-  if (leak(g.quote)) g.quote = null;
-  return g;
-}
-function scrubRead(j, terms) {
-  if (!j || typeof j !== "object" || (!terms.length && !JSON.stringify(j).includes("\"orig\""))) return j;
-  const units = {}; Object.entries(j.units || {}).forEach(([k, l]) => { units[k] = Array.isArray(l) ? l.map((f) => scrubFinding(f, terms)) : l; });
-  return Object.assign({}, j, { units }, Array.isArray(j.level) ? { level: j.level.map((f) => scrubFinding(f, terms)) } : {});
+// every string of a finding (any field, any depth)
+const stringsOf = (x) => (typeof x === "string" ? [x] : Array.isArray(x) ? x.flatMap(stringsOf) : x && typeof x === "object" ? Object.values(x).flatMap(stringsOf) : []);
+const origHit = (f, terms) => !!f && typeof f === "object" && (f.orig !== undefined || stringsOf(f).some((t) => terms.some((test) => test(t))));
+function holdOrig(pn, j, terms, held) {
+  if (!j || typeof j !== "object") return j;
+  const take = (f, unit) => { if (!origHit(f, terms)) return f; (held[unit] = held[unit] || []).push({ file: pn, unit, where: f.where, orig: f.orig === undefined ? null : f.orig, why: f.orig !== undefined ? "orig" : "text of the originality list", finding: f }); return null; };
+  const units = {}; Object.entries(j.units || {}).forEach(([k, l]) => { units[k] = Array.isArray(l) ? l.map((f) => take(f, k)) : l; });
+  return Object.assign({}, j, { units }, Array.isArray(j.level) ? { level: j.level.map((f) => take(f, "level")) } : {});
 }
 // the findings of a level-read file that concern one unit: [key, finding, level?]
-const findingsFor = (pn, j, id) => ((j.units || {})[id] || []).map((f, k) => [pn + ":" + id + ":" + k, f, false]).concat((j.level || []).map((f, k) => [pn + ":level:" + k, f, true]).filter(([, f]) => namesUnit(String(f.where), id)));
+const findingsFor = (pn, j, id) => ((j.units || {})[id] || []).map((f, k) => [pn + ":" + id + ":" + k, f, false]).filter(([, f]) => f).concat((j.level || []).map((f, k) => [pn + ":level:" + k, f, true]).filter(([, f]) => f && namesUnit(String(f.where), id)));
 function buildStep(units) {
   const parts = readFiles();
   // names of the unused list that merged pieces now use enter the identities (the table itself is never rebuilt)
@@ -706,7 +727,7 @@ const examHolding = (ex, x) => ((ex || {})[x.part] || []).map((w, i) => (new Reg
 function examBuild(parts) {
   const ex = S.staged.exam, keys = I.examKeys(S), f = S.P("fix", "exam.work.json"), before = exists(f) ? readJ(f) : { items: [] }, was = new Map(before.items.map((x) => [x.key, x]));
   const PART = { writing: "examwriting", forms: "examform", speaking: "examspeaking", questions: "examq" }, items = [], js = (v) => xnorm(JSON.stringify(v));
-  for (const [pn, j] of parts) [].concat(((j.units || {}).exam || []).map((x, k) => [pn + ":exam:" + k, x]), (j.level || []).map((x, k) => [pn + ":level:" + k, x]).filter(([, x]) => /\bexam\./.test(String(x.where)))).forEach(([key, x]) => {
+  for (const [pn, j] of parts) [].concat(((j.units || {}).exam || []).map((x, k) => [pn + ":exam:" + k, x]).filter(([, x]) => x), (j.level || []).map((x, k) => [pn + ":level:" + k, x]).filter(([, x]) => x && /\bexam\./.test(String(x.where)))).forEach(([key, x]) => {
     const rul = ofLevel(EXAM_RULINGS, {})[key], dec = decisionFor("exam", x, true), refs = [...String(rul && rul.paths ? rul.paths.join(" ") : x.where).matchAll(/exam\.(writing|forms|speaking|questions)\[(\d+)\]/g)];
     const frags = quoteFrags(x), there = frags.filter((q) => js(ex).includes(xnorm(q).replace(/"/g, '\\"')));
     refs.forEach((m, n) => {
@@ -1900,7 +1921,8 @@ function rejudgeStep(id) {
 // concerns, and the item that answers for it. Pure: the staged module, the level-read folder and the worklists' folder.
 function sweepOf(mod, readDir, workDir, items) {
   const lv = mod.level ? String(mod.level).toLowerCase() : null;
-  const files = readFileNames(readDir).map((f) => [path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(readDir, f), "utf8"))]);
+  const terms = S ? origTerms() : [], held = {};
+  const files = readFileNames(readDir).map((f) => [path.basename(f, ".json"), holdOrig(path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(readDir, f), "utf8")), terms, held)]);
   const out = [];
   for (const u of mod.units || []) {
     const all = allStrings(u), wf = workDir && path.join(workDir, u.id + ".work.json"), W = items ? { items } : wf && fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, "utf8")) : { items: [] };
@@ -1960,7 +1982,7 @@ function unitReadPrepare(id) {
   const example = { units: { [id]: [{ where: "drills[3]", quote: "the exact text of the piece, copied", kind: "italian", severity: "must", problem: "what is wrong, in one or two sentences", fix: "what to do, or the corrected Italian with its English" }] }, level: [] };
   const md = "# Whole-unit read: " + id + " (" + S.Lv + "), round " + r + "\n\n## Your job\n\nRead the whole unit below as a careful teacher and native-level reader of Italian would, and report every fault. Check: the Italian (correct, natural, what a person would say there); the English (faithful to the Italian); every exercise (one right answer, decided by what the learner sees; proofs and evidence are words of their text); the progression (only words and grammar the unit and the earlier units teach; the specification's limits); the unit against its specification (what it must teach and contain); consistency with the earlier units and the cast sheet (people, places, dates, facts); and originality (below).\n\n" +
     "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer file.\n- Write `" + out + "` containing only the JSON described at the end.\n\n" +
-    "## Originality\n\nThe originality list below names titles, people, places and situations (scenes, and the grammar each is paired with) of a published course, each with an `id`. Any scene, grammar-scene pairing, title, name, place or plot element of this unit that matches an entry of the list is a `must` of kind `originality`: give the entry's id in `orig` (for example `\"orig\": \"S3\"`), and in `problem` and `fix` say in your own words only what in OUR unit must change (\"the dialogue's scene and its turn of events\", \"another first name for the neighbour\"). Never quote, name or paraphrase the list entry anywhere in your answer: your findings are passed on to writers who must not see the list (a finding that holds a title, name, place or scene of the list loses that text). Everyday formulas of the language belong to nobody and are no match.\n\n" +
+    "## Originality\n\nThe originality list below names titles, people, places and situations (scenes, and the grammar each is paired with) of a published course, each with an `id`. Any scene, grammar-scene pairing, title, name, place or plot element of this unit that matches an entry of the list is a `must` of kind `originality`: every originality finding MUST carry `orig`, the entry's id (for example `\"orig\": \"S3\"`; `\"orig\": \"general\"` when you cannot tie it to a single entry). A finding with `orig` goes to the person who runs the course, not to the writers. In `problem` and `fix` say in your own words only what in OUR unit must change (\"the dialogue's scene and its turn of events\", \"another first name for the neighbour\"). Never quote, name or paraphrase the list entry anywhere in your answer: your findings are passed on to writers who must not see the list (a finding without `orig` that holds a title, name, place or words of a scene of the list is held back and not acted on). Everyday formulas of the language belong to nobody and are no match.\n\n" +
     "## The unit's specification\n\n" + S.md(id).trim() + "\n\n" +
     "## The earlier units (summary)\n\n" + earlierSummary(id) + "\n\n" +
     "## The cast sheet\n\n" + (exists(castF) ? E.fence(JSON.stringify(readJ(castF, "the cast sheet"), null, 1), "json") : "(none)") + "\n\n" +
@@ -2021,4 +2043,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
 };
 module.exports.sweepOf = sweepOf;
 module.exports.unanswered = unanswered;
-module.exports._internals = { altLost, DECISIONS, origTerms, scrubFinding, scrubRead, ORIG_WITHHELD, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { altLost, DECISIONS, origTerms, origHit, holdOrig, flat, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

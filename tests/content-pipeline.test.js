@@ -999,7 +999,7 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   ok(un("a2-01", "Voglio vederlo.") === "vederlo" && un("a2-02", "Voglio vederlo.") === "" && un("a2-04", "Parlavamo sempre.") === "parlavamo" && un("a2-05", "Parlavamo sempre.") === "" && un("a2-05", "Parlerò domani.") === "parlerò",
     "A2: its own endings from the unit that teaches each (clitic a2-02, imperfetto a2-05, futuro later)");
   ok(S.orig && S.orig.titles.length === 1 && S.orig.situations === undefined, "the gates' originality list has no situations");
-  const onlyA1 = "Più comunale nubile risposta cartina viale basta veloce massimo guarigione.";
+  const onlyA1 = "Più comunale nubile risposta cartina viale basta veloce massimo guarigione internazionale profilo bigliettaio.";
   ok(un("a2-01", onlyA1) === "", "A2: words A1 has only in its transactions, everyday texts, monologues, statements or tasks are known: " + un("a2-01", onlyA1));
   // a staged unit's weekly check of 20 (tasks, true or false) is not asked for before its practice is complete
   { const COVm = require(path.join(REPO, "tools/coverage.js")), keep = COVm.practiceNeeds, a7 = L.clone(a1u.find((x) => x.id === "a1-07"));
@@ -1009,18 +1009,16 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
       COVm.practiceNeeds = () => []; const done = wk();
       const bare = L.clone(m7); bare.units[0].drills = []; const core = I.validateStaged(S, bare).filter((x) => /weekly check of 20/.test(x));
       ok(!open.length && !core.length && done.join() === "a2-01: weekly check of 20: no sort task", "the weekly check's material is tolerated until practice is complete, a fault after: " + JSON.stringify([open, core, done]));
-    } finally { COVm.practiceNeeds = keep; } }
+    } finally { COVm.practiceNeeds = keep; }
+    // the level's own targets.json goes to validate.js (the monologue range), not the repository's
+    const tf = path.join(S2, "targets.json"), t0 = fs.readFileSync(tf, "utf8"), lis = (m) => I.validateStaged(S, m7).filter((x) => /^a2-01: listen 0: \d+ words, want/.test(x));
+    try { const a = lis(); put(tf, Object.assign(JSON.parse(t0), { totals: { monologues: { words: [100, 120] } } })); const b = lis();
+      ok(!a.length && b.join() === "a2-01: listen 0: 38 words, want 100-120 (A2)", "validateStaged passes the specification's targets.json to validate.js: " + JSON.stringify([a, b]));
+    } finally { fs.writeFileSync(tf, t0); } }
   const r2 = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "unitread", "prepare", "a2-01", ...BASE2], { encoding: "utf8" });
   ok(r2.status === 0, "unitread prepare should pass: " + (r2.stdout || "") + (r2.stderr || ""));
   const up = fs.existsSync(path.join(flow2, "packets/unitread/a2-01.r1.md")) ? fs.readFileSync(path.join(flow2, "packets/unitread/a2-01.r1.md"), "utf8") : "";
   ok(/"id": "S1"/.test(up) && /"orig"/.test(up) && /Never quote, name or paraphrase the list entry/.test(up), "the unit reader names an originality match by the entry's id");
-  { const FXi = require(path.join(REPO, "tools/content/fix.js"))._internals, o = J(path.join(root2, "tests/out/content/originality/a2.json")), terms = FXi.origTerms(o);
-    const j = FXi.scrubRead({ units: { "a2-01": [
-      { where: "dialogue", quote: "Ciao.", kind: "originality", severity: "must", orig: "S1", problem: "Same as: a lost umbrella at the opera, with the imperfetto", fix: "Use another scene than Hotel Fantasia." },
-      { where: "drills[2]", quote: "Va all'Hotel Fantasia.", kind: "originality", severity: "must", orig: "P1", problem: "the place of the drill is not ours", fix: "another place" },
-      { where: "drills[3]", quote: "x", kind: "italian", severity: "should", problem: "a plain fault", fix: "y" }] } }, terms), f = j.units["a2-01"];
-    ok(f[0].problem === FXi.ORIG_WITHHELD && f[0].fix === null && f[0].orig === undefined && f[1].quote === null && f[1].problem === "the place of the drill is not ours" && f[1].orig === undefined && f[2].problem === "a plain fault" && f[2].fix === "y" && !/umbrella|Fantasia|Titolo vietato|S1|P1/.test(JSON.stringify(j)),
-      "fix build strips the originality list's text and the entry ids from findings: " + JSON.stringify(f)); }
   ok(/lost umbrella at the opera/.test(up) && /Spec of a2-01/.test(up) && /"Cagliari"/.test(up) && /this is the first unit/.test(up) && up.includes(JSON.stringify(a1u[0].vocab[0][2])) && /levelread\/unit-a2-01\.r1\.json/.test(up),
     "the unit-read packet holds the originality list with its situations, the specification, the cast sheet, the earlier units and the unit");
   const r3 = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "unitread", "prepare", "a2-02", ...BASE2], { encoding: "utf8" });
@@ -1042,6 +1040,26 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
     "cast: a class from the text; a cast without classes makes any class a clash");
   const rc = spawnSync(process.execPath, [path.join(REPO, "tools/content/cast.js"), path.join(root2, "content/next/a2.js")], { encoding: "utf8", cwd: root2 });
   ok(/specs\/a2\/cast\.json/.test(rc.stdout + rc.stderr), "cast.js takes the level from the file (its default cast sheet is specs/a2/cast.json): " + (rc.stdout + rc.stderr).slice(0, 200));
+  // fix build holds originality findings out (an `orig` id, or the list's text in any field): nothing of them in any packet
+  { const o = J(path.join(root2, "tests/out/content/originality/a2.json"));
+    put(path.join(root2, "tests/out/content/originality/a2.json"), Object.assign({}, o, { titles: o.titles.concat(["Perché no!"]), names: o.names.concat(["Rosa"]) }));
+    const f = (problem, extra) => Object.assign({ where: "vocab[1]", quote: q, kind: "italian", severity: "must", problem }, extra || {});
+    put(path.join(rdir, "unit-a2-01.r2.json"), { units: { "a2-01": [
+      f("MARK-ORIG the reader's own words, with an id", { kind: "originality", orig: "S1" }),
+      f("MARK-ACCENT the heading reads like perche no"),
+      f("MARK-SCENE the lost umbrella at the bar is theirs"),
+      f("MARK-KIND plain words", { kind: "Hotel Fantasia copy" }),
+      f("MARK-NAME the person called Rosa is theirs"),
+      f("MARK-ROSA the dress is rosa: say red") ] }, level: [] });
+    const rb = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "fix", "build", "--units", "a2-01", ...BASE2], { encoding: "utf8" });
+    const rp = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), "fix", "prepare", "a2-01", ...BASE2], { encoding: "utf8" });
+    const hf = path.join(rdir, "held-orig-a2-01.json"), held = fs.existsSync(hf) ? J(hf).findings : [];
+    const pk = []; const walk2 = (d) => fs.existsSync(d) && fs.readdirSync(d, { withFileTypes: true }).forEach((e) => (e.isDirectory() ? walk2(path.join(d, e.name)) : pk.push(fs.readFileSync(path.join(d, e.name), "utf8")))); walk2(path.join(flow2, "packets", "fix"));
+    const work = fs.existsSync(path.join(flow2, "fix/a2-01.work.json")) ? fs.readFileSync(path.join(flow2, "fix/a2-01.work.json"), "utf8") : "";
+    ok(rb.status === 0 && /5 originality finding\(s\) held for the orchestrator: .*held-orig-a2-01\.json/.test(rb.stdout), "fix build reports the held originality findings: " + (rb.stdout + rb.stderr).slice(-600));
+    ok(held.map((x) => x.finding.problem.split(" ")[0]).join() === "MARK-ORIG,MARK-ACCENT,MARK-SCENE,MARK-KIND,MARK-NAME" && held[0].orig === "S1" && held[1].orig === null, "held: the orig finding, an unaccented title, three words of a scene, the kind, a capitalised name: " + JSON.stringify(held.map((x) => [x.finding.problem, x.why])));
+    ok(rp.status === 0 && pk.length && pk.every((t) => !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)|S1|umbrella|Fantasia/.test(t)) && !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)/.test(work) && pk.some((t) => /MARK-ROSA/.test(t)),
+      "no held finding reaches the worklist or a packet; rosa (an ordinary word) goes on: " + (rp.stdout + rp.stderr).slice(-400)); }
 }
 
 /* ---------------------------------------------------------------- isolation */
