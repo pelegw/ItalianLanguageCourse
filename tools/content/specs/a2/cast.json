@@ -1,0 +1,1137 @@
+{
+ "note": "Machine-readable cast facts of the rebuilt A2, from README.md section 3 (cast sheet, facts fixed by the unit specifications, minor people, places, calendar) and the 'Cast facts' of each a2-NN.md. Read by tools/content/cast.js (run.js cast --level a2). Keep in step with README.md: when a fact changes there, change it here. Italian word lists are matching vocabulary, not course content. A person whose 'job' is absent is never checked for jobs; 'ages' lists every age the person has in the story (nobody in the cast has a birthday between 14 September and 17 January). 'partner': false means the story gives the person no boyfriend, girlfriend or spouse; 'surnames' are the cast's surnames, which nobody else carries. No person, name or place of A1 is used in A2; nobody is in a class, so no person has `class`. Nationality stems for Norwegian, Lebanese, Ukrainian and Turkish are given here although cast.js's matcher lists do not have them yet.",
+ "level": "a2",
+ "people": {
+  "Ingrid": {
+   "full": "Ingrid Solberg",
+   "aliases": [
+    "Ingrid",
+    "Ingrid Solberg",
+    "signora Solberg",
+    "dottoressa Solberg",
+    "dott.ssa Solberg"
+   ],
+   "sex": "f",
+   "ages": [
+    36
+   ],
+   "nationality": [
+    "norveges"
+   ],
+   "nationalityEn": [
+    "Norwegian"
+   ],
+   "from": [
+    "Bergen",
+    "Norvegia"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "address": "vico Lumarina 7, 09124 Cagliari, flat 3B (third floor), from Saturday 14 September",
+   "phone": [
+    "348 555 0131"
+   ],
+   "email": [
+    "ingrid.solberg@example.com"
+   ],
+   "born": "02/05/1990",
+   "job": [
+    "biologa",
+    "biologo",
+    "ricercatrice",
+    "ricercatore"
+   ],
+   "jobEn": [
+    "marine biologist",
+    "biologist",
+    "researcher",
+    "scientist"
+   ],
+   "relations": {
+    "amica": [
+     "Kenji",
+     "Nour",
+     "Tiago",
+     "Agnieszka",
+     "Efisio",
+     "Grazia"
+    ],
+    "amico": [
+     "Kenji",
+     "Tiago",
+     "Efisio"
+    ],
+    "collega": [
+     "Agnieszka"
+    ],
+    "vicino": [
+     "Efisio",
+     "Kenji",
+     "Nour",
+     "Tiago"
+    ],
+    "vicina": [
+     "Nour"
+    ]
+   },
+   "married": false,
+   "partner": false,
+   "notes": "Two-year contract at the Istituto Talassa. Swims; offers swimming lessons at the time bank. Says Lei to Efisio in a2-01, tu from a2-02. Has Efisio's spare key from a2-02. Flies to Bergen on Sunday 22 December, back Sunday 5 January. Speaks Norwegian, English and good Italian. Diet: allergic to peaches (a2-04). Arrived in Cagliari by plane on Monday 2 September; slept in the institute's guest room until the electricity of 3B was on (Wednesday 18 September); signed the rental contract on Friday 13 September. Flat 3B: partly furnished, electric cooker, no gas. Codice fiscale SLBNRD90E42Z125W; appointment at the anagrafe on Friday 20 September at 10:00 (change of residence). Works at the institute since 2 September on a two-year contract. Has swum since childhood; taught swimming to children at a club in Bergen for six years; has a swimming instructor certificate (il brevetto); her degree is not mentioned before a2-13; can ski; cannot sew and would like to learn. Time bank: swimming lessons for adult beginners on Saturdays 9:00-10:00 at the municipal pool (four hours a month; learners bring a costume and a towel), from Saturday 12 October; signed up at the desk on Friday 4 October and pays the fee later. Keys: her own on a blue key ring; Efisio's spare on a red key ring in a kitchen drawer; a spare flat key and main-door key in her office at the institute.",
+   "work": [
+    "istituto",
+    "Istituto Talassa",
+    "laboratorio",
+    "nave",
+    "barca"
+   ]
+  },
+  "Kenji": {
+   "full": "Kenji Arai",
+   "aliases": [
+    "Kenji",
+    "Kenji Arai",
+    "signor Arai"
+   ],
+   "sex": "m",
+   "ages": [
+    27
+   ],
+   "nationality": [
+    "giappones"
+   ],
+   "nationalityEn": [
+    "Japanese"
+   ],
+   "from": [
+    "Osaka",
+    "Giappone"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "address": "vico Lumarina 7, 09124 Cagliari, flat 2A (second floor, a shared flat; a rented room)",
+   "phone": [
+    "329 555 0156"
+   ],
+   "email": [
+    "kenji.arai@example.com"
+   ],
+   "born": "19/08/1999",
+   "job": [
+    "meccanico",
+    "meccanica",
+    "programmatore",
+    "tester"
+   ],
+   "jobEn": [
+    "bicycle mechanic",
+    "bike mechanic",
+    "mechanic",
+    "software tester"
+   ],
+   "relations": {
+    "amico": [
+     "Ingrid",
+     "Tiago",
+     "Efisio"
+    ],
+    "amica": [
+     "Ingrid",
+     "Nour",
+     "Agnieszka"
+    ],
+    "coinquilina": [
+     "Agnieszka"
+    ]
+   },
+   "partner": false,
+   "notes": "Mechanic at the Ciclofficina Pedalina; tests software from home two days a week. Offers bike repairs at the time bank. Waits for a parcel of bicycle parts from Japan (a2-14). Stays in Cagliari for the holidays. Agnieszka's flatmate from January. Diet: allergic to nuts (a2-04). Has repaired bicycles for twelve years; started work in a bicycle shop in Osaka at nineteen and worked there eight years; at the Ciclofficina since the spring; cannot ski; wants to improve his written Italian. Time bank member n. 25 (signed up on Thursday 3 October): bike repairs on Saturday afternoons in the courtyard. Has repaired Tiago's bicycle; lent Tiago a hammer, given back on Thursday 26 September. Writes a blog (a2-02). Says tu to Efisio.",
+   "work": [
+    "officina",
+    "ciclofficina",
+    "Ciclofficina Pedalina",
+    "casa"
+   ]
+  },
+  "Nour": {
+   "full": "Nour Haddad",
+   "aliases": [
+    "Nour",
+    "Nour Haddad",
+    "signora Haddad"
+   ],
+   "sex": "f",
+   "ages": [
+    32
+   ],
+   "nationality": [
+    "libanes"
+   ],
+   "nationalityEn": [
+    "Lebanese"
+   ],
+   "from": [
+    "Beirut",
+    "Libano"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "address": "vico Lumarina 7, 09124 Cagliari, flat 2B (second floor)",
+   "phone": [
+    "338 555 0142"
+   ],
+   "email": [
+    "nour.haddad@example.com"
+   ],
+   "born": "07/03/1994",
+   "job": [
+    "architetta",
+    "architetto"
+   ],
+   "jobEn": [
+    "architect"
+   ],
+   "relations": {
+    "partner": [
+     "Tiago"
+    ],
+    "figlia": [
+     "Lia"
+    ],
+    "madre": [],
+    "amica": [
+     "Ingrid",
+     "Agnieszka"
+    ],
+    "amico": [
+     "Kenji"
+    ]
+   },
+   "married": false,
+   "notes": "Restores old buildings. Tiago's partner, not married. Expecting their first child: Lia, born Monday 13 January. Her mother lives in Beirut, speaks Italian and is never named. Speaks Arabic, French, English and Italian. Eats no cured ham while expecting (a2-04). Says tu to Efisio. Took in Ingrid's parcel on Thursday 26 September."
+  },
+  "Tiago": {
+   "full": "Tiago Moreira",
+   "aliases": [
+    "Tiago",
+    "Tiago Moreira",
+    "signor Moreira"
+   ],
+   "sex": "m",
+   "ages": [
+    34
+   ],
+   "nationality": [
+    "brasilian"
+   ],
+   "nationalityEn": [
+    "Brazilian"
+   ],
+   "from": [
+    "Salvador",
+    "Brasile"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "address": "vico Lumarina 7, 09124 Cagliari, flat 2B (second floor)",
+   "phone": [
+    "346 555 0178"
+   ],
+   "email": [
+    "tiago.moreira@example.com"
+   ],
+   "born": "25/06/1992",
+   "job": [
+    "cuoco",
+    "cuoca"
+   ],
+   "jobEn": [
+    "cook",
+    "chef"
+   ],
+   "relations": {
+    "partner": [
+     "Nour"
+    ],
+    "figlia": [
+     "Lia"
+    ],
+    "genitori": [],
+    "amico": [
+     "Kenji",
+     "Efisio"
+    ],
+    "amica": [
+     "Ingrid"
+    ]
+   },
+   "married": false,
+   "notes": "Cook in a restaurant at the port (never named). Plays the guitar. His parents live in Salvador. Speaks Portuguese, English and Italian. Says tu to Efisio. Organises the courtyard dinner of Saturday 12 October with Nour and cooks its main dish (rice with aubergines and peppers, no meat, no nuts, also vegan); hired the tables, chairs and tablecloths by phone on Tuesday 8 October.",
+   "work": [
+    "ristorante",
+    "cucina"
+   ]
+  },
+  "Efisio": {
+   "full": "Efisio Pala",
+   "aliases": [
+    "Efisio",
+    "Efisio Pala",
+    "signor Pala",
+    "signor Efisio"
+   ],
+   "sex": "m",
+   "ages": [
+    71
+   ],
+   "nationality": [
+    "italian",
+    "sard"
+   ],
+   "nationalityEn": [
+    "Italian",
+    "Sardinian"
+   ],
+   "from": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "address": "vico Lumarina 7, 09124 Cagliari, ground floor (piano terra)",
+   "phone": [
+    "070 555 0124"
+   ],
+   "born": "11/02/1955",
+   "job": [
+    "pensionato",
+    "pensionata",
+    "ingegnere",
+    "macchinista"
+   ],
+   "jobEn": [
+    "retired",
+    "pensioner",
+    "ship's engineer",
+    "engineer"
+   ],
+   "relations": {
+    "figlia": [
+     "Bonaria"
+    ],
+    "figlio": [],
+    "nipote": [
+     "Ignazio"
+    ],
+    "moglie": [],
+    "amica": [
+     "Grazia",
+     "Ingrid"
+    ],
+    "amico": [
+     "Kenji",
+     "Tiago"
+    ]
+   },
+   "married": false,
+   "notes": "Retired ship's engineer: forty years in the engine rooms of the ferries. A widower (his wife is never named); has lived in the building all his life; has a cat. His son lives in Torino and is never named. Knew Assunta Melis. Lei with Ingrid in a2-01, tu from a2-02. Fever in a2-12. Christmas in Torino: night ferry to Civitavecchia on 22 December, then the train. Has never moved house; his cat has no name. Keeps a copy of Ingrid's flat key from Wednesday 25 September. Says tu to Kenji, Nour and Tiago from the start.",
+   "work": []
+  },
+  "Bonaria": {
+   "full": "Bonaria Pala",
+   "aliases": [
+    "Bonaria",
+    "Bonaria Pala",
+    "signora Pala",
+    "l'amministratrice"
+   ],
+   "sex": "f",
+   "ages": [
+    44
+   ],
+   "nationality": [
+    "italian",
+    "sard"
+   ],
+   "nationalityEn": [
+    "Italian",
+    "Sardinian"
+   ],
+   "from": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "phone": [
+    "070 555 0193",
+    "335 555 0109"
+   ],
+   "email": [
+    "amministrazione.pala@example.com"
+   ],
+   "born": "30/07/1982",
+   "job": [
+    "amministratrice",
+    "amministratore"
+   ],
+   "jobEn": [
+    "property manager",
+    "building manager"
+   ],
+   "relations": {
+    "padre": [
+     "Efisio"
+    ],
+    "fratello": [],
+    "cugino": [
+     "Ignazio"
+    ],
+    "marito": [],
+    "figli": []
+   },
+   "married": true,
+   "notes": "Efisio's daughter; the property manager (amministratrice) of vico Lumarina 7: office 070 555 0193, mobile 335 555 0109. Lives in another part of town; married, two teenage sons who never speak (husband and sons never named). Lei to the tenants for the building; tu to her father and her cousin. Office open to tenants on Monday and Thursday, 9:00-12:00. Not in the building's group chat. Signs the bin calendar 'Amministrazione Pala'.",
+   "work": [
+    "ufficio",
+    "studio"
+   ]
+  },
+  "Grazia": {
+   "full": "Grazia Deiana",
+   "aliases": [
+    "Grazia",
+    "Grazia Deiana",
+    "signora Deiana"
+   ],
+   "sex": "f",
+   "ages": [
+    64
+   ],
+   "nationality": [
+    "italian",
+    "sard"
+   ],
+   "nationalityEn": [
+    "Italian",
+    "Sardinian"
+   ],
+   "from": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "phone": [
+    "070 555 0145"
+   ],
+   "email": [
+    "bancadeltempo.lumarina@example.com"
+   ],
+   "born": "14/04/1962",
+   "job": [
+    "pensionata",
+    "pensionato",
+    "impiegata",
+    "coordinatrice",
+    "volontaria"
+   ],
+   "jobEn": [
+    "retired",
+    "pensioner",
+    "retired post-office clerk",
+    "coordinator",
+    "volunteer"
+   ],
+   "relations": {
+    "amico": [
+     "Efisio"
+    ],
+    "amica": [
+     "Ingrid"
+    ]
+   },
+   "partner": false,
+   "notes": "Retired post-office clerk; runs the Banca del tempo Lumarina (its telephone and e-mail are hers on realia). A friend of Efisio. No other family in the story. Tu to Efisio always, to the building's younger people from a2-03. Worked at the neighbourhood's post office for forty years and stopped four years ago; had the idea of the time bank a year ago and has worked on it since January; gave the talk at the opening evening (a2-03).",
+   "work": [
+    "banca del tempo",
+    "Banca del tempo Lumarina"
+   ]
+  },
+  "Ignazio": {
+   "full": "Ignazio Murru",
+   "aliases": [
+    "Ignazio",
+    "Ignazio Murru",
+    "signor Murru"
+   ],
+   "sex": "m",
+   "ages": [
+    30
+   ],
+   "nationality": [
+    "italian",
+    "sard"
+   ],
+   "nationalityEn": [
+    "Italian",
+    "Sardinian"
+   ],
+   "from": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "phone": [
+    "349 555 0115"
+   ],
+   "email": [
+    "ondalunga@example.com"
+   ],
+   "born": "05/05/1996",
+   "job": [
+    "titolare",
+    "gestore",
+    "gestrice"
+   ],
+   "jobEn": [
+    "kiosk owner",
+    "owner",
+    "manager"
+   ],
+   "relations": {
+    "cugina": [
+     "Bonaria"
+    ],
+    "zio": [
+     "Efisio"
+    ]
+   },
+   "notes": "Runs the Chiosco Onda Lunga, a beach kiosk open May to September, and a bike-hire point beside it. Bonaria's cousin, Efisio's nephew. Interviews Agnieszka (a2-13), in Lei.",
+   "work": [
+    "chiosco",
+    "Chiosco Onda Lunga",
+    "spiaggia",
+    "noleggio"
+   ]
+  },
+  "Agnieszka": {
+   "full": "Agnieszka Nowak",
+   "aliases": [
+    "Agnieszka",
+    "Agnieszka Nowak",
+    "signorina Nowak",
+    "signora Nowak"
+   ],
+   "sex": "f",
+   "ages": [
+    24
+   ],
+   "nationality": [
+    "polacc"
+   ],
+   "nationalityEn": [
+    "Polish"
+   ],
+   "from": [
+    "Cracovia",
+    "Kraków",
+    "Polonia"
+   ],
+   "lives": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "address": "the Istituto Talassa's guest rooms until 31 January; vico Lumarina 7, flat 2A, from the end of January",
+   "phone": [
+    "351 555 0168"
+   ],
+   "email": [
+    "agnieszka.nowak@example.com"
+   ],
+   "born": "21/06/2002",
+   "job": [
+    "tirocinante",
+    "stagista",
+    "biologa"
+   ],
+   "jobEn": [
+    "trainee",
+    "intern"
+   ],
+   "relations": {
+    "collega": [
+     "Ingrid"
+    ],
+    "amica": [
+     "Ingrid",
+     "Nour"
+    ],
+    "amico": [
+     "Kenji"
+    ],
+    "coinquilino": [
+     "Kenji"
+    ]
+   },
+   "partner": false,
+   "notes": "A trainee in the laboratory of the Istituto Talassa; the placement ends on Friday 31 January. Wants to stay in Cagliari: summer job at the Chiosco Onda Lunga (a2-13), a room in flat 2A (a2-15). Speaks Polish, English and Italian. Diet: does not eat meat (vegetarian; eats fish, eggs and cheese) (a2-04). First appears at the courtyard dinner of Saturday 12 October (brought by Ingrid; does not speak in a2-04).",
+   "work": [
+    "istituto",
+    "Istituto Talassa",
+    "laboratorio"
+   ]
+  },
+  "Assunta": {
+   "full": "Assunta Melis",
+   "aliases": [
+    "Assunta",
+    "Assunta Melis",
+    "signora Melis",
+    "zia Assunta"
+   ],
+   "sex": "f",
+   "nationality": [
+    "italian",
+    "sard"
+   ],
+   "nationalityEn": [
+    "Italian",
+    "Sardinian"
+   ],
+   "from": [
+    "Cagliari",
+    "Sardegna",
+    "Italia"
+   ],
+   "lives": [
+    "Cagliari"
+   ],
+   "born": "1921",
+   "job": [
+    "ostetrica",
+    "levatrice"
+   ],
+   "jobEn": [
+    "midwife"
+   ],
+   "reserved": true,
+   "silent": true,
+   "notes": "1921-2004. The neighbourhood's midwife for more than forty years. Appears only in texts about her (a2-08) and never speaks."
+  },
+  "Lia": {
+   "full": "Lia",
+   "aliases": [
+    "Lia"
+   ],
+   "sex": "f",
+   "ages": [
+    0
+   ],
+   "relations": {
+    "madre": [
+     "Nour"
+    ],
+    "padre": [
+     "Tiago"
+    ]
+   },
+   "reserved": true,
+   "silent": true,
+   "notes": "Born Monday 13 January; Nour and Tiago's daughter; a Capricorn; looks like her father, has her mother's eyes. Never speaks."
+  }
+ },
+ "reserved": {
+  "Assunta": "Assunta Melis (1921-2004), the neighbourhood's midwife; only in texts about her",
+  "Lia": "Nour and Tiago's daughter, born 13 January"
+ },
+ "minor": {
+  "Nour's mother": "f; lives in Beirut; speaks Italian (studied in Italy); never named; a voice message in a2-16",
+  "Efisio's son": "lives in Torino; never named; never speaks",
+  "Bonaria's husband and sons": "never named; the sons are teenagers and never speak",
+  "owners": "the owner of flat 2A (Proprietaria) and of flat 3B (Proprietario) are roles",
+  "first floor": "the people of flats 1A and 1B are not in the story"
+ },
+ "free": [
+  "Gavino",
+  "Rosalba",
+  "Ottavio",
+  "Lucrezia",
+  "Michele",
+  "Ilenia",
+  "Mirella",
+  "Dario",
+  "Oksana",
+  "Rahul",
+  "Selin",
+  "Jonas"
+ ],
+ "staff": [
+  "Operatore",
+  "Operatrice",
+  "Impiegato",
+  "Impiegata",
+  "Commesso",
+  "Commessa",
+  "Elettricista",
+  "Bigliettaio",
+  "Bigliettaia",
+  "Volontaria",
+  "Volontario",
+  "Archivista",
+  "Ufficiale",
+  "Comandante",
+  "Medico di guardia",
+  "Farmacista",
+  "Corriere",
+  "Proprietaria",
+  "Proprietario",
+  "Fotografo",
+  "Fotografa",
+  "Vivaista",
+  "Ferramenta",
+  "Agente di viaggio"
+ ],
+ "places": {
+  "vico Lumarina 7": "invented street and building, 09124 Cagliari, near the port: three floors, inner courtyard, entrance hall with noticeboard and letterboxes, no lift. Ground floor: Efisio. First floor: 1A, 1B (people not in the story). Second floor: 2A (shared flat: Kenji; Agnieszka from January), 2B (Nour and Tiago). Third floor: 3B (Ingrid)",
+  "Istituto Talassa": "invented; institute of marine biology at the port, laboratory and a small research boat (never named); 070 555 0181; guest rooms for trainees",
+  "Ciclofficina Pedalina": "invented; Kenji's bike repair workshop; 070 555 0127",
+  "Banca del tempo Lumarina": "invented; the time bank Grazia runs; desk two afternoons a week in a room of the parish hall (never named); 070 555 0145; bancadeltempo.lumarina@example.com; opening evening Thursday 3 October; desk (lo sportello) open Tuesday and Friday 17:00-19:00 from Friday 4 October, in a room beside the church (una stanza accanto alla chiesa; la parrocchia not used); cash only; fee 10 euros a year; members numbered (n. 25 Kenji)",
+  "Chiosco Onda Lunga": "invented; Ignazio's beach kiosk and bike-hire point, open May to September; 349 555 0115; ondalunga@example.com",
+  "Linea Corallo": "invented; phone and internet shop (a2-07); 070 555 0172",
+  "Pacco Lampo": "invented; courier company (a2-14); customer service 070 555 0196",
+  "Foto Scirocco": "invented; photo shop that digitises slides and photos (a2-05); 070 555 0139",
+  "Vivaio Le Tre Agavi": "invented; plant nursery (a2-10); 070 555 0153",
+  "unnamed": "the electricity supplier, the hardware shop (ferramenta), the rental firm for tables and chairs, the emergency electrician, the archive of the Comune, the port's ticket office, the travel agency, the out-of-hours doctor (guardia medica), the pharmacy on duty, the baby shop, the restaurant where Tiago works",
+  "rule": "Real names only for Cagliari, Sardinia, its port and airport in general, other cities and regions. Only vico Lumarina is a street name in Cagliari; other places print no street address. No real business, brand, beach, neighbourhood, monument, street, ferry or airline company.",
+  "the electricity supplier": "unnamed (il fornitore, la compagnia della luce); customer service 800 555 0187, Monday to Friday 8-20; servizio.clienti@example.com; signs 'Il Servizio clienti' (a2-01)",
+  "the hardware shop": "unnamed (la ferramenta), near the port; on realia only FERRAMENTA, Cagliari, 070 555 0162 (a2-02)",
+  "the rental firm": "unnamed; hires tables, chairs and tablecloths; no name, address or telephone number on any text (a2-04)",
+  "the municipal pool": "la piscina comunale, unnamed; Ingrid's time-bank swimming lessons (a2-03)",
+  "the Saturday market": "a farmers' market every Saturday 7:00-13:00 in a square near the port (unnamed) (a2-04)"
+ },
+ "cities": [
+  "Cagliari",
+  "Sassari",
+  "Oristano",
+  "Nuoro",
+  "Iglesias",
+  "Olbia",
+  "Alghero",
+  "Torino",
+  "Civitavecchia",
+  "Genova",
+  "Roma",
+  "Milano",
+  "Napoli",
+  "Bologna",
+  "Firenze",
+  "Palermo",
+  "Venezia",
+  "Bergen",
+  "Oslo",
+  "Osaka",
+  "Tokyo",
+  "Beirut",
+  "Salvador",
+  "Cracovia",
+  "Varsavia",
+  "Istanbul",
+  "Amburgo",
+  "Berlino",
+  "Parigi",
+  "Londra",
+  "Madrid",
+  "Lisbona",
+  "Kiev"
+ ],
+ "citiesEn": {
+  "Kraków": "Cracovia",
+  "Krakow": "Cracovia",
+  "Warsaw": "Varsavia",
+  "Hamburg": "Amburgo",
+  "Turin": "Torino",
+  "Genoa": "Genova",
+  "Rome": "Roma",
+  "Milan": "Milano",
+  "Naples": "Napoli",
+  "Florence": "Firenze",
+  "Venice": "Venezia",
+  "Berlin": "Berlino",
+  "Paris": "Parigi",
+  "London": "Londra",
+  "Lisbon": "Lisbona",
+  "Kyiv": "Kiev"
+ },
+ "countries": [
+  "Italia",
+  "Sardegna",
+  "Norvegia",
+  "Giappone",
+  "Libano",
+  "Brasile",
+  "Polonia",
+  "Ucraina",
+  "India",
+  "Turchia",
+  "Germania",
+  "Francia",
+  "Spagna",
+  "Portogallo",
+  "Inghilterra",
+  "Regno Unito",
+  "Stati Uniti"
+ ],
+ "regions": [
+  "Sardegna",
+  "Lazio",
+  "Piemonte",
+  "Liguria",
+  "Lombardia",
+  "Toscana",
+  "Campania",
+  "Sicilia"
+ ],
+ "calendar": {
+  "weekdays": "16 September Monday, 1 October Tuesday, 1 November Friday, 1 December Sunday, 1 January Wednesday, 13 January Monday; the year is never named (dates of birth assume the story's autumn is that of 2026; the weekdays are the story's own)",
+  "weeks": {
+   "a2-01": "Monday 16 - Friday 20 September",
+   "a2-02": "Monday 23 - Friday 27 September",
+   "a2-03": "Monday 30 September - Friday 4 October",
+   "a2-04": "Monday 7 - Friday 11 October",
+   "a2-05": "Monday 14 - Friday 18 October",
+   "a2-06": "Monday 21 - Friday 25 October",
+   "a2-07": "Monday 28 October - Friday 1 November",
+   "a2-08": "Monday 4 - Friday 8 November",
+   "a2-09": "Monday 11 - Friday 15 November",
+   "a2-10": "Monday 18 - Friday 22 November",
+   "a2-11": "Monday 25 - Friday 29 November",
+   "a2-12": "Monday 2 - Friday 6 December",
+   "a2-13": "Monday 9 - Friday 13 December",
+   "a2-14": "Monday 16 - Friday 20 December",
+   "a2-15": "Tuesday 7 - Friday 10 January",
+   "a2-16": "Monday 13 - Friday 17 January"
+  },
+  "events": {
+   "2 September (Monday)": "Ingrid arrives in Cagliari by plane",
+   "13 September (Friday)": "Ingrid signs the rental contract of 3B and gets the keys",
+   "14 September (Saturday)": "Ingrid moves into flat 3B",
+   "18 September (Wednesday)": "the electricity of 3B is switched on (by 13:00)",
+   "19 September (Thursday)": "the water meters are read, 9:00-12:00",
+   "20 September (Friday)": "Ingrid at the anagrafe, 10:00",
+   "24 September (Tuesday)": "Ingrid has keys cut at the hardware shop; Efisio's voice message",
+   "25 September (Wednesday)": "Ingrid and Efisio exchange keys and move to tu",
+   "26 September (Thursday)": "Nour takes in Ingrid's parcel; the name plates are ready",
+   "3 October (Thursday)": "the time bank's opening evening",
+   "4 October (Friday)": "the time bank's desk opens; Ingrid signs up",
+   "8 October (Tuesday)": "Tiago books the tables and chairs",
+   "12 October (Saturday)": "the dinner in the courtyard; Ingrid's first swimming lesson at 9:00",
+   "14 October (Monday)": "the rental firm collects the tables and chairs, 9:00",
+   "19 October (Saturday)": "the courtyard dinner's date if it rains on the 12th",
+   "22 October (Tuesday)": "the storm (maestrale) and the blackout, at night",
+   "1 November (Friday)": "a holiday (Ognissanti)",
+   "6 November (Wednesday)": "the residents' meeting, chaired by Bonaria",
+   "9 November (Saturday)": "the plaque for Assunta Melis is unveiled; Efisio's speech; a band in the courtyard",
+   "3 December (Tuesday)": "Efisio's fever, at night; Ingrid phones the out-of-hours doctor",
+   "21 December (Saturday) - 6 January (Monday)": "the break",
+   "22 December (Sunday)": "Ingrid flies to Bergen; Efisio takes the night ferry to Civitavecchia, then the train to Torino",
+   "5 January (Sunday)": "Ingrid is back",
+   "6 January (Monday)": "a holiday (Epifania)",
+   "13 January (Monday)": "Lia is born",
+   "31 January (Friday)": "Agnieszka's placement ends"
+  }
+ },
+ "surnames": {
+  "Solberg": [
+   "Ingrid"
+  ],
+  "Arai": [
+   "Kenji"
+  ],
+  "Haddad": [
+   "Nour"
+  ],
+  "Moreira": [
+   "Tiago"
+  ],
+  "Pala": [
+   "Efisio",
+   "Bonaria"
+  ],
+  "Deiana": [
+   "Grazia"
+  ],
+  "Murru": [
+   "Ignazio"
+  ],
+  "Nowak": [
+   "Agnieszka"
+  ],
+  "Melis": [
+   "Assunta"
+  ]
+ },
+ "identities": {
+  "made": "2026-12-17",
+  "note": "One identity per spare first name, fixed before writing (A2 plan 4.2; checked against A1, today's A2, B1 and B2: Michele replaces the plan's Samuele, whom B1 makes a 29-year-old bank clerk in Milano). Authoritative and hand-edited, never rebuilt from the text. `family` and `note` are for writers (not checked). A name of `unused` is taken for a new person (a new nationality, city or job) and enters `names` at its first use. No spare name lives in vico Lumarina 7.",
+  "names": {
+   "Gavino": {
+    "sex": "m",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Cagliari",
+    "lives": [
+     "Cagliari",
+     "Sardegna"
+    ],
+    "job": [
+     "pescatore",
+     "pescatrice"
+    ],
+    "jobEn": [
+     "fisherman",
+     "fisher"
+    ],
+    "note": "time bank n. 12 (a2-03): teaches how to clean and cook fish"
+   },
+   "Rosalba": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Cagliari",
+    "lives": [
+     "Cagliari",
+     "Sardegna"
+    ],
+    "job": [
+     "autista"
+    ],
+    "jobEn": [
+     "bus driver",
+     "driver"
+    ],
+    "note": "time bank n. 15 (a2-03): looks for someone to repair a woman's bicycle"
+   },
+   "Ottavio": {
+    "sex": "m",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Oristano",
+    "lives": [
+     "Oristano",
+     "Sardegna"
+    ],
+    "job": [
+     "fornaio",
+     "fornaia",
+     "panettiere",
+     "panettiera"
+    ],
+    "jobEn": [
+     "baker"
+    ]
+   },
+   "Lucrezia": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Sassari",
+    "lives": [
+     "Sassari",
+     "Sardegna"
+    ],
+    "job": [
+     "avvocata",
+     "avvocato"
+    ],
+    "jobEn": [
+     "lawyer"
+    ],
+    "note": "called l'avvocata"
+   },
+   "Michele": {
+    "sex": "m",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Cagliari",
+    "lives": [
+     "Cagliari",
+     "Sardegna"
+    ],
+    "job": [
+     "studente",
+     "studentessa"
+    ],
+    "jobEn": [
+     "student"
+    ],
+    "note": "19; replaces the plan's Samuele; time bank n. 21 (a2-03): homework help and written Italian; looks for someone who speaks English"
+   },
+   "Ilenia": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Nuoro",
+    "lives": [
+     "Nuoro",
+     "Sardegna"
+    ],
+    "job": [
+     "veterinaria",
+     "veterinario"
+    ],
+    "jobEn": [
+     "vet",
+     "veterinarian"
+    ]
+   },
+   "Mirella": {
+    "sex": "f",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Cagliari",
+    "lives": [
+     "Cagliari",
+     "Sardegna"
+    ],
+    "job": [
+     "pensionata",
+     "pensionato"
+    ],
+    "jobEn": [
+     "retired",
+     "pensioner"
+    ],
+    "note": "70; time bank n. 7 (a2-03): sewing lessons for beginners on Tuesday afternoons at her home; has sewn for fifty years"
+   },
+   "Dario": {
+    "sex": "m",
+    "nationalityEn": "Italian",
+    "nationality": "italian",
+    "from": "Iglesias",
+    "lives": [
+     "Iglesias",
+     "Sardegna"
+    ],
+    "job": [
+     "elettricista"
+    ],
+    "jobEn": [
+     "electrician"
+    ],
+    "note": "never the emergency electrician of a2-06, who is a role"
+   },
+   "Oksana": {
+    "sex": "f",
+    "nationalityEn": "Ukrainian",
+    "nationality": "ucrain",
+    "lives": [
+     "Cagliari",
+     "Sardegna"
+    ],
+    "job": [
+     "farmacista"
+    ],
+    "jobEn": [
+     "pharmacist"
+    ],
+    "note": "never the pharmacist of a transaction, who is a role; time bank n. 18 (a2-03): looks for volleyball players for Saturdays (her team has five)"
+   },
+   "Rahul": {
+    "sex": "m",
+    "nationalityEn": "Indian",
+    "nationality": "indian",
+    "lives": [
+     "Cagliari",
+     "Sardegna"
+    ],
+    "job": [
+     "ingegnere",
+     "programmatore",
+     "programmatrice"
+    ],
+    "jobEn": [
+     "software engineer",
+     "engineer",
+     "programmer"
+    ],
+    "note": "time bank n. 9 (a2-03): has played basketball for fifteen years, three years coach of a boys' team; training for beginners at a school's court"
+   },
+   "Selin": {
+    "sex": "f",
+    "nationalityEn": "Turkish",
+    "nationality": "turc",
+    "from": "Istanbul",
+    "lives": [
+     "Istanbul",
+     "Turchia"
+    ],
+    "job": [
+     "cuoca",
+     "cuoco",
+     "chef"
+    ],
+    "jobEn": [
+     "chef",
+     "cook"
+    ]
+   },
+   "Jonas": {
+    "sex": "m",
+    "nationalityEn": "German",
+    "nationality": "tedesc",
+    "from": "Amburgo",
+    "lives": [
+     "Amburgo",
+     "Germania"
+    ],
+    "job": [
+     "istruttore",
+     "istruttrice"
+    ],
+    "jobEn": [
+     "sailing instructor",
+     "instructor"
+    ]
+   }
+  },
+  "unused": [
+   "Raffaele",
+   "Cristian",
+   "Antioco",
+   "Arianna",
+   "Debora",
+   "Simona"
+  ],
+  "aliasOf": {}
+ }
+}

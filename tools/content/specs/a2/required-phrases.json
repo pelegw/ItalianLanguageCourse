@@ -1,0 +1,435 @@
+{
+ "note": "Everyday formulas (plan sections 1.3 and 3.3) each A2 unit teaches as a phrase (`phrases`) or a useful phrase of its transaction; read by tools/coverage.js (phraseTaught): `match` is a regular expression on the phrase (case-insensitive), otherwise the formula's words in order, punctuation and case ignored, '...' for any words. Checked against A1's phrases and useful phrases (none is taught there). Placed by the plan's progression: no condizionale before a2-10 but vorrei (Mi faresti, Ti dispiacerebbe, Ci mancherebbe in a2-10), no Lei imperative before a2-11 but Mi dica, Scusi, Senta, Prego (and Si figuri in a2-01, which section 3.3 places there), no combined pronoun before a2-14 (Glielo passo), ne 'about it' in a2-14 (Che ne dici di in a2-04, line 38).",
+ "units": {
+  "a2-01": [
+   {
+    "it": "Le serve una mano?"
+   },
+   {
+    "it": "Ti do una mano.",
+    "match": "\\bti do una mano\\b"
+   },
+   {
+    "it": "Si figuri."
+   },
+   {
+    "it": "Figurati!"
+   },
+   {
+    "it": "Non c'è di che."
+   },
+   {
+    "it": "Grazie di cuore.",
+    "match": "\\bgrazie di cuore\\b"
+   },
+   {
+    "it": "Un attimo, per favore."
+   },
+   {
+    "it": "Com'è andato il trasloco?"
+   }
+  ],
+  "a2-02": [
+   {
+    "it": "Ti dispiace se ci diamo del tu?"
+   },
+   {
+    "it": "Possiamo darci del tu?"
+   },
+   {
+    "it": "Che peccato!"
+   },
+   {
+    "it": "Che bello!"
+   },
+   {
+    "it": "Che sorpresa!"
+   },
+   {
+    "it": "Eccomi!"
+   },
+   {
+    "it": "Davvero?"
+   },
+   {
+    "it": "Sul serio?"
+   }
+  ],
+  "a2-03": [
+   {
+    "it": "Avanti, prego!"
+   },
+   {
+    "it": "Per quanto tempo ...?"
+   },
+   {
+    "it": "Non importa."
+   },
+   {
+    "it": "Dipende."
+   },
+   {
+    "it": "Ho il brevetto di ..."
+   },
+   {
+    "it": "Me la cavo."
+   },
+   {
+    "it": "Non sono capace di ..."
+   },
+   {
+    "it": "È permesso?"
+   }
+  ],
+  "a2-04": [
+   {
+    "it": "Ti va di ...?"
+   },
+   {
+    "it": "Che ne dici di ...?"
+   },
+   {
+    "it": "Sì, mi va."
+   },
+   {
+    "it": "Non mi va per niente."
+   },
+   {
+    "it": "Non ho voglia di ..."
+   },
+   {
+    "it": "Porto qualcosa da bere?"
+   },
+   {
+    "it": "Sono a dieta."
+   },
+   {
+    "it": "Sono allergico a ...",
+    "match": "\\bsono allergic[oa] a\\b"
+   }
+  ],
+  "a2-05": [
+   {
+    "it": "Ti ricordi di ...?"
+   },
+   {
+    "it": "Mi ricordo che ..."
+   },
+   {
+    "it": "Ai miei tempi ..."
+   },
+   {
+    "it": "Che nostalgia!"
+   },
+   {
+    "it": "Quanto tempo è passato!"
+   },
+   {
+    "it": "Per quando è pronto?"
+   },
+   {
+    "it": "Com'è cambiato!"
+   }
+  ],
+  "a2-06": [
+   {
+    "it": "È saltata la luce."
+   },
+   {
+    "it": "Che paura!"
+   },
+   {
+    "it": "Meno male!"
+   },
+   {
+    "it": "Che cosa è successo?"
+   },
+   {
+    "it": "Non ce l'ho."
+   },
+   {
+    "it": "Ce l'hai?"
+   },
+   {
+    "it": "Può venire subito?"
+   },
+   {
+    "it": "È un'emergenza."
+   }
+  ],
+  "a2-07": [
+   {
+    "it": "Secondo me ..."
+   },
+   {
+    "it": "Vale la pena."
+   },
+   {
+    "it": "Conviene di più."
+   },
+   {
+    "it": "Non mi convince."
+   },
+   {
+    "it": "Qual è la differenza?"
+   },
+   {
+    "it": "Non fa per me."
+   },
+   {
+    "it": "Che noia!"
+   }
+  ],
+  "a2-08": [
+   {
+    "it": "Sono d'accordo."
+   },
+   {
+    "it": "Non sono d'accordo."
+   },
+   {
+    "it": "Hai ragione, però ..."
+   },
+   {
+    "it": "Prima di tutto ..."
+   },
+   {
+    "it": "Propongo di ..."
+   },
+   {
+    "it": "Chi è favorevole?"
+   },
+   {
+    "it": "Chi è contrario?"
+   },
+   {
+    "it": "Non lo sapevo!"
+   }
+  ],
+  "a2-09": [
+   {
+    "it": "A chi tocca?"
+   },
+   {
+    "it": "Chi è il prossimo?"
+   },
+   {
+    "it": "C'ero prima io."
+   },
+   {
+    "it": "Sono in fila da ..."
+   },
+   {
+    "it": "Quanto ci mette ...?"
+   },
+   {
+    "it": "Chissà!"
+   },
+   {
+    "it": "Buone feste!"
+   },
+   {
+    "it": "Sarà in ritardo."
+   }
+  ],
+  "a2-10": [
+   {
+    "it": "Mi faresti un favore?"
+   },
+   {
+    "it": "Ti dispiacerebbe ...?"
+   },
+   {
+    "it": "Potresti ...?"
+   },
+   {
+    "it": "Al posto tuo ..."
+   },
+   {
+    "it": "Ci mancherebbe!"
+   },
+   {
+    "it": "Mi manchi."
+   },
+   {
+    "it": "Ti devo un favore."
+   },
+   {
+    "it": "Ti faccio sapere."
+   }
+  ],
+  "a2-11": [
+   {
+    "it": "Si prega di ..."
+   },
+   {
+    "it": "Vi preghiamo di ..."
+   },
+   {
+    "it": "Attenzione!"
+   },
+   {
+    "it": "Faccia attenzione!"
+   },
+   {
+    "it": "Si accomodi."
+   },
+   {
+    "it": "Stia tranquillo."
+   },
+   {
+    "it": "Mi raccomando."
+   },
+   {
+    "it": "Benvenuti a bordo!"
+   }
+  ],
+  "a2-12": [
+   {
+    "it": "Che problema ha?"
+   },
+   {
+    "it": "Mi sento giù."
+   },
+   {
+    "it": "Non riesco a dormire."
+   },
+   {
+    "it": "Non ti preoccupare.",
+    "match": "\\bnon (ti preoccupare|preoccuparti)\\b"
+   },
+   {
+    "it": "Non si preoccupi."
+   },
+   {
+    "it": "Riguardati!"
+   },
+   {
+    "it": "Mi sono fatto male a ...",
+    "match": "\\bmi sono fatt[oa] male a\\b"
+   },
+   {
+    "it": "Mi fa male qui."
+   }
+  ],
+  "a2-13": [
+   {
+    "it": "In bocca al lupo!"
+   },
+   {
+    "it": "Crepi!"
+   },
+   {
+    "it": "Come mi sta?"
+   },
+   {
+    "it": "Ti sta benissimo."
+   },
+   {
+    "it": "Mi sta un po' largo."
+   },
+   {
+    "it": "Mi scusi per il ritardo."
+   },
+   {
+    "it": "Cioè ..."
+   },
+   {
+    "it": "Insomma ..."
+   },
+   {
+    "it": "Ho una laurea in ..."
+   }
+  ],
+  "a2-14": [
+   {
+    "it": "Glielo passo."
+   },
+   {
+    "it": "Resti in linea."
+   },
+   {
+    "it": "Cercavo ..."
+   },
+   {
+    "it": "Posso lasciare un messaggio?"
+   },
+   {
+    "it": "In questo momento non c'è."
+   },
+   {
+    "it": "Cordiali saluti",
+    "match": "\\bcordiali saluti\\b"
+   },
+   {
+    "it": "Ti abbraccio",
+    "match": "\\bti abbraccio\\b"
+   },
+   {
+    "it": "Distinti saluti",
+    "match": "\\bdistinti saluti\\b"
+   },
+   {
+    "it": "Non ne ho idea."
+   },
+   {
+    "it": "Che ne pensi?"
+   }
+  ],
+  "a2-15": [
+   {
+    "it": "È ancora disponibile?"
+   },
+   {
+    "it": "Le spese sono incluse?"
+   },
+   {
+    "it": "Si può fumare?"
+   },
+   {
+    "it": "Fai come a casa tua."
+   },
+   {
+    "it": "Posso passare a vederla?"
+   },
+   {
+    "it": "Ci sentiamo."
+   },
+   {
+    "it": "Fammi sapere."
+   }
+  ],
+  "a2-16": [
+   {
+    "it": "Congratulazioni!"
+   },
+   {
+    "it": "Felicitazioni!"
+   },
+   {
+    "it": "Che carina!"
+   },
+   {
+    "it": "Sono felice per voi.",
+    "match": "\\bsono (felice|content[oa]) per voi\\b"
+   },
+   {
+    "it": "Somiglia al papà.",
+    "match": "\\b(as)?somiglia (tutta |tutto |molto )?al papà\\b"
+   },
+   {
+    "it": "Ha gli occhi della mamma."
+   },
+   {
+    "it": "Ci penso io."
+   },
+   {
+    "it": "Non ci credo!"
+   },
+   {
+    "it": "Ci tengo."
+   }
+  ]
+ },
+ "count": 129
+}
