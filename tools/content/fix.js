@@ -114,7 +114,11 @@ function parseWhere(where) {
 /* ------------------------------------------------------------ files */
 const workFile = (id) => S.P("fix", id + ".work.json");
 const R = () => S.round;
-const nextId = (W) => W.unit + ".w" + pad(1 + Math.max(0, ...W.items.map((y) => Number((/\.w(\d+)$/.exec(y.id) || [])[1] || 0))));
+// item ids are never reused: a new id is past every number the worklist ever gave (`lastId`, the `ids` record of key ->
+// id, and the items now on it); the record keeps a finding's id while its item is off the list, so it gets it back
+const idNum = (x) => Number((/\.w(\d+)$/.exec(x || "") || [])[1] || 0);
+const topId = (W) => Math.max(0, Number(W.lastId) || 0, ...Object.values(W.ids || {}).map(idNum), ...(W.items || []).map((y) => idNum(y.id)));
+const nextId = (W) => { const n = topId(W) + 1; W.lastId = n; const id = W.unit + ".w" + pad(n); return id; };
 const nameOf = (id, r) => "fix-" + id + ".r" + r;
 function work(id) { const f = workFile(id); if (!exists(f)) stop("no worklist for " + id + ": run fix build first"); return readJ(f); }
 function saveWork(W) { E.write(workFile(W.unit), W); }
@@ -593,8 +597,13 @@ function buildStep(units) {
     const target = (p, anchor) => Object.assign({ path: p, kind: kindOf(p), old: pieceOf(u, p) }, anchor ? { anchor } : {});
     const restoreOf = RS.filter((r) => r.unit === id);
     const f0 = workFile(id), before = exists(f0) ? readJ(f0) : null, beforeById = new Map(((before && before.items) || []).map((x) => [x.id, x])), attach = [];
+    // every id the worklist ever gave, by key (an item off the list keeps its id there: an id is never given to another)
+    const ids = Object.assign({}, (before && before.ids) || {}); ((before && before.items) || []).forEach((x) => { if (x.key && x.id && !ids[x.key]) ids[x.key] = x.id; });
+    const idOwner = new Map(); Object.entries(ids).forEach(([k, v]) => { if (!idOwner.has(v)) idOwner.set(v, k); });
+    // an id named in accepted-<unit>.json whose item is off the list is found by the record
+    const accById = new Map(beforeById); idOwner.forEach((k, v) => { if (!accById.has(v)) accById.set(v, { id: v, key: k }); });
     // the orchestrator's decisions (levelread/accepted-<unit>.json, entries with `finding`): the items they name are closed
-    const ACC = acceptedCloses(id, beforeById); ACC.unknown.forEach((x) => NOTE(id + ": " + E.rel(acceptedFile(id)) + ": no finding or item " + x));
+    const ACC = acceptedCloses(id, accById); ACC.unknown.forEach((x) => NOTE(id + ": " + E.rel(acceptedFile(id)) + ": no finding or item " + x));
     // 1. the level read: unit findings, then level findings that name this unit
     for (const [pn, j] of parts) {
       const list = findingsFor(pn, j, id);
@@ -731,16 +740,17 @@ function buildStep(units) {
     // keep what an earlier build and the rounds since recorded (status, history, and the targets as the rounds knew them), by key
     const was = new Map(((before && before.items) || []).map((x) => [x.key, x]));
     // ids: an item keeps its id; a new one takes the next free number (never one an earlier build gave)
-    let top = Math.max(0, ...((before && before.items) || []).map((x) => Number((/\.w(\d+)$/.exec(x.id) || [])[1] || 0)));
+    let top = topId({ lastId: before && before.lastId, ids, items: (before && before.items) || [] });
+    const newId = (key) => { const k = ids[key]; if (k && idOwner.get(k) === key && !(beforeById.has(k) && beforeById.get(k).key !== key)) return k; const n = id + ".w" + pad(++top); ids[key] = n; idOwner.set(n, key); return n; };
     const next = items.map((it) => {
       const o = was.get(it.key);
       // closed by the orchestrator's decision (accepted-<unit>.json), unless it is done already
       if (ACC.byKey.has(it.key) && !(o && o.status === "done") && it.status !== "closed") { it.status = "closed"; it.closed = ACC.byKey.get(it.key); delete it.decide; }
-      const y = Object.assign({ id: o ? o.id : id + ".w" + pad(++top) }, it); if (!y.status) y.status = "open";
+      const y = Object.assign({ id: o ? o.id : newId(it.key) }, it); if (!y.status) y.status = "open";
       // a `resolved` verdict an earlier build lost (it kept only status and history) is read back from its round's result
       if (o && !o.resolved) { const back = resolvedFromRounds(id, o); if (back) o.resolved = back; }
       if (o) {
-        ["status", "history", "accepted", "merged", "resolved", "ownerPaths", "inParts", "partial", "waitsFor"].forEach((k) => { if (o[k] !== undefined && !(k === "status" && (["accepted", "done"].indexOf(o[k]) < 0 || it.status === "closed" || (o[k] === "done" && /^gender:/.test(it.key))))) y[k] = o[k]; });
+        ["status", "history", "accepted", "merged", "resolved", "ownerPaths", "inParts", "partial", "waitsFor", "doneWith"].forEach((k) => { if (o[k] !== undefined && !(k === "status" && (["accepted", "done"].indexOf(o[k]) < 0 || it.status === "closed" || (o[k] === "done" && /^gender:/.test(it.key))))) y[k] = o[k]; });
         // the pieces an item was worked on stay its targets (their old values are what the finding named), with the new
         // targets a check of the fix adds; a target's path follows its piece (found by its old value)
         if ((o.targets || []).length && ((o.history || []).length || o.status !== "open")) { const keep = clone(o.targets); it.targets.forEach((t) => { if (!keep.some((k) => k.path === t.path || same(k.old, t.old))) keep.push(t); }); keep.forEach((t) => { const nt = it.targets.find((z) => same(z.old, t.old)); if (nt && nt.anchor && !t.anchor) t.anchor = nt.anchor; }); y.targets = keep; }
@@ -764,11 +774,14 @@ function buildStep(units) {
     next.forEach((y) => { const t = y.targets[0]; if (y.status === "done" && (y.history || []).some((h) => /kept by the writer/.test(h.result)) && t && t.kind === "vocab" && keptEntry(getAt(u, t.path)) && y.finding.some((f) => /cast/.test(f.kind || ""))) { y.status = "open"; y.history = y.history.concat([{ round: "build", result: "asked again: a kept example that contradicts the cast sheet may now be replaced (headword and English stay)" }]); } });
     // an item grouped into another (one answer for the pieces they share) follows it: done with it (then checked like any
     // done item), waiting with it while it is accepted; regrouped below while it is open
-    next.forEach((y) => { const o = was.get(y.key); if (!o || o.status !== "grouped") return; const p = next.find((z) => z.id === o.groupedInto);
-      if (p && (p.status === "done" || p.status === "accepted")) { y.status = p.status === "done" ? "done" : "grouped"; y.groupedInto = p.id; if (p.resolved) y.resolved = p.resolved; if (p.status === "done" && !(y.history || []).some((h) => h.group === p.id && h.round === "build")) y.history = (y.history || []).concat([{ round: "build", group: p.id, result: "done with its group (" + p.id + ")" }]); } });
-    // "done" means the finding is gone (rule 2): every done item is checked again; what remains reopens it and is said
+    const follow = (y) => { const o = was.get(y.key); if (!o || o.status !== "grouped") return false; const p = next.find((z) => z.id === o.groupedInto);
+      if (p && (p.status === "done" || p.status === "accepted")) { y.status = p.status === "done" ? "done" : "grouped"; y.groupedInto = p.id; if (p.resolved) y.resolved = p.resolved; if (p.status === "done" && !(y.history || []).some((h) => h.group === p.id && h.round === "build")) y.history = (y.history || []).concat([{ round: "build", group: p.id, result: "done with its group (" + p.id + ")" }]); return true; } return false; };
+    next.forEach((y) => follow(y));
+    // "done" means the finding is gone (rule 2): every done item is checked again; what remains reopens it and is said. An
+    // item done with its group at a merge (`doneWith`: the lead's change was written against its finding, judged by the
+    // readers and merged) is not: it stays done
     const ctx = mergedCtx(id);
-    next.forEach((y) => { if (y.status !== "done") return; const rem = remainsOf(u, y, ctx); if (!rem.length) return; y.status = "open"; y.history = (y.history || []).concat([{ round: "build", result: "reopened: what the finding names is still there", why: rem }]); (reopened[id] = reopened[id] || []).push(y.id); });
+    next.forEach((y) => { if (y.status !== "done" || y.doneWith) return; const rem = remainsOf(u, y, ctx); if (!rem.length) return; y.status = "open"; y.history = (y.history || []).concat([{ round: "build", result: "reopened: what the finding names is still there", why: rem }]); (reopened[id] = reopened[id] || []).push(y.id); });
     next.forEach((y) => { if (y.status === "open" && !(ofLevel(OWNER, {})[id + "|" + y.key] || {}).close && (y.history || []).some((h) => /^reopened: the decision/.test(h.result)) && !(reopened[id] || []).includes(y.id)) (reopened[id] = reopened[id] || []).push(y.id); });
     // the sweep (rule 4): a finding whose quoted text is still in the unit, that no live item answers for and no decision
     // closes, opens its item again (a writer's keep of it included: kept a second time, it goes to the owner)
@@ -802,9 +815,12 @@ function buildStep(units) {
     next.forEach((y) => { if (y.status !== "open" || !["replace", "review"].includes(y.kind)) return; const set = (y.finding || []).filter((f) => settledMissing(u, f));
       if (!set.length || remainsOf(u, y, ctx).length) return;
       y.status = "done"; y.history = (y.history || []).concat([{ round: "build", result: "done by the build: what its finding says is missing is in the unit now (coverage.js's rule): " + set.flatMap((f) => namedMissing(u, f)).map((x) => x.what + " (" + x.at.join(", ") + ")").join("; ") }]); });
+    // an item grouped into one that the rules above made done in this build follows it too (else it would be grouped again
+    // as an item of its own), checked like any done item
+    next.forEach((y) => { if (y.status !== "open") return; const t = clone(y); if (!follow(t) || t.status !== "done" || remainsOf(u, t, ctx).length) return; Object.assign(y, t); });
     const accClosed = next.filter((y) => y.status === "closed" && ACC.byKey.has(y.key)); if (accClosed.length) NOTE(id + ": closed by the orchestrator (" + E.rel(acceptedFile(id)) + "): " + accClosed.map((y) => y.id).join(", "));
     groupItems(u, next);
-    const W = { unit: id, built: new Date().toISOString().slice(0, 10), note: "fix worklist (tools/content/README.md, Fix rounds); status: open (for the next fix round), accepted (waiting for fix merge), done (and checked: nothing the finding names is left; `resolved`: two readers found the quoted text no longer a fault), closed (by a decision that names the finding), decide (needs the owner), grouped (one answer with the item `groupedInto` names)", items: next };
+    const W = { unit: id, built: new Date().toISOString().slice(0, 10), note: "fix worklist (tools/content/README.md, Fix rounds); status: open (for the next fix round), accepted (waiting for fix merge), done (and checked: nothing the finding names is left; `resolved`: two readers found the quoted text no longer a fault), closed (by a decision that names the finding), decide (needs the owner), grouped (one answer with the item `groupedInto` names; `doneWith`: done at a merge with the item it was grouped into); `ids`: every id ever given, by key (never given again)", lastId: top, ids, items: next };
     saveWork(W);
     const by = {}; next.forEach((y) => { const k = y.status + "/" + y.kind; by[k] = (by[k] || 0) + 1; }); stats[id] = by;
   }
@@ -1624,7 +1640,7 @@ function importStep(id) {
     g.refused = null;
     clash.forEach((m) => {
       const paths = m[2] === "vocab" && m[3] !== undefined ? ["vocab[" + m[3] + "]"] : m[4] ? findQuote(u0, m[4]).slice(0, 3) : [];
-      paths.filter((p) => !(kindOf(p) === "vocab" && keptEntry(getAt(u0, p)))).forEach((p) => { const key = "clash:" + p; if (W.items.some((y) => y.key === key)) return; W.items.push({ id: id + ".w" + pad(W.items.length + 1), key, from: "decision (c), at fix import round " + r, kind: "replace", severity: "must", cheap: true, status: "open",
+      paths.filter((p) => !(kindOf(p) === "vocab" && keptEntry(getAt(u0, p)))).forEach((p) => { const key = "clash:" + p; if (W.items.some((y) => y.key === key)) return; W.items.push({ id: nextId(W), key, from: "decision (c), at fix import round " + r, kind: "replace", severity: "must", cheap: true, status: "open",
         finding: [{ kind: "decision", problem: "decision (c): a restored drill (\"" + g.new.q.replace("___", g.new.a) + "\") is the same or nearly the same sentence; the restored drill stays, so write a new sentence here" }], targets: [{ path: p, kind: kindOf(p), old: pieceOf(u0, p) }], history: [] }); });
     });
   });
@@ -2213,6 +2229,17 @@ function mergeStep(id) {
     // and leaves its targets; the item is reopened below with what was not merged
     W.items.forEach((it) => { if (!done.has(it.id) || !failed.has(it.id) || it.status !== "accepted") return; const mine = took.filter((g) => g.id === it.id && g.action !== "keep" && g.action !== "resolved"), paths = new Set(mine.map((g) => g.path).filter(Boolean));
       it.inParts = (it.inParts || []).concat(mine.map((g) => ({ round: g.round, action: g.action, path: g.path || null, to: g.to || null, kind: g.kind, new: g.new }))); it.targets = (it.targets || []).filter((t) => !paths.has(t.path)); });
+    // the items grouped into an item whose change went in whole are done with it (`doneWith`): its change was written
+    // against their findings too (the packet showed them under it), judged by the readers and merged; they stay done at
+    // every build. A lead merged in part, refused or not merged keeps its group (the build regroups it while it is open)
+    const lead = (y) => { for (let n = 0; y && y.status === "grouped" && y.groupedInto && n < 5; n++) y = itemOf.get(y.groupedInto); return y; };
+    const withLead = new Map();
+    W.items.forEach((it) => { if (!done.has(it.id) || failed.has(it.id) || it.status !== "accepted" || (it.accepted && it.accepted.part && it.kind !== "add")) return;
+      const al = W.items.filter((y) => y !== it && y.status === "grouped" && lead(y) === it); if (al.length) withLead.set(it.id, al); });
+    withLead.forEach((al, lid) => { const r0 = (itemOf.get(lid).accepted || {}).round; al.forEach((y) => { y.status = "done"; y.groupedInto = lid; y.doneWith = { item: lid, round: r0 };
+      y.history = (y.history || []).concat([{ round: "merge", group: lid, result: "done with its group (" + lid + "): the change of round " + r0 + ", written against its finding too, was judged and merged" }]); });
+      // what remains of the lead is its own findings' (the ones of the items done with it went with them)
+      const L = itemOf.get(lid), gone = new Set(al.map((y) => y.id)); L.finding = (L.finding || []).filter((f) => !gone.has(f.item)); if (L.aliases) { L.aliases = L.aliases.filter((a) => !gone.has(a)); if (!L.aliases.length) delete L.aliases; } });
     W.items.forEach((it) => { if (done.has(it.id) && !failed.has(it.id) && it.status === "accepted") { it.merged = new Date().toISOString().slice(0, 10);
       // an item accepted in part: what went in is recorded (`inParts`, shown in the next packet as merged, not to be redone)
       // and its pieces leave the item's targets; the item stays open with what is still to do
@@ -2317,7 +2344,9 @@ function sweepOf(mod, readDir, workDir, items) {
       const res = rv ? "resolved (" + rv.id + ", round " + rv.resolved.round + "): " + rv.resolved.why : null;
       // a finding whose remaining quoted piece the writer kept (a keep-only round after the merge that found it still there)
       const kp = cands.map(prim).find((y) => y && y.status === "done" && keptAfterMerge(y)), kept = kp ? "kept by the writer (" + kp.id + ")" : null;
-      const dec = closedBy(u.id, f, level, lv) || res || kept;
+      // a finding whose item was done with its group at a merge (the lead's change was written against it, judged and merged)
+      const gw = cands.find((y) => y.status === "done" && y.doneWith && y.key === "read:" + key), grp = gw ? "done with its group (" + gw.id + " with " + gw.doneWith.item + ", round " + gw.doneWith.round + ")" : null;
+      const dec = closedBy(u.id, f, level, lv) || res || kept || grp;
       out.push({ unit: u.id, key, severity: f.severity || "should", kind: f.kind, quoted: frags.length > 0, present, where: here.map(([q, ps]) => ({ quote: q, at: ps })), item: item ? { id: item.id, status: item.status } : null, closed: dec || (item && item.status === "closed" ? item.closed : null) });
     }
   }

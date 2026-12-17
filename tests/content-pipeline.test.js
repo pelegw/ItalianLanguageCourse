@@ -1302,6 +1302,59 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   ok(y && y.status === "closed" && /the owner keeps it/.test(y.closed) && new RegExp("closed by the orchestrator[^\\n]*" + y.id.replace(".", "\\.")).test(rb.out), "an accepted exception with `finding` closes its item at fix build, which names it: " + JSON.stringify(y) + rb.out.slice(-300));
   const p4 = (must(runIn(fl, "unitcheck", "prepare", "a1-01"), "unitcheck prepare a1-01 again"), fs.readFileSync(G("packets/unitcheck/a1-01.r1.md"), "utf8"));
   ok(/- the phrase stays: the owner keeps it/.test(p4) && /\(item a1-01\.w\d+, closed\)[\s\S]*Closed: orchestrator/.test(p4), "the unit check shows the accepted exceptions and an item closed by them"); }
+// 3b. a group (a2-01, a2-02 fix rounds, 2026-12-17): the items grouped into a lead whose change merged are done with it and
+// stay done; a lead closed by the orchestrator does not hand its group on to the next item; the alias of a refused lead
+// comes back open; ids are never given twice (on copies of the root and the flow)
+{ const rg = path.join(tmp, "root-group"), fl = path.join(tmp, "flow-group");
+  fs.cpSync(root, rg, { recursive: true }); fs.cpSync(flow, fl, { recursive: true }); const G = (...a) => path.join(fl, ...a);
+  const runG = (...args) => { const r = spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...args, "--root", rg, "--flow", fl, "--level", "a1", "--file", "content/next/a1.js"], { encoding: "utf8" }); return { code: r.status, out: (r.stdout || "") + (r.stderr || "") }; };
+  const u = () => L.loadFile(path.join(rg, "content/next/a1.js")).units[0], WG = () => J(G("fix/a1-01.work.json")), byKey = (k) => WG().items.find((y) => y.key === "read:unit-a1-01.r9:a1-01:" + k) || {};
+  const p0 = u().phrases[0][0], p2 = u().phrases[2][0], v2 = u().vocab[2][2];
+  const fd = (where, quote, problem) => ({ where, quote, kind: "italian", severity: "should", problem, fix: "rewrite it" });
+  const reads = [fd("phrases[0]", p0 + " / " + v2, "GROUP-A the phrase and the example are stiff"), fd("phrases[0]", p0, "GROUP-B the name is the cast's"), fd("phrases[0]", p0, "GROUP-C too close to the reading"),
+    fd("phrases[2]", p2, "GROUP-D the dog is not here"), fd("phrases[2]", p2, "GROUP-E the greeting is cold")];
+  put(G("levelread/unit-a1-01.r9.json"), { units: { "a1-01": reads }, level: [] });
+  must(runG("fix", "build", "--units", "a1-01"), "group: fix build");
+  const A = byKey(0), B = byKey(1), C = byKey(2), D = byKey(3), E = byKey(4);
+  ok(A.status === "open" && B.status === "grouped" && B.groupedInto === A.id && C.groupedInto === A.id && D.status === "open" && E.status === "grouped" && E.groupedInto === D.id,
+    "group: the findings on one piece are one item and its aliases: " + JSON.stringify(WG().items.map((y) => [y.id, y.key, y.status, y.groupedInto])));
+  // round 9 (made by hand): A's change is accepted and merged (its own second quote stays: merged, but not done); D's is refused
+  const W = WG(), set = (id, f) => f(W.items.find((y) => y.id === id));
+  set(A.id, (y) => { y.status = "accepted"; y.accepted = { round: 9 }; y.history.push({ round: 9, result: "accepted" }); });
+  set(D.id, (y) => { y.history.push({ round: 9, result: "refused by the readers or solvers", why: ["phrases[2]: readers: r1 not natural"] }); });
+  put(G("fix/a1-01.work.json"), W);
+  put(G("fix/a1-01.r9.result.json"), { unit: "a1-01", round: 9, accepted: [{ id: A.id, seq: 0, action: "replace", path: "phrases[0]", kind: "phrase", old: u().phrases[0], new: ["Tom è qui con il gatto.", "Tom is here with the cat."], anchor: p0 }], refused: [] });
+  must(runG("fix", "merge", "a1-01"), "group: fix merge");
+  const m1 = WG(), at = (id) => m1.items.find((y) => y.id === id) || {};
+  ok(u().phrases[0][0] === "Tom è qui con il gatto." && at(A.id).status === "open" && /merged, but not done/.test(JSON.stringify(at(A.id).history)) && !(at(A.id).finding || []).some((f) => f.item) &&
+    [B.id, C.id].every((i) => at(i).status === "done" && at(i).doneWith && at(i).doneWith.item === A.id && at(i).doneWith.round === 9 && /done with its group/.test(at(i).history.slice(-1)[0].result)) && at(E.id).status === "grouped",
+    "group merge: the items grouped into a lead whose change merged are done with it (the lead, its own quote still there, stays open); the refused lead keeps its group: " + JSON.stringify(m1.items.map((y) => [y.id, y.status, y.doneWith])));
+  // later builds: the items done with their group stay done; the refused lead's alias is still answered under it; ids stay
+  const ids0 = JSON.stringify(WG().items.map((y) => [y.id, y.key]).sort());
+  must(runG("fix", "build", "--units", "a1-01"), "group: fix build after the merge"); must(runG("fix", "build", "--units", "a1-01"), "group: fix build again");
+  ok(byKey(1).status === "done" && byKey(2).status === "done" && byKey(0).status === "open" && byKey(4).status === "grouped" && byKey(4).groupedInto === D.id && JSON.stringify(WG().items.map((y) => [y.id, y.key]).sort()) === ids0,
+    "group: on later builds the items done with their group stay done, ids do not move, the refused lead's alias stays with it: " + JSON.stringify(WG().items.map((y) => [y.id, y.key, y.status, y.groupedInto])));
+  // the orchestrator closes both leads by item id: nothing grouped is promoted in A's place; E (its lead's change refused)
+  // comes back open under its own id; every close holds on the builds after
+  put(G("levelread/accepted-a1-01.json"), [{ what: "a", why: "GROUP-WHY-A", finding: A.id }, { what: "d", why: "GROUP-WHY-D", finding: D.id }]);
+  must(runG("fix", "build", "--units", "a1-01"), "group: fix build with the leads closed"); must(runG("fix", "build", "--units", "a1-01"), "group: fix build again with the leads closed");
+  const st = (k) => byKey(k).status;
+  ok(st(0) === "closed" && st(3) === "closed" && st(1) === "done" && st(2) === "done" && st(4) === "open" && byKey(4).id === E.id && !WG().items.some((y) => y.status === "open" && /GROUP-[ABCD]/.test(JSON.stringify(y.finding))),
+    "group: leads closed by id stay closed, their merged aliases stay done, the alias of a refused lead comes back open as itself: " + JSON.stringify(WG().items.map((y) => [y.id, y.key, y.status, y.groupedInto])));
+  // ids are never given twice: an item off the list keeps its id in the record (`ids`) and gets it back with its finding; a
+  // new finding takes a number past every id given (before, the next number after the highest on the list)
+  const top = Math.max(...WG().items.map((y) => Number(/\.w(\d+)$/.exec(y.id)[1]))), fF = fd("phrases[3]", u().phrases[3][0], "GROUP-F a new finding");
+  put(G("levelread/unit-a1-01.r9.json"), { units: { "a1-01": reads.slice(0, 4) }, level: [] });
+  must(runG("fix", "build", "--units", "a1-01"), "group: fix build without E's finding");
+  put(G("levelread/unit-a1-01.r9.json"), { units: { "a1-01": reads.slice(0, 4).concat([null, fF]) }, level: [] });
+  must(runG("fix", "build", "--units", "a1-01"), "group: fix build with a new finding");
+  const Fi = byKey(5);
+  ok(!WG().items.some((y) => y.id === E.id) && (WG().ids || {})["read:unit-a1-01.r9:a1-01:4"] === E.id && Fi.id && Number(/\.w(\d+)$/.exec(Fi.id)[1]) > top,
+    "group: an open item whose finding is gone leaves the list, its id kept in the record; a new finding never takes it: " + JSON.stringify([E.id, Fi.id, top, WG().items.map((y) => y.id)]));
+  put(G("levelread/unit-a1-01.r9.json"), { units: { "a1-01": reads.concat([fF]) }, level: [] });
+  must(runG("fix", "build", "--units", "a1-01"), "group: fix build with E's finding back");
+  ok(byKey(4).id === E.id && byKey(5).id === Fi.id && new Set(WG().items.map((y) => y.id)).size === WG().items.length, "group: a finding back on the list gets its id again: " + JSON.stringify([E.id, byKey(4).id]));
+}
 // 7. the solver packets: known-faulty items, an answer worked out first, the proof sentence decides a true or false
 { const sp = path.join(flow, "packets/solve/s1"), any = fs.existsSync(sp) ? fs.readdirSync(sp).filter((f) => /\.md$/.test(f)) : [];
   ok(any.length && any.every((f) => { const t = fs.readFileSync(path.join(sp, f), "utf8"); return /known to be faulty/.test(t) && /work out your own answer first/.test(t) && /that sentence, not the statement's wording/.test(t); }), "every solver packet says some items are known to be faulty, to answer before reading the options, and that the proof sentence decides"); }

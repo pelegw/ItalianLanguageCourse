@@ -116,7 +116,7 @@ Sixteen specifications (`a2-01.md` to `a2-16.md`), this sheet, `cast.json` and `
 
 **a2-02 Il vicino del piano terra (23-27 September).** Ingrid gets copies of her keys cut and two name plates made at the hardware shop, and leaves one key with Efisio for emergencies; Efisio gives her a copy of his in return (she uses it in a2-12). In the dialogue Efisio proposes they say tu. The building's group chat: who lent what to whom, a parcel taken in for a neighbour. Efisio's voice message about the keys.
 
-**a2-03 La banca del tempo (30 September - 4 October).** Grazia opens the Banca del tempo Lumarina: the coordinator's talk at the opening evening on Thursday 3 October. Ingrid signs up at the desk to offer swimming lessons; Kenji offers bike repairs; they say what they can do and since when. The noticeboard of offers and requests ("cerco qualcuno che ...").
+**a2-03 La banca del tempo (30 September - 4 October).** Grazia opens the Banca del tempo Lumarina: the coordinator's talk at the opening evening on Thursday 3 October. Ingrid signs up at the desk to offer swimming lessons; Kenji offers bike repairs; they say what they can do and since when. The noticeboard of offers and requests (a request without a relative clause: "cerco una persona per ...").
 
 **a2-04 Cena in cortile (7-11 October).** Nour and Tiago organise a dinner in the courtyard for Saturday 12 October: who brings what and how much, who eats what. Tiago rents tables and chairs by phone; the rental firm's answering machine. Tiago plays the guitar. Ingrid brings Agnieszka, a trainee from the institute. The invitation in the hallway and the building's bin calendar: after the dinner everyone sorts the rubbish.
 

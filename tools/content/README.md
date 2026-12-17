@@ -469,7 +469,9 @@ runs of an entry's `scene` only, never a run of grammar talk and stop words ("tu
 list every known word (all of the published lower level, as the core packet, then the level's units), every `how` a
 transformation may have, and (practice) the items of earlier rounds dropped at the gate or by the solvers with why.
 
-- **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key) gathers: the
+- **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key; an id is never given to
+  another finding: the worklist records every id it gave by key, `ids`, and the highest number, `lastId`, so an item that
+  leaves the list gets its id back with its finding and a new item takes a number past all of them) gathers: the
   whole-level read (`<flow>/levelread/part*.json`: every `must` and `should`, a `note` only when it touches cheap pieces
   such as drills, phrases, lines or statements; a reader's own text kept as `suggestion`; `where` parsed into piece paths,
   the quote found when it names none); `validate.js --full` (content faults open; the rules where the rebuilt level
@@ -478,7 +480,16 @@ transformation may have, and (practice) the items of earlier rounds dropped at t
   prices and times, spelling aloud); the parity floor (targets.json `points`, `forms.present`/`presentTables`,
   `forms.parity`, specs/<level>/required-phrases.json: the same rules as coverage.js). Status: `open`, `accepted` (waits
   for merge), `done`, `closed` (by a decision, said why), `decide` (a level-wide finding no decision covers, or one
-  whose piece cannot be found: the owner's). Cast-check items are `candidate`: the writer may `keep` them.
+  whose piece cannot be found: the owner's), `grouped` (answered under the item `groupedInto` names, rule 9).
+  Cast-check items are `candidate`: the writer may `keep` them. When the change of an item with a group goes in whole
+  at `fix merge` (accepted whole, judged by the readers, merged), the items grouped into it are `done` with it
+  (`doneWith: { item, round }`: its change was written against their findings too), whatever the lead's own status
+  after the merge, and every later build keeps them done (the done check and the sweep do not reopen them); the lead's
+  own findings alone decide whether it is done. A group whose lead was refused, not merged or merged in part stays a
+  group while the lead is open (regrouped at each build); if the lead is closed, the others come back open under their own
+  ids (grouped again under the lowest of them where they still share a piece). An item grouped into one that a build makes done follows it in the same build (checked like any done
+  item), so it is never regrouped as an item of its own. An item closed through `accepted-<unit>.json` by its id stays
+  closed at every later build (its id never moves to another finding).
 - **prepare** writes one packet per unit and round with every open item that needs a writer: the finding, the piece as
   it stands with its context (a line within its text, a drill with its section's table), the exercises on a text that
   will be solved again, what to add (drills on a named point, a phrase with an expression, a table column or rows,
@@ -572,7 +583,7 @@ transformation may have, and (practice) the items of earlier rounds dropped at t
   `è`: `uniRe` in coverage.js). (9) Items that name the same piece, the same text (an item on a line or the setting), or
   a quoted text held by one piece are one item at build: the lowest id carries every finding (each marked with its item)
   and the union of pieces; the others are `grouped` (`groupedInto`), shown as aliases in the packet, and follow their
-  item. Send a path's change once, under that one item. (10) An item on a line or the setting of a text may change any
+  item (done with it once its change merges whole: `doneWith`, under **build**). Send a path's change once, under that one item. (10) An item on a line or the setting of a text may change any
   line of that text (with its dependents). (11) A grammar table is replaced with its `tcols`, `verb` and `pairs`
   (`new: { table, tcols, verb, pairs }`, or the three as their own paths in the same round, folded into it; null
   removes). (12) Facts: a time or price in digits and in words is one fact (`alle 10` = `alle dieci`), a time is the

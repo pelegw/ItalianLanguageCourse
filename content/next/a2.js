@@ -1837,6 +1837,945 @@ ITALIANO.register({
           en: "Tomorrow I'm going to the seaside with her."
         }
       ]
+    },
+    {
+      id: "a2-03",
+      title: "La banca del tempo",
+      subtitle: "Skills, learning and since when",
+      goals: [
+        "Say since when and for how long they have done something, and when they started",
+        "Say what they can do, what they cannot do and what they manage to do",
+        "Use the verbs that take a or di before an infinitive or a noun",
+        "Describe people and things with che",
+        "Sign up for a course or a community scheme at a desk"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "skills and abilities", from: 0, to: 12 },
+        { en: "volunteering and helping out", from: 13, to: 21 },
+        { en: "sport and coaching", from: 22, to: 36 }
+      ],
+      vocab: [
+        ["l'abilità", "skill", "Che abilità puoi offrire alla banca del tempo?", "What skill can you offer the time bank?"],
+        ["il talento", "talent", "Mia sorella ha un talento per la musica.", "My sister has a talent for music."],
+        ["l'hobby", "hobby", "Qual è il tuo hobby preferito?", "What's your favourite hobby?"],
+        ["disegnare", "to draw", "Mio figlio disegna sempre gatti e cani.", "My son always draws cats and dogs."],
+        ["cantare", "to sing", "Mi piace cantare sotto la doccia.", "I like singing in the shower."],
+        ["sciare", "to ski", "Sai sciare o vuoi imparare?", "Can you ski, or do you want to learn?"],
+        ["guidare", "to drive", "Non so guidare: vado sempre in autobus.", "I can't drive: I always go by bus."],
+        ["cucire", "to sew", "La mia vicina cuce i vestiti per tutta la famiglia.", "My neighbour sews clothes for the whole family."],
+        ["scherzare", "to joke", "Non è vero, scherzo!", "It's not true, I'm joking!"],
+        ["parlare in pubblico", "to speak in public", "Ho paura di parlare in pubblico.", "I'm afraid of speaking in public."],
+        ["riuscire a", "to manage to", "Riesci a venire alle sette?", "Can you manage to come at seven?"],
+        ["offrire", "to offer", "Mi ha offerto un caffè al bar.", "He offered me a coffee at the café."],
+        ["scambiare", "to swap, to exchange", "Scambiamo un'ora di inglese con un'ora di italiano?", "Shall we swap an hour of English for an hour of Italian?"],
+        ["ricordarsi", "to remember", "Ti ricordi la nostra vecchia casa?", "Do you remember our old house?"],
+        ["il volontario", "volunteer", "Allo sportello c'è un volontario molto gentile.", "There's a very kind volunteer at the desk."],
+        ["l'associazione", "association, club", "Mi sono iscritta a un'associazione di quartiere.", "I've joined a neighbourhood association."],
+        ["occuparsi", "to take care of, to deal with", "Chi si occupa del giardino?", "Who takes care of the garden?"],
+        ["iscriversi", "to enrol, to sign up", "L'anno scorso mi sono iscritto a un corso di sci.", "Last year I signed up for a ski course."],
+        ["la quota d'iscrizione", "membership fee", "Quest'anno la quota d'iscrizione è di venti euro.", "This year the membership fee is twenty euros."],
+        ["il principiante", "beginner", "Questo corso è per principianti.", "This course is for beginners."],
+        ["migliorare", "to improve", "Voglio migliorare il mio inglese.", "I want to improve my English."],
+        ["smettere", "to stop", "Mio padre ha smesso di fumare.", "My father has stopped smoking."],
+        ["il brevetto", "certificate, licence", "Ingrid ha il brevetto di istruttrice di nuoto.", "Ingrid has a swimming instructor's certificate."],
+        ["lo sci", "skiing", "Lo sci è il mio sport preferito.", "Skiing is my favourite sport."],
+        ["il ciclismo", "cycling", "Kenji guarda il ciclismo in televisione.", "Kenji watches cycling on television."],
+        ["la pallavolo", "volleyball", "Il sabato gioco a pallavolo con le amiche.", "On Saturdays I play volleyball with my friends."],
+        ["la pallacanestro", "basketball", "Mio fratello gioca a pallacanestro.", "My brother plays basketball."],
+        ["la squadra", "team", "Nella mia squadra siamo in dieci.", "There are ten of us in my team."],
+        ["la partita", "match, game", "La partita comincia alle otto.", "The match starts at eight."],
+        ["la gara", "race, competition", "Domenica c'è una gara di nuoto in piscina.", "On Sunday there's a swimming race at the pool."],
+        ["vincere", "to win", "Chi ha vinto la gara?", "Who won the race?"],
+        ["allenarsi", "to train", "Mi alleno in palestra tre volte alla settimana.", "I train at the gym three times a week."],
+        ["l'allenamento", "training", "L'allenamento è finito alle otto.", "Training finished at eight."],
+        ["l'allenatore", "coach", "L'allenatore parla con la squadra.", "The coach talks to the team."],
+        ["l'istruttore", "instructor", "L'istruttore di nuoto è molto bravo.", "The swimming instructor is very good."],
+        ["la piscina", "swimming pool", "La piscina comunale apre alle sette.", "The municipal pool opens at seven."],
+        ["il campo", "pitch, court", "I ragazzi giocano a calcio nel campo dietro la scuola.", "The boys play football on the pitch behind the school."]
+      ],
+      grammar: [
+        {
+          h: "Da, per, fa: how long and since when; cominciare and finire in the passato prossimo",
+          table: [
+            ["da (still true now)", "Abito a Cagliari da settembre.", "I have lived in Cagliari since September."],
+            ["da (still true now)", "Grazia lavora alla banca del tempo da gennaio.", "Grazia has worked at the time bank since January."],
+            ["per (finished)", "Ho lavorato a Osaka per otto anni.", "I worked in Osaka for eight years."],
+            ["fa (counted back from now)", "Sono arrivata un mese fa.", "I arrived a month ago."],
+            ["a (age)", "Ho cominciato a lavorare a diciannove anni.", "I started work at nineteen."],
+            ["prima di (before doing)", "Prima di partire, ho venduto la macchina.", "Before leaving, I sold the car."],
+            ["cominciare (with avere)", "Ho cominciato il nuovo lavoro a settembre.", "I started the new job in September."],
+            ["cominciare (with essere)", "La serata è cominciata alle sei.", "The evening started at six."],
+            ["finire (with avere)", "Ho finito di lavorare alle sei.", "I finished work at six."],
+            ["finire (with essere)", "La serata è finita alle nove.", "The evening ended at nine."]
+          ],
+          tcols: "mie",
+          body: "Italian has three short words for talking about time. **Da** + a length of time or a starting point, with the **present**, is for something that started in the past and is still true now: **Abito a Cagliari da settembre**, **Grazia lavora alla banca del tempo da gennaio**. English says 'I have lived' or 'she has been working', but Italian uses the present. The question is **Da quanto tempo ...?** with the present.\n\n**Per** + a length of time, with the **passato prossimo**, is for a period that is over: **Grazia ha lavorato all'ufficio postale per quarant'anni**. The question is **Per quanto tempo ...?** With the present or a plan, **per** gives a planned length: **Sono a Cagliari per due anni** (my contract is for two years). **Fa** comes after a length of time and, with the passato prossimo, says when something happened, counted back from now: **Sono arrivata un mese fa**. The question is **Quanto tempo fa ...?** Never put **da** and **fa** together.\n\n**A** + age says how old someone was: **a sei anni**, **a diciannove anni** (questions: **A che età ...?**, **Quando hai cominciato?**). **Da quando** + passato prossimo or **ero** says since when: **da quando sono arrivata**, **da quando ero bambina**. **Prima di** + infinitive means 'before doing': **Prima di venire a Cagliari, ...**. **Circa** before a number means 'about': **circa trent'anni**.\n\n**Cominciare** and **finire** take **avere** when a person starts or finishes something, with an object or with **a** / **di** + infinitive: **Ho cominciato il nuovo lavoro**, **Ho finito di lavorare**. When the subject is the thing that starts or ends (a course, a lesson, an evening, the forms), they take **essere** and the participle agrees with it: **Il corso è cominciato**, **La serata è finita**, **I moduli sono finiti**.",
+          examples: [
+            ["Efisio abita in vico Lumarina 7 da quando è nato.", "Efisio has lived at vico Lumarina 7 since he was born."],
+            ["Mia madre ha fatto l'insegnante per trent'anni.", "My mother was a teacher for thirty years."],
+            ["Ingrid ha cominciato a lavorare all'Istituto Talassa un mese fa.", "Ingrid started working at the Istituto Talassa a month ago."],
+            ["Ieri la festa è cominciata alle otto ed è finita a mezzanotte.", "Yesterday the party started at eight and ended at midnight."]
+          ]
+        },
+        {
+          h: "Sapere, potere, riuscire a; verbs + a / di",
+          table: [
+            ["sapere (a skill)", "So nuotare, ma non so cucire.", "I can swim, but I can't sew."],
+            ["potere (possible, allowed)", "Oggi non posso nuotare: la piscina è chiusa.", "I can't swim today: the pool is closed."],
+            ["riuscire a (managing)", "Con questo vento non riesco a dormire.", "I can't sleep with this wind."],
+            ["riuscire a (passato prossimo)", "Sono riuscita a finire in tempo.", "I managed to finish in time."],
+            ["imparare a", "Kenji ha imparato a riparare le biciclette.", "to learn to"],
+            ["provare a", "Prova a parlare in italiano!", "to try to"],
+            ["aiutare a", "Mi aiuti a portare le sedie?", "to help to"],
+            ["smettere di", "Grazia ha smesso di lavorare quattro anni fa.", "to stop (doing)"],
+            ["ricordarsi di", "Ti sei ricordato di pagare la quota?", "to remember to"],
+            ["iscriversi a", "Kenji si è iscritto alla banca del tempo.", "to sign up for, to join"]
+          ],
+          tcols: "iie",
+          body: "English 'can' has three Italian verbs. **Sapere** + infinitive is a skill you have learned: **So nuotare**, **Non so cucire**. **Potere** is being able or allowed to do something now: **Oggi non posso nuotare: la piscina è chiusa**. **Riuscire a** is managing to do it, often with some effort: **Non riesco a dormire**, **Sono riuscita a finire**. **Non sono capace di** + infinitive is another way to say **non so**: **Non sono capace di cucire**.\n\n**Riuscire** goes like **uscire**: **riesco, riesci, riesce, riusciamo, riuscite, riescono**. In the passato prossimo it takes essere: **sono riuscito** / **sono riuscita**. Before a word that begins with **a**, **a** often becomes **ad**: **riesco ad aprire**.\n\nSome verbs join a following infinitive with **a**: **imparare a**, **insegnare a**, **provare a** ('to try to'; A1's **provare** is 'to try on'), **aiutare** someone **a**, **riuscire a**, **abituarsi a**: **Ingrid insegna a nuotare agli adulti**. Others take **di**: **smettere di**, **ricordarsi di**, **occuparsi di**. Some have a fixed preposition before a noun too: **iscriversi a** un corso, **pensare a** qualcuno or qualcosa, **abituarsi a** + noun, **occuparsi di** + noun: **Grazia si occupa della banca del tempo**, **Mi sono abituata al vento**, **Penso spesso alla mia famiglia** (I often think of my family).\n\nThe reflexive ones take **essere** in the passato prossimo, as you learned in a2-01: **Mi sono iscritta**, **Ti sei ricordato di ...?**, **Si è occupata di tutto**. New participles to learn: **smettere** → **smesso**, **offrire** → **offerto**, **iscriversi** → **iscritto**, **vincere** → **vinto**. All take avere except **iscriversi**: **ho smesso**, **ho offerto**, **ho vinto**, but **mi sono iscritto**.",
+          examples: [
+            ["Un volontario si occupa delle iscrizioni allo sportello.", "A volunteer deals with the sign-ups at the desk."],
+            ["Ho smesso di bere caffè la sera.", "I've stopped drinking coffee in the evening."],
+            ["Non so guidare, ma mi piacerebbe imparare.", "I can't drive, but I'd like to learn."],
+            ["So nuotare, ma oggi non posso: ho il raffreddore.", "I can swim, but I can't today: I have a cold."]
+          ]
+        },
+        {
+          h: "The relative pronoun che",
+          table: [
+            ["Conosco un ragazzo. Il ragazzo ripara biciclette.", "Conosco un ragazzo che ripara biciclette.", "I know a guy who repairs bikes."],
+            ["Ho trovato un corso. Il corso comincia a ottobre.", "Ho trovato un corso che comincia a ottobre.", "I've found a course that starts in October."],
+            ["Ci sono molte persone. Le persone offrono aiuto.", "Ci sono molte persone che offrono aiuto.", "There are lots of people who offer help."],
+            ["Ecco la signora. Ho conosciuto la signora ieri.", "Ecco la signora che ho conosciuto ieri.", "Here's the lady I met yesterday."],
+            ["Ho letto l'annuncio. Hai scritto l'annuncio.", "Ho letto l'annuncio che hai scritto.", "I've read the notice you wrote."],
+            ["Ti piacciono le foto? Ho fatto le foto ieri.", "Ti piacciono le foto che ho fatto ieri?", "Do you like the photos I took yesterday?"]
+          ],
+          tcols: "iie",
+          body: "**Che** joins two sentences that share a person or a thing, and stands for that person or thing in the second one. It can be the subject of the second verb (**Conosco un ragazzo che ripara biciclette**: the guy repairs bikes) or its direct object (**Ho letto l'annuncio che hai scritto**: you wrote the notice). **Che** is the same for people and things, masculine and feminine, singular and plural.\n\nIn English 'that' or 'who' can often be left out ('the lady I met'). In Italian **che** can never be left out: **la signora che ho conosciuto**, never 'la signora ho conosciuto'. When the clause tells you which person or thing you mean, there is no comma before **che**.\n\nWhen **che** is the object of a passato prossimo with avere, the participle normally does not change: **le foto che ho fatto**. You may also see **le foto che ho fatte**: this is older usage and still correct, but this course does not write it.\n\nTo ask whether there is a person who can do something, use **C'è qualcuno che ...?**: **C'è qualcuno che sa cucire?**",
+          examples: [
+            ["Sulla bacheca c'è un ragazzo che offre allenamenti di pallacanestro.", "On the board there's a young man who offers basketball training."],
+            ["Ti piace la torta che ho fatto?", "Do you like the cake I made?"],
+            ["Conosco qualcuno che sa riparare una lavatrice.", "I know someone who can repair a washing machine."],
+            ["La ragazza che abita al terzo piano si chiama Ingrid.", "The young woman who lives on the third floor is called Ingrid."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Avanti, prego, la porta è aperta.", "Come in, please, the door is open."],
+        ["Grazie, me la cavo.", "Thanks, I get by."],
+        ["Dipende, la sera sono spesso libera.", "It depends, I'm often free in the evening."],
+        ["È permesso? Sono la nuova vicina.", "May I come in? I'm the new neighbour."],
+        ["Mi piace cantare, ma non sono capace di ballare.", "I like singing, but I can't dance."],
+        ["Il mio istruttore ha il brevetto da dieci anni.", "My instructor has had his certificate for ten years."],
+        ["Per quanto tempo hai lavorato lì?", "How long did you work there?"],
+        ["Da quanto tempo abiti qui?", "How long have you lived here?"],
+        ["Quanto tempo fa sei arrivato?", "How long ago did you arrive?"],
+        ["A che età hai cominciato?", "How old were you when you started?"],
+        ["Che cosa sai fare?", "What can you do?"],
+        ["Oggi non riesco a venire.", "I can't make it today."],
+        ["Mi sono iscritta a un corso.", "I've signed up for a course."],
+        ["C'è qualcuno che parla inglese?", "Is there anyone who speaks English?"],
+        ["Mi piacerebbe imparare a disegnare.", "I'd like to learn to draw."],
+        ["Ho smesso di fumare un anno fa.", "I stopped smoking a year ago."],
+        ["Ti ricordi di me?", "Do you remember me?"],
+        ["Mi occupo io delle sedie.", "I'll take care of the chairs."],
+        ["Il corso è già cominciato?", "Has the course already started?"],
+        ["Non importa, va bene così.", "It doesn't matter, it's fine like this."]
+      ],
+      dialogue: {
+        title: "Verso casa",
+        setting: "Thursday 3 October, about 21:15: after the time bank's opening evening, Ingrid and Kenji walk back to vico Lumarina 7 together.",
+        cast: { Ingrid: "f", Kenji: "m" },
+        lines: [
+          ["Kenji", "Ingrid, hai compilato il modulo per la banca del tempo?", "Ingrid, did you fill in the form for the time bank?"],
+          ["Ingrid", "No, non ho potuto: i moduli sono finiti. Domani mi iscrivo allo sportello.", "No, I couldn't: the forms ran out. Tomorrow I'll sign up at the desk."],
+          ["Kenji", "Io ho preso l'ultimo e mi sono iscritto: sono il numero venticinque! E tu che cosa offri?", "I took the last one and signed up: I'm number twenty-five! And what are you offering?"],
+          ["Ingrid", "Lezioni di nuoto. Ho il brevetto di istruttrice, e a Bergen ho fatto lezione ai bambini per sei anni.", "Swimming lessons. I have an instructor's certificate, and in Bergen I taught children for six years."],
+          ["Kenji", "E all'Istituto Talassa da quanto tempo lavori?", "And how long have you been working at the Istituto Talassa?"],
+          [
+            "Ingrid",
+            "Dal due settembre: sono venuta a Cagliari un mese fa, e ci resto per due anni. Tu invece?",
+            "Since the second of September: I came to Cagliari a month ago, and I'm staying here for two years. What about you?"
+          ],
+          [
+            "Kenji",
+            "Io lavoro alla Ciclofficina dalla primavera. A Osaka ho lavorato per otto anni in un negozio di biciclette: ho cominciato a lavorare lì a diciannove anni.",
+            "I've been working at the Ciclofficina since the spring. In Osaka I worked in a bike shop for eight years: I started working there at nineteen."
+          ],
+          [
+            "Ingrid",
+            "Io qui vorrei imparare a cucire, perché non sono capace. Hai visto l'annuncio della signora che dà lezioni di cucito?",
+            "Here I'd like to learn to sew, because I can't. Did you see the notice of the lady who gives sewing lessons?"
+          ],
+          [
+            "Kenji",
+            "Sì! E c'è anche uno studente che offre aiuto con l'italiano scritto: io lo vorrei migliorare. Ma tu sei norvegese: sai sciare?",
+            "Yes! And there's also a student who offers help with written Italian: I'd like to improve mine. But you're Norwegian: can you ski?"
+          ],
+          ["Ingrid", "Certo, so sciare da quando ero bambina. E tu?", "Of course, I've been able to ski since I was a child. And you?"],
+          [
+            "Kenji",
+            "Io no! Ho provato a sciare una volta, ma non sono riuscito a scendere. Tu invece sai fare tutto: anche il tuo italiano è molto buono!",
+            "Not me! I tried skiing once, but I didn't manage to get down. You, on the other hand, can do everything: your Italian is very good too!"
+          ],
+          [
+            "Ingrid",
+            "Grazie, me la cavo. Sai, Grazia ha lavorato allo sportello dell'ufficio postale per quarant'anni. È una persona che mi piace tanto!",
+            "Thanks, I get by. You know, Grazia worked at the post office counter for forty years. She's someone I really like!"
+          ],
+          [
+            "Kenji",
+            "Anche a me. Ha smesso di lavorare quattro anni fa, e adesso dà del tu a tutti! A che ora apre lo sportello domani?",
+            "Me too. She stopped working four years ago, and now she says tu to everyone! What time does the desk open tomorrow?"
+          ],
+          ["Ingrid", "Alle cinque. Ci vado subito dopo il lavoro.", "At five. I'll go straight after work."]
+        ],
+        questions: [
+          {
+            q: "Perché Ingrid non ha compilato il modulo?",
+            options: ["Perché non ha la penna", "Perché non vuole iscriversi", "Perché i moduli sono finiti"],
+            a: 2,
+            en: "Why didn't Ingrid fill in the form?"
+          },
+          {
+            q: "Che numero ha Kenji alla banca del tempo?",
+            options: ["Il numero diciannove", "Il numero venticinque", "Il numero quindici"],
+            a: 1,
+            en: "What number is Kenji at the time bank?"
+          },
+          {
+            q: "Che cosa offre Ingrid alla banca del tempo?",
+            options: ["Lezioni di sci", "Lezioni di nuoto", "Lezioni di italiano"],
+            a: 1,
+            en: "What is Ingrid offering at the time bank?"
+          },
+          {
+            q: "Da quando Ingrid lavora all'Istituto Talassa?",
+            options: ["Dal due settembre", "Da gennaio", "Dalla primavera"],
+            a: 0,
+            en: "Since when has Ingrid worked at the Istituto Talassa?"
+          },
+          {
+            q: "Per quanto tempo resta a Cagliari Ingrid?",
+            options: ["Per sei anni", "Per un mese", "Per due anni"],
+            a: 2,
+            en: "How long is Ingrid staying in Cagliari?"
+          },
+          {
+            q: "A che età Kenji ha cominciato a lavorare nel negozio di biciclette?",
+            options: ["A otto anni", "A venticinque anni", "A diciannove anni"],
+            a: 2,
+            en: "How old was Kenji when he started working in the bike shop?"
+          }
+        ],
+        order: [[0, 4]]
+      },
+      drills: [
+        { q: "Mia sorella abita a Napoli ___ dieci anni.", a: "da", options: ["da", "per", "fa"], en: "My sister has lived in Naples for ten years.", g: 0 },
+        { q: "Mio padre ha lavorato in banca ___ trent'anni.", a: "per", options: ["per", "da", "fa"], en: "My father worked in a bank for thirty years.", g: 0 },
+        { q: "Il corso di sci è cominciato una settimana ___.", a: "fa", options: ["fa", "da", "per"], en: "The ski course started a week ago.", g: 0 },
+        {
+          q: "Mio fratello ha cominciato a giocare a calcio ___ sette anni.",
+          a: "a",
+          options: ["fa", "a", "per"],
+          en: "My brother started playing football at seven.",
+          g: 0
+        },
+        {
+          q: "___ partire, Rosalba ha chiuso tutte le finestre.",
+          a: "Prima di",
+          options: ["Prima di", "Dopo", "Da"],
+          en: "Before leaving, Rosalba closed all the windows.",
+          g: 0
+        },
+        {
+          q: "Ieri la lezione di nuoto ___ alle sei.",
+          a: "è cominciata",
+          options: ["è cominciata", "è cominciato", "ha cominciato"],
+          en: "Yesterday the swimming lesson started at six.",
+          g: 0,
+          base: "cominciare",
+          typed: true
+        },
+        {
+          q: "Stamattina Michele ___ il corso di inglese.",
+          a: "ha cominciato",
+          options: ["è cominciata", "è cominciato", "ha cominciato"],
+          en: "This morning Michele started the English course.",
+          g: 0,
+          base: "cominciare",
+          typed: true
+        },
+        {
+          q: "Ieri sera la partita ___ alle dieci.",
+          a: "è finita",
+          options: ["è finita", "ha finito", "è finito"],
+          en: "Last night the match ended at ten.",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        {
+          q: "Sabato scorso i ragazzi ___ l'allenamento alle sette.",
+          a: "hanno finito",
+          options: ["è finito", "sono finiti", "hanno finito"],
+          en: "Last Saturday the boys finished training at seven.",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        {
+          q: "L'anno scorso il corso di inglese ___ a giugno.",
+          a: "è finito",
+          options: ["ha finito", "è finita", "è finito"],
+          en: "Last year the English course ended in June.",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        { q: "Ilenia lavora a Nuoro ___ cinque anni.", a: "da", options: ["per", "fa", "da"], en: "Ilenia has been working in Nuoro for five years.", g: 0 },
+        {
+          q: "I miei nonni hanno abitato in campagna ___ vent'anni.",
+          a: "per",
+          options: ["da", "per", "fa"],
+          en: "My grandparents lived in the country for twenty years.",
+          g: 0
+        },
+        {
+          q: "Mio figlio si è iscritto alla squadra di pallavolo tre mesi ___.",
+          a: "fa",
+          options: ["da", "tra", "fa"],
+          en: "My son joined the volleyball team three months ago.",
+          g: 0
+        },
+        { q: "Mio marito non fuma ___ due anni.", a: "da", options: ["da", "per", "fa"], en: "My husband hasn't smoked for two years.", g: 0 },
+        { q: "___ quanto tempo hai giocato a pallavolo?", a: "Per", options: ["Per", "Da", "Fa"], en: "How long did you play volleyball for? (informal)", g: 0 },
+        { q: "Mia figlia ha imparato a leggere ___ cinque anni.", a: "a", options: ["fa", "da", "a"], en: "My daughter learned to read at five.", g: 0 },
+        { q: "___ cenare, mi lavo sempre le mani.", a: "Prima di", options: ["Prima", "Da", "Prima di"], en: "Before having dinner, I always wash my hands.", g: 0 },
+        {
+          q: "L'anno scorso mio fratello ___ a studiare il giapponese.",
+          a: "ha cominciato",
+          options: ["ha cominciato", "ha cominciata", "è cominciato"],
+          en: "Last year my brother started studying Japanese.",
+          g: 0,
+          base: "cominciare",
+          typed: true
+        },
+        {
+          q: "Ieri sera i miei vicini ___ di cenare alle undici.",
+          a: "hanno finito",
+          options: ["sono finiti", "ha finito", "hanno finito"],
+          en: "Last night my neighbours finished having dinner at eleven.",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        {
+          q: "Le vacanze ___ ieri: domani torno al lavoro.",
+          a: "sono finite",
+          options: ["sono finite", "hanno finito", "sono finiti"],
+          en: "The holidays ended yesterday: tomorrow I'm going back to work.",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        { q: "Mio figlio ha sei anni e ___ già nuotare.", a: "sa", options: ["riesce", "sa", "può"], en: "My son is six and can already swim.", g: 1 },
+        {
+          q: "Oggi non ___ venire in piscina: ho la febbre.",
+          a: "posso",
+          options: ["so", "posso", "riesco"],
+          en: "I can't come to the pool today: I have a fever.",
+          g: 1
+        },
+        {
+          q: "La musica dei vicini è forte: non ___ a dormire.",
+          a: "riesco",
+          options: ["so", "posso", "riesco"],
+          en: "The neighbours' music is loud: I can't sleep.",
+          g: 1
+        },
+        {
+          q: "Ieri mia sorella ___ a finire i compiti prima di cena.",
+          a: "è riuscita",
+          options: ["è riuscita", "ha riuscito", "è riuscito"],
+          en: "Yesterday my sister managed to finish her homework before dinner.",
+          g: 1,
+          base: "riuscire",
+          typed: true
+        },
+        { q: "Rahul vuole imparare ___ sciare.", a: "a", options: ["a", "da", "di"], en: "Rahul wants to learn to ski.", g: 1 },
+        { q: "Ho provato ___ cantare, ma non sono brava.", a: "a", options: ["per", "di", "a"], en: "I tried to sing, but I'm no good.", g: 1 },
+        {
+          q: "I volontari aiutano gli anziani ___ fare la spesa.",
+          a: "a",
+          options: ["di", "da", "a"],
+          en: "The volunteers help elderly people do their shopping.",
+          g: 1
+        },
+        { q: "Mio nonno ha smesso ___ guidare a ottant'anni.", a: "di", options: ["a", "di", "da"], en: "My grandfather stopped driving at eighty.", g: 1 },
+        { q: "Ti sei ricordata ___ comprare il pane?", a: "di", options: ["a", "di", "per"], en: "Did you remember to buy the bread? (informal)", g: 1 },
+        { q: "Mi sono iscritto ___ un corso di cucina.", a: "a", options: ["a", "di", "da"], en: "I've signed up for a cooking course.", g: 1 },
+        {
+          q: "Chi si occupa ___ cane quando siete in vacanza?",
+          a: "del",
+          options: ["il", "del", "al"],
+          en: "Who looks after the dog when you (plural) are on holiday?",
+          g: 1
+        },
+        { q: "Mio marito non ___ cucinare: non ha mai imparato.", a: "sa", options: ["può", "sa", "riesce"], en: "My husband can't cook: he never learned.", g: 1 },
+        { q: "Scusi, ___ entrare? Ho un appuntamento.", a: "posso", options: ["posso", "so", "riesco"], en: "Excuse me, may I come in? I have an appointment.", g: 1 },
+        {
+          q: "In piscina i bambini non ___ entrare senza un adulto.",
+          a: "possono",
+          options: ["possono", "riescono", "sanno"],
+          en: "At the pool children can't go in without an adult.",
+          g: 1
+        },
+        { q: "Con questi occhiali ___ a leggere bene?", a: "riesci", options: ["riesci", "sai", "puoi"], en: "Can you read well with these glasses? (informal)", g: 1 },
+        {
+          q: "Sabato scorso la nostra squadra non ___ a vincere la partita.",
+          a: "è riuscita",
+          options: ["è riuscita", "ha riuscito", "ha potuto"],
+          en: "Last Saturday our team didn't manage to win the match.",
+          g: 1
+        },
+        {
+          q: "Quando ___ di lavorare, Mirella ha cominciato a cucire per i vicini.",
+          a: "ha smesso",
+          options: ["ha smesso", "è smessa", "ha smettuto"],
+          en: "When she stopped working, Mirella started sewing for the neighbours.",
+          g: 1,
+          base: "smettere",
+          typed: true
+        },
+        {
+          q: "I miei figli ___ a un corso di nuoto.",
+          a: "si sono iscritti",
+          options: ["si sono iscritte", "si sono iscritti", "hanno iscritto"],
+          en: "My children have signed up for a swimming course.",
+          g: 1,
+          base: "iscriversi",
+          typed: true
+        },
+        {
+          q: "Mio padre non si ricorda mai ___ chiudere il portone.",
+          a: "di",
+          options: ["da", "a", "di"],
+          en: "My father never remembers to close the main door.",
+          g: 1
+        },
+        {
+          q: "Mia madre ___ a cinquant'anni.",
+          a: "ha imparato a guidare",
+          options: ["ha imparato guidare", "ha imparato di guidare", "ha imparato a guidare"],
+          en: "My mother learned to drive at fifty.",
+          g: 1
+        },
+        { q: "Ho un'amica ___ canta molto bene.", a: "che", options: ["che", "dove", "chi"], en: "I have a friend who sings very well.", g: 2 },
+        {
+          q: "Il libro ___ è molto interessante.",
+          a: "che ho letto",
+          options: ["ho letto", "che l'ho letto", "che ho letto"],
+          en: "The book I read is very interesting.",
+          g: 2
+        },
+        {
+          q: "Ecco l'istruttore ___ in piscina.",
+          a: "che ho conosciuto",
+          options: ["chi ho conosciuto", "ho conosciuto", "che ho conosciuto"],
+          en: "Here's the instructor I met at the pool.",
+          g: 2
+        },
+        { q: "C'è qualcuno ___ sa guidare il furgone?", a: "che", options: ["dove", "che", "cosa"], en: "Is there anyone who can drive the van?", g: 2 },
+        {
+          q: "Le scarpe ___ ieri sono troppo strette.",
+          a: "che ho comprato",
+          options: ["che le ho comprate", "ho comprato", "che ho comprato"],
+          en: "The shoes I bought yesterday are too tight.",
+          g: 2
+        },
+        { q: "Conosco i ragazzi ___ hanno vinto la partita.", a: "che", options: ["cosa", "chi", "che"], en: "I know the boys who won the match.", g: 2 },
+        {
+          q: "Ecco il ragazzo ___ ieri.",
+          a: "che mi ha aiutato",
+          options: ["che ho aiutato", "chi mi ha aiutato", "che mi ha aiutato"],
+          en: "Here's the boy who helped me yesterday.",
+          g: 2
+        },
+        {
+          q: "Il vicino ___ abita al primo piano fa il medico.",
+          a: "che",
+          options: ["dove", "che", "chi"],
+          en: "The neighbour who lives on the first floor is a doctor.",
+          g: 2
+        },
+        { q: "È un hobby ___ costa poco.", a: "che", options: ["cosa", "che", "chi"], en: "It's a hobby that costs little.", g: 2 },
+        {
+          q: "Ho due vicini che ___ in un ristorante.",
+          a: "lavorano",
+          options: ["lavoriamo", "lavorano", "lavora"],
+          en: "I have two neighbours who work in a restaurant.",
+          g: 2,
+          base: "lavorare",
+          typed: true
+        },
+        {
+          q: "Conosco una ragazza che ___ tre lingue.",
+          a: "parla",
+          options: ["parlo", "parla", "parlano"],
+          en: "I know a girl who speaks three languages.",
+          g: 2,
+          base: "parlare",
+          typed: true
+        },
+        {
+          q: "Questi sono i ragazzi che ___ a pallacanestro con mio figlio.",
+          a: "giocano",
+          options: ["giochi", "giocano", "gioca"],
+          en: "These are the boys who play basketball with my son.",
+          g: 2,
+          base: "giocare",
+          typed: true
+        },
+        {
+          q: "I biscotti che ___ mia nonna sono molto buoni.",
+          a: "fa",
+          options: ["faccio", "fanno", "fa"],
+          en: "The biscuits my grandmother makes are very good.",
+          g: 2,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Le lettere che ___ i miei genitori sono sempre lunghe.",
+          a: "scrivono",
+          options: ["scrivono", "scrive", "scrivi"],
+          en: "The letters my parents write are always long.",
+          g: 2,
+          base: "scrivere",
+          typed: true
+        },
+        {
+          q: "Ecco le chiavi che ___ ieri!",
+          a: "ho perso",
+          options: ["sono perso", "ho perso", "perdo"],
+          en: "Here are the keys I lost yesterday!",
+          g: 2,
+          base: "perdere",
+          also: ["ho perse", "ho perduto", "ho perdute"],
+          typed: true
+        },
+        {
+          q: "Il corso di sci che ___ a gennaio è per principianti.",
+          a: "comincia",
+          options: ["cominciano", "comincia", "comincio"],
+          en: "The ski course that starts in January is for beginners.",
+          g: 2,
+          base: "cominciare",
+          typed: true
+        },
+        {
+          q: "Ho due cugine che ___ in Giappone.",
+          a: "abitano",
+          options: ["abita", "abitano", "abitiamo"],
+          en: "I have two cousins who live in Japan.",
+          g: 2,
+          base: "abitare",
+          typed: true
+        },
+        {
+          q: "Le persone che ___ alla banca del tempo offrono un'ora del loro tempo.",
+          a: "si iscrivono",
+          options: ["ci iscriviamo", "si iscrivono", "si iscrive"],
+          en: "The people who sign up for the time bank offer an hour of their time.",
+          g: 2,
+          base: "iscriversi",
+          typed: true
+        },
+        {
+          q: "Il signore che ___ ieri è il nuovo allenatore.",
+          a: "abbiamo conosciuto",
+          options: ["abbiamo conosciuto", "conosciamo", "siamo conosciuti"],
+          en: "The man we met yesterday is the new coach.",
+          g: 2,
+          base: "conoscere",
+          typed: true
+        },
+        {
+          q: "Nel mio palazzo c'è una signora che ___ i vestiti per tutti.",
+          a: "cuce",
+          options: ["cuce", "cuciono", "cuci"],
+          en: "In my building there's a lady who sews clothes for everyone.",
+          g: 2,
+          base: "cucire",
+          typed: true
+        },
+        { q: "Mio nonno mi ha insegnato ___ nuotare.", a: "a", options: ["da", "a", "per"], en: "My grandfather taught me to swim.", g: 1 },
+        { q: "Mirella insegna ___ cucire ai principianti.", a: "a", options: ["con", "di", "a"], en: "Mirella teaches beginners to sew.", g: 1 },
+        { q: "Kenji pensa spesso ___ suoi amici di Osaka.", a: "ai", options: ["dei", "i", "ai"], en: "Kenji often thinks of his friends in Osaka.", g: 1 },
+        { q: "Quando sono in vacanza non penso mai ___ lavoro.", a: "al", options: ["il", "del", "al"], en: "When I'm on holiday I never think about work.", g: 1 },
+        { q: "I miei figli si sono abituati ___ nuova scuola.", a: "alla", options: ["la", "della", "alla"], en: "My children have got used to the new school.", g: 1 },
+        { q: "Mi sono abituata ___ alzarmi presto.", a: "ad", options: ["da", "di", "ad"], en: "I've got used to getting up early.", g: 1 },
+        { q: "Chi si è occupato ___ sedie per la serata?", a: "delle", options: ["alle", "delle", "le"], en: "Who took care of the chairs for the evening?", g: 1 },
+        {
+          q: "Ieri un collega mi ha ___ un caffè.",
+          a: "offerto",
+          options: ["offrito", "offerto", "offruto"],
+          en: "Yesterday a colleague bought me a coffee.",
+          g: 1,
+          base: "offrire",
+          typed: true
+        },
+        {
+          q: "Kenji ___ il suo aiuto ai vicini.",
+          a: "ha offerto",
+          options: ["ha offrito", "è offerto", "ha offerto"],
+          en: "Kenji has offered his help to the neighbours.",
+          g: 1
+        },
+        {
+          q: "La nostra squadra ha ___ tre partite.",
+          a: "vinto",
+          options: ["vincuto", "vinciuto", "vinto"],
+          en: "Our team has won three matches.",
+          g: 1,
+          base: "vincere",
+          typed: true
+        },
+        {
+          q: "I bambini non ___ a dormire: fa troppo caldo.",
+          a: "riescono",
+          options: ["riesce", "riuscono", "riescono"],
+          en: "The children can't get to sleep: it's too hot.",
+          g: 1
+        },
+        {
+          q: "Stasera non ___ a venire: finiamo di lavorare tardi.",
+          a: "riusciamo",
+          options: ["riesciamo", "riusciamo", "riescono"],
+          en: "We can't make it tonight: we finish work late.",
+          g: 1
+        }
+      ],
+      pratica: {
+        title: "Allo sportello della banca del tempo",
+        setting: "Friday 4 October, about 17:30: at the time bank's desk on its first afternoon, Ingrid signs up and offers swimming lessons.",
+        cast: { Volontario: "m", Ingrid: "f" },
+        learner: "Ingrid",
+        lines: [
+          ["Ingrid", "Buonasera, è permesso? Vorrei iscrivermi alla banca del tempo.", "Good evening, may I come in? I'd like to sign up for the time bank."],
+          [
+            "Volontario",
+            "Avanti, prego! Deve compilare questo modulo e pagare la quota: dieci euro all'anno. Che cosa offre?",
+            "Come in, please! You have to fill in this form and pay the fee: ten euros a year. What are you offering?"
+          ],
+          [
+            "Ingrid",
+            "Lezioni di nuoto. Nuoto da quando ero piccola, e per sei anni ho insegnato ai bambini a Bergen. Ho il brevetto di istruttrice di nuoto.",
+            "Swimming lessons. I've been swimming since I was little, and for six years I taught children in Bergen. I have a swimming instructor's certificate."
+          ],
+          ["Volontario", "Perfetto. Per chi sono le lezioni, e quando?", "Perfect. Who are the lessons for, and when?"],
+          [
+            "Ingrid",
+            "Per principianti adulti, il sabato mattina: quattro ore al mese. Per quanto tempo deve durare una lezione?",
+            "For adult beginners, on Saturday mornings: four hours a month. How long does a lesson have to last?"
+          ],
+          ["Volontario", "Di solito un'ora. Può insegnare anche in altri giorni?", "Usually an hour. Can you teach on other days too?"],
+          [
+            "Ingrid",
+            "Dipende dal lavoro: per adesso, solo il sabato. Posso anche chiedere aiuto alla banca del tempo? Non sono capace di cucire.",
+            "It depends on work: for now, only on Saturdays. Can I also ask the time bank for help? I can't sew."
+          ],
+          [
+            "Volontario",
+            "Certo: ha visto sulla bacheca l'annuncio della signora che insegna a cucire? E le Sue lezioni, in quale piscina sono? Che cosa devono portare i principianti?",
+            "Of course: have you seen the notice on the board of the lady who teaches sewing? And your lessons, which pool are they at? What do the beginners have to bring?"
+          ],
+          [
+            "Ingrid",
+            "Sì, l'ho visto! Alla piscina comunale. Devono portare il costume e l'asciugamano. Ecco il modulo. Per la quota ho solo la carta: qui prendete solo contanti, vero?",
+            "Yes, I've seen it! At the municipal pool. They have to bring a swimsuit and a towel. Here's the form. For the fee I only have a card: you only take cash here, don't you?"
+          ],
+          ["Volontario", "Sì, solo contanti. Ma non importa: può pagare la prossima volta.", "Yes, only cash. But it doesn't matter: you can pay next time."],
+          ["Ingrid", "Grazie! Allora pago martedì. Arrivederci!", "Thank you! Then I'll pay on Tuesday. Goodbye!"],
+          ["Volontario", "Arrivederci, e buona serata!", "Goodbye, and have a nice evening!"]
+        ],
+        phrases: [
+          ["Asking to come in", "Buonasera, è permesso?", "Good evening, may I come in?"],
+          ["Saying you want to sign up", "Vorrei iscrivermi alla banca del tempo.", "I'd like to sign up for the time bank."],
+          ["Saying since when you have done something", "Nuoto da quando ero piccola.", "I've been swimming since I was little."],
+          ["Saying for how long you did something", "Per sei anni ho insegnato ai bambini.", "For six years I taught children."],
+          ["Saying what certificate you have", "Ho il brevetto di istruttrice di nuoto.", "I have a swimming instructor's certificate."],
+          ["Saying what you cannot do", "Non sono capace di cucire, ma vorrei imparare.", "I can't sew, but I'd like to learn."],
+          ["Asking how long something lasts", "Per quanto tempo deve durare una lezione?", "How long does a lesson have to last?"],
+          ["Answering that it depends", "Dipende dal lavoro: per adesso, solo il sabato.", "It depends on work: for now, only on Saturdays."],
+          ["Saying what learners must bring", "Devono portare il costume e l'asciugamano.", "They have to bring a swimsuit and a towel."],
+          ["Asking whether you can pay next time", "Posso pagare la prossima volta?", "Can I pay next time?"]
+        ],
+        tf: [
+          ["Ingrid vuole iscriversi alla banca del tempo.", true, "Ingrid wants to sign up for the time bank.", 0],
+          ["La quota è di dieci euro al mese.", false, "The fee is ten euros a month.", 1],
+          ["Ingrid offre lezioni di cucina.", false, "Ingrid is offering cooking lessons.", 2],
+          ["Ingrid ha insegnato ai bambini per sei anni.", true, "Ingrid taught children for six years.", 2],
+          ["Le lezioni di Ingrid sono per bambini.", false, "Ingrid's lessons are for children.", 4],
+          ["Ingrid offre quattro ore al mese.", true, "Ingrid offers four hours a month.", 4],
+          ["Di solito una lezione dura due ore.", false, "Usually a lesson lasts two hours.", 5],
+          ["Per adesso Ingrid può insegnare tutti i giorni.", false, "For now Ingrid can teach every day.", 6]
+        ],
+        order: [[6, 10]]
+      },
+      realia: [
+        {
+          type: "form",
+          title: "Modulo d'iscrizione - Banca del tempo Lumarina",
+          source: "Mi chiamo Ingrid Solberg. Da settembre abito in vico Lumarina 7, interno 3B, 09124 Cagliari. Il mio numero di cellulare è 348 555 0131. Faccio nuoto da quando ero bambina, e a Bergen ho insegnato nuoto ai bambini per sei anni. Alla banca del tempo offro lezioni di nuoto per principianti adulti alla piscina comunale, il sabato dalle 9 alle 10: 4 ore al mese. I principianti devono portare costume e asciugamano. Io invece vorrei imparare a cucire: cerco lezioni di cucito. Oggi ho solo la carta e lo sportello prende solo contanti: pago la quota in contanti la prossima volta.",
+          en: "My name is Ingrid Solberg. Since September I have lived at vico Lumarina 7, flat 3B, 09124 Cagliari. My mobile number is 348 555 0131. I have swum since I was a child, and in Bergen I taught swimming to children for six years. At the time bank I'm offering swimming lessons for adult beginners at the municipal pool, on Saturdays from 9 to 10: 4 hours a month. Beginners must bring a swimming costume and a towel. I, on the other hand, would like to learn to sew: I'm looking for sewing lessons. Today I only have my card and the desk only takes cash: I'll pay the fee in cash next time.",
+          tf: [
+            ["Ingrid abita in vico Lumarina da settembre.", true, "Ingrid has lived in vico Lumarina since September.", "Da settembre abito in vico Lumarina 7"],
+            ["Ingrid abita all'interno 5B.", false, "Ingrid lives in flat 5B.", "interno 3B, 09124 Cagliari"],
+            ["Il numero di cellulare di Ingrid è 348 555 0131.", true, "Ingrid's mobile number is 348 555 0131.", "Il mio numero di cellulare è 348 555 0131"],
+            ["I principianti devono portare solo il costume.", false, "Beginners only have to bring a swimming costume.", "devono portare costume e asciugamano"],
+            ["Le lezioni di Ingrid sono la domenica.", false, "Ingrid's lessons are on Sundays.", "il sabato dalle 9 alle 10"],
+            ["Le lezioni di Ingrid cominciano alle 9.", true, "Ingrid's lessons start at 9.", "il sabato dalle 9 alle 10"],
+            ["Ingrid cerca lezioni di cucina.", false, "Ingrid is looking for cooking lessons.", "cerco lezioni di cucito"],
+            ["Ingrid paga la quota oggi con la carta.", false, "Ingrid pays the fee today by card.", "pago la quota in contanti la prossima volta"]
+          ],
+          fields: [
+            ["Nome e cognome", "Ingrid Solberg", ["Solberg Ingrid"]],
+            ["Indirizzo", "vico Lumarina 7, interno 3B, 09124 Cagliari", ["vico Lumarina 7, int. 3B, 09124 Cagliari", "vico Lumarina 7, 3B, 09124 Cagliari", "vico Lumarina 7, interno 3B, Cagliari", "vico Lumarina 7, interno 3B"]],
+            ["Telefono", "348 555 0131", ["3485550131"]],
+            ["Offro", "lezioni di nuoto per principianti adulti", ["lezioni di nuoto", "lezioni di nuoto per adulti principianti"]],
+            ["Dove", "piscina comunale", ["alla piscina comunale", "la piscina comunale"]],
+            ["Quando", "il sabato dalle 9 alle 10", ["il sabato, 9-10", "il sabato 9-10", "sabato 9-10", "sabato dalle 9 alle 10"]],
+            ["Ore al mese", "4", ["quattro", "4 ore"]],
+            ["Materiale necessario", "costume e asciugamano", ["il costume e l'asciugamano", "costume, asciugamano"]],
+            ["Cerco", "lezioni di cucito", ["cucito"]],
+            ["Pagamento della quota", "in contanti la prossima volta", ["in contanti", "la prossima volta", "la prossima volta in contanti"]]
+          ]
+        },
+        {
+          type: "ad",
+          title: "La bacheca della banca del tempo",
+          lines: [
+            "Banca del tempo Lumarina - Offro / Cerco",
+            "Un'ora vale un'ora. Sportello: martedì e venerdì, 17-19",
+            "OFFRO lezioni di cucito per principianti, il martedì pomeriggio a casa mia. Cucio da cinquant'anni! Mirella, n. 7",
+            "OFFRO allenamenti di pallacanestro per principianti al campo della scuola. Gioco da quindici anni e per tre anni sono stato allenatore di una squadra di ragazzi. Rahul, n. 9",
+            "OFFRO lezioni di cucina: insegno a pulire e a cucinare il pesce. Gavino, n. 12",
+            "CERCO aiuto: ho una bicicletta da donna che non funziona. C'è qualcuno che sa ripararla? Rosalba, n. 15",
+            "CERCO persone per giocare a pallavolo: ho una squadra che gioca il sabato, ma siamo solo in cinque! Sai giocare? Oksana, n. 18",
+            "OFFRO aiuto: sono uno studente di diciannove anni e aiuto a fare i compiti e a migliorare l'italiano scritto. CERCO una persona per parlare inglese con me: c'è qualcuno che lo parla bene? Michele, n. 21",
+            "OFFRO aiuto con le biciclette: le riparo da dodici anni. Il sabato pomeriggio, nel cortile di vico Lumarina 7. Kenji, n. 25",
+            "Per tutte le offerte: chiedete allo sportello."
+          ],
+          en: "The time bank's noticeboard\nBanca del tempo Lumarina - I offer / I'm looking for\nAn hour is worth an hour. Desk: Tuesday and Friday, 17-19\nI OFFER sewing lessons for beginners, on Tuesday afternoons at my home. I've been sewing for fifty years! Mirella, no. 7\nI OFFER basketball training for beginners at the school's court. I've played for fifteen years and for three years I was the coach of a boys' team. Rahul, no. 9\nI OFFER cooking lessons: I teach how to clean and cook fish. Gavino, no. 12\nI'M LOOKING FOR help: I have a woman's bicycle that doesn't work. Is there anyone who can repair it? Rosalba, no. 15\nI'M LOOKING FOR people to play volleyball: I have a team that plays on Saturdays, but there are only five of us! Can you play? Oksana, no. 18\nI OFFER help: I'm a nineteen-year-old student and I help with homework and with improving written Italian. I'M LOOKING FOR a person to speak English with me: is there anyone who speaks it well? Michele, no. 21\nI OFFER help with bikes: I've been repairing them for twelve years. On Saturday afternoons, in the courtyard of vico Lumarina 7. Kenji, no. 25\nFor all the offers: ask at the desk.",
+          tf: [
+            ["Lo sportello è aperto il martedì e il venerdì.", true, "The desk is open on Tuesdays and Fridays.", "Un'ora vale un'ora. Sportello: martedì e venerdì, 17-19"],
+            ["Mirella cuce da quindici anni.", false, "Mirella has been sewing for fifteen years.", "Cucio da cinquant'anni!"],
+            ["Le lezioni di Mirella sono a casa sua.", true, "Mirella's lessons are at her home.", "il martedì pomeriggio a casa mia"],
+            ["Rahul è stato allenatore di una squadra di ragazzi per tre anni.", true, "Rahul was the coach of a boys' team for three years.", "per tre anni sono stato allenatore di una squadra di ragazzi"],
+            ["Gavino insegna a cucinare la carne.", false, "Gavino teaches how to cook meat.", "insegno a pulire e a cucinare il pesce"],
+            ["Rosalba ha una lavatrice che non funziona.", false, "Rosalba has a washing machine that doesn't work.", "ho una bicicletta da donna che non funziona"],
+            ["La squadra di Oksana gioca la domenica.", false, "Oksana's team plays on Sundays.", "ho una squadra che gioca il sabato"],
+            ["Kenji offre aiuto la domenica mattina.", false, "Kenji offers help on Sunday mornings.", "Il sabato pomeriggio, nel cortile di vico Lumarina 7"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "guide",
+          voice: "f",
+          title: "Benvenuti alla banca del tempo",
+          text: "Buonasera e grazie a tutti! In una banca del tempo le persone scambiano il loro tempo: io offro un'ora, tu offri un'ora. Qui un'ora vale un'ora: l'aiuto è gratis. Tutti abbiamo un talento: tra voi ci sono vicini di casa che sanno cucire o cantare. Ho lavorato all'ufficio postale per quarant'anni, e da gennaio lavoro per la banca del tempo. Lo sportello è aperto il martedì e il venerdì, dalle cinque alle sette. Paghiamo solo la quota: dieci euro all'anno. Qui ci diamo tutti del tu: io sono Grazia.",
+          en: "Good evening and thank you, everyone! In a time bank people swap their time: I offer an hour, you offer an hour. Here an hour is worth an hour: the help is free. We all have a talent: among you there are neighbours who can sew or sing. I worked at the post office for forty years, and since January I have been working for the time bank. The desk is open on Tuesdays and Fridays, from five to seven. We pay only the fee: ten euros a year. Here we all say tu to each other: I'm Grazia.",
+          questions: [
+            {
+              q: "Che cosa scambiano le persone in una banca del tempo?",
+              options: ["Il loro tempo", "I soldi", "I vestiti"],
+              a: 0,
+              en: "What do people swap in a time bank?"
+            },
+            {
+              q: "Dove ha lavorato Grazia per quarant'anni?",
+              options: ["All'ufficio postale", "In una scuola", "In banca"],
+              a: 0,
+              en: "Where did Grazia work for forty years?"
+            },
+            {
+              q: "Quando è aperto lo sportello?",
+              options: ["Il sabato e la domenica", "Il martedì e il venerdì", "Il lunedì e il giovedì"],
+              a: 1,
+              en: "When is the desk open?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Una banca senza soldi",
+        text: "Giovedì 3 ottobre la Banca del tempo Lumarina ha aperto le porte. La serata è cominciata alle 18:00 ed è finita alle 21:00: sono venute circa sessanta persone, e venticinque si sono iscritte subito.\n\nGrazia Deiana, sessantaquattro anni, ha lavorato all'ufficio postale per quarant'anni e ha smesso di lavorare quattro anni fa. Un anno fa ha avuto l'idea di una banca del tempo per i suoi vicini, e da gennaio si occupa di tutto.\n\nSulla bacheca ci sono già le prime offerte: un signore che insegna a pulire e a cucinare il pesce e un ragazzo giapponese che ripara biciclette. Alla serata c'era anche una donna norvegese che vuole insegnare a nuotare. Una signora ha una bicicletta da donna che non funziona e cerca aiuto.\n\n\"Nel quartiere ci sono tanti talenti: adesso li scambiamo\", ha detto Grazia. Lo sportello apre oggi: è aperto il martedì e il venerdì.",
+        en: "On Thursday 3 October the Banca del tempo Lumarina opened its doors. The evening started at 18:00 and ended at 21:00: about sixty people came, and twenty-five signed up straight away.\n\nGrazia Deiana, sixty-four, worked at the post office for forty years and stopped working four years ago. A year ago she had the idea of a time bank for her neighbours, and since January she has been taking care of everything.\n\nOn the noticeboard there are already the first offers: a man who teaches how to clean and cook fish and a young Japanese man who repairs bikes. At the evening there was also a Norwegian woman who wants to teach swimming. A lady has a woman's bicycle that doesn't work and is looking for help.\n\n\"In the neighbourhood there are lots of talents: now we're swapping them\", Grazia said. The desk opens today: it is open on Tuesdays and Fridays.",
+        tf: [
+          ["La banca del tempo ha aperto giovedì 3 ottobre.", true, "The time bank opened on Thursday 3 October.", "Giovedì 3 ottobre la Banca del tempo Lumarina ha aperto le porte"],
+          ["La serata è finita alle 22:00.", false, "The evening ended at 22:00.", "è finita alle 21:00"],
+          ["Alla serata sono venute circa sessanta persone.", true, "About sixty people came to the evening.", "sono venute circa sessanta persone"],
+          ["Tutte le persone si sono iscritte subito.", false, "All the people signed up straight away.", "venticinque si sono iscritte subito"],
+          ["Grazia ha lavorato all'ufficio postale per trent'anni.", false, "Grazia worked at the post office for thirty years.", "ha lavorato all'ufficio postale per quarant'anni"],
+          ["Grazia ha smesso di lavorare quattro anni fa.", true, "Grazia stopped working four years ago.", "ha smesso di lavorare quattro anni fa"],
+          ["Sulla bacheca un ragazzo giapponese offre lezioni di cucina.", false, "On the board a young Japanese man offers cooking lessons.", "un ragazzo giapponese che ripara biciclette"],
+          ["Lo sportello è aperto il lunedì e il giovedì.", false, "The desk is open on Mondays and Thursdays.", "aperto il martedì e il venerdì"]
+        ],
+        questions: [
+          {
+            q: "Quando apre lo sportello per la prima volta?",
+            options: ["Giovedì sera", "Lunedì prossimo", "Oggi"],
+            a: 2,
+            evidence: "Lo sportello apre oggi",
+            why: { "Giovedì sera": "Thursday evening was the opening evening; the desk opens today.", "Lunedì prossimo": "The report says the desk opens today." },
+            en: "When does the desk open for the first time?"
+          },
+          { q: "A che ora è cominciata la serata?", options: ["Alle 18:00", "Alle 17:00", "Alle 21:00"], a: 0, en: "What time did the evening start?" },
+          { q: "Quante persone si sono iscritte subito?", options: ["Sessanta", "Quaranta", "Venticinque"], a: 2, en: "How many people signed up straight away?" },
+          {
+            q: "Che cosa fa il ragazzo giapponese?",
+            options: ["Insegna a nuotare", "Cucina il pesce", "Ripara biciclette"],
+            a: 2,
+            evidence: "un ragazzo giapponese che ripara biciclette",
+            why: { "Insegna a nuotare": "That is the Norwegian woman.", "Cucina il pesce": "That is the man who teaches about fish." },
+            en: "What does the young Japanese man do?"
+          },
+          {
+            q: "Che cosa cerca una signora?",
+            options: ["Lezioni di nuoto", "Un corso di cucina", "Aiuto per la sua bicicletta"],
+            a: 2,
+            evidence: "Una signora ha una bicicletta da donna che non funziona e cerca aiuto",
+            why: { "Lezioni di nuoto": "Swimming lessons are an offer, not her request.", "Un corso di cucina": "Nobody asks for a cooking course." },
+            en: "What is a lady looking for?"
+          },
+          {
+            q: "Quando ha avuto l'idea della banca del tempo Grazia?",
+            options: ["Quattro anni fa", "Un anno fa", "A gennaio"],
+            a: 1,
+            evidence: "Un anno fa ha avuto l'idea di una banca del tempo",
+            why: { "Quattro anni fa": "Four years ago she stopped working.", "A gennaio": "In January she started working on it." },
+            en: "When did Grazia have the idea of the time bank?"
+          }
+        ]
+      },
+      writing: {
+        prompt: "Write your card for the time bank's board: what you offer, since when you have done it or for how long you did it, when you are free, and what you are looking for. Use che at least once, about someone or something that exists (Ho ... che ...) or in the question C'è qualcuno che ...?",
+        words: [40, 60],
+        model: "OFFRO lezioni di cucina per principianti. Cucino da quando ero ragazzo, e per dieci anni ho lavorato in un ristorante. Sono libero il lunedì e il giovedì sera, dalle sei alle otto. CERCO aiuto: ho una bicicletta che non funziona. C'è qualcuno che la sa riparare? Vorrei anche imparare a disegnare."
+      },
+      writing2: { kind: "form", realia: 0, prompt: "Fill in the time bank's form for Ingrid from what she tells the volunteer." },
+      speaking: {
+        prompt: "Introduce yourself for your neighbourhood's time bank.",
+        points: ["where you live and work, and since when", "something you can do and could offer your neighbours", "something you stopped doing", "something you would like to learn"],
+        model: "Abito in questo quartiere da tre anni e lavoro in una scuola da cinque anni. So cucinare bene, e ai miei vicini di casa posso offrire lezioni di cucina il sabato. Ho giocato a pallavolo per dieci anni, ma due anni fa ho smesso. Adesso mi piacerebbe imparare a cantare, ma non sono capace di cantare in pubblico!"
+      },
+      roleplay: {
+        scenario: "You sign up at a time bank's desk. The volunteer asks what you can offer, since when you have done it, when you are free and what you are looking for.",
+        role: "a volunteer at the time bank's desk, who says Lei",
+        starter: "Buonasera, mi dica. Vuole iscriversi alla banca del tempo?"
+      },
+      culture: "Time banks (banche del tempo) spread in Italy from the 1990s. They often meet in a room lent by a parish or by the town council. The only currency is the hour: an hour of ironing is worth an hour of maths lessons, and no money changes hands. In associations and among volunteers Italians move to tu quickly, whatever their age.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Da quanto tempo giochi a pallavolo?", "Da tre anni."],
+            ["Quanto tempo fa sei arrivata a Cagliari?", "Un mese fa."],
+            ["Per quanto tempo hai lavorato a Osaka?", "Per otto anni."],
+            ["A che età hai cominciato a sciare?", "A sei anni."],
+            ["A che ora è finita la partita?", "Alle dieci."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Sai sciare?", "Sì, scio da quando ero bambina."],
+            ["Puoi venire alla partita stasera?", "No, stasera lavoro."],
+            ["Sei riuscito a finire i compiti?", "Sì, li ho finiti alle dieci."],
+            ["Ti sei iscritta alla banca del tempo?", "Sì, mi sono iscritta ieri."],
+            ["Chi si occupa delle iscrizioni?", "Un volontario, allo sportello."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Which word comes before the infinitive: a or di?",
+          bins: ["a", "di"],
+          items: [["imparare", 0], ["provare", 0], ["aiutare", 0], ["riuscire", 0], ["insegnare", 0], ["smettere", 1], ["ricordarsi", 1], ["occuparsi", 1]]
+        },
+        {
+          t: "sort",
+          ask: "Which auxiliary fills the gap: avere or essere?",
+          bins: ["avere", "essere"],
+          items: [
+            ["La festa ___ finita a mezzanotte.", 1],
+            ["Mio fratello ___ finito di studiare alle otto.", 0],
+            ["Le lezioni ___ cominciate lunedì.", 1],
+            ["Io ___ cominciato un nuovo lavoro.", 0],
+            ["Il film ___ cominciato alle nove.", 1],
+            ["Noi ___ finito i compiti.", 0],
+            ["La partita ___ finita alle dieci.", 1],
+            ["Kenji ___ cominciato a lavorare a diciannove anni.", 0]
+          ]
+        },
+        {
+          t: "passage",
+          title: "Il nuovo allenatore",
+          text: "Il nuovo allenatore della squadra di mio figlio gioca a pallacanestro ___ vent'anni. Ha cominciato ___ dieci anni, con suo padre. Per tre anni ha giocato in una squadra di Roma. Due mesi ___ è venuto a Cagliari, e adesso lavora con i ragazzi della scuola. Sabato scorso la prima partita ___ alle dieci ed ___ a mezzogiorno.",
+          gaps: [
+            { a: "da", options: ["da", "per", "fa"] },
+            { a: "a", options: ["a", "da", "per"] },
+            { a: "fa", options: ["fa", "da", "per"] },
+            { a: "è cominciata", base: "cominciare" },
+            { a: "è finita", base: "finire" }
+          ],
+          en: "The new coach of my son's team has been playing basketball for twenty years. He started at ten, with his father. For three years he played in a team in Rome. Two months ago he came to Cagliari, and now he works with the school's boys. Last Saturday the first match started at ten and ended at midday."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Stamattina mia sorella si iscrive a un corso di pallavolo.",
+          a: "Stamattina mia sorella si è iscritta a un corso di pallavolo.",
+          en: "This morning my sister signed up for a volleyball course."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Stamattina la lezione di nuoto comincia alle nove.",
+          a: "Stamattina la lezione di nuoto è cominciata alle nove.",
+          en: "This morning the swimming lesson started at nine."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Stamattina finisco di lavorare alle undici.",
+          a: "Stamattina ho finito di lavorare alle undici.",
+          also: ["Stamattina io ho finito di lavorare alle undici."],
+          en: "This morning I finished work at eleven."
+        },
+        { t: "transform", how: "negative", from: "Mio fratello sa sciare.", a: "Mio fratello non sa sciare.", en: "My brother can't ski." },
+        { t: "transform", how: "formal", from: "Sai nuotare?", a: "Sa nuotare?", also: ["Lei sa nuotare?"], en: "Can you swim? (formal)" },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Il ragazzo che abita qui gioca a pallavolo.",
+          a: "I ragazzi che abitano qui giocano a pallavolo.",
+          en: "The boys who live here play volleyball."
+        },
+        {
+          t: "transform",
+          how: "singular",
+          from: "Le signore che conosco cuciono molto bene.",
+          a: "La signora che conosco cuce molto bene.",
+          en: "The lady I know sews very well."
+        },
+        { t: "transform", how: "pronoun", from: "Mio fratello ripara le biciclette.", a: "Mio fratello le ripara.", en: "My brother repairs them." }
+      ]
     }
   ]
 });
