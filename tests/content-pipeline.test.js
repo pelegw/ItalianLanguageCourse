@@ -694,7 +694,7 @@ ok(!/point "tu sei"/.test(cov.stdout) && !/required phrase/.test(cov.stdout), "c
 // round 2: the line with the question that depends on it, under the same item; the phrase and the drop again
 must(run("fix", "prepare", "a1-01", "--round", "2"), "fix prepare a1-01, round 2");
 ok(/Round 1: refused by the readers or solvers/.test(fs.readFileSync(F("packets/fix/a1-01.r2.md"), "utf8")), "round 2's packet says why round 1 was refused");
-ok(/Already merged[^\n]*\n\n- round 1: replace `phrases\[1\]` \(phrase\)\n\nStill to do \(refused in round 1[^\n]*\n\n- `phrases\[2\]`: at the gate: path/.test(fs.readFileSync(F("packets/fix/a1-01.r2.md"), "utf8")), "round 2's packet shows what an item accepted in part has merged already and what is still to do, with why");
+ok(/Already merged[^\n]*\n\n- round 1: replace `phrases\[1\]` \(phrase\)\n\nStill to do \([^\n]*\n\n- `phrases\[2\]` \(refused in round 1\): at the gate: path/.test(fs.readFileSync(F("packets/fix/a1-01.r2.md"), "utf8")), "round 2's packet shows what an item accepted in part has merged already and what is still to do, with why");
 put(F("raw/fix/a1-01.r2.json"), { unit: "a1-01", changes: [
   { id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto è qui, in casa.", "The cat is here, in the house."] },
   { id: iDr, action: "drop", path: "drills[0]" },
@@ -1241,6 +1241,70 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   const why8 = []; V.checkFormats({ tasks: [{ t: "transform", how: "tense", from: "Mi alzo alle sei.", a: "Mi sono alzata alle sei.", en: "I got up at six." }] }, (m) => why8.push(m));
   ok(V.HOW.every((h) => N._internals.HOW_RULE.includes("`" + h + "` (")) && V.HOW.every((h) => N._internals.HOW_SAYS[h]) && /how must be one of formal, informal, plural, singular, negative, past, imperfect, pronoun, question/.test(why8.join()),
     "every `how` validate.js accepts is in the packets' rule, and another is refused with the list: " + why8.join()); }
+
+/* ---------------------------------------------------------------- fix-step rules of 2026-12-17 (the a2-01 pilot's backlog) */
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+{ const FXM = require(path.join(REPO, "tools/content/fix.js")), FX = FXM._internals, COV = require(path.join(REPO, "tools/coverage.js"));
+  const SPEC = "# a2-01\n\n## Progression\n\n- Must recycle, each at least once in the new texts or phrases: `il documento`, `l'affitto`, `salire`, `pagare`, `farsi la doccia`, `sporco`, `già`.\n";
+  const unit = { id: "a2-01", grammar: [{ h: "x", table: [["Ho dovuto pagare l'affitto.", "I had to pay the rent."]] }], drills: [{ q: "Ieri ___ pagare.", a: "ho dovuto", options: ["ho dovuto"], en: "x", g: 0 }],
+    dialogue: { lines: [["Efisio", "Abbiamo portato su gli scatoloni.", "We carried the boxes up."], ["Ingrid", "Mi sono fatta la doccia e siamo saliti.", "x"]] },
+    pratica: { lines: [["Operatore", "Ha un documento, per favore?", "x"]], phrases: [] }, reading: { text: "La cucina era sporca. Ho già pagato." }, phrases: [] };
+  // 1. coverage.js's must-recycle rule: a word in any regular form, in a text or phrase (never only in a table or a drill)
+  ok(same(COV.recycleList(SPEC), ["il documento", "l'affitto", "salire", "pagare", "farsi la doccia", "sporco", "già"]) && same(COV.recycleGaps(unit, SPEC), ["l'affitto"]) &&
+    same(COV.recycleWhere(unit, "salire"), ["dialogue.lines[1]"]) && same(COV.recycleWhere(unit, "farsi la doccia"), ["dialogue.lines[1]"]) && same(COV.recycleWhere(unit, "il documento"), ["pratica.lines[0]"]) && COV.recycleWhere(unit, "sporco").length === 1,
+    "coverage: a must-recycle word counts in any of its forms in a text or phrase, not in a grammar table or a drill: " + JSON.stringify(COV.recycleGaps(unit, SPEC)));
+  // 1b. a missing-something finding whose named words are all in the unit is answered by the build's rule
+  FXM._state({ md: () => SPEC, lv: "a2", P: (...a) => path.join(tmp, "st", ...a) }, { requiredPhrases: () => ({ units: { "a2-01": [{ it: "Grazie di cuore" }] } }) }, { readJson: (p) => J(p), rel: (p) => p });
+  const fMiss = { kind: "spec", problem: "Two words of the specification's must-recycle list appear nowhere in the unit: salire and il documento.", quote: "Abbiamo portato su gli scatoloni." };
+  const fMore = Object.assign({}, fMiss, { problem: "Words of the must-recycle list appear nowhere: salire, il documento and l'affitto." });
+  ok(FX.MISSING(fMiss) && !FX.MISSING({ problem: "The verb is wrong." }) && FX.settledMissing(unit, fMiss) && !FX.settledMissing(unit, fMore) && FX.namedMissing(unit, fMore).find((x) => x.what === "l'affitto").at.length === 0,
+    "a missing-something finding: settled when every word it names is in the unit by coverage.js's rule, open while one is missing");
+  ok(FX.namedMissing(unit, { problem: "The required phrase Grazie di cuore is missing from the unit." })[0].at.length === 0 && FX.namedMissing({ id: "a2-01", phrases: [["Grazie di cuore, Efisio!", "x"]] }, { problem: "The required phrase Grazie di cuore is missing from the unit." })[0].at.length === 1, "a required phrase named by a finding is looked for as coverage.js does");
+  const itM = { id: "a2-01.w03", kind: "replace", finding: [fMiss], targets: [{ path: "dialogue.lines[0]", kind: "line", old: unit.dialogue.lines[0] }], history: [{ round: 4, result: "accepted" }] };
+  ok(FX.remainsOf(unit, itM, { list: [] }).length === 0 && FX.remainsOf(unit, Object.assign({}, itM, { finding: [fMore] }), { list: [] }).some((r) => /still in the unit/.test(r)), "the quote of a settled missing-something finding keeps no item open; one still missing does");
+  // 1a. a `resolved` on a missing-something finding names where it is now; the gate checks every named piece
+  const fo = FX.foundOf({ found: [{ path: "pratica.lines[0]", text: "un documento" }] }), fw = FX.foundOf({ why: "il documento is now in pratica.lines[0] (\"Ha un documento\") and salire in dialogue.lines[1] (\"siamo saliti\")" });
+  ok(same(FX.foundProblems(unit, fo), []) && FX.foundProblems(unit, [{ path: "pratica.lines[0]", texts: ["la lavatrice"] }]).length === 1 && FX.foundProblems(unit, [{ path: "reading.tf[9]", texts: ["x"] }]).length === 1 &&
+    same(fw.map((x) => x.path), ["pratica.lines[0]", "dialogue.lines[1]"]) && same(FX.foundProblems(unit, fw), []) && FX.foundProblems(unit, FX.foundOf({ why: "it is in pratica.lines[0] (\"siamo saliti\")" })).length > 0 && FX.foundOf({ why: "it is there now" }).length === 0,
+    "`found`: each named piece must hold its words; the paths and quoted words of a `why` count as well");
+  // 2. "Still to do": the latest refusal of each piece, the earlier ones one line each
+  const itP = { partial: { round: 2, todo: [{ path: "tasks[10]", action: "replace", why: ["solvers: s1 also accepts \"A\""] }] }, history: [
+    { round: 1, result: "refused by the readers or solvers", why: ["tasks[11]: solvers: x"] }, { round: 2, result: "accepted in part (2 of 3 changes, by text): tasks[5] go in at the merge; still to do", why: ["tasks[10]: solvers: s1 also accepts \"A\""] },
+    { round: "merge", result: "merged in part (round 2): tasks[5]; still to do", why: ["tasks[10]: solvers: s1 also accepts \"A\""] }, { round: 3, result: "refused by the readers or solvers", why: ["tasks[10]: solvers: s1 says the name is a woman's"] }] };
+  const td = FX.stillToDo(itP);
+  ok(td.length === 1 && td[0].path === "tasks[10]" && td[0].latest.round === 3 && /a woman's/.test(td[0].latest.why) && td[0].earlier.length === 1 && td[0].earlier[0].round === 2, "still to do: the latest refusal per piece, then the earlier ones: " + JSON.stringify(td));
+  // 4. decide only for a finding that says the specification should change; the orchestrator's accepted exceptions close items
+  ok(FX.SPEC_CHANGE({ problem: "x", fix: "Bring the form back to nine fields or have the specification changed." }) && !FX.SPEC_CHANGE({ problem: "The notice has no such line.", fix: "Add the line A tutti gli inquilini." }), "SPEC_CHANGE: only a finding that asks for the specification to change");
+  put(path.join(tmp, "st", "levelread", "accepted-a2-01.json"), [{ what: "nine fields", why: "the owner keeps twelve", finding: "unit-a2-01.r1:19" }, { what: "x", why: "y", finding: "a2-01.w07" }, { what: "z", why: "w", finding: { file: "check-a2-01.r1", index: 2 } }, { what: "no finding" }]);
+  const ac = FX.acceptedCloses("a2-01", new Map([["a2-01.w07", { key: "read:unit-a2-01.r1:a2-01:7" }]]));
+  ok(same([...ac.byKey.keys()], ["read:unit-a2-01.r1:a2-01:19", "read:unit-a2-01.r1:a2-01:7", "read:check-a2-01.r1:a2-01:2"]) && /the owner keeps twelve/.test(ac.byKey.get("read:unit-a2-01.r1:a2-01:19")) && !ac.unknown.length, "accepted exceptions name a finding by item id or by file and index: " + JSON.stringify([...ac.byKey]));
+  // 5. every part of the originality list that holds entries
+  const o5 = { note: "a note, no entry", titles: ["In casa", "Il grande viaggio"], names: ["Zorbetta"], places: [], situations: [{ id: "S1", scene: "a clerk at the umbrella office", grammar: "x" }], devices: ["a comic strip told by a talking parrot"], real: { note: "x", items: ["the parrot's weekly shopping list"] } };
+  const pt = FX.origParts(o5), terms5 = FX.origTerms(o5);
+  ok(same(pt, { titles: 2, names: 1, situations: 1, devices: 1, real: 1 }) && FX.origEntries(o5).some((e) => e.id === "D1") && FX.origEntries(o5).some((e) => e.id === "R1") &&
+    FX.origHit({ problem: "the dialogue is told by a talking parrot" }, terms5) && FX.origHit({ problem: "add the parrot's weekly shopping list" }, terms5), "the leak filter covers every part that holds entries (devices, real), runs of three of the described ones: " + JSON.stringify(pt));
+  // 6. a title that is an everyday phrase: copied from the unit, it holds nothing back; in the finding's own words, it does
+  const u6 = { id: "a2-01", dialogue: { lines: [["Ingrid", "Sono in casa tutto il giorno.", "x"]] } };
+  ok(!FX.origHit({ quote: "Sono in casa tutto il giorno.", problem: "The line \"Sono in casa tutto il giorno.\" is unnatural here.", fix: "Sto a casa tutto il giorno." }, terms5, [u6]) &&
+    FX.origHit({ quote: "Sono in casa tutto il giorno.", problem: "The scene should not happen in casa." }, terms5, [u6]) && FX.origHit({ quote: "Restiamo in casa.", problem: "x" }, terms5, [u6]),
+    "the leak filter reads a finding's own prose: a quote copied from the unit does not hold it, the same words in its prose or in a quote not from the unit do");
+  FXM._state(undefined, undefined, undefined); }
+// 3. the check of the fixes (unitcheck prepare) and the accepted exceptions closing an item, on a copy of the flow
+{ const fl = path.join(tmp, "flow-check"); fs.cpSync(flow, fl, { recursive: true }); const G = (...a) => path.join(fl, ...a);
+  put(G("levelread/unit-a1-01.r1.json"), { units: { "a1-01": [{ where: "phrases[0]", quote: "Ciao, io sono Marco.", kind: "italian", severity: "should", problem: "A weak phrase.", fix: "Another phrase." }] }, level: [] });
+  must(runIn(fl, "fix", "build", "--units", "a1-01"), "side: fix build with a unit read");
+  const r3 = must(runIn(fl, "unitcheck", "prepare", "a1-01"), "unitcheck prepare a1-01"), pk = G("packets/unitcheck/a1-01.r1.md");
+  const p3 = fs.existsSync(pk) ? fs.readFileSync(pk, "utf8") : "";
+  ok(/check-a1-01\.r1\.json/.test(r3.out) && /\*\*A\. The earlier faults\.\*\*/.test(p3) && /\*\*B\. The pieces the fixes touched\.\*\*/.test(p3) && /### unit-a1-01\.r1:a1-01:0 \(item a1-01\.w\d+, open\)/.test(p3) && /## Accepted exceptions[^\n]*\n\n\(none\)/.test(p3) &&
+    /## The originality list/.test(p3) && /## The unit as staged/.test(p3) && /`item` on a finding of part A/.test(p3) && same(J(G("levelread/accepted-a1-01.json")), []), "unitcheck prepare: the checker's packet with the earlier findings, the accepted exceptions (file made empty) and the instructions");
+  put(G("levelread/accepted-a1-01.json"), [{ what: "the phrase stays", why: "the owner keeps it", finding: "unit-a1-01.r1:0" }]);
+  const rb = must(runIn(fl, "fix", "build", "--units", "a1-01"), "side: fix build with an accepted exception"), y = J(G("fix/a1-01.work.json")).items.find((x) => x.key === "read:unit-a1-01.r1:a1-01:0");
+  ok(y && y.status === "closed" && /the owner keeps it/.test(y.closed) && new RegExp("closed by the orchestrator[^\\n]*" + y.id.replace(".", "\\.")).test(rb.out), "an accepted exception with `finding` closes its item at fix build, which names it: " + JSON.stringify(y) + rb.out.slice(-300));
+  const p4 = (must(runIn(fl, "unitcheck", "prepare", "a1-01"), "unitcheck prepare a1-01 again"), fs.readFileSync(G("packets/unitcheck/a1-01.r1.md"), "utf8"));
+  ok(/- the phrase stays: the owner keeps it/.test(p4) && /\(item a1-01\.w\d+, closed\)[\s\S]*Closed: orchestrator/.test(p4), "the unit check shows the accepted exceptions and an item closed by them"); }
+// 7. the solver packets: known-faulty items, an answer worked out first, the proof sentence decides a true or false
+{ const sp = path.join(flow, "packets/solve/s1"), any = fs.existsSync(sp) ? fs.readdirSync(sp).filter((f) => /\.md$/.test(f)) : [];
+  ok(any.length && any.every((f) => { const t = fs.readFileSync(path.join(sp, f), "utf8"); return /known to be faulty/.test(t) && /work out your own answer first/.test(t) && /that sentence, not the statement's wording/.test(t); }), "every solver packet says some items are known to be faulty, to answer before reading the options, and that the proof sentence decides"); }
 
 /* ---------------------------------------------------------------- isolation */
 refused(run("status", "--specs", path.join(REPO, "tests/out/dieci")), /tests\/out\/dieci refused/, "a specification folder under tests/out/dieci");

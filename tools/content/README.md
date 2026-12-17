@@ -414,7 +414,44 @@ writes `packets/unitread/<unit>.rN.md` (the staged unit, its specification, a su
 sheet and the originality list with its `situations`, which no other packet carries) for one reader, who writes
 `levelread/unit-<unit>.rN.json` in the level-read shape; a check of the fixes against it goes to
 `levelread/check-<unit>.rN.json`. `fix build` and `fix sweep` read every `part*`, `fixcheck*`, `unit-*` and `check-*`
-file there (a `check-*` finding is an item of its own, as fixcheck7 on). The owner's decisions and rulings in fix.js
+file there (a `check-*` finding is an item of its own, as fixcheck7 on).
+
+The check of the fixes has its own step: `node tools/content/run.js unitcheck prepare <unit>` (same options; `--round N`,
+else the next free number) writes `packets/unitcheck/<unit>.rN.md` for one independent checker (not a writer, reader or
+solver; like the unit read it carries the originality list): the unit as staged now, its specification, the cast sheet,
+the originality list, every finding of the unit read and of the earlier checks with its item and what was done (the
+changes merged under it by path, old and new; a `resolved` verdict, a keep, a closing decision; a group's changes once),
+the orchestrator's accepted exceptions, and the instructions: A, is each earlier fault gone (the fault, not the
+wording; a finding still there carries `item`); B, every piece the fixes touched, for new faults of the unit read's
+classes; C, a skim of the rest; no matters of taste, `must` only for a real error. The checker writes
+`levelread/check-<unit>.rN.json`. The accepted exceptions are `levelread/accepted-<unit>.json` (made empty, `[]`, by the
+step when absent): a list of `{ "what", "why" }` the checker must not report again; an entry with `finding` (an item id,
+`"a2-01.w19"`, or a finding's file and index, `"unit-a2-01.r1:19"` or `{ "file", "index" }`) also closes that item at
+the next `fix build` (status `closed`, with the entry's why; the build names them), so that no reader's file is edited by
+hand.
+
+Rules of 2026-12-17 (the a2-01 pilot's backlog):
+
+- **Missing-something findings** (`MISSING` in fix.js: a word of the must-recycle list, a required phrase or line that
+  "appears nowhere", "is not used", "has no such" ...). Their quote shows only where the reader looked. A `resolved` on
+  one must say where the thing is now: `"found": [{ "path", "text" }]` (or the paths and the quoted words in `why`); the
+  gate checks, on the unit as the round's other changes leave it, that each named piece holds its words and that the
+  words coverage.js can look for are there; the readers are shown those pieces. When every word or phrase such a finding
+  names is in the unit by coverage.js's rules (`recycleWhere`: the specification's "Must recycle" line, a word in any
+  regular form in a text or phrase; `phraseTaught`), the finding is answered: `fix build` makes its item `done` with no
+  reader (its quote no longer keeps it open, nor reopens it in the sweep), and the writer's packet shows per word where
+  it is or that it is still missing.
+- **"Still to do"** shows, per piece of an item accepted in part, the latest refusal (a later round may refuse a newer
+  version for another reason) and the earlier ones one line each, so that an old fault is not repeated.
+- **From A2 on, `decide` is only for a finding that says the specification should change** (`SPEC_CHANGE`); a note whose
+  piece is found is an ordinary open item whatever it costs (A1 keeps its rule: a costly note was the owner's, or left out).
+- **The originality list**: every top-level part that holds entries counts, for the leak filter and in the unit-read and
+  unit-check packets (`titles` T, `names` N, `places` P, `situations` S, `devices` D, `real` R: its `items`; another part
+  by its key); runs of three words count for the described parts (S, D, R). The filter reads a finding's own prose: text
+  it copies word for word from the unit (its `quote`, text in quotation marks or backticks found in the unit) does not
+  hold it, so a title that is an everyday phrase of the unit's own text holds only a finding whose own words carry it.
+- **Solver packets** say that some items are known to be faulty, that an answer is worked out before the options are
+  read, and that a true or false is decided by the sentence of the text that proves it. The owner's decisions and rulings in fix.js
 are kept per level, so a level being rebuilt starts with none. A staged A2's word check knows the published A1 whole
 (`lexFor`), Le basi from a2-01, and its own endings from the units in `TAUGHT_NEXT.a2`.
 

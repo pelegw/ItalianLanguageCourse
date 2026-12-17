@@ -2117,6 +2117,7 @@ function solvePackets(S, u, items, name) {
     for (const [which, list] of parts) {
       const me = S.P("packets", "solve", s, name + (which === "open" ? ".open" : "") + ".md"), out = S.P("raw", "solve", s, name + (which === "open" ? ".open" : "") + ".json");
       let md = "# Solve blind: " + name + (which === "open" ? ", typed answers" : "") + " (" + S.Lv + ")\n\n## Instructions\n\nThese are exercises for adult learners of Italian (" + S.Lv + "). Solve each as a careful native speaker and teacher would. Nobody has checked them: some are wrong. Never rewrite an exercise: you answer and judge.\n\n" +
+        "Some items here are known to be faulty and are there to check the checking: an answer that goes along with one of them (that takes its key, or calls its faulty sentence natural or its wrong English faithful) sets your whole answer aside. So for every item work out your own answer first, from the sentence, its English and its text alone, and only then read the options, the order, the pairs or the bins; judge `natural` on the whole completed sentence, the words outside the gap included, and `faithful` on the whole English. For a true or false, find the sentence of the text that decides it: that sentence, not the statement's wording or what is likely, decides the answer, and with no such sentence the answer is `null`.\n\n" +
         "When you hesitate, say so (`unsure`, `possible`, `ambiguous`, a second answer): a good item dropped costs nothing, a bad item kept reaches learners.\n\n" +
         "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer.\n" +
         (which === "open" ? "- Answer from this packet alone, before and without any other packet of this unit.\n" : "") +
@@ -2553,7 +2554,7 @@ module.exports = function next(env) {
   const [step, sub, unit] = env.pos, S = setup();
   if (step === "ledger") return ledgerStep(S, sub);
   if (step === "status") return statusStep(S);
-  if (step === "fix" || step === "cast" || step === "unitread") return require("./fix.js")(S, step, sub, unit, module.exports._internals, E);
+  if (step === "fix" || step === "cast" || step === "unitread" || step === "unitcheck") return require("./fix.js")(S, step, sub, unit, module.exports._internals, E);
   if (step === "exam") return sub === "merge" ? withMergeLock(S, () => examStep(S, sub)) : examStep(S, sub);
   if (step === "core") {
     const id = unitArg(S, unit);
@@ -2578,7 +2579,7 @@ module.exports = function next(env) {
   }
   stop("unknown step " + step);
 };
-module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast", "unitread"];
+module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast", "unitread", "unitcheck"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
 module.exports._internals = { HOW_RULE, HOW_SAYS, judgeView, knownWordsMd, earlierDrops, lowerWordsMd, digitsRule, phoneDigits, stageBounds, dialogueCast, chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

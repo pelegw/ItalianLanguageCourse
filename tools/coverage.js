@@ -215,7 +215,80 @@ function evidenceProblems(u) {
   });
   return out;
 }
-module.exports = { uniRe, uniSrc, alternativesOf, answeredWith, nounsOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems };
+/* ---------------- Must recycle: a unit specification's Progression line "Must recycle, each at least once in the new texts
+   or phrases: `la chiave`, `salire`, ...". A word is used when one of its forms is in a text of the unit (the dialogue's and
+   the transaction's lines, the reading, the everyday texts, the monologues) or in a phrase (the phrases and the
+   transaction's useful phrases), by rule: a noun or adjective without its article in either number (and either gender
+   when it has no article: `sporco`, `sporche`; ch/gh before i and e), a verb in any regular form of its conjugation (a few
+   common irregular stems listed), with a pronoun joined to its infinitive (`farmi`), a reflexive with any pronoun (`mi
+   sveglio`); an invariable word (`già`, `l'e-mail`) as it is; several words in order, the first one in any form. A rule,
+   not a lemmatiser: an irregular form it does not list is not found (the word then counts as missing). */
+function recycleList(md) {
+  const line = String(md || "").split("\n").find((l) => /^\s*-\s*Must recycle\b/i.test(l));
+  return line ? [...line.replace(/^[^:]*:/, "").matchAll(/`([^`]+)`/g)].map((m) => m[1].trim()).filter(Boolean) : [];
+}
+const RV_ENDS = {
+  are: ["o", "i", "a", "iamo", "ate", "ano", "ato", "ata", "ati", "ate", "avo", "avi", "ava", "avamo", "avate", "avano", "erò", "erai", "erà", "eremo", "erete", "eranno", "erei", "eresti", "erebbe", "eremmo", "ereste", "erebbero", "ando", "ai", "asti", "ò", "ammo", "aste", "arono", "ino", "iate", "are"],
+  ere: ["o", "i", "e", "iamo", "ete", "ono", "uto", "uta", "uti", "ute", "evo", "evi", "eva", "evamo", "evate", "evano", "erò", "erai", "erà", "eremo", "erete", "eranno", "erei", "eresti", "erebbe", "eremmo", "ereste", "erebbero", "endo", "a", "ano", "iate", "ere"],
+  ire: ["o", "i", "e", "iamo", "ite", "ono", "isco", "isci", "isce", "iscono", "ito", "ita", "iti", "ite", "ivo", "ivi", "iva", "ivamo", "ivate", "ivano", "irò", "irai", "irà", "iremo", "irete", "iranno", "irei", "iresti", "irebbe", "iremmo", "ireste", "irebbero", "endo", "a", "ano", "iate", "ire"],
+};
+// irregular forms the endings do not make (the forms that differ only)
+const RV_IRREG = { fare: ["faccio", "fai", "fa", "facciamo", "fate", "fanno", "fatto", "fatta", "fatti", "fatte", "facevo", "facevi", "faceva", "facevamo", "facevate", "facevano", "farò", "farai", "farà", "faremo", "farete", "faranno", "farei", "faresti", "farebbe", "facendo", "fare"],
+  salire: ["salgo", "salgono", "salga"], andare: ["vado", "vai", "va", "vanno", "andrò", "andrai", "andrà", "andremo", "andrete", "andranno", "andrei", "vada"], venire: ["vengo", "vieni", "viene", "vengono", "venuto", "venuta", "venuti", "venute", "verrò", "verrai", "verrà", "verrei", "venga"],
+  uscire: ["esco", "esci", "esce", "escono", "esca"], dire: ["dico", "dici", "dice", "diciamo", "dite", "dicono", "detto", "detta", "detti", "dette", "dicevo", "diceva", "dire"], stare: ["sto", "stai", "sta", "stanno", "stato", "stata", "stati", "state", "starò", "starà"],
+  dare: ["do", "dai", "dà", "danno", "dato", "data", "dati", "date", "darò", "darà"], avere: ["ho", "hai", "ha", "abbiamo", "avete", "hanno", "avuto", "avevo", "aveva", "avrò", "avrà", "avrei", "abbia"],
+  essere: ["sono", "sei", "è", "siamo", "siete", "stato", "stata", "stati", "state", "ero", "eri", "era", "eravamo", "eravate", "erano", "sarò", "sarà", "sarei", "sia"], potere: ["posso", "puoi", "può", "possiamo", "potete", "possono", "potrò", "potrà", "potrei", "potrebbe", "possa"],
+  volere: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono", "vorrò", "vorrà", "vorrei", "vorrebbe", "voglia"], dovere: ["devo", "devi", "deve", "dobbiamo", "dovete", "devono", "dovrò", "dovrà", "dovrei", "dovrebbe", "debba"],
+  vedere: ["visto", "vista", "visti", "viste", "vedrò", "vedrà"], sapere: ["so", "sai", "sa", "sappiamo", "sanno", "saprò", "saprei"], rimanere: ["rimango", "rimangono", "rimasto", "rimasta", "rimasti", "rimaste"], bere: ["bevo", "bevi", "beve", "beviamo", "bevete", "bevono", "bevuto", "bevuta", "bere"], mettere: ["messo", "messa", "messi", "messe"], prendere: ["preso", "presa", "presi", "prese"] };
+const RV_CLITIC = ["mi", "ti", "si", "ci", "vi", "lo", "la", "li", "le", "ne", "gli"];
+const rvTokens = (t) => String(t || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").split(/[^\p{L}\-]+/u).filter(Boolean);
+// the forms of one word: a set of lower-case words
+function recycleForms(w, articled) {
+  const out = new Set([w]);
+  const v = /^(\p{L}+?)(ar|er|ir)(e|si)$/u.exec(w), inf = v ? v[1] + v[2] + "e" : null;
+  if (v && (v[1].length >= 2 || RV_IRREG[inf])) {
+    const stem = v[1], cls = v[2] + "e";
+    RV_ENDS[cls].forEach((e) => { let s = stem; if (/[cg]$/.test(s) && /^[ei]/.test(e)) s += "h"; if (/i$/.test(s) && /^i/.test(e)) s = s.slice(0, -1); out.add(s + e); });
+    (RV_IRREG[inf] || []).forEach((f) => out.add(f));
+    RV_CLITIC.forEach((c) => out.add(stem + v[2] + c));
+    out.add(inf);
+    return out;
+  }
+  const m = /^(\p{L}+?)([oaei])$/u.exec(w); if (!m || w.length < 4) return out;
+  const st = m[1], last = m[2];
+  // -co/-go: both plurals (amici, parchi); -io: one i (negozi)
+  const add = (...e) => e.forEach((x) => { if (/^[ei]/.test(x) && /[cg]$/.test(st)) { out.add(st + "h" + x); out.add(st + x); } else out.add((/i$/.test(st) && x === "i" ? st.slice(0, -1) : st) + x); });
+  if (articled) { if (last === "o") add("i"); else if (last === "a") add("e"); else if (last === "e") add("i"); }
+  else if (last === "o" || last === "a") add("o", "a", "i", "e"); else if (last === "e") add("i");
+  return out;
+}
+// one entry of the list: (tokens of a text) -> true when it uses the entry
+function recycleTest(entry) {
+  const t0 = rvTokens(String(entry).replace(/[?!.]+$/, "")), articled = t0.length > 1 && /^(il|lo|la|i|gli|le|l|un|uno|una)$/.test(t0[0]);
+  const t = articled ? t0.slice(1) : t0; if (!t.length) return () => false;
+  const first = recycleForms(t[0], articled), rest = t.slice(1);
+  // a closing preposition with its article (`accanto a` -> accanto al, accanto alla)
+  const PREP = { a: /^(a|ad|al|allo|alla|ai|agli|alle|all)$/, di: /^(di|d|del|dello|della|dei|degli|delle|dell)$/, da: /^(da|dal|dallo|dalla|dai|dagli|dalle|dall)$/, in: /^(in|nel|nello|nella|nei|negli|nelle|nell)$/, su: /^(su|sul|sullo|sulla|sui|sugli|sulle|sull)$/ };
+  const eq = (r, x, last) => r === x || (last && PREP[r] && PREP[r].test(x || ""));
+  return (toks) => toks.some((x, i) => first.has(x) && rest.every((r, j) => eq(r, toks[i + 1 + j], j === rest.length - 1)));
+}
+// the texts and phrases a must-recycle word may be in, with their paths
+function recyclePlaces(u) {
+  const out = [];
+  ["dialogue", "pratica"].forEach((k) => ((u[k] || {}).lines || []).forEach((l, j) => Array.isArray(l) && out.push([k + ".lines[" + j + "]", String(l[1] || "")])));
+  if (u.reading) out.push(["reading", String(u.reading.text || "")]);
+  (u.realia || []).forEach((r, i) => out.push(["realia[" + i + "]", textOfHolder("realia " + i, r)]));
+  (u.listen || []).forEach((m, i) => out.push(["listen[" + i + "]", String((m || {}).text || "")]));
+  (u.phrases || []).forEach((p, j) => out.push(["phrases[" + j + "]", String((p || [])[0] || "")]));
+  ((u.pratica || {}).phrases || []).forEach((p, j) => out.push(["pratica.phrases[" + j + "]", String((p || [])[1] || "")]));
+  return out;
+}
+// where a unit uses a must-recycle word: the paths (empty: missing)
+function recycleWhere(u, entry, places) { const test = recycleTest(entry); return (places || recyclePlaces(u)).filter(([, s]) => test(rvTokens(s))).map(([p]) => p); }
+// the words of a specification's must-recycle list the unit does not use
+function recycleGaps(u, md) { const places = recyclePlaces(u); return recycleList(md).filter((w) => !recycleWhere(u, w, places).length); }
+module.exports = { uniRe, uniSrc, alternativesOf, answeredWith, nounsOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems,
+  recycleList, recycleForms, recycleWhere, recycleGaps };
 if (require.main === module) main();
 
 function main() {

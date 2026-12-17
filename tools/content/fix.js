@@ -163,6 +163,46 @@ function resolvedRecord(u, quotes, prev) {
 const EITHER = (f) => / vs |\(with /.test(String(f.where || "")) || /near[- ]?cop|duplicat|repeats|the same (sentence|drill|question|fact)|copies|same frame|asks the same|identical|word for word the same|twice|two .{0,20}the same/i.test(String(f.problem || ""));
 // a finding whose quote is context for what is to be added, not a faulty text
 const ADDING = (f) => /^add\b/i.test(String(f.fix || "").trim()) || /missing-item/.test(String(f.kind || ""));
+// a finding that says something is missing from the unit (a word of the must-recycle list, a required phrase, a line the
+// specification asks for): its quoted text shows only where the reader looked, and what answers it is somewhere else
+// (a2-01.w03 r4: the readers of a `resolved` were shown the lines holding the quote, not the line holding `il documento`)
+const MISSING = (f) => !!f && /appears? nowhere|nowhere in the unit|must[- ]recycle|recycle list|not in a text|\b(is|are) not used\b|does not use|never uses|has no such|\b(is|are) missing\b|\bmissing from\b|required (phrase|formula|expression|word|line)s?\b/i.test(String(f.problem || ""));
+// the unit specification, read once per unit (none: empty)
+function specText(id) { if (!S || typeof S.md !== "function") return ""; S._spec = S._spec || new Map(); if (!S._spec.has(id)) { let t = ""; try { t = S.md(id); } catch (e) { t = ""; } S._spec.set(id, t); } return S._spec.get(id); }
+// What a missing-something finding names that coverage.js can look for by its own rules: the words of the unit
+// specification's must-recycle list (COV.recycleWhere) and the unit's required phrases (COV.phraseTaught) named in its
+// problem; each with where it is now (empty: still missing). Null: nothing of it can be checked mechanically.
+function namedMissing(u, f) {
+  if (!MISSING(f) || !u || !u.id) return null;
+  const P = flat(f.problem), out = [];
+  COV.recycleList(specText(u.id)).forEach((w) => { const full = flat(w).trim(), bare = full.replace(/^(il|lo|la|i|gli|le|l|un|uno|una) /, "");
+    if (full && (P.includes(" " + full + " ") || (bare !== full && bare.length >= 4 && P.includes(" " + bare + " ")))) out.push({ what: w, at: COV.recycleWhere(u, w) }); });
+  const RP0 = S && I && typeof I.requiredPhrases === "function" ? I.requiredPhrases(S) : {};
+  ((RP0.units || {})[u.id] || []).filter((r) => isS(r.it) && flat(r.it).trim().length >= 3 && P.includes(flat(r.it))).forEach((r) => out.push({ what: r.it, at: COV.phraseTaught(u, r) ? ["a phrase of the unit"] : [] }));
+  return out.length ? out : null;
+}
+// a missing-something finding whose every named word or phrase is in the unit now: answered, whatever its quote
+const settledMissing = (u, f) => { const n = namedMissing(u, f); return !!n && n.every((x) => x.at.length > 0); };
+// where a writer's `resolved` on a missing-something finding says it is now: `found` [{ path, text }], or the paths and the
+// quoted words of its `why` (each path must then hold one of the words, and each word be in one of the paths)
+function foundOf(c) {
+  if (Array.isArray(c.found)) return c.found.filter((x) => x && isS(x.path)).map((x) => ({ path: piecePath(x.path) || x.path.trim(), texts: [].concat(x.text || x.words || []).filter(isS) }));
+  const why = String(c.why || ""), texts = uniq([...why.matchAll(/`([^`]+)`|"([^"]+)"|“([^”]+)”|«([^»]+)»/g)].map((m) => (m[1] || m[2] || m[3] || m[4]).trim()).filter((t) => t.length >= 2 && !piecePath(t)));
+  return texts.length ? parseWhere(why).map((p) => ({ path: p, texts, any: true })) : [];
+}
+// what is wrong with a `found` on the unit as this round leaves it (empty: every named piece holds its words)
+function foundProblems(uu, found) {
+  const out = [], low = (s) => xnorm(s).toLowerCase(), held = new Map();
+  found.forEach((e) => {
+    const v = pieceOf(uu, e.path); if (v === undefined) { out.push("`found` names " + e.path + ", which is no piece of the unit"); return; }
+    if (!e.texts.length) { out.push("`found` names " + e.path + " without the words it holds (`text`)"); return; }
+    const s = stringsOf(v).map(low).join("\n"), has = e.texts.filter((t) => s.includes(low(t)));
+    has.forEach((t) => held.set(t, true));
+    if (!has.length) out.push(e.path + " does not hold " + e.texts.map((t) => JSON.stringify(t)).join(" or ") + " (as this round's changes leave the unit)");
+  });
+  if (found.some((e) => e.any)) uniq(found.flatMap((e) => e.texts)).filter((t) => !held.has(t)).forEach((t) => out.push(JSON.stringify(t) + " is in none of the pieces the `why` names"));
+  return out;
+}
 // The lists a finding's fix may add to beside its replacements (a2-01 r1: "at least two drills with steso, none exists"):
 // the reader's `add` (["drills"], ["tasks"], ["reading.tf"], ["listen[0].questions"]: the unit-read packet asks for it), else,
 // for a finding whose fix asks to add, the lists its fix names (drills, tasks, true or false or questions on the texts its
@@ -426,7 +466,7 @@ function readFileNames(dir) {
 // own as an ordinary finding. A held finding's place in its list is kept empty (null), so the other findings keep their keys.
 function readFiles() {
   const terms = origTerms(), held = {};
-  const out = readFileNames(S.P("levelread")).map((f) => { const pn = path.basename(f, ".json"); return [pn, holdOrig(pn, readJ(S.P("levelread", f)), terms, held)]; });
+  const out = readFileNames(S.P("levelread")).map((f) => { const pn = path.basename(f, ".json"); return [pn, holdOrig(pn, readJ(S.P("levelread", f)), terms, held, S.staged)]; });
   const n = Object.values(held).reduce((a, l) => a + l.length, 0);
   Object.entries(held).forEach(([u, l]) => E.write(S.P("levelread", "held-orig-" + u + ".json"), { made: new Date().toISOString(), note: "orchestrator only: never put into a packet", findings: l }));
   if (n) NOTE(n + " originality finding(s) held for the orchestrator: " + Object.keys(held).map((u) => E.rel(S.P("levelread", "held-orig-" + u + ".json"))).join(", "));
@@ -443,13 +483,26 @@ const GRAMMAR_TALK = new Set(("passato prossimo remoto imperfetto presente futur
   "tu lei voi noi io loro lui formal informal polite address reflexive modal modals verb verbs auxiliary essere avere pronoun pronouns " +
   "article articles plural singular masculine feminine negative question questions adjective adjectives adverb adverbs preposition prepositions " +
   "agreement form forms ending endings use uses used using with without not no vs versus between into than then also only each both every any").split(" "));
+// Every part of the list that holds entries: a top-level list (titles, names, places, situations, devices, ...) or an object
+// holding lists (`real`: its `items`); a string at the top (a `note`) is no entry. Each entry: its id (its own `id`, else
+// the part's letter and its number), the part's letter, the entry, and its text (a string, or the object's `scene`,
+// `title`, `name`, `place`, `text` or first string). A part this table does not name takes the key's first letters.
+const ORIG_PARTS = { titles: "T", names: "N", places: "P", situations: "S", devices: "D", real: "R" };
+const ORIG_LABEL = { T: "title", N: "name", P: "place", S: "situation", D: "device", R: "real" };
+// the parts whose entries are described (a scene, a device): runs of three of their words count, not only the whole entry
+const ORIG_RUNS = new Set(["S", "D", "R"]);
+const origText = (x) => (typeof x === "string" ? x : x && typeof x === "object" ? [x.scene, x.title, x.name, x.place, x.text, x.item].find(isS) || Object.values(x).find(isS) : null);
 function origEntries(o) {
-  const out = [], add = (list, pre, text) => (Array.isArray(list) ? list : []).forEach((x, i) => { const t = text(x); if (isS(t)) out.push({ id: (x && typeof x === "object" && isS(x.id)) ? x.id : pre + (i + 1), part: pre, entry: x, text: t }); });
+  const out = [];
   if (!o || typeof o !== "object") return out;
-  add(o.titles, "T", (x) => (typeof x === "string" ? x : x && x.title)); add(o.names, "N", (x) => (typeof x === "string" ? x : x && x.name));
-  add(o.places, "P", (x) => (typeof x === "string" ? x : x && x.place)); add(o.situations, "S", (x) => (typeof x === "string" ? x : x && x.scene));
+  Object.entries(o).forEach(([k, v]) => {
+    const pre = ORIG_PARTS[k] || k.slice(0, 3).toUpperCase(), list = Array.isArray(v) ? v : v && typeof v === "object" ? Object.values(v).filter(Array.isArray).flat() : [];
+    list.forEach((x, i) => { const t = origText(x); if (isS(t)) out.push({ id: (x && typeof x === "object" && isS(x.id)) ? x.id : pre + (i + 1), part: pre, key: k, entry: x, text: t }); });
+  });
   return out;
 }
+// the parts of a list that hold entries, with their counts (key names and numbers only: never an entry)
+const origParts = (o) => { const n = {}; origEntries(o).forEach((e) => { n[e.key] = (n[e.key] || 0) + 1; }); return n; };
 // the words the course uses in lower case (Italian and English): a one-word entry that is one of them (Rosa, Sport) counts
 // only as a name, capitalised inside a sentence
 function ordinaryWords() {
@@ -472,21 +525,57 @@ function origTerms(o) {
     const whole = " " + w.join(" ") + " ", runs = [];
     // runs of the scene only (origEntries takes an entry's `scene`, never its `grammar` or `note`); a run of grammar talk
     // and stop words only does not count
-    if (e.part === "S") for (let k = 0; k + 3 <= w.length; k++) { const r = w.slice(k, k + 3); if (r.some((x) => !STOP.has(x) && !GRAMMAR_TALK.has(x))) runs.push(" " + r.join(" ") + " "); }
+    if (ORIG_RUNS.has(e.part)) for (let k = 0; k + 3 <= w.length; k++) { const r = w.slice(k, k + 3); if (r.some((x) => !STOP.has(x) && !GRAMMAR_TALK.has(x))) runs.push(" " + r.join(" ") + " "); }
     return (t) => { const f = flat(t); return f.includes(whole) || runs.some((r) => f.includes(r)); };
   });
 }
 // every string of a finding (any field, any depth)
 const stringsOf = (x) => (typeof x === "string" ? [x] : Array.isArray(x) ? x.flatMap(stringsOf) : x && typeof x === "object" ? Object.values(x).flatMap(stringsOf) : []);
-const origHit = (f, terms) => !!f && typeof f === "object" && (f.orig !== undefined || stringsOf(f).some((t) => terms.some((test) => test(t))));
-function holdOrig(pn, j, terms, held) {
+// A finding's own prose: its strings without what it copies from the unit itself (the writer has that text already): its
+// `quote` (each fragment found word for word in the unit is left out), and any text in quotation marks or backticks
+// found word for word in the unit. A title of the list that is an everyday phrase ("in casa") then holds a finding only
+// when the finding's own words carry it. `units`: the units the finding is about (none: nothing is left out).
+function ownProse(f, units) {
+  if (!f || typeof f !== "object" || !(units || []).length) return f;
+  const blob = units.map((u) => allStrings(u).map(([, s]) => xnorm(s).toLowerCase()).join("\n")).join("\n"), inUnit = (t) => { const n = xnorm(t).toLowerCase(); return n.length >= 2 && blob.includes(n); };
+  const strip = (t) => String(t).replace(/"([^"\n]+)"|“([^”\n]+)”|«([^»\n]+)»|`([^`\n]+)`/g, (m, a, b, c, d) => (inUnit(a || b || c || d) ? " " : m));
+  const out = {}; Object.entries(f).forEach(([k, v]) => {
+    if (k === "quote" && isS(v)) { const left = v.split(/ \/ |; |\n|\.\.\.|…/).map((x) => x.trim().replace(/^['"“‘]+|['"”’]+$/g, "")).filter((x) => x && !inUnit(x)); if (left.length) out[k] = left.join(" / "); return; }
+    out[k] = typeof v === "string" ? strip(v) : Array.isArray(v) || (v && typeof v === "object") ? JSON.parse(JSON.stringify(v), (kk, x) => (typeof x === "string" ? strip(x) : x)) : v;
+  });
+  return out;
+}
+const origHit = (f, terms, units) => !!f && typeof f === "object" && (f.orig !== undefined || stringsOf(ownProse(f, units)).some((t) => terms.some((test) => test(t))));
+function holdOrig(pn, j, terms, held, mod) {
   if (!j || typeof j !== "object") return j;
-  const take = (f, unit) => { if (!origHit(f, terms)) return f; (held[unit] = held[unit] || []).push({ file: pn, unit, where: f.where, orig: f.orig === undefined ? null : f.orig, why: f.orig !== undefined ? "orig" : "text of the originality list", finding: f }); return null; };
+  const unitsOf = (unit) => { const us = (mod && mod.units) || []; return unit === "level" ? us : us.filter((u) => u.id === unit); };
+  const take = (f, unit) => { if (!origHit(f, terms, unitsOf(unit))) return f; (held[unit] = held[unit] || []).push({ file: pn, unit, where: f.where, orig: f.orig === undefined ? null : f.orig, why: f.orig !== undefined ? "orig" : "text of the originality list", finding: f }); return null; };
   const units = {}; Object.entries(j.units || {}).forEach(([k, l]) => { units[k] = Array.isArray(l) ? l.map((f) => take(f, k)) : l; });
   return Object.assign({}, j, { units }, Array.isArray(j.level) ? { level: j.level.map((f) => take(f, "level")) } : {});
 }
 // the findings of a level-read file that concern one unit: [key, finding, level?]
 const findingsFor = (pn, j, id) => ((j.units || {})[id] || []).map((f, k) => [pn + ":" + id + ":" + k, f, false]).filter(([, f]) => f).concat((j.level || []).map((f, k) => [pn + ":level:" + k, f, true]).filter(([, f]) => f && namesUnit(String(f.where), id)));
+// a finding that says the specification should change (from A2 on, the one kind of finding the owner decides)
+const SPEC_CHANGE = (f) => /\b(change|amend|update|correct|revise|fix) (the|its|this unit's) specification|specification (should|must|needs to|ought to) (be )?(change|amend|updat|correct|revis)|have the specification (changed|amended|updated|corrected)|the specification is wrong/i.test(String(f.problem || "") + " " + String(f.fix || ""));
+// The orchestrator's accepted exceptions for a unit (levelread/accepted-<unit>.json, a list of { what, why } and, to close an
+// item, `finding`: an item id ("a2-01.w19"), a finding's file and index ("unit-a2-01.r1:19", or { file, index }; a level
+// finding "part3:level:4")). The unit check is shown every entry and must not report them again; fix build closes the
+// items the `finding` entries name (status `closed`, with the entry's why). Never a reader's file edited by hand.
+const acceptedFile = (id) => S.P("levelread", "accepted-" + id + ".json");
+function acceptedList(id) { const f = acceptedFile(id); if (!exists(f)) return []; const j = readJ(f, "the accepted exceptions"); return Array.isArray(j) ? j : Array.isArray(j && j.accepted) ? j.accepted : []; }
+function acceptedCloses(id, beforeById) {
+  const byKey = new Map(), unknown = [];
+  acceptedList(id).forEach((e) => {
+    if (!e || e.finding === undefined || e.finding === null) return;
+    const why = "orchestrator (" + E.rel(acceptedFile(id)) + "): " + (isS(e.why) ? e.why : isS(e.what) ? e.what : "accepted");
+    const ref = e.finding, key = typeof ref === "object" ? (isS(ref.item) ? null : isS(ref.file) && Number.isInteger(ref.index) ? "read:" + ref.file + ":" + (ref.level ? "level" : id) + ":" + ref.index : null)
+      : /^[a-z]\d-\d\d\.w\d+$/.test(String(ref)) ? null : /^[^:]+:(level|[a-z]\d-\d\d):\d+$/.test(String(ref)) ? "read:" + ref : /^[^:]+:\d+$/.test(String(ref)) ? "read:" + String(ref).replace(/:(\d+)$/, ":" + id + ":$1") : null;
+    const iid = typeof ref === "object" ? ref.item : /^[a-z]\d-\d\d\.w\d+$/.test(String(ref)) ? String(ref) : null;
+    const k = key || (iid && beforeById.get(iid) ? beforeById.get(iid).key : null);
+    if (k) byKey.set(k, why); else unknown.push(JSON.stringify(ref));
+  });
+  return { byKey, unknown };
+}
 function buildStep(units) {
   const parts = readFiles();
   // names of the unused list that merged pieces now use enter the identities (the table itself is never rebuilt)
@@ -504,6 +593,8 @@ function buildStep(units) {
     const target = (p, anchor) => Object.assign({ path: p, kind: kindOf(p), old: pieceOf(u, p) }, anchor ? { anchor } : {});
     const restoreOf = RS.filter((r) => r.unit === id);
     const f0 = workFile(id), before = exists(f0) ? readJ(f0) : null, beforeById = new Map(((before && before.items) || []).map((x) => [x.id, x])), attach = [];
+    // the orchestrator's decisions (levelread/accepted-<unit>.json, entries with `finding`): the items they name are closed
+    const ACC = acceptedCloses(id, beforeById); ACC.unknown.forEach((x) => NOTE(id + ": " + E.rel(acceptedFile(id)) + ": no finding or item " + x));
     // 1. the level read: unit findings, then level findings that name this unit
     for (const [pn, j] of parts) {
       const list = findingsFor(pn, j, id);
@@ -527,12 +618,13 @@ function buildStep(units) {
         if (!paths.length && exList === null) paths = parseWhere(String(f.fix || "")).filter((p) => getAt(u, p) !== undefined);
         if ((!paths.length && exList === null) || PASSIM.test(String(f.where))) paths = uniq(paths.concat(String(f.quote || "").split(/ \/ |; | vs |\n/).flatMap((q) => findQuote(u, q.replace(/^['"]|['"]$/g, "")))));
         const covered = restoreOf.find((r) => (r.path && paths.includes(r.path)) || (/spec/.test(f.kind) && /kept|restore|word for word|weather drills|advert/i.test(f.problem) && (!r.path || f.where.includes(r.path.split("[")[0]))));
-        const cl = closedBy(id, f, level) || (covered ? "decision (c): restored by " + covered.key : null);
+        const cl = ACC.byKey.get("read:" + key) || closedBy(id, f, level) || (covered ? "decision (c): restored by " + covered.key : null);
         const kinds = uniq(paths.map(kindOf));
         const cheap = /^drop/i.test(String(f.fix || "")) || (paths.length > 0 && kinds.every((k) => CHEAP_KINDS.has(k)) && paths.length <= 6);
         // a note that would cost a text is left out, unless its quoted text is still in the unit: then the owner decides
         const quoted = frags.some((q) => whereQuoted(u, q, all).length);
-        if (!cl && sev === "note" && !cheap && !quoted) continue;
+        // (A1 only: from A2 on, a note whose piece is found is an ordinary item, whatever it costs; README "Fix rounds")
+        if (!cl && sev === "note" && !cheap && !quoted && (S.lv === "a1" || !paths.length)) continue;
         const suggestion = isS(f.fix) && !/^(rewrite|either|drop|add|move|replace|keep|split|mark|use|cut)\b/i.test(f.fix.trim()) && /[a-zàèéìòù]{3,}.*[.?!]/.test(f.fix) ? f.fix : null;
         const finding = Object.assign({ kind: f.kind, problem: f.problem, quote: f.quote, where: f.where, fix: f.fix, from: key }, f.add !== undefined ? { add: f.add } : {});
         const adds = level ? [] : addsOf(u, f), addSecs = adds.includes("drills") ? addSectionsOf(u, f).filter((g) => (u.grammar || [])[g]) : [];
@@ -554,7 +646,10 @@ function buildStep(units) {
         // decision (e) closes a level finding on spelling only for what the scan below makes items of: every quoted text
         // still in this unit must be in a piece the scan names (else the finding stays open here)
         else if (/spell/i.test(f.problem) && level && frags.every((q) => whereQuoted(u, q, all).every((p) => SPELL_CAPS.test(String(JSON.stringify(pieceOf(u, p)))) || SPELL_OTHER.test(String(JSON.stringify(pieceOf(u, p))))))) { it.status = "closed"; it.closed = "decision (e): one spelling convention (README section 2); the spelled pieces of this unit are items of their own (scan)"; }
-        else if (!cheap && sev === "note") { it.status = "decide"; it.decide = "a note that would cost a text, whose quoted text is still in the unit: the owner decides whether it is worth a round"; }
+        // from A2 on, the owner decides only a finding that says the specification should change (a2-01: notes such as "add
+        // the line A tutti gli inquilini to the notice" waited for a decision none of them needed)
+        else if (S.lv !== "a1" && SPEC_CHANGE(f)) { it.status = "decide"; it.decide = "the finding says the specification should change: the owner decides"; }
+        else if (S.lv === "a1" && !cheap && sev === "note") { it.status = "decide"; it.decide = "a note that would cost a text, whose quoted text is still in the unit: the owner decides whether it is worth a round"; }
         else if (!paths.length && exList === null && !adds.length) { it.status = "decide"; it.decide = "no piece of the unit could be found from the finding's `where` and quote: needs a person to name it"; }
         add(it); paths.forEach((p) => byPath.set(p, it));
       }
@@ -638,7 +733,10 @@ function buildStep(units) {
     // ids: an item keeps its id; a new one takes the next free number (never one an earlier build gave)
     let top = Math.max(0, ...((before && before.items) || []).map((x) => Number((/\.w(\d+)$/.exec(x.id) || [])[1] || 0)));
     const next = items.map((it) => {
-      const o = was.get(it.key); const y = Object.assign({ id: o ? o.id : id + ".w" + pad(++top) }, it); if (!y.status) y.status = "open";
+      const o = was.get(it.key);
+      // closed by the orchestrator's decision (accepted-<unit>.json), unless it is done already
+      if (ACC.byKey.has(it.key) && !(o && o.status === "done") && it.status !== "closed") { it.status = "closed"; it.closed = ACC.byKey.get(it.key); delete it.decide; }
+      const y = Object.assign({ id: o ? o.id : id + ".w" + pad(++top) }, it); if (!y.status) y.status = "open";
       // a `resolved` verdict an earlier build lost (it kept only status and history) is read back from its round's result
       if (o && !o.resolved) { const back = resolvedFromRounds(id, o); if (back) o.resolved = back; }
       if (o) {
@@ -699,6 +797,12 @@ function buildStep(units) {
     // remains (after the owner's rulings, which may open it again)
     next.forEach((y) => { if (!["open", "decide"].includes(y.status) || !y.resolved || remainsOf(u, y, ctx).length) return; const lh = (y.history || []).slice().reverse().find((h) => h.round !== "build");
       if (!lh || !/^resolved/.test(lh.result)) return; y.status = "done"; delete y.decide; y.history = y.history.concat([{ round: "build", result: "done: its resolved verdict holds (the pieces holding the quote are what the readers saw) and nothing else remains" }]); });
+    // a missing-something finding whose named words or phrases are all in the unit now (coverage.js's own rules: the
+    // must-recycle list, the required phrases) needs no reader: its item is done when nothing else of it remains
+    next.forEach((y) => { if (y.status !== "open" || !["replace", "review"].includes(y.kind)) return; const set = (y.finding || []).filter((f) => settledMissing(u, f));
+      if (!set.length || remainsOf(u, y, ctx).length) return;
+      y.status = "done"; y.history = (y.history || []).concat([{ round: "build", result: "done by the build: what its finding says is missing is in the unit now (coverage.js's rule): " + set.flatMap((f) => namedMissing(u, f)).map((x) => x.what + " (" + x.at.join(", ") + ")").join("; ") }]); });
+    const accClosed = next.filter((y) => y.status === "closed" && ACC.byKey.has(y.key)); if (accClosed.length) NOTE(id + ": closed by the orchestrator (" + E.rel(acceptedFile(id)) + "): " + accClosed.map((y) => y.id).join(", "));
     groupItems(u, next);
     const W = { unit: id, built: new Date().toISOString().slice(0, 10), note: "fix worklist (tools/content/README.md, Fix rounds); status: open (for the next fix round), accepted (waiting for fix merge), done (and checked: nothing the finding names is left; `resolved`: two readers found the quoted text no longer a fault), closed (by a decision that names the finding), decide (needs the owner), grouped (one answer with the item `groupedInto` names)", items: next };
     saveWork(W);
@@ -1019,6 +1123,9 @@ function remainsOf(u, it, ctx) {
   if (it.status === "closed" || it.kind === "add" || it.kind === "sync" || /^(need|point|phrase|present|parityform|validator|clash):/.test(it.key || "")) return [];
   (it.finding || []).forEach((f) => {
     if (!f.quote || ADDING(f) || /^(parity|validator)$/.test(String(f.kind || ""))) return;
+    // a missing-something finding whose named words are all in the unit now (coverage.js's rule): its quote was only where
+    // the reader looked
+    if (settledMissing(u, f)) return;
     if (kept && (it.candidate || it.severity === "note" || /cast/.test(String(f.kind || "")) || it.rebased)) return;
     const frags = quoteFrags(f).filter((q) => !resolvedHolds(u, it, q, all)), here = frags.map((q) => [q, whereQuoted(u, q, all)]).filter(([, ps]) => ps.length);
     if (!here.length || (EITHER(f) && here.length < frags.length)) return;
@@ -1169,7 +1276,7 @@ function relocate(u, t) {
 // every piece of a unit that holds a quoted text of an item's findings (not resolved), with the quote: [{ path, q }]
 function quotePieces(u, it) {
   const all = allStrings(u), out = [];
-  (it.finding || []).filter((f) => f.quote).forEach((f) => quoteFrags(f).forEach((q) => { if (resolvedHolds(u, it, q, all)) return;
+  (it.finding || []).filter((f) => f.quote && !settledMissing(u, f)).forEach((f) => quoteFrags(f).forEach((q) => { if (resolvedHolds(u, it, q, all)) return;
     whereQuoted(u, q, all).map((p) => piecePath(p) || p).filter((p) => kindOf(p) && getAt(u, p) !== undefined).forEach((p) => { if (!out.some((x) => x.path === p)) out.push({ path: p, q }); }); }));
   return out;
 }
@@ -1193,6 +1300,21 @@ function castTables() {
   if (c.spare && Object.keys(c.spare).length) md += "\nSpare names (each keeps one nationality and one city through the level, those of its first use; any other name from the list may be used only with no nationality or city given, or with new ones it keeps):\n\n" + Object.entries(c.spare).map(([k, o]) => "- " + k + ": " + Object.entries(o.facts || {}).filter(([kk]) => !/En$/.test(kk) || !(o.facts[kk.replace(/En$/, "")])).map(([kk, v]) => kk.replace(/En$/, "") + " " + v.join("/")).join(", ")).join("\n") + "\n";
   if (Array.isArray(c.free)) md += "\nSpare names not used yet with a nationality or city: " + c.free.filter((n) => !(c.spare || {})[n]).join(", ") + "\n";
   return md + "\n";
+}
+// What an item accepted in part still has to do, piece by piece: the latest refusal of each piece (a later round may refuse
+// a newer version of it for another reason: a2-01.w21 r3) and the earlier ones, one line each, newest first. From the
+// item's `partial` (the round that accepted it in part) and every refusal of those pieces its history records (by the readers or
+// solvers: "<path>: <reasons>"; at the gate: the entry's `path`).
+function stillToDo(it) {
+  const todo = (it.partial && it.partial.todo) || [], r0 = it.partial ? it.partial.round : 0, by = new Map();
+  const note = (p, round, why) => { if (!p) return; const l = by.get(p) || []; const w = [].concat(why).join("; "); if (!l.some((x) => x.round === round && x.why === w)) l.push({ round, why: w }); by.set(p, l); };
+  todo.forEach((x) => note(x.path || x.action, r0, x.why));
+  (it.history || []).filter((h) => Number.isInteger(h.round) && h.why).forEach((h) => {
+    if (/^refused at the gate/.test(h.result || "") && h.path) { const p = piecePath(h.path) || h.path; if (by.has(p)) note(p, h.round, "at the gate: " + [].concat(h.why).join("; ")); return; }
+    if (!/^refused by|^accepted in part/.test(h.result || "")) return;
+    [].concat(h.why).forEach((w) => { const m = /^([^:\s]+): ([\s\S]*)$/.exec(String(w)); if (m && by.has(m[1])) note(m[1], h.round, m[2]); });
+  });
+  return [...by].map(([path, l]) => { const s0 = l.slice().sort((a, b) => b.round - a.round); return { path, latest: s0[0], earlier: s0.slice(1) }; });
 }
 function prepareStep(id) {
   const W = work(id), u = stagedU(id), Lg = I.ledgerOf(S), r = R(), KC = I.countsOf(S, id);
@@ -1242,7 +1364,7 @@ function prepareStep(id) {
     "- A change to a text (a line, a whole text) is checked again with every exercise on that text (true or false, questions, order runs, a form's fields): if one of them no longer holds against your text, the change is refused unless you also send a replacement (or a drop) for that exercise, under the same item.\n" +
     "- Paths: every change names the `path` of the piece it changes, as given under the item (another path is accepted only for an item whose finding covers several places: copy the path exactly from \"The unit's texts\" or the item). An item on a line of a dialogue or transaction may change any line of that text; an item on a text may change the exercises on it (listed under the piece). A whole text is changed by the text's own path, with the whole text as `new` (`reading`, `listen[0]`, `realia[1]`; never `listen[0].text`); the role-play's parts are `roleplay.scenario`, `roleplay.role` and `roleplay.starter`; a task's `writing.prompt`, `writing.model`, `writing2.prompt`, `speaking.prompt`, `speaking.points`, `speaking.model`. Each path is changed once in a round: send one change per piece, under one item.\n" +
     "- " + I.HOW_RULE + "\n" +
-    "- `resolved`: when the quoted text is still in the unit but is no longer the fault the finding describes (a fix changed its context so that it is now right), answer `{ \"id\", \"action\": \"resolved\", \"why\": \"<why it is right now, quoting what changed>\" }`. Two readers are asked whether, given the unit as it stands, it is still the fault; two \"no\" close the item. When only some of the item's quoted texts are no longer the fault, add `\"quotes\": [\"<each such quoted text, as the finding quotes it>\"]` and send the item's other changes beside it.\n" +
+    "- `resolved`: when the quoted text is still in the unit but is no longer the fault the finding describes (a fix changed its context so that it is now right), answer `{ \"id\", \"action\": \"resolved\", \"why\": \"<why it is right now, quoting what changed>\" }`. Two readers are asked whether, given the unit as it stands, it is still the fault; two \"no\" close the item. When only some of the item's quoted texts are no longer the fault, add `\"quotes\": [\"<each such quoted text, as the finding quotes it>\"]` and send the item's other changes beside it. For a finding that says something is missing from the unit (a word of the must-recycle list, a required phrase or line), the quoted text only shows where the reader looked: `resolved` must say where it is now, `\"found\": [{ \"path\": \"<the piece's path>\", \"text\": \"<the words there, copied>\" }]`, one entry per place (else the answer is refused); each named piece must hold its words as this round's changes leave the unit, and the readers are shown those pieces.\n" +
     "- Grammar tables: a replacement of `grammar[N].table` is the rows (`[[cells], ...]`), or `{ \"table\": rows, \"tcols\": ..., \"verb\": ..., \"pairs\": ... }` when its columns change: the table's `tcols` (one letter a column), `verb` and `pairs` change with it in that one change.\n" +
     "- Changes go in by text: the changes on one text (a line, the text, its true or false, questions, order runs, a form's fields, and a task that quotes its lines) go in together or not at all, whichever items they come from; so do the parts of one task or of the role-play, and the body and table of one grammar section. Every other change (a drill, a phrase, a vocabulary or grammar example, a task tied to no text) stands alone. An item whose texts are partly accepted keeps what went in (shown under it as already merged: do not send it again) and comes back with what is still to do and why. An item whose finding asks for its pieces to change in one answer goes in whole.\n" +
     "- Exercises on a text you change: true or false is `" + SHAPES.tf + "`; on a dialogue or transaction the proof is the line number, on any other text it quotes the NEW wording word for word (an everyday text: one of the lines under \"As a proof quotes it\", whole, or three or more words of one); a question's `evidence` also quotes the NEW wording word for word.\n" +
@@ -1255,7 +1377,8 @@ function prepareStep(id) {
   for (const it of open) {
     md += "### " + it.id + " (" + it.kind + (it.candidate ? ", candidate: keep it if it is right" : "") + "; " + it.severity + ")\n\n";
     if ((it.aliases || []).length) md += "This item also answers for " + it.aliases.join(", ") + " (they name the same piece or text): answer once, under " + it.id + ", with one change per piece.\n\n";
-    it.finding.forEach((f) => { md += "- Finding (" + f.kind + (f.item ? ", from " + f.item : "") + "): " + f.problem + (f.quote ? "\n  Quote: " + f.quote : "") + (f.fix ? "\n  The reader's suggestion: " + f.fix : "") + "\n"; });
+    it.finding.forEach((f) => { const nm = namedMissing(u, f); md += "- Finding (" + f.kind + (f.item ? ", from " + f.item : "") + "): " + f.problem + (f.quote ? "\n  Quote: " + f.quote : "") + (f.fix ? "\n  The reader's suggestion: " + f.fix : "") +
+      (nm ? "\n  By coverage.js's rule, now: " + nm.map((x) => "`" + x.what + "` " + (x.at.length ? "in " + x.at.join(", ") : "still missing")).join("; ") : "") + "\n"; });
     if (it.suggestion) md += "- A reader gave this exact text (a suggestion: check it like your own): " + it.suggestion + "\n";
     // the history: everything since the last round the item was worked in (every reason of its refusals), at least the last three
     { const hs = it.history || [], lastR = Math.max(-1, ...hs.map((h) => (Number.isInteger(h.round) && h.round < r ? h.round : -1))), from = lastR >= 0 ? hs.findIndex((h) => h.round === lastR) : -1, show = (from >= 0 ? hs.slice(Math.min(from, Math.max(0, hs.length - 3))) : hs.slice(-3)).slice(-30);
@@ -1264,7 +1387,7 @@ function prepareStep(id) {
       const said = (h, w) => { const m = Number.isInteger(h.round) && /^(tasks\[\d+\]): .*\bunsure of \d/.exec(w); return m ? m[1] + ": " + unsureNamed(refusedAt(h.round, m[1]), w.slice(m[1].length + 2)) : w; };
       show.forEach((h) => { md += "- Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).map((w) => said(h, w)).join("; ") : "") + "\n"; }); }
     // an item accepted in part: what is in the unit already (not to be sent again), and what is still to do
-    if ((it.inParts || []).length) md += "\nAlready merged (this item was accepted in part; these pieces are in the unit as shown under \"The unit's texts\": do NOT send them again; change one only if a change still to do cannot be made without it):\n\n" + it.inParts.map((x) => "- round " + x.round + ": " + x.action + " `" + (x.path || x.to) + "` (" + x.kind + ")").join("\n") + "\n" + (it.partial && (it.partial.todo || []).length ? "\nStill to do (refused in round " + it.partial.round + "; send these again, fixed as the reasons say):\n\n" + it.partial.todo.map((x) => "- `" + (x.path || x.action) + "`: " + [].concat(x.why).join("; ")).join("\n") + "\n" : "");
+    if ((it.inParts || []).length) md += "\nAlready merged (this item was accepted in part; these pieces are in the unit as shown under \"The unit's texts\": do NOT send them again; change one only if a change still to do cannot be made without it):\n\n" + it.inParts.map((x) => "- round " + x.round + ": " + x.action + " `" + (x.path || x.to) + "` (" + x.kind + ")").join("\n") + "\n" + (it.partial && (it.partial.todo || []).length ? "\nStill to do (send these again, fixed as the latest reason says; the earlier reasons are faults not to repeat):\n\n" + stillToDo(it).map((x) => "- `" + x.path + "` (refused in round " + x.latest.round + "): " + x.latest.why + x.earlier.map((e) => "\n  earlier (round " + e.round + "): " + e.why).join("")).join("\n") + "\n" : "");
     (it.aliases || []).forEach((a) => { const y = W.items.find((z) => z.id === a); ((y && y.history) || []).slice(-2).forEach((h) => { md += "- (" + a + ") Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).join("; ") : "") + "\n"; }); });
     md += "\n";
     it.targets.forEach((t) => { const now = pieceOf(u, t.path); md += "Piece `" + t.path + "` (" + t.kind + "), as it stands:\n\n" + E.fence(JSON.stringify(now), "json") + "\n" + contextOf(u, t.path) + (t.kind === "drill" ? sectionDrills(u, (getAt(u, t.path) || {}).g, t.path) : "") + ((w) => (w ? "\n\n**Keep the answer:** " + w.replace(/^the drill it replaces is/, "this drill is") + " (else the change is refused)." : ""))(t.kind === "drill" ? altLost(u, t.path, { q: "", a: "", options: [], en: "" }) : null) + "\n\nShape of a replacement: `" + (SHAPES[t.kind] || SHAPES.text) + "`\n\n"; const deps = depsOf(u, t.path); if (deps.length) md += "Exercises on this text, checked again against your change (if your change makes one wrong, send its replacement or a drop under this item, with its path):\n\n" + deps.map((d) => "- `" + d.path + "` (" + d.kind + ", shape `" + (SHAPES[d.kind] || "") + "`): `" + JSON.stringify(d.item) + "`").join("\n") + "\n\n";
@@ -1411,7 +1534,11 @@ function importStep(id) {
       if (!at.length && changes.some((o) => o && o !== c && o.id === c.id && o.action !== "resolved")) { NOTE("  set aside " + it.id + " resolved: none of the item's quoted texts is in the unit now (its other changes go on)"); continue; }
       if (!at.length) { refuse(c, "none of the item's quoted texts is in the unit now: nothing to resolve"); continue; }
       if (named.length) { const pick = at.filter((z) => named.some((n) => xnorm(z[1]) === n || xnorm(z[1]).includes(n) || n.includes(xnorm(z[1])))); if (!pick.length) { refuse(c, "resolved names no quoted text of this item that is in the unit (" + uniq(at.map((z) => z[1])).map((q) => JSON.stringify(q)).join(", ") + ")"); continue; } at = pick; }
-      gated.push({ id: it.id, seq: gated.length, action: "resolved", why: c.why, resolve: { quotes: uniq(at.map((z) => z[1])), findings: uniq(at.map((z) => z[0])).map((f) => ({ problem: f.problem, quote: f.quote })), pieces: uniq(at.flatMap((z) => z[2])).map((pp) => ({ path: pp, value: pieceOf(u0, pp), context: kindOf(pp) === "line" ? (getAt(u0, holderPath(pp)).lines || []).map((l, j) => j + ". " + l[0] + ": " + l[1]).join("\n") : null })) } });
+      // a finding that says something is missing from the unit: the answer names where it is now (checked below on the unit
+      // as this round leaves it, and shown to the readers)
+      const missF = uniq(at.map((z) => z[0])).filter(MISSING), found = missF.length ? foundOf(c) : null;
+      if (missF.length && !found.length) { refuse(c, "the finding says something is missing from the unit: a `resolved` names where it is now, `\"found\": [{ \"path\": \"<the piece's path>\", \"text\": \"<the words there, copied>\" }]` (or the paths and the words, in quotation marks, in `why`)"); continue; }
+      gated.push({ id: it.id, seq: gated.length, action: "resolved", why: c.why, resolve: { found: found || undefined, missing: missF.length ? missF.map((f) => ({ problem: f.problem })) : undefined, quotes: uniq(at.map((z) => z[1])), findings: uniq(at.map((z) => z[0])).map((f) => ({ problem: f.problem, quote: f.quote })), pieces: uniq(at.flatMap((z) => z[2])).map((pp) => ({ path: pp, value: pieceOf(u0, pp), context: kindOf(pp) === "line" ? (getAt(u0, holderPath(pp)).lines || []).map((l, j) => j + ". " + l[0] + ": " + l[1]).join("\n") : null })) } });
       continue;
     }
     if (c.action === "add") { const g = it.kind !== "add" && (it.adds || []).length ? gateExtra(u0, it, c, KC, addUsed) : gateAdd(id, u0, it, c, lex, said); if (g.why) refuse(c, g.why); else gated.push(Object.assign({ id: it.id, seq: gated.length, action: "add" }, g.ok)); continue; }
@@ -1544,6 +1671,15 @@ function importStep(id) {
     if (probs(all).length) groupsOf(all).forEach((gr) => { const was = probs(acc), now = probs(acc.concat(gr)).filter((m) => was.indexOf(m) < 0); if (now.length) gr.forEach((g) => refuse(g, "validate.js --full or the quotes of the exercises, with the whole group applied: " + now.join("; "))); else acc.push(...gr); });
     else acc.push(...all);
     ok = acc.concat(keeps); }
+  // a `resolved` on a missing-something finding: every piece it names holds the words it names, and what coverage.js can
+  // look for (must-recycle words, required phrases) is there, on the unit as this round's other changes leave it
+  { const afterAll = applyAll(u0, ok.filter((g) => !["keep", "resolved"].includes(g.action)));
+    ok = ok.filter((g) => {
+      if (g.action !== "resolved" || !g.resolve || !g.resolve.found) return true;
+      const it = itemOf.get(g.id), still = uniq((it ? it.finding : []).filter((f) => (g.resolve.missing || []).some((m) => m.problem === f.problem)).flatMap((f) => namedMissing(afterAll, f) || []).filter((x) => !x.at.length).map((x) => x.what));
+      const pr = foundProblems(afterAll, g.resolve.found).concat(still.length ? ["still missing by coverage.js's rule: " + still.join(", ")] : []);
+      if (!pr.length) return true; refuse(g, pr); return false;
+    }); }
   // a `resolved` whose quoted texts are all gone once this round's other changes are applied (a2-01.w20 r2: the question it
   // pointed at was replaced under a2-01.w22) is no claim for the readers: it waits for those changes, and the item is done
   // when they are merged (merge, prepare); if they are refused, the item comes back as it is
@@ -1873,7 +2009,10 @@ function readPieces(u, G) {
       const piece = (pp) => ({ path: pp, value: pieceOf(u, pp), context: kindOf(pp) === "line" && getAt(u, holderPath(pp)) ? (getAt(u, holderPath(pp)).lines || []).map((l, j) => j + ". " + l[0] + ": " + l[1]).join("\n") : null });
       let gone = false;
       if ((R0.quotes || []).length) { const all = allStrings(u), ps = uniq(R0.quotes.flatMap((q) => whereQuoted(u, q, all))); if (ps.length) R0.pieces = ps.map(piece); else { gone = true; R0.pieces = uniq((R0.pieces || []).map((x) => x.path)).filter((pp) => getAt(u, pp) !== undefined).map(piece); } }
-      out["fixresolved:" + n] = { context: "a finding about the course (a reader's), which the writer says is resolved: the text it quotes is still in the unit but, the writer says, is no longer the fault", shown: (R0.findings || []).map((f) => "Finding: " + f.problem + "\nQuoted: " + f.quote).join("\n\n") + "\n\n" + (gone ? "After this round's changes the quoted text is no longer in the unit. The pieces that held it now read:" : "Where the quoted text is now, as the unit will stand after this round's changes:") + "\n\n" + (R0.pieces || []).map((x) => "- `" + x.path + "`: " + JSON.stringify(x.value) + (x.context ? "\n\n  The whole text, line by line:\n\n" + x.context.split("\n").map((l) => "      " + l).join("\n") : "")).join("\n") + "\n\nThe writer's reason (check it; do not take it on trust): " + g.why };
+      const show = (x) => "- `" + x.path + "`: " + JSON.stringify(x.value) + (x.context ? "\n\n  The whole text, line by line:\n\n" + x.context.split("\n").map((l) => "      " + l).join("\n") : "");
+      // a missing-something finding: the pieces where the writer says it is now, as this round's changes leave them
+      const foundAt = (R0.found || []).length ? "\n\nThis finding says something is missing from the unit; its quoted text shows only where the reader looked. Judge whether what the finding says is missing is in the unit now. The writer says it is here (" + uniq(R0.found.flatMap((x) => x.texts)).map((t) => JSON.stringify(t)).join(", ") + "), as the unit will stand after this round's changes:\n\n" + uniq(R0.found.map((x) => x.path)).filter((pp) => getAt(u, pp) !== undefined).map((pp) => show(piece(pp))).join("\n") : "";
+      out["fixresolved:" + n] = { context: "a finding about the course (a reader's), which the writer says is resolved: the text it quotes is still in the unit but, the writer says, is no longer the fault", shown: (R0.findings || []).map((f) => "Finding: " + f.problem + "\nQuoted: " + f.quote).join("\n\n") + "\n\n" + (gone ? "After this round's changes the quoted text is no longer in the unit. The pieces that held it now read:" : "Where the quoted text is now, as the unit will stand after this round's changes:") + "\n\n" + (R0.pieces || []).map(show).join("\n") + foundAt + "\n\nThe writer's reason (check it; do not take it on trust): " + g.why };
       return; }
     if (g.action === "drop" || g.action === "keep" || g.action === "sync" || g.action === "restore" || g.kept) return;
     const k = g.kind, n = "c" + pad(g.seq, 3);
@@ -2159,13 +2298,13 @@ function rejudgeStep(id) {
 function sweepOf(mod, readDir, workDir, items) {
   const lv = mod.level ? String(mod.level).toLowerCase() : null;
   const terms = S ? origTerms() : [], held = {};
-  const files = readFileNames(readDir).map((f) => [path.basename(f, ".json"), holdOrig(path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(readDir, f), "utf8")), terms, held)]);
+  const files = readFileNames(readDir).map((f) => [path.basename(f, ".json"), holdOrig(path.basename(f, ".json"), JSON.parse(fs.readFileSync(path.join(readDir, f), "utf8")), terms, held, mod)]);
   const out = [];
   for (const u of mod.units || []) {
     const all = allStrings(u), wf = workDir && path.join(workDir, u.id + ".work.json"), W = items ? { items } : wf && fs.existsSync(wf) ? JSON.parse(fs.readFileSync(wf, "utf8")) : { items: [] };
     for (const [pn, j] of files) for (const [key, f, level] of findingsFor(pn, j, u.id)) {
       const frags = quoteFrags(f), here = frags.map((q) => [q, whereQuoted(u, q, all)]).filter(([, ps]) => ps.length);
-      const present = !!here.length && !ADDING(f) && !(EITHER(f) && here.length < frags.length);
+      const present = !!here.length && !ADDING(f) && !(EITHER(f) && here.length < frags.length) && !(S && settledMissing(u, f));
       // the item that answers for it: an alias answers through the item it is grouped into
       const prim = (y) => (y && y.status === "grouped" && y.groupedInto && W.items.find((z) => z.id === y.groupedInto)) || y;
       const cands = W.items.filter((y) => y.key === "read:" + key || (y.checked || []).includes(key) || (y.finding || []).some((x) => x.from === key));
@@ -2212,23 +2351,84 @@ function earlierSummary(id) {
     return "- " + x + " " + u.title + " (" + u.subtitle + "). Can: " + (u.goals || []).join("; ") + ". Grammar: " + (u.grammar || []).map((g) => g.h).join(" | ") + ". Texts: " + texts.join("; ") + ".";
   }).join("\n") || "(none: this is the first unit)";
 }
-function unitReadPrepare(id) {
-  const u = stagedU(id), r = R(), me = S.P("packets", "unitread", id + ".r" + r + ".md"), out = S.P("levelread", "unit-" + id + ".r" + r + ".json");
-  const castF = path.join(S.specs, "cast.json"), orig = exists(S.origFile) ? readJ(S.origFile, "the originality list") : null;
-  const listed = origEntries(orig).map((e) => ({ id: e.id, [{ T: "title", N: "name", P: "place", S: "situation" }[e.part]]: e.entry }));
+// The parts the unit read and the unit check share: the faults to look for, the originality section, the specification,
+// the earlier units, the cast sheet, the originality list (every part that holds entries, by its id), the unit as staged
+// and the output format.
+const UNIT_CHECKS = "the Italian (correct, natural, what a person would say there); the English (faithful to the Italian); every exercise (one right answer, decided by what the learner sees; proofs and evidence are words of their text); the progression (only words and grammar the unit and the earlier units teach; the specification's limits); the unit against its specification (what it must teach and contain); consistency with the earlier units and the cast sheet (people, places, dates, facts); and originality (below)";
+function unitParts(id, outFile) {
+  const u = stagedU(id), castF = path.join(S.specs, "cast.json"), orig = exists(S.origFile) ? readJ(S.origFile, "the originality list") : null;
+  const listed = origEntries(orig).map((e) => ({ id: e.id, [ORIG_LABEL[e.part] || e.key]: e.entry }));
+  const kinds = uniq(origEntries(orig).map((e) => e.key)), named = kinds.length ? kinds.map((k) => ({ titles: "titles", names: "people", places: "places", situations: "situations (scenes, and the grammar each is paired with)", devices: "devices", real: "the entries under `real`" }[k] || "the entries under `" + k + "`")).join(", ") : "titles, people, places and situations";
   const example = { units: { [id]: [{ where: "drills[3]", quote: "the exact text of the piece, copied", kind: "italian", severity: "must", problem: "what is wrong, in one or two sentences", fix: "what to do, or the corrected Italian with its English" },
     { where: "grammar[2].body", quote: "the text the missing pieces belong to, copied", kind: "spec", severity: "must", problem: "what the unit lacks", fix: "Add two drills that ...", add: ["drills"] }] }, level: [] };
-  const md = "# Whole-unit read: " + id + " (" + S.Lv + "), round " + r + "\n\n## Your job\n\nRead the whole unit below as a careful teacher and native-level reader of Italian would, and report every fault. Check: the Italian (correct, natural, what a person would say there); the English (faithful to the Italian); every exercise (one right answer, decided by what the learner sees; proofs and evidence are words of their text); the progression (only words and grammar the unit and the earlier units teach; the specification's limits); the unit against its specification (what it must teach and contain); consistency with the earlier units and the cast sheet (people, places, dates, facts); and originality (below).\n\n" +
-    "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer file.\n- Write `" + out + "` containing only the JSON described at the end.\n\n" +
-    "## Originality\n\nThe originality list below names titles, people, places and situations (scenes, and the grammar each is paired with) of a published course, each with an `id`. Any scene, grammar-scene pairing, title, name, place or plot element of this unit that matches an entry of the list is a `must` of kind `originality`: every originality finding MUST carry `orig`, the entry's id (for example `\"orig\": \"S3\"`; `\"orig\": \"general\"` when you cannot tie it to a single entry). A finding with `orig` goes to the person who runs the course, not to the writers. In `problem` and `fix` say in your own words only what in OUR unit must change (\"the dialogue's scene and its turn of events\", \"another first name for the neighbour\"). Never quote, name or paraphrase the list entry anywhere in your answer: your findings are passed on to writers who must not see the list (a finding without `orig` that holds a title, name, place or words of a scene of the list is held back and not acted on). Everyday formulas of the language belong to nobody and are no match.\n\n" +
-    "## The unit's specification\n\n" + S.md(id).trim() + "\n\n" +
-    "## The earlier units (summary)\n\n" + earlierSummary(id) + "\n\n" +
-    "## The cast sheet\n\n" + (exists(castF) ? E.fence(JSON.stringify(readJ(castF, "the cast sheet"), null, 1), "json") : "(none)") + "\n\n" +
-    "## The originality list\n\n" + (orig ? E.fence(JSON.stringify(listed, null, 1), "json") : "(none)") + "\n\n" +
-    "## The unit as staged\n\nPaths count from 0: `drills[3]` is the fourth drill, `dialogue.lines[2]` the third line, `realia[0].tf[1]` the second statement on the first everyday text. The pieces a finding may name in `where`: one item of a list (`vocab[4]`, `phrases[2]`, `drills[3]`, `tasks[5]`, `grammar[1].examples[0]`, `dialogue.lines[2]`, `pratica.phrases[1]`, `reading.tf[5]`, `listen[0].questions[1]`); a section's `grammar[1].body` or `grammar[1].table`; a setting (`dialogue.setting`); a whole text (`reading`, `listen[0]`, `realia[1]`: a path inside it such as `reading.text`, `listen[0].text` or `realia[1].rows[7]` names the whole text, and the change of a text may change the true or false and questions on it); the role-play's `roleplay.scenario`, `roleplay.role`, `roleplay.starter`; the tasks' `writing.prompt`, `writing.model`, `writing2.prompt`, `speaking.prompt`, `speaking.points`, `speaking.model`.\n\n" + E.fence(JSON.stringify(u, null, 1), "json") + "\n\n" +
-    "## Output format\n\n" + E.fence(JSON.stringify(example, null, 1), "json") + "\n\nOne entry per fault under `units` → `" + id + "`. `where`: the piece's path (several separated by commas); `quote`: the faulty text copied exactly from the unit (it is how the fault is found again; several separated by \" / \"); `kind`: one of " + UNITREAD_KINDS.join(", ") + "; `severity`: `must` (wrong: an error, two right answers, a broken rule, an originality match), `should` (unnatural, unclear, a weak exercise) or `note`; `fix`: what to do, or the corrected text; `orig` only on an originality finding (the list entry's id); `add` only on a finding whose fix needs NEW pieces (the unit lacks something the specification asks for): the lists to add to, any of `\"drills\"`, `\"tasks\"`, `\"<text>.tf\"` and `\"<text>.questions\"` (`\"reading.tf\"`, `\"listen[0].questions\"`), with `where` naming the section (`grammar[2]`) or the text they belong to; the writer may then add up to the unit's maximum. `level` stays empty. An empty list under the unit means no fault was found.\n";
+  return { u, orig,
+    originality: "## Originality\n\nThe originality list below names " + named + " of a published course, each with an `id`. Any scene, grammar-scene pairing, title, name, place, device or plot element of this unit that matches an entry of the list is a `must` of kind `originality`: every originality finding MUST carry `orig`, the entry's id (for example `\"orig\": \"S3\"`; `\"orig\": \"general\"` when you cannot tie it to a single entry). A finding with `orig` goes to the person who runs the course, not to the writers. In `problem` and `fix` say in your own words only what in OUR unit must change (\"the dialogue's scene and its turn of events\", \"another first name for the neighbour\"). Never quote, name or paraphrase the list entry anywhere in your answer: your findings are passed on to writers who must not see the list (a finding without `orig` that holds an entry of the list, or words of a described one, is held back and not acted on). Everyday formulas of the language belong to nobody and are no match.\n\n",
+    spec: "## The unit's specification\n\n" + S.md(id).trim() + "\n\n",
+    earlier: "## The earlier units (summary)\n\n" + earlierSummary(id) + "\n\n",
+    cast: "## The cast sheet\n\n" + (exists(castF) ? E.fence(JSON.stringify(readJ(castF, "the cast sheet"), null, 1), "json") : "(none)") + "\n\n",
+    list: "## The originality list\n\n" + (orig ? E.fence(JSON.stringify(listed, null, 1), "json") : "(none)") + "\n\n",
+    unit: "## The unit as staged\n\nPaths count from 0: `drills[3]` is the fourth drill, `dialogue.lines[2]` the third line, `realia[0].tf[1]` the second statement on the first everyday text. The pieces a finding may name in `where`: one item of a list (`vocab[4]`, `phrases[2]`, `drills[3]`, `tasks[5]`, `grammar[1].examples[0]`, `dialogue.lines[2]`, `pratica.phrases[1]`, `reading.tf[5]`, `listen[0].questions[1]`); a section's `grammar[1].body` or `grammar[1].table`; a setting (`dialogue.setting`); a whole text (`reading`, `listen[0]`, `realia[1]`: a path inside it such as `reading.text`, `listen[0].text` or `realia[1].rows[7]` names the whole text, and the change of a text may change the true or false and questions on it); the role-play's `roleplay.scenario`, `roleplay.role`, `roleplay.starter`; the tasks' `writing.prompt`, `writing.model`, `writing2.prompt`, `speaking.prompt`, `speaking.points`, `speaking.model`.\n\n" + E.fence(JSON.stringify(u, null, 1), "json") + "\n\n",
+    format: (extra, ex) => "## Output format\n\n" + E.fence(JSON.stringify(ex || example, null, 1), "json") + "\n\nOne entry per fault under `units` → `" + id + "`. `where`: the piece's path (several separated by commas); `quote`: the faulty text copied exactly from the unit (it is how the fault is found again; several separated by \" / \"); `kind`: one of " + UNITREAD_KINDS.join(", ") + "; `severity`: `must` (wrong: an error, two right answers, a broken rule, an originality match), `should` (unnatural, unclear, a weak exercise) or `note`; `fix`: what to do, or the corrected text; `orig` only on an originality finding (the list entry's id); `add` only on a finding whose fix needs NEW pieces (the unit lacks something the specification asks for): the lists to add to, any of `\"drills\"`, `\"tasks\"`, `\"<text>.tf\"` and `\"<text>.questions\"` (`\"reading.tf\"`, `\"listen[0].questions\"`), with `where` naming the section (`grammar[2]`) or the text they belong to; the writer may then add up to the unit's maximum." + (extra || "") + " `level` stays empty. An empty list under the unit means no fault was found.\n",
+    head: (me) => "- This packet is `" + me + "`. Do not read any other file and do not use tools other than reading this file and writing your answer file.\n- Write `" + outFile + "` containing only the JSON described at the end.\n\n" };
+}
+function unitReadPrepare(id) {
+  const r = R(), me = S.P("packets", "unitread", id + ".r" + r + ".md"), out = S.P("levelread", "unit-" + id + ".r" + r + ".json"), P = unitParts(id, out);
+  const md = "# Whole-unit read: " + id + " (" + S.Lv + "), round " + r + "\n\n## Your job\n\nRead the whole unit below as a careful teacher and native-level reader of Italian would, and report every fault. Check: " + UNIT_CHECKS + ".\n\n" +
+    P.head(me) + P.originality + P.spec + P.earlier + P.cast + P.list + P.unit + P.format();
   I.packetOf(me, md);
-  NOTE(id + " unit read, round " + r + ": " + E.rel(me) + " -> " + E.rel(out) + (orig ? "" : " (no originality list at " + E.rel(S.origFile) + ")"));
+  NOTE(id + " unit read, round " + r + ": " + E.rel(me) + " -> " + E.rel(out) + (P.orig ? "" : " (no originality list at " + E.rel(S.origFile) + ")"));
+}
+/* ------------------------------------------------------------ the check of the fixes */
+// `unitcheck prepare <unit> [--round N]`: the packet for one independent checker of a unit's fix rounds (not a writer,
+// reader or solver; like the unit read it carries the originality list): the unit as staged now, its specification, the
+// cast sheet, the originality list, every finding of the unit read and of the earlier checks with what was done about it
+// (its item, the changes merged under it by path, old and new, a `resolved` verdict, a writer's keep, a decision that
+// closed it), and the orchestrator's accepted exceptions (levelread/accepted-<unit>.json, made empty when absent), which
+// the checker must not report again. The checker writes levelread/check-<unit>.rN.json (N: the next free number unless
+// --round is given), which fix build reads (each finding an item of its own, `about` the item it checks).
+const shortJ = (v, n) => { const t = JSON.stringify(v); return t === undefined ? "(none)" : t.length > (n || 1600) ? t.slice(0, n || 1600) + " ...(cut)" : t; };
+function unitCheckPrepare(id) {
+  const files = readFileNames(S.P("levelread")).filter((f) => f.startsWith("unit-" + id + ".") || f.startsWith("check-" + id + "."));
+  const given = E.opt("--round"), next = 1 + Math.max(0, ...files.filter((f) => f.startsWith("check-")).map((f) => Number((/\.r(\d+)\.json$/.exec(f) || [])[1] || 0)));
+  const r = given ? Number(given) : next, me = S.P("packets", "unitcheck", id + ".r" + r + ".md"), out = S.P("levelread", "check-" + id + ".r" + r + ".json");
+  if (!given && exists(out)) stop(E.rel(out) + " exists: give --round");
+  const P = unitParts(id, out), W = exists(workFile(id)) ? readJ(workFile(id)) : { items: [] }, ctx = mergedCtx(id);
+  const accF = acceptedFile(id); if (!exists(accF)) E.write(accF, []);
+  const acc = acceptedList(id);
+  // every finding of the unit read and the earlier checks (this round's own file left out), with its item and what was done
+  const itemsOf = (key) => W.items.filter((y) => y.key === "read:" + key || (y.checked || []).includes(key) || (y.finding || []).some((x) => x.from === key));
+  const lines = [], shown = new Map(), terms = origTerms(), u0 = stagedU(id);
+  files.filter((f) => f !== path.basename(out)).forEach((f) => {
+    const pn = path.basename(f, ".json"), j = readJ(S.P("levelread", f));
+    findingsFor(pn, j, id).forEach(([key, fd]) => {
+      const its = itemsOf(key), prim = (y) => (y && y.status === "grouped" && y.groupedInto ? W.items.find((z) => z.id === y.groupedInto) || y : y);
+      const main = its.map(prim).find(Boolean), ids = uniq(its.map((y) => y.id).concat(main ? [main.id] : []));
+      let t = "### " + key + (main ? " (item " + main.id + ", " + main.status + ")" : " (no item: " + (origHit(fd, terms, [u0]) ? "an originality finding, the owner's" : "left out by the build") + ")") + "\n\n- Finding (" + fd.kind + ", " + (fd.severity || "should") + ") at `" + fd.where + "`: " + fd.problem + (fd.quote ? "\n- Quoted: " + fd.quote : "") + (fd.fix ? "\n- Suggested: " + fd.fix : "") + "\n";
+      if (main && shown.has(main.id)) t += "- What was done under " + main.id + " is listed with " + shown.get(main.id) + " above.\n";
+      else if (main) {
+        shown.set(main.id, key);
+        const ch = ctx.list.filter((g) => ids.includes(g.id) && g.merged && g.action !== "keep" && g.action !== "resolved");
+        if (ch.length) t += "- Merged changes:\n" + ch.map((g) => "  - round " + g.round + ", " + g.action + " `" + (g.path || g.to) + "`" + (g.action === "add" ? "" : "\n    old: " + shortJ(g.old)) + (g.action === "drop" ? "" : "\n    new: " + shortJ(g.new))).join("\n") + "\n";
+        if (main.resolved) t += "- Found no longer a fault by two readers (round " + main.resolved.round + "): " + main.resolved.why + "\n";
+        const kept = (main.history || []).filter((h) => /^kept by the writer/.test(h.result || "")); if (kept.length) t += "- " + kept.slice(-1)[0].result + "\n";
+        if (main.status === "closed") t += "- Closed: " + main.closed + "\n";
+        if (main.status === "decide") t += "- Waiting for the owner: " + main.decide + "\n";
+        const bd = (main.history || []).filter((h) => h.round === "build" && /^done/.test(h.result || "")).slice(-1)[0]; if (bd) t += "- " + bd.result + "\n";
+      }
+      lines.push(t);
+    });
+  });
+  const example = { units: { [id]: [{ item: "a2-01.w03", where: "pratica.lines[2]", quote: "the exact text of the piece, copied", kind: "spec", severity: "must", problem: "part A: the earlier fault is still there, or B: a new fault in a piece a fix touched", fix: "what to do" }] }, level: [] };
+  const md = "# Check of the fixes: " + id + " (" + S.Lv + "), round " + r + "\n\n## Your job\n\nYou are an independent checker of this unit's fix rounds: a careful teacher and native-level reader of Italian. You did not write, read or solve any of it. Below are the unit as it is staged now, every fault the earlier reads found with what was done about it, and the exceptions the person running the course has accepted.\n\n" +
+    "- **A. The earlier faults.** For each finding under \"Earlier findings\", is the fault gone? Judge the fault, not the wording: a fix that says it differently from the suggestion is fine when the fault is gone; a fault that moved to another piece is still there. Report a fault that is still there (or only half fixed) as a finding with `item` (the item id given with it), saying what remains.\n" +
+    "- **B. The pieces the fixes touched.** Read every piece named under \"Merged changes\" (as it stands in the unit now, with the text around it and the exercises on it) and report any new fault, of the same classes as a whole-unit read: " + UNIT_CHECKS + ".\n" +
+    "- **C. The rest.** Skim the rest of the unit for a plain error the earlier reads missed.\n\nNo matters of taste: report what is wrong, unclear or against the specification, not what you would have written otherwise. `must` only for a real error (wrong Italian or English, two right answers or none, a broken rule of the specification, an originality match); `should` for what is unnatural or weak; `note` for the rest. Never report again what is listed under \"Accepted exceptions\".\n\n" +
+    P.head(me) + P.originality +
+    "## Accepted exceptions (do not report these again)\n\n" + (acc.length ? acc.map((e) => "- " + (e.what || (e.finding ? "finding " + JSON.stringify(e.finding) : "")) + (e.why ? ": " + e.why : "")).join("\n") : "(none)") + "\n\n" +
+    "## Earlier findings and what was done\n\n" + (lines.join("\n") || "(none)") + "\n" +
+    P.spec + P.cast + P.list + P.unit + P.format(" `item` on a finding of part A: the id of the item it checks (as given under \"Earlier findings\"); none on a new fault.", example);
+  I.packetOf(me, md);
+  NOTE(id + " check of the fixes, round " + r + ": " + E.rel(me) + " -> " + E.rel(out) + " (" + lines.length + " earlier findings, " + acc.length + " accepted exceptions in " + E.rel(accF) + ")" + (P.orig ? "" : " (no originality list at " + E.rel(S.origFile) + ")"));
 }
 
 /* ------------------------------------------------------------ the cast check */
@@ -2266,6 +2466,7 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
   S = S0; I = I0; E = E0;
   if (step === "cast") return castStep(sub);
   if (step === "unitread") { if (sub !== "prepare" || !S.T(unit)) stop("unitread prepare <unit>"); return unitReadPrepare(unit); }
+  if (step === "unitcheck") { if (sub !== "prepare" || !S.T(unit)) stop("unitcheck prepare <unit> [--round N]"); return unitCheckPrepare(unit); }
   const units = () => { const o = E.opt("--units"); const l = o ? String(o).split(",").map((x) => x.trim()) : S.ids; l.forEach((x) => { if (!S.T(x)) stop("unknown unit " + x); }); return l; };
   const one = () => { if (!S.T(unit)) stop("give a unit: fix " + sub + " <unit>"); return unit; };
   if (sub === "build") return buildStep(units());
@@ -2280,5 +2481,7 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
   stop("fix build | sweep | prepare | import | read-prepare | read-import | merge | rejudge <unit> [--round N] | revert <unit> <item>");
 };
 module.exports.sweepOf = sweepOf;
+// the tests' way to give the pure functions a context (a fake S, I, E) without running a step
+module.exports._state = (S0, I0, E0) => { S = S0; I = I0; E = E0; };
 module.exports.unanswered = unanswered;
-module.exports._internals = { unsureNamed, textsQuotedBy, partOf, wholeItem, settleItems, regroup, readPieces, groupKeys, origEntries, GRAMMAR_TALK, textBounds, addsOf, addRoom, gateExtra, WHOLE_KINDS, stringsOf, altLost, DECISIONS, origTerms, origHit, holdOrig, flat, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { MISSING, namedMissing, settledMissing, foundOf, foundProblems, stillToDo, acceptedCloses, SPEC_CHANGE, ownProse, origParts, ORIG_RUNS, unsureNamed, textsQuotedBy, partOf, wholeItem, settleItems, regroup, readPieces, groupKeys, origEntries, GRAMMAR_TALK, textBounds, addsOf, addRoom, gateExtra, WHOLE_KINDS, stringsOf, altLost, DECISIONS, origTerms, origHit, holdOrig, flat, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
