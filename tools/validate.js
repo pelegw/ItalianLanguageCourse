@@ -17,14 +17,14 @@ const GROWN = 22, FLOOR = 6;
 // A rebuilt unit (In pratica material) of a level after A1: its monologues' length and its phrases come from the level's
 // targets.json (totals.monologues.words [min, max]; perUnit.phrases, a minimum or [min, max]); without them these
 // defaults. A1's rebuilt units keep their bounds (monologues 20-120 words in checkPractice, phrases 20-32).
-const REBUILT_DEFAULT = { listen: [30, 90], phrases: [20, 32] };
+const REBUILT_DEFAULT = { listen: [30, 90], phrases: [20, 32], plines: [6, 10] };
 function rebuiltBounds(level, file) {
   if (level === "A1") return null;
   const f = file || path.join(__dirname, "content", "specs", level.toLowerCase(), "targets.json");
   let t = {}; if (fs.existsSync(f)) { try { t = JSON.parse(fs.readFileSync(f, "utf8")); } catch (e) { err(f + ": " + e.message); } } else if (file) err(f + ": no such file");
   const pair = (x) => Array.isArray(x) && x.length === 2 && x.every(Number.isInteger) && x[0] <= x[1];
-  const words = ((t.totals || {}).monologues || {}).words, ph = (t.perUnit || {}).phrases;
-  return { listen: pair(words) ? words : REBUILT_DEFAULT.listen,
+  const words = ((t.totals || {}).monologues || {}).words, ph = (t.perUnit || {}).phrases, pl = ((t.perUnit || {}).pratica || {}).lines;
+  return { listen: pair(words) ? words : REBUILT_DEFAULT.listen, plines: pair(pl) ? pl : REBUILT_DEFAULT.plines,
     phrases: pair(ph) ? ph : Number.isInteger(ph) ? [ph, Math.max(ph, REBUILT_DEFAULT.phrases[1])] : REBUILT_DEFAULT.phrases };
 }
 // Repeats written before these checks existed ("unit|Italian"; the rebuilt A1 kept one): a drill whose completed sentence is another drill's, a phrase
@@ -137,7 +137,9 @@ const LISTEN = ["announcement", "machine", "voicemail", "forecast", "message", "
 // every word a realia shows, one line each (a map: its streets, places and the Italian of its routes)
 const realiaText = (x) => [x.title].concat(x.head || [], (x.rows || []).map((r) => (Array.isArray(r) ? r.join(" ") : "")), x.lines || [], (x.fields || []).map((f) => (Array.isArray(f) ? f[0] + (f[1] != null ? ": " + f[1] : "") : "")), x.source ? [x.source] : [],
   (x.streets || []).map((y) => (Array.isArray(y) ? y[0] : "")), (x.places || []).map((y) => (Array.isArray(y) ? y[0] : "")), (x.routes || []).map((y) => (Array.isArray(y) ? y[0] : ""))).filter((y) => typeof y === "string" && y).join("\n");
-function checkPractice(u, p) {
+// B: a rebuilt level's bounds (rebuiltBounds); without them a transaction has A1's 6-10 lines
+function checkPractice(u, p, B) {
+  const PL = (B && B.plines) || [6, 10];
   const isS = (x) => typeof x === "string" && x.trim().length > 0, d = u.dialogue || {}, it = u.qlang === "it";
   const distinct = (list) => new Set(list.map(norm)).size === list.length;
   const only = (o, keys, where) => Object.keys(o).forEach((k) => { if (!keys.includes(k)) p(where + ": unknown key \"" + k + "\""); });
@@ -183,7 +185,7 @@ function checkPractice(u, p) {
     only(pr, ["title", "setting", "cast", "learner", "lines", "phrases", "tf", "order"], w);
     if (!isS(pr.title) || !isS(pr.setting)) p(w + ": title (Italian) and setting (English) are required");
     const L = Array.isArray(pr.lines) ? pr.lines : [];
-    if (!Array.isArray(pr.lines) || L.length < 6 || L.length > 10 || !L.every((l) => Array.isArray(l) && l.length === 3 && l.every(isS))) p(w + ": lines must be 6-10 of [speaker, Italian, English]");
+    if (!Array.isArray(pr.lines) || L.length < PL[0] || L.length > PL[1] || !L.every((l) => Array.isArray(l) && l.length === 3 && l.every(isS))) p(w + ": lines must be " + PL.join("-") + " of [speaker, Italian, English]");
     const names = [...new Set(L.map((l) => l[0]))];
     if (names.length !== 2) p(w + ": exactly two speakers, not " + names.join(", "));
     if (!names.includes(pr.learner)) p(w + ": learner must be one of the two speakers (the part the learner plays)");
@@ -425,7 +427,7 @@ for (const f of process.argv.slice(2).filter((a, i, all) => a !== "--full" && a 
     });
     if (u.drills && first > u.drills.length * 0.5) p("correct option is first too often");
     checkFormats(u, p);
-    checkPractice(u, p);
+    checkPractice(u, p, RB);
     const r = u.roleplay || {}; if (!isS(r.scenario) || !isS(r.role) || !isS(r.starter)) p("roleplay");
     if (!isS(u.culture)) p("culture");
     if (FULL) {

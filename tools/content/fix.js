@@ -1568,7 +1568,7 @@ function gateOne(id, u0, kind, p, v, old, lex, said, KC, it, c) {
     const ss = italianOf(kind, v), fw = (kind === "line" && /^pratica/.test(p)) || kind === "useful" || kind === "model" || kind === "starter" ? I.formulaOf(lex, u0.pratica) : []; words(ss, fw); repeat(ss, kind === "line" || kind === "model" ? 5 : 1); orig(ss.join(" "));
     if (kind === "phrase") { const k = wc(v[0]); if (k < 3 || k > 9) why.push("a phrase has 3-9 words"); if (!/[.!?]$/.test(v[0].trim())) why.push("a phrase ends with . ! or ?"); if (L.ODD.test(v[0])) why.push("digits, slashes, brackets, quotes or ... keep a phrase out of the rounds"); if (/\((?:in)?formal\)|\(plural\)/.test(v[1])) why.push("a phrase carries no hint"); }
     // a telephone number said aloud in a transaction line stays in words (owner, 2026-12-11, ruling e); a dialogue line gives it in digits
-    if (kind === "line" && !/^pratica/.test(p) && I.phoneLines({ lines: [v] }).length) why.push(I.PHONE_RULE);
+    if (kind === "line" && !/^pratica/.test(p) && I.phoneDigits(S) && I.phoneLines({ lines: [v] }).length) why.push(I.PHONE_RULE);
     if ((kind === "line" || kind === "useful") && DIGIT_SPOKEN.test(kind === "line" ? v[1] : v[1])) why.push("decision (f): a price or a time in a spoken line is written in words");
     if (kind === "line" && SPELL_CAPS.test(v[1])) why.push("decision (e): spelling aloud is written as letter names in words");
     // a kept entry is never patched, but for a progression fault its example and translation may be replaced (owner,
@@ -1580,7 +1580,7 @@ function gateOne(id, u0, kind, p, v, old, lex, said, KC, it, c) {
     const h = holderPath(p), tk = h.replace(/\[\d+\]$/, "");
     const ss = I.textSentences(tk === "realia" ? "realia" : tk === "listen" ? "listen" : tk, v);
     if (tk === "dialogue") { if (!Array.isArray(v.lines) || v.lines.length < KC.dlines[0] || v.lines.length > KC.dlines[1] || !v.lines.every((l) => Array.isArray(l) && l.length === 3 && l.every(isS))) why.push(KC.dlines.join("-") + " lines of [speaker, Italian, English]"); if (!same(uniq((v.lines || []).map((l) => l[0])).sort(), Object.keys(old.cast || {}).sort()) || !same(v.cast, old.cast)) why.push("the same two speakers and cast " + JSON.stringify(old.cast)); I.phoneLines(v).forEach((j) => why.push("line " + j + ": " + I.PHONE_RULE)); }
-    if (tk === "pratica") { V.checkPractice({ pratica: v, realia: [{ type: "notice", title: "x", lines: ["x"], tf: [] }] }, (m) => { if (!/realia|tf must/.test(m)) why.push(m); }); if (v.title !== old.title || !same(v.cast, old.cast) || v.learner !== old.learner) why.push("the same title, cast and learner"); }
+    if (tk === "pratica") { V.checkPractice({ pratica: v, realia: [{ type: "notice", title: "x", lines: ["x"], tf: [] }] }, (m) => { if (!/realia|tf must/.test(m)) why.push(m); }, KC); if (v.title !== old.title || !same(v.cast, old.cast) || v.learner !== old.learner) why.push("the same title, cast and learner"); }
     if (tk === "reading") { const rw = [Math.max(KC.readingWords[0], 50), Math.min(KC.readingWords[1], 100)], k = wc(v.text); if (k < rw[0] || k > rw[1]) why.push(k + " words, want " + rw.join("-") + " (the specification's range within validate.js's)"); const e = I.enShapeProblem("reading", v); if (e) why.push(e); }
     if (tk === "realia") { if (v.type !== old.type) why.push("type must stay " + old.type); V.checkPractice({ realia: [v] }, (m) => { if (!/needs tf or questions|fields must be 3-12/.test(m)) why.push(m); }); const e = I.enShapeProblem("realia", v); if (e) why.push(e); }
     if (tk === "listen") { if (v.kind !== old.kind || v.voice !== old.voice) why.push("kind and voice stay"); V.checkPractice({ listen: [v] }, (q) => { if (!/needs tf or questions/.test(q)) why.push(q); }); const k = wc(v.text); if (k < KC.listenWords[0] || k > KC.listenWords[1]) why.push(k + " words, want " + KC.listenWords.join("-")); const e = I.enShapeProblem("listen", v); if (e) why.push(e); }
@@ -1818,7 +1818,7 @@ function locate0(u, g) {
 }
 // what a unit would add in problems: the staged file's check, validate.js --full, and the quotes of the exercises
 function addedProblems(mod, id, u, trial) {
-  const sp = (x) => I.stageProblems(withUnit(mod, x)).filter((m) => m.startsWith(id + ": "));
+  const sp = (x) => I.stageProblems(withUnit(mod, x), I.stageBounds(S)).filter((m) => m.startsWith(id + ": "));
   const was = sp(u), now = sp(trial).filter((m) => was.indexOf(m) < 0);
   if (now.length) return now;
   const ev = evidenceOf(trial).filter((m) => evidenceOf(u).indexOf(m) < 0);

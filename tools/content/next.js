@@ -25,10 +25,11 @@ const { stop } = L;
 // Where each kind of ending is taught in a staged level (for A1 the same map as lib.js TAUGHT since the switch). Keys of
 // lib.js; a unit id the level does not have switches the ending off.
 // A2 is staged after the published A1 (lexFor), so A1's endings are known from its first unit, and so is the imperative
-// (a1-12); its own: the unit whose specification teaches each.
+// (a1-12), and lo / la / li / le joined to an infinitive (a1-15 s3, `beyond`: provarlo; the full set, gli and ne
+// joined too, from a2-02); its own: the unit whose specification teaches each.
 const TAUGHT_A1 = { nominal: "a1-02", numerals: "a1-02", presentAre: "a1-04", presentEreIre: "a1-07", isc: "a1-07", reflexive: "a1-09", ordinals: "a1-12", participle: "a1-18" };
 const TAUGHT_NEXT = { a1: TAUGHT_A1,
-  a2: Object.assign({}, TAUGHT_A1, { imperative: "a1-12", clitic: "a2-02", imperfetto: "a2-05", issimo: "a2-07", futuro: "a2-09", condizionale: "a2-10", gerundio: "a2-12", mente: "a2-12", clitic2: "a2-14" }) };
+  a2: Object.assign({}, TAUGHT_A1, { imperative: "a1-12", cliticDirect: "a1-15", clitic: "a2-02", imperfetto: "a2-05", issimo: "a2-07", futuro: "a2-09", condizionale: "a2-10", gerundio: "a2-12", mente: "a2-12", clitic2: "a2-14" }) };
 // Function words every unit may use (articles, prepositions with and without the article, pronouns, conjunctions), and
 // the stubs an apostrophe leaves (dov'è, com'è, cos'è).
 const FUNCTION = new Set(("il lo la i gli le l un uno una di d a ad da in con su per tra fra e ed o ma che non se io tu lui lei noi voi loro mi ti si ci vi me te " +
@@ -189,7 +190,9 @@ function placeWords(S, Lg) {
   const heads = new Set(Object.values(Lg.units).flatMap((u) => u.fields.flatMap((f) => f.words.flatMap((w) => L.tokens(norm(w.it))))));
   return uniq([...body.matchAll(/\*\*([^*]+)\*\*/g)].flatMap((m) => L.tokens(m[1].toLowerCase())).filter((w) => w.length > 2 && !heads.has(w) && !FUNCTION.has(w)));
 }
-const sectionsOf = (S, id) => S.T(id).sections || [];
+// a unit's grammar sections: targets.json's, a section without a table completed from the unit's specification (A2's
+// targets.json gives headings only; its tables, tcols and flags are in the .md); the gate and the packet both read this
+const sectionsOf = (S, id) => { const secs = S.T(id).sections || []; return secs.every((s) => s.table) ? secs : L.withSpecTables(secs, S.md(id)); };
 // the fixed parts of a grammar section, as the specification gives them
 function fixedSection(s) {
   const o = { h: s.h, table: s.table, tcols: s.tcols };
@@ -207,6 +210,8 @@ function countsOf(S, id) {
     perSection: (pu.drills || {}).perSection || 12, drillsMax: (pu.drills || {}).max || 84,
     tasks: Object.assign({ match: 2, sort: 2, passage: 1, transform: [6, 8], max: 14 }, pu.tasks || {}) };
 }
+// the dialogue and transaction lengths of the level (targets.json perUnit; A1's when it gives none)
+const stageBounds = (S) => { const pu = S.targets.perUnit || {}; return { dlines: (pu.dialogue || {}).lines || [8, 12], plines: (pu.pratica || {}).lines || [6, 10] }; };
 const more = (n) => Math.ceil(n * 1.2) + (n ? 1 : 0); // what a writer is asked for: a fifth more and one, for the drops
 const monologuesOf = (S, id) => (((S.targets.totals || {}).monologues || {}).list || []).filter((m) => m.unit === id);
 const qlangIt = (S, id) => (S.T(id).qlang === "it");
@@ -520,7 +525,9 @@ function specWords(md) {
   return uniq(out.filter((w) => /\p{Ll}/u.test(w) && !/^\w+: /.test(w) && !SPEC_KEYS.has(w)));
 }
 function synthetic(S, Lg, id, extraLines, noSpec) {
-  const md = S.md(id), parts = grammarParts(md), named = noSpec ? [] : specWords(md);
+  // named for use: the specification's words, and the unit's required phrases (required-phrases.json: a unit must teach
+  // them, so their words are its own: `Si figuri`, `Grazie di cuore` in a2-01)
+  const md = S.md(id), parts = grammarParts(md), named = noSpec ? [] : uniq(specWords(md).concat(((requiredPhrases(S).units || {})[id] || []).map((p) => p.it).filter(isS)));
   return { id, vocab: unitWords(Lg, id).map((w) => [w.it, w.en, "", ""]),
     grammar: sectionsOf(S, id).map((s, i) => ({ h: s.h, body: uniq([...(parts[i] || "").matchAll(/`([^`]+)`/g)].map((m) => m[1])).map((w) => "**" + w + "**").join(" "), table: s.table || [], tcols: s.tcols || "", thead: s.thead, examples: [] }))
       .concat(named.length ? [{ h: "(named in the specification)", body: named.map((w) => "**" + w + "**").join(" "), table: [], tcols: "", examples: [] }] : []),
@@ -608,6 +615,14 @@ function textSentences(kind, v) {
   if (kind === "writing" || kind === "writing2" || kind === "speaking") return v.model ? L.sentencesOf(v.model) : [];
   if (kind === "roleplay") return isS(v.starter) ? [v.starter] : [];
   return [];
+}
+// how numbers are written, as the packet says it and the gate holds it. A1 (decision of 2026-12-10 and ruling (e) of
+// 2026-12-11): a telephone number in a dialogue line in digits, in a transaction line in words (it is said aloud). After
+// A1 (A2 README section 2, spoken prices, times and numbers): every spoken line writes every number as it is said.
+const phoneDigits = (S) => S.lv === "a1";
+function digitsRule(S) {
+  if (!phoneDigits(S)) return "in every spoken line (the dialogue, the transaction, a monologue) a number is written as it is said, in words: house numbers and flats (`vico Lumarina sette, interno tre bi`), telephone numbers (`zero settanta, cinque cinque cinque ...`), prices and clock times (`ventitré euro`, `alle diciannove e trenta`); digits only on the everyday texts (forms, notices, receipts, timetables, e-mails: `vico Lumarina 7, interno 3B`, `070 555 0193`, `23,00 €`).";
+  return "in the everyday texts and in the lines of the dialogue, telephone numbers, house numbers, postcodes and dates of birth are written in digits (`333 555 0147`, `via Marconi 24`), never in words; in a transaction line a telephone number is said aloud and written in words. Prices and clock times are written in digits only on the everyday texts (menus, receipts, timetables); in a spoken line (the dialogue, the transaction, a monologue) they are written as said, in words (`due euro e settanta`, `alle otto e mezza`), and never as a 24-hour time before a1-13 (decision of 2026-12-10).";
 }
 // a telephone number said in words in a line of a dialogue or transaction (four or more digit words in a row)
 const PHONE_WORDS = /\b(?:zero|uno|due|tre|quattro|cinque|sei|sette|otto|nove)\b(?:[\s,]+(?:zero|uno|due|tre|quattro|cinque|sei|sette|otto|nove)\b){3,}/i;
@@ -698,7 +713,9 @@ function emptyModule(S) {
 }
 // Staged problems: the shapes validate.js checks (checkFormats, checkPractice, checkExam) and the unit's own fields.
 // stage "core": a unit that has had no practice step yet (no drills, true-or-false or questions yet).
-function stageProblems(mod) {
+// B: the level's dialogue and transaction lengths ({ dlines, plines }: stageBounds); A1's without it
+function stageProblems(mod, B) {
+  const DL = (B && B.dlines) || [8, 12];
   const out = [], seen = new Set();
   if (mod.level !== mod.level.toUpperCase()) out.push("level");
   let last = "";
@@ -713,7 +730,7 @@ function stageProblems(mod) {
     (u.grammar || []).forEach((g) => { if (!isS(g.h) || !isS(g.body) || !Array.isArray(g.examples) || g.examples.length < 2) p("grammar section " + g.h + ": h, body, 2+ examples"); });
     if (!Array.isArray(u.phrases) || u.phrases.some((x) => !Array.isArray(x) || x.length !== 2 || !x.every(isS))) p("phrases");
     const d = u.dialogue || {};
-    if (!Array.isArray(d.lines) || d.lines.length < 8 || d.lines.length > 12 || new Set(d.lines.map((l) => l[0])).size !== 2) p("dialogue: 8-12 lines, two speakers");
+    if (!Array.isArray(d.lines) || d.lines.length < DL[0] || d.lines.length > DL[1] || new Set(d.lines.map((l) => l[0])).size !== 2) p("dialogue: " + DL.join("-") + " lines, two speakers");
     if (!u.reading || !isS(u.reading.text) || !isS(u.reading.en)) p("reading text and en");
     if (!u.roleplay || !isS(u.roleplay.starter) || !isS(u.culture)) p("roleplay, culture");
     if (/[‘’“”]/.test(JSON.stringify(u))) p("curly quotes");
@@ -721,7 +738,7 @@ function stageProblems(mod) {
     const bare = fieldlessForms(u).map((i) => "realia " + i + " (form): fields must be 3-12");
     // and so is an everyday text or monologue without true or false or questions yet (all its statements may have been dropped)
     const ok = (m) => !(core && /fields must be 3-12|form with answers needs its source|is not in the source/.test(m)) && !/needs tf or questions/.test(m) && !bare.some((b) => m.startsWith(b));
-    V.checkFormats(u, (m) => { if (ok(m)) p(m); }); V.checkPractice(u, (m) => { if (ok(m)) p(m); });
+    V.checkFormats(u, (m) => { if (ok(m)) p(m); }); V.checkPractice(u, (m) => { if (ok(m)) p(m); }, B);
   });
   V.checkExam(mod.exam, (m) => out.push("exam: " + m));
   return out;
@@ -778,7 +795,7 @@ function newProblems(S, before, after) {
 function writeStaged(S, mod, what) {
   const src = HEAD + "ITALIANO.register(" + js(mod) + ");\n";
   L.sameAs(src, mod, E.rel(S.file)); // reload and compare
-  const bad = stageProblems(mod);
+  const bad = stageProblems(mod, stageBounds(S));
   if (bad.length) stop("the staged level would not be valid, nothing written:\n  " + bad.slice(0, 30).join("\n  "));
   const added = newProblems(S, S.staged, mod);
   if (added.length) stop("validate.js --full would report new problems, nothing written:\n  " + added.slice(0, 30).join("\n  "));
@@ -1038,10 +1055,10 @@ function withPending(A, P) {
 // A held text stays wanted beside an accepted one that uses words the unit does not know (or breaks a gate rule) when the
 // held one does not: it is the replacement, asked as English only, not as new candidates.
 // a telephone number said aloud in a transaction line stays in words (owner, 2026-12-11): only a dialogue line is held to digits
-const textFaults = (lex, kind, v) => openWords(lex, kind, v).length + (kind === "dialogue" ? phoneLines(v).length : 0);
+const textFaults = (lex, kind, v, S) => openWords(lex, kind, v).length + (kind === "dialogue" && (!S || phoneDigits(S)) ? phoneLines(v).length : 0);
 function heldOf(S, id, st, A, P) {
   const out = {}, K = countsOf(S, id);
-  let lex = null; const faults = (kind, v) => textFaults(lex = lex || textLex(S, ledgerOf(S), id), kind, v);
+  let lex = null; const faults = (kind, v) => textFaults(lex = lex || textLex(S, ledgerOf(S), id), kind, v, S);
   const replaces = (kind, cur, e) => !!faults(kind, cur) && !faults(kind, e.piece);
   for (const [k, e] of Object.entries(st.english || {})) {
     if (P && P.fixed && P.fixed.has(k)) continue;
@@ -1067,7 +1084,7 @@ function secondOf(S, Lg, id, st, pending) {
   // again with those words quoted, unless a new version is through the gate and not read yet
   const Acc = st.accepted, lex = textLex(S, Lg, id), open = (kind, v, pend) => (v && !pend ? openWords(lex, kind, v, Acc.pratica) : []);
   const or = (o, kind, v, pend) => {
-    const un = open(kind, v, pend), ph = v && !pend && kind === "dialogue" ? phoneLines(v) : [];
+    const un = open(kind, v, pend), ph = v && !pend && kind === "dialogue" && phoneDigits(S) ? phoneLines(v) : [];
     return un.length || ph.length ? Object.assign(o, un.length ? { unknown: un } : {}, ph.length ? { reason: ph.map((j) => "line " + j + ": " + PHONE_RULE).join("; ") } : {}) : null;
   };
   // a text held for its English (H keeps one beside an accepted text only when it replaces it: heldOf) is not asked again
@@ -1177,7 +1194,7 @@ function corePrepare(S, id) {
     "- Every sentence is new: never one already in the course (except the kept material quoted below, which you keep word for word where the specification says kept, with only the named edits), never the same sentence twice in your answer.\n" +
     "- Tables: copy `h`, `table`, `tcols` and `verb` / `pairs` / `beyond` exactly as given (the gate compares every cell). Write the `body` (2-5 short paragraphs in English, Italian forms in `**bold**`, no HTML) and 2-4 `examples` of your own.\n" +
     "- Straight apostrophes and quotes only. Phrases: 3-9 words, end with . ! or ?, no digits, slashes, brackets, quotation marks or `...`.\n" +
-    "- Digits: in the everyday texts and in the lines of the dialogue and the transaction, telephone numbers, house numbers, postcodes and dates of birth are written in digits (`333 555 0147`, `via Marconi 24`), never in words. Prices and clock times are written in digits only on the everyday texts (menus, receipts, timetables); in a spoken line (the dialogue, the transaction, a monologue) they are written as said, in words (`due euro e settanta`, `alle otto e mezza`), and never as a 24-hour time before a1-13 (decision of 2026-12-10). A phrase has no digits, so no phrase carries a full telephone number, an address with its number or a word spelled letter by letter: the phrase says what one does (`Le do il mio numero.`, `Come si scrive il Suo cognome?`) and the number or the spelling goes in a transaction line. " + CLOCK_RULE + "\n" +
+    "- Digits: " + digitsRule(S) + " A phrase has no digits, so no phrase carries a full telephone number, an address with its number or a word spelled letter by letter: the phrase says what one does (`Le do il mio numero.`, `Come si scrive il Suo cognome?`) and the number or the spelling goes in a transaction line. " + CLOCK_RULE + "\n" +
     "- Not yet: `tf`, `order`, `questions` and a form's `fields` are written in the practice step, from the texts kept now, even where the specification below mentions them (\"`order`\", \"`tf` asks about ...\"). Leave them out everywhere: if you send them they are taken off.\n" +
     "- Lengths: dialogue " + KC.dlines.join("-") + " lines; transaction " + KC.plines.join("-") + " lines and " + KC.useful.join("-") + " useful phrases; reading " + KC.readingWords.join("-") + " words; monologue " + KC.listenWords.join("-") + " words.\n" +
     "- Never copy from any textbook or published course.\n\n" +
@@ -1415,7 +1432,7 @@ function coreImport(S, id) {
     if (d.lines.length < KC.dlines[0] || d.lines.length > KC.dlines[1] || !d.lines.every((l) => Array.isArray(l) && l.length === 3 && l.every(isS))) bad.push(KC.dlines.join("-") + " lines of [speaker, Italian, English]");
     if (!same(Object.keys(d.cast || {}).sort(), Object.keys(dcast).sort()) || !Object.keys(dcast).every((k) => d.cast[k] === dcast[k])) bad.push("cast must be " + JSON.stringify(dcast));
     if (!same(uniq(d.lines.map((l) => l[0])).sort(), Object.keys(dcast).sort())) bad.push("exactly the two speakers of the cast");
-    phoneLines(d).forEach((j) => bad.push("line " + j + ": " + PHONE_RULE));
+    if (phoneDigits(S)) phoneLines(d).forEach((j) => bad.push("line " + j + ": " + PHONE_RULE));
     if (bad.length) return drop(key, bad.join("; "));
     const w = textCheck(key, d.lines.flatMap((l) => L.sentencesOf(l[1])), [d.title]); if (w) return drop(key, w);
     pieces[key] = { title: d.title, setting: d.setting, cast: d.cast, lines: d.lines };
@@ -1424,7 +1441,7 @@ function coreImport(S, id) {
     const key = "pratica:" + "AB"[n] + R, bad = [];
     if (!p0 || typeof p0 !== "object") return drop(key, "not an object");
     const p = strip(key, p0, ["tf", "order"]);
-    V.checkPractice({ pratica: p, realia: [{ type: "notice", title: "x", lines: ["x"], tf: [] }] }, (m) => { if (!/realia|tf must/.test(m)) bad.push(m); });
+    V.checkPractice({ pratica: p, realia: [{ type: "notice", title: "x", lines: ["x"], tf: [] }] }, (m) => { if (!/realia|tf must/.test(m)) bad.push(m); }, KC);
     if (p.title !== T.pratica.title) bad.push("title must be " + JSON.stringify(T.pratica.title));
     if (roles && (!same(p.cast, roles.cast) && !same(Object.entries(p.cast || {}).sort(), Object.entries(roles.cast).sort()))) bad.push("cast must be " + JSON.stringify(roles.cast));
     if (roles && p.learner !== roles.learner) bad.push("learner must be " + roles.learner);
@@ -2539,4 +2556,4 @@ module.exports = function next(env) {
 module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast", "unitread"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { dialogueCast, chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { digitsRule, phoneDigits, stageBounds, dialogueCast, chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

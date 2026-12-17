@@ -95,6 +95,9 @@ const copyCourse = (dir) => copyFrom(FIX, dir);
   ok(run('A1', words(25)).ok && /listen 0: 25 words, want 30-90 \(A2\)/.test(run('A2', words(25), none).out), 'a 25-word monologue passes at A1, not at A2 (default 30-90)');
   ok(/listen 0: 38 words, want 20-35 \(A2\)/.test(run('A2', null, { totals: { monologues: { words: [20, 35] } } }).out), 'the monologue range comes from the level\'s targets.json');
   ok(/phrases count \(want 30-40\) 24/.test(run('A2', null, { perUnit: { phrases: [30, 40] } }).out) && /phrases count \(want 26-32\) 24/.test(run('A2', null, { perUnit: { phrases: 26 } }).out), 'the phrase range comes from the level\'s targets.json');
+  const twelve = (u) => { const L0 = u.pratica.lines; while (L0.length < 12) L0.push([L0[L0.length - 2][0], 'Va bene, grazie mille ' + L0.length + '.', 'Fine, thanks ' + L0.length + '.']); };
+  ok(/pratica: lines must be 6-10/.test(run('A2', twelve, none).out) && !/pratica: lines must be/.test(run('A2', twelve, { perUnit: { pratica: { lines: [8, 12] } } }).out) && /pratica: lines must be 6-10/.test(run('A1', twelve).out),
+    'a transaction of 12 lines: the level\'s targets.json decides after A1 (A2: 8-12), A1 keeps 6-10');
   ok(/weekly check of 20: no sort task/.test(run('A2', (u) => { u.tasks = u.tasks.filter((x) => x.t !== 'sort'); }, none).out), 'a rebuilt A2 unit needs a sort task for its weekly check of 20');
   ok(/weekly check of 20: no everyday text/.test(run('A2', (u) => { u.realia.forEach((x) => { delete x.tf; if (!x.questions) x.questions = [{ q: 'Che cosa?', options: ['a', 'b', 'c'], a: 0 }]; }); u.pratica.tf = u.pratica.tf.slice(0, 1); }, none).out), 'a rebuilt A2 unit needs two true or false on one everyday text or the transaction');
   ok(/In pratica: a rebuilt unit needs pratica, realia and listen/.test(run('A2', (u) => { delete u.listen; }, none).out) && run('A1', (u) => { delete u.listen; }).ok, 'after A1 a rebuilt unit has a monologue (A1 need not)');

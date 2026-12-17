@@ -263,7 +263,8 @@ for (const t of T.unitList || []) {
   });
   vocab.forEach((w) => { const k = norm(w); if (heads.has(k)) miss(at, "headword " + w + " is also in " + heads.get(k)); else heads.set(k, at); });
   // grammar sections, exactly as specified
-  const secs = t.sections || [];
+  const md = path.join(path.dirname(tfile), u.id + ".md"); // a section without a table in targets.json: the specification's (A2)
+  const secs = require("./content/lib.js").withSpecTables(t.sections, fs.existsSync(md) ? fs.readFileSync(md, "utf8") : null);
   if ((u.grammar || []).length !== secs.length) miss(at, (u.grammar || []).length + " grammar sections, want " + secs.length);
   secs.forEach((s, i) => {
     const g = (u.grammar || [])[i]; if (!g) return;

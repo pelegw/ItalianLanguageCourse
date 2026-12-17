@@ -996,8 +996,55 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   ok(un("a2-01", "Ciao, il vicino ha parlato con la signora. Dammi il libro.") === "", "A2: the published A1 is known from a2-01 (words, participles, the imperative): " + un("a2-01", "Ciao, il vicino ha parlato con la signora. Dammi il libro."));
   ok(un("a2-01", "Il criceto.") === "criceto", "A2: today's A2, which the rebuild replaces, gives no known words");
   ok(un("a2-01", "Lunedì a mezzogiorno, a gennaio. Sono argentino. Elle, emme, chiocciola.") === "", "A2: Le basi (days, times, months, countries, letters) known from a2-01: " + un("a2-01", "Lunedì a mezzogiorno, a gennaio. Sono argentino. Elle, emme, chiocciola."));
-  ok(un("a2-01", "Voglio vederlo.") === "vederlo" && un("a2-02", "Voglio vederlo.") === "" && un("a2-04", "Parlavamo sempre.") === "parlavamo" && un("a2-05", "Parlavamo sempre.") === "" && un("a2-05", "Parlerò domani.") === "parlerò",
+  ok(un("a2-01", "Voglio parlargli.") === "parlargli" && un("a2-02", "Voglio parlargli.") === "" && un("a2-04", "Parlavamo sempre.") === "parlavamo" && un("a2-05", "Parlavamo sempre.") === "" && un("a2-05", "Parlerò domani.") === "parlerò",
     "A2: its own endings from the unit that teaches each (clitic a2-02, imperfetto a2-05, futuro later)");
+  // A2's targets.json gives grammar headings only; the table, tcols and flags are read from the unit's specification,
+  // for the core packet, the core gate and coverage.js alike (A1's targets.json carries them and wins)
+  { const md = "# a2-09 · T\n\n## Grammar\n\n### 1. The future: regular forms\n\n- Status: new.\n" +
+      "- Table, exactly these rows (`tcols: \"sii\"`, `verb: [\"parlare\", \"prendere\"]`; README section 7):\n\n" +
+      "      io | parlerò | prenderò\n      tu | parlerai | prenderai\n\n- Example ideas (4): plans.\n\n" +
+      "### 2. Combined pronouns\n\n- Table, exactly these rows, `thead: true` (row 0 is the heading; `tcols: \"ii\"` for the other rows):\n\n" +
+      "      indirect | + lo / la\n      mi | me lo / me la\n\n### 3. Plurals\n\n- Table, exactly these rows (`tcols: \"iie\"`; `pairs: \"plural\"`, `beyond: true`):\n\n" +
+      "      l'osso | le ossa | bone / bones\n\n### 4. No table\n\n- Status: new.\n\n## Lexical fields\n\n      not | a | row\n";
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), fake = (secs) => ({ T: () => ({ sections: secs }), md: () => md });
+    const got = I.sectionsOf(fake([{ h: "The future: regular forms", lines: [5] }, { h: "Combined pronouns" }, { h: "Plurals" }, { h: "No table" }]), "a2-09").map(I.fixedSection);
+    ok(same(got[0], { h: "The future: regular forms", table: [["io", "parlerò", "prenderò"], ["tu", "parlerai", "prenderai"]], tcols: "sii", verb: ["parlare", "prendere"] }), "A2 spec tables: rows, tcols and verb read from the .md: " + JSON.stringify(got[0]));
+    ok(same(got[1], { h: "Combined pronouns", table: [["indirect", "+ lo / la"], ["mi", "me lo / me la"]], tcols: "ii", thead: true }), "A2 spec tables: thead after the parenthesis: " + JSON.stringify(got[1]));
+    ok(same(got[2], { h: "Plurals", table: [["l'osso", "le ossa", "bone / bones"]], tcols: "iie", pairs: "plural", beyond: true }), "A2 spec tables: pairs and beyond: " + JSON.stringify(got[2]));
+    ok(!(got[3].table || []).length && got[3].tcols === undefined, "A2 spec tables: a section without a Table bullet has no rows (none taken from a later part)");
+    const a1sec = { h: "Kept", table: [["a", "b"]], tcols: "ie" };
+    ok(I.sectionsOf(fake([a1sec]), "a2-09")[0] === a1sec, "targets.json's own table wins over the .md (A1, and a table a fix round wrote back)");
+    ok(same(I.sectionsOf(fake([{ h: "Heading in targets" }]), "a2-09")[0].h, "Heading in targets"), "the heading stays targets.json's");
+    // coverage.js compares the same parts
+    const cov = path.join(t2, "cov"), u0 = a1u[0], g0 = u0.grammar[0];
+    put(path.join(cov, "targets.json"), { level: "A2", unitList: [{ id: "a2-01", title: u0.title, sections: u0.grammar.map((g) => ({ h: g.h })), fields: [] }] });
+    const tableMd = (g, cell) => "- Table, exactly these rows (`tcols: " + JSON.stringify(g.tcols) + "`" + (g.verb ? ", `verb: " + JSON.stringify(g.verb) + "`" : "") + (g.pairs ? ", `pairs: " + JSON.stringify(g.pairs) + "`" : "") + (g.beyond ? ", `beyond: true`" : "") + "):\n\n" + g.table.map((r, i) => "      " + (i === 0 && cell ? [cell].concat(r.slice(1)) : r).join(" | ")).join("\n") + "\n";
+    const covRun = (cell) => { put(path.join(cov, "a2-01.md"), "# a2-01\n\n## Grammar\n\n" + u0.grammar.map((g, i) => "### " + (i + 1) + ". " + g.h + "\n\n" + tableMd(g, i === 0 ? cell : null)).join("\n") + "\n## Progression\n");
+      return spawnSync(process.execPath, [path.join(REPO, "tools/coverage.js"), "a2", "--file", path.join(root2, "content/next/a2.js"), "--targets", path.join(cov, "targets.json"), "--flow", path.join(cov, "flow")], { encoding: "utf8" }).stdout; };
+    const okRun = covRun(null), badRun = covRun("zzz");
+    ok(typeof g0.tcols === "string" && !/table is not as specified|tcols is not as specified/.test(okRun) && /section 1 table is not as specified/.test(badRun) && !/section 2 table/.test(badRun),
+      "coverage.js: a table copied from the .md passes, a changed cell does not: " + (okRun.match(/.*is not as specified.*/g) || []).join("; "));
+  }
+  { // lengths and numbers after A1: the level's dialogue and transaction lengths, and every spoken number in words
+    const V = require(path.join(REPO, "tools/validate.js")), base = a1u.find((u) => u.pratica).pratica, p12 = L.clone(base);
+    while (p12.lines.length < 12) p12.lines.push([p12.lines[p12.lines.length - 2][0], "Va bene, grazie.", "Fine, thanks."]);
+    const msgs = (B) => { const out = []; V.checkPractice({ pratica: p12 }, (m) => out.push(m), B); return out.filter((m) => /lines must be/.test(m)); };
+    ok(msgs().length === 1 && !msgs({ plines: [8, 12] }).length, "checkPractice: a 12-line transaction fails A1's 6-10, passes with the level's 8-12: " + msgs().join("; "));
+    const SB = I.stageBounds({ targets: { perUnit: { dialogue: { lines: [10, 14] }, pratica: { lines: [8, 12] } } } });
+    ok(JSON.stringify(SB) === JSON.stringify({ dlines: [10, 14], plines: [8, 12] }) && JSON.stringify(I.stageBounds({ targets: {} })) === JSON.stringify({ dlines: [8, 12], plines: [6, 10] }), "stageBounds: the level's lengths, A1's without them");
+    const st = { level: "A2", units: [Object.assign(L.clone(a1u.find((u) => u.pratica)), { id: "a2-01", drills: [] })] }, d = st.units[0].dialogue;
+    while (d.lines.length < 13) d.lines.push([d.lines[d.lines.length - 2][0], "Va bene, grazie.", "Fine, thanks."]);
+    ok(I.stageProblems(st).some((m) => /dialogue: 8-12 lines/.test(m)) && !I.stageProblems(st, SB).some((m) => /dialogue: .* lines/.test(m)), "stageProblems: a 13-line dialogue is refused with A1's lengths, taken with A2's");
+    ok(I.phoneDigits({ lv: "a1" }) && !I.phoneDigits({ lv: "a2" }) && /written in words/.test(I.digitsRule({ lv: "a1" })) && /in every spoken line .* in words/.test(I.digitsRule({ lv: "a2" })) && !/in digits \(`333/.test(I.digitsRule({ lv: "a2" })),
+      "digits: A1 keeps a telephone number in a dialogue line in digits; after A1 every spoken number is in words (README section 2)");
+    // the unit's required phrases are its own words (a2-01: Si figuri, Grazie di cuore)
+    put(path.join(S2, "required-phrases.json"), { units: { "a2-01": [{ it: "Si figuri." }, { it: "Grazie di cuore." }] } });
+    const S3 = I.setup(env), un3 = (id, t) => I.unknownIn(I.lexFor(S3, I.ledgerOf(S3), id, {}), t).join(",");
+    const with3 = un3("a2-01", "Si figuri, grazie di cuore.");
+    fs.rmSync(path.join(S2, "required-phrases.json"));
+    ok(with3 === "" && un3("a2-01", "Grazie di cuore.") === "cuore", "a unit's required phrases are known in that unit (not without them): " + with3);
+  }
+  ok(un("a2-01", "Voglio comprarli e vederlo.") === "", "A2: lo / la / li / le joined to an infinitive are A1's (a1-15), known from a2-01: " + un("a2-01", "Voglio comprarli e vederlo."));
   ok(S.orig && S.orig.titles.length === 1 && S.orig.situations === undefined, "the gates' originality list has no situations");
   const onlyA1 = "Più comunale nubile risposta cartina viale basta veloce massimo guarigione internazionale profilo bigliettaio.";
   ok(un("a2-01", onlyA1) === "", "A2: words A1 has only in its transactions, everyday texts, monologues, statements or tasks are known: " + un("a2-01", onlyA1));
@@ -1076,7 +1123,7 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
     const work = fs.existsSync(path.join(flow2, "fix/a2-01.work.json")) ? fs.readFileSync(path.join(flow2, "fix/a2-01.work.json"), "utf8") : "";
     ok(rb.status === 0 && /5 originality finding\(s\) held for the orchestrator: .*held-orig-a2-01\.json/.test(rb.stdout), "fix build reports the held originality findings: " + (rb.stdout + rb.stderr).slice(-600));
     ok(held.map((x) => x.finding.problem.split(" ")[0]).join() === "MARK-ORIG,MARK-ACCENT,MARK-SCENE,MARK-KIND,MARK-NAME" && held[0].orig === "S1" && held[1].orig === null, "held: the orig finding, an unaccented title, three words of a scene, the kind, a capitalised name: " + JSON.stringify(held.map((x) => [x.finding.problem, x.why])));
-    ok(rp.status === 0 && pk.length && pk.every((t) => !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)|S1|umbrella|Fantasia/.test(t)) && !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)/.test(work) && pk.some((t) => /MARK-ROSA/.test(t)),
+    ok(rp.status === 0 && pk.length && pk.every((t) => !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)|"S1"|\bS1\b(?!\w)|umbrella|Fantasia/.test(t.split(path.dirname(flow2)).join("<tmp>"))) && !/MARK-(ORIG|ACCENT|SCENE|KIND|NAME)/.test(work) && pk.some((t) => /MARK-ROSA/.test(t)),
       "no held finding reaches the worklist or a packet; rosa (an ordinary word) goes on: " + (rp.stdout + rp.stderr).slice(-400)); }
 }
 

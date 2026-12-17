@@ -5,7 +5,7 @@
  "totals": {
   "headwords": {
    "min": 600,
-   "plan": 684,
+   "plan": 691,
    "newMin": 480,
    "note": "new headwords (not A1 headwords) plus today's A2 entries kept; every A1 headword and Le basi word is known from a2-01 and is no A2 headword"
   },
@@ -1797,15 +1797,16 @@
    "title": "Scatoloni e chiavi",
    "part": 1,
    "qlang": "it",
-   "headwords": 39,
+   "headwords": 48,
    "fields": [
     {
-     "name": "moving and the new flat",
-     "headwords": 14,
+     "name": "moving in and the building",
+     "headwords": 20,
      "kept": [
       "trasferirsi",
       "lo spazzolino",
-      "il dentifricio"
+      "il dentifricio",
+      "il cortile"
      ],
      "fromA2": [],
      "required": [
@@ -1818,21 +1819,25 @@
       "sistemare",
       "il mobile",
       "montare",
-      "smontare",
-      "l'inquilino"
+      "l'inquilino",
+      "l'amministratore",
+      "le scale",
+      "il piano terra",
+      "la cassetta della posta",
+      "l'amministrazione",
+      "lasciare"
      ],
-     "toChoose": 11
+     "toChoose": 16
     },
     {
      "name": "housework",
-     "headwords": 12,
+     "headwords": 11,
      "kept": [],
      "fromA2": [],
      "required": [
       "pulire",
       "fare le pulizie",
       "stirare",
-      "il ferro da stiro",
       "passare l'aspirapolvere",
       "spolverare",
       "fare il bucato",
@@ -1842,11 +1847,11 @@
       "la scopa",
       "il detersivo"
      ],
-     "toChoose": 12
+     "toChoose": 11
     },
     {
      "name": "residence and home services",
-     "headwords": 13,
+     "headwords": 17,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -1862,9 +1867,13 @@
       "il cambio di residenza",
       "la richiesta",
       "l'operatore",
-      "l'oggetto"
+      "l'oggetto",
+      "elettrico",
+      "la lettura",
+      "il servizio clienti",
+      "l'attivazione"
      ],
-     "toChoose": 13
+     "toChoose": 17
     }
    ],
    "sections": [
@@ -1942,35 +1951,31 @@
    "title": "Il vicino del piano terra",
    "part": 1,
    "qlang": "it",
-   "headwords": 45,
+   "headwords": 41,
    "fields": [
     {
      "name": "the building and its people",
-     "headwords": 18,
+     "headwords": 14,
      "kept": [
       "il vicino di casa",
-      "il cortile",
       "mandare",
       "la sorpresa"
      ],
      "fromA2": [],
      "required": [
       "il condominio",
-      "l'amministratore",
       "il portone",
       "il citofono",
       "il campanello",
       "il pianerottolo",
-      "le scale",
-      "il piano terra",
-      "la cassetta della posta",
       "la bacheca",
       "la chat",
       "il vicinato",
       "rispondere",
-      "l'uomo"
+      "l'uomo",
+      "aiutare"
      ],
-     "toChoose": 14
+     "toChoose": 11
     },
     {
      "name": "character",
@@ -2530,7 +2535,7 @@
    "title": "La notte del maestrale",
    "part": 2,
    "qlang": "it",
-   "headwords": 46,
+   "headwords": 47,
    "fields": [
     {
      "name": "storms and weather alerts",
@@ -2584,7 +2589,7 @@
     },
     {
      "name": "appliances and the home's systems",
-     "headwords": 16,
+     "headwords": 17,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -2603,9 +2608,10 @@
       "l'elettricista",
       "la fattura",
       "accendere",
-      "spegnere"
+      "spegnere",
+      "il ferro da stiro"
      ],
-     "toChoose": 16
+     "toChoose": 17
     }
    ],
    "sections": [
@@ -3870,7 +3876,7 @@
    "title": "Coinquilini",
    "part": 4,
    "qlang": "it",
-   "headwords": 46,
+   "headwords": 47,
    "fields": [
     {
      "name": "room and flat adverts",
@@ -3900,7 +3906,7 @@
     },
     {
      "name": "the flat and furniture beyond A1",
-     "headwords": 16,
+     "headwords": 17,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -3919,9 +3925,10 @@
       "la forma",
       "rettangolare",
       "morbido",
-      "duro"
+      "duro",
+      "smontare"
      ],
-     "toChoose": 16
+     "toChoose": 17
     },
     {
      "name": "living together and house rules",
