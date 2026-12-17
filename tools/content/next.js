@@ -1793,6 +1793,20 @@ function drillGate(S, id, drills, R, others, u0) {
 }
 // the drills of other rounds of this unit: completed sentence -> id
 function otherDrills(S, id, R) { const m = new Map(); E.listFiles(S.P("practice"), new RegExp("^" + id + "\\.r\\d+\\.json$")).filter((y) => y !== id + ".r" + R + ".json").forEach((y) => readJ(S.P("practice", y)).forEach((i) => { if (i.kind === "drill") m.set(norm(L.fill(i.item.q, i.item.a)), i.id); })); return m; }
+// what the unit's specification asks of the practice material, for the practice writer's packet: per grammar section the
+// points to drill, the errors to offer as wrong options and what the section must not go into; the lines of the text parts
+// that speak of questions, statements, fields, orders and tasks; the unit's counts line (the named matches, sorts, gap
+// text and transformations). Without it the writer meets the counts and misses what each count was for.
+function practiceAsks(md) {
+  const ASK = /^- (?:Contrast points|Common errors|It must not go into|Points to drill|Typical errors)/i;
+  const WORDS = /\b(?:drills?|match(?:es)?|sorts?|transformations?|fields?|true[- ]or[- ]false|statements?|questions?|order runs?|gaps?|task sets?)\b/i;
+  const out = [];
+  grammarParts(md).forEach((t) => { const ls = t.split("\n").filter((l) => ASK.test(l)); if (ls.length) out.push(t.split("\n")[0].replace(/^###\s*/, "**Section ") + "**\n\n" + ls.join("\n")); });
+  ["Lexical fields", "Dialogue", "Transaction", "Reading", "Writing"].forEach((n) => { const t = part(md, n); if (!t) return; const ls = t.split("\n").filter((l) => /^(?:- |\d+\. )/.test(l) && WORDS.test(l)); if (ls.length) out.push("**" + t.split("\n")[0].replace(/^##\s*/, "") + "**\n\n" + ls.join("\n")); });
+  const c = part(md, "Counts for this unit"); if (c) out.push("**Counts and the named tasks**\n\n" + c.split("\n").slice(1).join("\n").trim());
+  if (!out.length) return "";
+  return "## What the specification asks of the practice material\n\nThe counts above say how many; this says what for. Each point a section names is the answer of the number of drills it gives (where it gives none, of at least two); each error it names is a wrong option of at least one drill; the matches, sorts, gap text and transformations are the ones named here, each of the kind named; a form has the fields named, with every accepted answer listed. Where a line here and a count above disagree, the count above wins and you say so in your reply. Lines about parts you are not asked to write (the texts themselves, the vocabulary) are here only for what they say about questions, statements and tasks.\n\n" + out.join("\n\n") + "\n\n";
+}
 // today's drills for the unit's kept sections that this pipeline's gate would take (each with a placeholder reason)
 function keptDrillsOk(S, id, R) {
   const kd = keptDrills(S, id); if (!kd.length) return { kept: [], left: 0 };
@@ -1864,6 +1878,7 @@ function practicePrepare(S, id) {
     "- tf: " + (tfAsk.map(([k, n, why]) => n + " on " + named(k) + why).join(", ") || "none") + " (a text keeps 4-" + KC.tfText + ", 30-70% true; a text with fewer than 4 kept gets none)\n- questions: " + (qAsk.map(([k, n]) => n + " on " + named(k)).join(", ") || "none") + "\n" +
     "- order: " + (oAsk.length ? "one run on each of " + oAsk.map(named).join(", ") : "none") + "\n- tasks: " + tAsk("match") + " match, " + tAsk("sort") + " sort, " + tAsk("passage") + " passage, " + tAsk("transform") + " transform (fewer transforms where the unit has no such contrast)\n" +
     (formAsk.length ? formAsk.join("\n") : "- forms: none (every form has its fields)") + "\n\n";
+  md += practiceAsks(S.md(id));
   md += "## The unit\n\n" + E.fence(js(Object.assign({}, u, { drills: undefined })), "js") + "\n\n## Texts with their line numbers\n\n" + Object.entries(X).map(([k, t]) => "### " + k + ": " + t.title + "\n\n" + E.fence(textShow(t), "text")).join("\n\n") + "\n\n";
   const KD = keptDrillsOk(S, id, R), kd = KD.kept;
   if (kd.length) md += "## Kept drills (today's course, for these sections; you may carry any of them over word for word, counted in the section; add a `why` for each wrong option)\n\n" + kd.map((d) => "- " + JSON.stringify(d)).join("\n") + "\n\n" + (KD.left ? "(" + KD.left + " more of today's drills for these sections are not shown: the gate would drop them.)\n\n" : "");

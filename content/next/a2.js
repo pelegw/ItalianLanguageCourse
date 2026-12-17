@@ -3697,6 +3697,1111 @@ ITALIANO.register({
           en: "How about coming to the market with me? (informal)"
         }
       ]
+    },
+    {
+      id: "a2-05",
+      title: "Com'era il quartiere",
+      subtitle: "How the neighbourhood used to be",
+      goals: [
+        "Describe a place and people as they were",
+        "Say what people used to do, and what they do now",
+        "Say how old you were and what you did as a child",
+        "Use time phrases for the past: da bambino, a quei tempi, all'epoca, negli anni Sessanta",
+        "Have old photos and slides put in digital form at a shop, and read its price list"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "growing up and growing old", from: 0, to: 7 },
+        { en: "the area then", from: 8, to: 20 },
+        { en: "old times and old photos", from: 21, to: 36 },
+        { en: "the street's food shops, then and now", from: 37, to: 45 }
+      ],
+      vocab: [
+        ["l'infanzia", "childhood", "Ho passato l'infanzia in Sicilia.", "I spent my childhood in Sicily."],
+        ["crescere", "to grow up", "In questo vicolo i bambini crescevano insieme.", "In this alley the children grew up together."],
+        ["da piccolo", "as a child", "Da piccolo non mangiavo mai la verdura.", "As a child I never ate vegetables."],
+        ["l'adolescenza", "adolescence", "L'adolescenza è un periodo difficile.", "Adolescence is a difficult time."],
+        ["l'adolescente", "teenager", "Mia figlia è un'adolescente e dorme fino a tardi.", "My daughter is a teenager and sleeps until late."],
+        ["l'età adulta", "adulthood", "Mio fratello ha imparato a nuotare in età adulta.", "My brother learned to swim as an adult."],
+        ["la vecchiaia", "old age", "Mio nonno ha passato la vecchiaia in campagna.", "My grandfather spent his old age in the country."],
+        ["invecchiare", "to grow old", "I miei genitori invecchiano, ma stanno bene.", "My parents are getting old, but they are well."],
+        ["l'abitante", "inhabitant", "A quei tempi il vicolo aveva tanti abitanti.", "In those days the alley had a lot of inhabitants."],
+        ["affollato", "crowded", "La domenica la spiaggia era sempre affollata.", "On Sundays the beach was always crowded."],
+        ["inquinato", "polluted", "Il mare vicino al porto era inquinato.", "The sea near the port was polluted."],
+        ["i mezzi pubblici", "public transport", "Da ragazzo prendevo sempre i mezzi pubblici.", "As a young man I always used to take public transport."],
+        ["il vicolo", "alley", "Abitavamo in un vicolo vicino al porto.", "We lived in an alley near the port."],
+        ["la bottega", "small shop, workshop", "Mio nonno aveva una piccola bottega in centro.", "My grandfather had a small workshop in the centre."],
+        ["il marinaio", "sailor, seaman", "I marinai stranieri parlavano molte lingue.", "The foreign sailors spoke many languages."],
+        ["il pescatore", "fisherman", "Ogni mattina i pescatori tornavano al porto con il pesce.", "Every morning the fishermen came back to the port with the fish."],
+        ["la fontana", "fountain", "D'estate bevevamo l'acqua della fontana.", "In summer we used to drink the water from the fountain."],
+        ["il mestiere", "trade, craft", "Che mestiere faceva tuo nonno?", "What was your grandfather's trade?"],
+        ["costruire", "to build", "Vicino al porto hanno costruito un grande parcheggio.", "They have built a big car park near the port."],
+        ["sparire", "to disappear", "Le mie chiavi sono sparite!", "My keys have disappeared!"],
+        ["la gente", "people", "Al mercato c'era tanta gente.", "There were lots of people at the market."],
+        ["il giocattolo", "toy", "Il mio giocattolo preferito era un treno rosso.", "My favourite toy was a red train."],
+        ["il cartone animato", "cartoon", "Dopo la scuola guardavo i cartoni animati.", "After school I used to watch cartoons."],
+        ["il fumetto", "comic book", "Leggevo fumetti ogni sera.", "I used to read comics every evening."],
+        ["le elementari", "primary school", "Alle elementari avevo una maestra severa.", "At primary school I had a strict teacher."],
+        ["la maestra", "primary school teacher", "La maestra ci dava sempre tanti compiti.", "The teacher always gave us lots of homework."],
+        ["il compagno di classe", "classmate", "Un mio compagno di classe abitava nel mio palazzo.", "A classmate of mine lived in my building."],
+        ["severo", "strict", "Mio nonno era severo ma gentile.", "My grandfather was strict but kind."],
+        ["litigare", "to argue / to quarrel", "Litigavo spesso con mia sorella.", "I often used to argue with my sister."],
+        ["giocare a nascondino", "to play hide-and-seek", "D'estate giocavamo a nascondino fino a tardi.", "In summer we used to play hide-and-seek until late."],
+        ["scattare una foto", "to take a photo", "Ho scattato molte foto dal ponte.", "I took a lot of photos from the bridge."],
+        ["la diapositiva", "slide (photo)", "Guardavamo le diapositive delle vacanze in soggiorno.", "We used to look at the holiday slides in the living room."],
+        ["il ricordo", "memory", "Ho tanti ricordi felici di questo vicolo.", "I have lots of happy memories of this alley."],
+        ["l'album", "album", "Le foto di famiglia sono in un vecchio album.", "The family photos are in an old album."],
+        ["a quei tempi", "in those days", "A quei tempi non avevamo la macchina.", "In those days we didn't have a car."],
+        ["all'epoca", "at the time", "All'epoca mio padre lavorava in fabbrica.", "At the time my father worked in a factory."],
+        ["il formato", "format, size", "Che formato preferisce per le foto?", "Which format would you like for the photos?"],
+        ["il gusto", "taste, flavour", "Quale gusto prendevi da bambino?", "Which flavour did you use to have as a child?"],
+        ["il cono", "cone", "Mio padre mi comprava sempre un cono.", "My father always used to buy me a cone."],
+        ["la coppetta", "tub (for ice cream)", "Prima prendevo sempre la coppetta, adesso non mangio più il gelato.", "I always used to get a tub; now I don't eat ice cream any more."],
+        ["la panna", "cream", "Sulla torta della nonna c'era sempre tanta panna.", "There was always lots of cream on Grandma's cake."],
+        ["la pasticceria", "cake shop", "In fondo alla strada c'era una vecchia pasticceria.", "At the end of the street there was an old cake shop."],
+        ["la pizzeria", "pizzeria", "Adesso nel vicolo c'è una pizzeria.", "Now there's a pizzeria in the alley."],
+        ["la rosticceria", "takeaway (hot food)", "La rosticceria vicino al porto apre alle undici.", "The takeaway near the port opens at eleven."],
+        ["l'osteria", "tavern", "L'osteria era piena di marinai e di pescatori.", "The tavern was full of sailors and fishermen."],
+        ["il cibo di strada", "street food", "Una volta al porto c'erano poche bancarelle, adesso c'è tanto cibo di strada.", "In the old days there were few stalls at the port; now there's lots of street food."]
+      ],
+      grammar: [
+        {
+          h: "The imperfetto: regular forms",
+          table: [
+            ["io", "parlavo", "prendevo", "dormivo"],
+            ["tu", "parlavi", "prendevi", "dormivi"],
+            ["lui / lei / Lei", "parlava", "prendeva", "dormiva"],
+            ["noi", "parlavamo", "prendevamo", "dormivamo"],
+            ["voi", "parlavate", "prendevate", "dormivate"],
+            ["loro", "parlavano", "prendevano", "dormivano"]
+          ],
+          tcols: "siii",
+          verb: ["parlare", "prendere", "dormire"],
+          body: "The **imperfetto** is the past tense that says how things were and what used to happen (section 3 shows its uses); this section is about its forms.\n\nTake the infinitive, drop **-re** and add **-vo**, **-vi**, **-va**, **-vamo**, **-vate**, **-vano**. The vowel before the ending is the infinitive's own: parl**a**vo, prend**e**vo, dorm**i**vo. The **io** form ends in **-o** and the **lui / lei / Lei** form in **-a**: **io parlavo**, but **lei parlava**.\n\nVerbs with **-isc-** in the present lose it in the imperfetto: **capisco** but **capivo**, and also **finivo**, **preferivo**.\n\n**capire**: capivo, capivi, capiva, capivamo, capivate, capivano\n\nStress: the **noi** and **voi** forms stress the **-va-** (parlavàmo, parlavàte); the **loro** form stresses the vowel before **-va-**, as the singular forms do (parlàvano, like parlàvo), never the **-va-**. No accent is written.\n\nMany verbs that are irregular in the present are regular here: **avere** (**avevo**), **andare** (**andavo**), **venire** (**venivo**), **uscire** (**uscivo**), **stare** (**stavo**), **dare** (**davo**), **dovere**, **potere**, **volere** and **sapere** (**dovevo**, **potevo**, **volevo**, **sapevo**). Reflexive verbs keep their pronoun before the verb: **mi alzavo**, **ci divertivamo**.",
+          examples: [
+            ["Da bambino Efisio abitava in vico Lumarina e giocava nel cortile.", "As a boy Efisio lived in vico Lumarina and played in the courtyard."],
+            ["Ogni mattina i pescatori prendevano tanto pesce.", "Every morning the fishermen caught a lot of fish."],
+            ["Al porto un bambino ascoltava i marinai stranieri, ma non capiva niente.", "At the port a boy listened to the foreign sailors, but he didn't understand a thing."],
+            ["Avevamo un appartamento piccolo, con due stanze.", "We had a small flat with two rooms."]
+          ]
+        },
+        {
+          h: "The imperfetto: essere, fare, dire, bere; c'era, c'erano",
+          table: [
+            ["io", "ero", "facevo", "dicevo"],
+            ["tu", "eri", "facevi", "dicevi"],
+            ["lui / lei / Lei", "era", "faceva", "diceva"],
+            ["noi", "eravamo", "facevamo", "dicevamo"],
+            ["voi", "eravate", "facevate", "dicevate"],
+            ["loro", "erano", "facevano", "dicevano"]
+          ],
+          tcols: "siii",
+          verb: ["essere", "fare", "dire"],
+          body: "Only **essere** is truly irregular in the imperfetto: **ero**, **eri**, **era**, **eravamo**, **eravate**, **erano** (you met these forms in A1). Stress: **èro**, **èri**, **èra** and **èrano** stress the first syllable; **eravàmo** and **eravàte** stress the **-va-**. No accent is written.\n\n**Fare**, **dire** and **bere** take a longer stem, **fac-**, **dic-**, **bev-**, and then the regular endings: **facevo**, **dicevo**, **bevevo**. **Dic-** and **bev-** are also the stems of **diciamo** and **beviamo**. Their stress follows section 1: **facévo**, **facevàmo**, **facévano**.\n\n**bere**: bevevo, bevevi, beveva, bevevamo, bevevate, bevevano\n\n**Fare** gives the weather of the past: **Faceva caldo**, **Faceva freddo**. **Era freddo** describes a thing, not the weather: **Il caffè era freddo**; for the weather say **Faceva freddo**. Age goes with **avere**, which is regular: **Avevo sette anni**, not *Ero sette anni*. With the time and the day, use **essere**: **Erano le otto**, **Era domenica**.\n\n**C'era** (there was) and **c'erano** (there were) are the past of **c'è** and **ci sono**. The verb agrees with what follows: **C'era una fontana**, **C'erano molte botteghe**. In the negative: **Non c'era la televisione**, and with **nessun** / **nessuna**: **Non c'era nessuna pizzeria**.",
+          examples: [
+            ["D'estate, la sera, faceva caldo anche in cortile.", "On summer evenings it was hot even in the courtyard."],
+            ["Il maestro diceva sempre che eravamo troppo vivaci.", "The teacher always said we were too lively."],
+            ["All'osteria i marinai bevevano vino rosso.", "At the tavern the sailors drank red wine."],
+            ["Nel vicolo c'erano tante botteghe, ma non c'era nessun bar.", "In the alley there were lots of little shops, but there was no café."]
+          ]
+        },
+        {
+          h: "Using the imperfetto: habits and descriptions; da bambino, a quei tempi",
+          table: [
+            ["a habit", "Da bambino andavo a scuola a piedi.", "As a boy I used to walk to school."],
+            ["a habit, every week", "La domenica prendevamo i dolci in pasticceria.", "On Sundays we used to buy cakes at the cake shop."],
+            ["a place", "Il vicolo era stretto e pieno di botteghe.", "The alley was narrow and full of little shops."],
+            ["a person", "La maestra era severa ma gentile.", "The teacher was strict but kind."],
+            ["age and weather", "Avevo sette anni e faceva caldo.", "I was seven and it was hot."],
+            ["two things at once", "I pescatori lavoravano e i bambini giocavano.", "The fishermen were working and the children were playing."],
+            ["a quei tempi", "A quei tempi al porto c'era sempre gente.", "In those days there were always people about at the port."],
+            ["all'epoca", "All'epoca lavoravo sulle navi.", "At the time I worked on the ships."],
+            ["negli anni + decade", "Negli anni Sessanta non c'era una pizzeria qui.", "In the sixties there was no pizzeria here."],
+            ["then and now", "Prima c'era un'osteria, adesso c'è una rosticceria.", "There used to be an osteria; now there's a rosticceria."]
+          ],
+          tcols: "eie",
+          body: "Use the imperfetto for **what used to happen**: habits, often with **sempre**, **spesso**, **di solito**, **ogni estate**, or **la domenica** meaning every Sunday. Use it for **descriptions** of people, places and things in the past (**Il vicolo era stretto**, **La maestra era severa**); for **age, time and weather** (**Avevo sette anni**, **Era tardi**, **Faceva caldo**); for **states and feelings** (**Ero felice**); and for **two things going on at the same time**, joined with **e** (**I pescatori lavoravano e i bambini giocavano**). Where English says *used to*, *would* (for a habit) or *was / were* + *-ing*, Italian says the imperfetto.\n\nThese time phrases set a story in the past: **da bambino / da bambina**, **da piccolo / da piccola**, **da ragazzo / da ragazza**. The ending agrees with the person: a woman says **da piccola**, a group **da piccoli**. Then **a quei tempi** (in those days), **all'epoca** (at the time) and **negli anni** + decade: **negli anni Sessanta**, with a capital letter and **negli**, never *nei*. **Una volta** means in the old days: **Una volta qui c'era una bottega**.\n\nTo say what changed, set **prima** against **adesso** or **oggi**: **Prima c'era un'osteria, adesso c'è una pizzeria**. A single change told on its own stays in the passato prossimo: **La fontana è sparita**, **Il quartiere è cambiato**.",
+          examples: [
+            ["Ogni estate la famiglia di Efisio andava al mare con i nonni.", "Every summer Efisio's family went to the seaside with his grandparents."],
+            ["Negli anni Settanta il porto era pieno di navi e di marinai.", "In the seventies the port was full of ships and sailors."],
+            ["Da bambina il gusto preferito di mia sorella era la fragola.", "When she was a little girl, my sister's favourite flavour was strawberry."],
+            ["Prima il vicolo era tranquillo, adesso c'è tanto traffico.", "The alley used to be quiet; now there's a lot of traffic."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Ti ricordi della vecchia pasticceria?", "Do you remember the old cake shop?"],
+        ["Mi ricordo che qui c'era una fontana.", "I remember there was a fountain here."],
+        ["Ai miei tempi il gelato costava poco.", "In my day ice cream cost very little."],
+        ["Che nostalgia, queste vecchie foto!", "These old photos make me so nostalgic!"],
+        ["Quanto tempo è passato!", "How much time has gone by!"],
+        ["Com'è cambiato il quartiere!", "How the neighbourhood has changed!"],
+        ["Dove andavi in vacanza da bambina?", "Where did you go on holiday as a little girl?"],
+        ["Ero un bambino timido e tranquillo.", "I was a shy, quiet child."],
+        ["Ogni estate andavamo al mare.", "Every summer we used to go to the seaside."],
+        ["Una volta non c'erano i cellulari.", "In the old days there were no mobile phones."],
+        ["Che cosa facevate dopo la scuola?", "What did you use to do after school?"],
+        ["La mia maestra portava sempre gli occhiali.", "My primary school teacher always wore glasses."],
+        ["Il pomeriggio guardavamo i cartoni animati.", "In the afternoon we watched cartoons."],
+        ["A otto anni avevo i capelli corti.", "At eight I had short hair."],
+        ["Com'era il quartiere a quei tempi?", "What was the neighbourhood like in those days?"],
+        ["La vecchia bottega del vicolo non c'è più.", "The old shop in the alley isn't there any more."],
+        ["Una volta in questa strada c'era un'osteria.", "In the old days there was a tavern in this street."],
+        ["All'epoca lavoravo in un negozio del centro.", "At the time I worked in a shop in the centre."],
+        ["Negli anni Sessanta il porto era pieno di pescatori.", "In the sixties the port was full of fishermen."],
+        ["Da piccola il mio gusto preferito era la fragola.", "As a little girl my favourite flavour was strawberry."],
+        ["Ti ricordi di quella vecchia bottega?", "Do you remember that little old shop?"]
+      ],
+      dialogue: {
+        title: "Una vecchia foto",
+        setting: "Monday 14 October, about six in the evening, in Efisio's kitchen on the ground floor of vico Lumarina 7. Nour has come down to ask whether he has old photos of the building; he takes a photo out of a box and shows it to her.",
+        cast: { Nour: "f", Efisio: "m" },
+        lines: [
+          ["Nour", "Chi è questo bambino con gli occhiali?", "Who is this little boy with glasses?"],
+          ["Efisio", "Sono io! Avevo sette anni e facevo la seconda elementare.", "That's me! I was seven and in the second year of primary school."],
+          ["Nour", "Davvero? Avevi tanti capelli! Dove abitavi?", "Really? You had so much hair! Where did you live?"],
+          ["Efisio", "Abitavo qui, al piano terra, con i miei genitori. Il cortile aveva una fontana.", "I lived here, on the ground floor, with my parents. The courtyard had a fountain."],
+          ["Nour", "E com'eri da piccolo? Tranquillo?", "And what were you like as a child? Quiet?"],
+          ["Efisio", "Per niente! Ero molto vivace e litigavo sempre con i bambini del vicolo.", "Not at all! I was very lively and I was always arguing with the children of the alley."],
+          ["Nour", "Io invece ero timida. Stavo a casa e leggevo fumetti.", "I was shy, on the other hand. I used to stay at home and read comics."],
+          ["Efisio", "Noi giocavamo fuori tutto il giorno. D'estate andavamo al mare con i nonni.", "We used to play outside all day. In summer we went to the seaside with our grandparents."],
+          ["Nour", "Che bello. Io passavo le vacanze in città perché i miei genitori lavoravano.", "How lovely. I used to spend the holidays in the city because my parents were working."],
+          ["Efisio", "Ed eri triste?", "And were you sad?"],
+          ["Nour", "Un po'. Ma la sera andavo con mio padre a prendere il gelato.", "A bit. But in the evening I used to go for an ice cream with my father."],
+          ["Efisio", "Vedi? Anche in città l'infanzia era bella!", "You see? Childhood was good in the city too!"],
+          ["Nour", "Com'è cambiato il cortile! La fontana non c'è più.", "How the courtyard has changed! The fountain isn't there any more."],
+          ["Efisio", "Quanto tempo è passato! Domani porto questa foto e le mie diapositive da Foto Scirocco.", "How much time has gone by! Tomorrow I'm taking this photo and my slides to Foto Scirocco."]
+        ],
+        questions: [
+          { q: "Quanti anni aveva Efisio nella foto?", options: ["Dodici", "Nove", "Sette"], a: 2, en: "How old was Efisio in the photo?" },
+          { q: "Che cosa portava Efisio nella foto?", options: ["Gli occhiali", "Un cappello", "Una sciarpa"], a: 0, en: "What was Efisio wearing in the photo?" },
+          { q: "Che cosa aveva il cortile?", options: ["Una pizzeria", "Una fontana", "Un parcheggio"], a: 1, en: "What did the courtyard have?" },
+          { q: "Com'era Efisio da piccolo?", options: ["Tranquillo", "Timido", "Molto vivace"], a: 2, en: "What was Efisio like as a child?" },
+          {
+            q: "Che cosa faceva Nour da piccola?",
+            options: ["Stava a casa e leggeva fumetti", "Giocava fuori tutto il giorno", "Andava al mare con i nonni"],
+            a: 0,
+            en: "What did Nour use to do as a little girl?"
+          },
+          { q: "Dove andava d'estate Efisio?", options: ["In montagna", "Al mare con i nonni", "In campagna"], a: 1, en: "Where did Efisio go in summer?" }
+        ],
+        order: [[0, 3]]
+      },
+      drills: [
+        {
+          q: "Da piccolo io ___ poco con i miei compagni di classe.",
+          a: "parlavo",
+          options: ["parlava", "parlavo", "parlavi"],
+          en: "As a child I talked little with my classmates.",
+          g: 0,
+          base: "parlare",
+          typed: true
+        },
+        {
+          q: "Alle elementari tu ___ sempre in classe?",
+          a: "parlavi",
+          options: ["parlavo", "parlavate", "parlavi"],
+          en: "At primary school did you always talk in class? (informal)",
+          g: 0,
+          base: "parlare",
+          typed: true
+        },
+        {
+          q: "Con i marinai stranieri mio nonno di solito ___ inglese.",
+          a: "parlava",
+          options: ["parlavo", "parlavano", "parlava"],
+          en: "With the foreign sailors my grandfather usually spoke English.",
+          g: 0,
+          base: "parlare",
+          typed: true
+        },
+        {
+          q: "A cena io e mio fratello non ___ mai.",
+          a: "parlavamo",
+          options: ["parlavamo", "parlavano", "parlavate"],
+          en: "At dinner my brother and I never talked.",
+          g: 0,
+          base: "parlare",
+          typed: true
+        },
+        {
+          q: "Ragazzi, da piccoli voi ___ italiano o inglese con i nonni?",
+          a: "parlavate",
+          options: ["parlavamo", "parlavi", "parlavate"],
+          en: "Guys, as children did you (plural) speak Italian or English with your grandparents?",
+          g: 0,
+          base: "parlare",
+          typed: true
+        },
+        {
+          q: "All'osteria i pescatori ___ sempre del mare e del pesce.",
+          a: "parlavano",
+          options: ["parlava", "parlavono", "parlavano"],
+          en: "At the tavern the fishermen always talked about the sea and the fish.",
+          g: 0
+        },
+        {
+          q: "Da ragazzo io ___ l'autobus per andare a scuola.",
+          a: "prendevo",
+          options: ["prendeva", "prendevo", "prendavo"],
+          en: "As a boy I used to take the bus to go to school.",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "A colazione, da piccolo, tu di solito ___ il latte o il tè?",
+          a: "prendevi",
+          options: ["prendevo", "prendevi", "prendavi"],
+          en: "At breakfast, as a child, did you usually have milk or tea? (informal)",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Ogni mattina mio padre ___ il caffè al bar del porto.",
+          a: "prendeva",
+          options: ["prendevo", "prendeva", "prendiva"],
+          en: "Every morning my father had coffee at the café at the port.",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "La domenica noi ___ il treno per andare al mare.",
+          a: "prendevamo",
+          options: ["prendevate", "prendevamo", "prendavamo"],
+          en: "On Sundays we used to take the train to go to the seaside.",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "A quei tempi voi ___ i mezzi pubblici o la macchina?",
+          a: "prendevate",
+          options: ["prendevamo", "prendevate", "prendevano"],
+          en: "In those days did you (plural) take public transport or the car?",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Dopo la scuola i miei compagni di classe di solito ___ un gelato al bar.",
+          a: "prendevano",
+          options: ["prendevate", "prendevano", "prendeva"],
+          en: "After school my classmates usually had an ice cream at the café.",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Da piccola io ___ nella camera di mia sorella.",
+          a: "dormivo",
+          options: ["dormivo", "dormiva", "dormevo"],
+          en: "As a little girl I slept in my sister's room.",
+          g: 0,
+          base: "dormire",
+          typed: true
+        },
+        {
+          q: "Da bambino tu ___ il pomeriggio?",
+          a: "dormivi",
+          options: ["dormivi", "dormivate", "dormivo"],
+          en: "As a boy did you sleep in the afternoon? (informal)",
+          g: 0,
+          base: "dormire",
+          typed: true
+        },
+        {
+          q: "Ogni estate mio zio ___ in giardino.",
+          a: "dormiva",
+          options: ["dormivano", "dormiva", "dormivo"],
+          en: "Every summer my uncle used to sleep in the garden.",
+          g: 0,
+          base: "dormire",
+          typed: true
+        },
+        {
+          q: "Al mare noi ___ in una camera con i nonni.",
+          a: "dormivamo",
+          options: ["dormivate", "dormivamo", "dormevamo"],
+          en: "At the seaside we slept in a room with our grandparents.",
+          g: 0
+        },
+        {
+          q: "Da piccoli voi ___ in camera con i vostri genitori?",
+          a: "dormivate",
+          options: ["dormivamo", "dormivate", "dormivano"],
+          en: "As children, did you (plural) sleep in the bedroom with your parents?",
+          g: 0,
+          base: "dormire",
+          typed: true
+        },
+        {
+          q: "Dopo il lavoro i pescatori ___ fino al pomeriggio.",
+          a: "dormivano",
+          options: ["dormivate", "dormiva", "dormivano"],
+          en: "After work the fishermen slept until the afternoon.",
+          g: 0
+        },
+        {
+          q: "Quando ero piccolo, io non ___ il francese di mia zia.",
+          a: "capivo",
+          options: ["capivo", "capiscevo", "capiva"],
+          en: "When I was little, I didn't understand my aunt's French.",
+          g: 0,
+          base: "capire",
+          typed: true
+        },
+        {
+          q: "Alle elementari le lezioni ___ sempre all'una.",
+          a: "finivano",
+          options: ["finiva", "finivano", "finiscevano"],
+          en: "At primary school lessons always finished at one o'clock.",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        {
+          q: "Da piccola io ___ molto curiosa.",
+          a: "ero",
+          options: ["era", "eri", "ero"],
+          en: "As a little girl I was very curious.",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Alle elementari tu ___ un bambino tranquillo?",
+          a: "eri",
+          options: ["ero", "eri", "era"],
+          en: "At primary school were you a quiet child? (informal)",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Quel giorno ___ domenica e le botteghe erano chiuse.",
+          a: "era",
+          options: ["erano", "faceva", "era"],
+          en: "That day it was Sunday and the little shops were closed.",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Da ragazzi io e i miei amici ___ sempre insieme.",
+          a: "eravamo",
+          options: ["eravate", "eravamo", "erano"],
+          en: "As teenagers my friends and I were always together.",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Ragazzi, voi da bambini ___ tranquilli o vivaci?",
+          a: "eravate",
+          options: ["erano", "eravamo", "eravate"],
+          en: "Guys, as children were you (plural) quiet or lively?",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "In cortile c'era ancora gente, ma ___ già le undici di sera.",
+          a: "erano",
+          options: ["era", "faceva", "erano"],
+          en: "There were still people in the courtyard, but it was already eleven at night.",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Da ragazza io ___ ginnastica tre volte alla settimana.",
+          a: "facevo",
+          options: ["facevo", "faceva", "favo"],
+          en: "As a girl I did gymnastics three times a week.",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Che cosa ___ tu il sabato sera da ragazzo?",
+          a: "facevi",
+          options: ["facevo", "facevi", "favi"],
+          en: "What did you use to do on Saturday evenings as a boy? (informal)",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "D'inverno nella vecchia casa dei miei nonni ___ molto freddo.",
+          a: "faceva",
+          options: ["era", "faceva", "stava"],
+          en: "In winter it was very cold in my grandparents' old house.",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Il sabato noi ___ una passeggiata in centro.",
+          a: "facevamo",
+          options: ["favamo", "facevamo", "facevano"],
+          en: "On Saturdays we used to go for a walk in the centre.",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "All'epoca, quando abitavate qui, voi che mestiere ___?",
+          a: "facevate",
+          options: ["facevamo", "facevano", "facevate"],
+          en: "At the time, when you (plural) lived here, what did you do for a living?",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Quando ero piccolo, i fratelli di mio padre ___ i pescatori.",
+          a: "facevano",
+          options: ["facevamo", "faceva", "facevano"],
+          en: "When I was little, my father's brothers were fishermen.",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Da piccolo io ___ sempre di no alla verdura.",
+          a: "dicevo",
+          options: ["diceva", "direvo", "dicevo"],
+          en: "As a child I always said no to vegetables.",
+          g: 1,
+          base: "dire",
+          typed: true
+        },
+        {
+          q: "Che cosa ___ tu alla maestra quando arrivavi tardi?",
+          a: "dicevi",
+          options: ["dicevi", "dicevo", "direvi"],
+          en: "What did you use to say to the teacher when you arrived late? (informal)",
+          g: 1,
+          base: "dire",
+          typed: true
+        },
+        {
+          q: "Mia madre mi ___ sempre di tornare presto.",
+          a: "diceva",
+          options: ["diceva", "dicevo", "direva"],
+          en: "My mother always told me to come back early.",
+          g: 1,
+          base: "dire",
+          typed: true
+        },
+        {
+          q: "Io e mio fratello ___ sempre di sì alla nonna.",
+          a: "dicevamo",
+          options: ["dicevano", "direvamo", "dicevamo"],
+          en: "My brother and I always said yes to our grandmother.",
+          g: 1,
+          base: "dire",
+          typed: true
+        },
+        {
+          q: "Voi che cosa ___ ai vostri genitori quando tornavate tardi?",
+          a: "dicevate",
+          options: ["dicevate", "dicevano", "dicevamo"],
+          en: "What did you (plural) use to tell your parents when you came back late?",
+          g: 1,
+          base: "dire",
+          typed: true
+        },
+        {
+          q: "I vicini ___ che il nostro cane era troppo rumoroso.",
+          a: "dicevano",
+          options: ["diceva", "dicevate", "dicevano"],
+          en: "The neighbours said that our dog was too noisy.",
+          g: 1
+        },
+        {
+          q: "Mio zio ___ un bicchiere di vino all'osteria ogni sera.",
+          a: "beveva",
+          options: ["bereva", "beviva", "beveva"],
+          en: "My uncle drank a glass of wine at the tavern every evening.",
+          g: 1,
+          base: "bere",
+          typed: true
+        },
+        {
+          q: "Una volta in fondo al vicolo ___ una piccola bottega.",
+          a: "c'era",
+          options: ["c'era", "c'erano", "era"],
+          en: "In the old days there was a small shop at the end of the alley.",
+          g: 1
+        },
+        {
+          q: "Da bambina io ___ a scuola in bicicletta ogni giorno.",
+          a: "andavo",
+          options: ["andavo", "sono andata", "vado"],
+          en: "As a little girl I used to go to school by bike every day.",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Quando ero piccolo, la domenica mia madre ___ una torta per tutta la famiglia.",
+          a: "preparava",
+          options: ["prepara", "ha preparato", "preparava"],
+          en: "When I was little, on Sundays my mother used to make a cake for the whole family.",
+          g: 2,
+          base: "preparare",
+          typed: true
+        },
+        {
+          q: "A quei tempi la piazza del paese ___ sempre affollata.",
+          a: "era",
+          options: ["è stata", "è", "era"],
+          en: "In those days the village square was always crowded.",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Alle elementari la mia maestra ___ alta e bionda.",
+          a: "era",
+          options: ["era", "è", "è stata"],
+          en: "At primary school my teacher was tall and blonde.",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Quando ___ sette anni, abitavo in campagna con i miei nonni.",
+          a: "avevo",
+          options: ["ero", "ho avuto", "avevo"],
+          en: "When I was seven, I lived in the country with my grandparents.",
+          g: 2,
+          base: "avere",
+          typed: true
+        },
+        {
+          q: "A quei tempi d'inverno a scuola ___ sempre freddo.",
+          a: "faceva",
+          options: ["facevano", "fa", "faceva"],
+          en: "In those days it was always cold at school in winter.",
+          g: 2,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "A quei tempi in fondo alla nostra strada ___ una piccola pasticceria.",
+          a: "c'era",
+          options: ["c'è", "ci sono", "c'era"],
+          en: "In those days there was a small cake shop at the end of our street.",
+          g: 2
+        },
+        {
+          q: "___ mio zio faceva il pescatore, adesso fa il cuoco.",
+          a: "All'epoca",
+          options: ["Stasera", "All'epoca", "Domani"],
+          en: "At the time my uncle was a fisherman; now he is a cook.",
+          g: 2
+        },
+        {
+          q: "___ anni Settanta mio padre lavorava in una fabbrica di Cagliari.",
+          a: "Negli",
+          options: ["Agli", "Negli", "Nei"],
+          en: "In the seventies my father worked in a factory in Cagliari.",
+          g: 2
+        },
+        {
+          q: "Prima c'era una bottega, adesso ___ una pizzeria.",
+          a: "c'è",
+          options: ["c'era", "c'erano", "c'è"],
+          en: "There used to be a shop; now there is a pizzeria.",
+          g: 2
+        },
+        {
+          q: "___ Efisio lavorava come ingegnere sulle navi.",
+          a: "All'epoca",
+          options: ["Adesso", "All'epoca", "Domani"],
+          en: "At the time Efisio worked as an engineer on the ships.",
+          g: 2
+        },
+        { q: "Da ___ Nour leggeva molti fumetti.", a: "piccola", options: ["piccole", "piccola", "piccolo"], en: "As a little girl Nour read a lot of comics.", g: 2 },
+        {
+          q: "Da ___ io e mio fratello litigavamo sempre.",
+          a: "piccoli",
+          options: ["piccola", "piccoli", "piccolo"],
+          en: "As children my brother and I always argued.",
+          g: 2
+        },
+        {
+          q: "Negli anni Cinquanta nel paese non ___ nessuna pizzeria.",
+          a: "c'era",
+          options: ["c'è", "c'erano", "c'era"],
+          en: "In the fifties there was no pizzeria in the village.",
+          g: 2
+        },
+        {
+          q: "Da bambini noi ___ il latte ogni mattina a colazione.",
+          a: "bevevamo",
+          options: ["abbiamo bevuto", "bevevamo", "beviamo"],
+          en: "As children we drank milk every morning at breakfast.",
+          g: 2,
+          base: "bere",
+          typed: true
+        },
+        {
+          q: "Ti ricordi? Una volta in questa strada ___ molti negozi.",
+          a: "c'erano",
+          options: ["ci sono", "c'erano", "ci sono stati"],
+          en: "Do you (informal) remember? There used to be lots of shops in this street.",
+          g: 2
+        },
+        {
+          q: "Ogni sabato io ___ al porto con mio padre.",
+          a: "andavo",
+          options: ["andevo", "andavo", "andava"],
+          en: "Every Saturday I used to go to the port with my father.",
+          g: 0
+        },
+        {
+          q: "Da ragazza io ___ sempre alle sei e mezza.",
+          a: "mi svegliavo",
+          options: ["mi svegliava", "mi svegliavi", "mi svegliavo"],
+          en: "As a girl I always woke up at half past six.",
+          g: 0
+        },
+        {
+          q: "La sera i ragazzi del vicolo ___ sempre insieme.",
+          a: "uscivano",
+          options: ["uscivono", "usciva", "uscivano"],
+          en: "In the evening the boys of the alley always went out together.",
+          g: 0
+        },
+        {
+          q: "Da ragazzo io ___ un po' pigro e la domenica dormivo fino a tardi.",
+          a: "ero",
+          options: ["avevo", "era", "ero"],
+          en: "As a young man I was a bit lazy and on Sundays I slept until late.",
+          g: 1
+        },
+        {
+          q: "D'estate io e mia sorella ___ sempre al mare dai nonni.",
+          a: "eravamo",
+          options: ["eravano", "erano", "eravamo"],
+          en: "In summer my sister and I were always at the seaside at our grandparents'.",
+          g: 1
+        },
+        {
+          q: "Da giovani i miei genitori ___ tutti e due biondi.",
+          a: "erano",
+          options: ["avevano", "era", "erano"],
+          en: "When they were young, my parents were both blond.",
+          g: 1
+        },
+        {
+          q: "Davanti alla scuola ___ sempre tante biciclette.",
+          a: "c'erano",
+          options: ["erano", "c'era", "c'erano"],
+          en: "In front of the school there were always lots of bicycles.",
+          g: 1
+        },
+        {
+          q: "Quando ero piccolo, nel palazzo dei miei nonni ___ solo sei appartamenti.",
+          a: "c'erano",
+          options: ["ci sono", "c'era", "c'erano"],
+          en: "When I was little, there were only six flats in my grandparents' building.",
+          g: 1
+        },
+        {
+          q: "Da piccola, la sera io ___ sempre una tazza di latte caldo.",
+          a: "bevevo",
+          options: ["bevevi", "bevavo", "bevevo"],
+          en: "As a little girl, in the evening I always drank a cup of hot milk.",
+          g: 1
+        },
+        {
+          q: "___ avevo paura del mare e non nuotavo mai.",
+          a: "Da bambino",
+          options: ["Oggi", "Domani", "Da bambino"],
+          en: "As a boy I was afraid of the sea and never swam.",
+          g: 2
+        },
+        {
+          q: "___ Ingrid nuotava già molto bene.",
+          a: "Da bambina",
+          options: ["Da bambino", "Domani", "Da bambina"],
+          en: "As a little girl Ingrid already swam very well.",
+          g: 2
+        },
+        {
+          q: "___ nel vicolo non c'erano macchine e i bambini giocavano in strada.",
+          a: "A quei tempi",
+          options: ["Adesso", "A quei tempi", "Domani"],
+          en: "In those days there were no cars in the alley and the children played in the street.",
+          g: 2
+        },
+        {
+          q: "Mio nonno faceva il pescatore: ___ usciva in mare ogni notte.",
+          a: "a quei tempi",
+          options: ["domani", "a quei tempi", "oggi"],
+          en: "My grandfather was a fisherman: in those days he went out to sea every night.",
+          g: 2
+        },
+        {
+          q: "___ in questa piazza c'era un mercato, adesso c'è un parcheggio.",
+          a: "Una volta",
+          options: ["Adesso", "Una volta", "Domani"],
+          en: "In the old days there was a market in this square; now there's a car park.",
+          g: 2
+        },
+        {
+          q: "___ la gente scriveva le lettere a mano.",
+          a: "Una volta",
+          options: ["Oggi", "Domani", "Una volta"],
+          en: "In the old days people wrote letters by hand.",
+          g: 2
+        },
+        {
+          q: "___ i turisti erano pochi e al porto c'erano tanti pescatori.",
+          a: "Negli anni Ottanta",
+          options: ["Adesso", "Domani", "Negli anni Ottanta"],
+          en: "In the eighties there were few tourists and there were a lot of fishermen at the port.",
+          g: 2
+        }
+      ],
+      pratica: {
+        title: "Le vecchie diapositive dal fotografo",
+        setting: "Tuesday 15 October, about ten in the morning, at the counter of Foto Scirocco. Efisio has brought a box of old slides and a photo.",
+        cast: { Fotografa: "f", Efisio: "m" },
+        learner: "Efisio",
+        lines: [
+          ["Fotografa", "Buongiorno! Mi dica, come posso aiutarLa?", "Good morning! How can I help you?"],
+          ["Efisio", "Buongiorno. Vorrei queste diapositive in formato digitale: sono molto vecchie.", "Good morning. I'd like these slides in digital format: they're very old."],
+          ["Fotografa", "Certo. Quante sono?", "Of course. How many are there?"],
+          [
+            "Efisio",
+            "Ne ho centoventi in questa scatola. Quanto costa una diapositiva? Può mettere tutto su una chiavetta USB, per favore?",
+            "I've got a hundred and twenty in this box. How much is one slide? Can you put everything on a USB stick, please?"
+          ],
+          [
+            "Fotografa",
+            "Sì, certo. Fino a novantanove costano novanta centesimi l'una, da cento in su settanta centesimi l'una, e la chiavetta costa otto euro. I colori sono ancora belli! Le ha scattate Lei?",
+            "Yes, of course. Up to ninety-nine they cost ninety cents each, from a hundred up seventy cents each, and the stick costs eight euros. The colours are still lovely! Did you take them?"
+          ],
+          [
+            "Efisio",
+            "Sì, con la mia vecchia macchina fotografica, in mare e al porto. All'epoca lavoravo sulle navi. Ho anche questa vecchia foto: la vorrei in formato digitale e su carta.",
+            "Yes, with my old camera, at sea and at the port. At the time I worked on the ships. I've also got this old photo: I'd like it in digital format and on paper."
+          ],
+          ["Fotografa", "Va bene. In che formato?", "All right. In what size?"],
+          [
+            "Efisio",
+            "In formato venti per trenta, per favore. L'ha scattata mio padre quando avevo sette anni: ero in seconda elementare. Per quando è pronto?",
+            "In the twenty by thirty size, please. My father took it when I was seven: I was in the second year of primary school. When will it be ready?"
+          ],
+          ["Fotografa", "È tutto pronto lunedì dopo le quattro. Il totale è di cento euro, con la chiavetta.", "Everything will be ready on Monday after four. The total is a hundred euros, with the stick."],
+          ["Efisio", "Va bene. Pago adesso o lunedì?", "All right. Do I pay now or on Monday?"],
+          [
+            "Fotografa",
+            "Lunedì, quando ritira tutto, in contanti o con la carta. Mi lascia il Suo cognome e un numero di telefono?",
+            "On Monday, when you collect everything, in cash or by card. Can you leave me your surname and a phone number?"
+          ],
+          [
+            "Efisio",
+            "Il mio cognome è Pala: pi, a, elle, a. Non ho l'e-mail, ma il numero di casa è zero settanta, cinque cinque cinque, zero uno due quattro. Grazie, arrivederci!",
+            "My surname is Pala: P, A, L, A. I haven't got e-mail, but my home number is zero seven zero, five five five, zero one two four. Thank you, goodbye!"
+          ]
+        ],
+        phrases: [
+          ["Saying what you want done", "Vorrei queste diapositive in formato digitale.", "I'd like these slides in digital format."],
+          ["Saying how many you have", "Ne ho centoventi in questa scatola.", "I've got a hundred and twenty in this box."],
+          ["Asking the price of one", "Quanto costa una diapositiva?", "How much is one slide?"],
+          ["Asking for a USB stick", "Può mettere tutto su una chiavetta USB?", "Can you put everything on a USB stick?"],
+          ["Saying the size of a print", "In formato venti per trenta.", "In the twenty by thirty size."],
+          ["Asking when it is ready", "Per quando è pronto?", "When will it be ready?"],
+          ["Asking when to pay", "Pago adesso o lunedì?", "Do I pay now or on Monday?"],
+          ["Spelling your surname", "Pala: pi, a, elle, a.", "Pala: P, A, L, A."],
+          ["Giving a landline number", "Le lascio il numero di casa.", "I'll leave you my home number."]
+        ],
+        tf: [
+          ["Efisio vuole le diapositive su una chiavetta USB.", true, "Efisio wants the slides on a USB stick.", 3],
+          ["Efisio ha duecento diapositive.", false, "Efisio has two hundred slides.", 3],
+          ["Da cento diapositive in su, una costa settanta centesimi.", true, "From a hundred slides up, one costs seventy cents.", 4],
+          ["Efisio ha scattato le diapositive con il cellulare.", false, "Efisio took the slides with his mobile phone.", 5],
+          ["All'epoca Efisio lavorava in una fabbrica.", false, "At the time Efisio worked in a factory.", 5],
+          ["Efisio vuole la vecchia foto in formato venti per trenta.", true, "Efisio wants the old photo in the twenty by thirty size.", 7],
+          ["Il totale è di centoventi euro.", false, "The total is a hundred and twenty euros.", 8],
+          ["Efisio paga subito, prima di uscire dal negozio.", false, "Efisio pays straight away, before leaving the shop.", 10]
+        ],
+        order: [[6, 10]]
+      },
+      realia: [
+        {
+          type: "table",
+          title: "Foto Scirocco - Listino prezzi",
+          head: ["Servizio", "Prezzo", "Pronto in"],
+          rows: [
+            ["Diapositive in formato digitale (da 1 a 99)", "0,90 € l'una", "5 giorni"],
+            ["Diapositive in formato digitale (da 100)", "0,70 € l'una", "5 giorni"],
+            ["Foto su carta in formato digitale", "2,00 € l'una", "3 giorni"],
+            ["Stampa formato 10 x 15", "0,50 €", "1 giorno"],
+            ["Stampa formato 20 x 30", "6,00 €", "3 giorni"],
+            ["Chiavetta USB 16 GB", "8,00 €", "subito"],
+            ["Album di foto (30 pagine)", "15,00 €", "7 giorni"],
+            ["Servizio in 48 ore", "+ 30%", "2 giorni"],
+            ["Pagamento", "quando il lavoro è pronto", "contanti o carta"]
+          ],
+          en: "Foto Scirocco - Price list\nService | Price | Ready in\nSlides in digital format (1 to 99) | 0,90 € each | 5 days\nSlides in digital format (from 100) | 0,70 € each | 5 days\nPaper photos in digital format | 2,00 € each | 3 days\nPrint, 10 x 15 size | 0,50 € | 1 day\nPrint, 20 x 30 size | 6,00 € | 3 days\nUSB stick 16 GB | 8,00 € | at once\nPhoto album (30 pages) | 15,00 € | 7 days\n48-hour service | + 30% | 2 days\nPayment | when the work is ready | cash or card",
+          tf: [
+            ["Per cinquanta diapositive, una costa 0,90 €.", true, "For fifty slides, one costs 0,90 €.", "Diapositive in formato digitale (da 1 a 99) 0,90 € l'una 5 giorni"],
+            ["Per le 120 diapositive di Efisio il prezzo è 84,00 €.", true, "For Efisio's 120 slides the price is 84,00 €.", "Diapositive in formato digitale (da 100) 0,70 € l'una 5 giorni"],
+            ["Le diapositive in formato digitale sono pronte in 3 giorni.", false, "Slides in digital format are ready in 3 days.", "Diapositive in formato digitale (da 1 a 99) 0,90 € l'una 5 giorni"],
+            ["Una foto su carta in formato digitale costa 2,00 €.", true, "A paper photo in digital format costs 2,00 €.", "Foto su carta in formato digitale 2,00 € l'una 3 giorni"],
+            ["Per la stampa 20 x 30 della sua foto Efisio paga 2,00 €.", false, "For the 20 x 30 print of his photo Efisio pays 2,00 €.", "Stampa formato 20 x 30 6,00 € 3 giorni"],
+            ["La stampa in formato 20 x 30 è pronta in un giorno.", false, "A print in the 20 x 30 size is ready in one day.", "Stampa formato 20 x 30 6,00 € 3 giorni"],
+            ["L'album di foto ha 50 pagine.", false, "The photo album has 50 pages.", "Album di foto (30 pagine) 15,00 € 7 giorni"],
+            ["Il cliente paga quando porta le foto in negozio.", false, "The customer pays when he brings the photos to the shop.", "Pagamento quando il lavoro è pronto contanti o carta"]
+          ]
+        },
+        {
+          type: "form",
+          title: "Foto Scirocco - Ordine",
+          source: "Oggi sono andato da Foto Scirocco con le mie 120 diapositive e una foto da stampare in formato 20 x 30. Voglio tutto su chiavetta USB. È pronto lunedì 21 ottobre, dopo le 16:00. Totale 100,00 €: pago lunedì, in negozio. Ho lasciato il mio nome, Efisio Pala, e il mio numero di casa, 070 555 0124.",
+          en: "Today I went to Foto Scirocco with my 120 slides and a photo to print in the 20 x 30 size. I want everything on a USB stick. It's ready on Monday 21 October, after 16:00. Total 100,00 €: I pay on Monday, in the shop. I left my name, Efisio Pala, and my home number, 070 555 0124.",
+          fields: [
+            ["Cognome", "Pala"],
+            ["Nome", "Efisio"],
+            ["Telefono", "070 555 0124", ["0705550124"]],
+            ["Diapositive", "120", ["centoventi"]],
+            ["Formato della stampa", "20 x 30", ["20x30"]],
+            ["Diapositive e foto su", "chiavetta USB", ["una chiavetta USB"]],
+            ["Totale", "100,00 €", ["100 €", "100,00", "100"]],
+            ["Pagamento", "lunedì, in negozio", ["in negozio", "lunedì"]]
+          ]
+        },
+        {
+          type: "card",
+          title: "I ricordi del quartiere",
+          rows: [
+            ["Dove", "Il cortile di vico Lumarina 7"],
+            ["Quando", "Negli anni Sessanta"],
+            ["Chi", "Efisio Pala a sette anni, con gli occhiali"],
+            ["Foto di", "suo padre"],
+            ["Che cosa c'era", "la fontana del cortile: oggi non c'è più"],
+            ["Ricordo di Efisio", "Ogni pomeriggio in questo cortile giocavano venti bambini. Le mamme ci chiamavano dalle finestre."],
+            ["Informazioni", "Banca del tempo Lumarina - 070 555 0145"]
+          ],
+          en: "The neighbourhood's memories\nWhere: The courtyard of vico Lumarina 7\nWhen: In the sixties\nWho: Efisio Pala at seven, with glasses\nPhoto by: his father\nWhat there was: the courtyard's fountain: today it isn't there any more\nEfisio's memory: Every afternoon twenty children played in this courtyard. Our mothers called us from the windows.\nInformation: Banca del tempo Lumarina - 070 555 0145",
+          tf: [
+            ["La foto è del cortile di vico Lumarina 7.", true, "The photo is of the courtyard of vico Lumarina 7.", "Dove Il cortile di vico Lumarina 7"],
+            ["La foto è degli anni Settanta.", false, "The photo is from the seventies.", "Quando Negli anni Sessanta"],
+            ["Nella foto Efisio ha sette anni.", true, "In the photo Efisio is seven.", "Chi Efisio Pala a sette anni, con gli occhiali"],
+            ["Nella foto Efisio non porta gli occhiali.", false, "In the photo Efisio is not wearing glasses.", "Chi Efisio Pala a sette anni, con gli occhiali"],
+            ["Oggi nel cortile c'è ancora la fontana.", false, "Today the fountain is still in the courtyard.", "Che cosa c'era la fontana del cortile: oggi non c'è più"],
+            [
+              "Nel cortile giocavano molti bambini ogni pomeriggio.",
+              true,
+              "Many children played in the courtyard every afternoon.",
+              "Ricordo di Efisio Ogni pomeriggio in questo cortile giocavano venti bambini. Le mamme ci chiamavano dalle finestre."
+            ],
+            ["Il numero per informazioni è 070 555 0124.", false, "The number for information is 070 555 0124.", "Informazioni Banca del tempo Lumarina - 070 555 0145"],
+            ["La foto è di quando Efisio era adolescente.", false, "The photo is from when Efisio was a teenager.", "Chi Efisio Pala a sette anni, con gli occhiali"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "radio",
+          voice: "m",
+          title: "I ricordi di Efisio",
+          text: "Buonasera, sono Efisio Pala. Ho settantun anni, sono nato in vico Lumarina e abito ancora qui. Quando ero giovane, il porto era affollato: a quei tempi c'era sempre gente, pescatori che vendevano il pesce e marinai stranieri. Nel vicolo c'erano tante botteghe, ma adesso sono sparite. All'epoca lavoravo sulle navi, e i marinai mangiavano all'osteria del porto. La domenica compravamo i dolci alla pasticceria in fondo alla strada, e d'estate io prendevo un cono con la panna. Com'è cambiato tutto! Oggi c'è una pizzeria, ci sono tanti turisti e c'è tanto traffico.",
+          en: "Good evening, I'm Efisio Pala. I'm seventy-one, I was born in vico Lumarina and I still live here. When I was young, the port was crowded: in those days there were always people about, fishermen selling fish and foreign sailors. In the alley there were lots of little shops, but now they have disappeared. At the time I worked on the ships, and the sailors ate at the tavern at the port. On Sundays we bought cakes at the cake shop at the end of the street, and in summer I had a cone with cream. How everything has changed! Today there's a pizzeria, there are lots of tourists and there's a lot of traffic.",
+          questions: [
+            { q: "Quanti anni ha Efisio?", options: ["Sessantuno", "Diciassette", "Settantuno"], a: 2, en: "How old is Efisio?" },
+            { q: "Com'era il porto quando Efisio era giovane?", options: ["Affollato", "Vuoto", "Tranquillo"], a: 0, en: "What was the port like when Efisio was young?" },
+            {
+              q: "Ci sono ancora le botteghe nel vicolo?",
+              options: ["Sì, tante", "No, sono sparite", "Sì, ma solo due"],
+              a: 1,
+              en: "Are the little shops still in the alley?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Le estati dai nonni",
+        text: "Quando ero piccola, passavo ogni estate dai miei nonni, in un paese della Sardegna, in campagna. La loro casa era vecchia ma grande, e aveva un cortile con molti fiori. Mio nonno era alto e magro, portava sempre un cappello e non parlava molto, ma era molto dolce. Mia nonna invece era piccola e vivace, e cucinava tutto il giorno.\n\nLa mattina io e le altre bambine del paese andavamo in bicicletta fino al fiume. Il pomeriggio faceva troppo caldo, così restavamo in casa e leggevamo fumetti. La sera giocavamo a nascondino in cortile con i bambini dei vicini.\n\nNon c'era la televisione e non avevamo il telefono, ma ero sempre felice. Mi ricordo ancora il pane di mia nonna.\n\nGrazia Deiana",
+        en: "When I was little, I used to spend every summer at my grandparents', in a village in Sardinia, in the country. Their house was old but big, and it had a courtyard with lots of flowers. My grandfather was tall and thin, always wore a hat and didn't talk much, but he was very sweet. My grandmother, on the other hand, was small and lively, and cooked all day long.\n\nIn the morning the other little girls of the village and I used to cycle to the river. In the afternoon it was too hot, so we stayed indoors and read comics. In the evening we played hide-and-seek in the courtyard with the neighbours' children.\n\nThere was no television and we had no telephone, but I was always happy. I still remember my grandmother's bread.\n\nGrazia Deiana",
+        questions: [
+          {
+            q: "Dove passava l'estate Grazia da piccola?",
+            options: ["Al mare con i genitori", "Dai nonni, in un paese della Sardegna", "In città"],
+            a: 1,
+            en: "Where did Grazia spend the summer as a little girl?"
+          },
+          { q: "Com'era la casa dei nonni?", options: ["Nuova e piccola", "Moderna e grande", "Vecchia ma grande"], a: 2, en: "What was the grandparents' house like?" },
+          { q: "Com'era il nonno di Grazia?", options: ["Alto e magro", "Basso e robusto", "Piccolo e vivace"], a: 0, en: "What was Grazia's grandfather like?" },
+          {
+            q: "Che cosa faceva la nonna tutto il giorno?",
+            options: ["Lavorava in campagna", "Leggeva fumetti", "Cucinava"],
+            a: 2,
+            en: "What did the grandmother do all day?"
+          },
+          {
+            q: "Dove andavano la mattina le bambine?",
+            options: ["In bicicletta fino al fiume", "Al mare", "In paese a fare la spesa"],
+            a: 0,
+            en: "Where did the girls go in the morning?"
+          },
+          {
+            q: "Perché il pomeriggio le bambine restavano in casa?",
+            options: ["Perché pioveva", "Perché faceva troppo caldo", "Perché facevano i compiti"],
+            a: 1,
+            en: "Why did the girls stay indoors in the afternoon?"
+          }
+        ],
+        tf: [
+          ["Da piccola Grazia passava l'estate in un paese della Sardegna.", true, "As a little girl Grazia spent the summer in a village in Sardinia.", "passavo ogni estate dai miei nonni, in un paese della Sardegna"],
+          ["La casa dei nonni era piccola e moderna.", false, "The grandparents' house was small and modern.", "La loro casa era vecchia ma grande"],
+          ["Il nonno di Grazia parlava molto.", false, "Grazia's grandfather talked a lot.", "non parlava molto"],
+          ["Il nonno portava sempre un cappello.", true, "The grandfather always wore a hat.", "portava sempre un cappello"],
+          ["La nonna di Grazia era alta e magra.", false, "Grazia's grandmother was tall and thin.", "Mia nonna invece era piccola e vivace"],
+          ["La mattina le bambine andavano in bicicletta fino al fiume.", true, "In the morning the girls cycled to the river.", "andavamo in bicicletta fino al fiume"],
+          ["Il pomeriggio Grazia giocava in cortile.", false, "In the afternoon Grazia played in the courtyard.", "così restavamo in casa e leggevamo fumetti"],
+          ["A casa dei nonni c'era la televisione.", false, "There was a television at the grandparents' house.", "Non c'era la televisione"]
+        ]
+      },
+      writing: {
+        prompt: "Write a short text for the neighbourhood's memories project about a place you knew as a child: where it was, what it was like, what there was, what people did there, and what is there now.",
+        words: [40, 60],
+        model: "Da piccolo abitavo a Leeds, in una casa con un piccolo giardino. Vicino a casa c'era un parco con tanti fiori. Il sabato andavo al parco con mio padre e giocavamo a calcio. La domenica c'era sempre tanta gente: le famiglie facevano una passeggiata e i bambini giocavano. Adesso il parco non c'è più: c'è un parcheggio."
+      },
+      writing2: { kind: "form", realia: 1, prompt: "Fill in the shop's order form for Efisio from his notes." },
+      speaking: {
+        prompt: "Talk about a place you knew as a child.",
+        points: ["where it was", "what it was like", "who lived or worked there", "what people did there", "what you used to do there", "how it has changed"],
+        model: "Da bambina abitavo in un piccolo paese di montagna. In piazza c'era una chiesa antica; c'erano anche un bar e un negozio di alimentari. Il mio vicino di casa era un signore anziano e simpatico: faceva il pane per tutto il paese. Noi bambini crescevamo insieme: la domenica la gente andava in piazza e noi giocavamo a nascondino. Adesso il paese è cambiato: ci sono case moderne, gli abitanti sono pochi e sono invecchiati. C'è tanto traffico e l'aria è un po' inquinata. Il bar non c'è più: c'è una pizzeria, e la pizza è molto buona."
+      },
+      roleplay: {
+        scenario: "An older neighbour shows you an old photo of your street. Ask what it was like, what there was and what people did there; then say what is there now and what you remember of a place from your own childhood.",
+        role: "an older neighbour who says tu",
+        starter: "Guarda questa vecchia foto: è la nostra strada negli anni Sessanta."
+      },
+      culture: "In the 1970s and 1980s many Italian families kept their holiday photos as slides and showed them on a wall at home to friends and relatives, with the lights off. Today photo shops put those slides and old prints in digital form. In the old quarters near the port, as in many Italian towns, the small shops and craft workshops (le botteghe) have largely disappeared; a few survive, and a pasticceria or an osteria is often the oldest business in the street.",
+      tasks: [
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Prima qui c'era un'osteria,", "adesso c'è una pizzeria."],
+            ["Prima mio padre lavorava sulle navi,", "adesso non lavora più."],
+            ["Prima andavo al lavoro in macchina,", "adesso vado in bicicletta."],
+            ["Prima i bambini giocavano in cortile,", "adesso giocano in casa."],
+            ["Prima compravamo il pane al forno,", "adesso lo compriamo al supermercato."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Il pomeriggio i bambini", "giocavano nel cortile."],
+            ["Mia nonna", "cucinava per tutta la famiglia."],
+            ["Io e mio fratello", "andavamo a scuola a piedi."],
+            ["Tu da piccolo", "portavi gli occhiali?"],
+            ["Voi all'epoca", "abitavate in centro?"],
+            ["Da bambino io", "non mangiavo mai il pesce."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "A habit or a description?",
+          bins: ["a habit", "a description"],
+          items: [
+            ["Ogni domenica andavamo dai nonni.", 0],
+            ["Mia nonna cucinava il pesce ogni venerdì.", 0],
+            ["D'estate dormivamo con la finestra aperta.", 0],
+            ["Il sabato pomeriggio andavo in bicicletta al porto.", 0],
+            ["La nostra casa era vecchia e piccola.", 1],
+            ["Mio nonno era alto e aveva la barba.", 1],
+            ["La maestra aveva i capelli corti.", 1],
+            ["Il porto era grande e pieno di navi.", 1]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Which ending in the imperfetto: -avo, -evo or -ivo?",
+          bins: ["-avo", "-evo", "-ivo"],
+          items: [["giocare", 0], ["abitare", 0], ["lavorare", 0], ["prendere", 1], ["leggere", 1], ["avere", 1], ["dormire", 2], ["capire", 2], ["uscire", 2]]
+        },
+        {
+          t: "passage",
+          title: "Il vicolo di Efisio",
+          text: "Negli anni Sessanta Efisio era un bambino e ___ in vico Lumarina con i suoi genitori. Al porto ___ tanti pescatori e marinai. La mattina suo padre ___ al porto e ___ il pesce. La sera i bambini del vicolo ___ a nascondino in cortile.",
+          gaps: [
+            { a: "abitava", options: ["abitava", "abitavo", "abitavano"] },
+            { a: "c'erano", options: ["c'era", "c'erano", "erano"] },
+            { a: "andava", options: ["andavano", "andavi", "andava"] },
+            { a: "comprava", options: ["comprava", "compravano", "compra"] },
+            { a: "giocavano", options: ["giocava", "giocavano", "giocavate"] }
+          ],
+          en: "In the sixties Efisio was a little boy and lived in vico Lumarina with his parents. At the port there were lots of fishermen and sailors. In the morning his father went to the port and bought fish. In the evening the children of the alley played hide-and-seek in the courtyard."
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "La domenica mio padre compra i dolci in pasticceria.",
+          a: "La domenica mio padre comprava i dolci in pasticceria.",
+          en: "On Sundays my father used to buy cakes at the cake shop."
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "In piazza c'è una vecchia fontana.",
+          a: "In piazza c'era una vecchia fontana.",
+          en: "There was an old fountain in the square."
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "I miei nonni bevono il caffè dopo pranzo.",
+          a: "I miei nonni bevevano il caffè dopo pranzo.",
+          en: "My grandparents used to drink coffee after lunch."
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "Adesso Michele prende l'autobus. (da bambino)",
+          a: "Da bambino Michele prendeva l'autobus.",
+          also: ["Michele da bambino prendeva l'autobus."],
+          en: "As a boy Michele used to take the bus."
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "Adesso d'estate andiamo in montagna. (da piccoli)",
+          a: "Da piccoli d'estate andavamo in montagna.",
+          en: "As children we used to go to the mountains in summer.",
+          also: ["Da piccoli andavamo in montagna d'estate.", "D'estate, da piccoli, andavamo in montagna."]
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "Adesso il sabato esco con gli amici. (da ragazza)",
+          a: "Da ragazza il sabato uscivo con gli amici.",
+          also: ["Da ragazza uscivo con gli amici il sabato.", "Il sabato da ragazza uscivo con gli amici."],
+          en: "As a girl I used to go out with my friends on Saturdays."
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "Il porto è affollato e pieno di navi. (a quei tempi)",
+          a: "A quei tempi il porto era affollato e pieno di navi.",
+          en: "In those days the port was crowded and full of ships.",
+          also: ["Il porto era affollato e pieno di navi a quei tempi.", "A quei tempi il porto era pieno di navi e affollato.", "Il porto a quei tempi era affollato e pieno di navi."]
+        }
+      ]
     }
   ]
 });

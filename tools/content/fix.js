@@ -573,6 +573,15 @@ const SPEC_CHANGE = (f) => /\b(change|amend|update|correct|revise|fix) (the|its|
 // items the `finding` entries name (status `closed`, with the entry's why). Never a reader's file edited by hand.
 const acceptedFile = (id) => S.P("levelread", "accepted-" + id + ".json");
 function acceptedList(id) { const f = acceptedFile(id); if (!exists(f)) return []; const j = readJ(f, "the accepted exceptions"); return Array.isArray(j) ? j : Array.isArray(j && j.accepted) ? j.accepted : []; }
+// the same file read from a given levelread folder, findings named by file and index only (for the sweep, which runs
+// outside a flow): key -> why
+const ACC_READ = new Map();
+function acceptedRead(dir, id) {
+  const k = dir + "\u0000" + id; if (ACC_READ.has(k)) return ACC_READ.get(k);
+  const out = new Map(); let l = []; try { l = JSON.parse(fs.readFileSync(path.join(dir, "accepted-" + id + ".json"), "utf8")); } catch (e) { l = []; }
+  (Array.isArray(l) ? l : []).forEach((e) => { const r = e && e.finding; if (!isS(r)) return; const key = /^[^:]+:(level|[a-z]\d-\d\d):\d+$/.test(r) ? r : /^[^:]+:\d+$/.test(r) ? r.replace(/:(\d+)$/, ":" + id + ":$1") : null; if (key) out.set("read:" + key, "orchestrator (accepted-" + id + ".json): " + (isS(e.why) ? e.why : "accepted")); });
+  ACC_READ.set(k, out); return out;
+}
 function acceptedCloses(id, beforeById) {
   const byKey = new Map(), unknown = [];
   acceptedList(id).forEach((e) => {
@@ -2374,7 +2383,9 @@ function sweepOf(mod, readDir, workDir, items) {
       const kp = cands.map(prim).find((y) => y && y.status === "done" && keptAfterMerge(y)), kept = kp ? "kept by the writer (" + kp.id + ")" : null;
       // a finding whose item was done with its group at a merge (the lead's change was written against it, judged and merged)
       const gw = cands.find((y) => y.status === "done" && y.doneWith && y.key === "read:" + key), grp = gw ? "done with its group (" + gw.id + " with " + gw.doneWith.item + ", round " + gw.doneWith.round + ")" : null;
-      const dec = closedBy(u.id, f, level, lv) || res || kept || grp;
+      // the orchestrator's decision on a finding that has no item (one held back before the worklist, a duplicate entry):
+      // accepted-<unit>.json names it by file and index
+      const dec = closedBy(u.id, f, level, lv) || acceptedRead(readDir, u.id).get("read:" + key) || res || kept || grp;
       out.push({ unit: u.id, key, severity: f.severity || "should", kind: f.kind, quoted: frags.length > 0, present, where: here.map(([q, ps]) => ({ quote: q, at: ps })), item: item ? { id: item.id, status: item.status } : null, closed: dec || (item && item.status === "closed" ? item.closed : null) });
     }
   }
