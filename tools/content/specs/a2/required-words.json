@@ -2579,7 +2579,7 @@
    "headwords": 40,
    "fields": [
     {
-     "name": "phone and e-mail formulas",
+     "name": "calling a service, complaints and e-mails",
      "headwords": 10,
      "kept": [],
      "required": [
@@ -2771,7 +2771,7 @@
    ]
   },
   "a2-15": {
-   "headwords": 47,
+   "headwords": 46,
    "fields": [
     {
      "name": "room and flat adverts",
@@ -2847,7 +2847,7 @@
     },
     {
      "name": "the flat and furniture beyond A1",
-     "headwords": 18,
+     "headwords": 16,
      "kept": [],
      "required": [
       [
@@ -2913,20 +2913,12 @@
       [
        "duro",
        "hard"
-      ],
-      [
-       "liscio",
-       "smooth"
-      ],
-      [
-       "ruvido",
-       "rough"
       ]
      ]
     },
     {
      "name": "living together and house rules",
-     "headwords": 9,
+     "headwords": 10,
      "kept": [],
      "required": [
       [
@@ -2964,6 +2956,10 @@
       [
        "la convivenza",
        "living together"
+      ],
+      [
+       "il coniuge",
+       "spouse"
       ]
      ]
     },
@@ -2993,7 +2989,7 @@
    ]
   },
   "a2-16": {
-   "headwords": 51,
+   "headwords": 52,
    "fields": [
     {
      "name": "birth and babies",
@@ -3060,7 +3056,7 @@
     },
     {
      "name": "relatives and godparents",
-     "headwords": 12,
+     "headwords": 11,
      "kept": [],
      "required": [
       [
@@ -3088,10 +3084,6 @@
        "daughter-in-law"
       ],
       [
-       "il coniuge",
-       "spouse"
-      ],
-      [
        "il compagno",
        "partner"
       ],
@@ -3115,7 +3107,7 @@
     },
     {
      "name": "looks",
-     "headwords": 12,
+     "headwords": 14,
      "kept": [],
      "required": [
       [
@@ -3165,6 +3157,14 @@
       [
        "calvo",
        "bald"
+      ],
+      [
+       "liscio",
+       "smooth; straight (hair)"
+      ],
+      [
+       "ruvido",
+       "rough"
       ]
      ]
     },

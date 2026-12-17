@@ -1040,6 +1040,24 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
     "cast: a class from the text; a cast without classes makes any class a clash");
   const rc = spawnSync(process.execPath, [path.join(REPO, "tools/content/cast.js"), path.join(root2, "content/next/a2.js")], { encoding: "utf8", cwd: root2 });
   ok(/specs\/a2\/cast\.json/.test(rc.stdout + rc.stderr), "cast.js takes the level from the file (its default cast sheet is specs/a2/cast.json): " + (rc.stdout + rc.stderr).slice(0, 200));
+  // the A2 ledger: the specification's "Required (n): ... New words to choose: 0." format, kept words from today's A2, a
+  // field whose counts do not add up is reported, no free words means no writer, and the review lists every headword
+  { const flow3 = path.join(t2, "flow-ledger"), B3 = ["--root", root2, "--flow", flow3, "--level", "a2", "--file", "content/next/a2.js"], R3 = (...a) => spawnSync(process.execPath, [path.join(REPO, "tools/content/run.js"), ...a, ...B3], { encoding: "utf8" });
+    const md0 = fs.readFileSync(path.join(S2, "a2-01.md"), "utf8"), t0 = fs.readFileSync(path.join(S2, "targets.json"), "utf8"), T0 = JSON.parse(t0);
+    put(path.join(S2, "a2-01.md"), md0 + "\n## Lexical fields (5 headwords)\n\n1. **pets**: 3 headwords. Kept (1): `il criceto` (hamster; today's a2-01). Required (2): `il pappagallo` (parrot), `la gabbia` (cage, for a bird). New words to choose: 0.\n2. **greetings again**: 2 headwords. Kept (1): `ciao` (hi). Required (1): `salve` (hello). New words to choose: 0.\n\n## Dialogue\n\n- new.\n- Two speakers; `cast`: Efisio (m), Ingrid (f). Register: Lei.\n");
+    const T1 = JSON.parse(t0); T1.unitList[0].fields = [{ name: "pets", headwords: 3, kept: ["il criceto"], fromA2: [], required: ["il pappagallo", "la gabbia"], toChoose: 2 }, { name: "greetings again", headwords: 3, kept: ["ciao"], fromA2: [], required: ["salve"], toChoose: 1 }];
+    put(path.join(S2, "targets.json"), T1);
+    try {
+      const p1 = R3("ledger", "prepare");
+      ok(p1.status === 0 && /nothing to choose/.test(p1.stdout) && /greetings again: targets.json does not add up/.test(p1.stdout) && /kept word ciao is not in today's a2/.test(p1.stdout) && !/criceto/.test(p1.stdout) && !/has no English/.test(p1.stdout),
+        "ledger prepare on A2: no writer, the counts and a kept word outside today's A2 reported: " + p1.stdout + p1.stderr);
+      T1.unitList[0].fields[1].headwords = 2; put(path.join(S2, "targets.json"), T1);
+      const i1 = R3("ledger", "import"), rv = path.join(flow3, "packets/ledger/review.r1.md"), rt = fs.existsSync(rv) ? fs.readFileSync(rv, "utf8") : "";
+      ok(i1.status === 0 && /`il criceto` \(hamster\)/.test(rt) && /`la gabbia` \(cage, for a bird\)/.test(rt) && /`salve` \(hello\)/.test(rt) && /#### pets/.test(rt) && /### a2-05/.test(rt) && /headwords placed already/.test(rt) && /5 headwords placed already/.test(rt),
+        "ledger import without an answer when nothing is to choose, and a review packet with every headword and its English: " + i1.stdout + i1.stderr);
+      ok(JSON.stringify(I.dialogueCast(S, "a2-01")) === '{"Efisio":"m","Ingrid":"f"}',
+        "the dialogue's cast comes from the specification when targets.json has none");
+    } finally { fs.writeFileSync(path.join(S2, "a2-01.md"), md0); fs.writeFileSync(path.join(S2, "targets.json"), t0); } }
   // fix build holds originality findings out (an `orig` id, or the list's text in any field): nothing of them in any packet
   { const o = J(path.join(root2, "tests/out/content/originality/a2.json"));
     put(path.join(root2, "tests/out/content/originality/a2.json"), Object.assign({}, o, { titles: o.titles.concat(["Perché no!"]), names: o.names.concat(["Rosa"]) }));

@@ -123,7 +123,8 @@ const PAIR = /`([^`]+)` \(((?:[^()]|\([^()]*\))*)\)/g;
 // "1. **field**: ... Required headwords (12): `il cognome` (surname), ... New words: ..." -> { name, text, required: [[it, en]], not: [it] }
 function fieldsMd(md) {
   return [...md.matchAll(/^\d+\. \*\*([^*]+)\*\*: (.*)$/gm)].map((m) => {
-    const req = (m[2].match(/Required headwords \(\d+\): (.*?)\. New words/) || [])[1] || "";
+    // "Required headwords (15): ... New words: 13" (A1) or "Required (11): ... New words to choose: 0." (A2)
+    const req = (m[2].match(/Required(?: headwords)? \(\d+\): (.*?)\.\s+New words/) || [])[1] || "";
     return { name: m[1].trim(), text: m[2].trim(), required: [...req.matchAll(PAIR)].map((x) => [x[1], x[2]]), not: [...m[2].matchAll(/\(not `([^`]+)`/g)].map((x) => x[1]) };
   });
 }
@@ -147,6 +148,13 @@ function keptRefs(md) {
   return out;
 }
 // the transaction's roles: `Bibliotecario` (m) and `Emma` (f); the learner speaks Emma's lines
+// the dialogue's cast: targets.json, else the specification's Dialogue part ("`cast`: Efisio (m), Ingrid (f)")
+function dialogueCast(S, id) {
+  const c = (S.T(id).dialogue || {}).cast; if (c && Object.keys(c).length) return c;
+  const m = /`cast`: ([^.;\n]+)/.exec(part(S.md(id), "Dialogue")), out = {};
+  if (m) for (const x of m[1].matchAll(/([\p{Lu}][\p{L}' ]*?) \(([mf])\)/gu)) out[x[1].trim()] = x[2];
+  return out;
+}
 function rolesOf(md) {
   const m = /Roles: `([^`]+)` \(([mf])\)[^`]*?and `([^`]+)` \(([mf])\)[^;]*; the learner speaks ([^']+)'s/.exec(part(md, "Transaction"));
   return m ? { cast: { [m[1]]: m[2], [m[3]]: m[4] }, learner: m[5].trim() } : null;
@@ -205,8 +213,9 @@ const qlangIt = (S, id) => (S.T(id).qlang === "it");
 
 /* ------------------------------------------------------------ today's material */
 function oldUnit(S, id) { for (const l of L.LEVELS) { const u = S.old[l] && S.old[l].units.find((x) => x.id === id); if (u) return u; } return null; }
+// a word's entry in today's course: the level asked for first, then the others in order ({ entry, from, level })
 function oldVocab(S, word, prefer) {
-  for (const l of prefer === "a2" ? ["a2", "a1"] : ["a1", "a2"]) for (const u of (S.old[l] || { units: [] }).units) { const v = u.vocab.find((x) => x[0] === word); if (v) return { entry: v, from: u.id }; }
+  for (const l of [prefer].concat(L.LEVELS.filter((x) => x !== prefer))) for (const u of (S.old[l] || { units: [] }).units) { const v = u.vocab.find((x) => x[0] === word); if (v) return { entry: v, from: u.id, level: l }; }
   return null;
 }
 
@@ -219,9 +228,14 @@ function baseLedger(S) {
     const md = S.md(T.id), F = fieldsMd(md);
     units[T.id] = { fields: (T.fields || []).map((f) => {
       const fm = F.find((x) => x.name === f.name) || { text: "", required: [], not: [] }, words = [];
-      (f.kept || []).forEach((w) => { const o = oldVocab(S, w, "a1"); if (!o) missing.push(T.id + " " + f.name + ": kept word " + w + " not found in today's course"); words.push({ it: w, en: o ? o.entry[1] : "", src: "kept", from: o ? o.from : null, entry: o ? o.entry : null }); });
-      (f.fromA2 || []).forEach((w) => { const o = oldVocab(S, w, "a2"); if (!o) missing.push(T.id + " " + f.name + ": moved word " + w + " not found in today's course"); words.push({ it: w, en: o ? o.entry[1] : "", src: "a2", from: o ? o.from : null, entry: o ? o.entry : null }); });
-      (f.required || []).forEach((w) => { const r = fm.required.find((x) => x[0] === w); words.push({ it: w, en: r ? r[1] : "", src: "required" }); });
+      // kept: from today's copy of this level (content/<level>.js); moved (fromA2): from the next level
+      (f.kept || []).forEach((w) => { const o = oldVocab(S, w, S.lv); if (!o) missing.push(T.id + " " + f.name + ": kept word " + w + " not found in today's course"); else if (o.level !== S.lv) missing.push(T.id + " " + f.name + ": kept word " + w + " is not in today's " + S.lv + " (found in " + o.from + ")"); words.push({ it: w, en: o ? o.entry[1] : "", src: "kept", from: o ? o.from : null, entry: o ? o.entry : null }); });
+      (f.fromA2 || []).forEach((w) => { const o = oldVocab(S, w, L.LEVELS[L.LEVELS.indexOf(S.lv) + 1] || S.lv); if (!o) missing.push(T.id + " " + f.name + ": moved word " + w + " not found in today's course"); words.push({ it: w, en: o ? o.entry[1] : "", src: "a2", from: o ? o.from : null, entry: o ? o.entry : null }); });
+      (f.required || []).forEach((w) => { const r = fm.required.find((x) => x[0] === w); if (!r) missing.push(T.id + " " + f.name + ": required word " + w + " has no English in the specification's Lexical fields"); words.push({ it: w, en: r ? r[1] : "", src: "required" }); });
+      if (!F.some((x) => x.name === f.name)) missing.push(T.id + " " + f.name + ": no such field in the specification's Lexical fields");
+      // targets.json: kept + moved + toChoose = headwords, and toChoose takes the required words and the free ones
+      const n = (f.kept || []).length + (f.fromA2 || []).length + (f.toChoose || 0);
+      if (n !== f.headwords || (f.required || []).length > (f.toChoose || 0)) missing.push(T.id + " " + f.name + ": targets.json does not add up (kept " + (f.kept || []).length + " + moved " + (f.fromA2 || []).length + " + toChoose " + (f.toChoose || 0) + " = " + n + ", headwords " + f.headwords + ", required " + (f.required || []).length + ")");
       return { name: f.name, target: f.headwords, free: Math.max(0, (f.toChoose || 0) - (f.required || []).length), text: fm.text, not: fm.not, words };
     }) };
   }
@@ -267,6 +281,8 @@ function ledgerStep(S, sub) {
     if (now.missing.length) NOTE("note: " + now.missing.join("; "));
     if (R > 1 && now.complete) { NOTE("the ledger is complete: nothing more needed"); return; }
     const ask = (f) => (R === 1 ? f.free : f.short);
+    // every field's headwords placed by the specifications (A2): no writer; import goes on with an empty answer
+    if (!Object.values(now.units).some((u) => u.fields.some((f) => ask(f) > 0))) { NOTE("nothing to choose: every field's headwords are placed by the specifications; no writer packet. Next: ledger import (no answer file needed), then the review"); return; }
     const taken = uniq(Object.values(now.units).flatMap((u) => u.fields.flatMap((f) => f.words.map((w) => w.it))));
     const out = S.P("raw", "ledger", "writer.r" + R + ".json"), me = S.P("packets", "ledger", "writer.r" + R + ".md");
     let md = "# Ledger writer packet: the new headwords of " + S.Lv + ", round " + R + "\n\n## Your job\n\n" +
@@ -292,8 +308,10 @@ function ledgerStep(S, sub) {
     packet(me, md);
     NOTE("ledger writer packet: " + E.rel(me) + "; the writer's answer goes to " + E.rel(out));
   } else if (sub === "import") {
-    const f = S.P("raw", "ledger", "writer.r" + R + ".json"), x = readJ(f, "the ledger writer's answer"), now = ledgerNow(S), problems = [];
+    const f = S.P("raw", "ledger", "writer.r" + R + ".json"), now = ledgerNow(S), problems = [];
     const ask = (fl) => (R === 1 ? fl.free : fl.short);
+    // no field asks for words: an absent answer is the empty answer
+    const none = !Object.values(now.units).some((u) => u.fields.some((fl) => ask(fl) > 0)), x = none && !exists(f) ? { round: R, units: {} } : readJ(f, "the ledger writer's answer");
     if (!x || typeof x !== "object" || !x.units || typeof x.units !== "object") stop(E.rel(f) + ": want { \"round\": " + R + ", \"units\": { ... } }");
     const seen = new Map(), refuse = basiRefuse(S);
     Object.values(now.units).forEach((u, ui) => u.fields.forEach((fl) => fl.words.forEach((w) => { seen.set(norm(w.it), S.ids[ui] + " " + fl.name); seen.set(bare(w.it), S.ids[ui] + " " + fl.name); })));
@@ -341,13 +359,18 @@ function ledgerStep(S, sub) {
       "- Drop it otherwise, with a one-line `why`. When unsure, drop: a dropped word is replaced in another round.\n" +
       "- This packet is `" + me + "`. Do not read any other file. Write `" + out + "` containing only a JSON list with one entry for each word below:\n\n" +
       E.fence('[{"id": "w001", "v": "keep"}, {"id": "w002", "v": "drop", "why": "<one line>"}]', "json") + "\n\n## Words\n\n";
-    let last = "";
-    all.slice().sort((a, b) => (a.unit + a.field).localeCompare(b.unit + b.field) || a.key.localeCompare(b.key)).forEach((w) => {
-      const head = w.unit + " · " + w.field;
-      if (head !== last) { const fl = now.units[w.unit].fields.find((y) => y.name === w.field); md += "\n### " + head + "\n\nField: " + fl.text + "\nPlaced already: " + fl.words.map((y) => y.it).join(", ") + "\n\n"; last = head; }
-      md += "- " + w.key + ": `" + w.it + "` (" + w.en + ")\n";
-    });
-    packet(me, md + "\nEnd: " + all.length + " words.\n");
+    // every unit and field, with the words placed already (kept, moved, required: with their English, for context) and the
+    // new words to judge under their keys
+    let placedN = 0;
+    for (const id of S.ids) {
+      md += "\n### " + id + " · " + S.T(id).title + "\n";
+      now.units[id].fields.forEach((fl) => {
+        const mine = all.filter((w) => w.unit === id && w.field === fl.name).sort((a, b) => a.key.localeCompare(b.key));
+        placedN += fl.words.length;
+        md += "\n#### " + fl.name + "\n\nField: " + fl.text + "\nPlaced already (" + fl.words.length + "): " + (fl.words.map((y) => "`" + y.it + "` (" + y.en + ")").join(", ") || "none") + "\n" + (mine.length ? "\n" + mine.map((w) => "- " + w.key + ": `" + w.it + "` (" + w.en + ")").join("\n") + "\n" : "");
+      });
+    }
+    packet(me, md + "\nEnd: " + all.length + " words to judge; " + placedN + " headwords placed already.\n");
     NOTE(words.length + " new words through the gate: " + E.rel(S.P("ledger", "proposed.r" + R + ".json")) + "; review packet " + E.rel(me) + ", the reviewer's answer goes to " + E.rel(out));
   } else if (sub === "review") {
     const prop = readJ(S.P("ledger", "proposed.r" + R + ".json"), "the proposed words (run ledger import first)"), pl = readJ(S.P("plants", "ledger.r" + R + ".json"));
@@ -1161,17 +1184,20 @@ function corePrepare(S, id) {
     "## Texts: what has English\n\nEach Italian part has its own English, or none by design, shape by shape (the gate checks the counts; the readers see each part beside its English):\n\n" + TEXT_RULES + "\n\n" +
     "## Rules, cast sheet and storyline of the level\n\n" + readmeCore(S).replace(/^## /gm, "### ") + "\n\n## The unit's specification\n\n" + md.replace(/^## /gm, "### ").replace(/^# /m, "### ") + "\n\n";
   mdx += "## Exact parts to copy\n\n- Unit title (set by the specification, not written by you): " + T.title + "\n- Goals (set): " + goalsOf(md).join("; ") + "\n- Grammar sections, fixed parts:\n\n" + E.fence(JSON.stringify(sectionsOf(S, id).map(fixedSection), null, 1), "json") + "\n\n" +
-    "- Dialogue cast: " + JSON.stringify((T.dialogue || {}).cast || {}) + "\n- Transaction: title " + JSON.stringify(T.pratica.title) + ", cast " + JSON.stringify(roles ? roles.cast : {}) + ", learner " + JSON.stringify(roles ? roles.learner : "") + "\n" +
+    "- Dialogue cast: " + JSON.stringify(dialogueCast(S, id)) + "\n- Transaction: title " + JSON.stringify(T.pratica.title) + ", cast " + JSON.stringify(roles ? roles.cast : {}) + ", learner " + JSON.stringify(roles ? roles.learner : "") + "\n" +
     "- Everyday texts (`realia`), in this order: " + (T.pratica.realia || []).map((r, i) => (i + 1) + ". type `" + r.type + "`").join(", ") + " (the shape of each type is under \"Everyday texts: the shape of each type\")\n" +
     "- Monologues (`listen`), in this order: " + (mono.map((m, i) => (i + 1) + ". kind `" + m.kind + "`, voice `" + m.voice + "`, " + KC.listenWords.join("-") + " words").join(", ") || "none") + "\n" +
     "- Writing task 1: " + (T.writing1 ? "yes, `words: " + JSON.stringify(KC.task1) + "`, model " + KC.task1.join("-") + " words" : "none (leave `writing` out)") + "; writing task 2: " + (T.writing2 === "request" ? "a request, `writing2: { kind: \"request\", prompt, words: " + JSON.stringify(KC.task2) + ", model }`, model " + KC.task2.join("-") + " words" : T.writing2 === "form" ? "the form of the everyday texts, filled in by the learner from its source: send only `writing2: { kind: \"form\", prompt }` with a one-line English instruction (the form itself is the everyday text of type `form`)" : "none (leave `writing2` out)") + "\n" +
     "- Questions are " + (qlangIt(S, id) ? "in Italian with an English gloss" : "in English") + " (they come in a later step, not now).\n\n";
   mdx += "## The unit's headwords (from the ledger)\n\n" + Lg.units[id].fields.map((f) => "### " + f.name + "\n\n" + f.words.map((w) => "- `" + w.it + "` (" + w.en + ")" + (w.src === "kept" || w.src === "a2" ? keptLine(w) : "")).join("\n")).join("\n\n") + "\n\n" +
     "Every headword gets exactly one vocabulary entry [Italian, English, example, translation of the example]: the headword as written, a short English gloss (no two the same), an example sentence that uses the headword, and its faithful English.\n\n";
-  mdx += "## Words known before this unit\n\n" + (earlier.map((u) => u + ": " + unitWords(Lg, u).map((w) => w.it).join(", ")).join("\n\n") || "(none: this is the first unit)") + "\n\n" +
+  // the published levels below (A1 before a staged A2): known whole, their headwords and grammar listed
+  const lower = L.LEVELS.slice(0, L.LEVELS.indexOf(S.lv)).filter((l) => S.old[l]);
+  const lowerWords = lower.map((l) => "All of " + l.toUpperCase() + " (published; every word and form in it is known, not only these headwords): " + uniq(S.old[l].units.flatMap((u) => u.vocab.map((v) => v[0]))).join(", ")).join("\n\n");
+  mdx += "## Words known before this unit\n\n" + [lowerWords, earlier.map((u) => u + ": " + unitWords(Lg, u).map((w) => w.it).join(", ")).join("\n\n") || (lower.length ? "" : "(none: this is the first unit)")].filter(Boolean).join("\n\n") + "\n\n" +
     "Also always allowed: articles, prepositions (with and without the article), subject and object pronouns, e, o, ma, che, non, se; the forms in the tables and in backticks in this unit's specification; numbers, days, months and times from the unit that links them in Le basi (see the rules)" + (BASI_DECKS[S.lv] && S.ids.indexOf(BASI_DECKS[S.lv].alphabet) >= 0 && S.ids.indexOf(BASI_DECKS[S.lv].alphabet) <= S.ids.indexOf(id) ? "; the names of the letters and `chiocciola`, `punto`, `trattino` (Le basi, the alphabet)" : "") + (BASI_DECKS[S.lv] && S.ids.indexOf(BASI_DECKS[S.lv].countries) >= 0 && S.ids.indexOf(BASI_DECKS[S.lv].countries) <= S.ids.indexOf(id) ? "; the countries, nationalities and capitals of Le basi" : "") +
       fixedPhrases(S).filter((f) => S.ids.indexOf(f.from) <= S.ids.indexOf(id)).map((f) => "; " + f.phrases.map((p) => "`" + p + "`").join(", ") + " as fixed phrases (from " + f.from + ")").join("") + "; the names of the cast sheet.\n\n" +
-    "Grammar of the earlier units: " + (earlier.map((u) => u + ": " + sectionsOf(S, u).map((s) => s.h).join("; ")).join(" | ") || "(none)") + "\n\n";
+    "Grammar of the earlier units: " + (lower.map((l) => l.toUpperCase() + " (all known): " + S.old[l].units.map((u) => u.grammar.map((g) => g.h).join("; ")).join("; ")).concat(earlier.map((u) => u + ": " + sectionsOf(S, u).map((s) => s.h).join("; "))).join(" | ") || "(none)") + "\n\n";
   if (K.text) mdx += "## Kept material (quoted in full)\n\n" + K.text + "\n\n";
   const used = uniq((T.pratica.realia || []).map((r) => r.type));
   mdx += "## Everyday texts: the shape of each type\n\nEvery everyday text has `type`, `title` (Italian) and `en` (its English, for the learner, as \"Texts: what has English\" says for its type), and the fields of its type. This unit uses " + used.map((t) => "`" + t + "`").join(", ") + ".\n\n" +
@@ -1382,7 +1408,7 @@ function coreImport(S, id) {
     return null;
   };
   const cands = (k) => { const v = x[k]; if (v === undefined) return []; if (!Array.isArray(v) || v.length > 2) { drop(k, "a list of one or two candidates"); return []; } return v; };
-  const dcast = (T.dialogue || {}).cast || {};
+  const dcast = dialogueCast(S, id);
   cands("dialogue").forEach((d0, n) => {
     const key = "dialogue:" + "AB"[n] + R, bad = [], d = d0 && typeof d0 === "object" ? strip(key, d0, ["tf", "order", "questions"]) : d0;
     if (!d || !isS(d.title) || !isS(d.setting) || !Array.isArray(d.lines)) return drop(key, "title, setting and lines are required");
@@ -2513,4 +2539,4 @@ module.exports = function next(env) {
 module.exports.NEXT_STEPS = ["ledger", "core", "practice", "solve", "exam", "status", "fix", "cast", "unitread"];
 module.exports.stageProblems = stageProblems;
 // for tests/content-pipeline.test.js, whose stand-in solvers answer as the packets show the items
-module.exports._internals = { chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };
+module.exports._internals = { dialogueCast, chunkWords, castNames, examKeys, examUnitTasks, examNear, examRepeat, examRepeatWhy, examTopic, recordPoints, madeTraps, readmeCoreOf: readmeCore, packetOf: packet, stageProblems, validateStaged, newProblems, practiceGate, solvePackets, solveJudge, drillGate, writeStaged, stagedModule, texts, holderOf, readPrepare, readImport, sentencesOfUnit, originality, keptOf, countsOf, qlangIt, textSentences, PHONE_RULE, CLOCK_RULE, ORIGINALITY_RULE, HINT_RULE, DRILL_COPY_RULE, TEXT_RULES, REALIA_SHAPE, realiaShown, unitWords, formulaWords, laterOf, sectionsOf, fixedSection, stateFile, coreState, rngOf, oldUnit, requiredPhrases, stageWarnings, isVariant, softField, lineProof, orderShown, letters, js, specWords, fixedPhrases, basiKnown, openWords, textLex, formulaOf, phoneLines, drillCopy, hintNext, pointRun, allowOf, setup: (env) => { E = env; return setup(); }, withMergeLock, enShapeProblem, readItemsOf, verdictOf, lexFor, unknownIn, ledgerOf, saidBefore, keptOf };

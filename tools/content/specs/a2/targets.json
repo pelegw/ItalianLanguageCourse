@@ -3723,7 +3723,7 @@
    "headwords": 40,
    "fields": [
     {
-     "name": "phone and e-mail formulas",
+     "name": "calling a service, complaints and e-mails",
      "headwords": 10,
      "kept": [],
      "fromA2": [],
@@ -3870,7 +3870,7 @@
    "title": "Coinquilini",
    "part": 4,
    "qlang": "it",
-   "headwords": 47,
+   "headwords": 46,
    "fields": [
     {
      "name": "room and flat adverts",
@@ -3900,7 +3900,7 @@
     },
     {
      "name": "the flat and furniture beyond A1",
-     "headwords": 18,
+     "headwords": 16,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -3919,15 +3919,13 @@
       "la forma",
       "rettangolare",
       "morbido",
-      "duro",
-      "liscio",
-      "ruvido"
+      "duro"
      ],
-     "toChoose": 18
+     "toChoose": 16
     },
     {
      "name": "living together and house rules",
-     "headwords": 9,
+     "headwords": 10,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -3939,9 +3937,10 @@
       "disturbare",
       "ospitare",
       "il silenzio",
-      "la convivenza"
+      "la convivenza",
+      "il coniuge"
      ],
-     "toChoose": 9
+     "toChoose": 10
     },
     {
      "name": "young people and home",
@@ -4028,7 +4027,7 @@
    "title": "Benvenuta, Lia!",
    "part": 4,
    "qlang": "it",
-   "headwords": 51,
+   "headwords": 52,
    "fields": [
     {
      "name": "birth and babies",
@@ -4055,7 +4054,7 @@
     },
     {
      "name": "relatives and godparents",
-     "headwords": 12,
+     "headwords": 11,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -4065,18 +4064,17 @@
       "la sorellastra",
       "il genero",
       "la nuora",
-      "il coniuge",
       "il compagno",
       "il figlio unico",
       "il bisnonno",
       "il padrino",
       "la madrina"
      ],
-     "toChoose": 12
+     "toChoose": 11
     },
     {
      "name": "looks",
-     "headwords": 12,
+     "headwords": 14,
      "kept": [],
      "fromA2": [],
      "required": [
@@ -4091,9 +4089,11 @@
       "le lentiggini",
       "chiaro",
       "scuro",
-      "calvo"
+      "calvo",
+      "liscio",
+      "ruvido"
      ],
-     "toChoose": 12
+     "toChoose": 14
     },
     {
      "name": "presents and wishes",
