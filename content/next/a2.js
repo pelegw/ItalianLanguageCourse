@@ -5774,6 +5774,874 @@ ITALIANO.register({
           en: "Outside the wind was blowing and it was raining hard."
         }
       ]
+    },
+    {
+      id: "a2-07",
+      title: "Quale offerta?",
+      subtitle: "Comparing offers, films and series",
+      goals: [
+        "Compare two offers, two things or two people: price, speed, quality",
+        "Say what is better, worse, very good or very bad",
+        "Say what an offer has and does not have (sia ... che, né ... né) and choose between two (o ... o)",
+        "Talk about films and series: genre, plot, characters, what you liked",
+        "Choose and sign up for a phone or internet contract at a shop"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "phone, internet and contracts", from: 0, to: 14 },
+        { en: "films and series", from: 15, to: 29 },
+        { en: "comparing and judging", from: 30, to: 43 }
+      ],
+      vocab: [
+        ["il contratto", "contract", "Ho firmato il contratto per la fibra giovedì.", "I signed the contract for fibre on Thursday."],
+        ["la tariffa", "rate, plan", "Con questa tariffa hai minuti illimitati.", "With this plan you have unlimited minutes."],
+        ["il canone", "monthly fee", "Il canone di questa offerta è basso.", "This offer's monthly fee is low."],
+        ["il gestore", "provider", "Il mio gestore ha offerte economiche.", "My provider has cheap offers."],
+        ["la fibra", "fibre broadband", "In questa strada c'è la fibra.", "There is fibre broadband in this street."],
+        ["la connessione", "connection", "Senza connessione non posso lavorare.", "Without a connection I can't work."],
+        ["il modem", "modem", "Il tecnico porta il modem mercoledì.", "The technician brings the modem on Wednesday."],
+        ["la rete", "network", "In questo bar la rete non funziona.", "In this café the network doesn't work."],
+        ["la SIM", "SIM card", "Ho comprato una SIM italiana a settembre.", "I bought an Italian SIM card in September."],
+        ["ricaricare", "to top up, to recharge", "Devo ricaricare la SIM: non ho più Giga.", "I have to top up the SIM: I have no more Giga."],
+        ["scaricare", "to download", "Stasera scarico un film per il viaggio.", "Tonight I'm downloading a film for the journey."],
+        ["illimitato", "unlimited", "L'offerta ha minuti illimitati.", "The offer has unlimited minutes."],
+        ["mensile", "monthly", "Il costo mensile è di ventisei euro e novanta.", "The monthly cost is twenty-six euros ninety."],
+        ["disdire", "to cancel", "Puoi disdire il contratto quando vuoi.", "You can cancel the contract whenever you want."],
+        ["gratuito", "free of charge", "L'attivazione è gratuita fino al trenta novembre.", "Activation is free of charge until 30 November."],
+        ["ridere", "to laugh", "Abbiamo riso tutta la sera.", "We laughed all evening."],
+        ["annoiarsi", "to get bored", "Mi annoio quando non ho niente da fare.", "I get bored when I have nothing to do."],
+        ["la serie", "series", "Questa serie ha tre stagioni.", "This series has three seasons."],
+        ["la puntata", "episode", "Ogni puntata dura cinquanta minuti.", "Each episode lasts fifty minutes."],
+        ["la stagione", "season (of a series)", "La terza stagione è più divertente della seconda.", "The third season is funnier than the second."],
+        ["il regista", "director", "Il regista di questo film è giovane.", "The director of this film is young."],
+        ["il genere", "genre", "Che genere di film ti piace?", "What genre of film do you like?"],
+        ["la commedia", "comedy", "Stasera guardiamo una commedia italiana.", "Tonight we're watching an Italian comedy."],
+        ["il film d'azione", "action film", "Kenji guarda spesso i film d'azione.", "Kenji often watches action films."],
+        ["drammatico", "dramatic", "Ingrid preferisce le serie drammatiche.", "Ingrid prefers drama series."],
+        ["la trama", "plot", "La trama è difficile da capire.", "The plot is hard to understand."],
+        ["il personaggio", "character", "Il mio personaggio preferito è il nonno.", "My favourite character is the grandfather."],
+        ["la recensione", "review", "Ho letto una recensione ottima di questa serie.", "I read an excellent review of this series."],
+        ["lo schermo", "screen", "Lo schermo del cellulare è troppo piccolo per i film.", "The mobile's screen is too small for films."],
+        ["originale", "original", "Guardo le serie in versione originale.", "I watch series in the original version."],
+        ["il costo della vita", "cost of living", "Il costo della vita è più basso al Sud.", "The cost of living is lower in the South."],
+        ["conveniente", "good value", "Corallo Fibra è più conveniente di Corallo Tutto.", "Corallo Fibra is better value than Corallo Tutto."],
+        ["la differenza", "difference", "Tra le due offerte c'è una grande differenza di prezzo.", "There's a big price difference between the two offers."],
+        ["il vantaggio", "advantage", "Il vantaggio della fibra è la velocità.", "The advantage of fibre is speed."],
+        ["lo svantaggio", "disadvantage", "Lo svantaggio di Corallo Tutto è il contratto di due anni.", "The disadvantage of Corallo Tutto is the two-year contract."],
+        ["la qualità", "quality", "La qualità del video è ottima.", "The video quality is excellent."],
+        ["valere la pena", "to be worth it", "Vale la pena guardare questa serie: è bellissima.", "It's worth watching this series: it's wonderful."],
+        ["uguale", "the same, equal", "Il prezzo è uguale per tutti.", "The price is the same for everyone."],
+        ["simile", "similar", "Le due serie sono molto simili.", "The two series are very similar."],
+        ["adatto", "suitable", "Questo film non è adatto ai bambini.", "This film isn't suitable for children."],
+        ["veloce", "fast, quick", "Ho bisogno di una connessione veloce.", "I need a fast connection."],
+        ["lento", "slow", "L'autobus per il porto è lento.", "The bus to the port is slow."],
+        ["la velocità", "speed", "La velocità della fibra arriva fino a un Giga.", "Fibre speed goes up to one Giga."],
+        ["la scelta", "choice", "È una scelta difficile.", "It's a difficult choice."]
+      ],
+      grammar: [
+        {
+          h: "Comparatives: più / meno ... di or che; tanto ... quanto, come",
+          table: [
+            ["più ... di + name", "Corallo Tutto è più caro di Corallo Fibra.", "Corallo Tutto is more expensive than Corallo Fibra."],
+            ["meno ... di + pronoun", "Ingrid guarda meno serie di lui.", "Ingrid watches fewer series than him."],
+            ["più di + number", "Ingrid ha speso più di trenta euro di ricariche.", "Ingrid spent more than thirty euros on top-ups."],
+            ["più ... che + two adjectives", "Questa commedia è più divertente che interessante.", "This comedy is more fun than interesting."],
+            ["più ... che + two nouns", "Guardo più serie che film.", "I watch more series than films."],
+            ["meno ... che + two places", "Internet costa meno in Italia che in Norvegia.", "Internet costs less in Italy than in Norway."],
+            ["più ... che + two verbs", "Per me è più bello leggere che guardare la TV.", "For me reading is nicer than watching TV."],
+            ["tanto quanto", "La SIM di Kenji costa tanto quanto la mia.", "Kenji's SIM costs as much as mine."],
+            ["come", "Corallo Fibra è veloce come Corallo Tutto.", "Corallo Fibra is as fast as Corallo Tutto."]
+          ],
+          tcols: "eie",
+          body: "**più** (more) and **meno** (less) go before the adjective, the adverb or the noun: **più caro**, **meno veloce**, **più serie**. A1's **di più** and **di meno** (**costa di più**) still work at the end of a sentence.\n\nThe second term takes **di** when you compare two nouns, names or pronouns: **Corallo Tutto è più caro di Corallo Fibra**. When the noun has an article, the article joins **di**: **della fibra**, **del telefono**, **dei film**. After **di** a pronoun is a stressed pronoun: **di me**, **di te**, **di lui**, **di noi** (never **di io**). Before a number you also say **più di** / **meno di**: **più di trenta euro**, **meno di un'ora**.\n\nThe second term takes **che** when you compare two words of the same kind about one thing: two adjectives (**più divertente che interessante**), two verbs (**più bello leggere che guardare la TV**), two nouns of quantity (**più serie che film**), or two phrases that begin with a preposition, or two adverbs (**costa meno in Italia che in Norvegia**, **più di sera che di mattina**).\n\nEquality: **(tanto) ... quanto** and **(così) ... come**: **veloce come**, **(tanto) veloce quanto**. Before an adjective, **tanto** and **così** may be left out; **tanto** goes with **quanto**, **così** with **come**. After a verb the course writes **tanto quanto** (**La mia SIM costa tanto quanto la tua**), but **costa quanto la tua** and **costa come la tua** are right too.\n\nTwo new participles: **spendere** → **speso** (**Ho speso più di trenta euro**), and **disdire** (to cancel), which goes like **dire** (**disdico**, **disdici**, **disdice** ...) → **disdetto** (**Ho disdetto il contratto norvegese**).",
+          examples: [
+            ["Corallo Fibra costa meno di Corallo Tutto ogni mese.", "Corallo Fibra costs less than Corallo Tutto every month."],
+            ["Kenji guarda più commedie che serie drammatiche.", "Kenji watches more comedies than drama series."],
+            ["Il caffè costa meno a Cagliari che a Milano.", "Coffee costs less in Cagliari than in Milan."],
+            ["Il modem di Corallo Fibra è veloce come quello di Corallo Tutto.", "Corallo Fibra's modem is as fast as Corallo Tutto's."]
+          ]
+        },
+        {
+          h: "Migliore, peggiore, meglio, peggio; -issimo, ottimo, pessimo",
+          table: [
+            ["migliore", "Per me Corallo Fibra è migliore di Corallo Tutto.", "For me Corallo Fibra is better than Corallo Tutto."],
+            ["migliori", "Le offerte di novembre sono migliori di quelle di ottobre.", "November's offers are better than October's."],
+            ["peggiore", "La connessione del telefono è peggiore della fibra.", "The phone's connection is worse than fibre."],
+            ["meglio", "Con la fibra il video funziona meglio.", "With fibre video works better."],
+            ["meglio di", "Kenji conosce le offerte meglio di me.", "Kenji knows the offers better than me."],
+            ["peggio", "Di sera la rete va peggio.", "In the evening the network is worse."],
+            ["minore", "Corallo Fibra ha un costo minore.", "Corallo Fibra has a lower cost."],
+            ["divertentissima", "Abbiamo scelto una serie divertentissima.", "We chose a really funny series."],
+            ["lunghissime", "Le puntate sono lunghissime.", "The episodes are very long."],
+            ["ottimo, pessimo", "La qualità è ottima, ma il finale è pessimo.", "The quality is excellent, but the ending is awful."],
+            ["massimo", "Il canone massimo è di 39,90 euro al mese.", "The highest monthly fee is 39.90 euros."]
+          ],
+          tcols: "iie",
+          body: "**migliore** (better) and **peggiore** (worse) are adjectives: they go with a noun and agree in number only: **un'offerta migliore**, **due offerte migliori**. Never **migliora**: that is a verb. They are the usual comparatives of **buono** and **cattivo** for quality (an offer, a connection, a service). For taste and for a person's character, **più buono** and **più cattivo** are normal too: **Questa torta è più buona**, **È più buono di suo fratello**.\n\n**meglio** (better) and **peggio** (worse) are adverbs: they go with a verb and never change: **funziona meglio**, **di sera la rete va peggio**, **Ingrid sta meglio**. They take the place of 'more well' and 'more badly': for 'better' and 'worse' Italian does not say **più bene** or **più male**. Quick test: if you could say **buono** / **cattivo** about quality, use **migliore** / **peggiore**; if you could say **bene** / **male**, use **meglio** / **peggio**.\n\n**maggiore** and **minore** mean 'bigger' and 'smaller' for amounts (**un costo minore**) and 'older' and 'younger' for brothers and sisters (**mio fratello maggiore**). For brothers and sisters **più grande** and **più piccolo** are right too; a cost or a price is **più alto** or **più basso**.\n\n**-issimo** means **molto** + adjective: take the masculine plural, drop its **-i** and add **-issimo**, **-issima**, **-issimi**, **-issime**: **caro**, **cari** → **carissimo**; **veloce**, **veloci** → **velocissima**; **bello**, **belli** → **bellissime**. The same rule gives the spelling of adjectives in **-co**, **-go** and **-io**: **poco**, **pochi** → **pochissimi**; **lungo**, **lunghi** → **lunghissime**; **stanco**, **stanchi** → **stanchissimo**; **simpatico**, **simpatici** → **simpaticissimo**; **pratico**, **pratici** → **praticissimo**; **vecchio**, **vecchi** → **vecchissimo**. Adverbs take it too: **benissimo**, **malissimo**, **prestissimo**. Adjectives that are already 'complete' do not take it: **illimitato**, **mensile**, **uguale**. **ottimo** (very good, excellent) and **pessimo** (very bad, awful) already mean 'very good' and 'very bad'; **massimo** (highest, maximum) and **minimo** (lowest, minimum) already mean 'the highest' and 'the lowest'; none of them takes **molto**, **più** or **-issimo**: never **molto ottimo**, **più ottimo**, **ottimissimo**.\n\nTwo new participles: **scegliere** → **scelto** (**Abbiamo scelto una serie divertentissima**) and **ridere** → **riso** (**Abbiamo riso tutta la sera**).",
+          examples: [
+            ["La seconda stagione è migliore della prima.", "The second season is better than the first."],
+            ["Con la fibra Kenji lavora meglio da casa.", "With fibre Kenji works better from home."],
+            ["Il film dura tre ore: è lunghissimo.", "The film lasts three hours: it's very long."],
+            ["La recensione è pessima, ma a me il film piace.", "The review is awful, but I like the film."]
+          ]
+        },
+        {
+          h: "Sia ... che, né ... né, o ... o",
+          table: [
+            ["sia ... che (two things)", "L'offerta ha sia la fibra che la SIM.", "The offer has both fibre and a SIM."],
+            ["sia ... che (subject)", "Sia Ingrid che Kenji guardano le serie.", "Both Ingrid and Kenji watch series."],
+            ["non ... né ... né (after the verb)", "Non voglio né la TV né una nuova SIM.", "I want neither the TV nor a new SIM."],
+            ["né ... né (subject)", "Né il modem né l'attivazione sono a pagamento.", "Neither the modem nor the activation costs anything."],
+            ["né ... né (adjectives)", "La serie non è né bella né brutta.", "The series is neither good nor bad."],
+            ["o ... o (two sentences)", "O prendo la fibra o resto senza Internet.", "Either I get fibre or I stay without internet."],
+            ["o ... o (a choice)", "Stasera guardiamo o una commedia o un film d'azione.", "Tonight we'll watch either a comedy or an action film."]
+          ],
+          tcols: "mie",
+          body: "**sia A che B** means 'both A and B' (**sia ... sia** is also right). When the two are the subject, the verb is plural: **Sia Ingrid che Kenji guardano le serie**.\n\n**né A né B** means 'neither A nor B'. After the verb it needs **non** before the verb: **Non voglio né la TV né la SIM**. At the start of the sentence, as the subject, it takes no **non**, and the verb is usually plural: **Né il modem né l'attivazione sono a pagamento**. It turns **sia ... che** into the negative: **Ho sia la fibra che la SIM** → **Non ho né la fibra né la SIM**.\n\n**o A o B** means 'either A or B': one of the two and not both: **O prendo la fibra o resto senza Internet**. Between two choices **oppure** (or) is also used.\n\nAll three work with pronouns too: **né io né lui**, **sia a me che a te**.",
+          examples: [
+            ["Corallo Tutto offre sia i film che le serie.", "Corallo Tutto offers both films and series."],
+            ["Mio padre non guarda né le commedie né i film d'azione.", "My father watches neither comedies nor action films."],
+            ["Sia Nour che Tiago lavorano molto.", "Both Nour and Tiago work a lot."],
+            ["Stasera o guardiamo una serie o leggiamo un libro.", "Tonight either we watch a series or we read a book."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Secondo me questa serie è bellissima.", "In my opinion this series is wonderful."],
+        ["Vale la pena.", "It's worth it."],
+        ["Conviene di più.", "It's better value."],
+        ["Non mi convince.", "It doesn't convince me."],
+        ["Qual è la differenza?", "What's the difference?"],
+        ["Non fa per me.", "It's not for me."],
+        ["Che noia! Questa puntata non finisce mai.", "How boring! This episode never ends."],
+        ["Questa tariffa è molto più economica.", "This plan is much cheaper."],
+        ["Le due offerte sono uguali.", "The two offers are the same."],
+        ["Quale offerta è migliore?", "Which offer is better?"],
+        ["Con la fibra tutto funziona meglio.", "With fibre everything works better."],
+        ["Ho sia Internet che la televisione.", "I have both internet and television."],
+        ["Non voglio né il modem né la SIM.", "I want neither the modem nor the SIM."],
+        ["Scegli tu: o una commedia o un film drammatico.", "You choose: either a comedy or a drama film."],
+        ["Il mio genere preferito è la commedia.", "My favourite genre is comedy."],
+        ["Abbiamo riso tantissimo.", "We laughed a great deal."],
+        ["Questa serie è lunghissima.", "This series is very long."],
+        ["È un'offerta molto conveniente.", "It's a very good-value offer."],
+        ["Quanto hai speso questo mese?", "How much did you spend this month?"],
+        ["Ho disdetto il vecchio contratto.", "I've cancelled the old contract."]
+      ],
+      dialogue: {
+        title: "Due offerte sul tavolo",
+        setting: "Monday 28 October, about eight in the evening, in the kitchen of flat 3B. Kenji has come up from 2A; Linea Corallo's two leaflets are on the table.",
+        cast: { Ingrid: "f", Kenji: "m" },
+        lines: [
+          [
+            "Ingrid",
+            "Guarda, Kenji: queste sono le due offerte di Linea Corallo. A casa non ho ancora Internet, e a ottobre ho speso più di trenta euro di ricariche.",
+            "Look, Kenji: these are Linea Corallo's two offers. I still don't have internet at home, and in October I spent more than thirty euros on top-ups."
+          ],
+          [
+            "Kenji",
+            "Le conosco bene. Secondo me Corallo Tutto conviene di più: ha sia la fibra che la SIM, e c'è anche Corallo TV.",
+            "I know them well. In my opinion Corallo Tutto is better value: it has both fibre and a SIM, and there's Corallo TV too."
+          ],
+          ["Ingrid", "Ma io una SIM ce l'ho già, e mi basta. Qual è la differenza tra le due?", "But I already have a SIM, and it's enough for me. What's the difference between the two?"],
+          [
+            "Kenji",
+            "Corallo Fibra costa meno di Corallo Tutto: ventisei euro e novanta al mese. E non ha né costi di attivazione né contratti lunghi: puoi disdire quando vuoi.",
+            "Corallo Fibra costs less than Corallo Tutto: twenty-six euros ninety a month. And it has neither activation costs nor long contracts: you can cancel whenever you want."
+          ],
+          ["Ingrid", "E la velocità? Corallo Fibra è più lenta?", "And the speed? Is Corallo Fibra slower?"],
+          ["Kenji", "No, la velocità è uguale: è veloce come l'altra.", "No, the speed is the same: it's as fast as the other one."],
+          [
+            "Ingrid",
+            "E Corallo Tutto costa meno il primo anno che dopo: con lo sconto trentaquattro euro e novanta, poi trentanove euro e novanta. È più caro di Corallo Fibra.",
+            "And Corallo Tutto costs less in the first year than afterwards: with the discount thirty-four euros ninety, then thirty-nine euros ninety. It's more expensive than Corallo Fibra."
+          ],
+          [
+            "Kenji",
+            "Sì, ma pensa a Corallo TV: ci sono film d'azione e commedie. Quattro piani senza ascensore è divertentissima: domenica io e Tiago abbiamo guardato tre puntate e abbiamo riso tutto il pomeriggio.",
+            "Yes, but think of Corallo TV: there are action films and comedies. Quattro piani senza ascensore is really funny: on Sunday Tiago and I watched three episodes and we laughed all afternoon."
+          ],
+          [
+            "Ingrid",
+            "Io guardo la TV molto meno di te. E con i film d'azione mi annoio. Che noia! Le serie drammatiche mi piacciono di più.",
+            "I watch TV much less than you. And I get bored with action films. How boring! I like drama series more."
+          ],
+          ["Kenji", "Ci sono anche serie drammatiche, ma sono lunghissime.", "There are drama series too, but they're very long."],
+          [
+            "Ingrid",
+            "Per me una serie lunga è migliore di un film. Ma Corallo Tutto non mi convince, non fa per me: o prendo Corallo Fibra o niente.",
+            "For me a long series is better than a film. But Corallo Tutto doesn't convince me, it's not for me: either I get Corallo Fibra or nothing."
+          ],
+          ["Kenji", "Va bene, la scelta è tua. E con la fibra lavori meglio anche da casa.", "All right, the choice is yours. And with fibre you work better from home too."],
+          ["Ingrid", "Sì. Giovedì vado al negozio, perché venerdì è festa e Linea Corallo è chiusa.", "Yes. On Thursday I'm going to the shop, because Friday is a holiday and Linea Corallo is closed."],
+          ["Kenji", "Brava: vale la pena avere Internet veloce a casa.", "Good for you: it's worth having fast internet at home."]
+        ],
+        questions: [
+          {
+            q: "Quanto ha speso Ingrid di ricariche a ottobre?",
+            options: ["Ventisei euro e novanta", "Meno di trenta euro", "Più di trenta euro"],
+            a: 2,
+            en: "How much did Ingrid spend on top-ups in October?"
+          },
+          {
+            q: "Secondo Kenji, quale offerta conviene di più?",
+            options: ["Corallo Tutto", "Corallo TV", "Corallo Fibra"],
+            a: 0,
+            en: "According to Kenji, which offer is better value?"
+          },
+          {
+            q: "Che cosa dice Kenji della velocità delle due offerte?",
+            options: ["Corallo Fibra è più lenta", "È uguale", "Corallo Tutto è più lento"],
+            a: 1,
+            evidence: "la velocità è uguale: è veloce come l'altra",
+            why: { "Corallo Fibra è più lenta": "Kenji says no: the speed is the same.", "Corallo Tutto è più lento": "Kenji says the speed is the same for both." },
+            en: "What does Kenji say about the speed of the two offers?"
+          },
+          {
+            q: "Quanto costa Corallo Tutto dopo il primo anno?",
+            options: ["Trentanove euro e novanta", "Trentaquattro euro e novanta", "Ventisei euro e novanta"],
+            a: 0,
+            en: "How much does Corallo Tutto cost after the first year?"
+          },
+          {
+            q: "Che cosa hanno fatto Kenji e Tiago domenica?",
+            options: ["Hanno guardato una serie drammatica", "Hanno guardato un film d'azione", "Hanno guardato tre puntate di Quattro piani senza ascensore"],
+            a: 2,
+            en: "What did Kenji and Tiago do on Sunday?"
+          },
+          {
+            q: "Che cosa succede a Ingrid con i film d'azione?",
+            options: ["Si spaventa", "Si annoia", "Ride molto"],
+            a: 1,
+            en: "What happens to Ingrid with action films?"
+          }
+        ],
+        order: [[8, 12]]
+      },
+      drills: [
+        { q: "Il mio cellulare è più vecchio ___ tuo.", a: "del", options: ["che", "del", "di"], en: "My mobile is older than yours. (informal)", g: 0 },
+        { q: "La tariffa di Lucrezia costa più ___ mia.", a: "della", options: ["di", "della", "che"], en: "Lucrezia's plan costs more than mine.", g: 0 },
+        { q: "Le commedie sono più divertenti ___ film drammatici.", a: "dei", options: ["che", "dei", "di"], en: "Comedies are funnier than drama films.", g: 0 },
+        { q: "Nuoro è più piccola ___ Sassari.", a: "di", options: ["come", "di", "che"], en: "Nuoro is smaller than Sassari.", g: 0 },
+        { q: "Questo film è più noioso ___ interessante.", a: "che", options: ["di", "come", "che"], en: "This film is more boring than interesting.", g: 0 },
+        { q: "Per Ingrid è più facile scrivere ___ parlare.", a: "che", options: ["di", "come", "che"], en: "For Ingrid writing is easier than speaking.", g: 0 },
+        { q: "Per Michele è più divertente sciare ___ nuotare.", a: "che", options: ["come", "che", "di"], en: "For Michele skiing is more fun than swimming.", g: 0 },
+        { q: "Rosalba lavora più di notte ___ di giorno.", a: "che", options: ["come", "di", "che"], en: "Rosalba works more at night than during the day.", g: 0 },
+        {
+          q: "La connessione è più lenta in campagna ___ in città.",
+          a: "che",
+          options: ["di", "come", "che"],
+          en: "The connection is slower in the countryside than in town.",
+          g: 0
+        },
+        { q: "Questa serie ha più ___ trenta puntate.", a: "di", options: ["di", "che", "come"], en: "This series has more than thirty episodes.", g: 0 },
+        { q: "Il film dura meno ___ due ore.", a: "di", options: ["di", "che", "come"], en: "The film lasts less than two hours.", g: 0 },
+        { q: "Michele guarda più serie di ___.", a: "me", options: ["me", "mi", "io"], en: "Michele watches more series than me.", g: 0 },
+        { q: "Mio fratello è più alto di ___.", a: "te", options: ["te", "ti", "tu"], en: "My brother is taller than you. (informal)", g: 0 },
+        { q: "Il modem nuovo è lento ___ quello vecchio.", a: "come", options: ["come", "che", "di"], en: "The new modem is as slow as the old one.", g: 0 },
+        {
+          q: "Ieri Selin ha ___ cinquanta euro al mercato.",
+          a: "speso",
+          options: ["spendito", "spenduto", "speso"],
+          en: "Yesterday Selin spent fifty euros at the market.",
+          g: 0,
+          base: "spendere",
+          typed: true
+        },
+        {
+          q: "Lucrezia ha ___ il contratto del telefono fisso.",
+          a: "disdetto",
+          options: ["disdetto", "disdicato", "disdito"],
+          en: "Lucrezia has cancelled the landline contract.",
+          g: 0,
+          base: "disdire",
+          typed: true
+        },
+        {
+          q: "Questa tariffa è ___ di quella del mio vecchio gestore.",
+          a: "migliore",
+          options: ["migliore", "migliori", "migliora"],
+          en: "This plan is better than my old provider's.",
+          g: 1
+        },
+        {
+          q: "Ho trovato un'offerta ___: costa meno e ha più Giga.",
+          a: "migliore",
+          options: ["migliore", "più buona", "peggio"],
+          en: "I found a better offer: it costs less and has more Giga.",
+          g: 1
+        },
+        {
+          q: "Le recensioni di questa serie sono ___ di quelle del film.",
+          a: "migliori",
+          options: ["migliori", "migliore", "migliora"],
+          en: "This series' reviews are better than the film's.",
+          g: 1
+        },
+        {
+          q: "Ho un gestore ___ del tuo: la rete non funziona mai.",
+          a: "peggiore",
+          options: ["peggiori", "peggiore", "peggiora"],
+          en: "I have a worse provider than yours: the network never works. (informal)",
+          g: 1
+        },
+        {
+          q: "Con il nuovo modem la connessione funziona ___.",
+          a: "meglio",
+          options: ["migliori", "migliore", "meglio"],
+          en: "With the new modem the connection works better.",
+          g: 1
+        },
+        { q: "Dopo la medicina Mirella sta ___.", a: "meglio", options: ["migliore", "più meglio", "meglio"], en: "After the medicine Mirella feels better.", g: 1 },
+        { q: "Ilenia scia ___ di suo fratello.", a: "meglio", options: ["più buono", "migliore", "meglio"], en: "Ilenia skis better than her brother.", g: 1 },
+        { q: "Senza occhiali vedo ___.", a: "peggio", options: ["pessimo", "peggiore", "peggio"], en: "Without glasses I see worse.", g: 1 },
+        {
+          q: "Oggi Dario sta ___ di ieri: ha la febbre alta.",
+          a: "peggio",
+          options: ["peggio", "peggiori", "peggiore"],
+          en: "Today Dario feels worse than yesterday: he has a high temperature.",
+          g: 1
+        },
+        { q: "Mio fratello ___ abita a Nuoro.", a: "minore", options: ["minimo", "meno", "minore"], en: "My younger brother lives in Nuoro.", g: 1 },
+        {
+          q: "La velocità ___ di questa connessione è un Giga.",
+          a: "massima",
+          options: ["massimo", "massima", "molto massima"],
+          en: "The maximum speed of this connection is one Giga.",
+          g: 1
+        },
+        {
+          q: "Questo telefono è ___: costa mille euro.",
+          a: "carissimo",
+          options: ["molto carissimo", "carissimo", "carissima"],
+          en: "This phone is very expensive: it costs a thousand euros.",
+          g: 1
+        },
+        {
+          q: "La puntata di ieri sera era ___.",
+          a: "noiosissima",
+          options: ["noiosissima", "noiosissimo", "noiosissime"],
+          en: "Last night's episode was really boring.",
+          g: 1
+        },
+        {
+          q: "I personaggi di questa serie sono ___.",
+          a: "simpaticissimi",
+          options: ["simpaticissimi", "simpaticissime", "simpatichissimi"],
+          en: "The characters in this series are very likeable.",
+          g: 1
+        },
+        {
+          q: "Le tariffe di questo gestore sono ___.",
+          a: "economicissime",
+          options: ["economicissimi", "economichissime", "economicissime"],
+          en: "This provider's plans are very cheap.",
+          g: 1
+        },
+        {
+          q: "Dopo il trasloco Dario e suo fratello erano ___.",
+          a: "stanchissimi",
+          options: ["stanchissime", "stancissimi", "stanchissimi"],
+          en: "After the move Dario and his brother were exhausted.",
+          g: 1
+        },
+        { q: "La strada per Nuoro è ___.", a: "lunghissima", options: ["lunghissima", "lunghissimo", "lungissima"], en: "The road to Nuoro is very long.", g: 1 },
+        { q: "Il pesce di Gavino è ___.", a: "ottimo", options: ["ottimissimo", "molto ottimo", "ottimo"], en: "Gavino's fish is excellent.", g: 1 },
+        {
+          q: "La recensione dice che il finale è ___.",
+          a: "pessimo",
+          options: ["pessimo", "molto pessimo", "pessimissimo"],
+          en: "The review says that the ending is awful.",
+          g: 1
+        },
+        {
+          q: "Ieri sera abbiamo ___ un film d'azione.",
+          a: "scelto",
+          options: ["sceltato", "scelto", "sceglito"],
+          en: "Last night we chose an action film.",
+          g: 1,
+          base: "scegliere",
+          typed: true
+        },
+        { q: "Michele studia ___ l'inglese che il tedesco.", a: "sia", options: ["né", "sia", "o"], en: "Michele studies both English and German.", g: 2 },
+        {
+          q: "Questa offerta ha sia i minuti illimitati ___ cento Giga.",
+          a: "che",
+          options: ["e", "né", "che"],
+          en: "This offer has both unlimited minutes and a hundred Giga.",
+          g: 2
+        },
+        {
+          q: "Sia Rosalba che Gavino ___ a Cagliari.",
+          a: "abitano",
+          options: ["abita", "abitate", "abitano"],
+          en: "Both Rosalba and Gavino live in Cagliari.",
+          g: 2,
+          base: "abitare",
+          typed: true
+        },
+        {
+          q: "Sia la fibra che il modem ___ inclusi nel prezzo.",
+          a: "sono",
+          options: ["sono", "siamo", "è"],
+          en: "Both the fibre and the modem are included in the price.",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        { q: "Non mi piacciono ___ i film d'azione né le commedie.", a: "né", options: ["sia", "o", "né"], en: "I like neither action films nor comedies.", g: 2 },
+        { q: "Ottavio ___ beve né il caffè né il tè.", a: "non", options: ["o", "sia", "non"], en: "Ottavio drinks neither coffee nor tea.", g: 2 },
+        {
+          q: "Né il regista né gli attori ___ italiani.",
+          a: "sono",
+          options: ["sono", "è", "non sono"],
+          en: "Neither the director nor the actors are Italian.",
+          g: 2,
+          base: "essere",
+          typed: true
+        },
+        { q: "Il nuovo modem non è ___ veloce né lento.", a: "né", options: ["né", "sia", "o"], en: "The new modem is neither fast nor slow.", g: 2 },
+        { q: "Domani ___ vado al mare o resto a casa.", a: "o", options: ["o", "sia", "né"], en: "Tomorrow either I go to the seaside or I stay at home.", g: 2 },
+        {
+          q: "Per il trasloco possiamo noleggiare o un furgone ___ una macchina grande.",
+          a: "o",
+          options: ["né", "che", "o"],
+          en: "For the move we can rent either a van or a big car.",
+          g: 2
+        },
+        {
+          q: "Stasera ceniamo o a casa ___ in pizzeria.",
+          a: "o",
+          options: ["che", "e", "o"],
+          en: "Tonight we're having dinner either at home or at a pizzeria.",
+          g: 2
+        },
+        { q: "Puoi pagare ___ con la carta o in contanti.", a: "o", options: ["o", "né", "sia"], en: "You can pay either by card or in cash. (informal)", g: 2 },
+        {
+          q: "Mirella guarda ___ le serie drammatiche che le commedie.",
+          a: "sia",
+          options: ["o", "sia", "né"],
+          en: "Mirella watches both drama series and comedies.",
+          g: 2
+        },
+        { q: "___ Oksana che Rahul lavorano a Cagliari.", a: "Sia", options: ["Sia", "O", "Né"], en: "Both Oksana and Rahul work in Cagliari.", g: 2 },
+        {
+          q: "In questo bar non c'è ___ il wi-fi né la televisione.",
+          a: "né",
+          options: ["sia", "o", "né"],
+          en: "In this café there's neither wi-fi nor a television.",
+          g: 2
+        },
+        { q: "___ Gavino né Ottavio guardano la TV la sera.", a: "Né", options: ["O", "Sia", "Né"], en: "Neither Gavino nor Ottavio watches TV in the evening.", g: 2 },
+        {
+          q: "Sia Michele che sua sorella ___ le serie in versione originale.",
+          a: "guardano",
+          options: ["guarda", "guardano", "guardate"],
+          en: "Both Michele and his sister watch series in the original version.",
+          g: 2,
+          base: "guardare",
+          typed: true
+        },
+        { q: "Scegli: ___ il cappotto o la giacca.", a: "o", options: ["o", "né", "sia"], en: "Choose: either the coat or the jacket. (informal)", g: 2 },
+        { q: "Questa serie piace sia a me ___ a mio marito.", a: "che", options: ["né", "o", "che"], en: "Both my husband and I like this series.", g: 2 },
+        { q: "Non ho comprato né il latte ___ il pane.", a: "né", options: ["e", "o", "né"], en: "I bought neither the milk nor the bread.", g: 2 },
+        {
+          q: "Ieri sera Dario ha ___ molto con i suoi amici.",
+          a: "riso",
+          options: ["riduto", "rideto", "riso"],
+          en: "Last night Dario laughed a lot with his friends.",
+          g: 1,
+          base: "ridere",
+          typed: true
+        },
+        {
+          q: "Perché hai ___? La puntata non era divertente.",
+          a: "riso",
+          options: ["risato", "riduto", "riso"],
+          en: "Why did you (informal) laugh? The episode wasn't funny.",
+          g: 1,
+          base: "ridere",
+          typed: true
+        },
+        {
+          q: "Oksana ha ___ il contratto con il vecchio gestore.",
+          a: "disdetto",
+          options: ["disdito", "disdiciuto", "disdetto"],
+          en: "Oksana cancelled the contract with her old provider.",
+          g: 0,
+          base: "disdire",
+          typed: true
+        },
+        { q: "Ottavio fa più pane ___ biscotti.", a: "che", options: ["di", "dei", "che"], en: "Ottavio makes more bread than biscuits.", g: 0 },
+        { q: "Rahul beve più tè ___ caffè.", a: "che", options: ["del", "che", "di"], en: "Rahul drinks more tea than coffee.", g: 0 },
+        { q: "Il telefono di Lucrezia è tanto caro ___ il mio.", a: "quanto", options: ["che", "di", "quanto"], en: "Lucrezia's phone is as expensive as mine.", g: 0 },
+        {
+          q: "Lucrezia vuole un gestore ___: con il suo la rete non funziona bene.",
+          a: "migliore",
+          options: ["meglio", "migliori", "migliore"],
+          en: "Lucrezia wants a better provider: with hers the network doesn't work well.",
+          g: 1
+        },
+        {
+          q: "Ottavio ha comprato un forno ___ di quello vecchio.",
+          a: "migliore",
+          options: ["migliori", "meglio", "migliore"],
+          en: "Ottavio bought a better oven than the old one.",
+          g: 1
+        }
+      ],
+      pratica: {
+        title: "Un contratto per la fibra",
+        setting: "Thursday 31 October, about half past five in the afternoon, at the counter of Linea Corallo, a phone and internet shop near the port. Ingrid has brought the two leaflets.",
+        cast: { Commesso: "m", Ingrid: "f" },
+        learner: "Ingrid",
+        lines: [
+          ["Commesso", "Buonasera, mi dica.", "Good evening, how can I help?"],
+          ["Ingrid", "Buonasera. Vorrei la fibra a casa. Ho qui le vostre due offerte, ma qual è la differenza?", "Good evening. I'd like fibre at home. I have your two offers here, but what's the difference?"],
+          [
+            "Commesso",
+            "Corallo Tutto è più caro, ma ha sia una SIM che Corallo TV. Corallo Fibra costa meno di Corallo Tutto e non ha né costi di attivazione né contratti lunghi. La velocità è uguale: è veloce come l'altra.",
+            "Corallo Tutto is more expensive, but it has both a SIM and Corallo TV. Corallo Fibra costs less than Corallo Tutto and has neither activation costs nor long contracts. The speed is the same: it's as fast as the other one."
+          ],
+          [
+            "Ingrid",
+            "Io ho già una SIM e la ricarico ogni mese. E la TV la guardo pochissimo. Prendo Corallo Fibra: per me è migliore di Corallo Tutto.",
+            "I already have a SIM and I top it up every month. And I watch very little TV. I'll take Corallo Fibra: for me it's better than Corallo Tutto."
+          ],
+          ["Commesso", "Benissimo, è un'ottima scelta. Qual è il Suo indirizzo?", "Very good, it's an excellent choice. What's your address?"],
+          ["Ingrid", "Vico Lumarina sette, interno tre bi, al terzo piano.", "Vico Lumarina seven, flat three B, on the third floor."],
+          [
+            "Commesso",
+            "In vico Lumarina c'è la fibra, ma il palazzo è vecchio: un tecnico deve portare la fibra fino al terzo piano. Ora ho bisogno di un documento e del codice fiscale.",
+            "There's fibre in vico Lumarina, but the building is old: a technician has to bring the fibre up to the third floor. Now I need an identity document and your tax code."
+          ],
+          ["Ingrid", "Ecco il passaporto e il codice fiscale. E come pago?", "Here's my passport and my tax code. And how do I pay?"],
+          [
+            "Commesso",
+            "Ogni mese, con la carta. Ecco il contratto: una firma qui, per favore. Il tecnico può venire mercoledì sei novembre, tra le due e le sei del pomeriggio.",
+            "Every month, by card. Here's the contract: a signature here, please. The technician can come on Wednesday the sixth of November, between two and six in the afternoon."
+          ],
+          ["Ingrid", "E io devo essere a casa?", "And do I have to be at home?"],
+          [
+            "Commesso",
+            "Sì, deve essere a casa: il tecnico porta anche il modem, che è gratuito. Senta, domani siamo chiusi perché è festa.",
+            "Yes, you have to be at home: the technician also brings the modem, which is free. By the way, tomorrow we're closed because it's a holiday."
+          ],
+          ["Ingrid", "Va bene. Grazie, arrivederci!", "All right. Thank you, goodbye!"]
+        ],
+        phrases: [
+          ["Asking the difference between two offers", "Qual è la differenza tra le due offerte?", "What's the difference between the two offers?"],
+          ["Saying what you want", "Vorrei la fibra a casa.", "I'd like fibre at home."],
+          ["Asking which costs less", "Quale offerta costa meno?", "Which offer costs less?"],
+          ["Asking whether there is a minimum term", "Devo firmare un contratto di due anni?", "Do I have to sign a two-year contract?"],
+          ["Saying you already have a SIM", "Ho già una SIM e la ricarico.", "I already have a SIM and I top it up."],
+          ["Saying you watch very little TV", "Guardo pochissimo la televisione.", "I watch very little television."],
+          ["Choosing an offer", "Prendo Corallo Fibra, per favore.", "I'll take Corallo Fibra, please."],
+          ["Asking how you pay", "Come pago il canone?", "How do I pay the monthly fee?"],
+          ["Asking when the technician comes", "Quando viene il tecnico?", "When does the technician come?"],
+          ["Asking whether you must be at home", "Devo essere a casa?", "Do I have to be at home?"]
+        ],
+        tf: [
+          ["Ingrid vuole la fibra a casa.", true, "Ingrid wants fibre at home.", 1],
+          ["Il commesso dice che Corallo Fibra è più cara di Corallo Tutto.", false, "The assistant says that Corallo Fibra is more expensive than Corallo Tutto.", 2],
+          ["Secondo il commesso, Corallo Fibra è veloce come Corallo Tutto.", true, "According to the assistant, Corallo Fibra is as fast as Corallo Tutto.", 2],
+          ["Ingrid non ha ancora una SIM.", false, "Ingrid doesn't have a SIM yet.", 3],
+          ["Ingrid guarda pochissimo la TV.", true, "Ingrid watches very little TV.", 3],
+          ["Il palazzo di Ingrid è nuovo.", false, "Ingrid's building is new.", 6],
+          ["Ingrid paga il canone in contanti.", false, "Ingrid pays the monthly fee in cash.", 8],
+          ["Quando viene il tecnico, Ingrid non deve essere a casa.", false, "When the technician comes, Ingrid doesn't have to be at home.", 10]
+        ],
+        order: [[4, 9]]
+      },
+      realia: [
+        {
+          type: "ad",
+          title: "Corallo Fibra",
+          lines: [
+            "CORALLO FIBRA",
+            "Internet velocissimo, a un prezzo bassissimo!",
+            "Internet illimitato, velocità fino a 1 Giga",
+            "Modem gratuito",
+            "Attivazione gratuita",
+            "26,90 € al mese",
+            "Né costi di attivazione né contratti lunghi.",
+            "Disdici quando vuoi, gratis.",
+            "Offerta valida fino al 30 novembre",
+            "Linea Corallo - Cagliari - 070 555 0172"
+          ],
+          en: "Corallo Fibra\nCORALLO FIBRA\nVery fast internet, at a very low price!\nUnlimited internet, speed up to 1 Giga\nFree modem\nFree activation\n26,90 € a month\nNeither activation costs nor long contracts.\nCancel whenever you want, for free.\nOffer valid until 30 November\nLinea Corallo - Cagliari - 070 555 0172",
+          tf: [
+            ["Con Corallo Fibra Internet è illimitato.", true, "With Corallo Fibra the internet is unlimited.", "Internet illimitato, velocità fino a 1 Giga"],
+            ["Il modem costa 26,90 €.", false, "The modem costs 26,90 €.", "Modem gratuito"],
+            ["L'attivazione è gratuita.", true, "Activation is free of charge.", "Attivazione gratuita"],
+            ["Corallo Fibra costa più di 30 € al mese.", false, "Corallo Fibra costs more than 30 € a month.", "26,90 € al mese"],
+            ["Con Corallo Fibra devi firmare un contratto lungo.", false, "With Corallo Fibra you have to sign a long contract.", "Né costi di attivazione né contratti lunghi."],
+            ["Puoi disdire il contratto quando vuoi, senza pagare.", true, "You can cancel the contract whenever you want, without paying.", "Disdici quando vuoi, gratis."],
+            ["L'offerta è valida fino al 30 ottobre.", false, "The offer is valid until 30 October.", "Offerta valida fino al 30 novembre"],
+            ["Secondo Linea Corallo, il prezzo di Corallo Fibra è altissimo.", false, "According to Linea Corallo, the price of Corallo Fibra is extremely high.", "Internet velocissimo, a un prezzo bassissimo!"]
+          ]
+        },
+        {
+          type: "ad",
+          title: "Corallo Tutto",
+          lines: [
+            "CORALLO TUTTO",
+            "Sia la fibra che la SIM: tutto in un'offerta!",
+            "Fibra fino a 1 Giga, modem incluso",
+            "SIM con 150 Giga e minuti illimitati",
+            "Corallo TV inclusa: film e serie",
+            "34,90 € al mese per i primi 12 mesi, poi 39,90 €",
+            "Attivazione: 39 €",
+            "Contratto di 24 mesi",
+            "Offerta valida fino al 30 novembre",
+            "Linea Corallo - Cagliari - 070 555 0172"
+          ],
+          en: "Corallo Tutto\nCORALLO TUTTO\nBoth fibre and a SIM: everything in one offer!\nFibre up to 1 Giga, modem included\nSIM with 150 Giga and unlimited minutes\nCorallo TV included: films and series\n34,90 € a month for the first 12 months, then 39,90 €\nActivation: 39 €\n24-month contract\nOffer valid until 30 November\nLinea Corallo - Cagliari - 070 555 0172",
+          tf: [
+            ["Corallo Tutto ha sia la fibra che la SIM.", true, "Corallo Tutto has both fibre and a SIM.", "Sia la fibra che la SIM: tutto in un'offerta!"],
+            ["Con Corallo Tutto il modem è incluso.", true, "With Corallo Tutto the modem is included.", "Fibra fino a 1 Giga, modem incluso"],
+            ["Con la SIM di Corallo Tutto i minuti sono illimitati.", true, "With the Corallo Tutto SIM the minutes are unlimited.", "SIM con 150 Giga e minuti illimitati"],
+            ["Come Corallo Fibra, anche Corallo Tutto ha l'attivazione gratuita.", false, "Like Corallo Fibra, Corallo Tutto also has free activation.", "Attivazione: 39 €"],
+            ["Corallo TV non è inclusa in Corallo Tutto.", false, "Corallo TV is not included in Corallo Tutto.", "Corallo TV inclusa: film e serie"],
+            ["Dopo i primi 12 mesi Corallo Tutto costa 34,90 € al mese.", false, "After the first 12 months Corallo Tutto costs 34,90 € a month.", "34,90 € al mese per i primi 12 mesi, poi 39,90 €"],
+            ["Il contratto di Corallo Tutto dura due anni.", true, "The Corallo Tutto contract lasts two years.", "Contratto di 24 mesi"],
+            ["Con Corallo Tutto l'attivazione è gratuita, come con Corallo Fibra.", false, "With Corallo Tutto activation is free, as with Corallo Fibra.", "Attivazione: 39 €"]
+          ]
+        },
+        {
+          type: "card",
+          title: "CORALLO TV - Novità di novembre",
+          rows: [
+            ["Quattro piani senza ascensore", "Commedia. Terza stagione: 10 puntate di 25 minuti. Cinque vicini di casa in un vecchio palazzo di Genova. ★ 4. \"Divertentissima, migliore della seconda stagione.\""],
+            [
+              "Le chiavi del faro",
+              "Serie drammatica. Due stagioni: 16 puntate di 50 minuti. Una famiglia abita e lavora su una piccola isola. Anche in versione originale. ★ 4,5. \"Ottima: personaggi bellissimi e una trama forte.\""
+            ],
+            ["Fuga dal porto vecchio", "Film d'azione, 1 ora e 50 minuti. Un uomo, una moto e una corsa per le strade di una città di mare. ★ 3. \"Più noioso che divertente.\""],
+            ["Venti scatoloni", "Commedia, 1 ora e 35 minuti. Una famiglia trasloca in un giorno. Dal regista di Quattro piani senza ascensore. ★ 3,5. \"Un film simpatico, ma meno divertente della serie.\""],
+            ["Le reti del nonno", "Film drammatico, 2 ore. Un vecchio pescatore e sua nipote. ★ 4. \"Lento, ma bellissimo: un ottimo film.\""],
+            ["Prezzo", "7,99 € al mese, oppure inclusa in Corallo Tutto"]
+          ],
+          en: "CORALLO TV - New in November\nQuattro piani senza ascensore: Comedy. Third season: 10 episodes of 25 minutes. Five neighbours in an old building in Genoa. ★ 4. \"Really funny, better than the second season.\"\nLe chiavi del faro: Drama series. Two seasons: 16 episodes of 50 minutes. A family lives and works on a small island. Also in the original version. ★ 4,5. \"Excellent: wonderful characters and a strong plot.\"\nFuga dal porto vecchio: Action film, 1 hour 50 minutes. A man, a motorbike and a race through the streets of a seaside city. ★ 3. \"More boring than fun.\"\nVenti scatoloni: Comedy, 1 hour 35 minutes. A family moves house in one day. By the director of Quattro piani senza ascensore. ★ 3,5. \"A nice film, but less funny than the series.\"\nLe reti del nonno: Drama film, 2 hours. An old fisherman and his granddaughter. ★ 4. \"Slow, but beautiful: an excellent film.\"\nPrice: 7,99 € a month, or included in Corallo Tutto",
+          tf: [
+            ["Le puntate di Quattro piani senza ascensore durano 50 minuti.", false, "The episodes of Quattro piani senza ascensore last 50 minutes.", "10 puntate di 25 minuti"],
+            [
+              "Secondo la recensione, la terza stagione di Quattro piani senza ascensore è migliore della seconda.",
+              true,
+              "According to the review, the third season of Quattro piani senza ascensore is better than the second.",
+              "Divertentissima, migliore della seconda stagione."
+            ],
+            ["Puoi guardare Le chiavi del faro anche in versione originale.", true, "You can also watch Le chiavi del faro in the original version.", "Anche in versione originale."],
+            ["Le chiavi del faro ha tre stagioni.", false, "Le chiavi del faro has three seasons.", "Due stagioni: 16 puntate di 50 minuti"],
+            ["Secondo la recensione, Fuga dal porto vecchio è più divertente che noioso.", false, "According to the review, Fuga dal porto vecchio is more fun than boring.", "Più noioso che divertente."],
+            [
+              "Il regista di Venti scatoloni è il regista di Quattro piani senza ascensore.",
+              true,
+              "The director of Venti scatoloni is the director of Quattro piani senza ascensore.",
+              "Dal regista di Quattro piani senza ascensore."
+            ],
+            ["Venti scatoloni dura più di due ore.", false, "Venti scatoloni lasts more than two hours.", "Commedia, 1 ora e 35 minuti"],
+            ["Da sola, Corallo TV costa 7,99 € al mese.", true, "On its own, Corallo TV costs 7,99 € a month.", "7,99 € al mese, oppure inclusa in Corallo Tutto"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "radio",
+          voice: "m",
+          title: "Linea Corallo: Corallo Fibra",
+          text: "La tua connessione a casa è lenta? Scegli Corallo Fibra! È più veloce della tua vecchia connessione e costa meno di un caffè al giorno. Non ci sono né costi di attivazione né contratti lunghi. È perfetta sia per il lavoro che per le serie. L'offerta è valida fino al trenta novembre. Vieni da Linea Corallo, vicino al porto, e attiva Corallo Fibra, o chiama lo zero settanta, cinque cinque cinque, zero uno sette due. Corallo Fibra: Internet velocissimo, a un prezzo bassissimo!",
+          en: "Is your internet connection at home slow? Choose Corallo Fibra! It's faster than your old connection and costs less than a coffee a day. There are neither activation costs nor long contracts. It's perfect both for work and for series. The offer is valid until the thirtieth of November. Come to Linea Corallo, near the port, and activate Corallo Fibra, or call zero seventy, five five five, zero one seven two. Corallo Fibra: very fast internet, at a very low price!",
+          questions: [
+            {
+              q: "Che cosa chiede l'annuncio all'inizio?",
+              options: ["Se hai già una SIM", "Se guardi le serie la sera", "Se la tua connessione a casa è lenta"],
+              a: 2,
+              en: "What does the advert ask at the beginning?"
+            },
+            {
+              q: "Quanto costa Corallo Fibra, secondo l'annuncio?",
+              options: ["Meno di un caffè al giorno", "Come un caffè al giorno", "Più di un caffè al giorno"],
+              a: 0,
+              en: "How much does Corallo Fibra cost, according to the advert?"
+            },
+            {
+              q: "Per che cosa è perfetta Corallo Fibra?",
+              options: ["Né per il lavoro né per le serie", "Sia per il lavoro che per le serie", "Solo per il lavoro"],
+              a: 1,
+              en: "What is Corallo Fibra perfect for?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Milano o Cagliari?",
+        text: "Abito a Cagliari da due anni, ma prima abitavo a Milano. Molti amici mi chiedono: quale città è migliore?\n\nMilano è più grande e più moderna di Cagliari, e offre più lavoro. I mezzi pubblici sono ottimi: la metropolitana è velocissima. Ma il costo della vita è altissimo e l'affitto di un piccolo appartamento è più caro che nelle altre città italiane. E poi l'aria è spesso inquinata.\n\nCagliari è più piccola e meno rumorosa. Il centro storico è bellissimo e posso andare al lavoro a piedi. Secondo me qui mangiamo meglio che a Milano e la gente è più simpatica. Ma d'estate fa caldissimo, come a Milano.\n\nPer me la scelta è facile: a Cagliari sto meglio e spendo meno.\n\nRahul",
+        en: "I've been living in Cagliari for two years, but before that I lived in Milan. Lots of friends ask me: which city is better?\n\nMilan is bigger and more modern than Cagliari, and offers more work. Public transport is excellent: the underground is very fast. But the cost of living is extremely high and the rent for a small flat is more expensive than in other Italian cities. And then the air is often polluted.\n\nCagliari is smaller and less noisy. The old town is beautiful and I can walk to work. In my opinion we eat better here than in Milan and people are friendlier. But in summer it is extremely hot, as in Milan.\n\nFor me the choice is easy: in Cagliari I'm better off and I spend less.\n\nRahul",
+        questions: [
+          { q: "Da quanto tempo abita a Cagliari Rahul?", options: ["Da sempre", "Da due anni", "Da un anno"], a: 1, en: "How long has Rahul been living in Cagliari?" },
+          {
+            q: "Che cosa chiedono a Rahul molti amici?",
+            options: ["Quanto costa l'affitto a Cagliari", "Dove abita adesso", "Quale città è migliore"],
+            a: 2,
+            en: "What do many friends ask Rahul?"
+          },
+          { q: "Com'è la metropolitana di Milano?", options: ["Velocissima", "Lentissima", "Vecchia e sporca"], a: 0, en: "What is the Milan underground like?" },
+          { q: "Com'è il costo della vita a Milano?", options: ["Uguale a Cagliari", "Altissimo", "Bassissimo"], a: 1, en: "What is the cost of living like in Milan?" },
+          {
+            q: "Che problema ha l'aria di Milano?",
+            options: ["È troppo fredda", "È troppo umida", "È spesso inquinata"],
+            a: 2,
+            en: "What problem does the air in Milan have?"
+          },
+          { q: "Come va al lavoro Rahul a Cagliari?", options: ["A piedi", "In metropolitana", "In macchina"], a: 0, en: "How does Rahul get to work in Cagliari?" }
+        ],
+        tf: [
+          ["Rahul abita a Cagliari da due anni.", true, "Rahul has been living in Cagliari for two years.", "Abito a Cagliari da due anni"],
+          ["Secondo Rahul, Cagliari è più grande di Milano.", false, "According to Rahul, Cagliari is bigger than Milan.", "Milano è più grande e più moderna di Cagliari"],
+          ["A Milano la metropolitana è lentissima.", false, "In Milan the underground is very slow.", "la metropolitana è velocissima"],
+          [
+            "A Milano l'affitto è più caro che nelle altre città italiane.",
+            true,
+            "In Milan the rent is more expensive than in other Italian cities.",
+            "l'affitto di un piccolo appartamento è più caro che nelle altre città italiane"
+          ],
+          ["A Cagliari Rahul va al lavoro in autobus.", false, "In Cagliari Rahul goes to work by bus.", "posso andare al lavoro a piedi"],
+          ["Secondo Rahul, a Cagliari la gente è più simpatica.", true, "According to Rahul, in Cagliari people are friendlier.", "la gente è più simpatica"],
+          ["Secondo Rahul, d'estate fa meno caldo a Cagliari che a Milano.", false, "According to Rahul, in summer it is less hot in Cagliari than in Milan.", "Ma d'estate fa caldissimo, come a Milano"],
+          ["Rahul spende meno a Cagliari che a Milano.", true, "Rahul spends less in Cagliari than in Milan.", "a Cagliari sto meglio e spendo meno"]
+        ]
+      },
+      writing: {
+        prompt: "Your friend must choose between Corallo Fibra and Corallo Tutto (look at the two leaflets). Write a message (40-60 words): which offer do you advise, and why? Make at least two comparisons (più / meno ... di or che, migliore or meglio) and use sia ... che or né ... né.",
+        words: [40, 60],
+        model: "Ciao! Secondo me Corallo Fibra è migliore per te. Costa meno di Corallo Tutto: 26,90 euro al mese invece di 34,90. E non ha né costi di attivazione né un contratto di 24 mesi. La velocità è uguale, ma la bolletta è più bassa. Hai già una SIM nel cellulare e ti basta, no? A presto!"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write an e-mail to Linea Corallo (use Lei, 25-40 words). You have Corallo Tutto, customer number 6120 4407. You want to keep the fibre and the SIM but cancel Corallo TV from 1 December, and you ask whether the monthly fee changes.",
+        words: [25, 40],
+        model: "Buongiorno, ho Corallo Tutto, numero cliente 6120 4407. Vorrei disdire Corallo TV dal 1° dicembre, ma non la fibra né la SIM. Il canone mensile cambia? Grazie e buona giornata."
+      },
+      speaking: {
+        prompt: "Compare two things you use every day (two phones, two shops, two ways to watch films or to get to work): price, quality, advantages and disadvantages, and which is better for you and why.",
+        points: ["the price of each", "the quality", "advantages and disadvantages", "which is better for you, and why"],
+        model: "Per andare al lavoro prendo l'autobus o vado in bicicletta. L'autobus è più comodo della bicicletta quando piove, ma costa di più. La bicicletta è gratis e spesso è più veloce dell'autobus, perché in centro c'è tanto traffico. Lo svantaggio è il vento: con il maestrale andare in bicicletta è difficilissimo! Per me la bicicletta è migliore: costa meno e sto meglio."
+      },
+      roleplay: {
+        scenario: "You are at a phone shop and you need internet at home. Ask the assistant (Lei) the difference between two offers, compare them, say what you need and what you do not need, and choose one.",
+        role: "a shop assistant at a phone and internet shop",
+        starter: "Buongiorno, mi dica."
+      },
+      culture: "In Italy many people have a prepaid SIM (ricaricabile) rather than a monthly contract, and they top it up online, at a tobacconist's or at a supermarket. To buy a SIM you show an identity document and your codice fiscale. When you change provider you can keep your number. Offers for internet at home often have a minimum term of one or two years, so read the leaflet carefully before you sign.",
+      tasks: [
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Quattro piani senza ascensore è", "una commedia su cinque vicini di casa."],
+            ["Le chiavi del faro è", "una serie drammatica su un'isola."],
+            ["Fuga dal porto vecchio è", "un film d'azione con una moto."],
+            ["Venti scatoloni è", "una commedia su un trasloco."],
+            ["Le reti del nonno è", "un film drammatico su un pescatore."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Corallo Fibra costa", "26,90 € al mese."],
+            ["Il primo anno Corallo Tutto costa", "34,90 € al mese."],
+            ["Da sola, Corallo TV costa", "7,99 € al mese."],
+            ["Con Corallo Tutto l'attivazione costa", "39 €."],
+            ["Il contratto di Corallo Tutto dura", "24 mesi."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Migliore or meglio?",
+          bins: ["migliore", "meglio"],
+          items: [
+            ["una connessione ___ della mia", 0],
+            ["la rete funziona ___ di sera", 1],
+            ["un prezzo ___", 0],
+            ["oggi sto ___", 1],
+            ["una serie ___ del film", 0],
+            ["Rahul canta ___ di me", 1],
+            ["un gestore ___", 0],
+            ["con la fibra lavoro ___", 1]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "For a customer: an advantage or a disadvantage of an offer?",
+          bins: ["un vantaggio", "uno svantaggio"],
+          items: [
+            ["attivazione gratuita", 0],
+            ["contratto di 24 mesi", 1],
+            ["modem gratuito", 0],
+            ["costi di attivazione alti", 1],
+            ["disdici quando vuoi, gratis", 0],
+            ["una connessione lentissima", 1],
+            ["minuti illimitati", 0],
+            ["un canone mensile carissimo", 1]
+          ]
+        },
+        {
+          t: "passage",
+          title: "Una sera davanti alla TV",
+          text: "La sera Michele e sua sorella guardano Corallo TV. Sua sorella guarda più serie ___ film. Per Michele, invece, le serie sono più lunghe ___ film e spesso lui si annoia. Ieri hanno ___ una commedia e Michele ha ___ tutta la sera. Per loro la commedia era ___.",
+          gaps: [
+            { a: "che", options: ["che", "di", "dei"] },
+            { a: "dei", options: ["dei", "che", "di"] },
+            { a: "scelto", base: "scegliere" },
+            { a: "riso", base: "ridere" },
+            { a: "divertentissima", options: ["divertentissima", "divertentissimo", "divertentissime"] }
+          ],
+          en: "In the evening Michele and his sister watch Corallo TV. His sister watches more series than films. For Michele, on the other hand, series are longer than films and he often gets bored. Yesterday they chose a comedy and Michele laughed all evening. For them the comedy was really funny."
+        },
+        { t: "transform", how: "plural", from: "Questa offerta è migliore.", a: "Queste offerte sono migliori.", en: "These offers are better." },
+        { t: "transform", how: "plural", from: "Il personaggio è simpaticissimo.", a: "I personaggi sono simpaticissimi.", en: "The characters are very likeable." },
+        { t: "transform", how: "plural", from: "La nuova stagione è lunghissima.", a: "Le nuove stagioni sono lunghissime.", en: "The new seasons are very long." },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Gavino ha sia la macchina che la moto.",
+          a: "Gavino non ha né la macchina né la moto.",
+          also: ["Gavino non ha né macchina né moto."],
+          en: "Gavino has neither a car nor a motorbike."
+        },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Ilenia guarda sia le commedie che i film d'azione.",
+          a: "Ilenia non guarda né le commedie né i film d'azione.",
+          also: ["Ilenia non guarda né commedie né film d'azione."],
+          en: "Ilenia watches neither comedies nor action films."
+        },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Selin parla sia l'inglese che il tedesco.",
+          a: "Selin non parla né l'inglese né il tedesco.",
+          also: ["Selin non parla né inglese né tedesco."],
+          en: "Selin speaks neither English nor German."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Oggi Michele spende cinquanta euro in libreria.",
+          a: "Oggi Michele ha speso cinquanta euro in libreria.",
+          en: "Today Michele spent fifty euros at the bookshop."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Oggi Rosalba sceglie una nuova tariffa.",
+          a: "Oggi Rosalba ha scelto una nuova tariffa.",
+          en: "Today Rosalba chose a new plan."
+        }
+      ]
     }
   ]
 });
