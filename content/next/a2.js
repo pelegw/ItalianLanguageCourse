@@ -2776,6 +2776,927 @@ ITALIANO.register({
         },
         { t: "transform", how: "pronoun", from: "Mio fratello ripara le biciclette.", a: "Mio fratello le ripara.", en: "My brother repairs them." }
       ]
+    },
+    {
+      id: "a2-04",
+      title: "Cena in cortile",
+      subtitle: "A dinner in the courtyard: who brings what",
+      goals: [
+        "Say how much or how many of something with ne",
+        "Say what you bought or brought, and how much, in the past",
+        "Invite, propose, accept and refuse",
+        "Say what you do not eat and why",
+        "Hire things for a party by phone and sort the rubbish"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "food, tastes and the market", from: 0, to: 15 },
+        { en: "party things and quantities", from: 16, to: 23 },
+        { en: "rubbish and recycling", from: 24, to: 35 }
+      ],
+      vocab: [
+        ["le pesche", "peaches", "D'estate mangio pesche ogni giorno.", "In summer I eat peaches every day."],
+        ["l'uva", "grapes", "L'uva è buona a settembre.", "Grapes are good in September."],
+        ["le ciliegie", "cherries", "Quante ciliegie vuole? Ne vorrei mezzo chilo.", "How many cherries would you like? I'd like half a kilo."],
+        ["le melanzane", "aubergines / eggplants", "Al mercato le melanzane costano due euro al chilo.", "At the market aubergines cost two euros a kilo."],
+        ["il prosciutto crudo", "cured ham", "Due etti di prosciutto crudo, per favore.", "Two hundred grams of cured ham, please."],
+        ["maturo", "ripe", "Queste banane non sono mature.", "These bananas aren't ripe."],
+        ["di stagione", "in season", "Compra frutta di stagione: è buona e non costa molto.", "Buy fruit that's in season: it's good and it doesn't cost much."],
+        ["la bancarella", "market stall", "La bancarella del pesce apre alle sette.", "The fish stall opens at seven."],
+        ["amaro", "bitter", "Questo caffè è amaro: c'è lo zucchero?", "This coffee is bitter: is there any sugar?"],
+        ["piccante", "spicy", "Il sugo di Tiago è un po' piccante.", "Tiago's sauce is a bit spicy."],
+        ["il sapore", "taste, flavour", "Questa pera non ha sapore.", "This pear has no taste."],
+        ["vegano", "vegan", "Il piatto di Tiago è anche vegano.", "Tiago's dish is vegan too."],
+        ["la frutta secca", "nuts", "Kenji non mangia la frutta secca: è allergico.", "Kenji doesn't eat nuts: he's allergic."],
+        ["il peperone", "pepper (the vegetable)", "Compro due peperoni rossi e uno giallo.", "I'm buying two red peppers and a yellow one."],
+        ["gli spinaci", "spinach", "Gli spinaci freschi sono buoni anche in insalata.", "Fresh spinach is good in a salad too."],
+        ["il porto", "port, harbour", "Dal porto di Cagliari partono le navi per Civitavecchia.", "Ships for Civitavecchia leave from the port of Cagliari."],
+        ["il pezzo", "piece", "Vuoi un altro pezzo di torta?", "Do you want another piece of cake?"],
+        ["bastare", "to be enough", "Un chilo basta per quattro persone.", "One kilo is enough for four people."],
+        ["la tovaglia", "tablecloth", "Sul tavolo c'è una tovaglia bianca.", "There's a white tablecloth on the table."],
+        ["il vasetto", "jar", "Ho comprato un vasetto di olive al mercato.", "I bought a jar of olives at the market."],
+        ["la bibita", "soft drink", "Per i bambini ci sono bibite e succhi.", "For the children there are soft drinks and juices."],
+        ["la porzione", "portion", "Questa porzione è troppo grande per me.", "This portion is too big for me."],
+        ["noleggiare", "to hire", "Tiago ha noleggiato tre tavoli per sabato.", "Tiago has hired three tables for Saturday."],
+        ["il noleggio", "hire", "Il noleggio di una sedia costa un euro e cinquanta.", "The hire of a chair costs one euro fifty."],
+        ["la raccolta differenziata", "separate waste collection", "L'amministratrice ha scritto i giorni della raccolta differenziata.", "The property manager has written down the days of the separate waste collection."],
+        ["i rifiuti", "waste", "Dopo la festa ci sono molti rifiuti.", "After the party there's a lot of waste."],
+        ["la spazzatura", "rubbish", "Stasera porto fuori la spazzatura.", "Tonight I'm taking out the rubbish."],
+        ["buttare", "to throw away", "Non buttare il pane: è ancora buono.", "Don't throw the bread away: it's still good."],
+        ["il cassonetto", "large bin in the street", "In questa via c'è un cassonetto per il vetro.", "In this street there's a large bin for glass."],
+        ["il vetro", "glass", "Le bottiglie di vino vanno nel vetro.", "Wine bottles go in the glass bin."],
+        ["la plastica", "plastic", "Il lunedì sera portiamo fuori la plastica e le lattine.", "On Monday evenings we take out the plastic and the cans."],
+        ["l'umido", "food waste", "Il pane vecchio va nell'umido.", "Old bread goes in the food waste."],
+        ["il cartone", "cardboard", "Gli scatoloni di cartone vanno con la carta.", "Cardboard boxes go with the paper."],
+        ["l'indifferenziato", "general waste", "Il venerdì sera portiamo fuori l'indifferenziato.", "On Friday evenings we take out the general waste."],
+        ["la lattina", "can", "Dopo la cena ci sono venti lattine vuote.", "After dinner there are twenty empty cans."],
+        ["riciclare", "to recycle", "Riciclare la carta è facile.", "Recycling paper is easy."]
+      ],
+      grammar: [
+        {
+          h: "Ne with quantities; ne or lo / li; alcuni, qualche, nessun, non ... più",
+          table: [
+            ["Quante sedie hai?", "Ne ho sei.", "I have six (of them)."],
+            ["Quanto vino porti?", "Ne porto due bottiglie.", "I'm bringing two bottles (of it)."],
+            ["Vuoi del formaggio?", "Sì, ne prendo un pezzo.", "Yes, I'll have a piece (of it)."],
+            ["Hai dei bicchieri?", "Sì, ne ho alcuni.", "Yes, I have a few."],
+            ["Hai qualche tovaglia?", "No, non ne ho nessuna.", "No, I haven't got any."],
+            ["Hai ancora pane?", "No, non ne ho più.", "No, I haven't got any more."],
+            ["Ci sono dei bicchieri?", "No, non c'è nessun bicchiere.", "No, there isn't a single glass."],
+            ["Le sedie?", "Le prendo tutte.", "The chairs? I'll take them all."]
+          ],
+          tcols: "iie",
+          body: "When you have already named something and then say **how much** or **how many** of it, Italian uses **ne** ('of it, of them') with the amount: a number, a weight or measure, **molto**, **poco**, **tanto**, **troppo**, **un po'**, **alcuni**, **nessuno**. English can leave the noun out ('I'll take two'); Italian cannot: **Ne prendo due**, not Prendo due.\n\n**Ne** goes before the verb and after **non**: **Non ne ho** means 'I haven't got any'. With **dovere**, **potere**, **volere** it goes before the modal or is joined to the infinitive: **Ne voglio portare due** or **Voglio portarne due**. Never after the verb: not Prendo ne due.\n\n**Ne** or **lo**, **la**, **li**, **le**? **Lo**, **la**, **li**, **le** take the whole thing or all of them: **Le sedie? Le prendo tutte.** **Ne** takes a part of them: **Ne prendo venti.** So you say **Le prendo tutte**, never Ne prendo tutte.\n\n**Alcuni** / **alcune** + plural noun and **qualche** + singular noun both mean 'some, a few': **alcuni bicchieri**, **qualche bicchiere**. After **qualche** the verb is singular too: **C'è qualche sedia?** **Nessun** (before a masculine noun, like **un**), **nessuno** (before s + consonant or z, like **uno**) and **nessuna** + singular noun need **non** before the verb: **Non c'è nessun bicchiere**; **Non ho nessun bicchiere**, not Ho nessun bicchiere. Alone, **nessuno** / **nessuna** goes with **ne**: **Non ne ho nessuna.**\n\n**Non ... più** means 'no longer, no more': **Le pesche non ci sono più**, **Non ne ho più**. Compare **non ... ancora**, 'not yet'. The partitive **del**, **dei** and **molto**, **poco**, **tanto**, **troppo** are as you met them in A1.",
+          examples: [
+            ["Quanti tavoli vuoi? Ne vorrei tre.", "How many tables do you want? I'd like three."],
+            ["Le melanzane? Ne compro un chilo.", "The aubergines? I'm buying a kilo."],
+            ["In cucina ho qualche bottiglia di vino.", "I have a few bottles of wine in the kitchen."],
+            ["A ottobre le ciliegie non ci sono più.", "In October there are no more cherries."]
+          ]
+        },
+        {
+          h: "Ne with the passato prossimo",
+          table: [
+            ["Quante sedie hai noleggiato?", "Ne ho noleggiate venti.", "I hired twenty."],
+            ["Quanti tavoli avete noleggiato?", "Ne abbiamo noleggiati tre.", "We hired three."],
+            ["Quanto pane hai comprato?", "Ne ho comprato un chilo.", "I bought a kilo."],
+            ["Quante bottiglie ha portato Efisio?", "Ne ha portate sei.", "He brought six."],
+            ["Hai fatto delle foto?", "Sì, ne ho fatte molte.", "Yes, I took a lot."],
+            ["Hai buttato delle lattine nel vetro?", "No, non ne ho buttata nessuna.", "No, I didn't throw a single one away."],
+            ["Le bottiglie?", "Le ho portate tutte.", "The bottles? I brought them all."]
+          ],
+          tcols: "iie",
+          body: "With **ne** the auxiliary does not change: a verb that takes **avere** keeps **avere**, as every verb of this section does. The participle agrees with the noun **ne** stands for, in gender and number, just as it agrees with **lo**, **la**, **li**, **le** (a2-02): **Quante sedie hai noleggiato? Ne ho noleggiate venti.** Sedie is feminine plural, so the participle ends in **-e**.\n\nWith **avere** there are four endings after **ne**: **-o**, **-a**, **-i** or **-e**: **ne ho comprato un chilo** (pane), **ne ho comprata una** (torta), **ne ho comprati tre** (tavoli), **ne ho comprate venti** (sedie). A singular noun you cannot count gives **-o** when it is masculine and **-a** when it is feminine: **Quanto pane hai comprato? Ne ho comprato un chilo.** **Quanta acqua avete bevuto? Ne abbiamo bevuta molta.** With **nessuno** / **nessuna** the participle is singular: **Non ne ho buttata nessuna.**\n\nCompare all of them and some of them: **Le ho portate tutte** (lo, la, li, le) and **Ne ho portate sei** (ne). **Ne** always comes before the auxiliary: **Ne ho comprate**, not Ho ne comprate.\n\nA new participle: **cuocere** (to cook) has **cotto**: **Ho cotto il pesce.**",
+          examples: [
+            ["Quanti bicchieri hai portato? Ne ho portati otto.", "How many glasses did you bring? I brought eight."],
+            ["Quanto formaggio hai comprato? Ne ho comprato mezzo chilo.", "How much cheese did you buy? I bought half a kilo."],
+            ["Quanto riso hai cotto? Ne ho cotto un chilo e mezzo.", "How much rice did you cook? I cooked a kilo and a half."],
+            ["Quante torte hai fatto? Ne ho fatte due.", "How many cakes did you make? I made two."]
+          ]
+        },
+        {
+          h: "Proposing, accepting, refusing; da + infinitive",
+          table: [
+            ["proposing", "Ti va di venire a cena sabato?", "Do you feel like coming to dinner on Saturday?"],
+            ["proposing", "Che ne dici di mangiare in cortile?", "How about eating in the courtyard?"],
+            ["proposing (Lei)", "Le va di venire alla cena?", "Would you like to come to the dinner?"],
+            ["accepting", "Sì, mi va! Volentieri.", "Yes, I'd like that! With pleasure."],
+            ["refusing politely", "Mi dispiace, sabato non posso.", "I'm sorry, I can't on Saturday."],
+            ["refusing", "Non ho voglia di uscire stasera.", "I don't feel like going out tonight."],
+            ["refusing firmly", "Non mi va per niente.", "I don't feel like it at all."],
+            ["da + infinitive", "Porto qualcosa da bere?", "Shall I bring something to drink?"],
+            ["da + infinitive", "Abbiamo ancora molto da fare.", "We still have a lot to do."],
+            ["da + infinitive", "Ci sono i piatti da lavare.", "There are the dishes to wash."]
+          ],
+          tcols: "eie",
+          body: "To propose something, say **Ti va di** + infinitive? ('do you feel like ...?'), or **Ti va** + noun? (**Ti va un caffè?**). The person asked goes in the indirect pronoun: **mi va**, **ti va**, **gli va**, **le va**, **Le va** (Lei), **ci va**, **vi va**, **gli va**. Always **di** before the infinitive: **Ti va di venire?**, not Ti va venire?, and never Tu vai di. **Che ne dici di** + infinitive? ('how about ...?') is a fixed phrase: learn it whole. Its **ne** is not the **ne** of quantities: do not look for a noun behind it. Before a noun, use **di** + the noun with its article; as always, **di** joins a definite article (**del**, **della**, **dei**) but not **un** or **una**: **Che ne dici di una pizza?**, **Che ne dici del pomeriggio?** You can also say **Perché non** + present? (**Perché non vieni anche tu?**) or **Vuoi** + infinitive, with no **di**: **Vuoi venire?**\n\nTo accept: **Sì, mi va!**, **Volentieri!**, **Perché no?**, **D'accordo**, **Certo**. To refuse, soften it with **Mi dispiace** or **Purtroppo** and give a reason: **Mi dispiace, sabato mattina non posso: lavoro.** **Non ho voglia di** + infinitive and **No, grazie, non mi va** are ordinary refusals; **Non mi va per niente** is blunt, for friends only, never for someone you call Lei.\n\n**Da** + infinitive after a noun or after **qualcosa**, **niente**, **molto**, **tanto** says what is to be done with it: **qualcosa da bere**, **un dolce da portare**, **Ho molto da fare**, **Non c'è niente da fare**. 'Something to drink' is **qualcosa da bere**, not qualcosa per bere. **Per** + infinitive (A1) says why you do something: **Vado al porto per vedere le navi.**",
+          examples: [
+            ["Ti va di venire al mercato con me sabato? Sì, volentieri!", "Do you feel like coming to the market with me on Saturday? Yes, with pleasure!"],
+            ["Mi dispiace, stasera non posso: ho una lezione di nuoto.", "I'm sorry, I can't tonight: I have a swimming lesson."],
+            ["Che ne dici di andare in piscina domani? Domani no, ma perché non andiamo giovedì?", "How about going to the pool tomorrow? Not tomorrow, but why don't we go on Thursday?"],
+            ["Porto un dolce da mangiare dopo cena.", "I'll bring a dessert to eat after dinner."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Ti va di cenare da noi sabato?", "Do you feel like having dinner at our place on Saturday?"],
+        ["Che ne dici di andare al mercato insieme?", "How about going to the market together?"],
+        ["Sì, mi va, ma offro io.", "Yes, I'd like that, but it's my treat."],
+        ["Ballare stasera? Non mi va per niente.", "Dancing tonight? I don't feel like it at all."],
+        ["Non ho voglia di lavare i piatti adesso.", "I don't feel like washing the dishes now."],
+        ["Porto qualcosa da bere? Vino o birra?", "Shall I bring something to drink? Wine or beer?"],
+        ["Niente dolce, grazie. Sono a dieta.", "No dessert, thanks. I'm on a diet."],
+        ["Sono allergico alle fragole.", "I'm allergic to strawberries."],
+        ["Perché non vieni anche tu?", "Why don't you come too?"],
+        ["Mi dispiace, quel giorno non posso.", "I'm sorry, I can't that day."],
+        ["Che cosa posso portare?", "What can I bring?"],
+        ["Posso portare anche un'amica?", "Can I bring a friend too?"],
+        ["C'è qualcosa che non mangi?", "Is there anything you don't eat?"],
+        ["Non mangio carne, sono vegetariana.", "I don't eat meat, I'm a vegetarian."],
+        ["Ne prendo due etti, grazie.", "I'll take two hundred grams, thanks."],
+        ["Non ne ho più, mi dispiace.", "I haven't got any more, I'm sorry."],
+        ["Basta per venti persone?", "Is it enough for twenty people?"],
+        ["Oggi ho molto da fare.", "I have a lot to do today."],
+        ["È piccante questo piatto?", "Is this dish spicy?"],
+        ["Dove butto le lattine?", "Where do I throw the cans?"],
+        ["Sono allergico a tutta la frutta secca.", "I'm allergic to all nuts."]
+      ],
+      dialogue: {
+        title: "Chi porta che cosa?",
+        setting: "Wednesday 9 October, about half past seven in the evening, in the courtyard of vico Lumarina 7. Tiago is measuring where the tables will go when Ingrid comes home from the institute.",
+        cast: { Tiago: "m", Ingrid: "f" },
+        lines: [
+          [
+            "Tiago",
+            "Ciao Ingrid! Hai visto l'invito nell'ingresso? Sabato facciamo una cena qui in cortile. Ti va di venire?",
+            "Hi Ingrid! Have you seen the invitation in the entrance hall? On Saturday we're having a dinner here in the courtyard. Do you feel like coming?"
+          ],
+          ["Ingrid", "L'ho visto stamattina, che bella idea! Sì, mi va! Porto qualcosa da bere?", "I saw it this morning, what a lovely idea! Yes, I'd like that! Shall I bring something to drink?"],
+          [
+            "Tiago",
+            "No, da bere abbiamo già tutto: il vino lo porta Efisio, ne porta sei bottiglie, e Kenji porta le bibite e l'acqua. Che ne dici di portare un dolce?",
+            "No, we already have everything to drink: Efisio is bringing the wine, he's bringing six bottles, and Kenji is bringing the soft drinks and the water. How about bringing a dessert?"
+          ],
+          [
+            "Ingrid",
+            "Volentieri! Faccio una torta del mio paese. Ma siamo circa venti persone, no? Una non basta: ne faccio due.",
+            "With pleasure! I'll make a cake from my country. But there are about twenty of us, aren't there? One isn't enough: I'll make two."
+          ],
+          ["Tiago", "Grazie! Ah, Kenji è allergico alla frutta secca. E tu, mangi tutto?", "Thanks! Oh, Kenji is allergic to nuts. And you, do you eat everything?"],
+          [
+            "Ingrid",
+            "Le mie torte sono senza frutta secca, tranquillo. Io sono allergica alle pesche, ma adesso non ci sono più. Posso portare anche Agnieszka? È una collega polacca che lavora con me all'istituto, e non mangia carne.",
+            "My cakes have no nuts in them, don't worry. I'm allergic to peaches, but there aren't any more now. Can I bring Agnieszka too? She's a Polish colleague who works with me at the institute, and she doesn't eat meat."
+          ],
+          ["Tiago", "Certo, nessun problema! Il mio piatto è riso con melanzane e peperoni, senza carne e senza frutta secca.", "Of course, no problem! My dish is rice with aubergines and peppers, with no meat and no nuts."],
+          ["Ingrid", "Che buono! E i tavoli e le sedie? Li hai già?", "Sounds delicious! And the tables and chairs? Have you got them already?"],
+          [
+            "Tiago",
+            "Sì, li ho noleggiati ieri: di tavoli ne ho presi tre, di sedie ne ho prese venti. Bicchieri invece ne ho alcuni, ma non bastano.",
+            "Yes, I hired them yesterday: I took three tables and twenty chairs. Glasses, on the other hand, I have a few, but they aren't enough."
+          ],
+          ["Ingrid", "Lo so, sull'invito c'è scritto: piatto e bicchiere da casa, niente plastica.", "I know, it says so on the invitation: a plate and a glass from home, no plastic."],
+          ["Tiago", "Brava! E sabato mattina puoi aiutarmi a preparare il cortile?", "Well done! And on Saturday morning can you help me get the courtyard ready?"],
+          [
+            "Ingrid",
+            "Mi dispiace, sabato mattina non posso: alle nove do la mia prima lezione di nuoto in piscina. Che ne dici del pomeriggio? Alle cinque sono qui e ti aiuto con i tavoli.",
+            "I'm sorry, I can't on Saturday morning: at nine I'm giving my first swimming lesson at the pool. How about the afternoon? At five I'll be here and I'll help you with the tables."
+          ],
+          [
+            "Tiago",
+            "D'accordo, alle cinque va benissimo. E dopo cena facciamo tutti insieme la raccolta differenziata: c'è sempre molto da fare.",
+            "All right, five is fine. And after dinner we all sort the rubbish together: there's always a lot to do."
+          ],
+          ["Ingrid", "Va bene, il vetro e la plastica li butto io. Ma non ho voglia di lavare tutte le tue pentole!", "Fine, I'll throw away the glass and the plastic. But I don't feel like washing all your pans!"]
+        ],
+        questions: [
+          { q: "Che cosa porta Efisio alla cena?", options: ["Il vino", "Un dolce", "Le bibite"], a: 0, en: "What is Efisio bringing to the dinner?" },
+          { q: "Che cosa chiede Tiago a Ingrid di portare?", options: ["Un dolce", "Le sedie", "Qualcosa da bere"], a: 0, en: "What does Tiago ask Ingrid to bring?" },
+          { q: "Quante torte fa Ingrid?", options: ["Tre", "Una", "Due"], a: 2, en: "How many cakes is Ingrid making?" },
+          { q: "A che cosa è allergica Ingrid?", options: ["Alla frutta secca", "Alle pesche", "Alla carne"], a: 1, en: "What is Ingrid allergic to?" },
+          { q: "Chi è Agnieszka?", options: ["Una vicina di casa di Tiago", "Una collega di Ingrid", "Una cugina di Ingrid"], a: 1, en: "Who is Agnieszka?" },
+          {
+            q: "Che cosa c'è nel piatto di Tiago?",
+            options: ["Riso con carne", "Riso con melanzane e peperoni", "Pasta con peperoni"],
+            a: 1,
+            en: "What is in Tiago's dish?"
+          }
+        ],
+        order: [[7, 12]]
+      },
+      drills: [
+        {
+          q: "Quante melanzane compri? ___ compro tre.",
+          a: "Ne",
+          options: ["Le", "Ne", "Li"],
+          en: "How many aubergines are you (informal) buying? I'm buying three.",
+          g: 0
+        },
+        { q: "I peperoni? ___ prendo tutti.", a: "Li", options: ["Ne", "Li", "Le"], en: "The peppers? I'll take them all.", g: 0 },
+        { q: "Le ciliegie? ___ compro tutte per la festa.", a: "Le", options: ["Ne", "La", "Le"], en: "The cherries? I'm buying them all for the party.", g: 0 },
+        {
+          q: "Hai delle lattine vuote? Sì, ne ho ___.",
+          a: "alcune",
+          options: ["qualche", "alcuni", "alcune"],
+          en: "Have you (informal) got some empty cans? Yes, I have a few.",
+          g: 0
+        },
+        {
+          q: "Nel frigorifero c'è ___ bibita per i bambini.",
+          a: "qualche",
+          options: ["qualche", "alcuni", "alcune"],
+          en: "In the fridge there are a few soft drinks for the children.",
+          g: 0
+        },
+        {
+          q: "Al mercato ho comprato ___ pesche mature.",
+          a: "alcune",
+          options: ["alcuni", "qualche", "alcune"],
+          en: "At the market I bought a few ripe peaches.",
+          g: 0
+        },
+        {
+          q: "Non c'è ___ cassonetto in questa via.",
+          a: "nessun",
+          options: ["nessun", "nessuna", "nessuno"],
+          en: "There isn't a single large bin in this street.",
+          g: 0
+        },
+        { q: "Per la gita non ho ___ zaino.", a: "nessuno", options: ["nessuna", "nessuno", "nessun"], en: "I haven't got a single rucksack for the trip.", g: 0 },
+        { q: "Non c'è ___ tovaglia sul tavolo.", a: "nessuna", options: ["nessuno", "nessun", "nessuna"], en: "There isn't a single tablecloth on the table.", g: 0 },
+        { q: "Questo caffè è freddo: non lo bevo ___.", a: "più", options: ["più", "già", "ancora"], en: "This coffee is cold: I'm not drinking it any more.", g: 0 },
+        {
+          q: "Vuoi del prosciutto crudo? Sì, ___ prendo tre etti.",
+          a: "ne",
+          options: ["lo", "ne", "li"],
+          en: "Do you (informal) want some cured ham? Yes, I'll take three hundred grams.",
+          g: 0
+        },
+        { q: "Quanti fratelli hai? ___ ho due.", a: "Ne", options: ["Li", "Ne", "Le"], en: "How many brothers have you (informal) got? I have two.", g: 0 },
+        { q: "Quanto olio vuoi? ___ vorrei un litro.", a: "Ne", options: ["La", "Ne", "Lo"], en: "How much oil do you (informal) want? I'd like a litre.", g: 0 },
+        {
+          q: "Quante sedie vuoi? Voglio ___ venti.",
+          a: "prenderne",
+          options: ["prenderne", "prendere ne", "prenderle"],
+          en: "How many chairs do you (informal) want? I want to take twenty.",
+          g: 0
+        },
+        {
+          q: "Le lattine vuote? ___ butto tutte nella plastica.",
+          a: "Le",
+          options: ["Le", "Li", "Ne"],
+          en: "The empty cans? I'm throwing them all into the plastic.",
+          g: 0
+        },
+        {
+          q: "Ho ancora ___ lattina di birra in frigorifero.",
+          a: "qualche",
+          options: ["alcuni", "alcune", "qualche"],
+          en: "I still have a few cans of beer in the fridge.",
+          g: 0
+        },
+        {
+          q: "Nell'ingresso ci sono ___ scatoloni di cartone.",
+          a: "alcuni",
+          options: ["alcune", "alcuni", "qualche"],
+          en: "In the entrance hall there are a few cardboard boxes.",
+          g: 0
+        },
+        {
+          q: "Hai dei vasetti di vetro? No, non ne ho ___.",
+          a: "nessuno",
+          options: ["nessun", "nessuna", "nessuno"],
+          en: "Have you (informal) got any glass jars? No, I haven't got a single one.",
+          g: 0
+        },
+        {
+          q: "Quante porzioni di riso fai? ___ faccio dieci.",
+          a: "Ne",
+          options: ["Ne", "Li", "Le"],
+          en: "How many portions of rice are you (informal) making? I'm making ten.",
+          g: 0
+        },
+        {
+          q: "Hai delle uova? No, ___ ho.",
+          a: "non ne",
+          options: ["non mi", "non ne", "ne non"],
+          en: "Have you (informal) got any eggs? No, I haven't got any.",
+          g: 0
+        },
+        {
+          q: "Quante pesche hai comprato? Ne ho ___ sei.",
+          a: "comprate",
+          options: ["comprati", "comprate", "comprato"],
+          en: "How many peaches did you (informal) buy? I bought six.",
+          g: 1,
+          base: "comprare",
+          typed: true
+        },
+        {
+          q: "Quanti peperoni hai preso? Ne ho ___ quattro.",
+          a: "presi",
+          options: ["presi", "preso", "prese"],
+          en: "How many peppers did you (informal) take? I took four.",
+          g: 1,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Quanto prosciutto crudo hai preso? Ne ho ___ un etto.",
+          a: "preso",
+          options: ["presi", "presa", "preso"],
+          en: "How much cured ham did you (informal) take? I took a hundred grams.",
+          g: 1,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Quante torte hai fatto? Ne ho ___ una sola.",
+          a: "fatta",
+          options: ["fatte", "fatta", "fatto"],
+          en: "How many cakes did you (informal) make? I made just one.",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Hai bevuto delle birre? No, non ne ho ___ nessuna.",
+          a: "bevuta",
+          options: ["bevuta", "bevuto", "bevute"],
+          en: "Did you (informal) drink any beers? No, I didn't drink a single one.",
+          g: 1,
+          base: "bere",
+          typed: true
+        },
+        {
+          q: "I tavoli? Li ho ___ tutti venerdì.",
+          a: "noleggiati",
+          options: ["noleggiate", "noleggiati", "noleggiato"],
+          en: "The tables? I hired them all on Friday.",
+          g: 1,
+          base: "noleggiare",
+          typed: true
+        },
+        {
+          q: "Quante tovaglie hai preso? ___ ho prese tre.",
+          a: "Ne",
+          options: ["Li", "Le", "Ne"],
+          en: "How many tablecloths did you (informal) take? I took three.",
+          g: 1
+        },
+        { q: "Le pesche? ___ ho mangiate tutte.", a: "Le", options: ["Le", "Li", "Ne"], en: "The peaches? I ate them all.", g: 1 },
+        {
+          q: "Quanti panini hai preparato? Ne ___ preparati dieci.",
+          a: "ho",
+          options: ["ho", "sono", "ha"],
+          en: "How many sandwiches did you (informal) prepare? I prepared ten.",
+          g: 1
+        },
+        {
+          q: "Quante foto hai fatto al mare? ___ fatte tante.",
+          a: "Ne ho",
+          options: ["Ne sono", "Ne ho", "Ho ne"],
+          en: "How many photos did you (informal) take at the seaside? I took lots.",
+          g: 1
+        },
+        {
+          q: "Quanti bicchieri ha portato Rosalba? Ne ha ___ dodici.",
+          a: "portati",
+          options: ["portato", "portate", "portati"],
+          en: "How many glasses did Rosalba bring? She brought twelve.",
+          g: 1,
+          base: "portare",
+          typed: true
+        },
+        {
+          q: "Quante melanzane ha cotto Selin? Ne ha ___ cinque.",
+          a: "cotte",
+          options: ["cotte", "cotti", "cotto"],
+          en: "How many aubergines did Selin cook? She cooked five.",
+          g: 1,
+          base: "cuocere",
+          typed: true
+        },
+        {
+          q: "Quante bibite hanno comprato i ragazzi? Ne hanno ___ venti.",
+          a: "comprate",
+          options: ["comprato", "comprati", "comprate"],
+          en: "How many soft drinks did the boys buy? They bought twenty.",
+          g: 1,
+          base: "comprare",
+          typed: true
+        },
+        {
+          q: "Quante lattine avete buttato? Ne abbiamo ___ trenta.",
+          a: "buttate",
+          options: ["buttate", "buttati", "buttato"],
+          en: "How many cans did you (plural) throw away? We threw away thirty.",
+          g: 1,
+          base: "buttare",
+          typed: true
+        },
+        {
+          q: "Quanti vasetti di olive hai comprato? Ne ho ___ due.",
+          a: "comprati",
+          options: ["comprati", "comprato", "comprate"],
+          en: "How many jars of olives did you (informal) buy? I bought two.",
+          g: 1,
+          base: "comprare",
+          typed: true
+        },
+        {
+          q: "Quanto formaggio hanno portato i vicini? Ne hanno ___ un pezzo grande.",
+          a: "portato",
+          options: ["portato", "portata", "portati"],
+          en: "How much cheese did the neighbours bring? They brought a big piece.",
+          g: 1,
+          base: "portare",
+          typed: true
+        },
+        {
+          q: "Hai visto delle melanzane mature? No, non ne ho ___ nessuna.",
+          a: "vista",
+          options: ["viste", "visto", "vista"],
+          en: "Did you (informal) see any ripe aubergines? No, I didn't see a single one.",
+          g: 1,
+          base: "vedere",
+          typed: true
+        },
+        { q: "I peperoni? ___ ho cotti tutti nel sugo.", a: "Li", options: ["Li", "Le", "Ne"], en: "The peppers? I cooked them all in the sauce.", g: 1 },
+        {
+          q: "Quante ciliegie avete mangiato? ___ abbiamo mangiate molte.",
+          a: "Ne",
+          options: ["Le", "Ne", "Li"],
+          en: "How many cherries did you (plural) eat? We ate a lot.",
+          g: 1
+        },
+        {
+          q: "Quante bottiglie di vino avete bevuto alla festa? Ne abbiamo ___ due.",
+          a: "bevute",
+          options: ["bevuti", "bevuto", "bevute"],
+          en: "How many bottles of wine did you (plural) drink at the party? We drank two.",
+          g: 1,
+          base: "bere",
+          typed: true
+        },
+        { q: "Ti va ___ andare al porto domenica?", a: "di", options: ["a", "di", "da"], en: "Do you feel like going to the port on Sunday? (informal)", g: 2 },
+        { q: "Signora, ___ va di assaggiare la torta?", a: "Le", options: ["Le", "Lei", "Ti"], en: "Madam, would you like to taste the cake? (formal)", g: 2 },
+        {
+          q: "Che ne ___ di fare una gita al lago?",
+          a: "dici",
+          options: ["dico", "dici", "dai"],
+          en: "How about going on a trip to the lake? (informal)",
+          g: 2,
+          base: "dire",
+          typed: true
+        },
+        { q: "Hai qualcosa ___ leggere per il treno?", a: "da", options: ["per", "a", "da"], en: "Have you (informal) got something to read for the train?", g: 2 },
+        {
+          q: "Oggi non posso uscire: ho tanti compiti ___ fare.",
+          a: "da",
+          options: ["di", "da", "per"],
+          en: "Today I can't go out: I have lots of homework to do.",
+          g: 2
+        },
+        {
+          q: "Vado al mercato ___ comprare la frutta di stagione.",
+          a: "per",
+          options: ["da", "per", "di"],
+          en: "I'm going to the market to buy fruit that's in season.",
+          g: 2
+        },
+        { q: "Un gelato? Sì, ___ va!", a: "mi", options: ["me", "ti", "mi"], en: "An ice cream? Yes, I'd like that!", g: 2 },
+        {
+          q: "Andare in palestra alle sei di mattina? Non mi va per ___.",
+          a: "niente",
+          options: ["niente", "nessuno", "mai"],
+          en: "Going to the gym at six in the morning? I don't feel like it at all.",
+          g: 2
+        },
+        {
+          q: "Stasera sono stanco: non ho ___ di cucinare.",
+          a: "voglia",
+          options: ["voglio", "voglia", "vado"],
+          en: "Tonight I'm tired: I don't feel like cooking.",
+          g: 2
+        },
+        {
+          q: "Perché non ___ anche voi alla festa?",
+          a: "venite",
+          options: ["venite", "vieni", "venire"],
+          en: "Why don't you (plural) come to the party too?",
+          g: 2,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Vuoi ___ a cena da noi stasera?",
+          a: "venire",
+          options: ["di venire", "venire", "a venire"],
+          en: "Do you (informal) want to come to dinner at our place tonight?",
+          g: 2
+        },
+        {
+          q: "Mi dispiace, domenica non ___: vado dai miei genitori.",
+          a: "posso",
+          options: ["può", "posso", "puoi"],
+          en: "I'm sorry, I can't on Sunday: I'm going to my parents'.",
+          g: 2,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "Ragazzi, vi ___ di cenare in giardino stasera?",
+          a: "va",
+          options: ["vanno", "andate", "va"],
+          en: "Guys, do you (plural) feel like having dinner in the garden tonight?",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        { q: "Ti va ___ pezzo di torta?", a: "un", options: ["un", "di un", "da un"], en: "Do you feel like a piece of cake? (informal)", g: 2 },
+        { q: "Ci sono ancora tre pentole ___ lavare.", a: "da", options: ["per", "da", "a"], en: "There are still three pans to wash.", g: 2 },
+        { q: "Non c'è niente ___ bere in frigorifero.", a: "da", options: ["di", "da", "per"], en: "There's nothing to drink in the fridge.", g: 2 },
+        { q: "Che ne dici ___ invitare anche Michele?", a: "di", options: ["da", "di", "a"], en: "How about inviting Michele too?", g: 2 },
+        {
+          q: "Ti va di fare una passeggiata al porto? Sì, ___!",
+          a: "volentieri",
+          options: ["purtroppo", "per niente", "volentieri"],
+          en: "Do you feel like going for a walk at the port? (informal) Yes, with pleasure!",
+          g: 2
+        },
+        {
+          q: "Grazie per l'invito, signora. ___, sabato non posso.",
+          a: "Mi dispiace",
+          options: ["Volentieri", "Mi dispiace", "Non mi va per niente"],
+          en: "Thank you for the invitation, madam. I'm sorry, I can't on Saturday.",
+          g: 2
+        },
+        {
+          q: "Dario, ti ___ di venire in piscina con me giovedì?",
+          a: "va",
+          options: ["vado", "va", "vai"],
+          en: "Dario, do you feel like coming to the pool with me on Thursday?",
+          g: 2,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Quante sedie prendi? ___ due.",
+          a: "Ne prendo",
+          options: ["Prendo", "Prendo ne", "Ne prendo"],
+          en: "How many chairs are you (informal) taking? I'm taking two.",
+          g: 0
+        },
+        {
+          q: "Sul tavolo non c'è ___ pulito.",
+          a: "nessun bicchiere",
+          options: ["nessuno bicchiere", "nessuni bicchieri", "nessun bicchiere"],
+          en: "There isn't a single clean glass on the table.",
+          g: 0
+        },
+        { q: "Per la cena ___ nessuna tovaglia.", a: "non ho", options: ["ne ho", "ho", "non ho"], en: "I haven't got a single tablecloth for the dinner.", g: 0 },
+        {
+          q: "Questi pomodori non sono ___ maturi: li compro la settimana prossima.",
+          a: "ancora",
+          options: ["già", "ancora", "più"],
+          en: "These tomatoes aren't ripe yet: I'll buy them next week.",
+          g: 0
+        },
+        {
+          q: "Ti va ___ la spesa con me domani mattina?",
+          a: "di fare",
+          options: ["a fare", "di fare", "fare"],
+          en: "Do you (informal) feel like doing the shopping with me tomorrow morning?",
+          g: 2
+        },
+        {
+          q: "Ti va di uscire stasera? No, grazie, ___.",
+          a: "non mi va",
+          options: ["mi va di no", "non mi va", "non mi vado"],
+          en: "Do you (informal) feel like going out tonight? No, thanks, I don't feel like it.",
+          g: 2
+        }
+      ],
+      pratica: {
+        title: "Una chiamata al noleggio",
+        setting: "Tuesday 8 October, about ten in the morning. Tiago phones the rental firm to hire tables, chairs and tablecloths for Saturday's dinner in the courtyard.",
+        cast: { Impiegata: "f", Tiago: "m" },
+        learner: "Tiago",
+        lines: [
+          ["Impiegata", "Buongiorno, noleggio tavoli e sedie. Prego, mi dica.", "Good morning, table and chair hire. Yes, how can I help you?"],
+          [
+            "Tiago",
+            "Buongiorno. Vorrei noleggiare dei tavoli e delle sedie per sabato dodici ottobre: facciamo una cena in cortile per circa venti persone.",
+            "Good morning. I'd like to hire some tables and chairs for Saturday the twelfth of October: we're having a dinner in the courtyard for about twenty people."
+          ],
+          ["Impiegata", "Senta, abbiamo tavoli da otto posti. Di quanti tavoli ha bisogno? E le sedie, quante ne vuole?", "Well, we have tables that seat eight. How many tables do you need? And the chairs, how many do you want?"],
+          ["Tiago", "Prendo tre tavoli. E di sedie ne vorrei venti. Avete anche delle tovaglie?", "I'll take three tables. And I'd like twenty chairs. Do you have tablecloths too?"],
+          ["Impiegata", "Sì, ma quelle rosse non ci sono più. Ne abbiamo ancora alcune bianche.", "Yes, but the red ones are all gone. We still have a few white ones."],
+          ["Tiago", "Le bianche vanno bene: ne prendo tre. E una tovaglia quanto costa?", "The white ones are fine: I'll take three. And how much does a tablecloth cost?"],
+          ["Impiegata", "Una tovaglia costa tre euro. Un tavolo costa otto euro e una sedia un euro e cinquanta.", "A tablecloth costs three euros. A table costs eight euros and a chair one euro fifty."],
+          ["Tiago", "Va bene. Tre tavoli bastano per venti persone? E quando portate tutto?", "All right. Are three tables enough for twenty people? And when do you bring everything?"],
+          [
+            "Impiegata",
+            "Sì, bastano: sono ventiquattro posti. Possiamo portare tutto sabato alle tre del pomeriggio, e per questo servizio sono venti euro. Lunedì alle nove passiamo a ritirare tavoli, sedie e tovaglie. Mi dice il nome, il numero di cellulare e l'indirizzo?",
+            "Yes, they're enough: that's twenty-four places. We can bring everything on Saturday at three in the afternoon, and for this service it's twenty euros. On Monday at nine we come by to collect the tables, chairs and tablecloths. Can you tell me your name, your mobile number and the address?"
+          ],
+          [
+            "Tiago",
+            "Tiago Moreira. Ripeto il cognome lettera per lettera: emme, o, erre, e, i, erre, a. Il cellulare è tre quattro sei, cinque cinque cinque, zero uno sette otto. L'indirizzo è vico Lumarina sette: la cena è nel cortile, al piano terra. Quanto devo pagare in tutto?",
+            "Tiago Moreira. I'll repeat the surname letter by letter: M, O, R, E, I, R, A. The mobile is three four six, five five five, zero one seven eight. The address is vico Lumarina seven: the dinner is in the courtyard, on the ground floor. How much do I have to pay in all?"
+          ],
+          ["Impiegata", "Allora, sono ottantatré euro in tutto. Paga sabato, quando arriviamo: in contanti o con la carta.", "So, it's eighty-three euros in all. You pay on Saturday, when we arrive: in cash or by card."],
+          ["Tiago", "Perfetto, allora a sabato. Grazie e arrivederci!", "Perfect, see you on Saturday then. Thank you and goodbye!"]
+        ],
+        phrases: [
+          ["Saying what you want to hire", "Vorrei noleggiare dei tavoli e delle sedie.", "I'd like to hire some tables and chairs."],
+          ["Saying for when", "È per sabato dodici ottobre.", "It's for Saturday the twelfth of October."],
+          ["Saying how many with ne", "Di sedie ne vorrei venti.", "I'd like twenty chairs."],
+          ["Asking whether they have something", "Avete anche delle tovaglie?", "Do you have tablecloths too?"],
+          ["Asking the price of one item", "E una tovaglia quanto costa?", "And how much does a tablecloth cost?"],
+          ["Asking whether it is enough", "Tre tavoli bastano per venti persone?", "Are three tables enough for twenty people?"],
+          ["Asking when they deliver", "Quando portate tutto?", "When do you bring everything?"],
+          ["Asking when they collect", "Quando venite a ritirare tutto?", "When do you come to collect everything?"],
+          ["Spelling your name", "Ripeto il cognome lettera per lettera.", "I'll repeat my surname letter by letter."],
+          ["Asking the total", "Quanto devo pagare in tutto?", "How much do I have to pay in all?"]
+        ],
+        tf: [
+          ["Tiago telefona per noleggiare tavoli e sedie.", true, "Tiago phones to hire tables and chairs.", 1],
+          ["La cena è per circa trenta persone.", false, "The dinner is for about thirty people.", 1],
+          ["Il noleggio ha tavoli da otto posti.", true, "The hire firm has tables that seat eight.", 2],
+          ["Tiago prende quattro tavoli.", false, "Tiago takes four tables.", 3],
+          ["Le tovaglie rosse non ci sono più.", true, "The red tablecloths are all gone.", 4],
+          ["Una sedia costa tre euro.", false, "A chair costs three euros.", 6],
+          ["Il noleggio porta tutto sabato mattina.", false, "The hire firm brings everything on Saturday morning.", 8],
+          ["Tiago paga sabato, in contanti o con la carta.", true, "Tiago pays on Saturday, in cash or by card.", 10]
+        ],
+        order: [[2, 7]]
+      },
+      realia: [
+        {
+          type: "poster",
+          title: "Cena in cortile!",
+          lines: [
+            "Sabato 12 ottobre, dalle 19.30, nel cortile di vico Lumarina 7.",
+            "Vi va di cenare con i vicini? Tutti portano qualcosa: scrivete sulla lista che cosa e quanto.",
+            "Tiago cucina riso con melanzane e peperoni: senza carne e senza frutta secca, anche vegano. Scrivete sulla lista anche che cosa non mangiate.",
+            "Portate il vostro piatto e il vostro bicchiere: niente plastica!",
+            "Dopo cena: musica dal vivo e raccolta differenziata tutti insieme.",
+            "Se piove, sabato 19 ottobre. Rispondete a Nour (338 555 0142) prima di giovedì 10 ottobre. Nour e Tiago, 2B",
+            "Efisio: 6 bottiglie di vino rosso, 2 kg di uva",
+            "Grazia: formaggio e prosciutto crudo",
+            "Kenji: bibite e acqua (12 bottiglie) - allergico alla frutta secca",
+            "Ingrid: 2 torte fatte in casa, senza frutta secca - allergica alle pesche",
+            "Agnieszka (con Ingrid): insalata di spinaci - vegetariana",
+            "Nour e Tiago (2B): riso, pane, tavoli, sedie e tovaglie - Nour: niente prosciutto crudo"
+          ],
+          en: "Dinner in the courtyard!\nSaturday 12 October, from 19.30, in the courtyard of vico Lumarina 7.\nDo you feel like having dinner with the neighbours? Everyone brings something: write on the list what and how much.\nTiago is cooking rice with aubergines and peppers: no meat and no nuts, vegan too. Write on the list what you don't eat as well.\nBring your own plate and your own glass: no plastic!\nAfter dinner: live music and sorting the rubbish all together.\nIf it rains, Saturday 19 October. Reply to Nour (338 555 0142) before Thursday 10 October. Nour and Tiago, 2B\nEfisio: 6 bottles of red wine, 2 kg of grapes\nGrazia: cheese and cured ham\nKenji: soft drinks and water (12 bottles) - allergic to nuts\nIngrid: 2 homemade cakes, no nuts - allergic to peaches\nAgnieszka (with Ingrid): spinach salad - vegetarian\nNour and Tiago (2B): rice, bread, tables, chairs and tablecloths - Nour: no cured ham",
+          tf: [
+            ["La cena è sabato 12 ottobre.", true, "The dinner is on Saturday 12 October.", "Sabato 12 ottobre, dalle 19.30, nel cortile di vico Lumarina 7."],
+            ["La cena comincia alle otto e mezza di sera.", false, "The dinner starts at half past eight in the evening.", "Sabato 12 ottobre, dalle 19.30, nel cortile di vico Lumarina 7."],
+            ["Ogni persona porta qualcosa.", true, "Every person brings something.", "Tutti portano qualcosa"],
+            ["Il piatto di Tiago è con la carne.", false, "Tiago's dish has meat in it.", "senza carne e senza frutta secca"],
+            ["Gli ospiti devono portare piatti di plastica.", false, "The guests have to bring plastic plates.", "Portate il vostro piatto e il vostro bicchiere: niente plastica!"],
+            ["Se piove, la cena è il 19 ottobre.", true, "If it rains, the dinner is on 19 October.", "Se piove, sabato 19 ottobre."],
+            ["Efisio porta sei bottiglie di vino bianco.", false, "Efisio is bringing six bottles of white wine.", "Efisio: 6 bottiglie di vino rosso, 2 kg di uva"],
+            ["Agnieszka mangia la carne.", false, "Agnieszka eats meat.", "Agnieszka (con Ingrid): insalata di spinaci - vegetariana"]
+          ]
+        },
+        {
+          type: "notice",
+          title: "Raccolta differenziata nel palazzo",
+          lines: [
+            "RACCOLTA DIFFERENZIATA - VICO LUMARINA 7",
+            "Lunedì: umido (bidone marrone)",
+            "Martedì: plastica e lattine (bidone giallo)",
+            "Mercoledì: carta e cartone (bidone blu)",
+            "Giovedì: umido (bidone marrone)",
+            "Venerdì: vetro (bidone verde)",
+            "Sabato: indifferenziato (bidone grigio)",
+            "Domenica: nessuna raccolta",
+            "La sera prima, dopo le 20, portate i bidoni in strada.",
+            "Il giorno della raccolta riportate i bidoni in cortile prima delle 12.",
+            "Amministrazione Pala - 070 555 0193"
+          ],
+          en: "Separate waste collection in the building\nSEPARATE WASTE COLLECTION - VICO LUMARINA 7\nMonday: food waste (brown bin)\nTuesday: plastic and cans (yellow bin)\nWednesday: paper and cardboard (blue bin)\nThursday: food waste (brown bin)\nFriday: glass (green bin)\nSaturday: general waste (grey bin)\nSunday: no collection\nThe evening before, after 8 p.m., put the bins out in the street.\nOn collection day, bring the bins back into the courtyard before 12 noon.\nPala Property Management - 070 555 0193",
+          tf: [
+            ["Il lunedì c'è la raccolta dell'umido.", true, "On Mondays there's the food waste collection.", "Lunedì: umido (bidone marrone)"],
+            ["La plastica va nel bidone blu.", false, "Plastic goes in the blue bin.", "Martedì: plastica e lattine (bidone giallo)"],
+            ["Le lattine vanno con la plastica.", true, "Cans go with the plastic.", "Martedì: plastica e lattine (bidone giallo)"],
+            ["Il cartone va con la carta.", true, "Cardboard goes with the paper.", "Mercoledì: carta e cartone (bidone blu)"],
+            ["La raccolta dell'umido è solo il lunedì.", false, "The food waste collection is only on Mondays.", "Giovedì: umido (bidone marrone)"],
+            ["Il bidone grigio è per il vetro.", false, "The grey bin is for glass.", "Sabato: indifferenziato (bidone grigio)"],
+            ["I bidoni vanno in strada la mattina della raccolta.", false, "The bins go out in the street on the morning of the collection.", "La sera prima, dopo le 20, portate i bidoni in strada."],
+            ["Il sabato c'è la raccolta della plastica.", false, "On Saturdays there's the plastic collection.", "Sabato: indifferenziato (bidone grigio)"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "machine",
+          voice: "m",
+          title: "La segreteria del noleggio",
+          text: "Buonasera, avete chiamato il nostro servizio di noleggio per feste. In questo momento siamo chiusi. Siamo aperti dal lunedì al venerdì, dalle nove alle tredici e dalle quindici alle diciannove, e il sabato dalle nove alle tredici. Noleggiamo tavoli, sedie e tovaglie per feste e cene. Portiamo tutto anche il sabato e la domenica, su prenotazione. Per le sedie, ne noleggiamo almeno dieci alla volta. Lasciate un messaggio con il vostro nome e il vostro numero di telefono: vi chiamiamo noi domani mattina. Grazie e buonasera!",
+          en: "Good evening, you have called our party hire service. We are closed at the moment. We are open from Monday to Friday, from nine to one and from three to seven, and on Saturday from nine to one. We hire out tables, chairs and tablecloths for parties and dinners. We also bring everything on Saturday and Sunday, if you book. For chairs, we hire out at least ten at a time. Leave a message with your name and your telephone number: we'll call you tomorrow morning. Thank you and good evening!",
+          questions: [
+            {
+              q: "Quando è aperto il servizio il sabato?",
+              options: ["Tutto il giorno", "Dalle quindici alle diciannove", "Dalle nove alle tredici"],
+              a: 2,
+              evidence: "e il sabato dalle nove alle tredici",
+              why: {
+                "Dalle quindici alle diciannove": "Those are the afternoon hours from Monday to Friday only.",
+                "Tutto il giorno": "On Saturday it is open in the morning only."
+              },
+              en: "When is the service open on Saturdays?"
+            },
+            {
+              q: "Che cosa noleggia il servizio?",
+              options: ["Musica per feste", "Piatti e bicchieri", "Tavoli, sedie e tovaglie"],
+              a: 2,
+              en: "What does the service hire out?"
+            },
+            {
+              q: "Il servizio porta tutto anche la domenica?",
+              options: ["Sì, ma solo la mattina", "No, mai", "Sì, su prenotazione"],
+              a: 2,
+              evidence: "Portiamo tutto anche il sabato e la domenica, su prenotazione",
+              why: {
+                "No, mai": "The message says they bring everything on Sunday too.",
+                "Sì, ma solo la mattina": "The message says nothing about the morning only; it says on booking."
+              },
+              en: "Does the service bring everything on Sundays too?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Il mercato del sabato",
+        text: "Cari amici,\n\nogni sabato mattina, dalle 7 alle 13, in una piazza vicino al porto ci sono circa trenta bancarelle con frutta e verdura di stagione, pane, formaggio e pesce fresco.\n\nQuesta settimana è arrivata l'uva nuova: costa tre euro al chilo, ma se ne comprate due chili, pagate solo cinque euro. Le melanzane e i peperoni sono maturi e buoni: assaggiate! Ci sono anche zucchine, spinaci e funghi freschi.\n\nSabato 26 ottobre facciamo una festa per i dieci anni del mercato: c'è musica e tutti possono assaggiare gratis. C'è anche una bancarella nuova con uva, frutta secca e formaggio della Sardegna.\n\nPortate le vostre borse da casa: niente plastica! Vi aspettiamo!",
+        en: "Dear friends,\n\nevery Saturday morning, from 7 a.m. to 1 p.m., in a square near the port there are about thirty stalls with fruit and vegetables in season, bread, cheese and fresh fish.\n\nThis week the new grapes have arrived: they cost three euros a kilo, but if you buy two kilos, you pay only five euros. The aubergines and peppers are ripe and good: have a taste! There are also courgettes, spinach and fresh mushrooms.\n\nOn Saturday 26 October we're having a party for the market's tenth birthday: there's music and everyone can taste things for free. There's also a new stall with grapes, nuts and cheese from Sardinia.\n\nBring your own bags from home: no plastic! We look forward to seeing you!",
+        tf: [
+          ["Il mercato c'è ogni sabato mattina.", true, "The market is on every Saturday morning.", "ogni sabato mattina, dalle 7 alle 13"],
+          ["Il mercato è in una piazza vicino al porto.", true, "The market is in a square near the port.", "in una piazza vicino al porto"],
+          ["Al mercato ci sono circa cinquanta bancarelle.", false, "At the market there are about fifty stalls.", "ci sono circa trenta bancarelle"],
+          ["Un chilo di uva costa tre euro.", true, "A kilo of grapes costs three euros.", "costa tre euro al chilo"],
+          ["Due chili di uva costano sei euro.", false, "Two kilos of grapes cost six euros.", "se ne comprate due chili, pagate solo cinque euro"],
+          ["Le melanzane non sono ancora mature.", false, "The aubergines aren't ripe yet.", "Le melanzane e i peperoni sono maturi e buoni"],
+          ["Questa settimana al mercato non ci sono spinaci.", false, "This week there's no spinach at the market.", "Ci sono anche zucchine, spinaci e funghi freschi"],
+          ["Alla festa del mercato non c'è musica.", false, "At the market's party there's no music.", "c'è musica e tutti possono assaggiare gratis"]
+        ],
+        questions: [
+          { q: "Quando c'è il mercato?", options: ["Ogni sabato mattina", "Ogni domenica", "Ogni sera"], a: 0, en: "When is the market on?" },
+          { q: "Dov'è il mercato?", options: ["Vicino alla stazione", "Nel cortile di un palazzo", "In una piazza vicino al porto"], a: 2, en: "Where is the market?" },
+          { q: "Quante bancarelle ci sono?", options: ["Circa dieci", "Circa venti", "Circa trenta"], a: 2, en: "How many stalls are there?" },
+          { q: "Quanto costa un chilo di uva?", options: ["Cinque euro", "Tre euro", "Due euro"], a: 1, en: "How much does a kilo of grapes cost?" },
+          {
+            q: "Che cosa fa il mercato sabato 26 ottobre?",
+            options: ["Una cena in piazza", "Un mercato di sera", "Una festa per i suoi dieci anni"],
+            a: 2,
+            evidence: "Sabato 26 ottobre facciamo una festa per i dieci anni del mercato",
+            why: {
+              "Una cena in piazza": "The notice speaks of a party with music and tasting, not a dinner.",
+              "Un mercato di sera": "The market is on Saturday mornings; nothing is said about an evening."
+            },
+            en: "What is the market doing on Saturday 26 October?"
+          },
+          {
+            q: "Che cosa c'è sulla bancarella nuova?",
+            options: ["Pane e pesce fresco", "Uva, frutta secca e formaggio", "Zucchine e funghi"],
+            a: 1,
+            evidence: "una bancarella nuova con uva, frutta secca e formaggio della Sardegna",
+            why: {
+              "Pane e pesce fresco": "These are at the market in general, not the new stall.",
+              "Zucchine e funghi": "These are among this week's vegetables, not the new stall."
+            },
+            en: "What is on the new stall?"
+          }
+        ]
+      },
+      writing: {
+        prompt: "Reply to Nour's invitation to the dinner in the courtyard (40-60 words): say whether you are coming (if not, why not), who you are bringing, what you are bringing and how much (use ne), and what you or your guest do not eat.",
+        words: [40, 60],
+        model: "Ciao Nour, grazie per l'invito! Sabato vengo volentieri e porto anche Agnieszka, una collega che lavora con me all'istituto. Io faccio due torte senza frutta secca: per venti persone ne bastano due, no? Agnieszka porta un'insalata di spinaci: non mangia carne. Io invece sono allergica alle pesche. A sabato! Ingrid"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write a note for your building's noticeboard (25-40 words) asking each flat to bring something for a party in the courtyard: what, how much (use ne), and by when (prima di + day).",
+        words: [25, 40],
+        model: "Cari vicini, per la festa in cortile ogni appartamento porta qualcosa: un dolce, il pane o le bibite. Di bibite ne bastano tre bottiglie per appartamento. Prima di giovedì scrivete sulla lista che cosa portate. Grazie!"
+      },
+      speaking: {
+        prompt: "Talk about a party you gave: what you bought, hired and borrowed and how many, who came and who brought what, and what there was to clear up afterwards.",
+        points: ["what you bought, hired or borrowed, and how many (ne with the passato prossimo)", "who came", "who brought what", "what was left to clear up"],
+        model: "Il mese scorso ho fatto una festa per il mio compleanno in giardino. Ho invitato quindici amici. Ho noleggiato due tavoli, e i vicini mi hanno prestato dieci sedie. Ho comprato sei bottiglie di vino: ne abbiamo bevute cinque. Mia sorella ha portato una torta e i miei colleghi hanno portato le bibite. Ho fatto delle foto: ne ho fatte tante! Alla fine c'erano molti piatti da lavare e tanta spazzatura da buttare."
+      },
+      roleplay: {
+        scenario: "A friend invites you to a shared dinner where everyone brings something. Accept, or refuse with a reason; ask what you can bring and how much; say what you do not eat.",
+        role: "a friend (tu) who is organising a shared dinner at home on Saturday",
+        starter: "Ciao! Sabato sera faccio una cena a casa mia e tutti portano qualcosa. Ti va di venire?"
+      },
+      culture: "In many Italian towns, much of Sardinia among them, rubbish is collected door to door: each building has bins of different colours and a weekly calendar that says what goes out on which day, and food waste (l'umido) has a bin of its own. The colours and the days change from town to town, so a newcomer asks the property manager or the town council for the calendar. In towns without door-to-door collection people take their sorted rubbish to large bins in the street (i cassonetti). At a shared dinner among friends or neighbours, guests usually bring wine, a dessert or a dish to share.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Ti va di venire in piscina stasera?", "Sì, volentieri! A che ora?"],
+            ["Quante bottiglie porti?", "Ne porto quattro."],
+            ["Hai ancora delle pesche?", "No, non ne ho più."],
+            ["Mangi la carne?", "No, sono vegetariana."],
+            ["Quanto costano le ciliegie?", "Quattro euro al chilo."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Le pesche sono finite:", "non ne ho più."],
+            ["Le bottiglie vuote", "vanno nel vetro."],
+            ["Agnieszka non mangia carne:", "è vegetariana."],
+            ["Stasera non esco:", "ho molto da fare."],
+            ["Un chilo di riso", "basta per dieci persone."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Which bin does it go in?",
+          bins: ["umido", "vetro", "plastica e lattine"],
+          items: [
+            ["il pane vecchio", 0],
+            ["le melanzane vecchie", 0],
+            ["l'insalata vecchia", 0],
+            ["una bottiglia di vino vuota", 1],
+            ["un vasetto di vetro vuoto", 1],
+            ["una bottiglia di birra di vetro", 1],
+            ["una bottiglia d'acqua di plastica", 2],
+            ["una lattina di birra", 2],
+            ["la lattina di una bibita", 2]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Proposing, accepting or refusing?",
+          bins: ["proposing", "accepting", "refusing"],
+          items: [
+            ["Perché non venite a cena da noi?", 0],
+            ["Che ne dici di una pizza stasera?", 0],
+            ["Ti va di ballare?", 0],
+            ["D'accordo, a che ora?", 1],
+            ["Certo, perché no?", 1],
+            ["Volentieri, grazie!", 1],
+            ["Purtroppo domani lavoro.", 2],
+            ["No, grazie, stasera non mi va.", 2],
+            ["Mi dispiace, sono impegnata.", 2]
+          ]
+        },
+        {
+          t: "passage",
+          title: "Lucrezia fa la spesa",
+          text: "Oggi Lucrezia fa la spesa al mercato. Le ciliegie sono finite a luglio, e adesso non ci sono ___. Le pesche invece sono mature: ___ compra sei. Poi prende del formaggio: ne vuole un ___ piccolo. Alla bancarella del pane non c'è ___ fila. Le pesche? A casa ___ mangia tutte.",
+          gaps: [
+            { a: "più", options: ["più", "ancora", "mai"] },
+            { a: "ne", options: ["le", "ne", "li"] },
+            { a: "pezzo", options: ["bicchiere", "litro", "pezzo"] },
+            { a: "nessuna", options: ["nessun", "nessuna", "nessuno"] },
+            { a: "le", options: ["le", "ne", "li"] }
+          ],
+          en: "Today Lucrezia does her shopping at the market. The cherries finished in July, and now there aren't any more. The peaches, on the other hand, are ripe: she buys six. Then she takes some cheese: she wants a small piece. At the bread stall there's no queue at all. The peaches? At home she eats them all."
+        },
+        { t: "transform", how: "pronoun", from: "Compro tre chili di pesche.", a: "Ne compro tre chili.", en: "I'm buying three kilos (of them)." },
+        { t: "transform", how: "pronoun", from: "Prendo due bottiglie di acqua.", a: "Ne prendo due bottiglie.", en: "I'll take two bottles (of it)." },
+        { t: "transform", how: "pronoun", from: "Compro un pezzo di formaggio.", a: "Ne compro un pezzo.", en: "I'm buying a piece (of it)." },
+        {
+          t: "transform",
+          how: "past",
+          from: "Le bottiglie? Sabato ne porto sei.",
+          a: "Le bottiglie? Sabato ne ho portate sei.",
+          en: "The bottles? On Saturday I brought six."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "I tavoli? Stamattina ne noleggio tre.",
+          a: "I tavoli? Stamattina ne ho noleggiati tre.",
+          en: "The tables? This morning I hired three."
+        },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Le ciliegie? Le ho già comprate.",
+          a: "Le ciliegie? Non le ho ancora comprate.",
+          also: ["Le ciliegie? Non le ho comprate ancora.", "Le ciliegie? Ancora non le ho comprate."],
+          en: "The cherries? I haven't bought them yet."
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Che ne dice di venire al mercato con me?",
+          a: "Che ne dici di venire al mercato con me?",
+          en: "How about coming to the market with me? (informal)"
+        }
+      ]
     }
   ]
 });
