@@ -4802,6 +4802,978 @@ ITALIANO.register({
           also: ["Il porto era affollato e pieno di navi a quei tempi.", "A quei tempi il porto era pieno di navi e affollato.", "Il porto a quei tempi era affollato e pieno di navi."]
         }
       ]
+    },
+    {
+      id: "a2-06",
+      title: "La notte del maestrale",
+      subtitle: "A storm, a blackout and a fault",
+      goals: [
+        "Tell a story in the past: what was happening and what happened",
+        "Say what you were doing when something happened, with mentre, quando, durante",
+        "Order a story with a un certo punto, all'improvviso, alla fine",
+        "Say what you have and have not got with ce l'ho",
+        "Report a fault and call for help in an emergency, and read a weather alert and an invoice"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "storms and weather alerts", from: 0, to: 12 },
+        { en: "mishaps", from: 13, to: 29 },
+        { en: "appliances and the home's systems", from: 30, to: 46 }
+      ],
+      vocab: [
+        ["le previsioni del tempo", "weather forecast", "Secondo le previsioni del tempo, stanotte soffia il maestrale.", "According to the weather forecast, the mistral is blowing tonight."],
+        ["la tempesta", "storm", "Durante la tempesta il gatto era sotto il letto.", "During the storm the cat was under the bed."],
+        ["il fulmine", "lightning", "Ho visto un fulmine sopra il porto.", "I saw a flash of lightning over the port."],
+        ["il tuono", "thunder", "Stanotte un tuono ha svegliato il bambino.", "Last night a clap of thunder woke the child."],
+        ["la grandine", "hail", "La grandine è caduta per dieci minuti.", "The hail fell for ten minutes."],
+        ["l'allerta", "alert", "L'allerta finisce domani a mezzogiorno.", "The alert ends tomorrow at midday."],
+        ["la protezione civile", "civil protection", "La protezione civile dà le allerte meteo.", "The civil protection issues weather alerts."],
+        ["soffiare", "to blow", "Il vento soffiava e le finestre facevano rumore.", "The wind was blowing and the windows were making noise."],
+        ["allagato", "flooded", "Dopo la pioggia il garage era allagato.", "After the rain the garage was flooded."],
+        ["il maestrale", "mistral, the north-west wind", "Il maestrale è un vento freddo.", "The mistral is a cold wind."],
+        ["la torcia", "torch, flashlight", "Hai una torcia? Non vedo niente.", "Have you got a torch? I can't see anything."],
+        ["la candela", "candle", "Abbiamo cenato con due candele sul tavolo.", "We had dinner with two candles on the table."],
+        ["la pioggia", "rain", "La pioggia è entrata dalla finestra aperta.", "The rain came in through the open window."],
+        ["succedere", "to happen", "Che cosa è successo ieri sera?", "What happened last night?"],
+        ["cadere", "to fall", "Sono caduta dalla bicicletta.", "I fell off my bike."],
+        ["scivolare", "to slip", "Pioveva e sono scivolato sulle scale.", "It was raining and I slipped on the stairs."],
+        ["farsi male", "to hurt oneself", "Sei caduto? Ti sei fatto male?", "Did you fall? Did you hurt yourself?"],
+        ["rompere", "to break", "Ho rotto il telefono nuovo.", "I broke my new phone."],
+        ["il rumore", "noise", "Dormivo quando ho sentito un rumore.", "I was sleeping when I heard a noise."],
+        ["spaventarsi", "to get scared", "Mi sono spaventata quando è andata via la luce.", "I got scared when the lights went out."],
+        ["gridare", "to shout", "Una signora gridava in mezzo alla strada.", "A lady was shouting in the middle of the street."],
+        ["accorgersi", "to notice / to realise", "Mi sono accorta che non avevo le chiavi.", "I realised that I didn't have my keys."],
+        ["bagnato", "wet", "Eravamo tutti bagnati.", "We were all wet."],
+        ["strano", "strange", "Era una serata strana.", "It was a strange evening."],
+        ["mentre", "while", "Mentre Kenji leggeva, è andata via la luce.", "While Kenji was reading, the power went off."],
+        ["all'improvviso", "suddenly", "All'improvviso è andata via la luce.", "Suddenly the lights went out."],
+        ["per fortuna", "luckily", "Per fortuna avevo un ombrello.", "Luckily I had an umbrella."],
+        ["in ritardo", "late (behind schedule)", "Stamattina sono arrivata in ritardo.", "This morning I arrived late."],
+        ["correre", "to run", "Kenji è corso alla fermata sotto la pioggia.", "Kenji ran to the bus stop in the rain."],
+        ["il pavimento", "floor", "Il pavimento della cucina era tutto bagnato.", "The kitchen floor was all wet."],
+        ["l'elettrodomestico", "household appliance", "Durante il temporale ho spento tutti gli elettrodomestici.", "During the thunderstorm I switched off all the appliances."],
+        ["la lavastoviglie", "dishwasher", "Nour e Tiago hanno una lavastoviglie nuova.", "Nour and Tiago have a new dishwasher."],
+        ["il televisore", "television set", "Il televisore di Efisio è molto vecchio.", "Efisio's television set is very old."],
+        ["il tostapane", "toaster", "Ho messo il pane nel tostapane.", "I put the bread in the toaster."],
+        ["il forno a microonde", "microwave oven", "Il forno a microonde non funziona più.", "The microwave oven doesn't work any more."],
+        ["l'impianto", "system, installation", "L'elettricista ha controllato l'impianto.", "The electrician checked the system."],
+        ["l'interruttore", "switch", "L'interruttore della cucina è vicino alla porta.", "The kitchen switch is near the door."],
+        ["la presa", "socket", "Non toccare la presa con le mani bagnate!", "Don't touch the socket with wet hands!"],
+        ["la lampadina", "light bulb", "Devo cambiare la lampadina del bagno.", "I have to change the bathroom light bulb."],
+        ["il guasto", "fault, breakdown", "C'è un guasto e il riscaldamento non funziona.", "There's a fault and the heating doesn't work."],
+        ["la corrente", "power, current", "Per fortuna la corrente è tornata dopo un'ora.", "Luckily the power came back after an hour."],
+        ["il riscaldamento", "heating", "Il riscaldamento del mio appartamento è elettrico.", "The heating in my flat is electric."],
+        ["l'elettricista", "electrician", "L'elettricista è venuto dopo mezzanotte.", "The electrician came after midnight."],
+        ["la fattura", "invoice", "L'elettricista mi ha dato la fattura.", "The electrician gave me the invoice."],
+        ["accendere", "to switch on, to light", "Accendi la lampada, per favore.", "Switch on the lamp, please."],
+        ["spegnere", "to switch off, to put out", "Prima di uscire Efisio spegne sempre le luci.", "Before going out Efisio always switches off the lights."],
+        ["il ferro da stiro", "iron (for clothes)", "Stiravo una camicia quando il ferro da stiro si è spento.", "I was ironing a shirt when the iron went off."]
+      ],
+      grammar: [
+        {
+          h: "Passato prossimo or imperfetto",
+          table: [
+            ["background (imperfetto)", "Era notte e soffiava il maestrale.", "It was night and the mistral was blowing."],
+            ["description (imperfetto)", "La cucina era tutta bagnata.", "The kitchen was all wet."],
+            ["habit (imperfetto)", "Di solito a quell'ora dormivo.", "Usually I was asleep at that time."],
+            ["event (passato prossimo)", "Il vento ha rotto un vetro.", "The wind broke a pane of glass."],
+            ["event (passato prossimo)", "Efisio ha spento il televisore.", "Efisio switched off the television."],
+            ["asking about events", "Che cosa è successo?", "What happened?"],
+            ["a state or a reaction", "Avevo freddo. Poi ho avuto paura.", "I was cold. Then I got scared."]
+          ],
+          tcols: "eie",
+          body: "A story in the past needs both tenses. The **imperfetto** (a2-05) gives the background: what the scene was like, what was going on, what used to happen, how people felt: **Era notte**, **Soffiava il maestrale**, **Avevo freddo**. The **passato prossimo** tells the events, one after another, each one finished: **È andata via la luce**, **Ho chiamato l'elettricista**.\n\nA quick test: if English says *was / were* + *-ing* or *used to*, choose the imperfetto; if it says a simple *did* for one finished event, choose the passato prossimo. **Essere** and **avere** in a description are imperfetto: **ero stanca**, **avevo paura**. The passato prossimo of the same verb tells a reaction at one moment: **Ho avuto paura** (I got scared). A state that lasted a stated, finished stretch of time, or a whole day or evening summed up, is in the passato prossimo too: **Michele è stato in ospedale per tre giorni**, **È stata una giornata strana**.\n\nThree new participles: **succedere** → **successo**, with essere (**Che cosa è successo?**); **rompere** → **rotto** (**Il vento ha rotto un vetro**; you already know **rotto** as an adjective, 'broken'); **spegnere** → **spento** (**Efisio ha spento il televisore**). With the reflexive, the light goes out by itself: **La luce si è spenta**. Before this unit you said **è andata via la luce**; both are right.",
+          examples: [
+            ["Quando sono andata a letto, pioveva e soffiava il vento.", "When I went to bed, it was raining and the wind was blowing."],
+            ["Kenji leggeva in camera quando ha sentito un rumore.", "Kenji was reading in his room when he heard a noise."],
+            ["Il vento ha rotto una sedia sul balcone.", "The wind broke a chair on the balcony."],
+            ["Prima di dormire Efisio ha spento tutto.", "Before going to sleep Efisio switched everything off."]
+          ]
+        },
+        {
+          h: "Mentre, durante, quando; a un certo punto, all'improvviso, alla fine",
+          table: [
+            ["mentre + imperfetto, passato prossimo", "Mentre cercavo una candela, ho sentito un rumore.", "While I was looking for a candle, I heard a noise."],
+            ["mentre + imperfetto, imperfetto", "Mentre Nour leggeva, Tiago lavorava al ristorante.", "While Nour was reading, Tiago was working at the restaurant."],
+            ["imperfetto + quando + passato prossimo", "Guardavo un film quando è andata via la luce.", "I was watching a film when the power went off."],
+            ["quando + passato prossimo", "Quando abbiamo chiuso la porta, Kenji è sceso da Nour.", "When we shut the door, Kenji went down to Nour's."],
+            ["durante + noun", "Durante la tempesta Efisio dormiva.", "During the storm Efisio was asleep."],
+            ["a un certo punto", "A un certo punto Kenji ha acceso la torcia.", "At a certain point Kenji switched on the torch."],
+            ["all'improvviso", "All'improvviso si è aperta la porta del balcone.", "Suddenly the balcony door opened."],
+            ["prima, poi", "Prima ho chiuso la porta, poi ho chiamato l'elettricista.", "First I shut the door, then I called the electrician."],
+            ["alla fine", "Alla fine è tornata la corrente.", "In the end the power came back."]
+          ],
+          tcols: "eie",
+          body: "An action that was going on is in the imperfetto; the action that interrupts it is in the passato prossimo. **Mentre** + imperfetto says what was going on: **Mentre cercavo una candela, ho sentito un rumore**. Two things going on at the same time are both in the imperfetto: **Mentre Nour leggeva, Tiago lavorava**. In this unit **mentre** means 'while', and in a story in the past it is followed by a verb in the imperfetto.\n\n**Durante** is followed by a noun, not by a verb: **durante la notte**, **durante la tempesta**. For 'while I was cooking' say **mentre cucinavo**, not *durante cucinavo*. **Quando** + passato prossimo marks the moment something happened: **Dormivo quando è andata via la luce**. When both halves are in the passato prossimo, **quando** tells two events, one after the other: **Quando è tornata la luce, ho acceso il riscaldamento**.\n\nTo put a story in order: **prima**, **poi**, **dopo**, **a un certo punto** (at a certain point), **all'improvviso** (suddenly), **alla fine** (in the end); when they introduce an event, the verb is in the passato prossimo. **Per fortuna** (luckily) and **purtroppo** (unfortunately) say how you feel about it.\n\nNew participles: **accendere** → **acceso** (**Kenji ha acceso la torcia**). **Scendere** → **sceso**: with essere when it has no object (**Kenji è sceso da Nour**), with avere when it has one (**Ho sceso le scale**). **Correre** → **corso**: with a place you run to, essere is usual (**Kenji è corso su per le scale**); for the running itself, avere (**Ho corso per prendere l'autobus**). **Accorgersi** → **accorto**: it is reflexive, so it takes essere (**Mi sono accorta che la porta era aperta**).",
+          examples: [
+            ["Durante la tempesta Kenji leggeva in camera.", "During the storm Kenji was reading in his room."],
+            ["Mentre Ingrid guardava un film, Nour leggeva sul divano.", "While Ingrid was watching a film, Nour was reading on the sofa."],
+            ["Prima è andata via la luce, poi è entrata l'acqua e alla fine è arrivato Kenji.", "First the power went off, then the water came in and in the end Kenji arrived."],
+            ["La mattina Efisio si è accorto che il cortile era tutto bagnato.", "In the morning Efisio noticed that the courtyard was all wet."]
+          ]
+        },
+        {
+          h: "Averci: ce l'ho, ce li ho, non ce l'ho",
+          table: [
+            ["Hai una torcia?", "Sì, ce l'ho.", "Yes, I've got one."],
+            ["Hai la chiave del portone?", "No, non ce l'ho.", "No, I haven't got it."],
+            ["Hai i numeri di emergenza?", "Sì, ce li ho.", "Yes, I've got them."],
+            ["Le candele?", "No, non ce le ho.", "The candles? No, I haven't got them."],
+            ["Avete l'ombrello?", "Sì, ce l'abbiamo.", "Yes, we've got it."],
+            ["La torcia? Ce l'hai tu?", "No, ce l'ha Kenji.", "The torch? Have you got it? No, Kenji has."],
+            ["Hai delle candele?", "No, non ne ho.", "No, I haven't got any."]
+          ],
+          tcols: "iie",
+          body: "With **avere** meaning 'to have, to own', an answer with a direct pronoun puts **ci** before it, and **ci** becomes **ce**: **Hai la torcia? - Sì, ce l'ho.** This **ci** has no meaning of place. In speech and in everyday writing this is the normal form; **l'ho** alone is rare and formal, and the course always writes **ce l'ho**.\n\n**Lo** and **la** lose their vowel before a form of avere: **ce l'ho**, **ce l'hai**, **ce l'ha**, **ce l'abbiamo**, **ce l'avete**, **ce l'hanno**. In the plural it is **ce li ho** (masculine) and **ce le ho** (feminine), with no apostrophe. **Non** comes first: **Non ce l'ho**, **Non ce le ho**.\n\nIn a question the order is the same: **Ce l'hai?** To name the thing, name it first in a question of its own and answer with the pronoun: **La torcia? Ce l'ha Kenji.** When the answer is a quantity, a number or none at all, use **ne** (a2-04), not **ce**: **Ne ho due.** **Non ne ho nessuna.** So **Hai delle candele?** can also be answered with a quantity: **No, non ne ho.**",
+          examples: [
+            ["Non trovo la torcia. Ce l'hai tu?", "I can't find the torch. Have you got it?"],
+            ["Il numero dell'elettricista? Ce l'ha la signora Pala.", "The electrician's number? Mrs Pala has it."],
+            ["Candele? No, purtroppo non ne ho.", "Candles? No, unfortunately I haven't got any."],
+            ["La presa nuova per il balcone? Ce l'ha?", "The new socket for the balcony? Have you got it?"]
+          ]
+        }
+      ],
+      phrases: [
+        ["È saltata la luce.", "The power has gone off."],
+        ["Che paura, stanotte!", "What a fright last night!"],
+        ["Meno male, è tornata la luce!", "Thank goodness, the power has come back!"],
+        ["Che cosa è successo?", "What happened?"],
+        ["La torcia? No, non ce l'ho.", "The torch? No, I haven't got it."],
+        ["La torcia? Ce l'hai tu?", "The torch? Have you got it?"],
+        ["Mentre cucinavo, è arrivata mia madre.", "While I was cooking, my mother arrived."],
+        ["Pioveva e non avevo l'ombrello.", "It was raining and I didn't have my umbrella."],
+        ["All'improvviso ho sentito un rumore strano.", "Suddenly I heard a strange noise."],
+        ["Sono scivolato e sono caduto.", "I slipped and fell."],
+        ["Dormivamo quando è arrivato il temporale.", "We were sleeping when the storm arrived."],
+        ["Per fortuna non mi sono fatto male.", "Luckily I didn't hurt myself."],
+        ["Ero stanco e avevo molta fame.", "I was tired and very hungry."],
+        ["All'improvviso il gatto è caduto dal balcone.", "Suddenly the cat fell off the balcony."],
+        ["Prima abbiamo mangiato, poi siamo usciti.", "First we ate, then we went out."],
+        ["È entrata l'acqua sotto la porta.", "Water came in under the door."],
+        ["Il vento ha rotto la finestra del bagno.", "The wind broke the bathroom window."],
+        ["Mi sono accorta che il pavimento era bagnato.", "I noticed that the floor was wet."],
+        ["Da me la corrente non c'è ancora.", "At my place there's still no power."],
+        ["Hai spento il ferro da stiro?", "Did you switch off the iron?"]
+      ],
+      dialogue: {
+        title: "Una serata strana",
+        setting: "Wednesday 23 October, about 8:00, in the entrance hall of vico Lumarina 7: Efisio comes back with the bread and sees that Ingrid looks tired.",
+        cast: { Efisio: "m", Ingrid: "f" },
+        lines: [
+          ["Efisio", "Ingrid, che faccia! Che cosa è successo?", "Ingrid, you look terrible! What happened?"],
+          ["Ingrid", "Ieri ho avuto una serata molto strana. Ero a casa da sola e guardavo un film.", "Yesterday I had a very strange evening. I was at home alone, watching a film."],
+          ["Efisio", "E poi?", "And then?"],
+          ["Ingrid", "All'improvviso è andata via la luce. Fuori soffiava il maestrale.", "Suddenly the power went off. Outside the mistral was blowing."],
+          ["Efisio", "Hai avuto paura?", "Did you get scared?"],
+          ["Ingrid", "Un po'. Mentre cercavo una candela, ho sentito un rumore in cucina.", "A bit. While I was looking for a candle, I heard a noise in the kitchen."],
+          ["Efisio", "C'era qualcuno in casa?", "Was there someone in the house?"],
+          ["Ingrid", "L'ho pensato anch'io! Mi sono spaventata e ho gridato. Poi sono scivolata e sono caduta.", "I thought so too! I got scared and shouted. Then I slipped and fell."],
+          ["Efisio", "Oddio! Ti sei fatta male?", "Oh no! Did you hurt yourself?"],
+          [
+            "Ingrid",
+            "No, per fortuna no. E sai che cos'era? La porta del balcone! Il vento l'ha aperta e la cucina era tutta bagnata.",
+            "No, luckily not. And do you know what it was? The balcony door! The wind opened it and the kitchen was all wet."
+          ],
+          ["Efisio", "Con il maestrale succede. Hai una torcia?", "It happens with the mistral. Have you got a torch?"],
+          ["Ingrid", "No, non ce l'ho. Ma per fortuna Kenji mi ha sentita ed è corso su con la sua.", "No, I haven't got one. But luckily Kenji heard me and ran up with his."],
+          ["Efisio", "E adesso la corrente c'è?", "And is the power on now?"],
+          ["Ingrid", "Sì. Alla fine è venuto l'elettricista, a mezzanotte e mezza.", "Yes. In the end the electrician came, at half past midnight."]
+        ],
+        questions: [
+          {
+            q: "Che cosa faceva Ingrid quando è andata via la luce?",
+            options: ["Cucinava la cena", "Guardava un film", "Leggeva un libro"],
+            a: 1,
+            en: "What was Ingrid doing when the power went off?"
+          },
+          { q: "Che tempo faceva fuori?", options: ["Nevicava", "C'era il sole", "Soffiava il maestrale"], a: 2, en: "What was the weather like outside?" },
+          { q: "Dove ha sentito un rumore Ingrid?", options: ["In cucina", "In bagno", "In camera"], a: 0, en: "Where did Ingrid hear a noise?" },
+          {
+            q: "Che cosa cercava Ingrid quando ha sentito il rumore?",
+            options: ["Il telefono", "Una candela", "Una torcia"],
+            a: 1,
+            en: "What was Ingrid looking for when she heard the noise?"
+          },
+          {
+            q: "Che cosa ha fatto Ingrid quando si è spaventata?",
+            options: ["È uscita di casa", "Ha chiamato Efisio", "Ha gridato"],
+            a: 2,
+            en: "What did Ingrid do when she got scared?"
+          },
+          { q: "Ingrid si è fatta male quando è caduta?", options: ["No", "Sì, molto", "Sì, un po'"], a: 0, en: "Did Ingrid hurt herself when she fell?" }
+        ],
+        order: [[4, 8]]
+      },
+      drills: [
+        {
+          q: "Ieri il forno di Ottavio è rimasto chiuso tutto il giorno. Che cosa ___?",
+          a: "è successo",
+          options: ["è successa", "ha successo", "è successo"],
+          en: "Yesterday Ottavio's bakery stayed closed all day. What happened?",
+          g: 0,
+          base: "succedere",
+          typed: true
+        },
+        {
+          q: "Gavino, sei tutto bagnato! Che cosa ti ___?",
+          a: "è successo",
+          options: ["è successo", "ha successo", "sei successo"],
+          en: "Gavino, you're all wet! What happened to you?",
+          g: 0,
+          base: "succedere",
+          typed: true
+        },
+        {
+          q: "Stanotte il vento ___ la finestra del garage.",
+          a: "ha rotto",
+          options: ["ha romputo", "ha rotto", "rompeva"],
+          en: "Last night the wind broke the garage window.",
+          g: 0,
+          base: "rompere",
+          typed: true
+        },
+        {
+          q: "Chi ___ il bicchiere? Ci sono pezzi di vetro sul pavimento.",
+          a: "ha rotto",
+          options: ["è rotto", "ha romputo", "ha rotto"],
+          en: "Who broke the glass? There are pieces of glass on the floor.",
+          g: 0,
+          base: "rompere",
+          typed: true
+        },
+        {
+          q: "Ieri, prima di uscire, Rosalba ___ il ferro da stiro.",
+          a: "ha spento",
+          options: ["spegneva", "ha spegnuto", "ha spento"],
+          en: "Yesterday, before going out, Rosalba switched off the iron.",
+          g: 0,
+          base: "spegnere",
+          typed: true
+        },
+        {
+          q: "Ieri sera noi ___ tutti gli elettrodomestici, anche il tostapane e il forno a microonde, e poi siamo andati a letto.",
+          a: "abbiamo spento",
+          options: ["spegnevamo", "abbiamo spento", "abbiamo spegnuto"],
+          en: "Last night we switched off all the appliances, the toaster and the microwave oven too, and then we went to bed.",
+          g: 0,
+          base: "spegnere",
+          typed: true
+        },
+        {
+          q: "All'improvviso la lampada del soggiorno ___.",
+          a: "si è spenta",
+          options: ["si spegneva", "si è spenta", "si è spento"],
+          en: "Suddenly the living-room lamp went out.",
+          g: 0,
+          base: "spegnersi",
+          typed: true
+        },
+        {
+          q: "Stanotte, durante il temporale, la luce ___ due volte.",
+          a: "si è spenta",
+          options: ["si è spenta", "si spegneva", "ha spento"],
+          en: "Last night, during the thunderstorm, the light went out twice.",
+          g: 0,
+          base: "spegnersi",
+          typed: true
+        },
+        {
+          q: "Ero da solo in casa. All'improvviso ho sentito un rumore e ___ paura.",
+          a: "ho avuto",
+          options: ["sono avuto", "ho avuto", "avevo"],
+          en: "I was at home alone. Suddenly I heard a noise and got scared.",
+          g: 0,
+          base: "avere",
+          typed: true
+        },
+        {
+          q: "Quando sono tornata a casa, il pavimento del bagno ___ tutto bagnato.",
+          a: "era",
+          options: ["è stato", "è", "era"],
+          en: "When I got home, the bathroom floor was all wet.",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "L'anno scorso Michele ___ in ospedale per tre giorni.",
+          a: "è stato",
+          options: ["è stato", "ha stato", "era"],
+          en: "Last year Michele was in hospital for three days.",
+          g: 0,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Ieri Mirella non ha risposto al telefono perché ___ le mani bagnate.",
+          a: "aveva",
+          options: ["ha avuto", "avevo", "aveva"],
+          en: "Yesterday Mirella didn't answer the phone because her hands were wet.",
+          g: 0,
+          base: "avere",
+          typed: true
+        },
+        {
+          q: "Quando sono uscita di casa, ___ forte.",
+          a: "pioveva",
+          options: ["pioveva", "ha piovuto", "piove"],
+          en: "When I left home, it was raining hard.",
+          g: 0,
+          base: "piovere",
+          typed: true
+        },
+        {
+          q: "___ un libro in camera quando è andata via la luce.",
+          a: "Leggevo",
+          options: ["Leggo", "Leggevo", "Ho letto"],
+          en: "I was reading a book in my room when the power went off.",
+          g: 0
+        },
+        {
+          q: "Ieri sera alle nove Nour e Tiago ___ la cena quando ha suonato il campanello.",
+          a: "preparavano",
+          options: ["hanno preparato", "preparavano", "preparano"],
+          en: "Last night at nine Nour and Tiago were making dinner when the doorbell rang.",
+          g: 0
+        },
+        {
+          q: "Ieri sera alle undici meno venti, all'improvviso, ___ via la luce in tutta la strada.",
+          a: "è andata",
+          options: ["ha andato", "andava", "è andata"],
+          en: "Last night at twenty to eleven, suddenly, the power went off in the whole street.",
+          g: 0,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Sabato scorso noi ___ a una festa.",
+          a: "siamo andati",
+          options: ["siamo andati", "abbiamo andato", "andavamo"],
+          en: "Last Saturday we went to a party.",
+          g: 0
+        },
+        {
+          q: "Quando ero piccolo, ___ sempre in bicicletta.",
+          a: "andavo",
+          options: ["vado", "andavo", "sono andato"],
+          en: "When I was little, I always went by bike.",
+          g: 0
+        },
+        { q: "Il bambino gridava perché ___ fame.", a: "aveva", options: ["aveva", "avevo", "ha avuto"], en: "The child was shouting because he was hungry.", g: 0 },
+        {
+          q: "Quando ero bambino, mia nonna ___ la pasta ogni domenica.",
+          a: "faceva",
+          options: ["fare", "faceva", "ha fatto"],
+          en: "When I was a child, my grandmother used to make pasta every Sunday.",
+          g: 0
+        },
+        {
+          q: "___ la notte il vento ha rotto due vetri.",
+          a: "Durante",
+          options: ["Mentre", "Quando", "Durante"],
+          en: "During the night the wind broke two panes of glass.",
+          g: 1
+        },
+        {
+          q: "___ cucinavo, ho sentito un tuono molto forte.",
+          a: "Mentre",
+          options: ["Durante", "Dopo", "Mentre"],
+          en: "While I was cooking, I heard a very loud clap of thunder.",
+          g: 1
+        },
+        {
+          q: "___ il temporale Lucrezia è rimasta in ufficio.",
+          a: "Durante",
+          options: ["Durante", "Prima", "Mentre"],
+          en: "During the thunderstorm Lucrezia stayed in the office.",
+          g: 1
+        },
+        {
+          q: "___ Kenji dormiva, il vento ha aperto la finestra.",
+          a: "Mentre",
+          options: ["Durante", "Mentre", "Alla fine"],
+          en: "While Kenji was sleeping, the wind opened the window.",
+          g: 1
+        },
+        {
+          q: "Ho visto un fulmine ___ il viaggio in macchina.",
+          a: "durante",
+          options: ["durante", "quando", "mentre"],
+          en: "I saw a flash of lightning during the car journey.",
+          g: 1
+        },
+        {
+          q: "Il telefono ha suonato ___ facevo la doccia.",
+          a: "mentre",
+          options: ["mentre", "prima", "durante"],
+          en: "The phone rang while I was having a shower.",
+          g: 1
+        },
+        {
+          q: "Mentre ___ le chiavi, ho trovato una vecchia foto.",
+          a: "cercavo",
+          options: ["cerco", "cercavo", "ho cercato"],
+          en: "While I was looking for the keys, I found an old photo.",
+          g: 1
+        },
+        {
+          q: "Mirella guardava la televisione quando ___ un tuono.",
+          a: "ha sentito",
+          options: ["sente", "sentiva", "ha sentito"],
+          en: "Mirella was watching television when she heard a clap of thunder.",
+          g: 1,
+          base: "sentire",
+          typed: true
+        },
+        {
+          q: "Abbiamo aspettato tre ore e ___ è tornata la corrente.",
+          a: "alla fine",
+          options: ["durante", "alla fine", "prima"],
+          en: "We waited three hours and in the end the power came back.",
+          g: 1
+        },
+        {
+          q: "___ ho acceso la torcia, poi ho cercato le candele.",
+          a: "Prima",
+          options: ["Alla fine", "Prima", "Mentre"],
+          en: "First I switched on the torch, then I looked for the candles.",
+          g: 1
+        },
+        {
+          q: "Prima ho mangiato un panino, ___ sono andato a letto.",
+          a: "poi",
+          options: ["mentre", "poi", "prima"],
+          en: "First I ate a sandwich, then I went to bed.",
+          g: 1
+        },
+        {
+          q: "Il cielo era sereno. ___ è arrivato un vento forte e ha cominciato a piovere.",
+          a: "All'improvviso",
+          options: ["All'improvviso", "Mentre", "Durante"],
+          en: "The sky was clear. Suddenly a strong wind arrived and it started to rain.",
+          g: 1
+        },
+        {
+          q: "Rahul lavorava in ufficio. ___ si è accorto che era molto tardi.",
+          a: "A un certo punto",
+          options: ["A un certo punto", "Mentre", "Durante"],
+          en: "Rahul was working in the office. At a certain point he realised that it was very late.",
+          g: 1
+        },
+        {
+          q: "Stamattina Kenji ___ a comprare il pane.",
+          a: "è sceso",
+          options: ["scendeva", "ha sceso", "è sceso"],
+          en: "This morning Kenji went down to buy bread.",
+          g: 1,
+          base: "scendere",
+          typed: true
+        },
+        {
+          q: "Quando è tornata la corrente, Nour ___ il riscaldamento.",
+          a: "ha acceso",
+          options: ["ha accenduto", "accendeva", "ha acceso"],
+          en: "When the power came back, Nour switched on the heating.",
+          g: 1,
+          base: "accendere",
+          typed: true
+        },
+        {
+          q: "Alle nove Gavino ___ due candele e ha cenato in cucina.",
+          a: "ha acceso",
+          options: ["ha accenduto", "è acceso", "ha acceso"],
+          en: "At nine Gavino lit two candles and had dinner in the kitchen.",
+          g: 1,
+          base: "accendere",
+          typed: true
+        },
+        {
+          q: "Ilenia ha visto l'autobus ed ___ alla fermata.",
+          a: "è corsa",
+          options: ["è corsa", "ha corruto", "è corso"],
+          en: "Ilenia saw the bus and ran to the stop.",
+          g: 1,
+          base: "correre",
+          typed: true
+        },
+        {
+          q: "Stamattina Tiago ___ che la lavastoviglie non funzionava.",
+          a: "si è accorto",
+          options: ["ha accorto", "si è accorto", "si è accorgiuto"],
+          en: "This morning Tiago noticed that the dishwasher wasn't working.",
+          g: 1,
+          base: "accorgersi",
+          typed: true
+        },
+        {
+          q: "Al supermercato Lucrezia ___ che non aveva i soldi.",
+          a: "si è accorta",
+          options: ["si accorgeva", "si è accorto", "si è accorta"],
+          en: "At the supermarket Lucrezia realised that she didn't have her money.",
+          g: 1,
+          base: "accorgersi",
+          typed: true
+        },
+        {
+          q: "Hai la chiave del garage? - Sì, ___.",
+          a: "ce l'ho",
+          options: ["ce l'ho", "ci l'ho", "ce lo ho"],
+          en: "Have you got the garage key? - Yes, I've got it.",
+          g: 2
+        },
+        {
+          q: "Avete le candele? - Sì, ___.",
+          a: "ce le abbiamo",
+          options: ["ce le abbiamo", "ce l'abbiamo", "ce li abbiamo"],
+          en: "Have you (plural) got the candles? - Yes, we've got them.",
+          g: 2
+        },
+        {
+          q: "Efisio, hai i numeri della protezione civile? - No, ___.",
+          a: "non ce li ho",
+          options: ["ce non li ho", "non ce li ho", "non ce le ho"],
+          en: "Efisio, have you got the civil protection's numbers? - No, I haven't got them.",
+          g: 2
+        },
+        {
+          q: "Le chiavi del portone? ___ la signora Pala.",
+          a: "Ce le ha",
+          options: ["Ce li ha", "Ce le ha", "Ce l'ha"],
+          en: "The keys to the front door? Mrs Pala has them.",
+          g: 2
+        },
+        {
+          q: "Il numero dell'amministratrice? Io non ___, chiedi a Efisio.",
+          a: "ce l'ho",
+          options: ["ci l'ho", "ce l'ho", "ce lo ho"],
+          en: "The property manager's number? I haven't got it, ask Efisio.",
+          g: 2
+        },
+        {
+          q: "La torcia? ___ voi, ragazzi?",
+          a: "Ce l'avete",
+          options: ["Ce li avete", "Ce l'avete", "Ce l'abbiamo"],
+          en: "The torch? Have you (plural) got it, guys?",
+          g: 2
+        },
+        {
+          q: "Hai i numeri dei vicini? - Sì, ___ sul telefono.",
+          a: "ce li ho",
+          options: ["ce l'ho", "ce li ho", "ce le ho"],
+          en: "Have you got the neighbours' numbers? - Yes, I've got them on my phone.",
+          g: 2
+        },
+        {
+          q: "Kenji, hai ancora le candele di ieri sera? - Sì, ___.",
+          a: "ce le ho",
+          options: ["ce li ho", "ce le ho", "ce l'ho"],
+          en: "Kenji, have you still got the candles from last night? - Yes, I've got them.",
+          g: 2
+        },
+        {
+          q: "Le lampadine nuove? No, ___. Vado in ferramenta.",
+          a: "non ce le ho",
+          options: ["ce non le ho", "non ce l'ho", "non ce le ho"],
+          en: "The new light bulbs? No, I haven't got them. I'm going to the hardware shop.",
+          g: 2
+        },
+        {
+          q: "Avete delle candele? - Sì, ___ tre.",
+          a: "ne abbiamo",
+          options: ["ce le abbiamo", "ce l'abbiamo", "ne abbiamo"],
+          en: "Have you (plural) got any candles? - Yes, we've got three.",
+          g: 2
+        },
+        {
+          q: "Torce? Sì, ___ due, una in camera e una in cucina.",
+          a: "ne ho",
+          options: ["ce l'ho", "ce le ho", "ne ho"],
+          en: "Torches? Yes, I've got two, one in the bedroom and one in the kitchen.",
+          g: 2
+        },
+        {
+          q: "La torcia? ___ ieri al supermercato.",
+          a: "L'ho comprata",
+          options: ["L'ho comprata", "Ce l'ho comprata", "Ce l'ho"],
+          en: "The torch? I bought it yesterday at the supermarket.",
+          g: 2
+        },
+        {
+          q: "Non trovo la fattura dell'elettricista. ___ tu?",
+          a: "Ce l'hai",
+          options: ["Ce l'ha", "Ce l'hai", "Ci l'hai"],
+          en: "I can't find the electrician's invoice. Have you got it?",
+          g: 2
+        },
+        {
+          q: "Le candele? ___ Nour e Tiago.",
+          a: "Ce le hanno",
+          options: ["Ce le hanno", "Ce le ha", "Ce l'hanno"],
+          en: "The candles? Nour and Tiago have them.",
+          g: 2
+        },
+        {
+          q: "I numeri di emergenza? ___ Kenji, sul cellulare.",
+          a: "Ce li ha",
+          options: ["Ci li ha", "Ce le ha", "Ce li ha"],
+          en: "The emergency numbers? Kenji has them, on his mobile.",
+          g: 2
+        },
+        {
+          q: "Avete la torcia? - No, ___.",
+          a: "non ce l'abbiamo",
+          options: ["non ci l'abbiamo", "ce non l'abbiamo", "non ce l'abbiamo"],
+          en: "Have you (plural) got the torch? - No, we haven't got it.",
+          g: 2
+        },
+        {
+          q: "Hai il numero del pronto intervento? - Sì, ___.",
+          a: "ce l'ho",
+          options: ["ce lo ho", "ce la ho", "ce l'ho"],
+          en: "Have you got the emergency service's number? - Yes, I've got it.",
+          g: 2
+        },
+        {
+          q: "Hai gli asciugamani per il pavimento bagnato? - Sì, ___.",
+          a: "ce li ho",
+          options: ["ce gli ho", "ce li ho", "ce le ho"],
+          en: "Have you got the towels for the wet floor? - Yes, I've got them.",
+          g: 2
+        },
+        {
+          q: "La torcia? Michele ___, ma Rahul sì.",
+          a: "non ce l'ha",
+          options: ["non ce l'ha", "non ci l'ha", "ce non l'ha"],
+          en: "The torch? Michele hasn't got it, but Rahul has.",
+          g: 2
+        },
+        {
+          q: "Quante lampadine nuove ha Kenji? - Purtroppo non ___ nessuna.",
+          a: "ne ha",
+          options: ["ce l'ha", "ce le ha", "ne ha"],
+          en: "How many new light bulbs has Kenji got? - Unfortunately he hasn't got any.",
+          g: 2
+        },
+        {
+          q: "Dopo la telefonata di Nour, Tiago ___ subito al portone.",
+          a: "è sceso",
+          options: ["è scesa", "ha sceso", "è sceso"],
+          en: "After Nour's phone call, Tiago went straight down to the main door.",
+          g: 1,
+          base: "scendere",
+          typed: true
+        },
+        {
+          q: "Tiago ha sentito un rumore strano ed ___ in cucina: era il forno a microonde.",
+          a: "è corso",
+          options: ["è corsa", "è corruto", "è corso"],
+          en: "Tiago heard a strange noise and ran to the kitchen: it was the microwave oven.",
+          g: 1,
+          base: "correre",
+          typed: true
+        }
+      ],
+      pratica: {
+        title: "Una chiamata all'elettricista",
+        setting: "Tuesday 22 October, 23:40. In flat 3B, by the light of her phone, Ingrid calls the emergency electrician's number from Bonaria's notice.",
+        cast: { Elettricista: "m", Ingrid: "f" },
+        learner: "Ingrid",
+        lines: [
+          ["Elettricista", "Pronto intervento, buonasera, mi dica.", "Emergency service, good evening, how can I help?"],
+          [
+            "Ingrid",
+            "Buonasera. È un'emergenza, ho un guasto in casa. La corrente è tornata nel palazzo, ma non nel mio appartamento.",
+            "Good evening. It's an emergency, I've got a fault at home. The power has come back in the building, but not in my flat."
+          ],
+          ["Elettricista", "Che cosa è successo?", "What happened?"],
+          [
+            "Ingrid",
+            "Mentre cercavo una candela, il vento ha aperto la porta del balcone ed è entrata l'acqua. E adesso, quando accendo l'interruttore generale, si spegne subito.",
+            "While I was looking for a candle, the wind opened the balcony door and the water came in. And now, when I switch on the main switch, it goes off straight away."
+          ],
+          ["Elettricista", "C'è acqua vicino a una presa?", "Is there water near a socket?"],
+          ["Ingrid", "Sì, la presa del balcone è tutta bagnata.", "Yes, the socket on the balcony is all wet."],
+          ["Elettricista", "Allora non deve più toccare l'interruttore e deve stare lontano dall'acqua.", "Then you mustn't touch the switch any more, and you must stay away from the water."],
+          ["Ingrid", "Va bene. Può venire subito? E quanto costa l'uscita notturna?", "All right. Can you come straight away? And how much does the night call-out cost?"],
+          [
+            "Elettricista",
+            "Sì, sono lì verso mezzanotte e mezza. L'uscita notturna costa sessanta euro, più trentacinque euro all'ora. Lei ha una torcia?",
+            "Yes, I'll be there around half past midnight. The night call-out costs sixty euros, plus thirty-five euros an hour. Have you got a torch?"
+          ],
+          [
+            "Ingrid",
+            "No, non ce l'ho, ho solo la luce del telefono. Abito in vico Lumarina sette, al terzo piano, senza ascensore.",
+            "No, I haven't got one, I've only got the light on my phone. I live at vico Lumarina seven, on the third floor, with no lift."
+          ],
+          ["Elettricista", "Che nome c'è sul citofono? E il Suo numero di cellulare?", "What name is on the entryphone? And your mobile number?"],
+          [
+            "Ingrid",
+            "Solberg: esse, o, elle, bi, e, erre, gi. Il cellulare è tre quattro otto, cinque cinque cinque, zero uno tre uno. Grazie, arrivederci.",
+            "Solberg: S, O, L, B, E, R, G. My mobile is three four eight, five five five, zero one three one. Thank you, goodbye."
+          ]
+        ],
+        phrases: [
+          ["Saying it is an emergency", "È un'emergenza, ho un guasto in casa.", "It's an emergency, I've got a fault at home."],
+          ["Saying the power is off only in your flat", "Nel palazzo c'è la corrente, da me no.", "There's power in the building, but not at my place."],
+          ["Saying what happened while you were doing something", "Mentre cercavo una candela, si è aperta la porta.", "While I was looking for a candle, the door opened."],
+          ["Saying water came in", "È entrata l'acqua dalla porta del balcone.", "Water came in through the balcony door."],
+          ["Saying the switch keeps going off", "L'interruttore generale si spegne sempre.", "The main switch always goes off."],
+          ["Asking whether someone can come at once", "Può venire subito?", "Can you come straight away?"],
+          ["Asking how much a night call-out costs", "Quanto costa l'uscita notturna?", "How much does the night call-out cost?"],
+          ["Saying you have no torch", "Non ce l'ho, ho solo la luce del telefono.", "I haven't got one, I've only got the light on my phone."],
+          ["Giving your address with the floor", "Abito in vico Lumarina, al terzo piano, senza ascensore.", "I live in vico Lumarina, on the third floor, with no lift."],
+          ["Spelling your name for the entryphone", "Sul citofono: esse, o, elle, bi, e, erre, gi.", "On the entryphone: S, O, L, B, E, R, G."]
+        ],
+        tf: [
+          ["Nel palazzo di Ingrid la corrente è tornata.", true, "In Ingrid's building the power has come back.", 1],
+          ["Nell'appartamento di Ingrid la corrente c'è.", false, "In Ingrid's flat there is power.", 1],
+          ["Il vento ha aperto la porta del balcone.", true, "The wind opened the balcony door.", 3],
+          ["Quando Ingrid accende l'interruttore generale, la corrente torna in casa.", false, "When Ingrid switches on the main switch, the power comes back in the flat.", 3],
+          ["La presa del balcone è bagnata.", true, "The balcony socket is wet.", 5],
+          ["L'elettricista dice a Ingrid di toccare l'interruttore.", false, "The electrician tells Ingrid to touch the switch.", 6],
+          ["L'uscita notturna costa trentacinque euro.", false, "The night call-out costs thirty-five euros.", 8],
+          ["Ingrid ha una torcia.", false, "Ingrid has a torch.", 9]
+        ],
+        order: [[7, 11]]
+      },
+      realia: [
+        {
+          type: "notice",
+          title: "Avviso: allerta meteo",
+          lines: [
+            "AVVISO - ALLERTA METEO",
+            "22 ottobre",
+            "La protezione civile ha dato l'allerta gialla per vento e temporali dalle 18:00 di oggi alle 12:00 di domani.",
+            "Secondo le previsioni del tempo, stanotte soffia un forte maestrale, con pioggia e forse grandine.",
+            "Chiudete bene le finestre e le porte dei balconi.",
+            "Non lasciate niente sui balconi.",
+            "Non toccate prese e interruttori bagnati.",
+            "Guasti all'impianto elettrico: pronto intervento 070 555 0126, giorno e notte",
+            "Emergenze: cellulare dell'amministratrice 335 555 0109",
+            "L'amministrazione - 070 555 0193"
+          ],
+          en: "Notice: weather alert\nNOTICE - WEATHER ALERT\n22 October\nThe civil protection has issued a yellow alert for wind and thunderstorms from 18:00 today to 12:00 tomorrow.\nAccording to the weather forecast, a strong mistral is blowing tonight, with rain and perhaps hail.\nShut the windows and the balcony doors properly.\nDon't leave anything on the balconies.\nDon't touch wet sockets and switches.\nFaults in the electrical system: emergency service 070 555 0126, day and night\nEmergencies: the property manager's mobile 335 555 0109\nThe management - 070 555 0193",
+          tf: [
+            ["L'avviso è del 22 ottobre.", true, "The notice is dated 22 October.", "22 ottobre"],
+            ["L'allerta è arancione.", false, "The alert is orange.", "ha dato l'allerta gialla"],
+            ["L'allerta comincia oggi alle 18:00.", true, "The alert starts today at 18:00.", "dalle 18:00 di oggi alle 12:00 di domani"],
+            ["L'allerta finisce domani sera.", false, "The alert ends tomorrow evening.", "dalle 18:00 di oggi alle 12:00 di domani"],
+            ["Secondo le previsioni, forse cade la grandine.", true, "According to the forecast, perhaps hail will fall.", "con pioggia e forse grandine"],
+            ["Il pronto intervento risponde solo di giorno.", false, "The emergency service answers only during the day.", "pronto intervento 070 555 0126, giorno e notte"],
+            ["Il cellulare dell'amministratrice è 070 555 0193.", false, "The property manager's mobile is 070 555 0193.", "cellulare dell'amministratrice 335 555 0109"],
+            ["Secondo l'avviso, potete toccare le prese bagnate.", false, "According to the notice, you may touch wet sockets.", "Non toccate prese e interruttori bagnati."]
+          ]
+        },
+        {
+          type: "ticket",
+          title: "PRONTO INTERVENTO ELETTRICO - Cagliari - 070 555 0126",
+          rows: [
+            ["Fattura n.", "218"],
+            ["Data", "23 ottobre"],
+            ["Cliente", "Ingrid Solberg"],
+            ["Codice fiscale", "SLBNRD90E42Z125W"],
+            ["Indirizzo", "vico Lumarina 7, interno 3B, 09124 Cagliari"],
+            ["Intervento", "notte tra il 22 e il 23 ottobre, dalle 0:30 all'1:30"],
+            ["Guasto", "acqua nella presa del balcone"],
+            ["Lavoro fatto", "presa staccata, impianto controllato, corrente di nuovo attiva"],
+            ["Uscita notturna", "60,00 €"],
+            ["Manodopera (1 ora)", "35,00 €"],
+            ["Totale (IVA inclusa)", "95,00 €"],
+            ["Pagamento", "con carta, 23 ottobre"]
+          ],
+          en: "EMERGENCY ELECTRICAL SERVICE - Cagliari - 070 555 0126\nInvoice no.: 218\nDate: 23 October\nCustomer: Ingrid Solberg\nTax code: SLBNRD90E42Z125W\nAddress: vico Lumarina 7, flat 3B, 09124 Cagliari\nJob: the night between 22 and 23 October, from 0:30 to 1:30\nFault: water in the balcony socket\nWork done: socket disconnected, system checked, power on again\nNight call-out: 60,00 €\nLabour (1 hour): 35,00 €\nTotal (VAT included): 95,00 €\nPayment: by card, 23 October",
+          tf: [
+            ["La fattura è la numero 218.", true, "The invoice is number 218.", "Fattura n. 218"],
+            ["La cliente è Ingrid Solberg.", true, "The customer is Ingrid Solberg.", "Cliente Ingrid Solberg"],
+            ["L'elettricista ha lavorato due ore.", false, "The electrician worked for two hours.", "Manodopera (1 ora) 35,00 €"],
+            ["L'intervento è cominciato a mezzanotte e mezza.", true, "The job started at half past midnight.", "Intervento notte tra il 22 e il 23 ottobre, dalle 0:30 all'1:30"],
+            ["Il guasto era nella presa del bagno.", false, "The fault was in the bathroom socket.", "Guasto acqua nella presa del balcone"],
+            ["Dopo l'intervento la corrente non c'era ancora.", false, "After the job there was still no power.", "Lavoro fatto presa staccata, impianto controllato, corrente di nuovo attiva"],
+            ["Ingrid ha pagato in contanti.", false, "Ingrid paid in cash.", "Pagamento con carta, 23 ottobre"],
+            ["La fattura è del 22 ottobre.", false, "The invoice is dated 22 October.", "Data 23 ottobre"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "radio",
+          voice: "f",
+          title: "Il maestrale su Cagliari",
+          text: "Buongiorno, sono le sette e mezza. Stanotte su Cagliari il maestrale ha soffiato fino a cento chilometri all'ora, con tuoni e fulmini. Dalle ventidue e quaranta alle ventitré e trenta alcune strade vicino al porto sono rimaste senza corrente, e alcune erano anche allagate. Nel nord dell'isola è caduta la grandine. Le navi per il continente sono partite con tre ore di ritardo. Per fortuna nessuno si è fatto male. L'allerta continua fino a mezzogiorno, ma le scuole sono aperte.",
+          en: "Good morning, it's half past seven. Last night the mistral blew over Cagliari at up to a hundred kilometres an hour, with thunder and lightning. From 22:40 to 23:30 some streets near the port were left without power, and some of them were also flooded. In the north of the island hail fell. The ships for the mainland left three hours late. Luckily nobody was hurt. The alert continues until midday, but the schools are open.",
+          questions: [
+            {
+              q: "Quanto forte ha soffiato il maestrale?",
+              options: ["Fino a duecento chilometri all'ora", "Fino a cento chilometri all'ora", "Fino a cinquanta chilometri all'ora"],
+              a: 1,
+              en: "How strongly did the mistral blow?"
+            },
+            {
+              q: "Dove non c'era la corrente?",
+              options: ["In alcune strade vicino al porto", "Nel nord dell'isola", "In tutta la città"],
+              a: 0,
+              en: "Where was there no power?"
+            },
+            {
+              q: "Che cosa è successo nel nord dell'isola?",
+              options: ["Non c'era la corrente", "Le strade erano allagate", "È caduta la grandine"],
+              a: 2,
+              en: "What happened in the north of the island?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Il mercoledì dopo il maestrale",
+        text: "Dal blog di Kenji - giovedì 24 ottobre\n\nMercoledì, dopo la notte del maestrale, è stata una giornata davvero strana. Erano le otto di mattina, pioveva forte e io ero in ritardo. Mentre correvo verso la fermata dell'autobus, sono scivolato e sono caduto. Per fortuna non mi sono fatto male, ma i miei pantaloni erano tutti bagnati.\n\nSull'autobus c'era molta gente. A un certo punto mi sono accorto che non avevo lo zaino. Mi sono spaventato: dentro c'erano i documenti e cento euro!\n\nQuando sono arrivato in officina, ero stanco e arrabbiato. All'improvviso ha telefonato Tiago: lo zaino era a casa sua, sul tavolo della cucina. Alla fine ero di nuovo tranquillo. La sera Tiago, Nour e io siamo andati in pizzeria, e ha pagato Tiago!",
+        en: "From Kenji's blog - Thursday 24 October\n\nOn Wednesday, after the night of the mistral, it was a really strange day. It was eight in the morning, it was raining hard and I was late. While I was running towards the bus stop, I slipped and fell. Luckily I didn't hurt myself, but my trousers were all wet.\n\nThere were a lot of people on the bus. At a certain point I realised that I didn't have my rucksack. I got scared: my documents and a hundred euros were inside!\n\nWhen I got to the workshop, I was tired and angry. Suddenly Tiago phoned: the rucksack was at his place, on the kitchen table. In the end I was calm again. In the evening Tiago, Nour and I went to a pizzeria, and Tiago paid!",
+        tf: [
+          ["Mercoledì mattina pioveva forte.", true, "On Wednesday morning it was raining hard.", "pioveva forte e io ero in ritardo"],
+          ["Kenji è caduto mentre andava alla fermata dell'autobus.", true, "Kenji fell while he was going to the bus stop.", "Mentre correvo verso la fermata dell'autobus, sono scivolato e sono caduto"],
+          ["Kenji si è fatto male a una gamba.", false, "Kenji hurt his leg.", "Per fortuna non mi sono fatto male"],
+          ["Dopo la caduta i pantaloni di Kenji erano bagnati.", true, "After the fall Kenji's trousers were wet.", "i miei pantaloni erano tutti bagnati"],
+          ["Sull'autobus c'erano poche persone.", false, "There were few people on the bus.", "Sull'autobus c'era molta gente"],
+          ["Nello zaino c'erano cinquanta euro.", false, "There were fifty euros in the rucksack.", "dentro c'erano i documenti e cento euro"],
+          ["Quando è arrivato in officina, Kenji era tranquillo.", false, "When he got to the workshop, Kenji was calm.", "ero stanco e arrabbiato"],
+          ["Tiago ha trovato lo zaino in officina.", false, "Tiago found the rucksack at the workshop.", "lo zaino era a casa sua, sul tavolo della cucina"]
+        ],
+        questions: [
+          { q: "Com'è stata la giornata di mercoledì per Kenji?", options: ["Noiosa", "Tranquilla", "Molto strana"], a: 2, en: "What was Wednesday like for Kenji?" },
+          {
+            q: "Che cosa faceva Kenji quando è caduto?",
+            options: ["Aspettava l'autobus", "Correva verso la fermata", "Scendeva dall'autobus"],
+            a: 1,
+            en: "What was Kenji doing when he fell?"
+          },
+          {
+            q: "Di che cosa si è accorto Kenji sull'autobus?",
+            options: ["Che non aveva lo zaino", "Che era molto tardi", "Che non aveva il biglietto"],
+            a: 0,
+            evidence: "mi sono accorto che non avevo lo zaino",
+            why: {
+              "Che non aveva il biglietto": "The text never mentions a ticket: what he did not have was the rucksack.",
+              "Che era molto tardi": "He knew he was late before he got on the bus ('io ero in ritardo'); on the bus he noticed he had no rucksack."
+            },
+            en: "What did Kenji realise on the bus?"
+          },
+          { q: "Quanti soldi c'erano nello zaino?", options: ["Duecento euro", "Cento euro", "Cinquanta euro"], a: 1, en: "How much money was in the rucksack?" },
+          {
+            q: "Come stava Kenji quando è arrivato in officina?",
+            options: ["Era stanco e arrabbiato", "Era tranquillo", "Era felice"],
+            a: 0,
+            en: "How was Kenji feeling when he got to the workshop?"
+          },
+          { q: "Chi ha telefonato a Kenji?", options: ["Efisio", "Nour", "Tiago"], a: 2, en: "Who phoned Kenji?" }
+        ]
+      },
+      writing: {
+        prompt: "Write a message to an Italian friend about something unexpected that happened to you last week. Say where you were, what you were doing, what happened and how it ended.",
+        words: [40, 60],
+        model: "Ciao! Sai che cosa è successo sabato? Ero al parco con il cane e faceva bel tempo. Mentre camminavo, parlavo al telefono con mia sorella. All'improvviso il cane ha visto un gatto e ha cominciato a correre. Sono caduta e ho rotto il telefono! Per fortuna non mi sono fatta male. Alla fine siamo tornati a casa insieme."
+      },
+      writing2: {
+        kind: "request",
+        prompt: "You are Ingrid. On Wednesday morning write an e-mail to Bonaria, the property manager (use Lei): say what happened in the night (the balcony door, the water, the socket), that the electrician came and how much you paid, and ask her to send someone to fix the balcony door and change the socket (25-40 words).",
+        words: [25, 40],
+        model: "Gentile signora Pala, stanotte il vento ha aperto la porta del balcone ed è entrata l'acqua nella presa. È venuto l'elettricista: ho pagato novantacinque euro. Può mandare qualcuno a riparare la porta e cambiare la presa? Grazie, Ingrid Solberg"
+      },
+      speaking: {
+        prompt: "Talk about a night that went wrong.",
+        points: ["where you were", "what you were doing", "what the weather was like", "what happened", "what you did", "how it ended"],
+        model: "Dieci anni fa abitavo da sola in un appartamento vecchio. A quei tempi la corrente andava via spesso. Una notte d'inverno faceva molto freddo e pioveva. Mentre facevo il bucato, all'improvviso si sono spenti la lavatrice, il frigorifero e la lampada. Ho avuto paura. Sono uscita sul pianerottolo con la luce del cellulare e sono salita dal vicino. Lui aveva una torcia e insieme abbiamo controllato il contatore. Alla fine la luce è tornata, ma sotto la lavatrice c'era acqua: ho messo un asciugamano sul pavimento."
+      },
+      roleplay: {
+        scenario: "The power has gone off in your building. You call a neighbour (tu): say what you were doing when it went off, ask whether they have a torch or candles, and answer their questions about what you have and have not got.",
+        role: "a neighbour in the same building, at home during the blackout",
+        starter: "Pronto? Ciao! È andata via la luce anche da te?"
+      },
+      culture: "The maestrale (mistral) is the strong, cold north-west wind of Sardinia. It can blow for days, it often leaves clear skies behind it, and on the coast it can stop the ships. In Italy the civil protection (la protezione civile) issues weather alerts in three colours, yellow, orange and red (allerta gialla, arancione, rossa), and towns say on their websites and notices what to do. Most Italian flats have a main switch that cuts the power when there is a fault or water in the system: people call it il salvavita.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [["Hai la torcia?", "Sì, ce l'ho."], ["Kenji ha la chiave del portone?", "Sì, ce l'ha."], ["Hai le candele?", "No, non ce le ho."], ["Hai i numeri di emergenza?", "Sì, ce li ho."]]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Facevo la doccia quando", "è finita l'acqua calda e ho avuto freddo."],
+            ["Kenji correva verso la fermata quando", "è scivolato sul marciapiede bagnato."],
+            ["Guardavamo la partita in televisione quando", "si è spento il televisore e non abbiamo visto la fine."],
+            ["Gavino dormiva quando", "un tuono l'ha svegliato."],
+            ["Rosalba guidava l'autobus quando", "la grandine ha rotto un vetro, ma lei non si è fatta male."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Background (imperfetto) or event (passato prossimo)?",
+          bins: ["background (imperfetto)", "event (passato prossimo)"],
+          items: [["Soffiava il maestrale.", 0], ["È andata via la luce.", 1], ["Era notte.", 0], ["Ho gridato.", 1], ["Il pavimento era bagnato.", 0], ["Kenji è corso su.", 1], ["Avevo freddo.", 0], ["Ho acceso la torcia.", 1]]
+        },
+        {
+          t: "sort",
+          ask: "Which word goes before it: mentre or durante?",
+          bins: ["mentre", "durante"],
+          items: [["la notte", 1], ["cucinavo", 0], ["la tempesta", 1], ["Kenji dormiva", 0], ["il viaggio", 1], ["guardavamo un film", 0], ["il temporale", 1], ["pioveva", 0]]
+        },
+        {
+          t: "passage",
+          title: "La notte del maestrale",
+          text: "Martedì sera, alle undici meno venti, Ingrid ___ un film a casa quando all'improvviso tutte le luci della strada ___. In quel momento Kenji ___ in camera sua ed Efisio ___ al piano terra. Anche Nour era a casa da sola, perché Tiago ___ ancora al ristorante. Alle undici e mezza la corrente ___ nella strada, ma non da Ingrid.",
+          gaps: [
+            { a: "guardava", options: ["guardava", "ha guardato", "guarda"] },
+            { a: "si sono spente", options: ["si sono spente", "si spegnevano", "si sono spento"] },
+            { a: "leggeva", options: ["leggeva", "ha letto", "legge"] },
+            { a: "dormiva", options: ["dormiva", "ha dormito", "dorme"] },
+            { a: "lavorava", options: ["lavorava", "ha lavorato", "lavora"] },
+            { a: "è tornata", options: ["è tornata", "tornava", "ha tornato"] }
+          ],
+          en: "On Tuesday evening, at twenty to eleven, Ingrid was watching a film at home when suddenly all the lights in the street went out. At that moment Kenji was reading in his room and Efisio was asleep on the ground floor. Nour was at home alone too, because Tiago was still working at the restaurant. At half past eleven the power came back in the street, but not at Ingrid's."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Ieri sera Rosalba spegne la lavastoviglie prima di uscire.",
+          a: "Ieri sera Rosalba ha spento la lavastoviglie prima di uscire.",
+          en: "Last night Rosalba switched off the dishwasher before going out."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Sabato scorso il vento rompe la lampada del balcone.",
+          a: "Sabato scorso il vento ha rotto la lampada del balcone.",
+          en: "Last Saturday the wind broke the balcony lamp."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Stamattina Efisio accende il riscaldamento.",
+          a: "Stamattina Efisio ha acceso il riscaldamento.",
+          en: "This morning Efisio switched on the heating."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Stamattina Ingrid scende in cortile.",
+          a: "Stamattina Ingrid è scesa in cortile.",
+          en: "This morning Ingrid went down to the courtyard."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Ieri sera Kenji si accorge che il pavimento è bagnato.",
+          a: "Ieri sera Kenji si è accorto che il pavimento era bagnato.",
+          en: "Last night Kenji noticed that the floor was wet."
+        },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "Fuori soffia il vento e piove forte.",
+          a: "Fuori soffiava il vento e pioveva forte.",
+          en: "Outside the wind was blowing and it was raining hard."
+        }
+      ]
     }
   ]
 });
