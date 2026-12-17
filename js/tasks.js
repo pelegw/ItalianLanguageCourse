@@ -79,7 +79,7 @@
     const upd = () => { counter.textContent = t("{n} words", { n: wc(box.value) }) + (task.words ? " · " + t("target {a}-{b}", { a: task.words[0], b: task.words[1] }) : ""); };
     box.addEventListener("input", upd); upd();
     let base = "";
-    // the microphone can arrive after the first paint (the course server's speaking check, the artifact's dictation)
+    // the microphone can arrive after the first paint (the course server's speaking check)
     const mic = speak ? Speech.slot(() => {
       box.placeholder = t("Press Speak and talk. Your words appear here.");
       const m = micBtn({ onText: (x) => { box.value = (base + " " + x).trim(); upd(); }, onEnd: () => { base = box.value; } });
@@ -163,16 +163,16 @@
     let userTurns = 0, ctl = null, busy = false;
 
     const log = h("div.msgs", { "aria-live": "polite" });
-    // On the course's own server a message is at most CAP characters (its tutor takes no more): typing stops there,
-    // and dictation keeps what fits and says so. The artifact has no such limit.
-    const self = !!I.Account.backend, CAP = 800;
-    const input = h("textarea.answer", Object.assign({ id: "chat-input", rows: 2, lang: "it", placeholder: t("Answer in Italian. Mistakes are welcome.") }, self ? { maxLength: CAP } : {}));
+    // A message is at most CAP characters (the course server's tutor takes no more): typing stops there, and the
+    // speaking check's text keeps what fits and says so.
+    const CAP = 800;
+    const input = h("textarea.answer", { id: "chat-input", rows: 2, lang: "it", maxLength: CAP, placeholder: t("Answer in Italian. Mistakes are welcome.") });
     const send = h("button.btn.primary", { type: "button", onclick: () => submit() }, t("Send"));
     let base = "", cut = false;
-    const fit = (x) => { if (!self || x.length <= CAP) return x; if (!cut) { cut = true; I.toast(t("Your message was cut to {n} characters.", { n: CAP })); } return x.slice(0, CAP); };
+    const fit = (x) => { if (x.length <= CAP) return x; if (!cut) { cut = true; I.toast(t("Your message was cut to {n} characters.", { n: CAP })); } return x.slice(0, CAP); };
     const mic = Speech.slot(() => micBtn({ onText: (x) => { input.value = fit((base + " " + x).trim()); }, onEnd: () => { base = ""; cut = false; if (input.value.trim()) submit(); } }, { autoStop: true }), null, input);
     const hints = h("div.hints");
-    // On the course's own server the button shows only while the server answers suggestions; on the artifact it is always there.
+    // The button shows only while the course server answers suggestions.
     const hintBtn = h("button.btn.ghost.small", { type: "button", onclick: suggest }, t("Suggest a reply"));
     const speakToggle = toggle(t("Read replies aloud"), Store.s.prefs.autoSpeak !== false, (on) => Store.setPref("autoSpeak", on), "chat-autospeak");
 
@@ -226,11 +226,10 @@
       hintBtn.disabled = false;
     }
     input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } });
-    // The claude.ai sentence is for the artifact opened outside Claude; switched off here or on the server, AI.say's own.
-    const note = () => h("p.muted", self || AI.off ? AI.say("not_granted") : t("The tutor is not available in this view. Open the page in the Claude app or on claude.ai while signed in."));
+    const note = () => h("p.muted", AI.say("not_granted"));
     clear(host).append(h("div.chat",
       rp ? h("div.scenario", h("div.eyebrow", t("Your situation")), h("p", { dir: "auto" }, rp.scenario)) : null,
-      log, hints, h("div.composer", input, h("div.row.wrap.between", h("div.row.wrap", mic, self ? AI.slot("hint", () => hintBtn) : hintBtn, speakToggle), send)), accentBar(input),
+      log, hints, h("div.composer", input, h("div.row.wrap.between", h("div.row.wrap", mic, AI.slot("hint", () => hintBtn), speakToggle), send)), accentBar(input),
       AI.slot("chat", null, note)));
     tutorBubble({ it: starter, en: "" });
     return { stop() { ctl && ctl.abort(); Speech.stop(); }, get busy() { return busy || userTurns > 0; } };

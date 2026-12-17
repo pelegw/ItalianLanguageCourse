@@ -292,7 +292,7 @@
     } else if (b === "dt") {
       intro(t("You hear six sentences. Type each one exactly. Use the slow button as often as you need."), t("Start"), () => round(I.Rounds.dictation(u)));
     } else if (b === "sh") {
-      intro(Speech.slot(() => t("You hear six sentences. Repeat each one aloud and the app checks which words it heard."), () => t("You hear six sentences. Repeat each one aloud and rate yourself. (Automatic checking needs Chrome on a computer or the Claude desktop app.)")), t("Start"), () => round(I.Rounds.shadow(u)));
+      intro(Speech.slot(() => t("You hear six sentences. Repeat each one aloud and the app checks which words it heard."), () => t("You hear six sentences. Repeat each one aloud and rate yourself.")), t("Start"), () => round(I.Rounds.shadow(u)));
     } else if (b === "q") {
       intro(I.Pool.practical(u) ? t("Twenty questions, no second tries. Score 70% or more to complete the week.") : t("Sixteen questions, no second tries. Score 70% or more to complete the week."), t("Start the check"), () => round(I.Rounds.quiz(u), { retry: false, note: (r) => (r.pct >= 70 ? "Settimana completata!" : t("Not there yet. Review the grammar and practice rounds, then try again.")) }));
     } else if (b === "d") {
@@ -552,7 +552,7 @@
     const host = h("div.block-body");
     const menu = () => clear(host).append(
       h("div.cards2",
-        h("section.card", h("h2.it", "Ripeti"), h("p", { dir: "auto" }, Speech.slot(() => t("Eight sentences from the weeks you have started. Say each aloud and see which words were understood."), () => t("Eight sentences from the weeks you have started. Say each aloud and rate yourself. Automatic checking needs Chrome on a computer or the Claude desktop app."))),
+        h("section.card", h("h2.it", "Ripeti"), h("p", { dir: "auto" }, Speech.slot(() => t("Eight sentences from the weeks you have started. Say each aloud and see which words were understood."), () => t("Eight sentences from the weeks you have started. Say each aloud and rate yourself."))),
           h("button.btn.primary", { type: "button", onclick: () => { live = I.run(host, I.Rounds.lab("shadow", startedUnits(), 8), { title: "Ripeti", onExit: menu, onFinish: menu }); } }, t("Start speaking practice"))),
         h("section.card", h("h2.it", "Conversazione"), h("p", { dir: "auto" }, t("Role-play real situations with the tutor by voice or keyboard, with a correction after every message.")), link("tutor", ".btn.primary", t("Open the tutor")))),
       h("section.card.sounds", h("h2.it", "I suoni dell'italiano"), h("p", { dir: "auto" }, t("Italian is spelled as it sounds. Learn these few rules and you can read any word aloud. Tap a word to hear it.")),
@@ -564,16 +564,11 @@
   /* ---------- options ---------- */
   // Two menus: which voice plays men and which plays women, for the voice source in use.
   function voicePair() {
-    const p = Store.s.prefs, claude = Speech.useClaude(), dv = Speech.italianVoices(), cast = Speech.deviceCast();
+    const dv = Speech.italianVoices(), cast = Speech.deviceCast();
     const sample = { m: "Buongiorno, mi chiamo Marco e sono di Roma.", f: "Buongiorno, mi chiamo Giulia e sono di Milano." };
     const pickSel = (g, id, list, cur, key) => h("label.field", h("span", g === "m" ? t("Voice for men") : t("Voice for women")),
       h("select", { id, onchange: (e) => { Store.setPref(key, e.target.value); Speech.say([{ text: sample[g], g }]); } }, list.map((n) => h("option", { value: n, selected: n === cur }, n))));
     if (Speech.useRemote()) return h("div.field", h("small.muted", t("Dialogues are read by Italian voices from the course server, a man's and a woman's.")));
-    if (claude) {
-      const names = ["airy", "buttery", "glassy", "rounded"];
-      return h("div.field", h("div.row.wrap", pickSel("f", "opt-claude-f", names, Speech.claudeVoice("f"), "claudeF"), pickSel("m", "opt-claude-m", names, Speech.claudeVoice("m"), "claudeM2")),
-        h("small.muted", t("Men and women share one Claude voice unless you pick a second one here. Only do that if it sounds like natural Italian to you.")));
-    }
     if (dv.length < 2) return h("div.field", h("small.muted", t("This device has one Italian voice, so everyone is read in it. To get a real male voice as well, install a second Italian voice in your system settings (for example Luca on Apple devices, or Cosimo or Diego on Windows), then reload.")));
     const names = dv.map((v) => v.name);
     return h("div.field", h("div.row.wrap", pickSel("f", "opt-device-f", names, (cast.f || {}).name, "deviceF"), pickSel("m", "opt-device-m", names, (cast.m || {}).name, "deviceM")),
@@ -752,12 +747,12 @@
         h("label.field", h("span", t("The tutor explains in")), sel("opt-explain", I.tutorLanguages().map((l) => [l.code, l.name]), I.explainCode(), (v) => Store.setPref("explain", v)),
           h("small.muted", t("Corrections, grammar answers and feedback from the tutor use this language."))),
         h("label.field", h("span", t("Speaking speed")), h("div.row", h("input", { type: "range", id: "opt-rate", min: 0.7, max: 1.2, step: 0.05, value: p.rate, oninput: (e) => { rateOut.textContent = Math.round(e.target.value * 100) + "%"; }, onchange: (e) => { Store.setPref("rate", Number(e.target.value)); Speech.say("Così va bene?"); } }), rateOut)),
-        h("label.field", h("span", t("Voice")), sel("opt-voice", [["auto", t("Automatic (most natural Italian available)")], ["device", t("This device's Italian voice")]].concat(Speech.tts || Speech.voiceMode() === "claude" ? [["claude", t("Claude voice")]] : []), Speech.voiceMode(), (v) => { Store.setPref("voice2", v); render(); Speech.say("Buongiorno, come stai? Oggi impariamo l'italiano."); }),
-          h("small.muted", Speech.tts && !Speech.itOK ? t("The Claude voice has no native Italian here, so Automatic uses this device's Italian voice when it has one.") : t("Pick whichever sounds most natural to you."))),
+        h("label.field", h("span", t("Voice")), sel("opt-voice", [["auto", t("Automatic (most natural Italian available)")], ["device", t("This device's Italian voice")]], Speech.voiceMode(), (v) => { Store.setPref("voice2", v); render(); Speech.say("Buongiorno, come stai? Oggi impariamo l'italiano."); }),
+          h("small.muted", t("Pick whichever sounds most natural to you."))),
         voicePair(),
         accountField(),
-        h("div.field", h("span", t("Your progress")), h("p.muted", Store.cloud === "synced" ? (Account.backend ? t("Saved to your account, so it follows you between your computer and phone.") : t("Saved to your Claude account, so it follows you between your computer and phone."))
-          : Store.cloud === "local" ? (Account.backend ? t("Saved in this browser only. Sign in to sync between devices.") : t("Saved in this browser only. Open the page signed in to Claude to sync between devices.")) : t("Connecting to your saved progress…")),
+        h("div.field", h("span", t("Your progress")), h("p.muted", Store.cloud === "synced" ? t("Saved to your account, so it follows you between your computer and phone.")
+          : Store.cloud === "local" ? (Account.backend ? t("Saved in this browser only. Sign in to sync between devices.") : t("Saved in this browser only.")) : t("Connecting to your saved progress…")),
           h("button.btn.ghost.bad", { type: "button", onclick: () => clear(confirmBox).append(h("div.confirm", h("p", t("Erase all progress, scores and review history? This cannot be undone.")), h("div.row", h("button.btn.ghost", { type: "button", onclick: () => clear(confirmBox) }, t("Keep my progress")), h("button.btn.primary.danger", { type: "button", onclick: () => { Store.reset(); go("path"); } }, t("Erase everything"))))) }, t("Reset progress")), confirmBox)));
   }
 

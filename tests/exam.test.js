@@ -1,11 +1,12 @@
 // The mock exam. First a play-through at A2 without the tutor (real rounds, the writing and speaking rated by the
 // learner), then the scoring rules with stand-ins: the quiz sections through a stand-in for ITALIANO.run that reports
-// a chosen number of right answers, the tutor through a stand-in for the artifact's `sample` capability (as in
+// a chosen number of right answers, the tutor through the course server's tutor API answered in the page (tests/fake-backend.js, as in
 // tests/tutor.test.js) that gives a chosen mark out of 20. Checked: A1 and A2 are out of 12 and passed at 7 (60 in
 // all), B1 and B2 out of 20 and passed at 11; a tutor mark out of 20 is put on the level's scale (11 -> 7, 10 -> 6);
 // a writing or speaking section that is rated by the learner or left is shown as not marked, takes no part in the pass
 // rule, and the result says so; a result saved before (out of 20, no v: 2) is shown as old and never as passed.
 const { chromium } = require('playwright');
+const fakeBackend = require('./fake-backend');
 const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; require('fs').mkdirSync(OUT, { recursive: true });
 (async () => {
   const b = await chromium.launch();
@@ -90,8 +91,9 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     const sample = async () => ({ text: 'Bene.' });
     window.__prompts = [];
     sample.json = async (input) => (window.__prompts.push(input), /"score"/.test(input) ? { score: window.__marks.shift(), corrected: 'Va bene.', strengths: 'Clear.', fixes: [] } : {});
-    window.claude = { use: (n) => (n === 'sample' ? Promise.resolve(sample) : Promise.reject(new Error('not here'))) };
+    window.__tutor = sample;
   });
+  await fakeBackend(q); // the course server's tutor, answered in the page (tests/fake-backend.js)
   // the quiz sections: [right, scored] in order, through a stand-in for the round runner
   const stubRuns = (list) => q.evaluate((list) => { window.__quiz = list; ITALIANO.run = (host, items, opts) => { const [r, n] = window.__quiz.shift(); setTimeout(() => opts.onFinish({ pct: n ? Math.round((r / n) * 100) : null, right: r, total: n, xp: 0 })); return { stop() {} }; }; }, list);
   const text = (sel) => q.evaluate((sel) => (document.querySelector(sel) || {}).innerText || '', sel);

@@ -54,7 +54,7 @@ function client(ua) {
     const f2 = await fetch(BASE + '/css/app.css', { headers: { 'If-None-Match': etag || '' } });
     ok(f2.status === 304, '/css/app.css with If-None-Match should be 304, got ' + f2.status);
   }
-  // pages link the versioned stylesheet (so phones holding a long-cached copy refetch); the plain link stays in index.html for the artifact
+  // pages link the versioned stylesheet (so phones holding a long-cached copy refetch); the plain link stays in index.html for a page served without nginx (tests/run.sh)
   for (const p of ['/login', '/privacy', '/terms']) {
     const t = (await anon('GET', p)).text;
     ok(t.includes('css/app.css?v=2') && !t.includes('css/app.css"'), p + ' should link css/app.css?v=2 only');

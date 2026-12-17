@@ -1,7 +1,7 @@
 // Content numbers (tools/SCHEMA.md, `epoch`): when a level module carries a higher number than the saved progress last saw,
 // that level's unit marks, deal records, misses, mock-exam result and flashcards go; XP, the streak, the days, settings,
-// Le basi and the other levels stay. In this browser at start, and in the artifact's database (a stand-in here): a copy
-// holding the old level never brings it back, whichever copy is newer. The self-hosted sync is in tests/stack.e2e.js.
+// Le basi and the other levels stay. In this browser at start; the merge rule both ways round. Through the self-hosted
+// sync (a copy holding the old level never brings it back, whichever copy is newer) in tests/stack.e2e.js.
 const { chromium } = require('playwright');
 (async () => {
   const errs = [];
@@ -72,39 +72,6 @@ const { chromium } = require('playwright');
     await ctx.close();
   }
 
-  /* ---------- the artifact's database (a stand-in for window.claude's db): the stored copy is brought up too, and an old
-     device's newer save cannot bring the old level back ---------- */
-  {
-    const ctx = await b.newContext(), p = await ctx.newPage(); watch(p);
-    await p.addInitScript(([s, c]) => {
-      const clone = (x) => JSON.parse(JSON.stringify(x)), db = window.__db = { docs: { progress: Object.assign(clone(s), { t: 5000 }), srs: Object.assign(clone(c), { t: 5000 }) }, subs: {}, sets: 0 };
-      const snap = (n) => ({ exists: !!db.docs[n], data: () => clone(db.docs[n]), metadata: { fromCache: false } });
-      db.write = (n, d) => { db.docs[n] = clone(d); if (db.subs[n]) db.subs[n](snap(n)); };
-      const dbApi = { collection: () => ({ doc: (n) => ({
-        onSnapshot(cb) { db.subs[n] = cb; setTimeout(() => cb(snap(n)), 50); return () => {}; },
-        set(obj) { db.sets++; db.docs[n] = clone(obj); setTimeout(() => db.subs[n] && db.subs[n](snap(n)), 10); return Promise.resolve(); } }) }) };
-      window.claude = { use: (n) => (n === 'db' ? Promise.resolve(dbApi) : n === 'user' ? Promise.resolve({ id: () => Promise.resolve('learner-1') }) : Promise.reject(new Error('not here'))) };
-    }, [old, oldSrs]);
-    await bump(p); await p.goto(base); await p.waitForSelector('.home');
-    await p.waitForFunction(() => window.__db.sets >= 2, null, { timeout: 8000 }).catch(() => {});
-    let d = await p.evaluate(() => window.__db.docs);
-    ok(d.progress.ep && d.progress.ep.A1 === 2 && JSON.stringify(Object.keys(d.progress.units)) === '["a2-01"]' && !d.progress.tests.A1 && d.progress.xp === 77 && d.progress.t > 5000,
-      'the stored progress loses its old A1 and is saved again, newer: ' + JSON.stringify({ ep: d.progress.ep, units: d.progress.units, t: d.progress.t }));
-    ok(d.srs.ep && d.srs.ep.A1 === 2 && JSON.stringify(Object.keys(d.srs.c)) === '["a2-01:0"]', 'the stored flashcards too: ' + JSON.stringify(d.srs));
-    // work on the new A1, saved; then an old device (old code, no number) saves a newer copy with its old A1 progress
-    await p.evaluate(() => ITALIANO.Store.mark('a1-02', { w: 1 }));
-    await p.waitForFunction(() => (window.__db.docs.progress.units || {})['a1-02'], null, { timeout: 8000 }).catch(() => {});
-    await p.evaluate(() => { const s = JSON.parse(JSON.stringify(window.__db.docs.progress)); delete s.ep; s.t = Date.now() + 60000; s.xp = 999; s.units = { 'a1-05': { w: 1, q: 80, done: 1 }, 'a2-03': { w: 1 } }; window.__db.write('progress', s); });
-    await p.waitForTimeout(400);
-    const local = await p.evaluate(() => ({ u: Object.keys(ITALIANO.Store.s.units).sort(), xp: ITALIANO.Store.s.xp, ep: ITALIANO.Store.s.ep }));
-    ok(JSON.stringify(local.u) === '["a1-02","a2-03"]' && local.xp === 999 && local.ep.A1 === 2, 'the old device\'s newer copy wins everywhere but A1, where the new progress stays: ' + JSON.stringify(local));
-    await p.waitForFunction(() => window.__db.docs.progress.ep && window.__db.docs.progress.ep.A1 === 2, null, { timeout: 8000 }).catch(() => {});
-    d = await p.evaluate(() => window.__db.docs.progress);
-    ok(d.ep && d.ep.A1 === 2 && JSON.stringify(Object.keys(d.units).sort()) === '["a1-02","a2-03"]' && d.xp === 999, 'and the merged copy is saved back: ' + JSON.stringify({ ep: d.ep, units: d.units, xp: d.xp }));
-    const sets = await p.evaluate(() => window.__db.sets); await p.waitForTimeout(3500);
-    ok((await p.evaluate(() => window.__db.sets)) === sets, 'once in step, nothing more is saved (no loop)');
-    await ctx.close();
-  }
   /* ---------- the admins' preview of the rebuilt A1 ended at the switch: a flag and progress it left are dropped ---------- */
   {
     const ctx = await b.newContext(), p = await ctx.newPage(); watch(p);

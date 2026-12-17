@@ -1,11 +1,13 @@
-// The tutor on the artifact copy, through a stand-in for the artifact's `sample` capability. Every task works through
-// it: the chat streams a reply and marks the learner's message; reply suggestions (as a bare list, as before, or as the
+// The tutor's screens, through the course server's tutor API answered in the page (tests/fake-backend.js: api/tutor/config
+// and api/tutor/ask as server/src/tutor.js has them; the real server is in tests/stack.e2e.js). Every task works: the chat
+// streams a reply and marks the learner's message; reply suggestions (as a bare list, as before, or as the
 // {"replies": [...]} object the prompt now asks for); "Why?" after a wrong answer, with the passage and level in its
-// prompt; "Explain more"; "Ask the teacher"; feedback on writing; a tutor-written listening text. No call is given the
-// `kind` option (that is only for the course's own server). Without `sample` the screens keep their "not available"
-// state, as tests/flow.test.js plays through, and the chat is as on main (no length limit, "Suggest a reply" shown);
-// a `sample` that arrives late updates those screens in place and redraws nothing.
+// prompt; "Explain more"; "Ask the teacher"; feedback on writing; a tutor-written listening text. Every request names its
+// task (`kind`) and sends nothing else but the input. Without a backend there is no tutor: the screens keep their "not
+// available" state, as tests/flow.test.js plays through; a tutor that arrives late updates those screens in place and
+// redraws nothing. Also the speaking check's Speak button, and no microphone or server voice without a backend.
 const { chromium } = require('playwright');
+const fakeBackend = require('./fake-backend');
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
@@ -33,12 +35,14 @@ const { chromium } = require('playwright');
       if (window.__storyBad) return { title: 'T', sentences: [{ it: 'Ciao.', tr: 'Hi.' }], questions: 'none' };
       return { title: 'Al mercato', sentences: [{ it: 'Marta va al mercato.', tr: 'Marta goes to the market.' }], questions: [{ q: 'Dove va Marta?', options: ['Al mercato', 'A scuola', 'Al cinema'], a: 0 }] };
     };
-    window.claude = { use: (n) => (n === 'sample' ? Promise.resolve(sample) : Promise.reject(new Error('not here'))) };
+    window.__tutor = sample;
   });
+  await fakeBackend(p);
   const base = (process.env.BASE || 'http://localhost:8765') + '/index.html';
   const last = () => p.evaluate(() => window.__calls[window.__calls.length - 1]);
   await p.goto(base + '#tutor'); await p.waitForSelector('#chat-input');
-  ok(await p.evaluate(() => ITALIANO.AI.ok && ['chat', 'hint', 'explain', 'more', 'ask', 'feedback', 'story'].every((k) => ITALIANO.AI.can(k))), 'with sample, every tutor task is available');
+  await p.waitForFunction(() => ITALIANO.AI.ok, null, { timeout: 5000 }).catch(() => {});
+  ok(await p.evaluate(() => ITALIANO.AI.ok && ['chat', 'hint', 'explain', 'more', 'ask', 'feedback', 'story'].every((k) => ITALIANO.AI.can(k))), 'with the server\'s tutor, every tutor task is available');
   ok(!(await p.$('.chat .tutor-slot > p.muted')), 'no "not available" note');
   await p.fill('#chat-input', 'Sto bene, grazie!'); await p.click('.composer .btn.primary');
   await p.waitForFunction(() => /No mistakes/.test((document.querySelector('.bubble.me') || {}).textContent || ''));
@@ -135,11 +139,12 @@ const { chromium } = require('playwright');
   await p.click('.composer button:has-text("Suggest a reply")'); await p.waitForFunction(() => /garbled/.test((document.querySelector('.hints') || {}).textContent || ''));
   ok(!(await p.$('.hints .hint')), 'hint: an empty list of suggestions is refused with the usual message');
   await p.evaluate(() => { window.__hintShape = 'object'; });
-  // switched off mid-session: the chat note says how to allow it, not "open it on claude.ai"
-  await p.evaluate(() => { ITALIANO.AI.fail({ code: 'not_granted' }); });
+  // the server answers that it has no tutor (404) mid-session: the tutor goes from the page, the note in the server's words
+  await p.evaluate(() => { window.__tutorStatus = 404; });
+  await p.fill('#chat-input', 'Ci sei?'); await p.click('.composer .btn.primary');
   await p.waitForSelector('.chat .tutor-slot > p.muted');
-  ok(/Permissions menu/.test(await p.textContent('.chat .tutor-slot > p.muted')) && !/claude\.ai/.test(await p.textContent('.chat .tutor-slot > p.muted')), 'a tutor switched off on the page gets the "allow it" note: ' + await p.textContent('.chat .tutor-slot > p.muted'));
-  await p.evaluate(() => { ITALIANO.AI.off = false; });
+  ok(/not available on this course server/.test(await p.textContent('.chat .tutor-slot > p.muted')) && await p.evaluate(() => !ITALIANO.AI.can('chat')), 'a tutor the server no longer has goes, with the server\'s note: ' + await p.textContent('.chat .tutor-slot > p.muted'));
+  await p.evaluate(() => { window.__tutorStatus = 0; ITALIANO.AI.off = false; });
   // story
   await p.goto(base + '#listen'); await p.click('button:has-text("Write me a text")');
   await p.waitForSelector('button:has-text("Answer the questions")');
@@ -153,7 +158,7 @@ const { chromium } = require('playwright');
   await p.goto(base + '#review'); await p.goto(base + '#listen'); await p.click('button:has-text("Write me a text")');
   await p.waitForFunction(() => window.__calls.length && window.__calls[window.__calls.length - 1].keys.includes('signal'));
   const sig = await p.evaluate(() => { location.hash = '#review'; return new Promise((r) => setTimeout(() => r(window.__lastSignal && window.__lastSignal.aborted), 50)); });
-  ok(sig, 'leaving the listening lab aborts the story call given to sample');
+  ok(sig, 'leaving the listening lab aborts the story request');
   // the lab's own back button (no navigation) also stops it
   await p.evaluate(() => { window.__slow = true; });
   await p.goto(base + '#review'); await p.goto(base + '#listen'); await p.click('button:has-text("Write me a text")');
@@ -164,30 +169,32 @@ const { chromium } = require('playwright');
   await p.evaluate(() => { window.__slow = false; });
   ok(midway && await p.evaluate(() => window.__lastSignal.aborted) && !(await p.$('main .bad-text')) && !(await p.$('main .player')), 'the listening lab\'s back button aborts the story call too, showing nothing');
   await p.evaluate(() => { window.__slow = false; });
-  const calls = await p.evaluate(() => window.__calls);
+  const calls = await p.evaluate(() => window.__calls), asks = await p.evaluate(() => window.__asks);
   ok(calls.filter((c) => c.how === 'json').every((c) => c.keys.includes('signal')), 'every structured call carries a signal');
-  ok(calls.length >= 8 && calls.every((c) => !c.keys.includes('kind')), 'no call to sample carries a kind: ' + JSON.stringify(calls.map((c) => c.keys)));
-  ok(calls.some((c) => c.how === 'text' && c.keys.includes('modelTier') && c.keys.includes('onText')), 'the chat still passes its own options to sample');
-  // the artifact keeps its chat as on main: no length limit on a message
+  ok(calls.filter((c) => c.how === 'text').every((c) => c.keys.includes('onText')), 'every text reply is streamed');
+  ok(asks.length >= 8 && asks.every((a) => ['chat', 'hint', 'explain', 'more', 'ask', 'feedback', 'story'].includes(a.kind) && a.signal && a.keys.join() === 'input,kind'), 'every request names its task and sends only the input: ' + JSON.stringify(asks.map((a) => [a.kind, a.keys])));
+  // a chat message is at most 800 characters (the server's tutor takes no more)
   await p.goto(base + '#tutor'); await p.waitForSelector('#chat-input');
   await p.fill('#chat-input', 'x'.repeat(900));
-  ok((await p.$eval('#chat-input', (x) => x.value.length)) === 900, 'a chat message on the artifact has no 800-character limit');
-  // without sample: the note names claude.ai, and "Suggest a reply" is there (inert) as before
+  ok((await p.$eval('#chat-input', (x) => x.value.length)) === 800, 'a chat message stops at 800 characters');
+  // without a backend: no tutor; the note says so, and "Suggest a reply" is not shown
   const ctx = await b.newContext({ viewport: { width: 1200, height: 900 } });
-  const q = await ctx.newPage(); q.on('pageerror', (e) => errs.push('PAGEERR(no sample) ' + e.message));
+  const q = await ctx.newPage(); q.on('pageerror', (e) => errs.push('PAGEERR(no backend) ' + e.message));
   await q.goto(base + '#tutor'); await q.waitForSelector('#chat-input'); await q.waitForTimeout(300);
-  ok(/claude\.ai/.test(await q.textContent('.chat .tutor-slot > p.muted')), 'without sample the chat says to open it on claude.ai');
-  ok(await q.isVisible('.composer button:has-text("Suggest a reply")'), 'without sample "Suggest a reply" is still shown, as on main');
+  ok(/The tutor is not available here/.test(await q.textContent('.chat .tutor-slot > p.muted')) && await q.evaluate(() => !ITALIANO.AI.fn && !ITALIANO.AI.can('chat')), 'without a backend there is no tutor, and the chat says so: ' + await q.textContent('.chat .tutor-slot > p.muted'));
+  ok(!(await q.isVisible('.composer button:has-text("Suggest a reply")')), 'without a backend "Suggest a reply" is not shown');
   await q.goto(base + '#a1-01-wr'); await q.waitForSelector('#write-answer'); await q.waitForTimeout(200);
-  ok(/check yourself against the model answer/.test(await q.textContent('.task')) && await q.isHidden('.task button:has-text("Get feedback from the tutor")'), 'without sample the writing task keeps the model answer');
+  ok(/check yourself against the model answer/.test(await q.textContent('.task')) && await q.isHidden('.task button:has-text("Get feedback from the tutor")'), 'without a backend the writing task keeps the model answer');
   await q.goto(base + '#listen'); await q.waitForSelector('#story-topic'); await q.waitForTimeout(200);
-  ok(/Needs the tutor/.test(await q.textContent('main')), 'without sample the listening lab offers no new text');
-  // sample arriving late: the tutor screens update in place, so what the learner typed or chose stays
+  ok(/Needs the tutor/.test(await q.textContent('main')), 'without a backend the listening lab offers no new text');
+  // the tutor arriving late (api/tutor/config answers after 1.2 s): the tutor screens update in place, so what the
+  // learner typed or chose stays
   const late = await ctx.newPage(); late.on('pageerror', (e) => errs.push('PAGEERR(late) ' + e.message));
   await late.addInitScript(() => {
     const sample = async () => ({ text: 'Ciao!\n---\nEN: Hi!\nFIX: OK\nNOTE: ' }); sample.json = async () => [];
-    window.claude = { use: (n) => (n === 'sample' ? new Promise((r) => setTimeout(() => r(sample), 1200)) : Promise.reject(new Error('not here'))) };
+    window.__tutor = sample;
   });
+  await fakeBackend(late, { tutorAfter: 1200 });
   await late.goto(base + '#tutor'); await late.waitForSelector('#chat-input');
   const sel = await late.$('#tutor-level');
   if (sel) await sel.evaluate((x) => { x.value = x.options[x.options.length - 1].value; x.dispatchEvent(new Event('change')); });
@@ -196,34 +203,46 @@ const { chromium } = require('playwright');
   await late.fill('#chat-input', 'Sto scrivendo'); // after choosing: a new level starts a new chat
   await late.evaluate(() => { document.querySelector('#chat-input').dataset.mark = 'same'; });
   await late.waitForFunction(() => ITALIANO.AI.ok); await late.waitForTimeout(200);
-  ok(await late.$eval('#chat-input', (x) => x.dataset.mark === 'same' && x.value === 'Sto scrivendo'), 'when sample arrives the chat is not redrawn: the typed text stays');
+  ok(await late.$eval('#chat-input', (x) => x.dataset.mark === 'same' && x.value === 'Sto scrivendo'), 'when the tutor arrives the chat is not redrawn: the typed text stays');
   ok(!sel || (await sel.evaluate((x) => x.isConnected && x.value)) === chosen, 'and the chosen level stays');
   ok(!(await late.$('.chat .tutor-slot > p.muted')), 'and the "not available" note goes');
-  // a writing task opened directly: before sample, the model-answer note; after, the feedback button, the text kept
+  // a writing task opened directly: before the tutor, the model-answer note; after, the feedback button, the text kept
   const lw = await ctx.newPage(); lw.on('pageerror', (e) => errs.push('PAGEERR(late writing) ' + e.message));
   await lw.addInitScript(() => {
     const sample = async () => ({ text: '' }); sample.json = async () => ({});
-    window.claude = { use: (n) => (n === 'sample' ? new Promise((r) => setTimeout(() => r(sample), 1200)) : Promise.reject(new Error('not here'))) };
+    window.__tutor = sample;
   });
+  await fakeBackend(lw, { tutorAfter: 1200 });
   await lw.goto(base + '#a1-01-wr'); await lw.waitForSelector('#write-answer');
-  ok(/check yourself against the model answer/.test(await lw.textContent('.task')), 'a writing task opened before sample arrives shows the model-answer note');
+  ok(/check yourself against the model answer/.test(await lw.textContent('.task')), 'a writing task opened before the tutor arrives shows the model-answer note');
   await lw.fill('#write-answer', 'Sto scrivendo il testo');
   await lw.waitForSelector('.task button:has-text("Get feedback from the tutor")');
-  ok(!/check yourself against the model answer/.test(await lw.textContent('.task')) && (await lw.inputValue('#write-answer')) === 'Sto scrivendo il testo', 'and when sample arrives the feedback button appears in place, the text kept');
+  ok(!/check yourself against the model answer/.test(await lw.textContent('.task')) && (await lw.inputValue('#write-answer')) === 'Sto scrivendo il testo', 'and when the tutor arrives the feedback button appears in place, the text kept');
   await ctx.close();
-  // the microphone refused (the artifact's dictation says not_granted): the Speak button goes, and the keyboard focus
-  // goes to the text field it was filling, not to the page's start
+  // the course server's speaking check (a fake backend): the Speak button is there; a microphone the browser refuses
+  // ends the recording with not_granted and the "type instead" note; and when the speaking check goes from the page the
+  // button goes, the keyboard focus moving to the text field it was filling, not to the page's start (Speech.slot's back)
   {
     const q = await b.newPage({ viewport: { width: 1200, height: 900 } });
     q.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
-    await q.addInitScript(() => {
-      const dict = { onPartial() {}, onFinal() {}, onState() {}, start: () => Promise.reject({ code: 'not_granted' }), stop: () => Promise.resolve() };
-      window.claude = { use: (n) => (n === 'dictation' ? Promise.resolve(dict) : Promise.reject(new Error('not here'))) };
-    });
+    await fakeBackend(q, { tutor: false, speech: { voice: false, listen: true } });
+    await q.addInitScript(() => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('refused', 'NotAllowedError')); });
     await q.goto(base + '#a1-01-or'); await q.waitForSelector('#speak-answer'); await q.waitForSelector('button.mic');
     await q.focus('button.mic'); await q.keyboard.press('Enter');
+    ok(await q.waitForFunction(() => /type instead/.test((document.getElementById('toast') || {}).textContent || ''), null, { timeout: 4000 }).then(() => true, () => false), 'a refused microphone says to type instead');
+    await q.focus('button.mic');
+    await q.evaluate(() => { ITALIANO.Speech.remote = { voice: false, listen: false }; ITALIANO.Store.save(); });
     await q.waitForFunction(() => !document.querySelector('button.mic'));
-    ok(await q.evaluate(() => document.activeElement && document.activeElement.id === 'speak-answer'), 'the Speak button refused and gone: the focus is on the answer field: ' + (await q.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.tagName))));
+    ok(await q.evaluate(() => document.activeElement && document.activeElement.id === 'speak-answer'), 'the Speak button gone: the focus is on the answer field: ' + (await q.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.tagName))));
+    await q.close();
+  }
+  // no backend: no microphone check (self-rating) and the device's voice
+  {
+    const q = await b.newPage({ viewport: { width: 1200, height: 900 } });
+    q.on('pageerror', (e) => errs.push('PAGEERR ' + e.message));
+    await q.goto(base + '#a1-01-or'); await q.waitForSelector('#speak-answer'); await q.waitForTimeout(300);
+    const st = await q.evaluate(() => ({ mic: !!document.querySelector('button.mic'), listen: ITALIANO.Speech.canListen(), remote: ITALIANO.Speech.useRemote(), speak: ITALIANO.Speech.canSpeak() === !!window.speechSynthesis }));
+    ok(!st.mic && !st.listen && !st.remote && st.speak, 'without a backend: no Speak button, no server voice, the device voice where there is one: ' + JSON.stringify(st));
     await q.close();
   }
   await b.close();

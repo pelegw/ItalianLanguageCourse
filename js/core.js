@@ -325,7 +325,6 @@
       try { await cloud.refs[which].set(JSON.parse(JSON.stringify(which === "srs" ? srs : state))); setCloud("synced"); }
       catch (e) {
         if (e && e.code === 401) { cloud.lost = true; ok = false; setCloud("local"); } // the session is gone: nothing was stored
-        else if (e && (e.code === "invalid_argument" || e.code === "revoked" || e.code === "not_granted")) setCloud("local");
         else if (e && e.code === 409 && e.data) arrive(which, e.data.current, true); // another device saved something newer
         else { ok = false; setCloud("waiting"); }
       }
@@ -339,7 +338,7 @@
   }
   function setCloud(s) { if (cloud.status !== s) { cloud.status = s; changed(); } }
 
-  // A copy of one saved document has arrived from the account. full: the store answered in full, not from a cache.
+  // A copy of one saved document has arrived from the account. full: the server answered in full.
   // On the self-hosted server a browser copy that has never been in step with this account (K_BASED holds the e-mail once both
   // documents have arrived in full) must not replace what the account has saved, however new its timestamp: it may be a blank copy
   // stamped "now" by a first save made before the load finished. Whatever such a copy held is dropped, including a language picked meanwhile.
@@ -370,23 +369,12 @@
     }
   }
 
+  // Progress follows the learner only on the course's own server; anywhere else it stays in this browser.
   async function initCloud() {
     if (Account.backend) return initServer();
-    const use = (n) => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
-    const [db, user] = await Promise.all([use("db"), use("user")]);
-    const id = db && user ? await user.id().catch(() => null) : null;
-    if (!id) return setCloud("local");
-    const col = db.collection("data/users/" + id);
-    cloud.refs = { state: col.doc("progress"), srs: col.doc("srs") };
-    const slow = setTimeout(() => { if (cloud.status === "checking") setCloud("waiting"); }, 10000);
-    const watch = (which) => cloud.refs[which].onSnapshot((snap) => {
-      const full = !snap.metadata || !snap.metadata.fromCache;
-      if (full) clearTimeout(slow);
-      arrive(which, snap.exists ? snap.data() : null, full);
-    }, () => { clearTimeout(slow); setCloud("local"); });
-    watch("state"); watch("srs");
+    setCloud("local");
   }
-  // The self-hosted server: same documents, fetched when the page opens and whenever it comes back into view.
+  // The self-hosted server: the two documents, fetched when the page opens and whenever it comes back into view.
   async function initServer() {
     const me = await Account.init();
     if (!me) return setCloud("local");
@@ -416,7 +404,8 @@
   }
 
   /* ---------- account: who is signed in when the course runs on its own server ---------- */
-  // nginx adds <meta name="italiano-backend"> to the page it serves (read at the top, `backend`); the published artifact has none.
+  // nginx adds <meta name="italiano-backend"> to the page it serves (read at the top, `backend`); a page without it (the
+  // files opened some other way, or the tests) has no account, sync, server voice or tutor.
   const SIGNOUT_WAIT = 15000;
   const Account = {
     backend: !!backend, me: null,
@@ -547,7 +536,6 @@
   };
 
   /* ---------- speech out (listening) and in (speaking) ---------- */
-  const use = (n) => (window.claude && window.claude.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
   // The microphone as a 16 kHz mono WAV, which is what the course server's speaking check takes.
   // ctl.stop() ends it; with ctl.autoStop it also ends after a pause once something was said.
   async function recordWav(ctl) {
@@ -616,42 +604,16 @@
   }
 
   const Speech = {
-    tts: null, dict: null, ttsOff: false, warned: false, handler: null, buffer: "", partial: "", listening: false,
+    warned: false, handler: null, listening: false,
     remote: null, audio: null, turn: 0, rec: null, settle: null, // the self-hosted course server's voice and speaking check
-    async init() {
-      use("tts").then(async (t) => {
-        Speech.tts = t;
-        // Does the Claude voice know Italian here? If not, it guesses the language word by word.
-        const langs = t && t.languages ? await t.languages().catch(() => null) : null;
-        Speech.itOK = Array.isArray(langs) && langs.some((l) => /^it\b/i.test(l));
-        changed();
-      });
-      use("dictation").then((d) => {
-        if (!d) return;
-        Speech.dict = d;
-        d.onPartial(({ text }) => { Speech.partial = text; Speech.emit(); });
-        d.onFinal(({ text }) => { Speech.buffer += Speech.buffer ? text : text.replace(/^\s+/, ""); Speech.partial = ""; Speech.emit(true); });
-        d.onState(({ state: st, reason }) => {
-          const was = Speech.listening;
-          Speech.listening = st !== "idle";
-          const hd = Speech.handler;
-          if (hd && hd.onState) hd.onState(st);
-          if (was && st === "idle" && hd) {
-            Speech.handler = null;
-            if (reason === "unavailable" || reason === "not_granted") { Speech.dict = null; changed(); }
-            hd.onEnd && hd.onEnd(Speech.buffer.trim(), reason);
-          }
-        });
-        changed();
-      });
+    init() {
       if (window.speechSynthesis) { try { speechSynthesis.getVoices(); } catch (e) { /* ignore */ } }
     },
-    emit(final) { const hd = Speech.handler; if (hd && hd.onText) hd.onText((Speech.buffer + " " + Speech.partial).trim(), !!final); },
     canRecord() { return !!(Speech.remote && Speech.remote.listen && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext)); },
-    canListen() { return !!Speech.dict || Speech.canRecord(); },
+    canListen() { return Speech.canRecord(); },
     // The microphone's parts of a screen (the Speak button, a sentence that depends on it), swapped in place when the
-    // dictation capability or the course server's speaking check arrives after the first paint (AI.slot's rule). back:
-    // the text field the Speak button fills, which takes the focus if the button goes (the microphone refused).
+    // course server's speaking check arrives after the first paint (AI.slot's rule). back: the text field the Speak
+    // button fills, which takes the focus if the button goes.
     slot(on, off, back) { return slotWhen("span.mic-slot", () => Speech.canListen(), on, off, back); },
     voiceSlot(on, off) { return slotWhen("span.voice-slot", () => Speech.canSpeak(), on, off); }, // the same, for a voice
     // The course server: record, send, and get back what was heard, with pronunciation scores when handler.ref
@@ -676,20 +638,9 @@
       return true;
     },
     // Must be called directly from a click or key press.
-    listen(handler) {
-      if (!Speech.dict) return Speech.canRecord() ? Speech.listenRemote(handler) : false;
-      Speech.stop();
-      Speech.buffer = ""; Speech.partial = ""; Speech.handler = handler;
-      Speech.dict.start({ language: "it" }).catch((e) => {
-        const code = e && e.code;
-        if (Speech.handler === handler) Speech.handler = null;
-        if (code === "not_granted" || code === "unavailable") { Speech.dict = null; changed(); }
-        handler.onEnd && handler.onEnd("", code || "upstream_error");
-      });
-      return true;
-    },
-    stopListening() { if (Speech.rec && Speech.rec.stop) Speech.rec.stop(); if (Speech.dict) Speech.dict.stop().catch(() => {}); },
-    canSpeak() { return Speech.useRemote() || (!!Speech.tts && !Speech.ttsOff) || (!!window.speechSynthesis && !Speech.ttsOff); },
+    listen(handler) { return Speech.canRecord() ? Speech.listenRemote(handler) : false; },
+    stopListening() { if (Speech.rec && Speech.rec.stop) Speech.rec.stop(); },
+    canSpeak() { return Speech.useRemote() || !!window.speechSynthesis; },
     useRemote() { return !!(Speech.remote && Speech.remote.voice) && Speech.voiceMode() !== "device"; },
     // The course server's voices: one stored recording per sentence, played in order. Speed is set on playback,
     // so the server keeps a single copy of each sentence. Text the tutor wrote (opts.tutor) goes in a request body
@@ -746,7 +697,6 @@
       Speech.turn++; Speech.saying.clear();
       if (Speech.audio) { try { Speech.audio.pause(); } catch (e) { /* ignore */ } }
       if (Speech.settle) Speech.settle(null);
-      if (Speech.tts) Speech.tts.stop().catch(() => {});
       if (window.speechSynthesis) { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } }
     },
     // what: Italian string, or [{text, voice}] lines read in order. opts: {slow, onLine(i)}
@@ -758,14 +708,12 @@
     },
     async sayNow(what, opts) {
       opts = opts || {};
-      if (Speech.ttsOff) return false;
       const rate = Math.max(0.7, Math.min(1.5, (state.prefs.rate || 0.9) * (opts.slow ? 0.8 : 1)));
-      // One voice for everything, and the language named on every line, so the sound stays consistent.
       // Every line gets a male or female voice: the speaker's in a dialogue, otherwise a fixed pick per sentence
       // so the same sentence always sounds the same and both kinds of voice are heard.
       const lines = (Array.isArray(what) ? what : [{ text: what }]).map((l, i) => {
         const g = l.g || (hash(l.text) % 2 ? "f" : "m");
-        return { text: spoken(l.text), language: "it", id: "l" + i, g, alt: !!l.alt, voice: Speech.claudeVoice(g), idx: i };
+        return { text: spoken(l.text), g, alt: !!l.alt, idx: i };
       });
       // A line with nothing to say is not sent anywhere (the server would refuse it); onLine keeps the original numbering.
       if (lines.some((l) => !l.text)) {
@@ -775,24 +723,9 @@
         if (onLine) opts = Object.assign({}, opts, { onLine: (n) => onLine(kept[n] ? kept[n].idx : n) });
       }
       if (Speech.useRemote()) return Speech.sayRemote(lines, rate, opts);
-      if (Speech.useClaude()) {
-        let off = null;
-        try {
-          if (opts.onLine) off = Speech.tts.onLine(({ line }) => opts.onLine(line));
-          await Speech.tts.speak(lines.map((l) => ({ text: l.text, language: l.language, id: l.id, voice: l.voice })), { language: "it", rate });
-          return true;
-        } catch (e) {
-          const code = e && e.code;
-          if (code === "not_granted") { Speech.ttsOff = true; changed(); toast(I.t("Reading aloud is switched off for this page. Turn it back on in the page's Permissions menu.")); return false; }
-          if (code === "stopped" || code === "no_gesture" || code === "busy") return false;
-          if (!Speech.warned && window.speechSynthesis) { Speech.warned = true; toast(I.t("The Claude voice is taking a break. Using your device's Italian voice for now.")); }
-        } finally { if (off) off(); }
-      }
       return Speech.device(lines, rate, opts);
     },
     italianVoices() { try { return (window.speechSynthesis.getVoices() || []).filter((v) => /^it/i.test(v.lang)); } catch (e) { return []; } },
-    // One Claude voice for everyone unless the learner has picked a separate one for men that sounds right to them.
-    claudeVoice(g) { const p = state.prefs, f = p.claudeF || "airy"; return g === "m" ? p.claudeM2 || f : f; },
     // Which of this device's Italian voices play men and women. cast.split says they really differ.
     deviceCast() {
       const all = Speech.italianVoices(), p = state.prefs;
@@ -806,18 +739,11 @@
       const any = sorted[0] || null;
       return { m: m || f || any, f: f || m || any, split: !!(m && f && m !== f) };
     },
-    voiceMode() { const v = state.prefs.voice2; return v === "claude" || v === "device" ? v : "auto"; },
-    // Automatic: the Claude voice only where it speaks Italian natively, otherwise this device's Italian voice.
-    useClaude() {
-      if (!Speech.tts) return false;
-      const m = Speech.voiceMode();
-      if (m === "claude") return true;
-      if (m === "device") return !window.speechSynthesis;
-      return Speech.itOK || !Speech.italianVoices().length;
-    },
+    // "device": this device's Italian voice even where the course server has voices; "auto": the server's where it has them.
+    voiceMode() { return state.prefs.voice2 === "device" ? "device" : "auto"; },
     device(lines, rate, opts) {
       const synth = window.speechSynthesis;
-      if (!synth || !window.SpeechSynthesisUtterance) { if (!Speech.warned) { Speech.warned = true; toast(I.t("No voice is available in this view. Open the page in Chrome or the Claude desktop app to hear Italian.")); } return Promise.resolve(false); }
+      if (!synth || !window.SpeechSynthesisUtterance) { if (!Speech.warned) { Speech.warned = true; toast(I.t("No voice is available in this browser. Open the page in another browser, such as Chrome, to hear Italian.")); } return Promise.resolve(false); }
       synth.cancel();
       const cast = Speech.deviceCast();
       return new Promise((res) => {
@@ -841,7 +767,7 @@
   /* ---------- the tutor (Claude) ---------- */
   // Every task that asks the tutor, by the name the course's own server knows it by (server/src/tutor.js, KINDS).
   const TUTOR_TASKS = ["chat", "hint", "explain", "more", "ask", "feedback", "story"];
-  // On the course's own server the tutor is server/src/tutor.js, with the same contract as the artifact's `sample`:
+  // The tutor is the course server's (server/src/tutor.js); a page without the server has none.
   // fn(input, opts) gives { text }, fn.json(input, opts) the parsed value, opts.onText({ text }) gets the reply so far.
   // The reply streams as server-sent events; where the browser cannot read a body as it arrives, it comes whole.
   const remoteTutor = (input, opts) => askServer(input, opts).then((end) => ({ text: end.text }));
@@ -885,19 +811,16 @@
     if (end.t === "error") throw { code: end.code || "upstream_error" };
     return end;
   }
-  // The artifact's `sample` gets the options it knows: the task name is for the course's own server only.
-  const forSample = (opts) => { if (Account.backend || !opts || !("kind" in opts)) return opts; const o = Object.assign({}, opts); delete o.kind; return o; };
   const AI = {
     fn: null, off: false,
-    kinds: null, // on the course's own server: the tasks it answers (GET api/tutor/config); null on the artifact, where sample does all
-    async init() { if (Account.backend) return; AI.fn = await use("sample"); changed(); }, // the server's answer arrives in initServer
-    // The one rule: AI.can(task) says whether that tutor task works here (the artifact's sample does every task; the
-    // course's own server lists the ones it answers). AI.ok: every task does. Screens ask AI.can, through AI.slot.
+    kinds: null, // the tasks the course server answers (GET api/tutor/config, in initServer); set with fn
+    // The one rule: AI.can(task) says whether that tutor task works here (the course server lists the ones it answers;
+    // without the server there is no tutor). AI.ok: every task does. Screens ask AI.can, through AI.slot.
     get ok() { return TUTOR_TASKS.every((k) => AI.can(k)); },
-    can(task) { return !!AI.fn && !AI.off && (!AI.kinds || AI.kinds.includes(task)); },
+    can(task) { return !!AI.fn && !AI.off && !!AI.kinds && AI.kinds.includes(task); },
     // A piece of a screen that depends on one task: on() while it works, off() (or nothing) while it does not. The
-    // tutor's availability arrives after the first paint (the server's answer, the artifact's sample) and can drop
-    // (switched off for the page): the slot swaps only its own contents then, so nothing else on the screen is redrawn
+    // tutor's availability arrives after the first paint (the server's answer) and can drop (the server answers that it
+    // has no tutor: AI.fail): the slot swaps only its own contents then, so nothing else on the screen is redrawn
     // (no typed text, choice or playing audio is lost). It stops following once it is off the page: checked one task
     // after it was made (screens are built and attached in one go), and again whenever it is asked to redraw.
     slot(task, on, off) { return slotWhen("span.tutor-slot", () => AI.can(task), on, off); },
@@ -919,31 +842,28 @@
       // a call stopped on purpose (screen left, Stop pressed) is "cancelled", however the copy reports it
       if ((opts && opts.signal && opts.signal.aborted) || (e && e.name === "AbortError")) return "cancelled";
       const code = (e && e.code) || "upstream_error";
-      if (["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed"].includes(code)) { AI.off = true; changed(); }
+      if (code === "not_granted") { AI.off = true; changed(); } // the server has no tutor (a 404): not offered again on this page
       return code;
     },
-    // A reply that arrives after its call was stopped (a copy whose `sample` ignores the signal) is not used.
-    text(input, opts) { return AI.track(AI.fn(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; })); },
-    json(input, opts) { return AI.track(AI.fn.json(input, forSample(opts)).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; })); },
+    // A reply that arrives after its call was stopped (it ended just as the signal fired) is not used.
+    text(input, opts) { return AI.track(AI.fn(input, opts).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; })); },
+    json(input, opts) { return AI.track(AI.fn.json(input, opts).then(AI.kept(opts), (e) => { throw { code: AI.fail(e, opts), text: e && e.text }; })); },
     kept: (opts) => (v) => { if (opts && opts.signal && opts.signal.aborted) throw { code: "cancelled" }; AI.shown = true; return v; },
     say(code) {
       /* i18n:start */
       const SAY = {
         cancelled: "", rate_limited: "The tutor is busy or you have reached a usage limit. Try again in a little while.",
-        session_expired: "Your Claude session expired. Sign in again, then retry.", refused: "The tutor could not answer that. Try rephrasing.",
-        invalid_json: "The tutor's answer came back garbled. Try again.", not_granted: "The tutor is switched off for this page. Allow it in the page's Permissions menu to use this.",
+        session_expired: "Your session has ended. Sign in again, then retry.", refused: "The tutor could not answer that. Try rephrasing.",
+        invalid_json: "The tutor's answer came back garbled. Try again.", not_granted: "The tutor is not available on this course server right now.",
+        none: "The tutor is not available here.", // a page without the course server
         other: "The tutor could not be reached. Check your connection and try again.",
         daily_limit: "You have reached today's limit for the tutor. Try again tomorrow.",
         month_limit: "The tutor has reached its limit for this month. It will be back next month.",
         too_long: "That is too long for the tutor. Shorten it and try again.",
-        // on the course's own server, where these say something else
-        session_expired_here: "Your session has ended. Sign in again, then retry.",
-        not_granted_here: "The tutor is not available on this course server right now.",
       };
       /* i18n:end */
       if (code === "cancelled") return "";
-      const key = Account.backend && SAY[code + "_here"] ? code + "_here" : code;
-      return I.t(SAY[key] ?? SAY.other);
+      return I.t(SAY[code === "not_granted" && !Account.backend ? "none" : code] ?? SAY.other);
     },
   };
 
@@ -962,7 +882,7 @@
   // and settles progress, so it never reloads offline, in the middle of a deploy or into the sign-in page. Otherwise, or
   // if a reload did not bring the version, a notice (js/app.js) offers a Reload button; it can be closed for that version.
   // After an automatic attempt that failed (a request failed or timed out), none is tried for cfg.gap, so moves are not
-  // held up again and again while the server half-answers. Without the backend tag (the artifact) nothing here runs.
+  // held up again and again while the server half-answers. Without the backend tag nothing here runs.
   // A check that fails does nothing.
   const K_REFRESH = "italiano.refresh.v1"; // sessionStorage: per tab, survives the reload: { v, at, y, hash }
   const K_CLOSED = "italiano.refresh.closed.v1"; // sessionStorage: the version whose notice was closed in this tab
@@ -1076,7 +996,7 @@
   })();
 
   Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, gradeForm, ACCENTED, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, Refresh, levelGuide });
-  I.boot = function () { localEpochs(); initCloud(); Speech.init(); AI.init(); };
+  I.boot = function () { localEpochs(); initCloud(); Speech.init(); }; // the tutor, if any, arrives in initServer
   I.epochs = epochs; // for the tests
   // Started here, not from I.boot: a tab whose later scripts failed to load in the middle of a deploy still heals.
   Refresh.start();
