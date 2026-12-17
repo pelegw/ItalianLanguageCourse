@@ -1842,7 +1842,10 @@ function textBounds(KC, Lv) {
 function gateOne(id, u0, kind, p, v, old, lex, said, KC, it, c) {
   const why = [], here = hereSentences(u0, p, ANSWER_PATHS);
   const words = (ss, formula) => { const un = uniq(ss.flatMap((s) => I.unknownIn(lex, s))).filter((w) => !(formula || []).includes(w)); if (un.length) why.push("words not known by this unit: " + un.map((w) => w + ("")).join(", ")); };
-  const repeat = (ss, min) => ss.forEach((s) => { const k = norm(s); if (k.split(" ").length >= (min || 1) && said.has(k)) why.push("already in the course (" + said.get(k) + "): " + s); else if (here.has(k) && k.split(" ").length >= 3) why.push("already in this unit: " + s); });
+  // a sentence the piece already had before this change is no new repeat within the unit (a reading that takes up one of
+  // the unit's phrases keeps it when the text is rewritten)
+  const was = new Set(); (function walk(x) { if (typeof x === "string") x.split(/(?<=[.!?…])\s+|\n+/).forEach((t) => was.add(norm(t))); else if (x && typeof x === "object") Object.values(x).forEach(walk); })(old);
+  const repeat = (ss, min) => ss.forEach((s) => { const k = norm(s); if (k.split(" ").length >= (min || 1) && said.has(k)) why.push("already in the course (" + said.get(k) + "): " + s); else if (here.has(k) && k.split(" ").length >= 3 && !was.has(k)) why.push("already in this unit: " + s); });
   const orig = (t) => { const o = I.originality(S, t); if (o) why.push(o); };
   if (/[‘’“”]/.test(JSON.stringify(v))) why.push("curly quotes");
   if (["vocab", "phrase", "gex", "useful", "line", "model", "starter"].indexOf(kind) >= 0) {
