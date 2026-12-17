@@ -663,12 +663,14 @@ put(F("raw/fix/a1-01.r1.json"), { unit: "a1-01", changes: [
   { id: iRp, action: "add", to: "phrases", new: ["Tom, il cane è in giardino con Marco.", "Tom, the dog is in the garden with Marco."] }] });
 must(run("fix", "import", "a1-01"), "fix import a1-01");
 { const lg = J(F("log/fix-a1-01.r1.json")), gt = J(F("fix/a1-01.r1.gated.json"));
-  ok(lg.some((d) => d.change.path === "phrases[2]" && /not one of this item's pieces/.test(d.why.join())) && lg.some((d) => d.change.path === "phrases[1]" && /goes with a refused change/.test(d.why.join())) && lg.some((d) => /not on the point "tu sei"/.test(d.why.join())) && gt.changes.length === 4,
-    "the gate refuses a piece the item does not name, the item's other change with it (all or nothing), and a drill that is not on its point (the other addition stands alone): " + JSON.stringify(lg).slice(0, 600));
+  // groups are by text (a2-01 r2): a phrase is a group of its own, so the item's other phrase is not refused with the stray one
+  ok(lg.some((d) => d.change.path === "phrases[2]" && /not one of this item's pieces/.test(d.why.join())) && !lg.some((d) => d.change.path === "phrases[1]") && gt.changes.some((g) => g.path === "phrases[1]") && lg.some((d) => /not on the point "tu sei"/.test(d.why.join())) && gt.changes.length === 5,
+    "the gate refuses a piece the item does not name (the item's other phrase, a group of its own, goes on) and a drill that is not on its point (the other addition stands alone): " + JSON.stringify(lg).slice(0, 600));
   ok(gt.changes.find((g) => g.path === "dialogue.lines[5]").deps.map((d) => d.path).join() === "dialogue.questions[0],dialogue.questions[1],dialogue.order[0]", "a changed line carries the exercises on its text"); }
 { const p = fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8");
   ok(/As a proof quotes it/.test(p) && /NO bracketed hint/.test(p) && /`dialogue\.questions\[1\]` \(question, shape/.test(p) && /A drill counts for the point only when the completed sentence matches the pattern `\\btu sei\\b`/.test(p), "the packet shows the proof lines of an everyday text, the phrase rule, each exercise on a changed text in full and the point's rule"); }
 ok(/`past` \(into the passato prossimo/.test(fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8")) && /never `listen\[0\]\.text`\); the role-play's parts are `roleplay\.scenario`/.test(fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8")), "the fix packet lists the `how` of a transformation and the paths of texts and task parts");
+ok(/With `past`, use a sentence with a time expression[^\n]*sabato scorso[^\n]*avoid dovere, potere and volere/.test(fs.readFileSync(F("packets/fix/a1-01.r1.md"), "utf8")), "the fix packet says how to write a `past` transformation with one answer");
 must(run("fix", "read-prepare", "a1-01"), "fix read-prepare a1-01");
 readers("fix-a1-01.r1");
 // the question about the garden no longer holds against the new line: a solver finds no right option
@@ -676,21 +678,23 @@ solvers("fix-a1-01", { tweak: (s, v, a) => (v.view === "question" && /garden/.te
 { const pi = J(F("practice/fix-a1-01.r1.json")); ok(pi.some((x) => /^dep-/.test(x.id) && x.kind === "question") && new Set(pi.map((x) => x.id)).size === pi.length, "the exercises on the changed text go to the solvers, each once"); }
 must(run("fix", "read-import", "a1-01"), "fix read-import a1-01");
 { const W = WL(), st = (i) => W.items.find((x) => x.id === i).status;
-  ok(st(iPh) === "open" && st(iDr) === "accepted" && st(iPt) === "accepted" && st(iRp) === "accepted" && st(iLn) === "open" && /no longer hold/.test(JSON.stringify(W.items.find((x) => x.id === iLn).history)),
-    "a line whose exercises no longer hold is refused with the reason; the rest accepted: " + JSON.stringify(W.items.map((x) => [x.id, x.status]))); }
+  ok(st(iPh) === "accepted" && W.items.find((x) => x.id === iPh).accepted.part && /^accepted in part/.test(W.items.find((x) => x.id === iPh).history.slice(-1)[0].result) && st(iDr) === "accepted" && st(iPt) === "accepted" && st(iRp) === "accepted" && st(iLn) === "open" && /no longer hold/.test(JSON.stringify(W.items.find((x) => x.id === iLn).history)),
+    "a line whose exercises no longer hold is refused with the reason; the rest accepted (an item whose stray change was refused at the gate, in part): " + JSON.stringify(W.items.map((x) => [x.id, x.status]))); }
 // an accepted change whose piece is no longer what it was made against is not merged, and its item is asked again
 { const rf = F("fix/a1-01.r1.result.json"), res = J(rf); res.accepted.find((g) => g.path === "drills[0]").old = { q: "x ___", a: "y", options: ["y", "z", "w"], en: "x", g: 0 }; put(rf, res); }
 must(run("fix", "merge", "a1-01"), "fix merge a1-01");
 staged = L.loadFile(path.join(root, "content/next/a1.js"));
 { const u = staged.units[0], nd = u.drills.find((d) => /in casa con il gatto\?$/.test(d.q));
-  ok(u.phrases[1][0] === "Il gatto è in giardino." && u.phrases.some((p) => p[0] === "Tom, il cane è in giardino con Marco.") && u.drills.length === 6 && u.drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && nd && !nd.why && nd.options[0] !== nd.a && u.dialogue.lines[5][1] === "Marco è in giardino.",
-    "merge: the additions land (options placed, the right one not first), the drop whose piece changed underneath is left alone: " + JSON.stringify(u.drills.map((d) => d.q)));
+  ok(u.phrases[1][0] === "Il gatto è qui, in casa." && u.phrases.some((p) => p[0] === "Tom, il cane è in giardino con Marco.") && u.drills.length === 6 && u.drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && nd && !nd.why && nd.options[0] !== nd.a && u.dialogue.lines[5][1] === "Marco è in giardino.",
+    "merge: the additions land (options placed, the right one not first), the part of an item accepted in part goes in, the drop whose piece changed underneath is left alone: " + JSON.stringify(u.drills.map((d) => d.q)));
+  { const y = WL().items.find((x) => x.id === iPh); ok(y.status === "open" && (y.inParts || []).some((x) => x.path === "phrases[1]") && !y.targets.some((t) => t.path === "phrases[1]") && /^merged in part/.test(y.history.slice(-1)[0].result), "an item merged in part stays open, records what went in and leaves that piece: " + JSON.stringify(y)); }
   ok(WL().items.find((x) => x.id === iDr).status === "open" && /no longer what the change was made against/.test(JSON.stringify(WL().items.find((x) => x.id === iDr).history)) && WL().items.find((x) => x.id === iRp).status === "done", "the refused merge goes back to the list, the merged items are done"); }
 cov = coverage();
 ok(!/point "tu sei"/.test(cov.stdout) && !/required phrase/.test(cov.stdout), "coverage: the point and the expression are covered now: " + cov.stdout);
 // round 2: the line with the question that depends on it, under the same item; the phrase and the drop again
 must(run("fix", "prepare", "a1-01", "--round", "2"), "fix prepare a1-01, round 2");
 ok(/Round 1: refused by the readers or solvers/.test(fs.readFileSync(F("packets/fix/a1-01.r2.md"), "utf8")), "round 2's packet says why round 1 was refused");
+ok(/Already merged[^\n]*\n\n- round 1: replace `phrases\[1\]` \(phrase\)\n\nStill to do \(refused in round 1[^\n]*\n\n- `phrases\[2\]`: at the gate: path/.test(fs.readFileSync(F("packets/fix/a1-01.r2.md"), "utf8")), "round 2's packet shows what an item accepted in part has merged already and what is still to do, with why");
 put(F("raw/fix/a1-01.r2.json"), { unit: "a1-01", changes: [
   { id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto è qui, in casa.", "The cat is here, in the house."] },
   { id: iDr, action: "drop", path: "drills[0]" },
@@ -706,7 +710,7 @@ staged = L.loadFile(path.join(root, "content/next/a1.js"));
   ok(staged.units[0].dialogue.lines[5][1] === "Marco è in casa con il cane." && q1.q === "Where is Marco?" && q1.options[q1.a] === "In the house" && staged.units[0].phrases[1][0] === "Il gatto è qui, in casa." && !staged.units[0].drills.some((d) => /^Lui ___ in giardino/.test(d.q)) && WL().items.filter((x) => x.status === "open").map((x) => x.id).join() === iPh,
     "round 2: the line and its question merged together in place, the phrase and the drop too: " + JSON.stringify(WL().items.map((x) => [x.id, x.status])));
   // done means fixed: the phrase merged, but the faulty text it quotes is still in a task, so the item stays open and says so
-  ok(/merged, but not done[\s\S]*tasks\[0\]\): Il gatto è in giardino\./.test(JSON.stringify(WL().items.find((x) => x.id === iPh).history)), "a merged item whose quoted text is still elsewhere in the unit stays open with what remains"); }
+  ok(/merged(, but not done| in part)[\s\S]*tasks\[0\]\): Il gatto è in giardino\./.test(JSON.stringify(WL().items.find((x) => x.id === iPh).history)), "a merged item whose quoted text is still elsewhere in the unit stays open with what remains"); }
 // fix revert: an item's merged replacement goes back to its old value and the item is open again
 must(run("fix", "revert", "a1-01", iPh), "fix revert");
 ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].phrases[1][0] === "Il gatto è in giardino." && WL().items.find((x) => x.id === iPh).status === "open", "a reverted item's piece is back and the item open");
@@ -714,7 +718,7 @@ ok(L.loadFile(path.join(root, "content/next/a1.js")).units[0].phrases[1][0] === 
   const j = FX.applyAll(u, [{ action: "join", path: "dialogue.lines[1]", kind: "line", new: ["B", "b1 b2", ""] }]);
   ok(j.dialogue.lines.length === 4 && j.dialogue.lines[1][1] === "b1 b2" && JSON.stringify(j.dialogue.tf.map((t) => t[3])) === "[2,1,3]" && JSON.stringify(j.dialogue.order) === "[[1,3]]", "join: two lines of one speaker become one, later proofs and order runs move up: " + JSON.stringify(j.dialogue));
   const g = FX.groupsOf([{ id: "w1", path: "dialogue.lines[1]", action: "replace" }, { id: "w2", path: "dialogue.tf[0]", action: "replace" }, { id: "w3", action: "add", kind: "drill", to: "drills" }, { id: "w3", action: "add", kind: "drill", to: "drills" }, { id: "w4", path: "phrases[0]", action: "replace" }, { id: "w4", path: "phrases[1]", action: "replace" }]);
-  ok(g.length === 4 && g.some((x) => x.length === 2 && x[0].id === "w1" && x[1].id === "w2") && g.some((x) => x.length === 2 && x[0].id === "w4"), "groups: one text with its exercises, one item, each added drill alone: " + JSON.stringify(g.map((x) => x.map((y) => y.id))));
+  ok(g.length === 5 && g.some((x) => x.length === 2 && x[0].id === "w1" && x[1].id === "w2") && g.filter((x) => x.length === 1 && x[0].id === "w4").length === 2, "groups: one text with its exercises; each added drill and each phrase alone, even of one item: " + JSON.stringify(g.map((x) => x.map((y) => y.id))));
   // an order run or question ADDED to a text (no path, only `to`) goes to the solvers with its text
   const SI = FX.solveItems({ changes: [{ seq: 1, kind: "question", action: "add", to: "dialogue.questions", new: { q: "Who?", options: ["A", "B", "C"], a: 0 } }, { seq: 2, kind: "order", action: "add", to: "dialogue.order", new: [1, 3] }, { seq: 3, kind: "tf", action: "add", to: "realia[0].tf", new: ["x", true, "x", 0] }] });
   ok(JSON.stringify(SI.map((x) => [x.id, x.text])) === '[["c001","dialogue"],["c002","dialogue"],["c003","realia 0"]]', "added exercises on a text carry the text they are about: " + JSON.stringify(SI));
@@ -730,7 +734,7 @@ must(run("fix", "merge", "a1-01"), "fix merge again (nothing new)");
 // A1 at import: a change lands only on the piece its finding named (its old value and the text it quotes), never on
 // whatever is at that index now
 must(run("fix", "prepare", "a1-01", "--round", "3"), "fix prepare a1-01, round 3");
-{ const W = WL(), y = W.items.find((x) => x.id === iPh); y.targets[0].old = ["Un'altra frase.", "Another sentence."]; y.finding.forEach((f) => { if (f.quote) f.quote = "Questa frase non c'è più."; }); put(F("fix/a1-01.work.json"), W); }
+{ const W = WL(), y = W.items.find((x) => x.id === iPh); let t0 = y.targets.find((t) => t.path === "phrases[1]"); if (!t0) y.targets.push(t0 = { path: "phrases[1]", kind: "phrase" }); t0.old = ["Un'altra frase.", "Another sentence."]; y.finding.forEach((f) => { if (f.quote) f.quote = "Questa frase non c'è più."; }); put(F("fix/a1-01.work.json"), W); }
 put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "replace", path: "phrases[1]", new: ["Il gatto dorme in casa.", "The cat sleeps in the house."] },
   { id: iPh, action: "resolved", quotes: ["Il gatto è in giardino."], why: "the other piece is right as it stands" }] });
 { const r3 = run("fix", "import", "a1-01", "--round", "3"), lg3 = J(F("log/fix-a1-01.r3.json"));
@@ -817,6 +821,40 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
   const its = [{ id: "a1-01.w01", key: "k1", kind: "replace", status: "open", severity: "should", finding: [{ problem: "p1", quote: "Lui ___ qui." }], targets: [{ path: "drills[0]" }] }, { id: "a1-01.w02", key: "k2", kind: "replace", status: "open", severity: "must", finding: [{ problem: "p2", quote: "Lui ___ qui." }], targets: [{ path: "drills[0]" }] }];
   FX.groupItems(uG, its);
   ok(its[0].status === "open" && (its[0].aliases || []).includes("a1-01.w02") && its[1].status === "grouped" && its[1].groupedInto === "a1-01.w01" && its[0].severity === "must" && its[0].finding.length === 2, "two items on one piece: one item with both findings, the other its alias: " + JSON.stringify(its));
+  // an item on an exercise of a text and an item on the text are one item (a2-01.w20 on listen[0].questions[1], w22 on
+  // listen[0]); grouped again later (prepare), a primary keeps its aliases and brings its own
+  const uL = { listen: [{ text: "Giovedì viene un tecnico.", questions: [{ q: "Chi viene?", options: ["a", "b", "c"], a: 0 }, { q: "Quando si possono mettere in cortile?", options: ["a", "b", "c"], a: 0 }] }] };
+  const itL = [{ id: "a2-01.w20", key: "k20", kind: "replace", status: "open", finding: [{ problem: "si + plural", quote: "Quando si possono mettere in cortile?" }], targets: [{ path: "listen[0].questions[1]" }], aliases: ["a2-01.w30"] },
+    { id: "a2-01.w22", key: "k22", kind: "replace", status: "open", finding: [{ problem: "the monologue", quote: null }], targets: [{ path: "listen[0]" }], aliases: ["a2-01.w31"] },
+    { id: "a2-01.w30", key: "k30", kind: "replace", status: "grouped", groupedInto: "a2-01.w20", finding: [], targets: [] }, { id: "a2-01.w31", key: "k31", kind: "replace", status: "grouped", groupedInto: "a2-01.w22", finding: [], targets: [] }];
+  FX.groupItems(uL, itL);
+  ok(itL[1].status === "grouped" && itL[1].groupedInto === "a2-01.w20" && JSON.stringify(itL[0].aliases.slice().sort()) === JSON.stringify(["a2-01.w22", "a2-01.w30", "a2-01.w31"]) && itL[3].groupedInto === "a2-01.w20" && itL[0].targets.some((t) => t.path === "listen[0]"),
+    "an item on a question and an item on its text are one item; aliases are kept and follow: " + JSON.stringify(itL));
+  // groups of changes are by text (a2-01 r2): the reading with its exercises (another item's question on it too); the
+  // transaction with a task that quotes its lines; two texts tied by a fact; the role-play's parts; an item that asks for one
+  // answer; a resolved with the text of the piece holding its quote
+  const gT = FX.groupsOf([{ seq: 0, id: "w3", path: "reading", kind: "text", action: "replace" }, { seq: 1, id: "w3", path: "reading.tf[5]", kind: "tf", action: "replace" },
+    { seq: 2, id: "w3", path: "pratica.lines[2]", kind: "line", action: "replace" }, { seq: 3, id: "w3", path: "tasks[2]", kind: "task", action: "replace", tiedTo: ["pratica"] },
+    { seq: 4, id: "w13", path: "reading.questions[5]", kind: "question", action: "replace" }, { seq: 5, id: "w3", path: "dialogue.lines[2]", kind: "line", action: "replace", ties: ["realia[1]"] },
+    { seq: 6, id: "w3", path: "realia[1]", kind: "text", action: "replace" }, { seq: 7, id: "w22", path: "roleplay.scenario", kind: "scenario", action: "replace" }, { seq: 8, id: "w22", path: "roleplay.starter", kind: "starter", action: "replace" },
+    { seq: 9, id: "w9", path: "drills[1]", kind: "drill", action: "replace", whole: true }, { seq: 10, id: "w9", path: "grammar[0].body", kind: "gbody", action: "replace", whole: true },
+    { seq: 11, id: "w20", action: "resolved", resolve: { pieces: [{ path: "listen[0].questions[1]" }] } }, { seq: 12, id: "w22", path: "listen[0]", kind: "text", action: "replace" },
+    { seq: 13, id: "w21", path: "tasks[5]", kind: "task", action: "replace" }, { seq: 14, id: "w21", path: "tasks[10]", kind: "task", action: "replace" }]).map((x) => x.map((y) => y.seq).sort((a, b) => a - b).join(",")).sort();
+  ok(JSON.stringify(gT) === JSON.stringify(["0,1,4", "11,12", "13", "14", "2,3", "5,6", "7,8", "9,10"]), "groups by text: a text with its exercises and tied tasks, facts, a task's parts, a whole item, a resolved with its text; other tasks alone: " + JSON.stringify(gT));
+  const uQ = { pratica: { lines: [["Operatore", "Nome, cognome e codice fiscale, per favore.", "x"]] }, reading: { text: "Oggi piove molto a Cagliari. Domani no." } };
+  ok(JSON.stringify(FX.textsQuotedBy([uQ], { t: "sort", items: [["Nome, cognome e codice fiscale, per favore.", 0], ["Ciao.", 1]] })) === '["pratica"]' && JSON.stringify(FX.textsQuotedBy([uQ], { t: "transform", from: "Oggi piove molto a Cagliari." })) === '["reading"]' &&
+    JSON.stringify(FX.textsQuotedBy([uQ], { t: "match", about: "realia 1", pairs: [] })) === '["realia[1]"]' && !FX.textsQuotedBy([uQ], { t: "transform", from: "Ho dovuto aspettare." }).length, "a task is tied to the text whose lines it quotes, or that its `about` names");
+  // an item with some groups accepted and others refused is accepted in part, with what is still to do
+  { const Wp = { items: [{ id: "u.w03", status: "open", kind: "replace", finding: [], targets: [], history: [] }] }, res = { accepted: [{ seq: 0, id: "u.w03", action: "replace", path: "reading", kind: "text" }], refused: [{ change: { seq: 1, id: "u.w03", action: "replace", path: "tasks[2]", kind: "task" }, why: ["solvers: s2: unsure of entry 4"] }] };
+    FX.settleItems(Wp, res, {}, 2, "u", new Map(Wp.items.map((y) => [y.id, y])));
+    const y = Wp.items[0]; ok(y.status === "accepted" && y.accepted.part && y.partial.todo[0].path === "tasks[2]" && /unsure of entry 4/.test(y.partial.todo[0].why.join()) && /^accepted in part/.test(y.history[0].result), "accepted in part: what went in waits for the merge, what is still to do is kept with why: " + JSON.stringify(y)); }
+  // the readers of a `resolved` see the unit as this round's changes leave it: a quote another change took away is said gone
+  { const P = FX.readPieces({ listen: [{ text: "t", questions: [{ q: "Chi viene?" }, { q: "Perché viene un tecnico?" }] }] }, { changes: [{ seq: 3, action: "resolved", why: "w22 replaces it", resolve: { quotes: ["Quando si possono mettere in cortile?"], findings: [{ problem: "si + plural", quote: "Quando si possono mettere in cortile?" }], pieces: [{ path: "listen[0].questions[1]", value: { q: "Quando si possono mettere in cortile?" } }] } }] });
+    const sh = (P["fixresolved:c003"] || {}).shown || ""; ok(/no longer in the unit/.test(sh) && /Perché viene un tecnico/.test(sh) && !/`: [^\n]*si possono/.test(sh), "a resolved is shown on the unit after the round's changes (a quote gone is said so): " + sh); }
+  // a sort entry one solver is unsure of: the reason names the entry, for the writer
+  { const why = N._internals.judgeView({ view: "sort", item: { t: "sort", bins: ["the operator", "Ingrid"], items: [["Vuole attivare il gas?", 0], ["Un attimo, per favore.", 1]] } }, { bins: { 1: 1, 2: 2 }, unsure: [2] }, "s2", "x");
+    ok(why.length === 1 && /unsure of entry 2 "Un attimo, per favore\." \(the key puts it in "Ingrid"\)/.test(why[0]) && /replace that entry/.test(why[0]), "an unsure sort entry is named by its text: " + JSON.stringify(why)); }
+  ok(/unsure of entry 4 "Un attimo, per favore\." \(the key puts it in "Ingrid"\)/.test(FX.unsureNamed({ kind: "task", new: { t: "sort", bins: ["the operator", "Ingrid"], items: [["a", 0], ["b", 1], ["c", 0], ["Un attimo, per favore.", 1]] } }, "solvers: s2: unsure of 4")), "a reason recorded as \"unsure of 4\" is said with the entry's text");
   // owner rulings: close, open with the ruling
   const y1 = { key: "read:part2:a1-08:10", status: "decide", finding: [{ problem: "p" }], targets: [], history: [] }; FX.ownerRule("a1-08", y1, {});
   const y2 = { key: "read:part6:a1-04:1", status: "decide", finding: [{ problem: "p" }], targets: [{ path: "reading" }], history: [] }; FX.ownerRule("a1-04", y2, {});

@@ -642,7 +642,7 @@ function buildStep(units) {
       // a `resolved` verdict an earlier build lost (it kept only status and history) is read back from its round's result
       if (o && !o.resolved) { const back = resolvedFromRounds(id, o); if (back) o.resolved = back; }
       if (o) {
-        ["status", "history", "accepted", "merged", "resolved", "ownerPaths"].forEach((k) => { if (o[k] !== undefined && !(k === "status" && (["accepted", "done"].indexOf(o[k]) < 0 || it.status === "closed" || (o[k] === "done" && /^gender:/.test(it.key))))) y[k] = o[k]; });
+        ["status", "history", "accepted", "merged", "resolved", "ownerPaths", "inParts", "partial", "waitsFor"].forEach((k) => { if (o[k] !== undefined && !(k === "status" && (["accepted", "done"].indexOf(o[k]) < 0 || it.status === "closed" || (o[k] === "done" && /^gender:/.test(it.key))))) y[k] = o[k]; });
         // the pieces an item was worked on stay its targets (their old values are what the finding named), with the new
         // targets a check of the fix adds; a target's path follows its piece (found by its old value)
         if ((o.targets || []).length && ((o.history || []).length || o.status !== "open")) { const keep = clone(o.targets); it.targets.forEach((t) => { if (!keep.some((k) => k.path === t.path || same(k.old, t.old))) keep.push(t); }); keep.forEach((t) => { const nt = it.targets.find((z) => same(z.old, t.old)); if (nt && nt.anchor && !t.anchor) t.anchor = nt.anchor; }); y.targets = keep; }
@@ -723,10 +723,13 @@ function resolvedFromRounds(id, o) {
   return out;
 }
 // the pieces an item names, as keys: its targets' paths, the paths where the quoted texts of its findings are now, and for a
-// line, setting or whole text the text it belongs to (an item on a line may change any line of its text)
-const TEXT_KINDS = new Set(["line", "setting", "text"]);
+// line, setting, whole text or an exercise on a text, the text it belongs to (an item on a line may change any line of its
+// text, and an item on a text may change the exercises on it: a2-01.w20 on listen[0].questions[1] and a2-01.w22 on
+// listen[0] both wanted the question, and w20's `resolved` pointed at w22's change; two items that may change one piece
+// are one item, answered once)
+const TEXT_KINDS = new Set(["line", "setting", "text"]), EXERCISE_KINDS = new Set(["tf", "question", "order", "form"]);
 function namedKeys(u, it, all) {
-  const keys = new Set(), put = (p) => { if (!p) return; keys.add("p:" + p); if (TEXT_KINDS.has(kindOf(p))) keys.add("t:" + holderPath(p)); };
+  const keys = new Set(), put = (p) => { if (!p) return; keys.add("p:" + p); if (TEXT_KINDS.has(kindOf(p)) || (EXERCISE_KINDS.has(kindOf(p)) && holderPath(p))) keys.add("t:" + holderPath(p)); };
   (it.targets || []).forEach((t) => put(t.path));
   (it.finding || []).forEach((f) => { if (!f.quote || ADDING(f)) return; quoteFrags(f).forEach((q) => whereQuoted(u, q, all).forEach((p) => put(piecePath(p)))); });
   return keys;
@@ -743,11 +746,14 @@ function groupItems(u, items) {
     if (g.length < 2) continue;
     g.sort((a, b) => num(a) - num(b));
     const p = g[0], rest = g.slice(1);
-    p.aliases = rest.map((y) => y.id);
+    // (run again by prepare: an item grouped earlier keeps its place; a primary grouped into another brings its aliases)
+    p.aliases = uniq((p.aliases || []).concat(rest.flatMap((y) => [y.id].concat(y.aliases || []))));
     rest.forEach((y) => {
       y.finding.forEach((fd) => { if (!p.finding.some((x) => x.problem === fd.problem && x.quote === fd.quote)) p.finding.push(Object.assign({ item: y.id }, fd)); });
       (y.targets || []).forEach((t) => { if (!p.targets.some((x) => x.path === t.path)) p.targets.push(clone(t)); });
       if (y.suggestion && !p.suggestion) p.suggestion = y.suggestion;
+      if ((y.inParts || []).length) p.inParts = (p.inParts || []).concat(y.inParts);
+      (y.aliases || []).forEach((a) => { const z = items.find((x) => x.id === a); if (z) z.groupedInto = p.id; }); delete y.aliases;
       y.status = "grouped"; y.groupedInto = p.id;
     });
     p.candidate = g.every((y) => y.candidate) || undefined; if (!p.candidate) delete p.candidate;
@@ -1199,6 +1205,9 @@ function prepareStep(id) {
     const keep = [];
     // a group's pieces are the union of its items' pieces (an alias's piece is answered under the item it is grouped into)
     (it.aliases || []).forEach((a) => { const y = W.items.find((z) => z.id === a); ((y && y.targets) || []).forEach((t) => { if (!it.targets.some((x) => x.path === t.path && same(x.old, t.old))) it.targets.push(clone(t)); }); });
+    // a piece merged in an earlier round of an item accepted in part (`inParts`) is no piece to change again (a build may
+    // have named it again); one that still holds a quoted text of the item comes back below
+    it.targets = it.targets.filter((t) => !(it.inParts || []).some((x) => x.path === t.path && sigOf(x.kind, x.new) === sigOf(kindOf(t.path), pieceOf(u, t.path))));
     it.targets.forEach((t) => {
       const r = relocate(u, t);
       if (r.amb) { amb.push(it.id + " " + t.path + " (" + r.amb + ")"); keep.push(t); return; }
@@ -1220,6 +1229,8 @@ function prepareStep(id) {
     if (!keep.length && it.kind === "replace" && !(it.adds || []).length) { const rem = remainsOf(u, it, ctx); if (rem.length) { it.status = "decide"; it.decide = "its pieces changed since the finding and cannot be found by their text, but this remains: " + rem.join("; "); } else { it.status = "done"; it.history = (it.history || []).concat([{ round: R(), result: "done: the pieces it named are gone and nothing of its finding remains in the unit" }]); } }
   });
   if (amb.length) stop("cannot place " + amb.join(", ") + "; nothing written");
+  // two open items that may change one piece (or one text with its exercises) are one item from here on (namedKeys)
+  groupItems(u, W.items);
   saveWork(W);
   const open = W.items.filter((x) => x.status === "open" && !x.auto);
   const me = S.P("packets", "fix", id + ".r" + r + ".md"), out = S.P("raw", "fix", id + ".r" + r + ".json");
@@ -1233,7 +1244,7 @@ function prepareStep(id) {
     "- " + I.HOW_RULE + "\n" +
     "- `resolved`: when the quoted text is still in the unit but is no longer the fault the finding describes (a fix changed its context so that it is now right), answer `{ \"id\", \"action\": \"resolved\", \"why\": \"<why it is right now, quoting what changed>\" }`. Two readers are asked whether, given the unit as it stands, it is still the fault; two \"no\" close the item. When only some of the item's quoted texts are no longer the fault, add `\"quotes\": [\"<each such quoted text, as the finding quotes it>\"]` and send the item's other changes beside it.\n" +
     "- Grammar tables: a replacement of `grammar[N].table` is the rows (`[[cells], ...]`), or `{ \"table\": rows, \"tcols\": ..., \"verb\": ..., \"pairs\": ... }` when its columns change: the table's `tcols` (one letter a column), `verb` and `pairs` change with it in that one change.\n" +
-    "- An item goes in whole or not at all: if one of its changes is refused, none of them is merged; changes on one text (a line, the text, its true or false, questions, order runs) go in together.\n" +
+    "- Changes go in by text: the changes on one text (a line, the text, its true or false, questions, order runs, a form's fields, and a task that quotes its lines) go in together or not at all, whichever items they come from; so do the parts of one task or of the role-play, and the body and table of one grammar section. Every other change (a drill, a phrase, a vocabulary or grammar example, a task tied to no text) stands alone. An item whose texts are partly accepted keeps what went in (shown under it as already merged: do not send it again) and comes back with what is still to do and why. An item whose finding asks for its pieces to change in one answer goes in whole.\n" +
     "- Exercises on a text you change: true or false is `" + SHAPES.tf + "`; on a dialogue or transaction the proof is the line number, on any other text it quotes the NEW wording word for word (an everyday text: one of the lines under \"As a proof quotes it\", whole, or three or more words of one); a question's `evidence` also quotes the NEW wording word for word.\n" +
     "- Phrases and useful phrases: 3-9 words, end with . ! or ?, no digits, slashes, brackets, quotation marks or `...`; the English has NO bracketed hint such as (informal), (formal) or (plural): the gate refuses it; write the plain English (`In che anno?` = `In what year?`). A phrase that teaches a required expression may repeat a line of its unit, but never a vocabulary example or a dialogue line word for word: then write a short sentence built on the expression.\n" +
     "- Vocabulary: an entry keeps its headword and its English; you write a new example and its translation. A kept entry (today's course) is changed only for a progression or cast-sheet fault.\n" +
@@ -1246,7 +1257,14 @@ function prepareStep(id) {
     if ((it.aliases || []).length) md += "This item also answers for " + it.aliases.join(", ") + " (they name the same piece or text): answer once, under " + it.id + ", with one change per piece.\n\n";
     it.finding.forEach((f) => { md += "- Finding (" + f.kind + (f.item ? ", from " + f.item : "") + "): " + f.problem + (f.quote ? "\n  Quote: " + f.quote : "") + (f.fix ? "\n  The reader's suggestion: " + f.fix : "") + "\n"; });
     if (it.suggestion) md += "- A reader gave this exact text (a suggestion: check it like your own): " + it.suggestion + "\n";
-    (it.history || []).slice(-3).forEach((h) => { md += "- Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).join("; ") : "") + "\n"; });
+    // the history: everything since the last round the item was worked in (every reason of its refusals), at least the last three
+    { const hs = it.history || [], lastR = Math.max(-1, ...hs.map((h) => (Number.isInteger(h.round) && h.round < r ? h.round : -1))), from = lastR >= 0 ? hs.findIndex((h) => h.round === lastR) : -1, show = (from >= 0 ? hs.slice(Math.min(from, Math.max(0, hs.length - 3))) : hs.slice(-3)).slice(-30);
+      // a reason recorded before it named a sort's entry is said with the entry, from the round's result
+      const res = new Map(), refusedAt = (rr, p) => { if (!res.has(rr)) { const f = S.P("fix", id + ".r" + rr + ".result.json"); res.set(rr, exists(f) ? readJ(f) : null); } const x = res.get(rr); const y = x && x.refused.find((z) => z.change.path === p); return y ? y.change : null; };
+      const said = (h, w) => { const m = Number.isInteger(h.round) && /^(tasks\[\d+\]): .*\bunsure of \d/.exec(w); return m ? m[1] + ": " + unsureNamed(refusedAt(h.round, m[1]), w.slice(m[1].length + 2)) : w; };
+      show.forEach((h) => { md += "- Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).map((w) => said(h, w)).join("; ") : "") + "\n"; }); }
+    // an item accepted in part: what is in the unit already (not to be sent again), and what is still to do
+    if ((it.inParts || []).length) md += "\nAlready merged (this item was accepted in part; these pieces are in the unit as shown under \"The unit's texts\": do NOT send them again; change one only if a change still to do cannot be made without it):\n\n" + it.inParts.map((x) => "- round " + x.round + ": " + x.action + " `" + (x.path || x.to) + "` (" + x.kind + ")").join("\n") + "\n" + (it.partial && (it.partial.todo || []).length ? "\nStill to do (refused in round " + it.partial.round + "; send these again, fixed as the reasons say):\n\n" + it.partial.todo.map((x) => "- `" + (x.path || x.action) + "`: " + [].concat(x.why).join("; ")).join("\n") + "\n" : "");
     (it.aliases || []).forEach((a) => { const y = W.items.find((z) => z.id === a); ((y && y.history) || []).slice(-2).forEach((h) => { md += "- (" + a + ") Round " + h.round + ": " + h.result + (h.why ? ": " + [].concat(h.why).join("; ") : "") + "\n"; }); });
     md += "\n";
     it.targets.forEach((t) => { const now = pieceOf(u, t.path); md += "Piece `" + t.path + "` (" + t.kind + "), as it stands:\n\n" + E.fence(JSON.stringify(now), "json") + "\n" + contextOf(u, t.path) + (t.kind === "drill" ? sectionDrills(u, (getAt(u, t.path) || {}).g, t.path) : "") + ((w) => (w ? "\n\n**Keep the answer:** " + w.replace(/^the drill it replaces is/, "this drill is") + " (else the change is refused)." : ""))(t.kind === "drill" ? altLost(u, t.path, { q: "", a: "", options: [], en: "" }) : null) + "\n\nShape of a replacement: `" + (SHAPES[t.kind] || SHAPES.text) + "`\n\n"; const deps = depsOf(u, t.path); if (deps.length) md += "Exercises on this text, checked again against your change (if your change makes one wrong, send its replacement or a drop under this item, with its path):\n\n" + deps.map((d) => "- `" + d.path + "` (" + d.kind + ", shape `" + (SHAPES[d.kind] || "") + "`): `" + JSON.stringify(d.item) + "`").join("\n") + "\n\n";
@@ -1502,15 +1520,22 @@ function importStep(id) {
       if (g.refused || !g.path || !["replace", "drop", "join"].includes(g.action) || !["line", "text", "useful", "setting", "model"].includes(g.kind)) return;
       const was = factsOf(g.action === "join" ? JSON.stringify(g.old) : textOfPiece(g.kind, g.old)), now = g.action === "drop" ? [] : factsOf(g.action === "join" ? JSON.stringify(g.new) : textOfPiece(g.kind, g.new));
       const gone = was.filter((f) => !now.some((n) => sameFact(n, f))); if (!gone.length) return;
-      const left = dependentsOf(u0, g.path, gone).filter((d) => !changed.has(d.path) && !acks.some((a) => a.id === g.id && a.path === d.path));
+      const dep = dependentsOf(u0, g.path, gone), left = dep.filter((d) => !changed.has(d.path) && !acks.some((a) => a.id === g.id && a.path === d.path));
       if (left.length) g.refused = ["the change takes away " + uniq(left.flatMap((d) => d.facts)).join(", ") + ", which " + left.map((d) => d.path).join(", ") + " still state" + (left.length > 1 ? "" : "s") + ": send their replacement (or a drop) under this item, or keep each with its path and why"];
+      // the pieces brought into step in this round go in with it, or none does (one group)
+      else { const tie = dep.filter((d) => changed.has(d.path)).map((d) => d.path); if (tie.length) g.ties = uniq(tie); }
     }); }
+  // the groups (groupsOf): an item whose findings ask for one answer is one group; a task that quotes a text's lines (as it
+  // is, or as this answer changes it) goes with that text
+  { const after1 = applyAll(u0, gated.filter((g) => !g.refused && !["keep", "resolved"].includes(g.action)));
+    gated.forEach((g) => { if (wholeItem(itemOf.get(g.id))) g.whole = true; if (g.kind === "task") { const t = textsQuotedBy([u0, after1], g.new).concat(g.old ? textsQuotedBy([u0], g.old) : []); if (t.length) g.tiedTo = uniq(t); } }); }
   gated.filter((g) => g.refused).forEach((g) => refuse(g, g.refused));
   let ok = gated.filter((g) => !g.refused);
-  // all or nothing: a group (one item, or one text with its exercises) with a refused change is refused whole
-  { const bad = dropped.map((d) => { const c = d.change || {}, pp = c.path ? piecePath(c.path) : null; return { id: c.id, path: pp, to: c.to, action: c.action, kind: c.kind || (pp ? kindOf(pp) : null), bad: true }; });
-    const mixed = groupsOf(ok.filter((g) => g.action !== "keep").concat(bad));
-    const out = new Set(); mixed.filter((gr) => gr.some((g) => g.bad)).forEach((gr) => gr.filter((g) => !g.bad).forEach((g) => { out.add(g); refuse(g, "goes with a refused change of the same item or text (" + gr.filter((y) => y.bad).map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + "): an item goes in whole or not at all"); }));
+  // a group (one text with its exercises, a task's parts, one change alone; groupsOf) with a refused change is refused whole
+  { const bad = dropped.map((d) => { const c = d.change || {}, pp = c.path ? piecePath(c.path) : null, it = live(c.id), kind = c.kind || (pp ? kindOf(pp) : null);
+      return Object.assign({ id: it ? it.id : c.id, path: pp, to: c.to, action: c.action, kind, bad: true, ties: c.ties, tiedTo: c.tiedTo || (kind === "task" && c.new ? textsQuotedBy([u0], c.new) : undefined) }, wholeItem(it) ? { whole: true } : {}); });
+    const mixed = groupsOf(ok.filter((g) => g.action !== "keep").concat(bad.filter((b) => b.action !== "keep" && b.action !== "resolved")));
+    const out = new Set(); mixed.filter((gr) => gr.some((g) => g.bad)).forEach((gr) => gr.filter((g) => !g.bad).forEach((g) => { out.add(g); refuse(g, "goes with a refused change on the same text or piece (" + gr.filter((y) => y.bad).map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + "): a group goes in whole or not at all"); }));
     ok = ok.filter((g) => !out.has(g)); }
   // validate.js and the quotes of the exercises: no group may add a problem, checked with the whole group applied
   { const acc = [], keeps = ok.filter((g) => g.action === "keep"), base = S.staged;
@@ -1519,6 +1544,18 @@ function importStep(id) {
     if (probs(all).length) groupsOf(all).forEach((gr) => { const was = probs(acc), now = probs(acc.concat(gr)).filter((m) => was.indexOf(m) < 0); if (now.length) gr.forEach((g) => refuse(g, "validate.js --full or the quotes of the exercises, with the whole group applied: " + now.join("; "))); else acc.push(...gr); });
     else acc.push(...all);
     ok = acc.concat(keeps); }
+  // a `resolved` whose quoted texts are all gone once this round's other changes are applied (a2-01.w20 r2: the question it
+  // pointed at was replaced under a2-01.w22) is no claim for the readers: it waits for those changes, and the item is done
+  // when they are merged (merge, prepare); if they are refused, the item comes back as it is
+  { const afterAll = applyAll(u0, ok.filter((g) => !["keep", "resolved"].includes(g.action))), all = allStrings(afterAll);
+    ok = ok.filter((g) => {
+      if (g.action !== "resolved" || !g.resolve) return true;
+      const qs = g.resolve.quotes || []; if (!qs.length || qs.some((q) => whereQuoted(afterAll, q, all).length)) return true;
+      const ps = (g.resolve.pieces || []).map((x) => x.path), by = ok.filter((o) => o !== g && o.path && o.action !== "keep" && o.action !== "resolved" && ps.some((p) => p === o.path || holderPath(p) === o.path || p.startsWith(o.path + ".") || o.path.startsWith(p + ".") || (holderPath(o.path) && holderPath(o.path) === holderPath(p))));
+      const it = itemOf.get(g.id); if (it) { it.waitsFor = { round: r, changes: by.map((o) => ({ item: o.id, path: o.path })) }; it.history = (it.history || []).concat([{ round: r, result: "resolved set aside: its quoted text is gone once this round's change" + (by.length > 1 ? "s" : "") + " at " + (by.map((o) => o.path + " (" + o.id + ")").join(", ") || "other pieces") + " are applied; the item is done when they are merged" }]); }
+      NOTE("  set aside " + g.id + " resolved: its quoted text goes with this round's change" + (by.length ? " at " + by.map((o) => o.path + " (" + o.id + ")").join(", ") : "s"));
+      return false;
+    }); }
   // what each change hangs on: the exercises on a changed text, solved again against it
   const finalU = applyAll(u0, ok.filter((g) => g.action !== "keep"));
   ok.forEach((g) => {
@@ -1590,22 +1627,53 @@ function proofAsText(u, p, t) {
 }
 const caseOnly = (d) => Array.isArray(d.options) && d.options.some((o, i) => d.options.some((p, j) => j !== i && o !== p && o.toLowerCase() === p.toLowerCase()));
 function withUnit(mod, u) { const m = clone(mod); m.units = m.units.map((y) => (y.id === u.id ? u : y)); return m; }
-// Changes that go in together or not at all: every change of one item (but each addition of drills, phrases or grammar
-// examples stands alone), and every change on one text with the exercises on it (a line, the text, its true or false,
-// questions, order runs, a form's fields), whichever item they come from.
-const ALONE = new Set(["drill", "phrase", "useful", "gex"]);
+// Changes that go in together or not at all (a2-01 r2: one solver unsure of one entry of a sort on the transaction sank
+// sixteen changes of one item over four texts, the reading and the dialogue among them, which every reader and solver
+// accepted). A group is a TEXT, not an item: every change on one text with the exercises on it (a line, the text, its
+// true or false, questions, order runs, a form's fields, and a task tied to the text by `about` or by quoting its lines:
+// `tiedTo`), whichever item they come from, so an exercise never goes in without the text version it was solved against;
+// the parts of one task or of the role-play, and the body and table of one grammar section, are one group; two changes
+// one of which takes away a fact (a day, a time, a price, a place) the other's piece states are one group (`ties`); a
+// `resolved` goes with the texts of the pieces that hold its quote. Every other change (a drill, a phrase, a useful phrase,
+// a vocabulary or grammar example, a task tied to no text) is a group of its own. An item whose findings ask for its
+// pieces to change together (`whole`: "in one answer", "agree with", "everywhere in the unit") is one group, as before.
+// The groups of one item are independent: an item is done when all of them are in (merge, `inParts`).
+const ALONE = new Set(["drill", "phrase", "useful", "gex", "vocab"]);
+// a task's or the role-play's parts, a grammar section's body and table: the piece family a path belongs to
+const partOf = (p) => { const m = /^(roleplay|writing2?|speaking)\./.exec(p || "") || /^(grammar\[\d+\])\.(body|table|tcols|verb|pairs)$/.exec(p || ""); return m ? m[1] : null; };
+const WHOLE_ITEM = /\bin (this |the same )?one answer\b|\btogether\b|\bagrees?\b|\beverywhere in the unit\b|\bin step\b|\bthe same example\b|\bgoes with this item\b/i;
+const wholeItem = (it) => !!it && (it.finding || []).some((f) => WHOLE_ITEM.test(String(f.problem || "")));
+function groupKeys(g) {
+  const keys = [], at = g.path || g.to || "";
+  if (g.whole && !(g.action === "add" && ALONE.has(g.kind))) keys.push("item:" + g.id);
+  // a useful phrase of the transaction is no part of its text: no exercise hangs on it (a2-01 r1: a refused useful phrase
+  // took the whole transaction, and every item on it, with it)
+  const h = g.kind === "useful" ? null : holderPath(at); if (h) keys.push("text:" + h);
+  const pt = partOf(at); if (pt) keys.push("part:" + pt);
+  [].concat(g.tiedTo || []).forEach((x) => keys.push("text:" + x));
+  if (g.path) keys.push("path:" + g.path);
+  [].concat(g.ties || []).forEach((p) => keys.push("path:" + p));
+  if (g.action === "resolved") ((g.resolve || {}).pieces || []).forEach((x) => { const hh = holderPath(x.path); keys.push(hh ? "text:" + hh : "path:" + x.path); });
+  return keys;
+}
 function groupsOf(changes) {
   const par = changes.map((x, i) => i), f = (i) => (par[i] === i ? i : (par[i] = f(par[i]))), seen = new Map();
-  changes.forEach((g, i) => {
-    const keys = [];
-    if (!(g.action === "add" && ALONE.has(g.kind))) keys.push("item:" + g.id);
-    // a useful phrase of the transaction is no part of its text: no exercise hangs on it (a2-01 r1: a refused useful phrase
-    // took the whole transaction, and every item on it, with it)
-    const h = g.kind === "useful" ? null : (g.path && holderPath(g.path)) || (g.to && holderPath(g.to)); if (h) keys.push("text:" + h);
-    keys.forEach((k) => { if (seen.has(k)) par[f(i)] = f(seen.get(k)); else seen.set(k, i); });
-  });
+  changes.forEach((g, i) => groupKeys(g).forEach((k) => { if (seen.has(k)) par[f(i)] = f(seen.get(k)); else seen.set(k, i); }));
   const out = new Map(); changes.forEach((g, i) => { const r = f(i); out.set(r, (out.get(r) || []).concat([g])); });
   return [...out.values()];
+}
+// the texts a task quotes (a whole line, or a sentence of 12+ characters, of the text in any of `units`), or names by `about`
+function textsQuotedBy(units, v) {
+  if (!v || typeof v !== "object") return [];
+  const out = new Set(), mine = new Set(stringsOf(v).map(norm).filter((s) => s.length >= 12));
+  if (isS(v.about)) { const h = holderPath(pathOfKey(v.about.trim())); if (h) out.add(h); }
+  if (!mine.size) return [...out];
+  units.filter(Boolean).forEach((u) => ["dialogue", "pratica", "reading"].concat((u.realia || []).map((r, i) => "realia[" + i + "]"), (u.listen || []).map((r, i) => "listen[" + i + "]")).forEach((h) => {
+    if (out.has(h)) return; const v0 = pieceOf(u, h); if (!v0) return;
+    const said = (h === "dialogue" || h === "pratica" ? (v0.lines || []).map((l) => String(l[1] || "")) : stringsOf(v0));
+    if (said.some((s) => [s].concat(L.sentencesOf(s)).some((x) => mine.has(norm(x))))) out.add(h);
+  }));
+  return [...out];
 }
 // a line taken out of a dialogue or transaction: the numbers of later lines in its true or false proofs and order runs
 // move up one (`into`: the line it was joined to, for proofs that named it)
@@ -1799,9 +1867,13 @@ function readPieces(u, G) {
   const out = {};
   G.changes.forEach((g) => {
     if (g.action === "resolved") { const n = "c" + pad(g.seq, 3), R0 = Object.assign({}, g.resolve || {});
-      // shown as the unit stands with the round's other changes applied (the item may change other pieces in the same round)
-      if ((R0.quotes || []).length) { const all = allStrings(u), ps = uniq(R0.quotes.flatMap((q) => whereQuoted(u, q, all))); if (ps.length) R0.pieces = ps.map((pp) => ({ path: pp, value: pieceOf(u, pp), context: kindOf(pp) === "line" ? (getAt(u, holderPath(pp)).lines || []).map((l, j) => j + ". " + l[0] + ": " + l[1]).join("\n") : null })); }
-      out["fixresolved:" + n] = { context: "a finding about the course (a reader's), which the writer says is resolved: the text it quotes is still in the unit but, the writer says, is no longer the fault", shown: (R0.findings || []).map((f) => "Finding: " + f.problem + "\nQuoted: " + f.quote).join("\n\n") + "\n\nWhere the quoted text is now, as the unit stands:\n\n" + (R0.pieces || []).map((x) => "- `" + x.path + "`: " + JSON.stringify(x.value) + (x.context ? "\n\n  The whole text, line by line:\n\n" + x.context.split("\n").map((l) => "      " + l).join("\n") : "")).join("\n") + "\n\nThe writer's reason (check it; do not take it on trust): " + g.why };
+      // shown as the unit will be after this round's changes that passed the gate (`u`: the item, or another item, may change
+      // other pieces in the same round); never the pieces as they were at import (a2-01.w20 r2: the readers were shown a
+      // question another item replaced in the same round). A quote no longer anywhere is said so, with the pieces that held it.
+      const piece = (pp) => ({ path: pp, value: pieceOf(u, pp), context: kindOf(pp) === "line" && getAt(u, holderPath(pp)) ? (getAt(u, holderPath(pp)).lines || []).map((l, j) => j + ". " + l[0] + ": " + l[1]).join("\n") : null });
+      let gone = false;
+      if ((R0.quotes || []).length) { const all = allStrings(u), ps = uniq(R0.quotes.flatMap((q) => whereQuoted(u, q, all))); if (ps.length) R0.pieces = ps.map(piece); else { gone = true; R0.pieces = uniq((R0.pieces || []).map((x) => x.path)).filter((pp) => getAt(u, pp) !== undefined).map(piece); } }
+      out["fixresolved:" + n] = { context: "a finding about the course (a reader's), which the writer says is resolved: the text it quotes is still in the unit but, the writer says, is no longer the fault", shown: (R0.findings || []).map((f) => "Finding: " + f.problem + "\nQuoted: " + f.quote).join("\n\n") + "\n\n" + (gone ? "After this round's changes the quoted text is no longer in the unit. The pieces that held it now read:" : "Where the quoted text is now, as the unit will stand after this round's changes:") + "\n\n" + (R0.pieces || []).map((x) => "- `" + x.path + "`: " + JSON.stringify(x.value) + (x.context ? "\n\n  The whole text, line by line:\n\n" + x.context.split("\n").map((l) => "      " + l).join("\n") : "")).join("\n") + "\n\nThe writer's reason (check it; do not take it on trust): " + g.why };
       return; }
     if (g.action === "drop" || g.action === "keep" || g.action === "sync" || g.action === "restore" || g.kept) return;
     const k = g.kind, n = "c" + pad(g.seq, 3);
@@ -1874,28 +1946,61 @@ function readImportStep(id) {
     }
     if (why.length) result.refused.push({ change: g, why }); else result.accepted.push(y);
   });
-  // all or nothing: a change accepted in a group (an item, or a text with its exercises) where another was refused is not
-  { const bad = new Set(result.refused.map((x) => x.change)), gs = groupsOf(G.changes.filter((g) => g.action !== "keep"));
-    gs.filter((gr) => gr.some((g) => bad.has(g))).forEach((gr) => gr.filter((g) => !bad.has(g)).forEach((g) => { const at = result.accepted.findIndex((y) => y.seq === g.seq); if (at >= 0) { result.accepted.splice(at, 1); result.refused.push({ change: g, why: ["goes with a refused change of the same item or text (" + gr.filter((y) => bad.has(y)).map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + ")"] }); } })); }
-  // an item is accepted when every change of it this round is; its refused ones go back to the list with the reasons
-  const byItem = new Map(); result.accepted.concat(result.refused.map((x) => Object.assign({}, x.change, { refusedWhy: x.why }))).forEach((g) => byItem.set(g.id, (byItem.get(g.id) || []).concat([g])));
-  for (const [iid, list] of byItem) {
-    const it = itemOf.get(iid); if (!it) continue;
-    const bad = list.filter((g) => g.refusedWhy);
-    if (bad.length && it.kind === "add" && bad.length < list.length) { it.status = "accepted"; it.accepted = { round: r }; it.history = (it.history || []).concat([{ round: r, result: "accepted in part (" + (list.length - bad.length) + " of " + list.length + "); what is still missing is asked again after the merge", why: bad.flatMap((g) => [(g.path || g.to || "") + ": " + g.refusedWhy.join("; ")]) }]); continue; }
-    if (bad.length) it.history = (it.history || []).concat([{ round: r, result: "refused by the readers or solvers", why: bad.flatMap((g) => [(g.path || g.to || "") + ": " + g.refusedWhy.join("; ")]) }]);
-    else if (list.every((g) => g.ack)) it.history = (it.history || []).concat([{ round: r, result: "only pieces that quote a fact were kept; the item's own change is still to come" }]);
-    else if (list.every((g) => g.action === "resolved")) { it.resolved = Object.assign(resolvedRecord(u, uniq(list.flatMap((g) => (g.resolve || {}).quotes || [])), it.resolved), { round: r, why: list[0].why }); it.history = (it.history || []).concat([{ round: r, result: "resolved: both readers say the quoted text, given the unit as it stands, is no longer the fault (" + list[0].why + ")" }]);
-      // done when nothing else of its findings is left
-      const rem = remainsOf(u, Object.assign({}, it, { status: "done" }), mergedCtx(id)); if (rem.length) it.history.push({ round: r, result: "resolved in part: what remains goes to the next round", why: rem }); else it.status = "done"; }
-    else {
-      // quotes resolved beside the item's other changes (per quote): recorded now, on the unit as the round leaves it
-      const rv = list.filter((g) => g.action === "resolved"); if (rv.length) it.resolved = Object.assign(resolvedRecord(u, uniq(rv.flatMap((g) => (g.resolve || {}).quotes || [])), it.resolved), { round: r, why: rv[0].why }); it.status = "accepted"; it.accepted = { round: r }; it.history = (it.history || []).concat([{ round: r, result: list.every((g) => g.action === "keep" && !g.ack) ? "kept by the writer: " + (list[0].why || "") : "accepted" }]); if (list.every((g) => g.action === "keep" && !g.ack)) it.status = "done"; }
-  }
+  // a group (a text with its exercises, a task's parts, a change alone: groupsOf) goes in whole: a change accepted in a group
+  // where another was refused is not
+  regroup(G.changes, result);
+  { const lf = S.P("log", "fix-" + id + ".r" + r + ".json"); settleItems(W, result, u, r, id, itemOf, { gate: exists(lf) ? readJ(lf) : [] }); }
   E.write(S.P("fix", id + ".r" + r + ".result.json"), result); saveWork(W);
   NOTE(id + " fix round " + r + ": " + result.accepted.length + " changes accepted, " + result.refused.length + " refused; items accepted " + W.items.filter((y) => y.status === "accepted").length + ", still open " + W.items.filter((y) => y.status === "open").length + " (" + E.rel(S.P("fix", id + ".r" + r + ".result.json")) + "); next: fix merge " + id);
 }
 
+const GOES_WITH = /goes with a refused change/;
+// the changes of a round's result that are accepted in a group where another is refused move to `refused` (groupsOf)
+function regroup(changes, result) {
+  const bad = new Set(result.refused.map((x) => x.change.seq)), gs = groupsOf(changes.filter((g) => g.action !== "keep"));
+  gs.filter((gr) => gr.some((g) => bad.has(g.seq))).forEach((gr) => gr.filter((g) => !bad.has(g.seq)).forEach((g) => { const at = result.accepted.findIndex((y) => y.seq === g.seq); if (at >= 0) { result.accepted.splice(at, 1); result.refused.push({ change: g, why: ["goes with a refused change on the same text or piece (" + gr.filter((y) => bad.has(y.seq)).map((y) => y.id + " " + (y.path || y.to || "")).join(", ") + ")"] }); } }));
+}
+// a sort's "unsure of 4" (recorded before the solvers' reason named the entry: a2-01 r2) said with the entry's text, from the
+// task as the writer sent it (`g`: the refused change)
+function unsureNamed(g, w) {
+  if (!g || g.kind !== "task" || !g.new || !Array.isArray(g.new.items)) return w;
+  return String(w).replace(/\b(s\d): unsure of ((?:\d+)(?:, \d+)*)(?=;|$)/g, (m, sv, ns) => ns.split(", ").map((n) => { const y = g.new.items[Number(n) - 1]; return sv + ": unsure of entry " + n + (y ? " \"" + y[0] + "\" (the key puts it in \"" + ((g.new.bins || [])[y[1]] || "bin " + (y[1] + 1)) + "\"): it could go in another bin; replace that entry with one that belongs to one bin only" : ""); }).join("; "));
+}
+// The items of a round, from its result: an item all of whose changes are accepted is accepted; one with some groups accepted
+// and others refused is accepted IN PART (`accepted.part`): what was accepted is merged, and the item stays open with what is
+// still to do and why (merge records what went in as `inParts`, which the next packet shows); a refused item goes back to
+// the list with the reasons. Only items still open are settled (a rejudge leaves accepted and done ones alone).
+function settleItems(W, result, u, r, id, itemOf, opts) {
+  const only = opts && opts.only, note = (opts && opts.note) || "";
+  // the changes the gate refused in this round count as refused too (`opts.gate`: the import's log): an item is accepted
+  // whole only when nothing of its answer was refused anywhere
+  const prim = (iid) => { let y = itemOf.get(iid); for (let n = 0; y && y.status === "grouped" && y.groupedInto && n < 5; n++) y = itemOf.get(y.groupedInto); return y ? y.id : iid; };
+  const gate = ((opts && opts.gate) || []).filter((d) => d && d.change && d.change.id).map((d) => Object.assign({}, d.change, { id: prim(d.change.id), path: d.change.path ? piecePath(d.change.path) || d.change.path : d.change.path, refusedWhy: ["at the gate: " + [].concat(d.why).join("; ")], atGate: true }));
+  const byItem = new Map(); result.accepted.concat(result.refused.map((x) => Object.assign({}, x.change, { refusedWhy: x.why })), gate).forEach((g) => byItem.set(g.id, (byItem.get(g.id) || []).concat([g])));
+  for (const l of byItem.values()) l.forEach((g) => { if (g.refusedWhy) g.refusedWhy = g.refusedWhy.map((w) => unsureNamed(g, w)); });
+  const line = (g) => (g.path || g.to || "") + ": " + g.refusedWhy.join("; ");
+  for (const [iid, list] of byItem) {
+    const it = itemOf.get(iid); if (!it || (only && !only.has(iid)) || ["done", "closed", "decide"].includes(it.status) || (it.status === "accepted" && (it.accepted || {}).round !== r)) continue;
+    if (list.every((g) => g.atGate)) continue; // refused at the gate only: the import said so
+    const bad = list.filter((g) => g.refusedWhy), good = list.filter((g) => !g.refusedWhy);
+    const content = good.filter((g) => g.action !== "keep" && g.action !== "resolved" && !g.ack), rv = good.filter((g) => g.action === "resolved");
+    // quotes resolved beside the item's other changes (per quote): recorded now, on the unit as the round leaves it
+    if (rv.length) it.resolved = Object.assign(resolvedRecord(u, uniq(rv.flatMap((g) => (g.resolve || {}).quotes || [])), it.resolved), { round: r, why: rv[0].why });
+    if (bad.length && content.length) {
+      it.status = "accepted"; it.accepted = { round: r, part: true }; it.partial = { round: r, todo: bad.map((g) => ({ path: g.path || g.to || null, action: g.action, why: g.refusedWhy })) };
+      it.history = (it.history || []).concat([{ round: r, result: "accepted in part" + note + " (" + content.length + " of " + list.length + " changes, by text): " + uniq(content.map((g) => g.path || g.to)).join(", ") + " go in at the merge; still to do", why: bad.map(line) }]);
+      continue;
+    }
+    if (bad.length) { it.history = (it.history || []).concat([{ round: r, result: "refused by the readers or solvers", why: bad.map(line) }]); continue; }
+    if (list.every((g) => g.ack)) { it.history = (it.history || []).concat([{ round: r, result: "only pieces that quote a fact were kept; the item's own change is still to come" }]); continue; }
+    if (list.every((g) => g.action === "resolved")) { it.history = (it.history || []).concat([{ round: r, result: "resolved: both readers say the quoted text, given the unit as it stands, is no longer the fault (" + list[0].why + ")" }]);
+      // done when nothing else of its findings is left
+      const rem = remainsOf(u, Object.assign({}, it, { status: "done" }), mergedCtx(id)); if (rem.length) it.history.push({ round: r, result: "resolved in part: what remains goes to the next round", why: rem }); else it.status = "done"; continue; }
+    const keptOnly = list.every((g) => g.action === "keep" && !g.ack);
+    it.status = keptOnly ? "done" : "accepted"; it.accepted = { round: r }; delete it.partial;
+    it.history = (it.history || []).concat([{ round: r, result: keptOnly ? "kept by the writer: " + (list[0].why || "") : "accepted" + note }]);
+  }
+}
 const anchorOf = (it, p) => { const t = it.targets.find((y) => y.path === p); return t && isS(t.anchor) ? { anchor: t.anchor } : {}; };
 /* ------------------------------------------------------------ merge */
 // a piece must still be what the change was made against: by its path, or found once elsewhere in its list
@@ -1962,7 +2067,24 @@ function mergeStep(id) {
     // done only when nothing of the finding remains: its quoted faulty texts gone, its pieces changed, its accepted changes
     // in the file; else it stays open and says what remains
     const ctx = mergedCtx(id); took.forEach((g) => { const x = ctx.list.find((y) => y.uid === g.uid); if (x) x.merged = true; });
-    W.items.forEach((it) => { if (done.has(it.id) && !failed.has(it.id) && it.status === "accepted") { it.merged = new Date().toISOString().slice(0, 10); const rem = remainsOf(u, Object.assign({}, it, { status: "done" }), ctx); if (rem.length) { it.status = "open"; it.history = (it.history || []).concat([{ round: "merge", result: "merged, but not done: what the finding names is still there", why: rem }]); } else it.status = "done"; } });
+    // groups are by text, so one item may have groups merged and others not merged: what went in is recorded (`inParts`)
+    // and leaves its targets; the item is reopened below with what was not merged
+    W.items.forEach((it) => { if (!done.has(it.id) || !failed.has(it.id) || it.status !== "accepted") return; const mine = took.filter((g) => g.id === it.id && g.action !== "keep" && g.action !== "resolved"), paths = new Set(mine.map((g) => g.path).filter(Boolean));
+      it.inParts = (it.inParts || []).concat(mine.map((g) => ({ round: g.round, action: g.action, path: g.path || null, to: g.to || null, kind: g.kind, new: g.new }))); it.targets = (it.targets || []).filter((t) => !paths.has(t.path)); });
+    W.items.forEach((it) => { if (done.has(it.id) && !failed.has(it.id) && it.status === "accepted") { it.merged = new Date().toISOString().slice(0, 10);
+      // an item accepted in part: what went in is recorded (`inParts`, shown in the next packet as merged, not to be redone)
+      // and its pieces leave the item's targets; the item stays open with what is still to do
+      if (it.accepted && it.accepted.part && it.kind !== "add") {
+        const mine = took.filter((g) => g.id === it.id && g.action !== "keep" && g.action !== "resolved"), paths = new Set(mine.map((g) => g.path).filter(Boolean));
+        it.inParts = (it.inParts || []).concat(mine.map((g) => ({ round: g.round, action: g.action, path: g.path || null, to: g.to || null, kind: g.kind, new: g.new })));
+        it.targets = (it.targets || []).filter((t) => !paths.has(t.path));
+        it.status = "open"; it.history = (it.history || []).concat([{ round: "merge", result: "merged in part (round " + it.accepted.round + "): " + uniq(mine.map((g) => g.path || g.to)).join(", ") + "; still to do", why: ((it.partial || {}).todo || []).map((x) => (x.path || x.action) + ": " + [].concat(x.why).join("; ")).concat(remainsOf(u, Object.assign({}, it, { status: "done" }), ctx)) }]);
+        return; }
+      const rem = remainsOf(u, Object.assign({}, it, { status: "done" }), ctx); if (rem.length) { it.status = "open"; it.history = (it.history || []).concat([{ round: "merge", result: "merged, but not done: what the finding names is still there", why: rem }]); } else it.status = "done"; } });
+    // an item whose `resolved` waited for another change of its round (import: its quoted text went with it) is done once
+    // that change is in and nothing of its finding remains
+    W.items.forEach((it) => { if (it.status !== "open" || !it.waitsFor || !it.waitsFor.changes.some((c) => done.has(c.item))) return; if (remainsOf(u, Object.assign({}, it, { status: "done" }), ctx).length) return;
+      it.status = "done"; it.history = (it.history || []).concat([{ round: "merge", result: "done: its quoted text went with the merged change" + (it.waitsFor.changes.length > 1 ? "s" : "") + " of round " + it.waitsFor.round + " (" + it.waitsFor.changes.map((c) => c.path + ", " + c.item).join("; ") + ")" }]); });
     reopen(W, log);
     // the worklist follows coverage: a gap still listed is open (with what it still lacks), a gap gone is done
     syncCoverage(W, u);
@@ -2010,7 +2132,23 @@ function rejudgeStep(id) {
   const proofOnly = (w) => /^(?:[^:]+: )?solvers: /.test(w) && w.replace(/^(?:[^:]+: )?solvers: /, "").split("; ").every((y) => /^s\d (cited line \S+, the key line is \S+|cited other words than the key's line)$/.test(y));
   res.refused = res.refused.filter((x) => { const g = x.change; if (x.why.length && x.why.every(proofOnly)) { res.accepted.push(Object.assign({}, g, { rejudged: "the solvers answered right and quoted another line; the key's proof kept" })); moved.push(g); return false; }
     if (g.action === "restore" && x.why.every((w) => /^readers: /.test(w))) { res.accepted.push(Object.assign({}, g, { rejudged: "a restored kept text is not read for style (its words and cast facts were checked at the gate)" })); moved.push(g); return false; } return true; });
-  moved.forEach((g) => { const it = itemOf.get(g.id); if (it && it.status === "open") { const others = res.refused.some((x) => x.change.id === g.id); if (!others) { it.status = "accepted"; it.accepted = { round: r }; it.history = (it.history || []).concat([{ round: r, result: "accepted on rejudge: " + res.accepted.find((y) => y.id === g.id && y.rejudged).rejudged }]); } } });
+  // today's groups (groupsOf: by text, not by item; a2-01 r2): a change refused only because it went with a refused change,
+  // whose group under today's rule holds no change refused for a reason of its own, is accepted. Accepted changes stay as
+  // they are (some may be merged). The ties are found on the unit as it stands now and on the round's own new texts.
+  { const u = stagedU(id), all = res.accepted.concat(res.refused.map((x) => x.change)), paths = new Set(all.map((g) => g.path).filter(Boolean)), fake = { realia: [], listen: [] };
+    all.forEach((g) => { if (!g.path || !g.new) return; const h = holderPath(g.path); if (!h) return; if (g.kind === "line") { const k = h.replace(/\[\d+\]$/, ""); fake[k] = fake[k] || { lines: [] }; fake[k].lines.push(g.new); } else if (g.kind === "text") setAt(fake, h, clone(g.new)); });
+    all.forEach((g) => {
+      if (g.whole === undefined && wholeItem(itemOf.get(g.id))) g.whole = true;
+      if (g.kind === "task" && !g.tiedTo) { const t = textsQuotedBy([u, fake], g.new).concat(g.old ? textsQuotedBy([u], g.old) : []); if (t.length) g.tiedTo = uniq(t); }
+      if (!g.ties && g.path && g.old !== undefined && ["replace", "drop", "join"].includes(g.action) && ["line", "text", "useful", "setting", "model"].includes(g.kind)) {
+        const was = factsOf(g.action === "join" ? JSON.stringify(g.old) : textOfPiece(g.kind, g.old)), now = g.action === "drop" ? [] : factsOf(g.action === "join" ? JSON.stringify(g.new) : textOfPiece(g.kind, g.new));
+        const gone = was.filter((f) => !now.some((n) => sameFact(n, f))), tie = gone.length ? dependentsOf(u, g.path, gone).map((d) => d.path).filter((p) => paths.has(p) && p !== g.path) : [];
+        if (tie.length) g.ties = uniq(tie); } });
+    const own = new Set(res.refused.filter((x) => x.why.some((w) => !GOES_WITH.test(w))).map((x) => x.change.seq));
+    groupsOf(all.filter((g) => g.action !== "keep")).forEach((gr) => { if (gr.some((g) => own.has(g.seq))) return;
+      gr.forEach((g) => { const i = res.refused.findIndex((x) => x.change.seq === g.seq); if (i < 0) return; res.refused.splice(i, 1); res.accepted.push(Object.assign({}, g, { rejudged: "today's groups (by text): it went with a refused change of its item, on another text" })); moved.push(g); }); }); }
+  const lf = S.P("log", "fix-" + id + ".r" + r + ".json");
+  settleItems(W, res, stagedU(id), r, id, itemOf, { gate: exists(lf) ? readJ(lf) : [], only: new Set(moved.map((g) => g.id)), note: " on rejudge (today's groups, by text)" });
   E.write(rf, res); saveWork(W);
   NOTE(id + " round " + r + ": " + moved.length + " change(s) accepted on rejudge" + (moved.length ? " (" + moved.map((g) => g.id).join(", ") + "); next: fix merge " + id : ""));
 }
@@ -2143,4 +2281,4 @@ module.exports = function fixStep(S0, step, sub, unit, I0, E0) {
 };
 module.exports.sweepOf = sweepOf;
 module.exports.unanswered = unanswered;
-module.exports._internals = { origEntries, GRAMMAR_TALK, textBounds, addsOf, addRoom, gateExtra, WHOLE_KINDS, stringsOf, altLost, DECISIONS, origTerms, origHit, holdOrig, flat, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };
+module.exports._internals = { unsureNamed, textsQuotedBy, partOf, wholeItem, settleItems, regroup, readPieces, groupKeys, origEntries, GRAMMAR_TALK, textBounds, addsOf, addRoom, gateExtra, WHOLE_KINDS, stringsOf, altLost, DECISIONS, origTerms, origHit, holdOrig, flat, EXAM_OWNER_ITEMS, examHolding, keptAfterMerge, capItem, safeDrills, wc, undeferred, ledgerAdditions, OWN_ITEM_CHECKS, EXAM_RULINGS, spareItem, missingChanges, quotePieces, phoneClashes, resolvedHolds, resolvedRecord, hereSentences, blankOf, OWNER_ITEMS, sameFact, timesOf, pricesOf, presentIn, foldTableParts, groupItems, untyped, ownerRule, OWNER, quoteFrags, whereQuoted, allStrings, remainsOf, nearCopyOf, factsOf, dependentsOf, decisionFor, relocate, wdist, sigOf, parseWhere, piecePath, kindOf, depsOf, applyAll, getAt, findQuote, groupsOf, removeLine, placed, coverageItems, solveItems };

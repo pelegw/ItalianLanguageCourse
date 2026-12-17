@@ -457,11 +457,39 @@ transformation may have, and (practice) the items of earlier rounds dropped at t
 - **read-prepare / read-import**: changed texts to two blind readers (with plants), changed or added exercises to two
   blind solvers (with plants); every exercise on a changed line or text is solved again against the new text, and if
   one no longer holds the text change is refused (send the exercise's replacement or drop with the same item). An item
-  is accepted when all its changes of the round are.
-- **All or nothing.** The changes of one item, and every change on one text with the exercises on it (whichever items
-  they come from), form a group: import, read-import and merge take a group whole or refuse it whole, and check it with
-  all of it applied (validate.js --full and the quotes of the exercises: every question's evidence and every proof must
-  be words of its text). Each addition of drills, phrases or grammar examples stands alone. A dialogue or transaction
+  is accepted when all its changes of the round are (none refused by the gate, the readers or the solvers); an item
+  some of whose groups are accepted and others refused is accepted in part (below).
+- **All or nothing, by text** (2026-12-17; before, by item: on a2-01 one solver unsure of one entry of a sort on the
+  transaction sank sixteen changes of one item over four texts). A group is every change on one text with the exercises
+  on it (a line, the text, its true or false, questions, order runs, a form's fields, and a task tied to the text by
+  `about` or by quoting its lines, `tiedTo`), whichever items they come from, so an exercise never goes in without the
+  text version it was solved against; the parts of one task or of the role-play, and the body and table of one grammar
+  section, are one group; a change that takes away a fact (a day, a time, a price, a place) and the change that brings a
+  piece stating it into step are one group (`ties`); a `resolved` goes with the texts of the pieces holding its quote.
+  Every other change (a drill, a phrase, a useful phrase, a vocabulary or grammar example, a task tied to no text) is a
+  group of its own. An item whose findings ask for one answer (`WHOLE_ITEM`: "in one answer", "together", "agree(s)",
+  "everywhere in the unit", "in step", "the same example", "goes with this item": the owner's rulings of A1 that tie
+  pieces) is one group, as
+  before. Import, read-import and merge take a group whole or refuse it whole, and check it with all of it applied
+  (validate.js --full and the quotes of the exercises: every question's evidence and every proof must be words of its
+  text). The groups of one item are independent: an item with some groups accepted and others refused (at the gate, by
+  the readers or by the solvers) is accepted in part (`accepted.part`, `partial.todo`); merge puts in what was accepted,
+  records it (`inParts`), takes those pieces off the item's targets and leaves the item open with what is still to do
+  and why; the next packet shows both ("Already merged ... do NOT send them again", "Still to do") and every reason of
+  the last round. The item is done when every group is in and its finding is answered. `fix rejudge` applies the same
+  groups to a round already read (a change refused only for going with a change of its item on another text is
+  accepted; nothing accepted is taken back).
+- **Two items on one piece** (2026-12-17; a2-01.w20 answered `resolved` because a2-01.w22 replaced the same question with
+  its text, and the readers were shown the unit without that change): build and prepare make one item of open items that
+  may change one piece, including an item on an exercise of a text and an item on that text (`namedKeys`: the text of a
+  question, statement, order run or form is a key); the lower id carries both. Readers of a `resolved` are shown the
+  pieces as this round's changes that passed the gate leave them, and told when the quote is gone; a `resolved` whose
+  quoted texts are all gone once the round's other changes are applied is not sent to the readers: the item waits for
+  those changes (`waitsFor`) and is done when they are merged (merge; prepare finds its pieces gone).
+- A sort entry one solver is unsure of drops the task, and the reason names the entry and its bin, so that the writer
+  replaces that entry. The `past` transformation: a sentence with a time expression that fixes one finished event
+  (ieri, stamattina, sabato scorso); no modal + infinitive unless every valid variant (the imperfetto, the other
+  auxiliary) is in `also` (wording in the practice and fix packets; no gate). A dialogue or transaction
   line may be dropped or joined with the next line of its speaker (`join`); the proofs and order runs after it are
   renumbered and the exercises on the text solved again. An exercise the solvers cannot settle against a changed text in
   two rounds becomes an item of its own. Drills and questions added or replaced get their options shuffled, the right
