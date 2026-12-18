@@ -11879,6 +11879,962 @@ ITALIANO.register({
           en: "Please don't move! (informal)"
         }
       ]
+    },
+    {
+      id: "a2-13",
+      title: "Cercasi personale",
+      subtitle: "A summer job: the advert, the interview, what to wear",
+      goals: [
+        "Read a job advert and apply for a job by e-mail",
+        "Say what is necessary or advisable with bisogna, è meglio and ci vuole",
+        "Talk about clothes: how they fit, what they are made of and their pattern",
+        "Explain a delay or a choice with siccome and perché, and say it another way with cioè and insomma",
+        "Answer questions about studies, languages and experience in an interview"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "work and contracts", from: 0, to: 13 },
+        { en: "studies and languages", from: 14, to: 20 },
+        { en: "jobs and titles", from: 21, to: 30 },
+        { en: "clothes, fabrics, patterns, sizes", from: 31, to: 46 }
+      ],
+      vocab: [
+        ["la sveglia", "alarm clock", "La sveglia suona alle sei e mezza.", "The alarm clock goes off at half past six."],
+        ["sbrigarsi", "to hurry up", "Dobbiamo sbrigarci, è tardi!", "We have to hurry up, it's late!"],
+        ["il datore di lavoro", "employer", "Il mio datore di lavoro mi paga il ventisette del mese.", "My employer pays me on the twenty-seventh of the month."],
+        ["il dipendente", "employee", "D'estate il chiosco ha tre dipendenti.", "In summer the kiosk has three employees."],
+        ["lo stipendio", "salary", "Lo stipendio arriva alla fine del mese.", "The salary arrives at the end of the month."],
+        ["il colloquio", "interview", "Il colloquio dura venti minuti.", "The interview lasts twenty minutes."],
+        ["il curriculum", "CV", "Ho scritto il curriculum in italiano e in inglese.", "I wrote my CV in Italian and in English."],
+        ["la candidatura", "application", "Ignazio ha ricevuto dodici candidature per il bar.", "Ignazio received twelve applications for the café."],
+        ["candidarsi", "to apply", "Mi candido per un lavoro in un albergo.", "I'm applying for a job in a hotel."],
+        ["assumere", "to hire", "Un ristorante del porto assume due cuochi per l'estate.", "A restaurant at the port is hiring two cooks for the summer."],
+        ["licenziarsi", "to resign", "Una barista del chiosco si è licenziata a luglio per tornare all'università.", "A barista at the kiosk resigned in July to go back to university."],
+        ["stagionale", "seasonal", "In Sardegna molti lavori sono stagionali.", "In Sardinia many jobs are seasonal."],
+        ["a tempo pieno", "full-time", "Lavoro a tempo pieno dal lunedì al venerdì.", "I work full-time from Monday to Friday."],
+        ["il tirocinio", "placement, traineeship", "Dopo la laurea ho fatto un tirocinio in un'azienda.", "After my degree I did a placement in a company."],
+        ["laurearsi", "to graduate", "Mia sorella si è laureata in lingue a Bologna.", "My sister graduated in languages in Bologna."],
+        ["la laurea", "degree", "Per questo lavoro non ci vuole la laurea.", "You don't need a degree for this job."],
+        ["il titolo di studio", "qualification", "Nel curriculum scrivi il tuo titolo di studio.", "In your CV, write your qualification."],
+        ["la lingua madre", "mother tongue", "La lingua madre di Kenji è il giapponese.", "Kenji's mother tongue is Japanese."],
+        ["la motivazione", "motivation", "Scrivo due righe di motivazione per il chiosco.", "I'm writing a few lines of motivation for the kiosk."],
+        ["frequentare", "to attend", "Il sabato Rosalba frequenta il corso di nuoto di Ingrid.", "On Saturdays Rosalba attends Ingrid's swimming course."],
+        ["il livello", "level", "Qual è il tuo livello di italiano?", "What is your level of Italian?"],
+        ["l'avvocato", "lawyer (f. l'avvocata)", "Per capire un contratto difficile è meglio chiedere a un avvocato.", "To understand a difficult contract it's better to ask a lawyer."],
+        ["la dottoressa", "doctor (woman), graduate", "Venerdì all'istituto parla la dottoressa Solberg.", "On Friday Dr Solberg is speaking at the institute."],
+        ["la professoressa", "teacher, professor (woman)", "La professoressa di italiano dà i compiti per lunedì.", "The Italian teacher gives homework for Monday."],
+        ["il titolare", "owner (of a business)", "Ignazio è il titolare del Chiosco Onda Lunga e del noleggio di bici.", "Ignazio is the owner of the Chiosco Onda Lunga and of the bike hire."],
+        ["il bagnino", "lifeguard (f. la bagnina)", "D'estate sulla spiaggia del chiosco c'è un bagnino.", "In summer there's a lifeguard on the kiosk's beach."],
+        ["l'idraulico", "plumber", "Il lavandino è rotto: ci vuole un idraulico.", "The sink is broken: we need a plumber."],
+        ["il muratore", "builder", "Dal palazzo di fronte arriva il rumore dei muratori.", "The noise of the builders comes from the building opposite."],
+        ["il parrucchiere", "hairdresser (f. la parrucchiera)", "Prima del colloquio vado dal parrucchiere.", "Before the interview I'm going to the hairdresser's."],
+        ["il commercialista", "accountant", "Ogni anno vado dal commercialista con le mie fatture.", "Every year I go to the accountant with my invoices."],
+        ["il tabaccaio", "tobacconist (f. la tabaccaia)", "Compro i biglietti dell'autobus dal tabaccaio.", "I buy bus tickets at the tobacconist's."],
+        ["la vetrina", "shop window", "Mi piace il cappotto in vetrina.", "I like the coat in the window."],
+        ["mettersi", "to put on (clothes)", "Oggi mi metto la giacca blu.", "Today I'm putting on my blue jacket."],
+        ["truccarsi", "to put on make-up", "Mia sorella si trucca in cinque minuti.", "My sister puts on her make-up in five minutes."],
+        ["farsi la barba", "to shave", "Il giorno dei colloqui Ignazio si fa la barba presto.", "On the day of the interviews Ignazio shaves early."],
+        ["il tessuto", "fabric", "Di che tessuto è questa sciarpa? È di lana.", "What fabric is this scarf? It's wool."],
+        ["il cotone", "cotton", "D'estate porto magliette di cotone.", "In summer I wear cotton T-shirts."],
+        ["la lana", "wool", "D'inverno Efisio porta un cappello di lana.", "In winter Efisio wears a wool hat."],
+        ["la seta", "silk", "Questa cravatta di seta è un regalo di mio padre.", "This silk tie is a present from my father."],
+        ["a righe", "striped", "Kenji ha una camicia a righe verdi.", "Kenji has a green striped shirt."],
+        ["a quadri", "checked", "Nour ha comprato una sciarpa a quadri.", "Nour bought a checked scarf."],
+        ["a fiori", "flowered", "Il vestito a fiori è perfetto per una festa d'estate.", "The flowered dress is perfect for a summer party."],
+        ["a tinta unita", "plain (one colour)", "Per il lavoro preferisco le camicie a tinta unita.", "For work I prefer plain shirts."],
+        ["la cravatta", "tie", "Al chiosco nessuno porta la cravatta.", "At the kiosk nobody wears a tie."],
+        ["il completo", "suit", "Per il colloquio in banca mi metto il completo grigio.", "For the interview at the bank I'm putting on my grey suit."],
+        ["elegante", "elegant, smart", "Stasera Ingrid è molto elegante con quel vestito.", "Tonight Ingrid is very elegant in that dress."],
+        ["la divisa", "uniform", "Il chiosco dà la divisa a tutti i dipendenti.", "The kiosk gives the uniform to all its employees."]
+      ],
+      grammar: [
+        {
+          h: "È meglio, bisogna + infinitive; ci vuole",
+          table: [
+            ["è meglio + infinitive", "È meglio arrivare dieci minuti prima.", "It's better to arrive ten minutes early."],
+            ["è meglio non + infinitive", "È meglio non arrivare in ritardo.", "It's better not to arrive late."],
+            ["bisogna + infinitive", "Bisogna portare un documento.", "You need to bring an identity document."],
+            ["bisogna + infinitive", "Per questo lavoro bisogna parlare inglese.", "For this job you have to speak English."],
+            ["non bisogna + infinitive", "Non bisogna arrivare tardi.", "You mustn't arrive late."],
+            ["non c'è bisogno di + infinitive", "Non c'è bisogno di venire elegante.", "There's no need to come dressed up."],
+            ["ci vuole + singular", "Per il colloquio ci vuole il curriculum.", "For the interview you need your CV."],
+            ["ci vogliono + plural", "Per il contratto ci vogliono due documenti.", "For the contract you need two documents."],
+            ["ci vogliono (time, A1)", "Ci vogliono venticinque minuti in autobus.", "It takes twenty-five minutes by bus."]
+          ],
+          tcols: "eie",
+          body: "**Bisogna** + infinitive says what is necessary in general, for anyone: **Bisogna portare un documento**. In the present it has this one form only and no subject, so it does not change for the person (never *io bisogna*). For one person, use **dovere**: **Devo portare il curriculum**, **Agnieszka deve portare un documento**.\n\n**È meglio** + infinitive gives advice: **È meglio arrivare dieci minuti prima**. In speech people often say just **Meglio** + infinitive: **Meglio non arrivare tardi**. No **di** comes before the infinitive after **bisogna** or **è meglio**. The negatives say different things: **è meglio non** + infinitive means 'better not'; **non bisogna** + infinitive means 'you must not, you should not' (**Non bisogna arrivare in ritardo**); for 'there is no need to', Italian says **non c'è bisogno di** + infinitive (**Non c'è bisogno di venire elegante**).\n\n**Ci vuole** + a singular noun and **ci vogliono** + a plural noun say what is needed for something, as well as how long it takes (A1: **Ci vuole un'ora**): **Per il colloquio ci vuole il curriculum**, **Per il contratto ci vogliono due documenti**. The noun decides the verb. When a person is the subject, the time it takes is **metterci**: **Ci vogliono venticinque minuti in autobus**, but **Agnieszka ci mette venticinque minuti**. A new participle: **assumere** (to hire) has **assunto**: **L'estate scorsa Ignazio ha assunto tre ragazzi.**\n\n**Titles and job names for women.** Many job names change **-o** to **-a** (**il cuoco / la cuoca**, **il tabaccaio / la tabaccaia**, **il bagnino / la bagnina**); those in **-iere** change to **-iera** (**il parrucchiere / la parrucchiera**, **il cameriere / la cameriera**). Those in **-ista**, and most other nouns in **-e** (**-ente**, **-ante**, **-are**), keep one form with two articles: **il commercialista / la commercialista**, **il barista / la barista**, **il dipendente / la dipendente**, **il titolare / la titolare**. Most in **-tore** become **-trice** (**il direttore / la direttrice**, **l'istruttore / l'istruttrice**, **l'amministratore / l'amministratrice**); some take **-essa** (**il dottore / la dottoressa**, **il professore / la professoressa**). For a woman lawyer, architect or engineer both forms are heard: **l'avvocato** and **l'avvocata**, **l'architetto** and **l'architetta**, **l'ingegnere** and **l'ingegnera**. In Italy anyone with a degree can be called **dottore** or **dottoressa**. Before a surname **dottore**, **professore** and **ingegnere** drop the final **-e**, as **signore** does: **il dottor ...**, **l'ingegner ...**. A title takes the article when you speak about someone (**la dottoressa Solberg**) and none when you speak to them (**Buongiorno, dottoressa!**). On letters, badges and notices titles are written short: **Dott.** / **Dott.ssa**, **Prof.** / **Prof.ssa**, **Avv.**, **Ing.**, **Arch.** In an interview or at an office, with Lei, **è meglio usare il titolo**.",
+          examples: [
+            ["Al colloquio è meglio portare una copia del curriculum.", "At the interview it's better to bring a copy of your CV."],
+            ["Per il posto al chiosco bisogna mandare il curriculum entro domenica.", "For the job at the kiosk you have to send your CV by Sunday."],
+            ["Non c'è bisogno di avere esperienza in un bar.", "There's no need to have experience in a café."],
+            ["L'estate scorsa Ignazio ha assunto tre ragazzi per il chiosco.", "Last summer Ignazio hired three young people for the kiosk."]
+          ]
+        },
+        {
+          h: "Clothes: how they fit, di cotone, a righe, un paio di",
+          table: [
+            ["fit, one thing", "Il maglione mi sta un po' largo.", "The sweater is a bit loose on me."],
+            ["fit, one thing", "La camicia ti sta benissimo.", "The shirt looks great on you."],
+            ["fit, more than one", "I pantaloni mi stanno stretti.", "The trousers are tight on me."],
+            ["asking", "Come mi sta?", "How does it look on me?"],
+            ["asking, with Lei", "Come Le sta la divisa?", "How does the uniform fit you?"],
+            ["material: di + noun", "una camicia di cotone", "a cotton shirt"],
+            ["material: di + noun", "un maglione di lana", "a wool sweater"],
+            ["pattern: a + noun", "una maglietta a righe", "a striped T-shirt"],
+            ["pattern: a + noun", "una gonna a quadri", "a checked skirt"],
+            ["pattern: a + noun", "un vestito a fiori", "a flowered dress"],
+            ["one colour", "una cravatta a tinta unita", "a plain tie"],
+            ["a pair", "un paio di scarpe comode", "a pair of comfortable shoes"]
+          ],
+          tcols: "eie",
+          body: "With **stare** for clothes, the thing you wear is the subject and the person is an indirect pronoun (**mi**, **ti**, **gli**, **le**, **Le**, **ci**, **vi**, **gli**): **La camicia ti sta bene**. So the verb agrees with the clothes, not with the person: **Il maglione mi sta largo**, **I pantaloni mi stanno stretti**. The adjective agrees with the clothes too: **La giacca mi sta larga**, **Le scarpe mi stanno strette**.\n\nTo ask: **Come mi sta?** / **Come mi stanno?**; with Lei, **Come Le sta?** Some answers: **Ti sta bene**, **Ti sta benissimo**, **Ti sta male**, **Mi sta un po' largo**, **Mi sta troppo stretto**.\n\nMaterial is **di** + the material, with no article: **una camicia di cotone**, **un maglione di lana**, **una cravatta di seta**; to ask, **Di che tessuto è?** A pattern is **a** + the pattern, with no article: **a righe**, **a quadri**, **a fiori**; one colour only is **a tinta unita**. After the noun, the colour and the material can come in either order, and both are good Italian: **una camicia bianca di cotone** and **un maglione di lana blu**, **un cappello di cotone blu**. A colour after a pattern agrees with the pattern word: **una maglietta a righe bianche e blu** (**righe** is feminine plural).\n\n**Un paio di** + a plural noun is for things that come in pairs or are plural in Italian: **un paio di pantaloni**, **un paio di scarpe**. **Mettersi** is reflexive and takes an object, with no possessive where English has one: **Mi metto la camicia bianca** ('I'm putting on my white shirt'). When you speak in general, about no one in particular, **mettere** without the pronoun is used too: **Per il colloquio è meglio mettere una camicia**. **Portare** and **indossare** say what someone is wearing.",
+          examples: [
+            ["Agnieszka ha un maglione di Ingrid: le sta un po' largo.", "Agnieszka has one of Ingrid's sweaters: it's a bit loose on her."],
+            ["La divisa del chiosco è una maglietta a righe bianche e blu con un cappello di cotone.", "The kiosk's uniform is a white and blue striped T-shirt with a cotton cap."],
+            ["Per il colloquio Agnieszka indossa una camicia bianca di cotone.", "For the interview Agnieszka is wearing a white cotton shirt."],
+            ["Per andare a piedi sulla spiaggia Agnieszka porta un paio di scarpe comode.", "To walk on the beach Agnieszka is wearing a pair of comfortable shoes."]
+          ]
+        },
+        {
+          h: "Cause and explanation: siccome, perché, cioè, insomma, infatti",
+          table: [
+            ["siccome (cause first)", "Siccome l'autobus è arrivato tardi, sono arrivata in ritardo.", "As the bus came late, I arrived late."],
+            ["perché (cause after)", "Sono arrivata in ritardo perché l'autobus è arrivato tardi.", "I arrived late because the bus came late."],
+            ["perché (answer)", "Perché vuole questo lavoro? - Perché voglio restare a Cagliari.", "Why do you want this job? - Because I want to stay in Cagliari."],
+            ["cioè (that is)", "Il contratto è a tempo pieno, cioè quaranta ore alla settimana.", "The contract is full-time, that is forty hours a week."],
+            ["insomma (in short)", "Parlo polacco, inglese e italiano: insomma, tre lingue.", "I speak Polish, English and Italian: three languages, in short."],
+            ["infatti (indeed)", "Ignazio cerca personale: infatti c'è un annuncio in bacheca.", "Ignazio is looking for staff: indeed, there's an advert on the noticeboard."],
+            ["laurearsi in (to graduate in)", "Mi sono laureata in biologia a Cracovia.", "I graduated in biology in Kraków."]
+          ],
+          tcols: "mie",
+          body: "**Siccome** puts the cause first, as something the listener can accept, and the result follows after a comma: **Siccome l'autobus è arrivato tardi, sono arrivata in ritardo**. Only the cause follows it: never ***siccome che**. **Perché** ('because') normally comes after the main clause: **Sono arrivata in ritardo perché l'autobus è arrivato tardi**. It also answers a question with **Perché ...?** ('why'): **Perché vuole questo lavoro? - Perché voglio restare a Cagliari.** **Siccome** always needs its result in the same sentence, so a short answer to **Perché?** begins with **Perché**, never with **Siccome** alone. An answer can still begin with **siccome** when it says the result too: **Siccome il tirocinio finisce a gennaio, ho bisogno di un lavoro.** And **siccome** never comes after the main clause.\n\n**Cioè** ('that is, I mean') says the same thing again more exactly (**a tempo pieno, cioè quaranta ore alla settimana**) or corrects what was just said (**Giovedì, cioè no, venerdì**). **Insomma** ('in short, all in all') sums up (**insomma, tre lingue**); said sharply, it shows impatience (**Insomma, vieni o no?**).\n\n**Infatti** ('indeed, and in fact') confirms or explains what was just said: **Ignazio cerca personale: infatti c'è un annuncio in bacheca**. It never introduces something that contradicts what was said, as English 'actually' or 'in fact, no' can. When things go the other way, say it with **invece**: **Pensavo di finire alle sei, invece ho finito alle otto.**\n\n**Laurearsi** (to graduate) is reflexive and takes **essere** in the passato prossimo: **Agnieszka si è laureata in biologia**. With the noun: **Ho una laurea in biologia**. The subject of a degree takes **in**, the place takes **a**: **a Cracovia**.",
+          examples: [
+            ["Siccome il suo tirocinio finisce a gennaio, Agnieszka cerca un lavoro.", "As her placement ends in January, Agnieszka is looking for a job."],
+            ["Agnieszka è arrivata tardi perché l'autobus aveva trenta minuti di ritardo.", "Agnieszka arrived late because the bus was thirty minutes late."],
+            ["Il chiosco è aperto da maggio a settembre, cioè cinque mesi all'anno.", "The kiosk is open from May to September, that is five months a year."],
+            ["Ha una laurea, parla tre lingue e sa riparare una bici: insomma, è perfetta per il noleggio.", "She has a degree, speaks three languages and can repair a bike: in short, she's perfect for the bike hire."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Crepi! Ci vediamo dopo il colloquio.", "Thanks! See you after the interview."],
+        ["E adesso come mi sta?", "And how does it look on me now?"],
+        ["La camicia? Ti sta benissimo.", "The shirt? It looks great on you."],
+        ["Mi sta un po' largo, purtroppo.", "It's a bit loose on me, unfortunately."],
+        ["Mi scusi per il ritardo, signor Murru.", "I'm sorry I'm late, Mr Murru."],
+        ["Cioè, quaranta ore alla settimana.", "That is, forty hours a week."],
+        ["Insomma, è un lavoro stagionale.", "In short, it's a seasonal job."],
+        ["Ho una laurea in lingue straniere.", "I have a degree in foreign languages."],
+        ["Vorrei candidarmi per il posto al bar.", "I'd like to apply for the job at the café."],
+        ["Il contratto è stagionale, vero?", "The contract is seasonal, isn't it?"],
+        ["La mia lingua madre è il giapponese.", "My mother tongue is Japanese."],
+        ["Parlo italiano a un buon livello.", "I speak Italian at a good level."],
+        ["Posso cominciare dal primo giugno.", "I can start from the first of June."],
+        ["C'è una divisa per il personale?", "Is there a uniform for the staff?"],
+        ["Qual è lo stipendio mensile?", "What is the monthly salary?"],
+        ["Ho già esperienza come barista.", "I already have experience as a barista."],
+        ["È meglio arrivare un po' prima.", "It's better to arrive a little early."],
+        ["Che cosa bisogna portare al colloquio?", "What do you need to bring to the interview?"],
+        ["Questo maglione è di lana.", "This sweater is made of wool."],
+        ["Non c'è bisogno di mettere la cravatta.", "There's no need to wear a tie."],
+        ["In bocca al lupo, domani andrà benissimo!", "Good luck, tomorrow it'll go really well!"]
+      ],
+      dialogue: {
+        title: "Che cosa mi metto?",
+        setting: "Wednesday evening, about seven, in Ingrid's flat: Agnieszka has brought some clothes for tomorrow's interview.",
+        cast: { Ingrid: "f", Agnieszka: "f" },
+        lines: [
+          ["Agnieszka", "Ingrid, il colloquio è domani alle dieci, al chiosco. Che cosa mi metto?", "Ingrid, the interview is tomorrow at ten, at the kiosk. What shall I wear?"],
+          ["Ingrid", "Qualcosa di comodo: non c'è bisogno di essere elegante. Non ci vuole il completo!", "Something comfortable: there's no need to be smart. You don't need a suit!"],
+          [
+            "Agnieszka",
+            "Ho portato tre cose: questo vestito a fiori, una camicia bianca di cotone e un paio di pantaloni neri.",
+            "I've brought three things: this flowered dress, a white cotton shirt and a pair of black trousers."
+          ],
+          [
+            "Ingrid",
+            "Il vestito è bellissimo, ma è meglio per una festa. La camicia e i pantaloni vanno meglio. E sulla spiaggia, a dicembre, c'è vento e fa freddo: ti presto il mio maglione di lana blu.",
+            "The dress is lovely, but it's better for a party. The shirt and the trousers are better. And on the beach, in December, it's windy and cold: I'll lend you my blue wool sweater."
+          ],
+          ["Agnieszka", "Grazie, sei gentile! Come mi sta?", "Thanks, that's kind of you! How does it look on me?"],
+          ["Ingrid", "Ti sta benissimo.", "It looks great on you."],
+          ["Agnieszka", "Mi sta un po' largo, ma va bene. E le scarpe?", "It's a bit loose on me, but it's fine. And the shoes?"],
+          [
+            "Ingrid",
+            "Un paio di scarpe comode, perché dalla fermata al chiosco vai a piedi sulla spiaggia. E bisogna portare un documento.",
+            "A pair of comfortable shoes, because from the stop to the kiosk you walk on the beach. And you need to bring an identity document."
+          ],
+          [
+            "Agnieszka",
+            "Ho la carta d'identità e una copia del curriculum. Ignazio dice che dal porto ci vogliono venticinque minuti in autobus.",
+            "I have my identity card and a copy of my CV. Ignazio says it takes twenty-five minutes by bus from the port."
+          ],
+          ["Ingrid", "Allora è meglio prendere l'autobus delle nove e venti. Ma perché vuoi lavorare al chiosco?", "Then it's better to take the twenty past nine bus. But why do you want to work at the kiosk?"],
+          [
+            "Agnieszka",
+            "Siccome il tirocinio finisce a gennaio e non voglio partire, ho bisogno di un lavoro. Mi piace stare con la gente, e con i turisti le lingue sono un vantaggio. Insomma, è il lavoro giusto per me.",
+            "As the placement ends in January and I don't want to leave, I need a job. I like being with people, and with tourists languages are an advantage. In short, it's the right job for me."
+          ],
+          ["Ingrid", "Infatti parli tre lingue! In bocca al lupo per domani!", "Indeed, you speak three languages! Good luck for tomorrow!"],
+          ["Agnieszka", "Crepi! Stasera metto la sveglia alle sette.", "Thanks! Tonight I'm setting my alarm clock for seven."]
+        ],
+        questions: [
+          {
+            q: "Quando è il colloquio di Agnieszka?",
+            options: ["Domani alle dieci", "Domani alle nove e venti", "Stasera alle sette"],
+            a: 0,
+            en: "When is Agnieszka's interview?"
+          },
+          {
+            q: "Secondo Ingrid, che cosa deve mettersi Agnieszka?",
+            options: ["Il vestito a fiori", "Il completo", "Qualcosa di comodo"],
+            a: 2,
+            en: "According to Ingrid, what should Agnieszka wear?"
+          },
+          { q: "Quante cose ha portato Agnieszka da Ingrid?", options: ["Quattro", "Tre", "Due"], a: 1, en: "How many things has Agnieszka brought to Ingrid's?" },
+          {
+            q: "Secondo Ingrid, per che cosa va bene il vestito a fiori?",
+            options: ["Per il colloquio", "Per la spiaggia", "Per una festa"],
+            a: 2,
+            en: "According to Ingrid, what is the flowered dress good for?"
+          },
+          {
+            q: "Che cosa presta Ingrid ad Agnieszka?",
+            options: ["Un paio di scarpe comode", "Il suo maglione di lana blu", "Una camicia di cotone"],
+            a: 1,
+            en: "What does Ingrid lend Agnieszka?"
+          },
+          { q: "Come sta il maglione ad Agnieszka?", options: ["Un po' largo", "Un po' stretto", "Troppo corto"], a: 0, en: "How does the sweater fit Agnieszka?" }
+        ],
+        order: [[3, 8]]
+      },
+      drills: [
+        {
+          q: "Al noleggio ___ saper riparare le bici.",
+          a: "bisogna",
+          options: ["bisogna", "bisogna di", "bisogno"],
+          en: "At the bike hire you need to be able to repair bikes.",
+          g: 0
+        },
+        {
+          q: "Agnieszka ___ portare la carta d'identità al colloquio.",
+          a: "deve",
+          options: ["bisogna", "bisogno", "deve"],
+          en: "Agnieszka has to bring her identity card to the interview.",
+          g: 0
+        },
+        { q: "Io ___ preparare il curriculum stasera.", a: "devo", options: ["devo", "deve", "bisogna"], en: "I have to prepare my CV tonight.", g: 0 },
+        {
+          q: "Per il posto al bar ___ parlare bene inglese.",
+          a: "bisogna",
+          options: ["bisogna di", "bisogna", "è bisogno"],
+          en: "For the job at the café you need to speak English well.",
+          g: 0
+        },
+        {
+          q: "Per il colloquio in banca ___ mettere il completo.",
+          a: "è meglio",
+          options: ["meglio di", "è meglio di", "è meglio"],
+          en: "For the interview at the bank it's better to wear a suit.",
+          g: 0
+        },
+        {
+          q: "Al colloquio ___ arrivare in ritardo.",
+          a: "non bisogna",
+          options: ["non bisogna di", "non bisogna", "non c'è bisogno di"],
+          en: "You mustn't arrive late for the interview.",
+          g: 0
+        },
+        {
+          q: "Per lavorare al noleggio ___ avere la laurea.",
+          a: "non c'è bisogno di",
+          options: ["non c'è bisogno di", "non bisogna di", "non c'è bisogno"],
+          en: "To work at the bike hire there's no need to have a degree.",
+          g: 0
+        },
+        {
+          q: "Per il contratto ___ il codice fiscale.",
+          a: "ci vuole",
+          options: ["bisogna", "ci vogliono", "ci vuole"],
+          en: "For the contract you need your tax code.",
+          g: 0
+        },
+        {
+          q: "Per noleggiare una bici ___ un documento.",
+          a: "ci vuole",
+          options: ["ci vuole", "ci vogliono", "bisogno"],
+          en: "To hire a bike you need an identity document.",
+          g: 0
+        },
+        {
+          q: "Da Cagliari a Oristano ___ un'ora in treno.",
+          a: "ci vuole",
+          options: ["ci vuoi", "ci vogliono", "ci vuole"],
+          en: "From Cagliari to Oristano it takes an hour by train.",
+          g: 0
+        },
+        {
+          q: "Il chiosco dà la divisa a tutti: ___ comprare una maglietta.",
+          a: "non c'è bisogno di",
+          options: ["non è bisogno di", "non c'è bisogno di", "non bisogna di"],
+          en: "The kiosk gives everyone the uniform: there's no need to buy a T-shirt.",
+          g: 0
+        },
+        {
+          q: "Per iscriversi al corso di nuoto ___ due foto.",
+          a: "ci vogliono",
+          options: ["bisogna", "ci vogliono", "ci vuole"],
+          en: "To sign up for the swimming course you need two photos.",
+          g: 0
+        },
+        {
+          q: "Per scrivere un buon curriculum ___ due ore.",
+          a: "ci vogliono",
+          options: ["ci vuole", "bisogna", "ci vogliono"],
+          en: "To write a good CV it takes two hours.",
+          g: 0
+        },
+        {
+          q: "Ottavio ___ un'ora in macchina da Oristano a Cagliari.",
+          a: "ci mette",
+          options: ["ci vuole", "ci mette", "ci vogliono"],
+          en: "It takes Ottavio an hour by car from Oristano to Cagliari.",
+          g: 0
+        },
+        {
+          q: "Dalla fermata al chiosco io ___ dieci minuti a piedi.",
+          a: "ci metto",
+          options: ["ci metto", "ci vuole", "ci vogliono"],
+          en: "From the stop to the kiosk it takes me ten minutes on foot.",
+          g: 0
+        },
+        {
+          q: "L'estate scorsa il bar del porto ha ___ due camerieri.",
+          a: "assunto",
+          options: ["assumato", "assunto", "assumito"],
+          en: "Last summer the café at the port hired two waiters.",
+          g: 0,
+          base: "assumere",
+          typed: true
+        },
+        {
+          q: "Lo scorso maggio l'albergo vicino alla spiaggia ha ___ dieci dipendenti stagionali.",
+          a: "assunto",
+          options: ["assumato", "assunti", "assunto"],
+          en: "Last May the hotel near the beach hired ten seasonal employees.",
+          g: 0,
+          base: "assumere",
+          typed: true
+        },
+        {
+          q: "All'incontro di venerdì all'istituto c'è anche la ___ Solberg.",
+          a: "dottoressa",
+          options: ["dottora", "dottore", "dottoressa"],
+          en: "Dr Solberg is at Friday's meeting at the institute too.",
+          g: 0,
+          base: "dottore",
+          typed: true
+        },
+        {
+          q: "Selin fa la ___ in un ristorante di Istanbul.",
+          a: "cuoca",
+          options: ["cuoca", "cuoco", "cuochessa"],
+          en: "Selin works as a cook in a restaurant in Istanbul.",
+          g: 0,
+          base: "cuoco",
+          typed: true
+        },
+        {
+          q: "Sulla spiaggia fa freddo: ___ mettere il vestito a fiori.",
+          a: "è meglio non",
+          options: ["è meglio non", "è meglio di non", "non è meglio di"],
+          en: "It's cold on the beach: it's better not to wear the flowered dress.",
+          g: 0
+        },
+        {
+          q: "Questa gonna mi ___ un po' stretta.",
+          a: "sta",
+          options: ["sta", "sto", "stanno"],
+          en: "This skirt is a bit tight on me.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Gli stivali di Lucrezia le ___ benissimo.",
+          a: "stanno",
+          options: ["stai", "sta", "stanno"],
+          en: "Lucrezia's boots look great on her.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Le scarpe nuove mi ___ strette: mi fanno male i piedi.",
+          a: "stanno",
+          options: ["sta", "stanno", "sto"],
+          en: "The new shoes are tight on me: my feet hurt.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Il completo grigio ti ___ molto bene, Michele.",
+          a: "sta",
+          options: ["stai", "stanno", "sta"],
+          en: "The grey suit looks very good on you (informal), Michele.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "I jeans di Gavino gli ___ un po' lunghi.",
+          a: "stanno",
+          options: ["sta", "stai", "stanno"],
+          en: "Gavino's jeans are a bit long on him.",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "La cravatta di seta ti ___ bene.",
+          a: "sta",
+          options: ["sta", "stai", "stanno"],
+          en: "The silk tie looks good on you. (informal)",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Questa giacca mi sta un po' ___.",
+          a: "larga",
+          options: ["larga", "larghe", "largo"],
+          en: "This jacket is a bit loose on me.",
+          g: 1,
+          base: "largo",
+          typed: true
+        },
+        {
+          q: "I pantaloni di Dario gli stanno ___.",
+          a: "larghi",
+          options: ["larghi", "larga", "largo"],
+          en: "Dario's trousers are loose on him.",
+          g: 1,
+          base: "largo",
+          typed: true
+        },
+        {
+          q: "Queste scarpe ti stanno ___?",
+          a: "larghe",
+          options: ["larghi", "larga", "larghe"],
+          en: "Are these shoes loose on you (informal)?",
+          g: 1,
+          base: "largo",
+          typed: true
+        },
+        {
+          q: "A Rosalba il maglione di lana sta ___.",
+          a: "stretto",
+          options: ["stretta", "stretti", "stretto"],
+          en: "The wool sweater is tight on Rosalba.",
+          g: 1,
+          base: "stretto",
+          typed: true
+        },
+        {
+          q: "Lucrezia porta una sciarpa a quadri: ___ sta bene.",
+          a: "le",
+          options: ["gli", "le", "la"],
+          en: "Lucrezia is wearing a checked scarf: it suits her.",
+          g: 1
+        },
+        { q: "Signora, la giacca ___ sta benissimo.", a: "Le", options: ["ti", "Le", "gli"], en: "Madam, the jacket looks great on you. (formal)", g: 1 },
+        {
+          q: "Michele, ti presto i miei jeans: come ___ stanno?",
+          a: "ti",
+          options: ["ti", "gli", "mi"],
+          en: "Michele, I'll lend you my jeans: how do they look on you? (informal)",
+          g: 1
+        },
+        { q: "Gavino porta sempre camicie ___ cotone.", a: "di", options: ["a", "di", "del"], en: "Gavino always wears cotton shirts.", g: 1, also: ["in"] },
+        {
+          q: "Per il colloquio mi metto una camicia ___ righe blu.",
+          a: "a",
+          options: ["in", "a", "di"],
+          en: "For the interview I'm putting on a blue striped shirt.",
+          g: 1
+        },
+        { q: "La sciarpa di Jonas è ___ lana.", a: "di", options: ["a", "della", "di"], en: "Jonas's scarf is made of wool.", g: 1, also: ["in"] },
+        { q: "Mirella ha un vestito ___ fiori per la festa.", a: "a", options: ["di", "ai", "a"], en: "Mirella has a flowered dress for the party.", g: 1 },
+        {
+          q: "Oksana ha una sciarpa a righe ___ e rosse.",
+          a: "bianche",
+          options: ["bianca", "bianche", "bianchi"],
+          en: "Oksana has a white and red striped scarf.",
+          g: 1,
+          base: "bianco",
+          typed: true
+        },
+        {
+          q: "Per lavorare al noleggio ci vuole un paio ___ scarpe comode.",
+          a: "di",
+          options: ["di", "a", "delle"],
+          en: "To work at the bike hire you need a pair of comfortable shoes.",
+          g: 1
+        },
+        {
+          q: "L'estate scorsa una barista di Ignazio si è licenziata ___ voleva tornare all'università.",
+          a: "perché",
+          options: ["siccome", "cioè", "perché"],
+          en: "Last summer one of Ignazio's baristas resigned because she wanted to go back to university.",
+          g: 2
+        },
+        {
+          q: "Perché Ottavio si alza alle quattro? - ___ deve preparare il pane.",
+          a: "Perché",
+          options: ["Siccome", "Perché", "Infatti"],
+          en: "Why does Ottavio get up at four? - Because he has to make the bread.",
+          g: 2
+        },
+        {
+          q: "Agnieszka è arrivata al chiosco alle dieci e venti ___ l'autobus è passato tardi.",
+          a: "perché",
+          options: ["cioè", "perché", "siccome"],
+          en: "Agnieszka arrived at the kiosk at twenty past ten because the bus came late.",
+          g: 2
+        },
+        {
+          q: "Perché vuoi lavorare d'estate, Michele? - ___ voglio guadagnare un po' di soldi.",
+          a: "Perché",
+          options: ["Cioè", "Perché", "Siccome"],
+          en: "Why do you want to work in the summer, Michele? - Because I want to earn some money.",
+          g: 2
+        },
+        {
+          q: "Perché sei arrivata tardi? - ___ l'autobus è passato alle nove e cinquanta.",
+          a: "Perché",
+          options: ["Perché", "Siccome", "Infatti"],
+          en: "Why did you (informal) arrive late? - Because the bus came at ten to ten.",
+          g: 2
+        },
+        {
+          q: "La riunione è alle tre, ___ no, alle quattro.",
+          a: "cioè",
+          options: ["infatti", "cioè", "insomma"],
+          en: "The meeting is at three, I mean no, at four.",
+          g: 2
+        },
+        {
+          q: "Il corso comincia dopodomani, ___ sabato.",
+          a: "cioè",
+          options: ["infatti", "cioè", "insomma"],
+          en: "The course starts the day after tomorrow, that is on Saturday.",
+          g: 2
+        },
+        {
+          q: "Ilenia lavora a tempo pieno, ___ otto ore al giorno.",
+          a: "cioè",
+          options: ["cioè", "infatti", "insomma"],
+          en: "Ilenia works full-time, that is eight hours a day.",
+          g: 2
+        },
+        {
+          q: "Rosalba è molto stanca: ___ ha guidato l'autobus per dieci ore.",
+          a: "infatti",
+          options: ["insomma", "infatti", "siccome"],
+          en: "Rosalba is very tired: in fact she drove the bus for ten hours.",
+          g: 2
+        },
+        {
+          q: "Agnieszka parla bene italiano: ___ ha frequentato un corso a Cracovia.",
+          a: "infatti",
+          options: ["cioè", "infatti", "siccome"],
+          en: "Agnieszka speaks Italian well: indeed, she attended a course in Kraków.",
+          g: 2
+        },
+        {
+          q: "___, ti sbrighi? L'autobus parte tra due minuti!",
+          a: "Insomma",
+          options: ["Insomma", "Cioè", "Infatti"],
+          en: "Come on, are you (informal) going to hurry up? The bus leaves in two minutes!",
+          g: 2
+        },
+        {
+          q: "Agnieszka parla tre lingue, ha una laurea e ha già lavorato in un bar: ___, è perfetta per il chiosco.",
+          a: "insomma",
+          options: ["perché", "infatti", "insomma"],
+          en: "Agnieszka speaks three languages, has a degree and has already worked in a bar: in short, she's perfect for the kiosk.",
+          g: 2
+        },
+        {
+          q: "Lucrezia si è ___ a Sassari.",
+          a: "laureata",
+          options: ["laureato", "laureata", "laureati"],
+          en: "Lucrezia graduated in Sassari.",
+          g: 2,
+          base: "laurearsi",
+          typed: true
+        },
+        { q: "Agnieszka ___ laureata in biologia a Cracovia.", a: "si è", options: ["ha", "si è", "si ha"], en: "Agnieszka graduated in biology in Kraków.", g: 2 },
+        { q: "Mio fratello si è laureato ___ biologia a Cagliari.", a: "in", options: ["a", "in", "di"], en: "My brother graduated in biology in Cagliari.", g: 2 },
+        {
+          q: "___ Agnieszka parla bene inglese, Ignazio le dà il posto al noleggio.",
+          a: "Siccome",
+          options: ["Insomma", "Cioè", "Siccome"],
+          en: "As Agnieszka speaks English well, Ignazio gives her the job at the bike hire.",
+          g: 2
+        },
+        {
+          q: "___ il colloquio è al chiosco sulla spiaggia, Agnieszka si mette un paio di scarpe comode.",
+          a: "Siccome",
+          options: ["Insomma", "Infatti", "Siccome"],
+          en: "As the interview is at the kiosk on the beach, Agnieszka puts on a pair of comfortable shoes.",
+          g: 2
+        },
+        {
+          q: "___ Agnieszka è arrivata con venti minuti di ritardo, ha chiesto scusa a Ignazio.",
+          a: "Siccome",
+          options: ["Insomma", "Cioè", "Siccome"],
+          en: "As Agnieszka arrived twenty minutes late, she apologised to Ignazio.",
+          g: 2
+        },
+        {
+          q: "___ il datore di lavoro dà la divisa a tutti, i dipendenti non devono comprare una maglietta.",
+          a: "Siccome",
+          options: ["Siccome che", "Infatti", "Siccome"],
+          en: "As the employer gives everyone the uniform, the employees don't have to buy a T-shirt.",
+          g: 2
+        },
+        {
+          q: "___ Agnieszka ha fatto la barista per due estati, conosce bene il lavoro al bar.",
+          a: "Siccome",
+          options: ["Insomma", "Cioè", "Siccome"],
+          en: "As Agnieszka worked as a barista for two summers, she knows the work in a café well.",
+          g: 2
+        },
+        {
+          q: "D'estate, per il bar del chiosco ___ due baristi.",
+          a: "ci vogliono",
+          options: ["ci vuole", "ci vogliono", "ci vuoi"],
+          en: "In summer, two baristas are needed for the kiosk's bar.",
+          g: 0
+        },
+        {
+          q: "Agnieszka ha una laurea in biologia: all'istituto la segreteria le scrive Gentile ___ Nowak.",
+          a: "dottoressa",
+          options: ["dottor", "dottora", "dottoressa"],
+          en: "Agnieszka has a degree in biology: at the institute the office writes to her Dear Dr Nowak.",
+          g: 0
+        },
+        {
+          q: "In ufficio tutti salutano Rahul, che è ingegnere: Buongiorno, ___!",
+          a: "ingegnere",
+          options: ["ingegner", "ingegnera", "ingegnere"],
+          en: "At the office everybody greets Rahul, who is an engineer: Good morning, engineer!",
+          g: 0
+        },
+        {
+          q: "Prima del colloquio Ignazio si fa la barba e si mette una camicia a righe: gli sta un po' ___.",
+          a: "stretta",
+          options: ["strette", "stretto", "stretta"],
+          en: "Before the interview Ignazio shaves and puts on a striped shirt: it's a bit tight on him.",
+          g: 1
+        },
+        {
+          q: "Prima del colloquio Agnieszka si trucca poco e si mette la camicia bianca: ___ sta benissimo.",
+          a: "le",
+          options: ["ti", "gli", "le"],
+          en: "Before the interview Agnieszka puts on a little make-up and puts on the white shirt: it looks great on her.",
+          g: 1
+        },
+        {
+          q: "Nella vetrina del negozio c'è una gonna a righe ___ e nere.",
+          a: "rosse",
+          options: ["rossi", "rossa", "rosse"],
+          en: "In the shop window there's a red and black striped skirt.",
+          g: 1
+        }
+      ],
+      pratica: {
+        title: "Un colloquio al chiosco",
+        setting: "Thursday morning at the Chiosco Onda Lunga, closed in winter: Agnieszka reaches the kiosk at 10:20, twenty minutes late, while Ignazio is repairing a bike.",
+        cast: { Ignazio: "m", Agnieszka: "f" },
+        learner: "Agnieszka",
+        lines: [
+          [
+            "Agnieszka",
+            "Buongiorno, signor Murru, sono Agnieszka Nowak. Mi scusi per il ritardo: siccome l'autobus delle nove e venti è passato alle nove e cinquanta, non sono riuscita ad arrivare prima.",
+            "Good morning, Mr Murru, I'm Agnieszka Nowak. I'm sorry I'm late: as the twenty past nine bus came at ten to ten, I couldn't get here any sooner."
+          ],
+          ["Ignazio", "Si figuri. Si accomodi, prego. Ho già letto il Suo curriculum: mi parli dei Suoi studi.", "Don't worry. Have a seat, please. I've already read your CV: tell me about your studies."],
+          [
+            "Agnieszka",
+            "Ho una laurea in biologia, presa a Cracovia. Adesso faccio un tirocinio nel laboratorio dell'Istituto Talassa, fino al trentuno gennaio.",
+            "I have a degree in biology, which I got in Kraków. At the moment I'm doing a placement in the laboratory of the Istituto Talassa, until the thirty-first of January."
+          ],
+          ["Ignazio", "E perché si candida per questo lavoro?", "And why are you applying for this job?"],
+          ["Agnieszka", "Perché voglio restare a Cagliari anche dopo il tirocinio, e mi piace stare con la gente.", "Because I want to stay in Cagliari after the placement too, and I like being with people."],
+          [
+            "Ignazio",
+            "Al noleggio vengono tanti turisti stranieri: con i turisti bisogna parlare bene inglese. Che lingue conosce?",
+            "Lots of foreign tourists come to the bike hire: with tourists you need to speak good English. What languages do you know?"
+          ],
+          [
+            "Agnieszka",
+            "Parlo polacco, che è la mia lingua madre, inglese a livello C1 e italiano a livello B1. L'italiano l'ho studiato a Cracovia: ho frequentato un corso per un anno.",
+            "I speak Polish, which is my mother tongue, English at level C1 and Italian at level B1. I studied Italian in Kraków: I attended a course for a year."
+          ],
+          ["Ignazio", "Ha lavorato in un bar, vero?", "You've worked in a café, haven't you?"],
+          [
+            "Agnieszka",
+            "Sì, ho fatto la barista a Cracovia per due estati, a luglio e ad agosto. E vado in bicicletta tutti i giorni: un amico mi ha insegnato a riparare una bici.",
+            "Yes, I worked as a barista in Kraków for two summers, in July and August. And I ride a bicycle every day: a friend taught me to repair a bike."
+          ],
+          [
+            "Ignazio",
+            "Benissimo. Allora: il contratto è stagionale e a tempo pieno, cioè quaranta ore alla settimana, con un giorno libero. Va dal primo giugno al quindici settembre, e lo stipendio è di milletrecento euro al mese. Il chiosco Le dà anche la divisa: una maglietta a righe bianche e blu e un cappello di cotone blu.",
+            "Very good. So: the contract is seasonal and full-time, that is forty hours a week, with one day off. It runs from the first of June to the fifteenth of September, and the salary is one thousand three hundred euros a month. The kiosk also gives you the uniform: a white and blue striped T-shirt and a blue cotton cap."
+          ],
+          ["Agnieszka", "Bene, grazie. Entro quando mi fa sapere qualcosa?", "Good, thank you. By when will you let me know?"],
+          ["Ignazio", "Entro lunedì Le faccio sapere. Grazie, signora Nowak, e buona giornata!", "I'll let you know by Monday. Thank you, Ms Nowak, and have a nice day!"]
+        ],
+        phrases: [
+          ["Apologising for being late", "Mi scusi per il ritardo.", "I'm sorry I'm late."],
+          ["Explaining the delay", "Siccome c'era traffico, non sono riuscita a venire prima.", "As there was traffic, I couldn't come any sooner."],
+          ["Saying what your degree is in", "Ho una laurea in biologia.", "I have a degree in biology."],
+          ["Saying which job you are applying for", "Vorrei candidarmi per il noleggio.", "I'd like to apply for the bike hire."],
+          ["Saying your mother tongue", "Il polacco è la mia lingua madre.", "Polish is my mother tongue."],
+          ["Saying your level in a language", "Il mio inglese è molto buono.", "My English is very good."],
+          ["Saying where you have worked and for how long", "Ho fatto la barista per due estati.", "I worked as a barista for two summers."],
+          ["Saying why you want the job", "Mi piace molto lavorare con le persone.", "I really like working with people."],
+          ["Asking about the contract", "Il contratto è a tempo pieno?", "Is the contract full-time?"],
+          ["Asking when you will hear from them", "Entro quando mi fa sapere?", "By when will you let me know?"]
+        ],
+        tf: [
+          ["Agnieszka arriva al chiosco in ritardo.", true, "Agnieszka arrives at the kiosk late.", 0],
+          ["L'autobus delle nove e venti è passato in orario.", false, "The twenty past nine bus came on time.", 0],
+          ["Ignazio non ha ancora letto il curriculum di Agnieszka.", false, "Ignazio hasn't read Agnieszka's CV yet.", 1],
+          ["Agnieszka ha studiato biologia a Cracovia.", true, "Agnieszka studied biology in Kraków.", 2],
+          ["Il tirocinio di Agnieszka finisce a dicembre.", false, "Agnieszka's placement ends in December.", 2],
+          ["Al noleggio vengono pochi turisti.", false, "Few tourists come to the bike hire.", 5],
+          ["Agnieszka ha frequentato un corso di italiano per un anno.", true, "Agnieszka attended an Italian course for a year.", 6],
+          ["Agnieszka non ha mai lavorato in un bar.", false, "Agnieszka has never worked in a café.", 8]
+        ],
+        order: [[0, 4]]
+      },
+      realia: [
+        {
+          type: "ad",
+          title: "Annuncio in bacheca",
+          lines: [
+            "CHIOSCO ONDA LUNGA - CERCASI PERSONALE",
+            "Per la prossima estate, dal 1° giugno al 15 settembre, cerchiamo:",
+            "2 baristi / bariste per il bar e 1 persona per il noleggio delle bici.",
+            "Contratto stagionale, a tempo pieno: 40 ore alla settimana, un giorno libero.",
+            "Inglese: livello B1 o più.",
+            "Una seconda lingua straniera è un vantaggio.",
+            "L'esperienza in un bar aiuta, ma non è obbligatoria.",
+            "Divisa del chiosco.",
+            "Scrivete a ondalunga@example.com con il curriculum e due righe di motivazione entro domenica 15 dicembre.",
+            "Colloqui a dicembre.",
+            "Ignazio Murru, titolare - 349 555 0115"
+          ],
+          en: "Advert on the noticeboard\nCHIOSCO ONDA LUNGA - STAFF WANTED\nFor next summer, from 1 June to 15 September, we are looking for:\n2 baristas (men or women) for the café and 1 person for the bike hire.\nSeasonal contract, full-time: 40 hours a week, one day off.\nEnglish: level B1 or higher.\nA second foreign language is an advantage.\nExperience in a café helps, but it is not compulsory.\nUniform from the kiosk.\nWrite to ondalunga@example.com with your CV and a few lines of motivation by Sunday 15 December.\nInterviews in December.\nIgnazio Murru, owner - 349 555 0115",
+          tf: [
+            ["Il chiosco cerca personale per l'inverno.", false, "The kiosk is looking for staff for the winter.", "Per la prossima estate, dal 1° giugno al 15 settembre, cerchiamo:"],
+            ["Il chiosco cerca due baristi.", true, "The kiosk is looking for two baristas.", "2 baristi / bariste per il bar"],
+            ["Per il noleggio delle bici il chiosco cerca due persone.", false, "For the bike hire the kiosk is looking for two people.", "1 persona per il noleggio delle bici"],
+            ["Il lavoro è di quaranta ore alla settimana.", true, "The job is forty hours a week.", "40 ore alla settimana"],
+            ["I dipendenti hanno due giorni liberi alla settimana.", false, "The employees have two days off a week.", "40 ore alla settimana, un giorno libero"],
+            ["Per il lavoro basta un livello A2 di inglese.", false, "For the job an A2 level of English is enough.", "Inglese: livello B1 o più."],
+            ["Con una seconda lingua straniera un candidato ha un vantaggio.", true, "With a second foreign language a candidate has an advantage.", "Una seconda lingua straniera è un vantaggio."],
+            ["Per lavorare al bar del chiosco l'esperienza è obbligatoria.", false, "To work at the kiosk's café experience is compulsory.", "L'esperienza in un bar aiuta, ma non è obbligatoria."]
+          ]
+        },
+        {
+          type: "notice",
+          title: "Avviso dell'istituto",
+          lines: [
+            "ISTITUTO TALASSA - AVVISO AL PERSONALE",
+            "Cagliari, 9 dicembre",
+            "I tirocini di questo inverno finiscono venerdì 31 gennaio.",
+            "I tirocinanti che abitano nelle camere per gli ospiti devono lasciare la camera entro venerdì 31 gennaio alle 12:00.",
+            "Il certificato di tirocinio è pronto in segreteria da venerdì 31 gennaio.",
+            "Venerdì 13 dicembre, ore 15:00, sala riunioni: incontro per i tirocinanti",
+            "\"Dopo il tirocinio: curriculum, colloqui e contratti\"",
+            "con la Dott.ssa Ingrid Solberg e la commercialista dell'istituto.",
+            "È meglio iscriversi in segreteria entro giovedì 12 dicembre.",
+            "Segreteria: dal lunedì al venerdì, 9:00-13:00, tel. 070 555 0181",
+            "La Direttrice"
+          ],
+          en: "The institute's notice\nISTITUTO TALASSA - NOTICE TO STAFF\nCagliari, 9 December\nThis winter's placements end on Friday 31 January.\nTrainees who live in the guest rooms must leave their room by Friday 31 January at 12:00.\nThe placement certificate is ready at the office from Friday 31 January.\nFriday 13 December, 15:00, meeting room: a meeting for trainees\n\"After the placement: CVs, interviews and contracts\"\nwith Dr Ingrid Solberg and the institute's accountant.\nIt is best to sign up at the office by Thursday 12 December.\nOffice: Monday to Friday, 9:00-13:00, tel. 070 555 0181\nThe Director",
+          tf: [
+            ["L'avviso è per i turisti.", false, "The notice is for tourists.", "ISTITUTO TALASSA - AVVISO AL PERSONALE"],
+            ["I tirocini di questo inverno finiscono a gennaio.", true, "This winter's placements end in January.", "finiscono venerdì 31 gennaio"],
+            ["I tirocinanti possono restare nelle camere per gli ospiti fino a febbraio.", false, "The trainees can stay in the guest rooms until February.", "lasciare la camera entro venerdì 31 gennaio alle 12:00"],
+            ["Il certificato di tirocinio è pronto dal 9 dicembre.", false, "The placement certificate is ready from 9 December.", "Il certificato di tirocinio è pronto in segreteria da venerdì 31 gennaio."],
+            ["L'incontro per i tirocinanti è nella sala riunioni.", true, "The meeting for the trainees is in the meeting room.", "ore 15:00, sala riunioni"],
+            ["L'incontro è alle tre del pomeriggio.", true, "The meeting is at three in the afternoon.", "Venerdì 13 dicembre, ore 15:00"],
+            ["All'incontro parla anche un avvocato.", false, "A lawyer is also speaking at the meeting.", "con la Dott.ssa Ingrid Solberg e la commercialista dell'istituto."],
+            ["È meglio iscriversi all'incontro entro venerdì 13 dicembre.", false, "It's best to sign up for the meeting by Friday 13 December.", "entro giovedì 12 dicembre"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "voicemail",
+          voice: "m",
+          title: "Il colloquio di giovedì",
+          text: "Buongiorno, signora Nowak, sono Ignazio Murru, il titolare del Chiosco Onda Lunga. Grazie per la Sua candidatura e per il curriculum. Il colloquio è domani, giovedì, alle dieci, al chiosco. D'inverno il chiosco è chiuso, ma io la mattina sono lì a riparare le bici del noleggio. Ci vogliono venticinque minuti in autobus dal porto, e la fermata è davanti alla spiaggia. Non c'è bisogno di venire elegante, ma è meglio portare un documento. Mi chiami per confermare, per favore: tre quattro nove, cinque cinque cinque, zero uno uno cinque. A domani!",
+          en: "Good morning, Ms Nowak, this is Ignazio Murru, the owner of the Chiosco Onda Lunga. Thank you for your application and for your CV. The interview is tomorrow, Thursday, at ten, at the kiosk. In winter the kiosk is closed, but I'm there in the mornings repairing the hire bikes. It takes twenty-five minutes by bus from the port, and the stop is in front of the beach. There's no need to come dressed up, but it's better to bring an identity document. Please call me to confirm: three four nine, five five five, zero one one five. See you tomorrow!",
+          questions: [
+            { q: "Quando è il colloquio?", options: ["Giovedì alle dieci", "Venerdì alle dieci", "Giovedì alle nove"], a: 0, en: "When is the interview?" },
+            {
+              q: "Che cosa fa Ignazio la mattina, d'inverno?",
+              options: ["Fa i colloqui al porto", "Lavora al bar del chiosco", "Ripara le bici del noleggio"],
+              a: 2,
+              en: "What does Ignazio do in the mornings in winter?"
+            },
+            { q: "Dov'è la fermata dell'autobus?", options: ["Davanti al porto", "Davanti alla spiaggia", "Dietro il chiosco"], a: 1, en: "Where is the bus stop?" }
+          ]
+        }
+      ],
+      reading: {
+        title: "Curriculum vitae - Agnieszka Nowak",
+        text: "Dati personali\nNata a Cracovia il 21/06/2002. Nazionalità: polacca.\nIndirizzo: camere per gli ospiti dell'Istituto Talassa, Cagliari (fino al 31 gennaio).\nCellulare: 351 555 0168. E-mail: agnieszka.nowak@example.com\n\nIstruzione\nLaurea in biologia, università di Cracovia.\n\nEsperienze di lavoro\nTirocinante nel laboratorio dell'Istituto Talassa, Cagliari (fino al 31 gennaio).\nBarista in un bar di Cracovia per due estati (luglio e agosto).\n\nLingue\nPolacco: lingua madre. Inglese: livello C1. Italiano: livello B1 (un anno di corso a Cracovia).\n\nAltre informazioni\nVado in bicicletta ogni giorno e so riparare una bici. So nuotare.\n\nMotivazione\nSiccome il mio tirocinio finisce a gennaio e voglio restare a Cagliari, cerco un lavoro per l'estate. Mi piace lavorare con le persone e parlo tre lingue: insomma, posso aiutare i turisti di tutto il mondo.",
+        en: "Personal details\nBorn in Kraków on 21/06/2002. Nationality: Polish.\nAddress: guest rooms of the Istituto Talassa, Cagliari (until 31 January).\nMobile: 351 555 0168. E-mail: agnieszka.nowak@example.com\n\nEducation\nDegree in biology, university of Kraków.\n\nWork experience\nTrainee in the laboratory of the Istituto Talassa, Cagliari (until 31 January).\nBarista in a café in Kraków for two summers (July and August).\n\nLanguages\nPolish: mother tongue. English: level C1. Italian: level B1 (a one-year course in Kraków).\n\nOther information\nI ride a bicycle every day and I can repair a bike. I can swim.\n\nMotivation\nAs my placement ends in January and I want to stay in Cagliari, I'm looking for a job for the summer. I like working with people and I speak three languages: in short, I can help tourists from all over the world.",
+        questions: [
+          { q: "Dove è nata Agnieszka?", options: ["A Cracovia", "A Roma", "A Cagliari"], a: 0, en: "Where was Agnieszka born?" },
+          {
+            q: "Dove abita adesso Agnieszka?",
+            options: ["In un albergo di Cagliari", "Nelle camere per gli ospiti dell'istituto", "In un appartamento al porto"],
+            a: 1,
+            en: "Where does Agnieszka live now?"
+          },
+          {
+            q: "Che titolo di studio ha Agnieszka?",
+            options: ["Un corso di italiano", "Una laurea in lingue straniere", "Una laurea in biologia"],
+            a: 2,
+            en: "What qualification does Agnieszka have?"
+          },
+          {
+            q: "Dove lavora adesso Agnieszka?",
+            options: ["Nel laboratorio dell'Istituto Talassa", "In un bar di Cracovia", "Al noleggio di bici"],
+            a: 0,
+            en: "Where does Agnieszka work now?"
+          },
+          {
+            q: "Per quante estati ha fatto la barista?",
+            options: ["Per un'estate", "Per tre estati", "Per due estati"],
+            a: 2,
+            en: "For how many summers did she work as a barista?"
+          },
+          { q: "Qual è il livello di inglese di Agnieszka?", options: ["Livello B1", "Livello C1", "Livello A2"], a: 1, en: "What is Agnieszka's level of English?" }
+        ],
+        tf: [
+          ["Agnieszka è polacca.", true, "Agnieszka is Polish.", "21/06/2002. Nazionalità: polacca."],
+          ["Agnieszka è nata a giugno.", true, "Agnieszka was born in June.", "Nata a Cracovia il 21/06/2002"],
+          ["Agnieszka può abitare nelle camere dell'istituto fino a giugno.", false, "Agnieszka can live in the institute's rooms until June.", "Cagliari (fino al 31 gennaio)"],
+          ["Nel curriculum c'è un numero di telefono fisso.", false, "In the CV there is a landline number.", "Cellulare: 351 555 0168"],
+          ["Agnieszka ha fatto la barista d'inverno.", false, "Agnieszka worked as a barista in winter.", "luglio e agosto"],
+          ["La lingua madre di Agnieszka è il polacco.", true, "Agnieszka's mother tongue is Polish.", "Polacco: lingua madre."],
+          ["Agnieszka parla italiano a livello C1.", false, "Agnieszka speaks Italian at level C1.", "Italiano: livello B1"],
+          ["Agnieszka non sa nuotare.", false, "Agnieszka can't swim.", "una bici. So nuotare."]
+        ]
+      },
+      writing: {
+        prompt: "Write Agnieszka's e-mail to Ignazio answering his advert, using her CV.",
+        words: [40, 60],
+        model: "Gentile signor Murru,\n\nho letto il Suo annuncio per il noleggio delle bici e mi candido per questo posto. Ho una laurea in biologia e ho lavorato due estati in un bar. Siccome parlo polacco (lingua madre), inglese (C1) e italiano (B1), posso aiutare i turisti. Il mio curriculum è qui sotto.\n\nGrazie e buona giornata,\nAgnieszka Nowak"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "After the interview, write a short message to Ignazio: thank him, apologise again for being late and say why, say when you can start, and say you look forward to his answer by Monday.",
+        words: [25, 40],
+        model: "Gentile signor Murru, grazie per il colloquio di oggi. Mi scusi ancora per il ritardo: siccome l'autobus è passato tardi, sono arrivata alle 10:20. Posso cominciare il 1° giugno. Spero di sapere qualcosa entro lunedì. Agnieszka Nowak"
+      },
+      speaking: {
+        prompt: "Talk about a job you did (or would like to do).",
+        points: [
+          "what the job was and how you found it",
+          "how you applied and how the interview went",
+          "the contract: seasonal or not, full-time or not, the hours",
+          "what you had to wear",
+          "why you took it or left it (siccome, perché, cioè, insomma)"
+        ],
+        model: "Due anni fa ho lavorato in un albergo al mare. Ho visto l'annuncio su un sito web e ho mandato il curriculum con due righe di motivazione. Al colloquio il direttore mi ha chiesto che lingue parlavo. Il contratto era stagionale e a tempo pieno, cioè quaranta ore alla settimana. Dovevo indossare una divisa: una camicia bianca e un paio di pantaloni neri. Siccome lo stipendio era buono e i colleghi erano simpatici, sono rimasto fino a settembre. Insomma, è stata una bella esperienza."
+      },
+      roleplay: {
+        scenario: "A friend has a job interview tomorrow and asks you what to wear and what to bring. Give advice (è meglio, bisogna, non c'è bisogno di, ci vuole), say how the clothes look on them (Ti sta bene, Ti sta un po' largo) and wish them luck (In bocca al lupo!).",
+        role: "a friend (tu) who has a job interview tomorrow",
+        starter: "Domani ho un colloquio di lavoro e non so che cosa mettermi. Mi aiuti?"
+      },
+      culture: "In Italy anyone with a university degree can be called dottore or dottoressa, and titles are used at work and in letters (Gentile dottoressa ..., Dott.ssa, Avv., Ing.). Many women today use the feminine form of their job (l'avvocata, l'architetta), and others keep the masculine. Before an exam or an interview Italians say In bocca al lupo! ('into the wolf's mouth'); the answer is Crepi! ('may it die'), and some people now answer Viva il lupo! On the coasts of Sardinia much work is seasonal: beach kiosks, bars and hire points open from May or June to September.",
+      tasks: [
+        {
+          t: "match",
+          kind: "signs",
+          pairs: [["Dott.ssa", "dottoressa"], ["Avv.", "avvocato"], ["Ing.", "ingegnere"], ["Prof.ssa", "professoressa"], ["Arch.", "architetto"]]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Il muratore", "costruisce le case."],
+            ["L'idraulico", "ripara il lavandino."],
+            ["Il parrucchiere", "taglia i capelli."],
+            ["Il commercialista", "lavora con le fatture dei clienti."],
+            ["Il tabaccaio", "vende i biglietti dell'autobus."],
+            ["Il bagnino", "guarda le persone che nuotano in mare."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Ci vuole or ci vogliono?",
+          bins: ["ci vuole", "ci vogliono"],
+          items: [["un documento", 0], ["due foto", 1], ["il curriculum", 0], ["venticinque minuti", 1], ["un'ora", 0], ["tre baristi", 1], ["la laurea", 0], ["due giorni", 1]]
+        },
+        { t: "sort", ask: "Di or a?", bins: ["di", "a"], items: [["cotone", 0], ["righe", 1], ["lana", 0], ["quadri", 1], ["seta", 0], ["fiori", 1], ["pelle", 0]] },
+        {
+          t: "passage",
+          title: "Il messaggio di Agnieszka a Ingrid",
+          text: "Ciao Ingrid! Ieri ho fatto il colloquio al chiosco. ___ l'autobus delle 9:20 è passato alle 9:50, sono arrivata alle 10:20, ma Ignazio è stato gentile. Il contratto è a tempo pieno, ___ quaranta ore alla settimana. L'annuncio dice che le lingue sono un vantaggio, e ___ Ignazio mi ha fatto molte domande sulle lingue. Dopo il ritardo pensavo di non avere il posto, ___ oggi Ignazio mi ha telefonato: il lavoro al noleggio è mio! A maggio firmiamo il contratto: ___ portare due documenti. Il tuo maglione di lana mi ___ un po' largo, ma mi piace molto: grazie! Lo stipendio è buono, il chiosco è sulla spiaggia e Ignazio è simpatico: insomma, sono felicissima! Agnieszka",
+          gaps: [
+            { a: "Siccome", options: ["Siccome", "Siccome che", "Insomma"] },
+            { a: "cioè", options: ["cioè", "infatti", "insomma"] },
+            { a: "infatti", options: ["infatti", "insomma", "cioè"] },
+            { a: "invece", options: ["invece", "infatti", "cioè"] },
+            { a: "bisogna", options: ["bisogna", "bisogna di", "ci vogliono"] },
+            { a: "sta", options: ["sta", "stanno", "sto"] }
+          ],
+          en: "Hi Ingrid! Yesterday I had the interview at the kiosk. As the 9:20 bus came at 9:50, I arrived at 10:20, but Ignazio was kind. The contract is full-time, that is forty hours a week. The advert says that languages are an advantage, and indeed Ignazio asked me lots of questions about languages. After being late I thought I wouldn't get the job; instead, today Ignazio phoned me: the job at the bike hire is mine! In May we sign the contract: you need to bring two documents. Your wool sweater is a bit loose on me, but I like it a lot: thank you! The salary is good, the kiosk is on the beach and Ignazio is nice: in short, I'm really happy! Agnieszka"
+        },
+        { t: "transform", how: "plural", from: "Il maglione mi sta largo.", a: "I maglioni mi stanno larghi.", en: "The sweaters are loose on me." },
+        { t: "transform", how: "plural", from: "La gonna ti sta stretta.", a: "Le gonne ti stanno strette.", en: "The skirts are tight on you. (informal)" },
+        {
+          t: "transform",
+          how: "singular",
+          from: "Le camicie di seta ti stanno bene.",
+          a: "La camicia di seta ti sta bene.",
+          en: "The silk shirt looks good on you. (informal)"
+        },
+        { t: "transform", how: "negative", from: "È meglio mettere la cravatta.", a: "È meglio non mettere la cravatta.", en: "It's better not to wear a tie." },
+        { t: "transform", how: "formal", from: "Come ti sta la divisa?", a: "Come Le sta la divisa?", en: "How does the uniform fit you? (formal)" },
+        {
+          t: "transform",
+          how: "past",
+          from: "Stamattina Agnieszka si mette la camicia bianca.",
+          a: "Stamattina Agnieszka si è messa la camicia bianca.",
+          en: "This morning Agnieszka put on her white shirt."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Oggi la gelateria in piazza assume due ragazzi.",
+          a: "Oggi la gelateria in piazza ha assunto due ragazzi.",
+          en: "Today the ice-cream shop in the square hired two young people."
+        }
+      ]
     }
   ]
 });
