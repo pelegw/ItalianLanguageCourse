@@ -12835,6 +12835,1047 @@ ITALIANO.register({
           en: "Today the ice-cream shop in the square hired two young people."
         }
       ]
+    },
+    {
+      id: "a2-14",
+      title: "Il pacco non arriva",
+      subtitle: "Parcels, complaints and advice",
+      goals: [
+        "Read a missed-delivery notice and a tracking page",
+        "Phone a customer service: explain a problem, give a reference number, ask what happens next",
+        "Write a formal complaint and an informal message, with the right greetings",
+        "Say 'it to me', 'them to him' with combined pronouns, and talk about something with ne",
+        "Give a friend advice with the tu imperative and pronouns"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "calling a service, complaints and e-mails", from: 0, to: 9 },
+        { en: "deliveries and couriers", from: 10, to: 20 },
+        { en: "accessories and contents", from: 21, to: 32 },
+        { en: "theft and claims", from: 33, to: 39 }
+      ],
+      vocab: [
+        ["richiamare", "to call back", "Adesso sono in riunione: ti richiamo tra un'ora.", "I'm in a meeting now: I'll call you back in an hour."],
+        ["la segreteria telefonica", "answering machine", "La sera la segreteria telefonica dà gli orari dell'ufficio.", "In the evening the answering machine gives the office's opening hours."],
+        ["il centralino", "switchboard", "Ho chiamato il centralino dell'università e mi hanno passato la segreteria.", "I called the university switchboard and they put me through to the admin office."],
+        ["l'interno", "extension (phone)", "Chiami il centralino e chieda l'interno quarantuno.", "Call the switchboard and ask for extension forty-one."],
+        ["l'allegato", "attachment", "Nell'e-mail c'è un allegato con il contratto.", "There's an attachment with the contract in the e-mail."],
+        ["allegare", "to attach", "Alla domanda deve allegare una copia del passaporto.", "You must attach a copy of your passport to the application."],
+        ["inoltrare", "to forward", "Ho inoltrato l'e-mail dell'amministratrice a tutti i vicini.", "I forwarded the property manager's e-mail to all the neighbours."],
+        ["il reclamo", "complaint", "Il cliente ha fatto un reclamo per la bolletta sbagliata.", "The customer made a complaint about the wrong bill."],
+        ["la risposta", "answer, reply", "Aspetto ancora una risposta dall'agenzia.", "I'm still waiting for a reply from the agency."],
+        ["la linea", "line", "Scusa, prima è caduta la linea.", "Sorry, the line went dead earlier."],
+        ["il corriere", "courier", "Il corriere passa domani tra le nove e le tredici.", "The courier is coming by tomorrow between nine and one."],
+        ["la consegna", "delivery", "Per la consegna del frigorifero ci vogliono tre giorni.", "The delivery of the fridge takes three days."],
+        ["consegnare", "to deliver", "Il fattorino consegna i pacchi anche il sabato mattina.", "The delivery man delivers parcels on Saturday mornings too."],
+        ["il ritiro", "collection", "Per il ritiro deve portare un documento d'identità.", "For collection you have to bring an identity document."],
+        ["la spedizione", "shipment", "La spedizione dall'Italia al Giappone costa trentacinque euro.", "Shipping from Italy to Japan costs thirty-five euros."],
+        ["il tracciamento", "tracking", "Con il numero di tracciamento vedo dov'è il mio pacco.", "With the tracking number I can see where my parcel is."],
+        ["il deposito", "depot", "Il pacco è ancora al deposito del corriere.", "The parcel is still at the courier's depot."],
+        ["il punto di ritiro", "pick-up point", "Il punto di ritiro è dal tabaccaio in piazza.", "The pick-up point is at the tobacconist's in the square."],
+        ["il rimborso", "refund", "Il treno è arrivato con due ore di ritardo e ho chiesto il rimborso.", "The train arrived two hours late and I asked for a refund."],
+        ["il reso", "return (of goods)", "Le scarpe sono strette: faccio il reso entro trenta giorni.", "The shoes are tight: I'll return them within thirty days."],
+        ["il fattorino", "delivery man", "Il fattorino ha suonato al citofono alle dieci.", "The delivery man rang the entry phone at ten."],
+        ["la collana", "necklace", "Questa collana blu mi piace molto.", "I really like this blue necklace."],
+        ["l'orologio", "watch / clock", "Guardo l'orologio: è già mezzanotte!", "I look at the clock: it's already midnight!"],
+        ["gli orecchini", "earrings", "Porto sempre gli orecchini di mia nonna.", "I always wear my grandmother's earrings."],
+        ["il braccialetto", "bracelet", "Il braccialetto è nella scatola rossa.", "The bracelet is in the red box."],
+        ["l'anello", "ring", "L'anello è troppo largo: devo cambiarlo.", "The ring is too big: I have to change it."],
+        ["le cuffie", "headphones", "In treno ascolto la musica con le cuffie.", "On the train I listen to music with headphones."],
+        ["il caricabatterie", "charger", "Ho lasciato il caricabatterie del cellulare in ufficio.", "I left my phone charger at the office."],
+        ["la custodia", "case, cover", "La custodia degli occhiali è nello zaino.", "The glasses case is in the rucksack."],
+        ["il pezzo di ricambio", "spare part", "Per riparare la bici mi serve un pezzo di ricambio.", "I need a spare part to repair the bike."],
+        ["il fazzoletto", "tissue, handkerchief", "Ho il raffreddore: mi dai un fazzoletto?", "I've got a cold: can you give me a tissue?"],
+        ["la bottiglietta", "small bottle", "Prendo una bottiglietta d'acqua per il viaggio.", "I'll take a small bottle of water for the journey."],
+        ["il rossetto", "lipstick", "Il rossetto rosso sta bene con questo vestito.", "The red lipstick goes well with this dress."],
+        ["il ladro", "thief", "Il ladro è entrato dalla finestra.", "The thief got in through the window."],
+        ["rubare", "to steal", "Qualcuno ha rubato la mia bici davanti alla stazione.", "Someone stole my bike in front of the station."],
+        ["il portafoglio", "wallet", "Ho lasciato il portafoglio sul tavolo del bar.", "I left my wallet on the table at the café."],
+        ["la denuncia", "police report", "Dopo il furto della macchina ho fatto la denuncia.", "After the car was stolen I filed a police report."],
+        ["denunciare", "to report (to the police)", "Se ti rubano la bici, devi denunciare il furto.", "If someone steals your bike, you must report the theft to the police."],
+        ["il furto", "theft", "Ieri nel quartiere c'è stato un furto in un appartamento.", "Yesterday there was a theft from a flat in the neighbourhood."],
+        ["risolvere", "to solve, to sort out", "Il tecnico ha risolto il problema in dieci minuti.", "The technician sorted out the problem in ten minutes."]
+      ],
+      grammar: [
+        {
+          h: "Combined pronouns: me lo ... glielo, ce ne",
+          table: [
+            ["indirect", "+ lo / la", "+ li / le", "+ ne"],
+            ["mi", "me lo / me la", "me li / me le", "me ne"],
+            ["ti", "te lo / te la", "te li / te le", "te ne"],
+            ["gli / le / Le", "glielo / gliela", "glieli / gliele", "gliene"],
+            ["ci", "ce lo / ce la", "ce li / ce le", "ce ne"],
+            ["vi", "ve lo / ve la", "ve li / ve le", "ve ne"],
+            ["gli (a loro)", "glielo / gliela", "glieli / gliele", "gliene"]
+          ],
+          tcols: "iiii",
+          thead: true,
+          body: "When a verb has an indirect pronoun (to me, to him ...) and a direct pronoun (**lo**, **la**, **li**, **le**) or **ne**, the indirect one comes first and changes its -i to -e: **mi** becomes **me**, **ti** becomes **te**, **ci** becomes **ce**, **vi** becomes **ve**. The two are written as two words: **me lo**, **te la**, **ce li**, **ve ne**. **Gli**, **le** and **Le** all become **glie-** and join the second pronoun in one word: **glielo**, **gliela**, **glieli**, **gliele**, **gliene**. So **glielo** can mean 'it to him', 'it to her', 'it to them' and, with Lei, 'it to you' (**Glielo mando subito, signor Arai**): the sentence makes clear which.\n\nThe pair goes before the verb, after **non**: **Non te lo do**. With a modal verb it goes before the modal or is joined to the infinitive, and both are correct: **Me lo può ripetere?** / **Può ripetermelo?** A reflexive verb takes the same first forms: **Me ne occupo io** (occuparsi di).\n\nIn the passato prossimo **lo** and **la** drop their vowel before every form of avere (**ho**, **hai**, **ha**, **abbiamo**, **avete**, **hanno**): **me l'ha dato**, **gliel'ho mandata**, **gliel'abbiamo mandata**; **li** and **le** do not: **te li ho portati**. The participle agrees with **lo**, **la**, **li**, **le**, as you saw with single pronouns: **La foto? Gliel'ho mandata.** **Le cuffie? Te le ho date.** A new participle: **risolvere** gives **risolto** (**ho risolto**, not *risolvuto*).\n\n**Ce ne** and **ce l'ho**: the ci of **c'è** with **ne** says how many there are: **Ce n'è uno** (written **n'è**), **Ce ne sono tre**. **Ce l'ho** is ci + lo in the same way.\n\nIn speech the thing is often said first and the pronoun repeats it: **Il pacco ce l'hai?**, **La foto gliel'ho già mandata.**",
+          examples: [
+            ["Il numero di spedizione? Glielo leggo subito.", "The shipment number? I'll read it to you right away."],
+            ["La foto dell'avviso? Gliel'ho mandata stamattina.", "The photo of the notice? I sent it to them this morning."],
+            ["Ti servono le cuffie per il viaggio? Te le presto io.", "Do you need the headphones for the journey? I'll lend them to you."],
+            ["Il guasto? Me l'hanno risolto in due ore.", "The fault? They sorted it out for me in two hours."]
+          ]
+        },
+        {
+          h: "Ne: about it, of it",
+          table: [
+            ["parlare di", "Ne parliamo domani.", "We'll talk about it tomorrow."],
+            ["avere bisogno di", "Ne ho bisogno per lavorare.", "I need it for work."],
+            ["pensare di", "Che ne pensi?", "What do you think (of it)?"],
+            ["sapere di", "Non ne so niente.", "I don't know anything about it."],
+            ["avere idea di", "Non ne ho idea.", "I have no idea."],
+            ["essere sicuro di", "Ne sei sicuro?", "Are you sure (of it)?"],
+            ["avere paura di", "Non ne ho paura.", "I'm not afraid of it."],
+            ["passato prossimo", "Ne abbiamo parlato ieri.", "We talked about it yesterday."]
+          ],
+          tcols: "iie",
+          body: "You know **ne** with quantities (**Ne vorrei due**). **Ne** also stands for di + a thing, an infinitive or what was just said, after verbs and phrases that take di: **parlare di**, **avere bisogno di**, **avere paura di**, **avere voglia di**, **sapere qualcosa di**, **essere sicuro di**, **avere idea di**, **pensare di** (for an opinion). English says 'about it', 'of it', or nothing: **Ne parliamo domani** (We'll talk about it tomorrow), **Ne ho bisogno** (I need it).\n\n**Che ne pensi?** (to a friend) and **Che ne pensa?** (with Lei) ask for an opinion. **Non ne ho idea** and **Non ne so niente** say you do not know. At this level, use **ne** in place of the di phrase: **Ho bisogno del caricabatterie** becomes **Ne ho bisogno**. In a few common questions, such as **Che ne dici di ...?** (What do you say to ...?, from **dire di**) and **Che ne pensi di ...?**, Italian says both **ne** and the di phrase: learn them as formulas.\n\n**Ne** goes where the other object pronouns go: before the verb, after **non**; with a modal, before the modal or joined to the infinitive: **Ne voglio parlare** / **Voglio parlarne**.\n\nIn the passato prossimo the participle does **not** agree when **ne** means 'about it': **Ne abbiamo parlato ieri**, even when the thing talked about is feminine (la consegna). It agrees when **ne** gives a quantity: **Ne ho prese due** (two of the peaches). When an indirect pronoun comes before **ne**, it is the indirect pronoun that changes (**mi** becomes **me**, **ti** becomes **te**, **gli**, **le** and **Le** become **glie-**), and **ne** stays the same: **me ne**, **te ne**, **gliene** (section 1). **Me ne ha parlato Ingrid.**",
+          examples: [
+            ["Kenji non trova il pacco. Tu che ne pensi?", "Kenji can't find his parcel. What do you think about it?"],
+            ["Ho chiesto a Efisio, ma non ne sa niente.", "I asked Efisio, but he doesn't know anything about it."],
+            ["Sono pezzi di ricambio per la bici: Kenji ne ha bisogno subito.", "They're spare parts for the bike: Kenji needs them right away."],
+            ["La consegna? Ne abbiamo parlato ieri sera.", "The delivery? We talked about it yesterday evening."]
+          ]
+        },
+        {
+          h: "The tu imperative with pronouns",
+          table: [
+            ["chiamare + li", "Chiamali subito!", "Non chiamarli adesso! / Non li chiamare adesso!"],
+            ["scrivere + gli", "Scrivigli una mail!", "Non scrivergli!"],
+            ["dire + mi", "Dimmi tutto!", "Non dirmi niente!"],
+            ["dire + lo", "Dillo a Ingrid!", "Non dirlo a nessuno! / Non lo dire a nessuno!"],
+            ["fare + lo", "Fallo oggi!", "Non farlo oggi!"],
+            ["andare + ci", "Vacci domani!", "Non andarci da solo!"],
+            ["dare + mi + lo", "Dammelo!", "Non darmelo!"],
+            ["dire + gli + lo", "Diglielo!", "Non dirglielo! / Non glielo dire!"],
+            ["prendere + ne", "Prendine due!", "Non prenderne troppi!"]
+          ],
+          tcols: "iii",
+          body: "With the **tu** imperative every pronoun (direct, indirect, **ne**, **ci** meaning 'there', and the combined ones) is joined to the end of the verb, as reflexive pronouns are (**riposati**): **Chiamali!**, **Scrivigli!**, **Prendine due!**, **Dammelo!**, **Diglielo!** The stress stays where it was on the verb: **chiàmali**, **màndamelo**.\n\nAfter the short forms **da'**, **di'**, **fa'**, **sta'**, **va'** the first consonant of the pronoun doubles: **dammi**, **dimmi**, **fammi**, **dallo**, **dillo**, **fallo**, **vacci**. **Gli** never doubles: **dagli**, **digli**, **fagli**, **diglielo**.\n\nThe negative is **non** + infinitive. The pronoun is joined to the infinitive, which drops its final -e, or goes before it; both are correct: **Non dirlo!** / **Non lo dire!**, **Non chiamarli!** / **Non li chiamare!**\n\nCompare the Lei imperative, where the pronoun comes before the verb: **Lo prenda** / **Prendilo**; **Me lo mandi** / **Mandamelo**. The voi imperative joins pronouns in the same way as tu: **Chiamatelo!**",
+          examples: [
+            ["Quelli di Pacco Lampo non ti hanno chiamato? Richiamali domani!", "The people at Pacco Lampo haven't called you? Call them back tomorrow!"],
+            ["Il caricabatterie? Dammelo, per favore.", "The charger? Give it to me, please."],
+            ["Il palazzo accanto? Vacci tu e chiedi alla signora.", "The building next door? Go there yourself and ask the lady."],
+            ["Il passaporto: non dimenticarlo!", "Your passport: don't forget it!"]
+          ]
+        }
+      ],
+      phrases: [
+        ["Resti in linea, glielo passo subito.", "Please hold, I'll put you through right away."],
+        ["Mi dispiace, in questo momento non c'è.", "I'm sorry, he isn't in at the moment."],
+        ["Posso lasciare un messaggio per lei?", "Can I leave a message for her?"],
+        ["Cercavo il numero del punto di ritiro.", "I was looking for the pick-up point's number."],
+        ["La ringrazio per la risposta. Cordiali saluti.", "Thank you for your reply. Kind regards."],
+        ["In attesa di una Sua risposta, distinti saluti.", "Looking forward to your reply. Yours faithfully."],
+        ["Ti abbraccio forte, a presto!", "A big hug, see you soon!"],
+        ["Non ne ho idea, chiedi a Efisio.", "I've no idea, ask Efisio."],
+        ["Vado a chiedere ai vicini: che ne pensi?", "I'll go and ask the neighbours: what do you think?"],
+        ["Ecco il numero di spedizione del mio pacco.", "Here's the shipment number of my parcel."],
+        ["Mi hanno spedito un pacco: non è ancora arrivato.", "They've sent me a parcel: it hasn't arrived yet."],
+        ["Sa chi ha firmato al posto mio?", "Do you know who signed in my place?"],
+        ["Entro quando mi richiama il corriere?", "By when will the courier call me back?"],
+        ["Glielo mando per e-mail stasera.", "I'll send it to you by e-mail this evening."],
+        ["Vorrei il rimborso, per favore.", "I'd like a refund, please."],
+        ["Scusi, dov'è il punto di ritiro?", "Excuse me, where's the pick-up point?"],
+        ["Chiamali subito, non aspettare!", "Call them right away, don't wait!"],
+        ["Quando sai qualcosa, dimmelo!", "When you know something, tell me!"],
+        ["Per fortuna il problema è risolto.", "Luckily the problem is sorted out."],
+        ["Vorrei fare un reclamo, per favore.", "I'd like to make a complaint, please."]
+      ],
+      dialogue: {
+        title: "La valigia e il pacco",
+        setting: "Wednesday 18 December, about eight in the evening, Ingrid's flat. Ingrid is packing for Sunday's flight; Kenji comes up to tell her about his parcel.",
+        cast: { Kenji: "m", Ingrid: "f" },
+        lines: [
+          ["Ingrid", "Ciao Kenji, entra! Allora, il tuo pacco è arrivato?", "Hi Kenji, come in! So, has your parcel arrived?"],
+          [
+            "Kenji",
+            "No! Secondo il tracciamento l'hanno consegnato ieri alle undici e quarantadue, e ha firmato un vicino di casa. Ma io ero a casa e nessuno ha suonato al citofono! Ho guardato anche davanti al portone: niente.",
+            "No! According to the tracking they delivered it yesterday at eleven forty-two, and a neighbour signed for it. But I was at home and nobody rang the entry phone! I looked in front of the main door too: nothing."
+          ],
+          ["Ingrid", "Strano. Hai chiesto agli altri vicini?", "Strange. Have you asked the other neighbours?"],
+          ["Kenji", "Sì, a Nour, a Tiago e a Efisio: non ne sanno niente.", "Yes, Nour, Tiago and Efisio: they don't know anything about it."],
+          [
+            "Ingrid",
+            "Se i vicini non ne sanno niente, bisogna chiedere a quelli di Pacco Lampo. Li hai chiamati?",
+            "If the neighbours don't know anything about it, you need to ask the people at Pacco Lampo. Have you called them?"
+          ],
+          [
+            "Kenji",
+            "Sì, stamattina, e mi hanno aperto un reclamo. Volevano una foto dell'avviso: gliel'ho mandata subito. Il reclamo, poi, gliel'ho scritto anche per e-mail. E se è un furto?",
+            "Yes, this morning, and they opened a complaint for me. They wanted a photo of the notice: I sent it to them right away. And then I also wrote them the complaint by e-mail. What if it's a theft?"
+          ],
+          [
+            "Ingrid",
+            "Non preoccuparti. Se è un furto, bisogna fare la denuncia, ma io ho un'idea: a volte il fattorino legge male il numero e lascia il pacco in un altro palazzo. Che ne pensi?",
+            "Don't worry. If it's a theft, you have to report it to the police, but I've got an idea: sometimes the delivery man misreads the number and leaves the parcel in another building. What do you think?"
+          ],
+          ["Kenji", "Hai ragione, può succedere. Allora domani chiedo nei palazzi vicini.", "You're right, it can happen. So tomorrow I'll ask in the buildings nearby."],
+          [
+            "Ingrid",
+            "Sì, vacci domani mattina! E se il pacco non è lì, quelli di Pacco Lampo richiamali subito. Ah, il caricabatterie del cellulare è sul letto: me lo passi?",
+            "Yes, go there tomorrow morning! And if the parcel isn't there, call the people at Pacco Lampo again straight away. Oh, the phone charger is on the bed: can you pass it to me?"
+          ],
+          [
+            "Kenji",
+            "Eccolo. Le cuffie te le metto nella borsa o nello zaino? E la carta d'identità: non dimenticarla!",
+            "Here it is. Shall I put the headphones in your bag or in your rucksack? And your identity card: don't forget it!"
+          ],
+          [
+            "Ingrid",
+            "Nella borsa, grazie: è il mio bagaglio a mano. Mettile insieme ai fazzoletti e alla bottiglietta vuota per il controllo di sicurezza. La carta d'identità è già lì. Il volo è domenica e io sono in ritardo con la valigia! Ed Efisio?",
+            "In the bag, thanks: it's my hand luggage. Put them in with the tissues and the empty little bottle for the security check. My identity card is already in there. The flight is on Sunday and I'm behind with my packing! What about Efisio?"
+          ],
+          [
+            "Kenji",
+            "Efisio la valigia l'ha già fatta: me l'ha detto stamattina. Domenica sera prende il traghetto per Civitavecchia. Bene, adesso vado. Domani ti dico com'è andata con il pacco.",
+            "Efisio has already packed his suitcase: he told me this morning. On Sunday evening he takes the ferry to Civitavecchia. Right, I'm off now. Tomorrow I'll tell you how it went with the parcel."
+          ],
+          ["Ingrid", "Dimmelo subito, eh! Buona serata, Kenji.", "Tell me straight away, OK? Have a good evening, Kenji."]
+        ],
+        questions: [
+          {
+            q: "Secondo il tracciamento, quando hanno consegnato il pacco?",
+            options: ["Stamattina alle nove", "Lunedì pomeriggio", "Ieri alle undici e quarantadue"],
+            a: 2,
+            en: "According to the tracking, when did they deliver the parcel?"
+          },
+          {
+            q: "Secondo il tracciamento, chi ha firmato per il pacco?",
+            options: ["Un vicino di casa", "Kenji", "Ingrid"],
+            a: 0,
+            en: "According to the tracking, who signed for the parcel?"
+          },
+          {
+            q: "A chi ha già chiesto Kenji del pacco?",
+            options: ["Solo a Ingrid", "A Nour, a Tiago e a Efisio", "Al fattorino"],
+            a: 1,
+            en: "Whom has Kenji already asked about the parcel?"
+          },
+          {
+            q: "Quando Kenji ha chiamato quelli di Pacco Lampo?",
+            options: ["Domenica", "Domani mattina", "Stamattina"],
+            a: 2,
+            en: "When did Kenji call the people at Pacco Lampo?"
+          },
+          {
+            q: "Che cosa ha scritto Kenji anche per e-mail?",
+            options: ["Il numero del fattorino", "Il reclamo", "Una lettera ai vicini"],
+            a: 1,
+            en: "What did Kenji also write by e-mail?"
+          },
+          {
+            q: "Secondo Ingrid, che cosa fa a volte il fattorino?",
+            options: ["Lascia il pacco in un altro palazzo", "Non lascia l'avviso", "Firma al posto del vicino"],
+            a: 0,
+            en: "According to Ingrid, what does the delivery man sometimes do?"
+          }
+        ],
+        order: [[0, 5]]
+      },
+      drills: [
+        {
+          q: "Signora, il numero del reclamo? ___ scrivo per e-mail stasera.",
+          a: "Glielo",
+          options: ["Gli lo", "Glielo", "Lo gli"],
+          en: "Madam, the complaint number? I'll write it to you by e-mail this evening.",
+          g: 0
+        },
+        {
+          q: "Ingrid, le cuffie sono sul divano: ___ porto io?",
+          a: "te le",
+          options: ["te le", "ti le", "le te"],
+          en: "Ingrid, the headphones are on the sofa: shall I bring them to you?",
+          g: 0
+        },
+        {
+          q: "Kenji, hai la foto dell'avviso? ___ mandi, per favore?",
+          a: "Me la",
+          options: ["Mi la", "Me lo", "Me la"],
+          en: "Kenji, have you got the photo of the notice? Can you send it to me, please?",
+          g: 0
+        },
+        {
+          q: "Il cacciavite di Tiago è da Kenji: stasera Kenji ___ porta.",
+          a: "glielo",
+          options: ["lo gli", "gliela", "glielo"],
+          en: "Tiago's screwdriver is at Kenji's: this evening Kenji is bringing it to him.",
+          g: 0
+        },
+        {
+          q: "Mirella vuole la ricetta della torta: Ingrid ___ scrive domani.",
+          a: "gliela",
+          options: ["glielo", "gli la", "gliela"],
+          en: "Mirella wants the cake recipe: Ingrid will write it for her tomorrow.",
+          g: 0
+        },
+        {
+          q: "Ingrid cerca i numeri del corriere: Kenji ___ manda con un messaggio.",
+          a: "glieli",
+          options: ["gliele", "glielo", "glieli"],
+          en: "Ingrid is looking for the courier's numbers: Kenji is sending them to her in a message.",
+          g: 0
+        },
+        {
+          q: "I documenti per il reclamo? ___ mandati ieri.",
+          a: "Glieli ho",
+          options: ["Gliel'ho", "Gli li ho", "Glieli ho"],
+          en: "The documents for the complaint? I sent them to them yesterday.",
+          g: 0
+        },
+        {
+          q: "Il pacco? La signora del numero nove me l'ha ___ giovedì.",
+          a: "dato",
+          options: ["data", "dati", "dato"],
+          en: "The parcel? The lady at number nine gave it to me on Thursday.",
+          g: 0
+        },
+        {
+          q: "Ingrid voleva la foto del pacco: gliel'ho ___ giovedì sera.",
+          a: "mandata",
+          options: ["mandata", "mandate", "mandato"],
+          en: "Ingrid wanted the photo of the parcel: I sent it to her on Thursday evening.",
+          g: 0
+        },
+        {
+          q: "I fazzoletti? Te li ho ___ nella borsa, Ingrid.",
+          a: "messi",
+          options: ["messe", "messi", "messo"],
+          en: "The tissues? I've put them in the bag, Ingrid.",
+          g: 0
+        },
+        {
+          q: "Le cuffie nuove? Te le ho ___ ieri, Michele: guarda nello zaino!",
+          a: "date",
+          options: ["date", "dati", "dato"],
+          en: "The new headphones? I gave them to you yesterday, Michele: look in the rucksack!",
+          g: 0
+        },
+        {
+          q: "Dario, l'elettricista, ha ___ il guasto in mezz'ora.",
+          a: "risolto",
+          options: ["risolvuto", "risolto", "risolvato"],
+          en: "Dario, the electrician, sorted out the fault in half an hour.",
+          g: 0
+        },
+        {
+          q: "Il problema del pacco? Me l'hanno ___ giovedì.",
+          a: "risolto",
+          options: ["risolvuto", "risolta", "risolto"],
+          en: "The problem with the parcel? They sorted it out for me on Thursday.",
+          g: 0
+        },
+        {
+          q: "Al punto di ritiro ci sono pacchi per me? - Sì, ___ uno.",
+          a: "ce n'è",
+          options: ["ce ne è", "ce ne sono", "ce n'è"],
+          en: "Are there any parcels for me at the pick-up point? - Yes, there's one.",
+          g: 0
+        },
+        {
+          q: "Ci sono bottigliette d'acqua in frigorifero? - Sì, ___ quattro.",
+          a: "ce ne sono",
+          options: ["ce ne sono", "ce n'è", "ce ne è"],
+          en: "Are there any small bottles of water in the fridge? - Yes, there are four.",
+          g: 0
+        },
+        {
+          q: "Signor Arai, la risposta ___ mandiamo entro domani.",
+          a: "gliela",
+          options: ["gliela", "gli la", "glielo"],
+          en: "Mr Arai, we'll send you the reply by tomorrow.",
+          g: 0
+        },
+        {
+          q: "Tiago vuole vedere le foto di Osaka: Kenji ___ manda domani.",
+          a: "gliele",
+          options: ["le gli", "gliele", "glieli"],
+          en: "Tiago wants to see the photos of Osaka: Kenji will send them to him tomorrow.",
+          g: 0
+        },
+        {
+          q: "Rahul vuole provare la bici nuova di Kenji: Kenji ___ presta volentieri.",
+          a: "gliela",
+          options: ["gli la", "gliela", "glielo"],
+          en: "Rahul wants to try Kenji's new bike: Kenji gladly lends it to him.",
+          g: 0
+        },
+        {
+          q: "Ingrid, il numero del volo ___ scrivi in un messaggio?",
+          a: "me lo",
+          options: ["mi lo", "lo mi", "me lo"],
+          en: "Ingrid, will you write me the flight number in a message?",
+          g: 0
+        },
+        {
+          q: "Kenji vuole il numero del punto di ritiro: l'operatrice ___ dà subito.",
+          a: "glielo",
+          options: ["gliela", "glie lo", "glielo"],
+          en: "Kenji wants the pick-up point's number: the operator gives it to him right away.",
+          g: 0
+        },
+        {
+          q: "Il pacco è al numero nove? Io non ___ so niente.",
+          a: "ne",
+          options: ["ne", "lo", "ci"],
+          en: "The parcel is at number nine? I don't know anything about it.",
+          g: 1
+        },
+        {
+          q: "Il pacco è al numero nove: ___ so perché me l'ha detto il corriere.",
+          a: "lo",
+          options: ["ne", "lo", "gli"],
+          en: "The parcel is at number nine: I know because the courier told me.",
+          g: 1
+        },
+        {
+          q: "Efisio, Kenji vuole fare un reclamo: che ___ pensi?",
+          a: "ne",
+          options: ["ci", "lo", "ne"],
+          en: "Efisio, Kenji wants to make a complaint: what do you think about it?",
+          g: 1
+        },
+        {
+          q: "Mi serve il numero di spedizione: ___ ho bisogno per il reclamo.",
+          a: "ne",
+          options: ["lo", "ne", "ci"],
+          en: "I need the shipment number: I need it for the complaint.",
+          g: 1
+        },
+        {
+          q: "Kenji ___ bisogno dei pezzi di ricambio per riparare due bici.",
+          a: "ha",
+          options: ["ce ha", "ha", "ne ha"],
+          en: "Kenji needs the spare parts to repair two bikes.",
+          g: 1
+        },
+        {
+          q: "Il caricabatterie? Ingrid ___ bisogno per il viaggio.",
+          a: "ne ha",
+          options: ["lo ha", "ne ha", "ha"],
+          en: "The charger? Ingrid needs it for the journey.",
+          g: 1
+        },
+        {
+          q: "Mercoledì sera Kenji e Ingrid ___ parlato del pacco.",
+          a: "hanno",
+          options: ["hanno ne", "hanno", "ne hanno"],
+          en: "On Wednesday evening Kenji and Ingrid talked about the parcel.",
+          g: 1
+        },
+        {
+          q: "Il rossetto? Sì, ___ bisogno: mettilo nella borsa!",
+          a: "ne ho",
+          options: ["ho ne", "lo ho", "ne ho"],
+          en: "The lipstick? Yes, I need it: put it in the bag!",
+          g: 1
+        },
+        { q: "Dov'è il pacco? Non ___ idea.", a: "ne ho", options: ["ho ne", "ne ho", "lo ho"], en: "Where's the parcel? I have no idea.", g: 1 },
+        {
+          q: "Le bollette? Ne abbiamo ___ ieri con l'amministratrice.",
+          a: "parlato",
+          options: ["parlate", "parlata", "parlato"],
+          en: "The bills? We talked about them yesterday with the property manager.",
+          g: 1
+        },
+        {
+          q: "La spedizione? Kenji ne ha ___ con l'operatrice.",
+          a: "parlato",
+          options: ["parlata", "parlate", "parlato"],
+          en: "The shipment? Kenji talked about it with the operator.",
+          g: 1
+        },
+        {
+          q: "Le cuffie nuove? Michele ne ha ___ bene: sono comode.",
+          a: "parlato",
+          options: ["parlati", "parlato", "parlate"],
+          en: "The new headphones? Michele spoke well of them: they're comfortable.",
+          g: 1
+        },
+        {
+          q: "Quante cartoline hai scritto? - Ne ho ___ cinque.",
+          a: "scritte",
+          options: ["scritte", "scritto", "scritti"],
+          en: "How many postcards have you written? - I've written five.",
+          g: 1
+        },
+        {
+          q: "Quanti pacchi ha consegnato oggi il fattorino? - Ne ha ___ trenta.",
+          a: "consegnati",
+          options: ["consegnati", "consegnato", "consegnate"],
+          en: "How many parcels has the delivery man delivered today? - He's delivered thirty.",
+          g: 1
+        },
+        {
+          q: "Lucrezia, quante valigie hai fatto? - Ne ho ___ una.",
+          a: "fatta",
+          options: ["fatte", "fatta", "fatto"],
+          en: "Lucrezia, how many suitcases have you packed? - I've packed one.",
+          g: 1
+        },
+        {
+          q: "Chi ti ha detto del pacco di Kenji? - ___ ha parlato Ingrid.",
+          a: "Me ne",
+          options: ["Mi ne", "Me ne", "Ne mi"],
+          en: "Who told you about Kenji's parcel? - Ingrid talked to me about it.",
+          g: 1
+        },
+        {
+          q: "Sai che il pacco è arrivato? - Sì, ___ so: me l'ha detto Kenji.",
+          a: "lo",
+          options: ["lo", "ne", "gli"],
+          en: "Do you know that the parcel has arrived? - Yes, I know: Kenji told me.",
+          g: 1
+        },
+        {
+          q: "Hai paura dei ladri? - No, non ___ ho paura.",
+          a: "ne",
+          options: ["ne", "ci", "li"],
+          en: "Are you afraid of thieves? - No, I'm not afraid of them.",
+          g: 1
+        },
+        { q: "Che ___ dici di chiamare il corriere?", a: "ne", options: ["ne", "gli", "lo"], en: "What do you say to calling the courier?", g: 1 },
+        {
+          q: "Kenji, hai il numero del fattorino? ___ subito!",
+          a: "Chiamalo",
+          options: ["Lo chiami", "Chiamalo", "Lo chiama"],
+          en: "Kenji, have you got the delivery man's number? Call him right away!",
+          g: 2
+        },
+        {
+          q: "Signor Arai, il fattorino ha lasciato il suo numero: ___ entro stasera.",
+          a: "lo chiami",
+          options: ["lo chiama", "lo chiami", "chiamalo"],
+          en: "Mr Arai, the delivery man left his number: call him by this evening.",
+          g: 2
+        },
+        {
+          q: "Kenji, l'indirizzo e-mail per i reclami ce l'hai? ___ anche a me!",
+          a: "Mandalo",
+          options: ["Lo mandi", "Mandalo", "Mandala"],
+          en: "Kenji, have you got the e-mail address for complaints? Send it to me too!",
+          g: 2
+        },
+        {
+          q: "Kenji, ___ tutto: com'è andata con il pacco?",
+          a: "dimmi",
+          options: ["dimi", "mi di'", "dimmi"],
+          en: "Kenji, tell me everything: how did it go with the parcel?",
+          g: 2
+        },
+        {
+          q: "Il problema? ___ subito all'operatrice!",
+          a: "Dillo",
+          options: ["Lo di'", "Dillo", "Dilo"],
+          en: "The problem? Tell it to the operator right away!",
+          g: 2
+        },
+        {
+          q: "Efisio non sa niente del pacco: ___ tu che cosa è successo!",
+          a: "digli",
+          options: ["gli di'", "diggli", "digli"],
+          en: "Efisio doesn't know anything about the parcel: you tell him what happened!",
+          g: 2
+        },
+        { q: "Ingrid, ___ sapere quando arrivi!", a: "fammi", options: ["fami", "fammi", "mi fa'"], en: "Ingrid, let me know when you arrive!", g: 2 },
+        {
+          q: "Kenji, il numero di spedizione? ___, chiamo io il servizio clienti!",
+          a: "Dammelo",
+          options: ["Damelo", "Me lo da'", "Dammelo"],
+          en: "Kenji, the shipment number? Give it to me, I'll call customer service!",
+          g: 2
+        },
+        {
+          q: "Kenji, l'e-mail di Pacco Lampo? ___, la leggo io!",
+          a: "Mandamela",
+          options: ["Mandamela", "Mandami la", "Me la manda"],
+          en: "Kenji, Pacco Lampo's e-mail? Send it to me, I'll read it!",
+          g: 2
+        },
+        {
+          q: "Ingrid, le bottigliette vuote sono in cucina: ___ una per il controllo di sicurezza!",
+          a: "prendine",
+          options: ["prendene", "prendine", "prendile"],
+          en: "Ingrid, the empty little bottles are in the kitchen: take one for the security check!",
+          g: 2
+        },
+        {
+          q: "Ingrid, i fazzoletti sono finiti: ___ due confezioni prima del volo!",
+          a: "comprane",
+          options: ["ne compra", "comprali", "comprane"],
+          en: "Ingrid, the tissues have run out: buy two packs before the flight!",
+          g: 2
+        },
+        {
+          q: "Quelli di Pacco Lampo? Non ___ adesso: è sabato sera!",
+          a: "chiamarli",
+          options: ["chiamali", "li chiama", "chiamarli"],
+          en: "The people at Pacco Lampo? Don't call them now: it's Saturday evening!",
+          g: 2,
+          base: "chiamare",
+          also: ["li chiamare"],
+          typed: true
+        },
+        {
+          q: "Kenji, l'avviso di lunedì? Non ___: ti serve al punto di ritiro!",
+          a: "buttarlo",
+          options: ["lo butta", "buttalo", "buttarlo"],
+          en: "Kenji, Monday's notice? Don't throw it away: you need it at the pick-up point!",
+          g: 2,
+          base: "buttare",
+          also: ["lo buttare"],
+          typed: true
+        },
+        {
+          q: "Kenji, nella valigia c'è una collana per Natale: non ___ a nessuno!",
+          a: "dirlo",
+          options: ["dillo", "dirli", "dirlo"],
+          en: "Kenji, there's a necklace for Christmas in the suitcase: don't tell anyone!",
+          g: 2,
+          base: "dire",
+          also: ["lo dire"],
+          typed: true
+        },
+        {
+          q: "Il fattorino non risponde al telefono? ___ un messaggio!",
+          a: "Scrivigli",
+          options: ["Scrivilo", "Scrivigli", "Scrivergli"],
+          en: "The delivery man doesn't answer the phone? Write him a message!",
+          g: 2
+        },
+        {
+          q: "Ecco le pastiglie: ___ dopo pranzo.",
+          a: "prendile",
+          options: ["prendele", "prendili", "prendile"],
+          en: "Here are the tablets: take them after lunch.",
+          g: 2
+        },
+        {
+          q: "La torta è per la cena della Vigilia: non ___ adesso, Kenji!",
+          a: "mangiarla",
+          options: ["mangiala", "mangiarlo", "mangiarla"],
+          en: "The cake is for the Christmas Eve dinner: don't eat it now, Kenji!",
+          g: 2,
+          also: ["la mangiare"]
+        },
+        {
+          q: "Ingrid non trova le cuffie: Kenji ___ porta dal soggiorno.",
+          a: "gliele",
+          options: ["gliela", "le gli", "gliele"],
+          en: "Ingrid can't find the headphones: Kenji brings them to her from the living room.",
+          g: 0
+        },
+        {
+          q: "Signor Arai, la foto dell'avviso? ___ per e-mail, per favore.",
+          a: "Me la mandi",
+          options: ["Mandamela", "Me la mandi", "Mi la mandi"],
+          en: "Mr Arai, the photo of the notice? Send it to me by e-mail, please.",
+          g: 2
+        },
+        {
+          q: "Signor Arai, il numero del reclamo? ___ sull'avviso, così non lo perde.",
+          a: "Lo scriva",
+          options: ["Scrivilo", "Lo scriva", "Scrivalo"],
+          en: "Mr Arai, the complaint number? Write it on the notice, so you don't lose it.",
+          g: 2
+        },
+        {
+          q: "Kenji, ecco il numero del mio volo: ___ sul quaderno, così non lo perdi!",
+          a: "scrivilo",
+          options: ["scrivelo", "scrivilo", "lo scriva"],
+          en: "Kenji, here's my flight number: write it in the notebook, so you don't lose it!",
+          g: 2
+        },
+        {
+          q: "Kenji, il palazzo al numero nove? ___ subito e chiedi del pacco!",
+          a: "Vacci",
+          options: ["Ci va'", "Vaci", "Vacci"],
+          en: "Kenji, the building at number nine? Go there right away and ask about the parcel!",
+          g: 2
+        },
+        {
+          q: "Kenji, Ingrid non sa ancora che il pacco è arrivato: ___ tu, stasera!",
+          a: "diglielo",
+          options: ["digglielo", "glielo di'", "diglielo"],
+          en: "Kenji, Ingrid doesn't know yet that the parcel has arrived: you tell her, this evening!",
+          g: 2
+        },
+        {
+          q: "Signora, non vede l'allegato? ___ mando di nuovo subito.",
+          a: "Glielo",
+          options: ["Gliela", "Gli lo", "Glielo"],
+          en: "Madam, can't you see the attachment? I'll send it to you again right away.",
+          g: 0
+        },
+        {
+          q: "La foto dell'avviso? L'ho ___ all'e-mail per Pacco Lampo.",
+          a: "allegata",
+          options: ["allegate", "allegato", "allegata"],
+          en: "The photo of the notice? I attached it to the e-mail for Pacco Lampo.",
+          g: 0
+        },
+        {
+          q: "Il direttore del deposito? È all'interno dodici: ___ passo subito.",
+          a: "glielo",
+          options: ["lo gli", "glielo", "gliela"],
+          en: "The depot manager? He's on extension twelve: I'll put him through to you right away.",
+          g: 0
+        },
+        {
+          q: "L'operatrice sa che il pacco non è arrivato? - Sì, ___ ho parlato stamattina.",
+          a: "gliene",
+          options: ["glielo", "gliene", "ne le"],
+          en: "Does the operator know the parcel hasn't arrived? - Yes, I talked to her about it this morning.",
+          g: 1
+        },
+        {
+          q: "Ingrid, la custodia degli occhiali? Te l'ho ___ nello zaino.",
+          a: "messa",
+          options: ["messo", "messe", "messa"],
+          en: "Ingrid, the glasses case? I've put it in the rucksack for you.",
+          g: 0
+        },
+        {
+          q: "Ingrid, il braccialetto e l'anello sono sul letto: ___ metto nella borsa?",
+          a: "te li",
+          options: ["te le", "ti li", "te li"],
+          en: "Ingrid, the bracelet and the ring are on the bed: shall I put them in your bag?",
+          g: 0
+        },
+        {
+          q: "Rahul, il furto della bici? ___ oggi, non aspettare!",
+          a: "Denuncialo",
+          options: ["Denuncilo", "Lo denunci", "Denuncialo"],
+          en: "Rahul, the theft of the bike? Report it today, don't wait!",
+          g: 2
+        },
+        {
+          q: "Il pacco? Nessuno l'ha ___: era al numero nove!",
+          a: "rubato",
+          options: ["rubata", "rubati", "rubato"],
+          en: "The parcel? Nobody stole it: it was at number nine!",
+          g: 0
+        },
+        {
+          q: "Kenji, il portafoglio e l'orologio sono sul tavolo: ___ prima di uscire!",
+          a: "prendili",
+          options: ["li prenda", "prendeli", "prendili"],
+          en: "Kenji, the wallet and the watch are on the table: take them before you go out!",
+          g: 2
+        },
+        {
+          q: "Le cartoline di Natale per Efisio? Ingrid ___ lascia nella cassetta della posta.",
+          a: "gliele",
+          options: ["gliela", "glieli", "gliele"],
+          en: "The Christmas cards for Efisio? Ingrid leaves them for him in the letterbox.",
+          g: 0
+        }
+      ],
+      pratica: {
+        title: "Una chiamata al servizio clienti",
+        setting: "Wednesday 18 December, nine in the morning. After the automated message, Kenji speaks to an operator at Pacco Lampo's customer service.",
+        cast: { Operatrice: "f", Kenji: "m" },
+        learner: "Kenji",
+        lines: [
+          ["Operatrice", "Pacco Lampo, buongiorno, mi dica.", "Pacco Lampo, good morning, how can I help?"],
+          [
+            "Kenji",
+            "Buongiorno, cercavo informazioni su una spedizione. Sul sito c'è scritto che il pacco è arrivato, ma io non l'ho ricevuto.",
+            "Good morning, I was looking for information about a shipment. The website says the parcel has arrived, but I haven't received it."
+          ],
+          ["Operatrice", "Mi dispiace. Il numero di spedizione me lo può dire?", "I'm sorry. Could you tell me the shipment number?"],
+          ["Kenji", "Sì, glielo leggo: pi, elle, sette sette tre zero, cinque cinque uno due.", "Yes, I'll read it to you: P, L, seven seven three zero, five five one two."],
+          [
+            "Operatrice",
+            "Aspetti un attimo, controllo. Ecco: il fattorino l'ha consegnato ieri alle undici e quarantadue a un vicino di casa.",
+            "Wait a moment, I'll check. Here it is: the delivery man delivered it yesterday at eleven forty-two to a neighbour."
+          ],
+          ["Kenji", "Strano: ieri ero a casa tutta la mattina e nessuno ha suonato al citofono. Chi ha firmato?", "That's strange: yesterday I was at home all morning and nobody rang the entry phone. Who signed?"],
+          [
+            "Operatrice",
+            "Qui c'è solo la firma di un vicino di casa, senza nome: non ne so niente di più. Ma non si preoccupi: Le apro subito un reclamo.",
+            "There's only a neighbour's signature here, with no name: I don't know anything more about it. But don't worry: I'll open a complaint for you right away."
+          ],
+          ["Kenji", "Grazie. E poi che cosa succede?", "Thank you. And then what happens?"],
+          [
+            "Operatrice",
+            "Lo inoltro al deposito e ne parlo io con loro. Lei invece mi mandi una foto dell'avviso per e-mail, a reclami punto paccolampo chiocciola example punto com.",
+            "I'll forward it to the depot and talk to them about it myself. You, for your part, send me a photo of the notice by e-mail, to reclami dot paccolampo at example dot com."
+          ],
+          ["Kenji", "Va bene, gliela mando subito. E quando mi richiamate?", "All right, I'll send it to you right away. And when will you call me back?"],
+          [
+            "Operatrice",
+            "La richiamiamo entro domani. E se entro dieci giorni il pacco non arriva, Lei riceve il rimborso.",
+            "We'll call you back by tomorrow. And if the parcel doesn't arrive within ten days, you'll get a refund."
+          ],
+          ["Kenji", "Grazie, molto gentile. Arrivederci.", "Thank you, that's very kind. Goodbye."]
+        ],
+        phrases: [
+          ["Asking for information about a shipment", "Cercavo informazioni su una spedizione.", "I was looking for information about a shipment."],
+          ["Saying a parcel shows as delivered but has not arrived", "Secondo il sito l'hanno consegnato, ma non è arrivato.", "According to the website they've delivered it, but it hasn't arrived."],
+          ["Giving a shipment number", "Le do il numero di spedizione.", "I'll give you the shipment number."],
+          ["Saying nobody rang", "Ero a casa, ma nessuno ha suonato.", "I was at home, but nobody rang."],
+          ["Asking who signed for the parcel", "Scusi, chi ha firmato?", "Excuse me, who signed?"],
+          ["Asking whether they can open a complaint", "Può aprire un reclamo?", "Can you open a complaint?"],
+          ["Asking where to send something", "A quale indirizzo glielo mando?", "Which address should I send it to?"],
+          ["Saying you will send it at once", "Gliela mando subito.", "I'll send it to you right away."],
+          ["Asking when they will call back", "Quando mi richiamate?", "When will you call me back?"],
+          ["Asking about a refund", "Se non arriva, ricevo un rimborso?", "If it doesn't arrive, do I get a refund?"]
+        ],
+        tf: [
+          ["Kenji chiama per avere informazioni su una spedizione.", true, "Kenji is calling to get information about a shipment.", 1],
+          ["Secondo il sito, il pacco non è ancora arrivato.", false, "According to the website, the parcel hasn't arrived yet.", 1],
+          ["L'operatrice chiede a Kenji il numero di spedizione.", true, "The operator asks Kenji for the shipment number.", 2],
+          ["Il fattorino ha consegnato il pacco a Kenji.", false, "The delivery man delivered the parcel to Kenji.", 4],
+          ["Ieri mattina Kenji non era a casa.", false, "Yesterday morning Kenji wasn't at home.", 5],
+          ["L'operatrice sa il nome del vicino che ha firmato.", false, "The operator knows the name of the neighbour who signed.", 6],
+          ["L'operatrice apre un reclamo per Kenji.", true, "The operator opens a complaint for Kenji.", 6],
+          ["Pacco Lampo richiama Kenji tra una settimana.", false, "Pacco Lampo will call Kenji back in a week.", 10]
+        ],
+        order: [[0, 4]]
+      },
+      realia: [
+        {
+          type: "notice",
+          title: "Avviso di mancata consegna",
+          lines: [
+            "PACCO LAMPO - AVVISO DI MANCATA CONSEGNA",
+            "Per: Kenji Arai - vico Lumarina 7, Cagliari",
+            "Numero di spedizione: PL 7730 5512",
+            "Lunedì 16 dicembre, ore 11:10: il fattorino è passato, ma non c'era nessuno.",
+            "Secondo tentativo di consegna: martedì 17 dicembre, tra le 9:00 e le 13:00.",
+            "Se non è a casa, ritiri il pacco al punto di ritiro da mercoledì 18 dicembre, dalle 15:00.",
+            "Punto di ritiro: tabaccheria vicino al porto - tel. 070 555 0161",
+            "Orario: dal lunedì al sabato, 7:00-20:00",
+            "Porti questo avviso e un documento d'identità.",
+            "Il pacco resta al punto di ritiro per 7 giorni, poi torna al mittente.",
+            "Per cambiare la data o il luogo della consegna, chiami il servizio clienti: 070 555 0196.",
+            "Firma del fattorino:"
+          ],
+          en: "Missed-delivery notice\nPACCO LAMPO - MISSED-DELIVERY NOTICE\nTo: Kenji Arai - vico Lumarina 7, Cagliari\nShipment number: PL 7730 5512\nMonday 16 December, 11:10: the delivery man came by, but nobody was in.\nSecond delivery attempt: Tuesday 17 December, between 9:00 and 13:00.\nIf you are not at home, collect the parcel at the pick-up point from Wednesday 18 December, from 15:00.\nPick-up point: tobacconist's near the port - tel. 070 555 0161\nOpening hours: Monday to Saturday, 7:00-20:00\nBring this notice and an identity document.\nThe parcel stays at the pick-up point for 7 days, then goes back to the sender.\nTo change the date or the place of delivery, call customer service: 070 555 0196.\nDelivery man's signature:",
+          tf: [
+            ["Il fattorino è passato lunedì mattina.", true, "The delivery man came by on Monday morning.", "Lunedì 16 dicembre, ore 11:10: il fattorino è passato, ma non c'era nessuno."],
+            ["Lunedì Kenji era a casa.", false, "On Monday Kenji was at home.", "Lunedì 16 dicembre, ore 11:10: il fattorino è passato, ma non c'era nessuno."],
+            ["Il secondo tentativo di consegna è mercoledì.", false, "The second delivery attempt is on Wednesday.", "Secondo tentativo di consegna: martedì 17 dicembre, tra le 9:00 e le 13:00."],
+            [
+              "Da mercoledì pomeriggio il pacco può essere al punto di ritiro.",
+              true,
+              "From Wednesday afternoon the parcel can be at the pick-up point.",
+              "Se non è a casa, ritiri il pacco al punto di ritiro da mercoledì 18 dicembre, dalle 15:00."
+            ],
+            ["Il punto di ritiro è in una tabaccheria.", true, "The pick-up point is in a tobacconist's.", "Punto di ritiro: tabaccheria vicino al porto - tel. 070 555 0161"],
+            ["Il punto di ritiro è chiuso il sabato.", false, "The pick-up point is closed on Saturdays.", "Orario: dal lunedì al sabato, 7:00-20:00"],
+            ["Per ritirare il pacco basta l'avviso.", false, "To collect the parcel the notice is enough.", "Porti questo avviso e un documento d'identità."],
+            ["Il pacco resta al punto di ritiro per due settimane.", false, "The parcel stays at the pick-up point for two weeks.", "Il pacco resta al punto di ritiro per 7 giorni, poi torna al mittente."]
+          ]
+        },
+        {
+          type: "card",
+          title: "Tracciamento della spedizione",
+          rows: [
+            ["Numero di spedizione", "PL 7730 5512"],
+            ["Mittente", "Osaka (Giappone)"],
+            ["Destinatario", "Kenji Arai, vico Lumarina 7, 09124 Cagliari"],
+            ["Contenuto", "pezzi di ricambio per bici"],
+            ["Peso", "3,2 kg"],
+            ["2 dic., 18:05", "Osaka: spedizione partita"],
+            ["12 dic., 9:30", "Milano: arrivata in Italia"],
+            ["14 dic., 16:20", "Cagliari: arrivata al deposito"],
+            ["16 dic., 11:10", "Primo tentativo di consegna: destinatario assente, avviso lasciato"],
+            ["17 dic., 11:42", "Consegnato. Firma: vicino di casa"],
+            ["Stato", "CONSEGNATO"]
+          ],
+          en: "Shipment tracking\nShipment number: PL 7730 5512\nSender: Osaka (Japan)\nAddressee: Kenji Arai, vico Lumarina 7, 09124 Cagliari\nContents: bike spare parts\nWeight: 3.2 kg\n2 Dec., 18:05: Osaka: shipment left\n12 Dec., 9:30: Milan: arrived in Italy\n14 Dec., 16:20: Cagliari: arrived at the depot\n16 Dec., 11:10: First delivery attempt: addressee not in, notice left\n17 Dec., 11:42: Delivered. Signature: neighbour\nStatus: DELIVERED",
+          tf: [
+            ["Il pacco è partito da Osaka.", true, "The parcel left from Osaka.", "2 dic., 18:05 Osaka: spedizione partita"],
+            ["Il pacco pesa più di cinque chili.", false, "The parcel weighs more than five kilos.", "Peso 3,2 kg"],
+            ["Nel pacco ci sono pezzi di ricambio per bici.", true, "There are bike spare parts in the parcel.", "Contenuto pezzi di ricambio per bici"],
+            ["Il pacco è arrivato in Italia il 12 dicembre.", true, "The parcel arrived in Italy on 12 December.", "12 dic., 9:30 Milano: arrivata in Italia"],
+            ["Il pacco è arrivato in Italia a Roma.", false, "The parcel arrived in Italy in Rome.", "12 dic., 9:30 Milano: arrivata in Italia"],
+            ["Il pacco è arrivato al deposito di Cagliari il 16 dicembre.", false, "The parcel arrived at the Cagliari depot on 16 December.", "14 dic., 16:20 Cagliari: arrivata al deposito"],
+            ["Al primo tentativo il fattorino non ha lasciato un avviso.", false, "At the first attempt the delivery man didn't leave a notice.", "16 dic., 11:10 Primo tentativo di consegna: destinatario assente, avviso lasciato"],
+            ["Secondo il tracciamento, Kenji ha firmato per il pacco.", false, "According to the tracking, Kenji signed for the parcel.", "17 dic., 11:42 Consegnato. Firma: vicino di casa"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "machine",
+          voice: "f",
+          title: "Il centralino di Pacco Lampo",
+          text: "Pacco Lampo, benvenuti. Per seguire una spedizione con il numero di tracciamento, prema uno. Per cambiare la data o il luogo della consegna, o per ritirare il pacco in un punto di ritiro, prema due. Per un reso o un rimborso, prema tre. Per un reclamo, prema quattro. Il servizio clienti è aperto dal lunedì al venerdì dalle otto alle venti e il sabato dalle nove alle tredici. In questo momento tutti gli operatori sono impegnati. Resti in linea: il centralino passerà la Sua chiamata al primo operatore libero, che Le risponderà al più presto.",
+          en: "Pacco Lampo, welcome. To follow a shipment with the tracking number, press one. To change the date or the place of delivery, or to collect the parcel at a pick-up point, press two. For a return or a refund, press three. For a complaint, press four. Customer service is open Monday to Friday from eight a.m. to eight p.m. and on Saturday from nine a.m. to one p.m. At the moment all operators are busy. Please hold: the switchboard will pass your call to the first free operator, who will answer you as soon as possible.",
+          questions: [
+            {
+              q: "Che cosa deve premere il cliente per seguire una spedizione?",
+              options: ["L'uno", "Il tre", "Il due"],
+              a: 0,
+              en: "What does the customer have to press to follow a shipment?"
+            },
+            {
+              q: "Per un rimborso, che numero deve premere il cliente?",
+              options: ["Il quattro", "Il tre", "Il due"],
+              a: 1,
+              en: "For a refund, which number does the customer have to press?"
+            },
+            {
+              q: "Il cliente vuole fare un reclamo: che numero deve premere?",
+              options: ["L'uno", "Il tre", "Il quattro"],
+              a: 2,
+              en: "The customer wants to make a complaint: which number does he have to press?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Il pacco che non arrivava",
+        text: "Questa settimana aspettavo un pacco di pezzi di ricambio per bici dal mio vecchio negozio di Osaka. Lunedì il fattorino è passato mentre ero al lavoro e ha lasciato un avviso nella cassetta della posta.\n\nMartedì ero a casa, ma nessuno ha suonato. A pranzo il tracciamento diceva: consegnato! La sera al servizio clienti ha risposto solo la segreteria telefonica.\n\nMercoledì l'operatrice mi ha aperto un reclamo e voleva una foto dell'avviso: gliel'ho mandata subito. La sera ne ho parlato con Ingrid, la mia vicina: secondo lei, dovevo chiedere nei palazzi vicini.\n\nGiovedì il corriere mi ha richiamato: il fattorino ha lasciato il pacco al numero nove! Una signora me l'ha dato subito. Dentro c'era tutto. E Pacco Lampo? Oggi gliel'ho scritto: problema risolto!\n\nIl mio consiglio: se aspetti un pacco, controlla il tracciamento e, se c'è un problema, chiamali subito: non aspettare! E l'avviso del fattorino? Non buttarlo! E voi, che ne pensate?",
+        en: "This week I was waiting for a parcel of bike spare parts from my old shop in Osaka. On Monday the delivery man came by while I was at work and left a notice in the letterbox.\n\nOn Tuesday I was at home, but nobody rang. At lunchtime the tracking said: delivered! In the evening only the answering machine answered at customer service.\n\nOn Wednesday the operator opened a complaint for me and wanted a photo of the notice: I sent it to her right away. In the evening I talked about it with Ingrid, my neighbour: in her opinion, I had to ask in the buildings nearby.\n\nOn Thursday the courier called me back: the delivery man had left the parcel at number nine! A lady gave it to me straight away. Everything was inside. And Pacco Lampo? Today I wrote and told them: problem solved!\n\nMy advice: if you're waiting for a parcel, check the tracking and, if there's a problem, call them right away: don't wait! And the delivery man's notice? Don't throw it away! And what do you all think?",
+        tf: [
+          ["Questa settimana Kenji aspettava un pacco.", true, "This week Kenji was waiting for a parcel.", "Questa settimana aspettavo un pacco"],
+          ["Martedì qualcuno ha suonato a casa di Kenji.", false, "On Tuesday someone rang at Kenji's.", "ma nessuno ha suonato"],
+          ["Martedì a pranzo il tracciamento diceva: consegnato.", true, "On Tuesday at lunchtime the tracking said: delivered.", "A pranzo il tracciamento diceva: consegnato"],
+          ["Ingrid è la vicina di Kenji.", true, "Ingrid is Kenji's neighbour.", "con Ingrid, la mia vicina"],
+          ["Giovedì Kenji ha chiamato il corriere.", false, "On Thursday Kenji called the courier.", "Giovedì il corriere mi ha richiamato"],
+          ["Nel pacco mancava qualcosa.", false, "Something was missing from the parcel.", "Dentro c'era tutto"],
+          ["Kenji ha parlato del pacco con Ingrid mercoledì mattina.", false, "Kenji talked about the parcel with Ingrid on Wednesday morning.", "La sera ne ho parlato con Ingrid"],
+          ["Secondo Kenji, l'avviso del fattorino non serve: è meglio buttarlo.", false, "According to Kenji, the delivery man's notice is no use: it's better to throw it away.", "E l'avviso del fattorino? Non buttarlo!"]
+        ],
+        questions: [
+          { q: "Che cosa c'era nel pacco?", options: ["Un paio di scarpe", "Pezzi di ricambio per bici", "Libri giapponesi"], a: 1, en: "What was in the parcel?" },
+          {
+            q: "Da dove arrivava il pacco?",
+            options: ["Da un negozio di Milano", "Da un amico di Cagliari", "Dal suo vecchio negozio di Osaka"],
+            a: 2,
+            en: "Where was the parcel coming from?"
+          },
+          {
+            q: "Dov'era Kenji lunedì, quando è passato il fattorino?",
+            options: ["Al lavoro", "Al porto", "A casa"],
+            a: 0,
+            en: "Where was Kenji on Monday when the delivery man came by?"
+          },
+          {
+            q: "Dove ha lasciato l'avviso il fattorino?",
+            options: ["Dal tabaccaio", "Sulla porta", "Nella cassetta della posta"],
+            a: 2,
+            en: "Where did the delivery man leave the notice?"
+          },
+          {
+            q: "Che cosa è successo martedì sera, quando Kenji ha chiamato il servizio clienti?",
+            options: ["Ha risposto solo la segreteria telefonica", "Il fattorino lo ha richiamato", "Un'operatrice gli ha aperto un reclamo"],
+            a: 0,
+            evidence: "La sera al servizio clienti ha risposto solo la segreteria telefonica",
+            why: {
+              "Il fattorino lo ha richiamato": "Nobody called Kenji back on Tuesday; the courier called on Thursday.",
+              "Un'operatrice gli ha aperto un reclamo": "The operator opened the complaint on Wednesday; on Tuesday evening only the answering machine answered."
+            },
+            en: "What happened on Tuesday evening when Kenji called customer service?"
+          },
+          {
+            q: "Che cosa voleva l'operatrice mercoledì?",
+            options: ["Una copia del passaporto", "Una foto dell'avviso", "Il numero di telefono dei vicini"],
+            a: 1,
+            en: "What did the operator want on Wednesday?"
+          }
+        ]
+      },
+      writing: {
+        prompt: "It is Wednesday 18 December. Write Kenji's complaint e-mail to Pacco Lampo: give the shipment number (PL 7730 5512), say what happened on Monday and Tuesday (the notice left on Monday 16 December; the tracking says the parcel was delivered on 17 December at 11:42 to a neighbour; Kenji was at home and nobody rang), attach the photo of the notice, ask them to find the parcel or refund it. Use a formal greeting and close (40-60 words).",
+        words: [40, 60],
+        model: "Gentile Servizio clienti,\n\nVi scrivo per la spedizione PL 7730 5512. Lunedì 16 dicembre il fattorino ha lasciato un avviso. Secondo il sito, martedì 17 alle 11:42 un vicino ha ricevuto il pacco, ma ero a casa e nessuno ha suonato. Vi chiedo di cercare il pacco o di darmi il rimborso. Allego la foto dell'avviso.\n\nDistinti saluti,\nKenji Arai"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Your friend writes: \"Ciao! Secondo il tracciamento il mio pacco è arrivato ieri, ma qui non c'è. Non so che cosa fare. Mi aiuti?\" Your friend's parcel shows as delivered but is not there. Reply with advice: what to do, whom to call or ask; end the message warmly (25-40 words).",
+        words: [25, 40],
+        model: "Ciao! Non preoccuparti, può succedere. Ne hai parlato con i vicini? Se loro non hanno il pacco, chiama subito il corriere e chiedigli dov'è. Se non risponde, scrivigli un'e-mail. Ti abbraccio!"
+      },
+      speaking: {
+        prompt: "Talk about a delivery that went wrong (yours or invented).",
+        points: ["what you ordered and from where", "what the notice or the tracking said", "whom you called and what they told you", "how it was solved"],
+        model: "Due mesi fa ho ordinato un paio di scarpe da un negozio di Milano. Il tracciamento diceva consegnato, ma a casa le scarpe non c'erano. Ho chiamato il servizio clienti e gliel'ho detto. L'operatore mi ha aperto un reclamo. La sera ne ho parlato con la mia vicina: il pacco ce l'aveva lei! Il fattorino gliel'ha lasciato perché io non c'ero. Me l'ha portato subito, e il problema è risolto."
+      },
+      roleplay: {
+        scenario: "A friend tells you their parcel has not arrived. Ask about it (what they think, whom they have talked to) and give advice with the tu imperative and pronouns.",
+        role: "a friend whose parcel shows as delivered but has not arrived",
+        starter: "Ciao! Sono proprio arrabbiato: il mio pacco non è ancora arrivato."
+      },
+      culture: "Couriers in Italy. When nobody is at home, the delivery man leaves a notice and often takes the parcel to a pick-up point: very often a tobacconist's or a newsagent's, where you collect it within a few days by showing the notice and an identity document. Parcels are also often left with a neighbour or with the building's caretaker, who signs for them. Every shipment has a tracking number, and the courier's website shows each step of its journey.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Che cosa dice l'operatore prima di passare la chiamata?", "Resti in linea, glielo passo."],
+            ["Che cosa dice l'operatore quando la persona non è in ufficio?", "Mi dispiace, in questo momento non c'è."],
+            ["Che cosa chiede il cliente quando la persona non c'è?", "Posso lasciare un messaggio?"],
+            ["Come comincia il cliente che vuole sapere dov'è il suo pacco?", "Cercavo informazioni su una spedizione."],
+            ["Che cosa dice l'operatore quando risponde al telefono?", "Buongiorno, mi dica."],
+            ["Che cosa chiede al centralino il cliente che vuole un ufficio?", "Mi passa l'interno dodici, per favore?"]
+          ]
+        },
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Che cos'è il punto di ritiro?", "Un negozio dove il cliente va a prendere il pacco."],
+            ["Che cos'è il reso?", "Il cliente spedisce indietro al negozio una cosa che non vuole."],
+            ["Che cos'è il rimborso?", "Il cliente riceve indietro i soldi."],
+            ["Che cos'è il tracciamento?", "Con un numero, il cliente vede dov'è il pacco."],
+            ["Che cos'è il deposito?", "Il posto dove arrivano i pacchi prima della consegna."],
+            ["Chi è il fattorino?", "La persona che porta il pacco a casa."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "What does ne mean here: di + it (about it, of it) or a quantity?",
+          bins: ["di + it (about it, of it)", "a quantity"],
+          items: [["Ne parliamo domani.", 0], ["Non ne so niente.", 0], ["Ne ho bisogno.", 0], ["Che ne pensi?", 0], ["Ne ho presi due.", 1], ["Ce ne sono tre.", 1], ["Ne vorrei un chilo.", 1], ["Ne ho comprate quattro.", 1]]
+        },
+        {
+          t: "sort",
+          ask: "Kenji gives it or them to Ingrid: Kenji ___ dà. Which pronoun?",
+          bins: ["gliela", "glieli", "gliele"],
+          items: [["la foto", 0], ["la risposta", 0], ["la carta d'identità", 0], ["i documenti", 1], ["i pezzi di ricambio", 1], ["gli orecchini", 1], ["le cuffie", 2], ["le chiavi", 2], ["le foto", 2]]
+        },
+        {
+          t: "passage",
+          title: "Il pacco è arrivato!",
+          text: "Ciao Ingrid! Il pacco è arrivato! Oggi il corriere mi ha richiamato: il fattorino ha lasciato il pacco al numero nove. Una signora ___ ha dato subito e dentro c'era tutto. Avevi ragione tu! Pacco Lampo non sa ancora che il problema è risolto: ___ scrivo domani. Stasera ___ parliamo? Vengo da te alle nove. E la valigia? ___ oggi, non aspettare sabato! Il caricabatterie, poi: non ___! Un abbraccio, Kenji",
+          gaps: [
+            { a: "me l'", options: ["mi l'", "me l'", "me li"] },
+            { a: "glielo", options: ["glielo", "gli lo", "gliela"] },
+            { a: "ne", options: ["lo", "la", "ne"] },
+            { a: "Falla", options: ["Falla", "Fala", "La fa"] },
+            { a: "dimenticarlo", options: ["dimenticalo", "dimenticarlo", "lo dimentica"] }
+          ],
+          en: "Hi Ingrid! The parcel has arrived! Today the courier called me back: the delivery man left the parcel at number nine. A lady gave it to me straight away and everything was inside. You were right! Pacco Lampo doesn't know yet that the problem is sorted out: I'll write and tell them tomorrow. Shall we talk about it this evening? I'll come to yours at nine. And the suitcase? Pack it today, don't wait for Saturday! And the charger: don't forget it! A hug, Kenji"
+        },
+        {
+          t: "transform",
+          how: "pronoun",
+          from: "Mando la foto dell'avviso all'operatrice.",
+          a: "Gliela mando.",
+          also: ["Io gliela mando."],
+          en: "I'm sending it to her."
+        },
+        { t: "transform", how: "pronoun", from: "Kenji dà il numero di spedizione all'operatrice.", a: "Kenji glielo dà.", en: "Kenji gives it to her." },
+        { t: "transform", how: "pronoun", from: "Chiama i corrieri!", a: "Chiamali!", en: "Call them!" },
+        { t: "transform", how: "pronoun", from: "Prendi due bottigliette!", a: "Prendine due!", en: "Take two!" },
+        { t: "transform", how: "negative", from: "Diglielo!", a: "Non dirglielo!", also: ["Non glielo dire!"], en: "Don't tell him!" },
+        { t: "transform", how: "formal", from: "Mandamelo per e-mail!", a: "Me lo mandi per e-mail!", en: "Send it to me by e-mail! (formal)" },
+        { t: "transform", how: "informal", from: "Me lo dica, per favore.", a: "Dimmelo, per favore.", en: "Tell me, please. (informal)" },
+        {
+          t: "transform",
+          how: "past",
+          from: "La foto? Te la mando stamattina.",
+          a: "La foto? Te l'ho mandata stamattina.",
+          en: "The photo? I sent it to you this morning."
+        }
+      ]
     }
   ]
 });
