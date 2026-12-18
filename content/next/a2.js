@@ -9731,6 +9731,1107 @@ ITALIANO.register({
           ]
         }
       ]
+    },
+    {
+      id: "a2-11",
+      title: "Sicurezza a bordo",
+      subtitle: "Safety on board",
+      goals: [
+        "Follow formal spoken instructions and ask about them, in Lei",
+        "Give instructions and advice to someone you call Lei, affirmative and negative",
+        "Read safety signs, a checklist and the rules of a workplace",
+        "Name parts of the body and say where something hurts",
+        "Report a small accident on a form"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "the boat and the lab", from: 0, to: 13 },
+        { en: "safety signs and rules", from: 14, to: 28 },
+        { en: "the body beyond A1", from: 29, to: 39 }
+      ],
+      vocab: [
+        ["la barca", "boat", "La barca dell'istituto è nel porto di Cagliari.", "The institute's boat is in the port of Cagliari."],
+        ["il comandante", "captain", "Il comandante della nave parla con i passeggeri.", "The captain of the ship talks to the passengers."],
+        ["l'equipaggio", "crew", "L'equipaggio è di tre persone: il comandante, l'ufficiale e un marinaio.", "The crew is three people: the captain, the officer and a sailor."],
+        ["la prua", "bow (of a boat)", "Durante la partenza nessuno può andare a prua.", "During the departure nobody may go to the bow."],
+        ["la poppa", "stern", "Agnieszka resta a poppa, all'aria.", "Agnieszka stays at the stern, in the open air."],
+        ["salpare", "to set sail", "Ieri il traghetto è salpato con un'ora di ritardo.", "Yesterday the ferry set sail an hour late."],
+        ["l'ancora", "anchor", "L'equipaggio tira su l'ancora.", "The crew pulls up the anchor."],
+        ["la corda", "rope", "Non lasci le corde sul pavimento.", "Don't leave the ropes on the floor."],
+        ["il laboratorio", "laboratory", "Oggi lavoro in laboratorio fino alle sei.", "Today I'm working in the laboratory until six."],
+        ["la ricerca", "research", "Per la sua ricerca Ingrid ha bisogno di campioni d'acqua.", "For her research Ingrid needs water samples."],
+        ["il ricercatore", "researcher (f. la ricercatrice)", "Il ricercatore porta i campioni in laboratorio.", "The researcher takes the samples to the laboratory."],
+        ["il biologo", "biologist (f. la biologa)", "Ingrid è una biologa norvegese.", "Ingrid is a Norwegian biologist."],
+        ["il campione", "sample", "Su ogni campione scrivo la data e l'ora.", "On each sample I write the date and the time."],
+        ["il microscopio", "microscope", "Guardo l'acqua al microscopio.", "I look at the water under the microscope."],
+        ["sicuro", "safe", "È una zona sicura, anche di notte.", "It's a safe area, even at night."],
+        ["l'incidente", "accident", "Ho visto un incidente davanti alla stazione.", "I saw an accident in front of the station."],
+        ["preoccuparsi", "to worry", "Non si preoccupi: oggi il mare è calmo.", "Don't worry: the sea is calm today."],
+        ["la sicurezza", "safety", "Prima di salpare, l'ufficiale parla a tutti della sicurezza.", "Before setting sail, the officer talks to everyone about safety."],
+        ["il pericolo", "danger", "Con il maestrale forte, in mare c'è pericolo.", "With a strong mistral, there is danger at sea."],
+        ["pericoloso", "dangerous", "Il pavimento bagnato è pericoloso.", "A wet floor is dangerous."],
+        ["obbligatorio", "compulsory", "Sulla barca le scarpe chiuse sono obbligatorie.", "On the boat closed shoes are compulsory."],
+        ["il divieto", "ban, prohibition", "Al porto c'è il divieto di nuotare.", "At the port there is a ban on swimming."],
+        ["il cartello", "sign", "Sul cartello c'è scritto: vietato fumare.", "The sign says: no smoking."],
+        ["l'estintore", "fire extinguisher", "In cucina ho un piccolo estintore.", "I have a small fire extinguisher in the kitchen."],
+        ["il salvagente", "lifebuoy", "Se qualcuno cade in acqua, butti il salvagente!", "If someone falls into the water, throw the lifebuoy!"],
+        ["il giubbotto di salvataggio", "life jacket", "Il giubbotto di salvataggio è arancione e giallo.", "The life jacket is orange and yellow."],
+        ["indossare", "to wear, to put on", "Oggi indosso la giacca di Ingrid.", "Today I'm wearing Ingrid's jacket."],
+        ["togliere", "to take off, to remove", "Alla fine del lavoro tolgo i guanti.", "At the end of work I take off my gloves."],
+        ["i guanti", "gloves", "In laboratorio indossiamo sempre i guanti.", "In the laboratory we always wear gloves."],
+        ["la spalla", "shoulder", "Dopo il trasloco mi fanno male la schiena e le spalle.", "After the move my back and shoulders hurt."],
+        ["il gomito", "elbow", "Sono caduta in bicicletta e mi sono fatta male al gomito.", "I fell off my bicycle and hurt my elbow."],
+        ["il polso", "wrist", "Ho cucito tutto il giorno e mi fa male il polso.", "I sewed all day and my wrist hurts."],
+        ["la caviglia", "ankle", "È scivolato sulle scale e si è fatto male alla caviglia.", "He slipped on the stairs and hurt his ankle."],
+        ["la coscia", "thigh", "Mi fa male la coscia e non riesco a muovere la gamba.", "My thigh hurts and I can't move my leg."],
+        ["il petto", "chest", "Il bambino dorme sul petto della mamma.", "The baby sleeps on his mum's chest."],
+        ["l'osso", "bone", "Per fortuna l'osso non è rotto.", "Luckily the bone isn't broken."],
+        ["il muscolo", "muscle", "Dopo una giornata in barca con le cassette, mi fanno male i muscoli.", "After a day on the boat with the boxes, my muscles hurt."],
+        ["il polmone", "lung", "Il medico mi ascolta i polmoni.", "The doctor listens to my lungs."],
+        ["la pelle", "skin", "Al mare metto la crema solare sulla pelle.", "At the seaside I put sun cream on my skin."],
+        ["muoversi", "to move (oneself)", "Oggi la barca si muove poco: c'è poco vento.", "Today the boat moves very little: there is little wind."]
+      ],
+      grammar: [
+        {
+          h: "The Lei imperative: regular forms, affirmative and negative",
+          table: [["tu", "aspetta", "prendi", "senti"], ["Lei", "aspetti", "prenda", "senta"], ["voi", "aspettate", "prendete", "sentite"]],
+          tcols: "siii",
+          verb: ["aspettare", "prendere", "sentire"],
+          body: "To tell someone you call **Lei** to do something, you use the Lei imperative. Verbs in -are end in **-i**; verbs in -ere and -ire end in **-a**: **aspettare** → **Aspetti!**, **prendere** → **Prenda!**, **sentire** → **Senta!** The vowel is \"the other one\": -are takes -i, -ere and -ire take -a. So **Senta** and **Scusi**, which you already use, are the Lei imperatives of **sentire** and **scusare**.\n\nVerbs with **-isc-** keep it: **finire** → **Finisca**, **pulire** → **Pulisca**. Spelling: verbs in -care and -gare add **h** to keep the hard sound (**toccare** → **Non tocchi**, **pagare** → **Paghi**, **cercare** → **Cerchi**). Verbs in -ciare and -giare keep one **i** (**cominciare** → **Cominci**, **mangiare** → **Mangi**), and so do most verbs in -iare (**studiare** → **Studi**).\n\nThe negative is **non** + the same form: **Non aspetti**, **Non tocchi**. Unlike the tu negative (**Non toccare**), it never uses the infinitive.\n\nThe -are form looks like the tu present (**aspetti**, you wait): the person you speak to and the context tell you which it is (**Signora, aspetti qui!** / **Tu aspetti qui?**). The Lei imperative is polite in itself; **per favore** makes it softer. Staff, and notices written to one person, use it: **Mi dica**, **Prego, entri**.",
+          examples: [
+            ["Signora, aspetti qui sul molo, per favore.", "Madam, wait here on the quay, please."],
+            ["Prenda i campioni e chiuda il frigorifero.", "Take the samples and close the fridge."],
+            ["Non tocchi il microscopio, per favore.", "Don't touch the microscope, please."],
+            ["Per favore, paghi alla cassa.", "Please pay at the till."]
+          ]
+        },
+        {
+          h: "The Lei imperative: irregular forms; with a pronoun",
+          table: [
+            ["venire", "vengo", "venga"],
+            ["andare", "vado", "vada"],
+            ["fare", "faccio", "faccia"],
+            ["dire", "dico", "dica"],
+            ["bere", "bevo", "beva"],
+            ["uscire", "esco", "esca"],
+            ["togliere", "tolgo", "tolga"],
+            ["salire", "salgo", "salga"],
+            ["rimanere", "rimango", "rimanga"],
+            ["stare", "sto", "stia"],
+            ["dare", "do", "dia"],
+            ["avere", "ho", "abbia"],
+            ["essere", "sono", "sia"]
+          ],
+          tcols: "iii",
+          body: "Most irregular verbs build their Lei form on the **io** form of the present: drop **-o** and add **-a**: **vengo** → **venga**, **vado** → **vada**, **faccio** → **faccia**, **dico** → **dica**, **bevo** → **beva**, **esco** → **esca**, **tolgo** → **tolga**, **salgo** → **salga**, **rimango** → **rimanga** (and **spengo** → **spenga**). This holds for **andare** and **fare** too, although they end in -are: their Lei forms are **vada** and **faccia**, not *vadi* or *facci*. A few verbs have a form of their own, which is learned by heart; the four in this unit are **stare** → **stia**, **dare** → **dia**, **avere** → **abbia** and **essere** → **sia**.\n\nPronouns (direct, indirect and reflexive) go **before** a Lei imperative, as they do before a present: **Lo prenda**, **Non lo tocchi**, **Mi dica**, **Mi dia la mano**, **Gli dica di aspettare**. A reflexive verb keeps **si**: **Si accomodi**, **Non si preoccupi**, **Si muova piano**. Compare the infinitive with the pronoun joined to it: **Deve prenderlo** → **Lo prenda**.\n\nNow you can see how these formulas are built: **Mi dica** (how can I help?), **Si figuri** (not at all), **Si accomodi** (come in, take a seat), **Stia tranquillo** / **Stia tranquilla** (don't worry), **Faccia attenzione** (be careful), **Abbia pazienza** (please be patient).\n\nTwo new past participles: **togliere** → **tolto** (**Non ho mai tolto il giubbotto.** I never took my life jacket off.) and **muoversi** → **mosso** (**Il microscopio non si è mosso.** The microscope didn't move.).",
+          examples: [
+            ["Venga a vedere il nostro laboratorio!", "Come and see our laboratory!"],
+            ["Ecco il giubbotto: lo indossi adesso.", "Here's the life jacket: put it on now."],
+            ["Si accomodi e stia tranquilla.", "Come in and don't worry."],
+            ["Il giubbotto? Non lo tolga fino al molo.", "The life jacket? Don't take it off until we reach the quay."]
+          ]
+        },
+        {
+          h: "Instructions in public: infinitive, no verb, si prega di, vi preghiamo di",
+          table: [
+            ["written, to everybody", "Indossare il giubbotto di salvataggio.", "Wear a life jacket."],
+            ["a sign without a verb", "Giubbotto di salvataggio obbligatorio.", "Life jacket compulsory."],
+            ["a ban", "Divieto di fumare.", "No smoking."],
+            ["a ban", "Vietato mangiare in laboratorio.", "No eating in the laboratory."],
+            ["a duty", "È obbligatorio indossare scarpe chiuse.", "Closed shoes must be worn."],
+            ["a warning", "Attenzione: pavimento bagnato.", "Caution: wet floor."],
+            ["polite, written", "Si prega di non toccare i campioni.", "Please do not touch the samples."],
+            ["polite, spoken to a group", "Vi preghiamo di restare a poppa.", "Please stay at the stern."],
+            ["to one person (Lei)", "Indossi il giubbotto, per favore.", "Put your life jacket on, please."],
+            ["to a group (voi)", "Indossate il giubbotto, per favore.", "Put your life jackets on, please."]
+          ],
+          tcols: "eie",
+          body: "One instruction can take several shapes, chosen by who reads or hears it. **Written, to everybody** (lists, checklists, instructions, leaflets), Italian usually uses the infinitive: **Indossare il giubbotto di salvataggio.**, **Non portare oggetti di vetro.**\n\n**Signs** often have no verb at all: a noun with an adjective, or a noun alone (**Giubbotto di salvataggio obbligatorio**, **Uscita di emergenza**, **Pericolo**). **Obbligatorio** agrees with its noun: **Scarpe chiuse obbligatorie**. For bans and duties: **(È) vietato** + infinitive (as in A1), **È obbligatorio** + infinitive, **Divieto di** + infinitive (**Divieto di fumare**).\n\n**Polite requests to everybody**: in writing, **Si prega di** + infinitive (as in A1); spoken to a group, in announcements and in letters, **Vi preghiamo di** + infinitive (**Vi preghiamo di restare a poppa.**). Both take **di** before the infinitive. **Warnings**: **Attenzione!**, **Attenzione a** + noun (**Attenzione alle corde!**), **Attenzione:** + noun and adjective (**Attenzione: pavimento bagnato**), **Pericolo** + noun.\n\n**Spoken to one person you call Lei**, you use the Lei imperative (sections 1 and 2); to someone you call tu, the tu imperative; **to a group**, the voi imperative. Signs and lists for everybody usually use the infinitive, a noun without a verb, **vietato** + infinitive or **si prega di** + infinitive; a notice that speaks to one reader can use the Lei form (**Spenga il cellulare.**). So a label says **Non toccare.**, and an officer says to one passenger **Non tocchi, signora.**",
+          examples: [
+            ["Uscita di emergenza.", "Emergency exit."],
+            ["Vi preghiamo di arrivare al molo alle sette e mezza.", "Please arrive at the quay at half past seven."],
+            ["Non toccare le corde.", "Do not touch the ropes."],
+            ["Non tocchi le corde, per favore.", "Don't touch the ropes, please."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Si prega di chiudere la porta del laboratorio.", "Please close the laboratory door."],
+        ["Vi preghiamo di aspettare qui sul molo.", "Please wait here on the quay."],
+        ["Attenzione! Qui è bagnato.", "Careful! It's wet here."],
+        ["Faccia attenzione alle corde!", "Watch out for the ropes!"],
+        ["Prego, si accomodi qui.", "Please, take a seat here."],
+        ["Stia tranquillo, è tutto pronto.", "Don't worry, everything is ready."],
+        ["Mi raccomando, non tocchi niente!", "Remember, don't touch anything!"],
+        ["Buongiorno e benvenuti a bordo!", "Good morning and welcome aboard!"],
+        ["Prego, entri, la porta è aperta.", "Please come in, the door is open."],
+        ["Aspetti qui un momento, per favore.", "Wait here a moment, please."],
+        ["Mi faccia vedere il braccio, per favore.", "Let me see your arm, please."],
+        ["Scusi, ripeta più piano, per favore.", "Excuse me, please repeat that more slowly."],
+        ["Abbia pazienza, ancora un momento.", "Please be patient, one more moment."],
+        ["Non si muova, arrivo subito.", "Don't move, I'm coming right away."],
+        ["Mi fa male la spalla.", "My shoulder hurts."],
+        ["Ho già tolto il giubbotto.", "I've already taken my life jacket off."],
+        ["Scusi, ho il mal di mare.", "Excuse me, I'm seasick."],
+        ["Che cosa è obbligatorio indossare a bordo?", "What is it compulsory to wear on board?"],
+        ["Non lo tocchi, è pericoloso!", "Don't touch it, it's dangerous!"],
+        ["Buon lavoro a tutti!", "Have a good day's work, everyone!"]
+      ],
+      dialogue: {
+        title: "Un consiglio per domani",
+        setting: "Wednesday 27 November, about half past six in the evening, the entrance hall of vico Lumarina 7. Agnieszka waits while Ingrid goes up to flat 3B to fetch a warm hat and a jacket for her. Efisio comes in from the courtyard.",
+        cast: { Efisio: "m", Agnieszka: "f" },
+        lines: [
+          ["Efisio", "Buonasera! Tu sei l'amica di Ingrid che lavora all'istituto, vero?", "Good evening! You're Ingrid's friend who works at the institute, aren't you?"],
+          [
+            "Agnieszka",
+            "Sì, buonasera, signor Pala. Mi chiamo Agnieszka. Aspetto Ingrid: è salita a prendere delle cose per me.",
+            "Yes, good evening, Mr Pala. My name is Agnieszka. I'm waiting for Ingrid: she's gone up to get some things for me."
+          ],
+          ["Efisio", "Ah, sì? E che cosa ti serve?", "Oh, really? And what do you need?"],
+          [
+            "Agnieszka",
+            "Un cappello caldo e una giacca. Domani salgo per la prima volta sulla barca dell'istituto, e ho un po' paura del mal di mare.",
+            "A warm hat and a jacket. Tomorrow I'm going on the institute's boat for the first time, and I'm a little afraid of seasickness."
+          ],
+          ["Efisio", "Stai tranquilla, succede a tanti.", "Don't worry, it happens to lots of people."],
+          [
+            "Agnieszka",
+            "Lei ha lavorato quarant'anni sui traghetti, no? Allora mi aiuti Lei! Mi dica: che cosa devo fare?",
+            "You worked on the ferries for forty years, didn't you? Then you can help me! Tell me: what do I have to do?"
+          ],
+          [
+            "Efisio",
+            "Mangia un po' di pane prima di partire e stai fuori, all'aria. Guarda lontano, verso il mare, e non leggere. E non guardare il telefono!",
+            "Eat a little bread before you leave and stay outside, in the air. Look far away, towards the sea, and don't read. And don't look at your phone!"
+          ],
+          ["Agnieszka", "E Lei ha mai avuto il mal di mare?", "And have you ever been seasick?"],
+          ["Efisio", "Io? Mai, in quarant'anni. Ma sui miei primi traghetti molti ragazzi avevano il mal di mare.", "Me? Never, in forty years. But on my first ferries many young men used to be seasick."],
+          ["Agnieszka", "Perché ride? Non rida, signor Pala! Io ho paura!", "Why are you laughing? Don't laugh, Mr Pala! I'm scared!"],
+          ["Efisio", "Scusa, scusa. Mi raccomando, indossa sempre il giubbotto di salvataggio.", "Sorry, sorry. Remember, always wear your life jacket."],
+          [
+            "Agnieszka",
+            "Certo. Domani alle sette e mezza l'ufficiale ci parla della sicurezza a bordo. Signor Pala, una mattina venga a vedere la barca al molo!",
+            "Of course. Tomorrow at half past seven the officer is talking to us about safety on board. Mr Pala, come and see the boat at the quay one morning!"
+          ],
+          ["Efisio", "Volentieri! Ecco Ingrid con le tue cose. Buona giornata in mare, domani!", "Gladly! Here's Ingrid with your things. Have a good day at sea tomorrow!"],
+          ["Agnieszka", "Grazie di tutto, signor Pala! Arrivederci.", "Thank you for everything, Mr Pala! Goodbye."]
+        ],
+        questions: [
+          { q: "Chi aspetta Agnieszka?", options: ["L'ufficiale", "Efisio", "Ingrid"], a: 2, en: "Who is Agnieszka waiting for?" },
+          {
+            q: "Che cosa serve ad Agnieszka?",
+            options: ["Un cappello caldo e una giacca", "Un giubbotto e delle scarpe", "Del pane e dell'acqua"],
+            a: 0,
+            en: "What does Agnieszka need?"
+          },
+          {
+            q: "Quando sale Agnieszka per la prima volta sulla barca dell'istituto?",
+            options: ["Oggi", "Domani", "Sabato"],
+            a: 1,
+            en: "When does Agnieszka go on the institute's boat for the first time?"
+          },
+          { q: "Di che cosa ha paura Agnieszka?", options: ["Del comandante", "Del mal di mare", "Dell'acqua fredda"], a: 1, en: "What is Agnieszka afraid of?" },
+          {
+            q: "Dove ha lavorato Efisio per quarant'anni?",
+            options: ["In un laboratorio", "In una scuola", "Sui traghetti"],
+            a: 2,
+            en: "Where did Efisio work for forty years?"
+          },
+          {
+            q: "Che cosa consiglia Efisio di fare prima di partire?",
+            options: ["Mangiare un po' di pane", "Dormire molto", "Bere un caffè"],
+            a: 0,
+            en: "What does Efisio advise doing before leaving?"
+          }
+        ],
+        order: [[2, 6]]
+      },
+      drills: [
+        {
+          q: "Signora, ___ qui davanti alla farmacia, per favore.",
+          a: "aspetti",
+          options: ["aspetti", "aspettare", "aspetta"],
+          en: "Madam, wait here in front of the pharmacy, please. (formal)",
+          g: 0,
+          base: "aspettare",
+          typed: true
+        },
+        {
+          q: "Signore, ___ la cassetta con tutte e due le mani: così non si fa male alla spalla.",
+          a: "prenda",
+          options: ["prendi", "prendete", "prenda"],
+          en: "Sir, take the box with both hands: that way you won't hurt your shoulder. (formal)",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "___, signora: a che ora parte il traghetto per Napoli?",
+          a: "Senta",
+          options: ["Senti", "Sentite", "Senta"],
+          en: "Excuse me, madam: what time does the ferry to Naples leave? (formal)",
+          g: 0
+        },
+        {
+          q: "Signore, non ___ i campioni, per favore.",
+          a: "tocchi",
+          options: ["toci", "tocchi", "toccare"],
+          en: "Sir, please don't touch the samples. (formal)",
+          g: 0,
+          base: "toccare",
+          typed: true
+        },
+        {
+          q: "Signora, ___ il biglietto alla biglietteria, non sul treno.",
+          a: "paghi",
+          options: ["paghi", "paga", "pagi"],
+          en: "Madam, pay for the ticket at the ticket office, not on the train. (formal)",
+          g: 0,
+          base: "pagare",
+          typed: true
+        },
+        {
+          q: "Professore, ___ la lezione: siamo tutti qui.",
+          a: "cominci",
+          options: ["comincii", "cominci", "comincia"],
+          en: "Professor, start the lesson: we're all here. (formal)",
+          g: 0,
+          base: "cominciare",
+          typed: true
+        },
+        {
+          q: "Signore, ___ un panino adesso: il viaggio è lungo.",
+          a: "mangi",
+          options: ["mangi", "mangii", "mangia"],
+          en: "Sir, eat a sandwich now: the journey is long. (formal)",
+          g: 0,
+          base: "mangiare",
+          typed: true
+        },
+        {
+          q: "Signora, ___ la stanza prima delle dieci, per favore.",
+          a: "pulisca",
+          options: ["pulisca", "pulisci", "pula"],
+          en: "Madam, please clean the room before ten. (formal)",
+          g: 0,
+          base: "pulire",
+          typed: true
+        },
+        {
+          q: "Signor Pala, ___ il Suo caffè, poi andiamo.",
+          a: "finisca",
+          options: ["finisci", "finisca", "fina"],
+          en: "Mr Pala, finish your coffee, then we'll go. (formal)",
+          g: 0,
+          base: "finire",
+          typed: true
+        },
+        {
+          q: "Signore, ___ le chiavi nella cassetta della posta.",
+          a: "lasci",
+          options: ["lascia", "lascii", "lasci"],
+          en: "Sir, leave the keys in the letterbox. (formal)",
+          g: 0,
+          base: "lasciare",
+          typed: true
+        },
+        {
+          q: "Michele, ___ qui un momento, arrivo subito!",
+          a: "aspetta",
+          options: ["aspettare", "aspetti", "aspetta"],
+          en: "Michele, wait here a moment, I'm coming right away! (informal)",
+          g: 0,
+          base: "aspettare",
+          typed: true
+        },
+        {
+          q: "Dario, ___ il treno delle otto, è più veloce.",
+          a: "prendi",
+          options: ["prendere", "prenda", "prendi"],
+          en: "Dario, take the eight o'clock train, it's faster. (informal)",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ bene: domani non c'è lezione.",
+          a: "sentite",
+          options: ["senta", "sentite", "senti"],
+          en: "Guys, listen carefully: there's no lesson tomorrow. (plural)",
+          g: 0,
+          base: "sentire",
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ qui: l'autobus arriva tra cinque minuti.",
+          a: "aspettate",
+          options: ["aspettate", "aspetta", "aspetti"],
+          en: "Guys, wait here: the bus arrives in five minutes. (plural)",
+          g: 0,
+          base: "aspettare",
+          typed: true
+        },
+        {
+          q: "Bambini, ___ i vostri zaini: usciamo.",
+          a: "prendete",
+          options: ["prenda", "prendete", "prendi"],
+          en: "Children, take your backpacks: we're going out. (plural)",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Michele, ___ questa musica: è bellissima!",
+          a: "senti",
+          options: ["senti", "senta", "sentite"],
+          en: "Michele, listen to this music: it's beautiful! (informal)",
+          g: 0,
+          base: "sentire",
+          typed: true
+        },
+        {
+          q: "Michele, non ___ la televisione fino a tardi!",
+          a: "guardare",
+          options: ["guardi", "guarda", "guardare"],
+          en: "Michele, don't watch television until late! (informal)",
+          g: 0,
+          base: "guardare",
+          typed: true
+        },
+        {
+          q: "Signora, non ___ la finestra: entra la pioggia.",
+          a: "apra",
+          options: ["apra", "apri", "aprire"],
+          en: "Madam, don't open the window: the rain comes in. (formal)",
+          g: 0,
+          base: "aprire",
+          typed: true
+        },
+        {
+          q: "Signore, non ___ qui: è vietato.",
+          a: "parcheggi",
+          options: ["parcheggiare", "parcheggii", "parcheggi"],
+          en: "Sir, don't park here: it's forbidden. (formal)",
+          g: 0,
+          base: "parcheggiare",
+          typed: true
+        },
+        {
+          q: "Signora, ___ bene nella borsa: le chiavi sono lì.",
+          a: "cerchi",
+          options: ["cerci", "cerca", "cerchi"],
+          en: "Madam, look carefully in your bag: the keys are there. (formal)",
+          g: 0,
+          base: "cercare",
+          typed: true
+        },
+        {
+          q: "Signora, ___ a cena da noi sabato!",
+          a: "venga",
+          options: ["vena", "venga", "vieni"],
+          en: "Madam, come to dinner at our place on Saturday! (formal)",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "L'ufficiale ad Agnieszka: «Signora, ___ qui a poppa: Le do un altro giubbotto.»",
+          a: "venga",
+          options: ["venite", "vena", "venga"],
+          en: "The officer to Agnieszka: 'Madam, come here to the stern: I'll give you another life jacket.' (formal)",
+          g: 1,
+          base: "venire",
+          typed: true
+        },
+        {
+          q: "Signore, ___ sempre dritto e poi giri a destra.",
+          a: "vada",
+          options: ["va", "vai", "vada"],
+          en: "Sir, go straight on and then turn right. (formal)",
+          g: 1,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Signora, non ___ in farmacia oggi: è chiusa.",
+          a: "vada",
+          options: ["andare", "vadi", "vada"],
+          en: "Madam, don't go to the pharmacy today: it's closed. (formal)",
+          g: 1,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Signor Pala, ___ attenzione alle scale: sono bagnate.",
+          a: "faccia",
+          options: ["faccia", "fa'", "fai"],
+          en: "Mr Pala, be careful on the stairs: they're wet. (formal)",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Signora, ___ una foto della barca: è bellissima oggi!",
+          a: "faccia",
+          options: ["fai", "faccia", "fa"],
+          en: "Madam, take a photo of the boat: it's beautiful today! (formal)",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Buongiorno, signora, ___: come posso aiutarLa?",
+          a: "mi dica",
+          options: ["mi dica", "mi dici", "si dica"],
+          en: "Good morning, madam, tell me: how can I help you? (formal)",
+          g: 1
+        },
+        {
+          q: "Se vede Ingrid, le ___ di chiamarmi, per favore.",
+          a: "dica",
+          options: ["dica", "dici", "di'"],
+          en: "If you see Ingrid, tell her to call me, please. (formal)",
+          g: 1,
+          base: "dire",
+          typed: true
+        },
+        {
+          q: "L'ufficiale a una ricercatrice: «Signora, ___ tranquilla: questa barca è molto sicura.»",
+          a: "stia",
+          options: ["stai", "stia", "stii"],
+          en: "The officer to a researcher: 'Madam, don't worry: this boat is very safe.' (formal)",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Signore, ___ lontano dalle corde quando salpiamo, per favore.",
+          a: "stia",
+          options: ["sta", "stia", "stii"],
+          en: "Sir, stay away from the ropes when we set sail, please. (formal)",
+          g: 1,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Signora, mi ___ la mano e salga piano: qui è bagnato.",
+          a: "dia",
+          options: ["dii", "dai", "dia"],
+          en: "Madam, give me your hand and come up slowly: it's wet here. (formal)",
+          g: 1
+        },
+        {
+          q: "Signora, ___ pazienza: il treno è in ritardo.",
+          a: "abbia",
+          options: ["abbi", "ha", "abbia"],
+          en: "Madam, please be patient: the train is late. (formal)",
+          g: 1,
+          base: "avere",
+          typed: true
+        },
+        {
+          q: "Signora, ___ al molo domani alle sette e mezza, per favore.",
+          a: "sia",
+          options: ["è", "sia", "sii"],
+          en: "Madam, be at the quay at half past seven tomorrow, please. (formal)",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Professore, ___ un bicchiere d'acqua: fa molto caldo.",
+          a: "beva",
+          options: ["bevi", "beva", "bere"],
+          en: "Professor, drink a glass of water: it's very hot. (formal)",
+          g: 1,
+          base: "bere",
+          typed: true
+        },
+        {
+          q: "Signora, ___ dalla porta a destra, per favore.",
+          a: "esca",
+          options: ["esca", "uscisca", "esci"],
+          en: "Madam, go out through the door on the right, please. (formal)",
+          g: 1,
+          base: "uscire",
+          typed: true
+        },
+        {
+          q: "Signore, ___ le scarpe prima di entrare, per favore.",
+          a: "tolga",
+          options: ["toglia", "tolga", "togli"],
+          en: "Sir, take off your shoes before coming in, please. (formal)",
+          g: 1
+        },
+        {
+          q: "Signora, ___ sull'autobus numero tre e scenda in piazza.",
+          a: "salga",
+          options: ["salga", "sali", "sala"],
+          en: "Madam, get on bus number three and get off in the square. (formal)",
+          g: 1,
+          base: "salire",
+          typed: true
+        },
+        {
+          q: "Signora, ___ in laboratorio fino alle dieci, per favore.",
+          a: "rimanga",
+          options: ["rimani", "rimana", "rimanga"],
+          en: "Madam, stay in the laboratory until ten, please. (formal)",
+          g: 1,
+          base: "rimanere",
+          typed: true
+        },
+        {
+          q: "La valigia? ___ sotto il letto, per favore.",
+          a: "La metta",
+          options: ["Metta la", "La metta", "Mettala"],
+          en: "The suitcase? Put it under the bed, please. (formal)",
+          g: 1
+        },
+        {
+          q: "___, signora: è tutto pronto.",
+          a: "Non si preoccupi",
+          options: ["Si non preoccupi", "Non si preoccupi", "Non preoccupi"],
+          en: "Don't worry, madam: everything is ready. (formal)",
+          g: 1
+        },
+        {
+          q: "Cartello in biblioteca, per tutti: «Si prega di non ___ al telefono.»",
+          a: "parlare",
+          options: ["parlare", "parli", "parlate"],
+          en: "Sign in the library, for everyone: 'Please do not talk on the phone.'",
+          g: 2
+        },
+        {
+          q: "La commessa a un cliente: «___ lo scontrino, per favore.»",
+          a: "Prenda",
+          options: ["Prendere", "Prendete", "Prenda"],
+          en: "The shop assistant to a customer: 'Take your receipt, please.' (formal)",
+          g: 2,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "L'ufficiale a una passeggera: «Signora, non ___ a prua adesso: salpiamo!»",
+          a: "resti",
+          options: ["restare", "restate", "resti"],
+          en: "The officer to a passenger: 'Madam, don't stay at the bow now: we're setting sail!'",
+          g: 2,
+          base: "restare",
+          typed: true
+        },
+        {
+          q: "L'impiegata a un cliente: «___ la Sua firma qui sotto, per favore.»",
+          a: "Metta",
+          options: ["Mettere", "Metta", "Mettete"],
+          en: "The clerk to a customer: 'Put your signature here at the bottom, please.' (formal)",
+          g: 2,
+          base: "mettere",
+          typed: true
+        },
+        {
+          q: "L'impiegato della piscina a una signora: «___ qui il numero del Suo brevetto, per favore.»",
+          a: "Scriva",
+          options: ["Scrivete", "Scriva", "Scrivere"],
+          en: "The pool clerk to a lady: 'Write the number of your certificate here, please.' (formal)",
+          g: 2,
+          base: "scrivere",
+          typed: true
+        },
+        {
+          q: "Il tecnico a una signora: «Non ___ la lavatrice fino a domani.»",
+          a: "accenda",
+          options: ["accendete", "accenda", "accendere"],
+          en: "The technician to a lady: 'Don't switch on the washing machine until tomorrow.'",
+          g: 2,
+          base: "accendere",
+          typed: true
+        },
+        {
+          q: "La guida ai turisti: «___ qui davanti alla chiesa, per favore.»",
+          a: "Aspettate",
+          options: ["Aspetti", "Aspettate", "Aspettare"],
+          en: "The guide to the tourists: 'Wait here in front of the church, please.'",
+          g: 2
+        },
+        {
+          q: "L'insegnante agli studenti: «Non ___ il libro durante l'esame.»",
+          a: "aprite",
+          options: ["aprire", "aprite", "apra"],
+          en: "The teacher to the students: 'Don't open the book during the exam.'",
+          g: 2
+        },
+        {
+          q: "Il responsabile del laboratorio ai ricercatori: «___ in laboratorio: oggi c'è il temporale e la barca non esce.»",
+          a: "Restate",
+          options: ["Restare", "Resti", "Restate"],
+          en: "The head of the laboratory to the researchers: 'Stay in the laboratory: there's a storm today and the boat isn't going out.'",
+          g: 2
+        },
+        {
+          q: "La maestra ai bambini: «Bambini, ___ i giocattoli nella scatola!»",
+          a: "mettete",
+          options: ["metta", "mettete", "mettere"],
+          en: "The teacher to the children: 'Children, put the toys in the box!'",
+          g: 2,
+          base: "mettere",
+          typed: true
+        },
+        {
+          q: "La guida dice ai turisti: «___ restare insieme.»",
+          a: "Vi preghiamo di",
+          options: ["Vi preghiamo", "Vi preghiamo a", "Vi preghiamo di"],
+          en: "The guide says to the tourists: 'Please stay together.'",
+          g: 2
+        },
+        {
+          q: "Cartello alla reception: «Si prega ___ suonare il campanello.»",
+          a: "di",
+          options: ["a", "per", "di"],
+          en: "Sign at the reception: 'Please ring the bell.'",
+          g: 2
+        },
+        {
+          q: "L'insegnante agli studenti prima dell'esame: «Vi ___ di spegnere i cellulari.»",
+          a: "preghiamo",
+          options: ["pregare", "preghi", "preghiamo"],
+          en: "The teacher to the students before the exam: 'Please switch off your mobile phones.'",
+          g: 2
+        },
+        {
+          q: "Cartello in laboratorio: «Guanti ___.»",
+          a: "obbligatori",
+          options: ["obbligatorio", "obbligatori", "obbligatorie"],
+          en: "Sign in the laboratory: 'Gloves compulsory.'",
+          g: 2
+        },
+        {
+          q: "Cartello in palestra: «Scarpe da ginnastica ___.»",
+          a: "obbligatorie",
+          options: ["obbligatorie", "obbligatorio", "obbligatori"],
+          en: "Sign in the gym: 'Gym shoes compulsory.'",
+          g: 2
+        },
+        { q: "Cartello in piscina: «___ di correre.»", a: "Divieto", options: ["Vietato", "Vieta", "Divieto"], en: "Sign at the pool: 'No running.'", g: 2 },
+        {
+          q: "Il responsabile del laboratorio ai ricercatori: «___ preghiamo di leggere la lista di controllo.»",
+          a: "Vi",
+          options: ["Ci", "Vi", "Si"],
+          en: "The head of the laboratory to the researchers: 'Please read the checklist.' (plural)",
+          g: 2
+        },
+        { q: "Chi ha ___ il microscopio dal tavolo?", a: "tolto", options: ["togliuto", "tolto", "toglito"], en: "Who took the microscope off the table?", g: 1 },
+        {
+          q: "Ingrid, hai già ___ i campioni dal frigorifero?",
+          a: "tolto",
+          options: ["tolti", "tolto", "toglito"],
+          en: "Ingrid, have you already taken the samples out of the fridge? (informal)",
+          g: 1
+        },
+        {
+          q: "Con il vento di ieri la barca si è ___ molto.",
+          a: "mossa",
+          options: ["mosso", "mossa", "muovuta"],
+          en: "With yesterday's wind the boat moved a lot.",
+          g: 1
+        },
+        {
+          q: "C'era molto vento, ma il frigorifero di bordo non si è ___.",
+          a: "mosso",
+          options: ["muovuto", "mossi", "mosso"],
+          en: "There was a lot of wind, but the on-board fridge didn't move.",
+          g: 1
+        },
+        {
+          q: "Il giubbotto? Deve ___ prima di uscire dalla cabina.",
+          a: "indossarlo",
+          options: ["lo indossi", "lo indossare", "indossarlo"],
+          en: "The life jacket? You must put it on before you go out of the cabin. (formal)",
+          g: 1
+        },
+        {
+          q: "Le corde? Non ___, per favore: sono per l'equipaggio.",
+          a: "le tocchi",
+          options: ["tocchi le", "le tocca", "le tocchi"],
+          en: "The ropes? Don't touch them, please: they're for the crew. (formal)",
+          g: 1
+        },
+        {
+          q: "Istruzioni per il frigorifero: «1. Scrivere la data sul campione. 2. ___ il campione nel frigorifero. 3. Chiudere bene la porta.»",
+          a: "Mettere",
+          options: ["Metti", "Metta", "Mettere"],
+          en: "Instructions for the fridge: '1. Write the date on the sample. 2. Put the sample in the fridge. 3. Close the door properly.'",
+          g: 2
+        },
+        {
+          q: "Cartello sul frigorifero, per tutti: «1. Non lasciare la porta aperta. 2. Non ___ i campioni senza guanti.»",
+          a: "toccare",
+          options: ["tocchi", "tocca", "toccare"],
+          en: "Sign on the fridge, for everyone: '1. Do not leave the door open. 2. Do not touch the samples without gloves.'",
+          g: 2
+        },
+        {
+          q: "Cartello sulla porta del laboratorio dell'istituto, per tutti: «1. ___ i guanti. 2. Non mangiare e non bere. 3. Pulire il tavolo alla fine.»",
+          a: "Indossare",
+          options: ["Indossa", "Indossi", "Indossare"],
+          en: "Sign on the door of the institute's laboratory, for everyone: '1. Put on gloves. 2. Do not eat or drink. 3. Clean the table at the end.'",
+          g: 2
+        },
+        {
+          q: "Signore, non ___ in laboratorio: fa male ai polmoni di tutti.",
+          a: "fumi",
+          options: ["fuma", "fumare", "fumi"],
+          en: "Sir, don't smoke in the laboratory: it's bad for everyone's lungs. (formal)",
+          g: 0
+        },
+        {
+          q: "L'ufficiale a un ricercatore: «Signore, non si ___: Le chiudo il giubbotto.»",
+          a: "muova",
+          options: ["muovi", "muova", "muovere"],
+          en: "The officer to a researcher: 'Sir, don't move: I'll fasten your life jacket.' (formal)",
+          g: 1
+        },
+        {
+          q: "Signora, ___ i guanti, per favore: in laboratorio ci sono cose pericolose per la pelle.",
+          a: "indossi",
+          options: ["indossare", "indossi", "indossa"],
+          en: "Madam, put on your gloves, please: in the laboratory there are things that are dangerous for the skin. (formal)",
+          g: 0
+        },
+        {
+          q: "Signore, ___ una cassetta alla volta, per favore: così domani non Le fanno male i muscoli delle braccia.",
+          a: "porti",
+          options: ["portare", "porta", "porti"],
+          en: "Sir, carry one box at a time, please: that way your arm muscles won't hurt tomorrow. (formal)",
+          g: 0
+        }
+      ],
+      pratica: {
+        title: "Le istruzioni di sicurezza prima di salpare",
+        setting: "Thursday 28 November, half past seven in the morning, on the boat at the institute's quay, at the stern beside the cabin. The officer gives Agnieszka the safety briefing; Ingrid is loading the equipment with the sailor.",
+        cast: { Ufficiale: "f", Agnieszka: "f" },
+        learner: "Agnieszka",
+        lines: [
+          ["Ufficiale", "Buongiorno! Lei è Agnieszka Nowak, vero? Benvenuta a bordo! Si accomodi.", "Good morning! You're Agnieszka Nowak, aren't you? Welcome aboard! Come in."],
+          ["Agnieszka", "Buongiorno. Sì, sono io. È la prima volta che salgo su una barca come questa.", "Good morning. Yes, that's me. It's the first time I've been on a boat like this."],
+          [
+            "Ufficiale",
+            "Allora ascolti bene. Prenda questo giubbotto di salvataggio e lo indossi subito. Fuori dalla cabina non lo tolga mai.",
+            "Then listen carefully. Take this life jacket and put it on straight away. Outside the cabin, never take it off."
+          ],
+          ["Agnieszka", "Va bene. Ma come lo chiudo?", "All right. But how do I fasten it?"],
+          [
+            "Ufficiale",
+            "Guardi: chiuda qui, sul petto. L'estintore è accanto alla porta della cabina e il salvagente è a poppa. Se qualcuno cade in mare, gridi e butti subito il salvagente.",
+            "Look: fasten it here, on your chest. The fire extinguisher is next to the cabin door and the lifebuoy is at the stern. If someone falls into the sea, shout and throw the lifebuoy at once."
+          ],
+          ["Agnieszka", "Posso andare a prua a guardare la partenza?", "Can I go to the bow to watch the departure?"],
+          [
+            "Ufficiale",
+            "No, quando salpiamo non vada a prua: l'equipaggio lavora con l'ancora e le corde. E non tocchi le corde, per favore.",
+            "No, when we set sail don't go to the bow: the crew works with the anchor and the ropes. And please don't touch the ropes."
+          ],
+          ["Agnieszka", "D'accordo. E dove metto i campioni d'acqua? Ah, e ho un po' paura del mal di mare.", "All right. And where do I put the water samples? Oh, and I'm a little afraid of seasickness."],
+          [
+            "Ufficiale",
+            "Li metta subito nel frigorifero del laboratorio di bordo, con nome, data e ora. Per il mal di mare, stia tranquilla: se non si sente bene, lo dica a me o al comandante e rimanga a poppa, all'aria.",
+            "Put them in the fridge of the on-board laboratory straight away, with the name, date and time. As for seasickness, don't worry: if you don't feel well, tell me or the captain and stay at the stern, in the air."
+          ],
+          [
+            "Agnieszka",
+            "Allora, se ho capito bene: fuori dalla cabina indosso sempre il giubbotto, quando salpiamo non vado a prua, e metto subito i campioni in frigorifero.",
+            "So, if I've understood correctly: outside the cabin I always wear the life jacket, when we set sail I don't go to the bow, and I put the samples in the fridge straight away."
+          ],
+          ["Ufficiale", "Perfetto. Faccia attenzione: oggi a poppa è bagnato. Grazie e buon lavoro!", "Perfect. Be careful: today it's wet at the stern. Thank you, and have a good day's work!"],
+          ["Agnieszka", "Grazie a Lei!", "Thank you!"]
+        ],
+        phrases: [
+          ["Saying it is your first time on board", "È la mia prima volta a bordo.", "It's my first time on board."],
+          ["Asking how to close something", "Come lo chiudo?", "How do I fasten it?"],
+          ["Asking someone to show you", "Mi faccia vedere, per favore.", "Show me, please."],
+          ["Asking where something is", "Dov'è l'estintore, per favore?", "Where is the fire extinguisher, please?"],
+          ["Asking whether you may do something", "Posso andare a prua?", "May I go to the bow?"],
+          ["Asking where to put something", "Dove metto i campioni?", "Where do I put the samples?"],
+          ["Saying you are afraid of seasickness", "Ho paura del mal di mare.", "I'm afraid of seasickness."],
+          ["Asking someone to repeat, in Lei", "Scusi, ripeta, per favore.", "Excuse me, please repeat that."],
+          ["Checking you have understood", "Allora, se ho capito bene, salpiamo alle otto?", "So, if I've understood correctly, we set sail at eight?"]
+        ],
+        tf: [
+          ["L'ufficiale dà un giubbotto di salvataggio ad Agnieszka.", true, "The officer gives Agnieszka a life jacket.", 2],
+          ["Agnieszka è già salita molte volte su una barca come questa.", false, "Agnieszka has already been on a boat like this many times.", 1],
+          ["Fuori dalla cabina Agnieszka può togliere il giubbotto.", false, "Outside the cabin Agnieszka can take off her life jacket.", 2],
+          ["L'estintore è vicino alla porta della cabina.", true, "The fire extinguisher is near the cabin door.", 4],
+          ["Il salvagente è a prua.", false, "The lifebuoy is at the bow.", 4],
+          ["Quando la barca salpa, Agnieszka non deve andare a prua.", true, "When the boat sets sail, Agnieszka must not go to the bow.", 6],
+          ["Agnieszka non ha paura del mal di mare.", false, "Agnieszka isn't afraid of seasickness.", 7],
+          ["Agnieszka deve mettere i campioni in cabina.", false, "Agnieszka has to put the samples in the cabin.", 8]
+        ],
+        order: [[0, 4]]
+      },
+      realia: [
+        {
+          type: "signs",
+          title: "Cartelli a bordo",
+          lines: [
+            "GIUBBOTTO DI SALVATAGGIO OBBLIGATORIO",
+            "DIVIETO DI FUMARE A BORDO",
+            "ESTINTORE: SI PREGA DI NON METTERE OGGETTI DAVANTI",
+            "SALVAGENTE",
+            "ATTENZIONE: PAVIMENTO BAGNATO",
+            "PRUA: SOLO EQUIPAGGIO",
+            "SCARPE CHIUSE OBBLIGATORIE",
+            "VIETATO MANGIARE E BERE IN LABORATORIO",
+            "USCITA DI EMERGENZA",
+            "NON BUTTARE RIFIUTI IN MARE"
+          ],
+          en: "Signs on board\nLIFE JACKET COMPULSORY\nNO SMOKING ON BOARD\nFIRE EXTINGUISHER: PLEASE DO NOT PUT OBJECTS IN FRONT\nLIFEBUOY\nCAUTION: WET FLOOR\nBOW: CREW ONLY\nCLOSED SHOES COMPULSORY\nNO EATING OR DRINKING IN THE LABORATORY\nEMERGENCY EXIT\nDO NOT THROW RUBBISH INTO THE SEA",
+          tf: [
+            ["A bordo il giubbotto di salvataggio è obbligatorio.", true, "On board the life jacket is compulsory.", "GIUBBOTTO DI SALVATAGGIO OBBLIGATORIO"],
+            ["A bordo è permesso fumare.", false, "Smoking is allowed on board.", "DIVIETO DI FUMARE A BORDO"],
+            ["Davanti all'estintore è permesso mettere le borse.", false, "It is allowed to put bags in front of the fire extinguisher.", "ESTINTORE: SI PREGA DI NON METTERE OGGETTI DAVANTI"],
+            ["Il pavimento è bagnato.", true, "The floor is wet.", "ATTENZIONE: PAVIMENTO BAGNATO"],
+            ["Tutti i passeggeri possono andare a prua.", false, "All the passengers can go to the bow.", "PRUA: SOLO EQUIPAGGIO"],
+            ["A bordo le scarpe chiuse sono obbligatorie.", true, "On board closed shoes are compulsory.", "SCARPE CHIUSE OBBLIGATORIE"],
+            ["Sulla barca c'è un'uscita di emergenza.", true, "On the boat there is an emergency exit.", "USCITA DI EMERGENZA"],
+            ["È permesso buttare i rifiuti in mare.", false, "It is allowed to throw rubbish into the sea.", "NON BUTTARE RIFIUTI IN MARE"]
+          ]
+        },
+        {
+          type: "steps",
+          title: "Istituto Talassa - Uscita in barca: lista di controllo",
+          lines: [
+            "Leggere le istruzioni di sicurezza.",
+            "Portare scarpe chiuse, una giacca e un cappello.",
+            "Non portare oggetti di vetro.",
+            "Scrivere sulla lista dei passeggeri allergie e medicine.",
+            "Essere al molo dell'istituto alle 7:30.",
+            "A bordo, indossare sempre il giubbotto di salvataggio fuori dalla cabina.",
+            "Mettere il cellulare in una borsa chiusa.",
+            "Dopo l'uscita, scrivere sul modulo ogni incidente, anche piccolo, entro sera."
+          ],
+          en: "Istituto Talassa - Boat outing: checklist\nRead the safety instructions.\nBring closed shoes, a jacket and a hat.\nDo not bring glass objects.\nWrite allergies and medicines on the passengers' list.\nBe at the institute's quay at 7:30.\nOn board, always wear the life jacket outside the cabin.\nPut your mobile phone in a closed bag.\nAfter the outing, write every incident, even a small one, on the form by the evening.",
+          tf: [
+            ["La lista chiede di leggere le istruzioni di sicurezza.", true, "The list asks you to read the safety instructions.", "Leggere le istruzioni di sicurezza."],
+            ["La lista chiede di portare un cappello.", true, "The list asks you to bring a hat.", "Portare scarpe chiuse, una giacca e un cappello."],
+            ["È permesso portare una bottiglia di vetro.", false, "It is allowed to bring a glass bottle.", "Non portare oggetti di vetro."],
+            ["I passeggeri scrivono allergie e medicine sulla lista dei passeggeri.", true, "The passengers write allergies and medicines on the passengers' list.", "Scrivere sulla lista dei passeggeri allergie e medicine."],
+            ["L'appuntamento al molo è alle 8:00.", false, "The meeting at the quay is at 8:00.", "Essere al molo dell'istituto alle 7:30."],
+            ["I passeggeri mettono il cellulare in una borsa chiusa.", true, "The passengers put their mobile phone in a closed bag.", "Mettere il cellulare in una borsa chiusa."],
+            ["Fuori dalla cabina i passeggeri possono stare senza giubbotto.", false, "Outside the cabin the passengers can be without a life jacket.", "A bordo, indossare sempre il giubbotto di salvataggio fuori dalla cabina."],
+            [
+              "I passeggeri non devono scrivere sul modulo gli incidenti piccoli.",
+              false,
+              "The passengers must not write small incidents on the form.",
+              "Dopo l'uscita, scrivere sul modulo ogni incidente, anche piccolo, entro sera."
+            ]
+          ]
+        },
+        {
+          type: "form",
+          title: "Istituto Talassa - Modulo per gli incidenti a bordo",
+          source: "Sono Agnieszka Nowak. Giovedì 28 novembre, alle 11:20, sono scivolata a poppa mentre portavo una cassetta di campioni: il pavimento era bagnato. Mi sono fatta male al gomito sinistro. Il giubbotto di salvataggio? Sì, lo indossavo. Ingrid Solberg ha visto tutto. L'ufficiale mi ha guardato il braccio: niente di rotto, e ho continuato a lavorare. Il mio cellulare è 351 555 0168.",
+          en: "I am Agnieszka Nowak. On Thursday 28 November, at 11:20, I slipped at the stern while I was carrying a box of samples: the floor was wet. I hurt my left elbow. The life jacket? Yes, I was wearing it. Ingrid Solberg saw everything. The officer looked at my arm: nothing broken, and I went on working. My mobile number is 351 555 0168.",
+          fields: [
+            ["Cognome", "Nowak"],
+            ["Nome", "Agnieszka"],
+            ["Telefono", "351 555 0168", ["3515550168"]],
+            ["Data", "28 novembre", ["28/11", "giovedì 28 novembre"]],
+            ["Ora", "11:20"],
+            ["Luogo", "a poppa", ["poppa"]],
+            ["Parte del corpo", "gomito sinistro", ["il gomito sinistro"]],
+            ["Giubbotto di salvataggio indossato", "sì"],
+            ["Testimone (la persona che ha visto l'incidente)", "Ingrid Solberg"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "announcement",
+          voice: "m",
+          title: "Giovedì in barca",
+          text: "Buongiorno a tutti. Giovedì la barca dell'istituto esce per i campioni d'acqua di Ingrid. Dovete essere al molo alle sette e mezza: la barca salperà alle otto e tornerà alle due. Oggi vi arriva per e-mail la lista di controllo: vi preghiamo di leggerla. Ecco: portare scarpe chiuse, una giacca e un cappello; giubbotto di salvataggio obbligatorio fuori dalla cabina; è vietato fumare a bordo. Vi preghiamo di mettere subito i campioni nel frigorifero, con nome, data e ora. Scrivete sul modulo ogni incidente, anche piccolo, entro sera. Per le domande, chiedete all'ufficiale. Buon lavoro!",
+          en: "Good morning, everyone. On Thursday the institute's boat is going out for Ingrid's water samples. You must be at the quay at half past seven: the boat will set sail at eight and will be back at two. Today the checklist reaches you by e-mail: please read it. Here it is: bring closed shoes, a jacket and a hat; life jacket compulsory outside the cabin; smoking is forbidden on board. Please put the samples in the fridge straight away, with the name, date and time. Write every incident, even a small one, on the form by the evening. If you have questions, ask the officer. Have a good day's work!",
+          questions: [
+            {
+              q: "Perché esce la barca dell'istituto giovedì?",
+              options: ["Per una gita con i turisti", "Per i campioni d'acqua di Ingrid", "Per portare il comandante a Cagliari"],
+              a: 1,
+              en: "Why is the institute's boat going out on Thursday?"
+            },
+            { q: "A che ora salperà la barca?", options: ["Alle otto", "Alle sette e mezza", "Alle due"], a: 0, en: "What time will the boat set sail?" },
+            { q: "Come arriva oggi la lista di controllo?", options: ["Per posta", "Al molo", "Per e-mail"], a: 2, en: "How does the checklist arrive today?" }
+          ]
+        }
+      ],
+      reading: {
+        title: "Il laboratorio di bordo: istruzioni",
+        text: "Prima di entrare nel laboratorio, si lavi le mani e indossi i guanti. Non mangi e non beva niente in laboratorio.\n\nSu tutti i campioni scriva il nome, la data e l'ora. Poi li metta subito in frigorifero.\n\nIl microscopio deve restare sempre sul tavolo, perché la barca si muove: non lo tolga dal tavolo e non lo porti in cabina.\n\nAlcune cose che usiamo in laboratorio sono pericolose per la pelle. Se una di queste cose Le tocca la pelle, la lavi subito con molta acqua e lo dica all'ufficiale. Se si rompe un oggetto di vetro, non tocchi i pezzi con le mani: chiami l'ufficiale.\n\nAlla fine del lavoro pulisca il tavolo e si tolga i guanti. Il microscopio? Lo spenga anche se esce dal laboratorio per pochi minuti.\n\nSi prega di lasciare il laboratorio pulito.",
+        en: "Before entering the laboratory, wash your hands and put on gloves. Do not eat or drink anything in the laboratory.\n\nOn all the samples write the name, the date and the time. Then put them in the fridge straight away.\n\nThe microscope must always stay on the table, because the boat moves: do not take it off the table and do not carry it into the cabin.\n\nSome things we use in the laboratory are dangerous for the skin. If one of these things touches your skin, wash it at once with plenty of water and tell the officer. If a glass object breaks, do not touch the pieces with your hands: call the officer.\n\nAt the end of your work, clean the table and take off your gloves. The microscope? Switch it off even if you leave the laboratory for a few minutes.\n\nPlease leave the laboratory clean.",
+        tf: [
+          ["Prima di entrare nel laboratorio, il ricercatore deve indossare i guanti.", true, "Before entering the laboratory, the researcher must put on gloves.", "si lavi le mani e indossi i guanti"],
+          ["In laboratorio è permesso bere un caffè.", false, "In the laboratory it is allowed to drink a coffee.", "Non mangi e non beva niente in laboratorio"],
+          ["Su ogni campione c'è scritto solo il nome.", false, "On each sample only the name is written.", "scriva il nome, la data e l'ora"],
+          ["I campioni devono andare subito in frigorifero.", true, "The samples must go into the fridge straight away.", "li metta subito in frigorifero"],
+          ["Il microscopio può andare in cabina.", false, "The microscope can go into the cabin.", "non lo porti in cabina"],
+          ["Il microscopio resta sul tavolo perché la barca si muove.", true, "The microscope stays on the table because the boat moves.", "perché la barca si muove"],
+          ["Se si rompe un oggetto di vetro, il ricercatore prende i pezzi con le mani.", false, "If a glass object breaks, the researcher picks up the pieces with his hands.", "non tocchi i pezzi con le mani"],
+          [
+            "Se il ricercatore esce dal laboratorio per pochi minuti, il microscopio può restare acceso.",
+            false,
+            "If the researcher leaves the laboratory for a few minutes, the microscope can stay on.",
+            "Lo spenga anche se esce dal laboratorio per pochi minuti"
+          ]
+        ],
+        questions: [
+          {
+            q: "Che cosa deve fare il ricercatore prima di entrare in laboratorio?",
+            options: ["Spegnere il microscopio", "Lavarsi le mani e indossare i guanti", "Pulire il tavolo"],
+            a: 1,
+            evidence: "si lavi le mani e indossi i guanti",
+            why: {
+              "Pulire il tavolo": "The table is cleaned at the end of the work, not before going in.",
+              "Spegnere il microscopio": "The microscope is switched off at the end or when leaving, not before going in."
+            },
+            en: "What must the researcher do before going into the laboratory?"
+          },
+          {
+            q: "Che cosa deve scrivere il ricercatore su ogni campione?",
+            options: ["Solo la data", "Il nome, la data e l'ora", "Il nome della barca"],
+            a: 1,
+            evidence: "scriva il nome, la data e l'ora",
+            why: {
+              "Solo la data": "The text asks for the name and the time as well as the date.",
+              "Il nome della barca": "The text asks for the name, the date and the time, not the boat's name."
+            },
+            en: "What must the researcher write on each sample?"
+          },
+          {
+            q: "Dove deve mettere i campioni il ricercatore?",
+            options: ["Sul tavolo", "In cabina", "In frigorifero"],
+            a: 2,
+            evidence: "li metta subito in frigorifero",
+            why: {
+              "In cabina": "The cabin is where the microscope must not go; the samples go in the fridge.",
+              "Sul tavolo": "The microscope stays on the table; the samples go in the fridge at once."
+            },
+            en: "Where must the researcher put the samples?"
+          },
+          {
+            q: "Perché il microscopio deve restare sul tavolo?",
+            options: ["Perché la barca si muove", "Perché è molto vecchio", "Perché è pericoloso"],
+            a: 0,
+            en: "Why must the microscope stay on the table?"
+          },
+          {
+            q: "Se una cosa pericolosa tocca la pelle, che cosa deve fare il ricercatore?",
+            options: ["Lavare la pelle e dirlo all'ufficiale", "Andare dal medico", "Chiamare il comandante"],
+            a: 0,
+            evidence: "la lavi subito con molta acqua e lo dica all'ufficiale",
+            why: {
+              "Chiamare il comandante": "The text says to tell the officer, not the captain.",
+              "Andare dal medico": "The text says nothing about a doctor: wash the skin and tell the officer."
+            },
+            en: "If a dangerous thing touches the skin, what must the researcher do?"
+          },
+          {
+            q: "Che cosa deve fare se si rompe un oggetto di vetro?",
+            options: ["Buttare i pezzi in mare", "Prendere i pezzi con le mani", "Chiamare l'ufficiale"],
+            a: 2,
+            en: "What must you do if a glass object breaks?"
+          }
+        ]
+      },
+      writing: {
+        prompt: "You are Ingrid. Rosalba, a new learner, starts your Saturday swimming lessons for adult beginners on Saturday 30 November (municipal pool, 9:00-10:00). Write her an e-mail in Lei about the practical details only: where and when to come, what to bring, whom to ask for at the entrance, and what to do if she is ill that day. Use at least three Lei imperatives, one of them negative.",
+        words: [40, 60],
+        model: "Gentile Rosalba,\n\nbenvenuta al corso di nuoto! Ci vediamo sabato 30 novembre alla piscina comunale, dalle 9:00 alle 10:00. Non arrivi dopo le nove, per favore. Porti il costume e un asciugamano. All'entrata chieda di me, Ingrid. Se quel giorno sta male, mi scriva subito un'e-mail.\n\nA sabato!\nIngrid Solberg"
+      },
+      writing2: { kind: "form", realia: 2, prompt: "Fill in the institute's incident form for Agnieszka from her notes." },
+      speaking: {
+        prompt: "Talk about the safety rules where you work or study.",
+        points: ["what you must wear", "what is forbidden", "what to do if something happens", "one rule you think is useless or important"],
+        model: "Lavoro nel laboratorio di un'università. Lì è obbligatorio indossare i guanti e gli occhiali. È vietato mangiare e bere, e non possiamo lasciare borse sul pavimento. Se succede un incidente, anche piccolo, dobbiamo dirlo subito al direttore e scriverlo su un modulo. Per me il divieto di bere un caffè in laboratorio è un po' troppo severo, ma capisco perché c'è."
+      },
+      roleplay: {
+        scenario: "A new colleague starts work today. Show them round your workplace, calling them Lei: give at least four instructions in the Lei imperative, two of them negative and one with a pronoun (for example Lo metta qui), and answer their question.",
+        role: "a new colleague on the first day at work",
+        starter: "Buongiorno! Sono la nuova collega. Mi fa vedere dove lavoriamo?"
+      },
+      culture: "In Italy, emergencies at sea are answered by the coast guard (la Guardia costiera) on the free number 1530, and 112 is the European emergency number. On boats and ferries the safety briefing and the signs are in Italian and often in English too. The Lei imperative is everywhere in daily life: Prego, si accomodi (come in, take a seat), Mi dica (how can I help?), Senta, scusi (excuse me).",
+      tasks: [
+        {
+          t: "match",
+          kind: "signs",
+          pairs: [
+            ["DIVIETO DI NUOTARE", "In quest'acqua non si può nuotare."],
+            ["ATTENZIONE: SCALE BAGNATE", "Le scale sono bagnate: è facile scivolare."],
+            ["USCITA DI EMERGENZA", "Questa porta serve quando c'è un pericolo."],
+            ["GUANTI OBBLIGATORI", "Qui tutti devono indossare i guanti."],
+            ["CABINA DEL COMANDANTE: SOLO EQUIPAGGIO", "I passeggeri non possono entrare qui."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Vieni domani!", "Venga domani!"],
+            ["Esci subito!", "Esca subito!"],
+            ["Fai attenzione!", "Faccia attenzione!"],
+            ["Stai tranquillo!", "Stia tranquillo!"],
+            ["Prendi il treno!", "Prenda il treno!"],
+            ["Non toccare!", "Non tocchi!"]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Who says it: the officer or the passenger?",
+          bins: ["the officer", "the passenger"],
+          items: [
+            ["Prenda questo giubbotto.", 0],
+            ["Come lo chiudo?", 1],
+            ["Non vada a prua.", 0],
+            ["Dove metto i campioni?", 1],
+            ["Posso andare a prua?", 1],
+            ["Benvenuta a bordo!", 0],
+            ["Ho un po' paura del mal di mare.", 1],
+            ["Faccia attenzione: è bagnato.", 0]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Lei imperative: from an -are verb, or from an -ere / -ire verb?",
+          bins: ["from an -are verb", "from an -ere or -ire verb"],
+          items: [["aspetti", 0], ["paghi", 0], ["cerchi", 0], ["mangi", 0], ["prenda", 1], ["senta", 1], ["finisca", 1], ["apra", 1]]
+        },
+        {
+          t: "passage",
+          title: "Prima di salpare",
+          text: "L'ufficiale dice a un ricercatore: «Signore, ___ il giubbotto di salvataggio e ___ qui con me, a poppa. Quando salpiamo, non ___ l'ancora e ___ attenzione alle corde. Se ha domande, mi ___.»",
+          gaps: [
+            { a: "indossi", base: "indossare" },
+            { a: "rimanga", options: ["rimanga", "rimani", "rimana"] },
+            { a: "tocchi", base: "toccare" },
+            { a: "faccia", options: ["faccia", "fai", "fa"] },
+            { a: "chiami", base: "chiamare" }
+          ],
+          en: "The officer says to a researcher: 'Sir, put on the life jacket and stay here with me, at the stern. When we set sail, don't touch the anchor and be careful with the ropes. If you have questions, call me.'"
+        },
+        { t: "transform", how: "pronoun", from: "Butti i rifiuti nel cassonetto.", a: "Li butti nel cassonetto.", en: "Throw them in the bin. (formal)" },
+        { t: "transform", how: "formal", from: "Vieni con me al molo.", a: "Venga con me al molo.", en: "Come with me to the quay. (formal)" },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Non lasciare aperto il frigorifero.",
+          a: "Non lasci aperto il frigorifero.",
+          en: "Don't leave the fridge open. (formal)",
+          also: ["Non lasci il frigorifero aperto."]
+        },
+        { t: "transform", how: "formal", from: "Stai a poppa con me.", a: "Stia a poppa con me.", en: "Stay at the stern with me. (formal)" },
+        { t: "transform", how: "pronoun", from: "Chiuda bene la porta del frigorifero.", a: "La chiuda bene.", en: "Close it properly. (formal)" },
+        { t: "transform", how: "negative", from: "Salga sulla barca adesso.", a: "Non salga sulla barca adesso.", en: "Don't get on the boat now. (formal)" },
+        { t: "transform", how: "negative", from: "Esca dal laboratorio.", a: "Non esca dal laboratorio.", en: "Don't leave the laboratory. (formal)" }
+      ]
     }
   ]
 });
