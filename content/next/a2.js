@@ -10832,6 +10832,1053 @@ ITALIANO.register({
         { t: "transform", how: "negative", from: "Salga sulla barca adesso.", a: "Non salga sulla barca adesso.", en: "Don't get on the boat now. (formal)" },
         { t: "transform", how: "negative", from: "Esca dal laboratorio.", a: "Non esca dal laboratorio.", en: "Don't leave the laboratory. (formal)" }
       ]
+    },
+    {
+      id: "a2-12",
+      title: "Febbre di notte",
+      subtitle: "A fever at night",
+      goals: [
+        "Say what someone is doing now, what was going on and what is about to happen",
+        "Describe symptoms on the phone and get help out of hours",
+        "Give advice and encouragement with tu, noi and voi imperatives, also of reflexive verbs",
+        "Say how something is done (adverbs in -mente)",
+        "Read a leaflet on which health service to use and a dosage leaflet"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "symptoms, illness and intolerances", from: 0, to: 15 },
+        { en: "medicines and doses", from: 16, to: 28 },
+        { en: "health services", from: 29, to: 42 }
+      ],
+      vocab: [
+        ["riposarsi", "to rest", "La domenica mi riposo.", "On Sundays I rest."],
+        ["il sintomo", "symptom", "Quali sintomi ha, signora?", "What symptoms do you have, madam?"],
+        ["ammalarsi", "to fall ill", "D'inverno mi ammalo spesso.", "In winter I often fall ill."],
+        ["i brividi", "shivers", "Ho freddo e ho i brividi.", "I'm cold and I have shivers."],
+        ["la debolezza", "weakness", "Dopo l'influenza ho ancora un po' di debolezza.", "After the flu I still have a bit of weakness."],
+        ["debole", "weak", "Il nonno è ancora debole dopo la febbre.", "Grandpa is still weak after the fever."],
+        ["tossire", "to cough", "Di notte tossisco molto.", "At night I cough a lot."],
+        ["starnutire", "to sneeze", "Quando c'è il sole starnutisco sempre.", "When it's sunny I always sneeze."],
+        ["vomitare", "to be sick, to vomit", "Il bambino ha vomitato due volte questa notte.", "The child was sick twice during the night."],
+        ["il mal di stomaco", "stomach ache", "Dopo cena ho avuto un forte mal di stomaco.", "After dinner I had a bad stomach ache."],
+        ["l'insonnia", "insomnia", "Mia madre soffre di insonnia da anni.", "My mother has suffered from insomnia for years."],
+        ["soffrire di", "to suffer from", "Soffro di mal di testa da quando ero ragazzo.", "I have suffered from headaches since I was a boy."],
+        ["sentirsi giù", "to feel down", "Con questo tempo grigio mi sento giù.", "With this grey weather I feel down."],
+        ["intollerante", "intolerant", "Mio fratello è intollerante al latte e non mangia formaggio.", "My brother is intolerant to milk and doesn't eat cheese."],
+        ["il glutine", "gluten", "Questo pane è senza glutine.", "This bread is gluten-free."],
+        ["i latticini", "dairy products", "Non mangio latticini: niente latte e niente formaggio.", "I don't eat dairy products: no milk and no cheese."],
+        ["il farmaco", "medicine, drug", "Per questo farmaco serve la ricetta del medico.", "For this medicine you need the doctor's prescription."],
+        ["la compressa", "tablet", "Prendo una compressa dopo pranzo.", "I take a tablet after lunch."],
+        ["la bustina", "sachet", "Metti la bustina in un bicchiere d'acqua.", "Put the sachet in a glass of water."],
+        ["la supposta", "suppository", "Il farmacista mi ha consigliato le supposte per mio figlio.", "The pharmacist recommended suppositories for my son."],
+        ["la pomata", "ointment", "Metto questa pomata sul ginocchio due volte al giorno.", "I put this ointment on my knee twice a day."],
+        ["il cerotto", "plaster", "Nello zaino porto sempre dei cerotti.", "I always carry some plasters in my rucksack."],
+        ["il termometro", "thermometer", "Il termometro è in bagno, accanto allo specchio.", "The thermometer is in the bathroom, next to the mirror."],
+        ["l'antidolorifico", "painkiller", "Ho mal di denti: hai un antidolorifico?", "I have toothache: do you have a painkiller?"],
+        ["la dose", "dose", "Non prenda più di una dose ogni quattro ore.", "Don't take more than one dose every four hours."],
+        ["il foglietto illustrativo", "package leaflet", "Il foglietto illustrativo è dentro la scatola.", "The package leaflet is inside the box."],
+        ["a digiuno", "on an empty stomach", "Prendi questa compressa a digiuno, prima di colazione.", "Take this tablet on an empty stomach, before breakfast."],
+        ["la camomilla", "camomile tea", "La sera bevo una camomilla calda.", "In the evening I drink a hot camomile tea."],
+        ["misurare", "to measure; to take (a temperature)", "Misuro la febbre a mia figlia ogni tre ore.", "I take my daughter's temperature every three hours."],
+        ["la guardia medica", "out-of-hours doctor service", "Di notte il mio medico non risponde: chiamo la guardia medica.", "At night my doctor doesn't answer: I call the out-of-hours doctor service."],
+        ["il pronto soccorso", "emergency department", "L'ospedale ha un pronto soccorso aperto giorno e notte.", "The hospital has an emergency department open day and night."],
+        ["la farmacia di turno", "duty pharmacy", "Domenica la farmacia di turno è quella in piazza.", "On Sunday the duty pharmacy is the one in the square."],
+        ["il medico di famiglia", "family doctor", "Il mio medico di famiglia è in studio dal lunedì al venerdì.", "My family doctor is at the surgery from Monday to Friday."],
+        ["l'ambulanza", "ambulance", "L'ambulanza è arrivata in dieci minuti.", "The ambulance arrived in ten minutes."],
+        ["la sala d'attesa", "waiting room", "Nella sala d'attesa ci sono sei persone.", "There are six people in the waiting room."],
+        ["il paziente", "patient", "Il medico visita un paziente alla volta.", "The doctor examines one patient at a time."],
+        ["la visita", "examination, visit", "La visita dal dentista è alle quattro.", "The check-up at the dentist's is at four."],
+        ["il certificato medico", "medical certificate", "Per la palestra serve un certificato medico.", "For the gym you need a medical certificate."],
+        ["la tessera sanitaria", "health card", "Porta la tessera sanitaria quando vai in farmacia.", "Take your health card when you go to the pharmacy."],
+        ["urgente", "urgent", "Non è urgente: chiamo il medico domani mattina.", "It isn't urgent: I'll call the doctor tomorrow morning."],
+        ["grave", "serious", "Il problema non è grave: è solo un raffreddore.", "The problem isn't serious: it's only a cold."],
+        ["il codice", "code (triage colour)", "Al pronto soccorso gli hanno dato un codice verde.", "At the emergency department they gave him a green code."],
+        ["il turno", "turn, shift", "Questa settimana il mio turno in ospedale è di notte.", "This week my shift at the hospital is at night."]
+      ],
+      grammar: [
+        {
+          h: "Stare + gerund; stare per + infinitive",
+          table: [
+            ["io", "sto parlando", "I am speaking"],
+            ["tu", "stai prendendo", "you are taking"],
+            ["lui / lei / Lei", "sta dormendo", "he / she is sleeping, you (formal) are sleeping"],
+            ["noi", "stiamo facendo", "we are doing"],
+            ["voi", "state dicendo", "you (all) are saying"],
+            ["loro", "stanno bevendo", "they are drinking"],
+            ["io", "stavo uscendo", "I was going out"],
+            ["lui / lei / Lei", "sta per partire", "he / she is about to leave, you (formal) are about to leave"]
+          ],
+          tcols: "sie",
+          body: "Use the present of **stare** + the gerund to say that an action is going on at this moment (**Efisio sta dormendo**) or in these days (**In questo periodo sto lavorando molto**, these days I'm working a lot). To make the gerund, **-are** verbs take **-ando** (**parlando**), and **-ere** and **-ire** verbs take **-endo** (**prendendo**, **dormendo**). **Fare**, **dire** and **bere** use the longer stem you met in the imperfetto: **facendo**, **dicendo**, **bevendo**. Reflexive and other pronouns go before **stare**: **si sta riposando**, **lo sto facendo**.\n\nThis form is narrower than English -ing. The simple present can also say what is happening now (**Che fai?**), and stare + gerund is never used for a plan: **Parto domenica** (I'm leaving on Sunday), never sto partendo domenica. It is not used with **stare** itself either.\n\nThe imperfetto of stare (**stavo**, **stavi**, **stava** ...) + the gerund says what was going on when something else happened; the event that came in is in the passato prossimo: **Stavo leggendo quando ha telefonato Efisio.**\n\n**Stare per** + infinitive says that something is about to happen: **Sto per uscire**. In the imperfetto it says that something was about to happen, and often it then did not: **Stavo per chiamare Bonaria, ma era tardi.**\n\nA new irregular participle: **soffrire di** (to suffer from) gives **sofferto**: **Efisio non ha mai sofferto di mal di mare.**",
+          examples: [
+            ["Mentre Ingrid parla con il medico, Efisio sta bevendo un po' d'acqua.", "While Ingrid is talking to the doctor, Efisio is drinking a little water."],
+            ["Stavo per andare a letto quando ha telefonato Efisio.", "I was about to go to bed when Efisio phoned."],
+            ["Nour sta per uscire: tra dieci minuti comincia a lavorare.", "Nour is about to go out: in ten minutes she starts work."],
+            ["Che cosa sta facendo adesso il paziente?", "What is the patient doing now?"]
+          ]
+        },
+        {
+          h: "Noi and voi imperatives; reflexive imperatives with pronouns",
+          table: [
+            ["noi", "Chiamiamo la guardia medica!", "Let's call the out-of-hours doctor!"],
+            ["noi", "Non aspettiamo domani!", "Let's not wait until tomorrow!"],
+            ["voi", "Bevete molta acqua!", "Drink plenty of water! (you all)"],
+            ["tu", "Riposati!", "Rest!"],
+            ["tu", "Non ti alzare! / Non alzarti!", "Don't get up!"],
+            ["noi", "Riposiamoci un po'!", "Let's rest a bit!"],
+            ["voi", "Riguardatevi!", "Look after yourselves!"],
+            ["voi", "Non vi preoccupate! / Non preoccupatevi!", "Don't worry! (you all)"],
+            ["Lei", "Si riposi! / Non si alzi!", "Rest! / Don't get up! (formal)"]
+          ],
+          tcols: "sie",
+          body: "The **noi** imperative means let's ...: it is the same as the noi present. **Andiamo!** **Chiamiamo la guardia medica!** **Facciamo due passi!** The negative puts **non** before the same form: **Non aspettiamo!**\n\nThe **voi** imperative (A1) is the voi present, except **siate** (essere), **abbiate** (avere) and **sappiate** (sapere).\n\nWith a reflexive verb, the pronoun is joined to the end of the tu, noi and voi imperative, and the stress stays where it was: **Riposati!** (tu), **Riposiamoci!** (noi), **Riposatevi!** (voi). An object comes after the verb: **Lavati le mani**, **Laviamoci le mani**.\n\nIn the negative the pronoun can go before the verb or be joined to it, and both are right: tu **Non ti alzare!** or **Non alzarti!** (with the infinitive, as in A1), noi **Non ci fermiamo!** or **Non fermiamoci!**, voi **Non vi preoccupate!** or **Non preoccupatevi!**. With **Lei** (a2-11) the pronoun goes before the verb: **Si riposi**, **Non si preoccupi**.\n\nNow you can understand some common formulas: **Non ti preoccupare** (don't worry), **Riguardati!** (look after yourself), **Rimettiti presto!** (get well soon). **Figurati!** stays a fixed expression.",
+          examples: [
+            ["Efisio, non ti alzare: riposati!", "Efisio, don't get up: rest!"],
+            ["Domenica, se stai bene, andiamo al porto!", "On Sunday, if you're well, let's go to the port!"],
+            ["Amici, lavatevi spesso le mani e riposatevi!", "Friends, wash your hands often and rest!"],
+            ["Riposati, Efisio! E Lei, signora, si riposi!", "Rest, Efisio! And you, madam, rest!"]
+          ]
+        },
+        {
+          h: "Adverbs in -mente",
+          table: [
+            ["lento", "lentamente", "slowly"],
+            ["tranquillo", "tranquillamente", "calmly, peacefully"],
+            ["sicuro", "sicuramente", "certainly, surely"],
+            ["veloce", "velocemente", "quickly"],
+            ["gentile", "gentilmente", "kindly"],
+            ["facile", "facilmente", "easily"],
+            ["regolare", "regolarmente", "regularly"],
+            ["buono", "bene", "well"]
+          ],
+          tcols: "iie",
+          body: "Many adverbs that say how something is done are made from an adjective + **-mente**. Most adjectives in -o add it to the feminine singular: **lento** → **lenta** → **lentamente**, **tranquillo** → **tranquillamente**, **sicuro** → **sicuramente**. Adjectives in **-e** simply add -mente: **veloce** → **velocemente**.\n\nAdjectives that end in a vowel + **-le** or a vowel + **-re** drop the final -e first: **gentile** → **gentilmente**, **facile** → **facilmente**, **regolare** (regular) → **regolarmente**.\n\nTwo common adverbs are not made this way: **buono** → **bene**, **cattivo** → **male**. And many common adverbs do not end in -mente at all: **piano**, **forte**, **presto**, **subito**, **spesso**.\n\nThe adverb usually comes after the verb: **Respira tranquillamente**. It is compared like an adjective (a2-07): **più lentamente**, **meno velocemente**.",
+          examples: [
+            ["Efisio adesso respira tranquillamente.", "Efisio is breathing calmly now."],
+            ["Prenda questo farmaco regolarmente, ogni otto ore.", "Take this medicine regularly, every eight hours."],
+            ["Scusi, può parlare più lentamente?", "Excuse me, can you speak more slowly?"],
+            ["Sicuramente è l'influenza: anche mio fratello ha la febbre.", "It's surely the flu: my brother has a fever too."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Buonasera, che problema ha?", "Good evening, what's the problem?"],
+        ["Oggi mi sento giù, non so perché.", "Today I feel down, I don't know why."],
+        ["Non riesco a dormire per la tosse.", "I can't sleep because of the cough."],
+        ["Non ti preoccupare, adesso sto meglio.", "Don't worry, I'm better now."],
+        ["Non si preoccupi, La aiuto io.", "Don't worry, I'll help you."],
+        ["Riguardati! Ti chiamo domani mattina.", "Look after yourself! I'll call you tomorrow morning."],
+        ["Ieri mi sono fatto male a una gamba.", "Yesterday I hurt my leg."],
+        ["Dottore, mi fa male qui.", "Doctor, it hurts here."],
+        ["Scusa, che cosa stai facendo adesso?", "Sorry, what are you doing now?"],
+        ["Sto per uscire, ti chiamo dopo.", "I'm about to go out, I'll call you later."],
+        ["Ho la febbre a trentotto e mezzo.", "I have a temperature of thirty-eight and a half."],
+        ["Ho i brividi e un po' di tosse.", "I have shivers and a bit of a cough."],
+        ["Sono intollerante ai latticini.", "I'm intolerant to dairy products."],
+        ["Prendo una compressa ogni otto ore.", "I take a tablet every eight hours."],
+        ["Scusi, dov'è la farmacia di turno?", "Excuse me, where is the duty pharmacy?"],
+        ["Chiamiamo subito la guardia medica.", "Let's call the out-of-hours doctor right away."],
+        ["Non è niente di grave, tranquillo.", "It's nothing serious, don't worry."],
+        ["Rimettiti presto, mi raccomando!", "Get well soon, mind you do!"],
+        ["Parli più lentamente, per favore.", "Please speak more slowly."],
+        ["Sto prendendo un antibiotico per la gola.", "I'm taking an antibiotic for my throat."]
+      ],
+      dialogue: {
+        title: "Una minestra per Efisio",
+        setting: "Friday 6 December, about 18:30. On her way home from work Ingrid knocks at Efisio's door on the ground floor; he opens and they go into his kitchen. His cat is asleep on a chair.",
+        cast: { Ingrid: "f", Efisio: "m" },
+        lines: [
+          ["Ingrid", "Ciao, Efisio! Sei già in piedi? Che cosa stai facendo?", "Hi, Efisio! Are you up already? What are you doing?"],
+          [
+            "Efisio",
+            "Ciao, Ingrid! Sto preparando una minestra di verdura. Sto guarendo: da ieri sera non ho più la febbre.",
+            "Hi, Ingrid! I'm making a vegetable soup. I'm getting better: I haven't had a fever since yesterday evening."
+          ],
+          ["Ingrid", "Che bello! Però sei ancora debole. Riposati: finisco io la minestra.", "That's great! But you're still weak. Rest: I'll finish the soup."],
+          [
+            "Efisio",
+            "Grazie. Sai, mi sento un po' giù: non esco di casa da martedì. Guarda il gatto, invece: sta dormendo tranquillamente sulla sedia. Almeno lui non si annoia!",
+            "Thanks. You know, I feel a bit down: I haven't been out of the house since Tuesday. Look at the cat, though: it's sleeping peacefully on the chair. At least it doesn't get bored!"
+          ],
+          ["Ingrid", "Lui sta benissimo! E tu prendi ancora le compresse?", "It's doing very well! And are you still taking the tablets?"],
+          [
+            "Efisio",
+            "No, non le prendo più. Bonaria è venuta mercoledì e giovedì. Mercoledì stava per prendere un giorno di ferie, ma le ho detto di no.",
+            "No, I don't take them any more. Bonaria came on Wednesday and Thursday. On Wednesday she was about to take a day off, but I told her not to."
+          ],
+          [
+            "Ingrid",
+            "Hai fatto bene. E martedì notte hai chiamato me: per fortuna avevo la tua chiave sul portachiavi rosso!",
+            "You did the right thing. And on Tuesday night you called me: luckily I had your key on the red key ring!"
+          ],
+          ["Efisio", "Sì, stavo per chiamare Bonaria, ma abita lontano. Grazie di tutto, Ingrid.", "Yes, I was about to call Bonaria, but she lives far away. Thank you for everything, Ingrid."],
+          ["Ingrid", "Prego! Senti, domenica, se stai bene, facciamo due passi al porto. Andiamo piano, eh?", "You're welcome! Listen, on Sunday, if you're well, let's take a little walk to the port. Let's go slowly, OK?"],
+          [
+            "Efisio",
+            "Volentieri! Il ventidue dicembre prenderò il traghetto e poi il treno per Torino, e voglio stare bene.",
+            "Gladly! On the twenty-second of December I'll take the ferry and then the train to Turin, and I want to be well."
+          ],
+          ["Ingrid", "Allora mangia regolarmente e non uscire con il maestrale: il freddo fa male ai polmoni!", "Then eat regularly and don't go out when the mistral is blowing: the cold is bad for your lungs!"],
+          ["Efisio", "Va bene, va bene. E non ti preoccupare per me!", "All right, all right. And don't worry about me!"],
+          ["Ingrid", "Ma certo che mi preoccupo! Riguardati, e a domenica!", "Of course I worry! Look after yourself, and see you on Sunday!"]
+        ],
+        questions: [
+          {
+            q: "Che cosa sta facendo Efisio quando arriva Ingrid?",
+            options: ["Sta dormendo.", "Sta preparando una minestra.", "Sta prendendo le compresse."],
+            a: 1,
+            en: "What is Efisio doing when Ingrid arrives?"
+          },
+          { q: "Da quando Efisio non ha più la febbre?", options: ["Da ieri sera", "Da mercoledì", "Da martedì notte"], a: 0, en: "Since when has Efisio had no fever?" },
+          { q: "Come si sente Efisio?", options: ["Benissimo", "Molto allegro", "Un po' giù"], a: 2, en: "How does Efisio feel?" },
+          { q: "Dove dorme il gatto?", options: ["Sul letto", "Sulla sedia", "Sul divano"], a: 1, en: "Where is the cat sleeping?" },
+          {
+            q: "Efisio prende ancora le compresse?",
+            options: ["No, non le prende più", "Sì, ogni otto ore", "Sì, solo la sera"],
+            a: 0,
+            en: "Is Efisio still taking the tablets?"
+          },
+          {
+            q: "Che cosa voleva fare Bonaria mercoledì?",
+            options: ["Chiamare il medico", "Andare a Torino", "Prendere un giorno di ferie"],
+            a: 2,
+            en: "What did Bonaria want to do on Wednesday?"
+          }
+        ],
+        order: [[3, 7]]
+      },
+      drills: [
+        {
+          q: "Scusa, ti chiamo dopo: ___ mangiando.",
+          a: "sto",
+          options: ["stai", "sto", "sono"],
+          en: "Sorry, I'll call you later: I'm eating.",
+          g: 0,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Efisio, che cosa ___ cucinando di buono?",
+          a: "stai",
+          options: ["stanno", "stai", "stiamo"],
+          en: "Efisio, what good things are you cooking? (informal)",
+          g: 0,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "I miei vicini ___ guardando un film: sento la televisione.",
+          a: "stanno",
+          options: ["stanno", "stiamo", "sono"],
+          en: "My neighbours are watching a film: I can hear the television.",
+          g: 0,
+          base: "stare",
+          typed: true
+        },
+        {
+          q: "Non possiamo uscire: ___ aspettando il tecnico.",
+          a: "stiamo",
+          options: ["siamo", "state", "stiamo"],
+          en: "We can't go out: we're waiting for the technician.",
+          g: 0,
+          base: "stare",
+          typed: true
+        },
+        { q: "Ragazzi, che cosa ___ scrivendo?", a: "state", options: ["stai", "siete", "state"], en: "Guys, what are you writing?", g: 0, base: "stare", typed: true },
+        {
+          q: "L'infermiere sta ___ la febbre al paziente.",
+          a: "misurando",
+          options: ["misurato", "misurando", "misurendo"],
+          en: "The nurse is taking the patient's temperature.",
+          g: 0,
+          base: "misurare",
+          typed: true
+        },
+        {
+          q: "Ingrid sta ___ al telefono con il medico.",
+          a: "parlando",
+          options: ["parlato", "parlando", "parlendo"],
+          en: "Ingrid is talking to the doctor on the phone.",
+          g: 0,
+          base: "parlare",
+          typed: true
+        },
+        {
+          q: "Il gatto di Efisio sta ___ con un pezzo di carta.",
+          a: "giocando",
+          options: ["giocato", "giocando", "giocendo"],
+          en: "Efisio's cat is playing with a piece of paper.",
+          g: 0,
+          base: "giocare",
+          typed: true
+        },
+        {
+          q: "In farmacia Michele sta ___ le medicine per Mirella.",
+          a: "comprando",
+          options: ["comprato", "comprando", "comprare"],
+          en: "At the pharmacy Michele is buying the medicines for Mirella.",
+          g: 0,
+          base: "comprare",
+          typed: true
+        },
+        {
+          q: "Mia sorella sta ___ un'e-mail al medico.",
+          a: "scrivendo",
+          options: ["scritto", "scrivando", "scrivendo"],
+          en: "My sister is writing an e-mail to the doctor.",
+          g: 0,
+          base: "scrivere",
+          typed: true
+        },
+        {
+          q: "Senti? Il nonno sta ___ di nuovo.",
+          a: "tossendo",
+          options: ["tossito", "tossando", "tossendo"],
+          en: "Do you hear? Grandpa is coughing again.",
+          g: 0,
+          base: "tossire",
+          typed: true
+        },
+        {
+          q: "Aspetta, sto ___ il foglietto illustrativo.",
+          a: "leggendo",
+          options: ["letto", "leggiando", "leggendo"],
+          en: "Wait, I'm reading the package leaflet.",
+          g: 0,
+          base: "leggere",
+          typed: true
+        },
+        {
+          q: "Non posso uscire: sto ___ i compiti.",
+          a: "facendo",
+          options: ["facendo", "faccendo", "fando"],
+          en: "I can't go out: I'm doing my homework.",
+          g: 0,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Scusi, non capisco: che cosa sta ___?",
+          a: "dicendo",
+          options: ["dicando", "dicendo", "direndo"],
+          en: "Sorry, I don't understand: what are you saying? (formal)",
+          g: 0,
+          base: "dire",
+          typed: true
+        },
+        {
+          q: "Efisio sta ___ una camomilla calda.",
+          a: "bevendo",
+          options: ["bevendo", "berendo", "bevando"],
+          en: "Efisio is drinking a hot camomile tea.",
+          g: 0,
+          base: "bere",
+          typed: true
+        },
+        { q: "___ uscendo quando ha telefonato Bonaria.", a: "Stavo", options: ["Stavo", "Sono stato", "Sto"], en: "I was going out when Bonaria phoned.", g: 0 },
+        {
+          q: "Sabato stavo cucinando quando Kenji mi ___.",
+          a: "ha chiamato",
+          options: ["chiama", "ha chiamato", "sta chiamando"],
+          en: "On Saturday I was cooking when Kenji called me.",
+          g: 0
+        },
+        { q: "Corri, il traghetto sta ___ partire!", a: "per", options: ["per", "di", "a"], en: "Run, the ferry is about to leave!", g: 0 },
+        {
+          q: "La cena è pronta: ___.",
+          a: "sto per mangiare",
+          options: ["sto mangiando", "sto per mangiare", "sto per a mangiare"],
+          en: "Dinner is ready: I'm about to eat.",
+          g: 0
+        },
+        {
+          q: "Il ventidue dicembre Efisio ___ per Torino.",
+          a: "parte",
+          options: ["sta per partire", "sta partendo", "parte"],
+          en: "On the twenty-second of December Efisio is leaving for Turin.",
+          g: 0
+        },
+        {
+          q: "Hai la febbre, papà: ___ e bevi molta acqua!",
+          a: "riposati",
+          options: ["riposatevi", "riposati", "ti riposa"],
+          en: "You have a fever, Dad: rest and drink plenty of water!",
+          g: 1,
+          base: "riposarsi",
+          typed: true
+        },
+        {
+          q: "Nonna, non ___: torno presto!",
+          a: "ti preoccupare",
+          options: ["ti preoccupare", "si preoccupa", "preoccupati"],
+          en: "Grandma, don't worry: I'll be back soon!",
+          g: 1,
+          base: "preoccuparsi",
+          also: ["preoccuparti"],
+          typed: true
+        },
+        {
+          q: "Hai la febbre: non ___ dal letto oggi!",
+          a: "alzarti",
+          options: ["ti alza", "alzarti", "alzati"],
+          en: "You have a fever: don't get up from bed today!",
+          g: 1,
+          base: "alzarsi",
+          also: ["ti alzare"],
+          typed: true
+        },
+        {
+          q: "Kenji, hai riparato la bicicletta: ___ le mani prima di mangiare!",
+          a: "lavati",
+          options: ["ti lava", "lavati", "lavatevi"],
+          en: "Kenji, you've repaired the bike: wash your hands before eating!",
+          g: 1,
+          base: "lavarsi",
+          typed: true
+        },
+        {
+          q: "Fa freddo e c'è il maestrale: ___, Efisio!",
+          a: "riguardati",
+          options: ["si riguarda", "riguardati", "ti riguarda"],
+          en: "It's cold and the mistral is blowing: look after yourself, Efisio! (informal)",
+          g: 1,
+          base: "riguardarsi",
+          typed: true
+        },
+        {
+          q: "Signora, Lei è molto stanca: ___ un po'!",
+          a: "si riposi",
+          options: ["si riposa", "si riposi", "riposatevi"],
+          en: "Madam, you're very tired: rest a bit! (formal)",
+          g: 1,
+          base: "riposarsi",
+          typed: true
+        },
+        {
+          q: "Non ___, signora: non è grave.",
+          a: "si preoccupi",
+          options: ["si preoccupa", "si preoccupi", "ti preoccupare"],
+          en: "Don't worry, madam: it isn't serious. (formal)",
+          g: 1,
+          base: "preoccuparsi",
+          typed: true
+        },
+        {
+          q: "Dottore, ___ un momento, per favore: ho una domanda.",
+          a: "si fermi",
+          options: ["si ferma", "fermatevi", "si fermi"],
+          en: "Doctor, stop a moment, please: I have a question. (formal)",
+          g: 1,
+          base: "fermarsi",
+          typed: true
+        },
+        {
+          q: "Signora, domani mattina ___ di prendere la compressa a digiuno.",
+          a: "si ricordi",
+          options: ["si ricordi", "si ricorda", "ricordatevi"],
+          en: "Madam, tomorrow morning remember to take the tablet on an empty stomach. (formal)",
+          g: 1,
+          base: "ricordarsi",
+          typed: true
+        },
+        {
+          q: "Siamo stanchi: ___ un po' prima di continuare!",
+          a: "riposiamoci",
+          options: ["riposiamosi", "riposiamoci", "riposatevi"],
+          en: "We're tired: let's rest a bit before going on!",
+          g: 1,
+          base: "riposarsi",
+          typed: true
+        },
+        { q: "Torniamo a casa e ___ le mani!", a: "laviamoci", options: ["lavatevi", "laviamosi", "laviamoci"], en: "Let's go home and wash our hands!", g: 1 },
+        {
+          q: "Non ___ adesso: il porto è vicino!",
+          a: "ci fermiamo",
+          options: ["fermiamosi", "vi fermate", "ci fermiamo"],
+          en: "Let's not stop now: the port is near!",
+          g: 1,
+          base: "fermarsi",
+          also: ["fermiamoci"],
+          typed: true
+        },
+        {
+          q: "Domani c'è il traghetto alle sei: ___ presto!",
+          a: "svegliamoci",
+          options: ["svegliamoci", "svegliatevi", "svegliamosi"],
+          en: "Tomorrow the ferry is at six: let's wake up early!",
+          g: 1
+        },
+        {
+          q: "Di solito la domenica ___: non lavoriamo mai.",
+          a: "ci riposiamo",
+          options: ["riposiamosi", "riposiamoci", "ci riposiamo"],
+          en: "On Sundays we usually rest: we never work.",
+          g: 1,
+          base: "riposarsi",
+          typed: true
+        },
+        {
+          q: "Ogni mattina io e mio marito ___ alle sei.",
+          a: "ci svegliamo",
+          options: ["ci svegliamo", "svegliatevi", "svegliamoci"],
+          en: "Every morning my husband and I wake up at six.",
+          g: 1,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Bambini, ___: è tardi!",
+          a: "svegliatevi",
+          options: ["svegliati", "svegliatevi", "si svegli"],
+          en: "Children, wake up: it's late!",
+          g: 1,
+          base: "svegliarsi",
+          typed: true
+        },
+        {
+          q: "Ragazzi, non ___: Efisio sta meglio.",
+          a: "vi preoccupate",
+          options: ["vi preoccupate", "ti preoccupare", "si preoccupi"],
+          en: "Guys, don't worry: Efisio is better.",
+          g: 1,
+          base: "preoccuparsi",
+          also: ["preoccupatevi"],
+          typed: true
+        },
+        {
+          q: "Fa freddo, ragazzi: ___!",
+          a: "riguardatevi",
+          options: ["riguardati", "riguardatevi", "vi riguarda"],
+          en: "It's cold, guys: look after yourselves!",
+          g: 1,
+          base: "riguardarsi",
+          typed: true
+        },
+        {
+          q: "Bambini, non ___: il film non è finito!",
+          a: "alzatevi",
+          options: ["alzate", "si alzi", "alzatevi"],
+          en: "Children, don't get up: the film isn't over!",
+          g: 1,
+          base: "alzarsi",
+          also: ["vi alzate"],
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ qui: aspettiamo Ingrid!",
+          a: "fermatevi",
+          options: ["vi ferma", "fermatevi", "fermati"],
+          en: "Guys, stop here: let's wait for Ingrid!",
+          g: 1,
+          base: "fermarsi",
+          typed: true
+        },
+        {
+          q: "Il medico di famiglia risponde sempre ___ ai pazienti.",
+          a: "gentilmente",
+          options: ["gentilemente", "gentile", "gentilmente"],
+          en: "The family doctor always answers the patients kindly.",
+          g: 2,
+          base: "gentile",
+          typed: true
+        },
+        {
+          q: "Oksana ci ha risposto molto ___.",
+          a: "gentilmente",
+          options: ["gentile", "gentilmente", "gentilemente"],
+          en: "Oksana answered us very kindly.",
+          g: 2,
+          base: "gentile",
+          typed: true
+        },
+        {
+          q: "Con il treno arrivi ___ in centro.",
+          a: "facilmente",
+          options: ["facile", "facilemente", "facilmente"],
+          en: "By train you get to the centre easily.",
+          g: 2,
+          base: "facile",
+          typed: true
+        },
+        {
+          q: "Michele ha passato l'esame ___.",
+          a: "facilmente",
+          options: ["facilemente", "facilmente", "facilomente"],
+          en: "Michele passed the exam easily.",
+          g: 2,
+          base: "facile",
+          typed: true
+        },
+        {
+          q: "Prendi queste gocce ___, tre volte al giorno.",
+          a: "regolarmente",
+          options: ["regolarmente", "regolaremente", "regolare"],
+          en: "Take these drops regularly, three times a day.",
+          g: 2,
+          base: "regolare",
+          typed: true
+        },
+        {
+          q: "Mia sorella nuota ___, il lunedì e il giovedì.",
+          a: "regolarmente",
+          options: ["regolaremente", "regolarmente", "regolare"],
+          en: "My sister swims regularly, on Mondays and Thursdays.",
+          g: 2,
+          base: "regolare",
+          typed: true
+        },
+        {
+          q: "Dopo l'influenza il nonno è debole e mangia ___.",
+          a: "lentamente",
+          options: ["lentemente", "lentomente", "lentamente"],
+          en: "After the flu grandpa is weak and eats slowly.",
+          g: 2,
+          base: "lento",
+          typed: true
+        },
+        {
+          q: "Dopo la camomilla il bambino dorme ___.",
+          a: "tranquillamente",
+          options: ["tranquillomente", "tranquillamente", "tranquillemente"],
+          en: "After the camomile tea the child sleeps peacefully.",
+          g: 2
+        },
+        {
+          q: "Prendi l'ombrello: domani ___ piove.",
+          a: "sicuramente",
+          options: ["sicuromente", "sicuramente", "sicura"],
+          en: "Take your umbrella: tomorrow it will surely rain.",
+          g: 2
+        },
+        {
+          q: "Sono in ritardo: mangio ___ e poi esco.",
+          a: "velocemente",
+          options: ["velocemente", "velocamente", "velocimente"],
+          en: "I'm late: I eat quickly and then I go out.",
+          g: 2
+        },
+        {
+          q: "Questo autobus è molto ___.",
+          a: "lento",
+          options: ["lentomente", "lento", "lentamente"],
+          en: "This bus is very slow.",
+          g: 2,
+          base: "lento",
+          typed: true
+        },
+        {
+          q: "Il nostro medico di famiglia è un uomo ___.",
+          a: "gentile",
+          options: ["gentilemente", "gentilmente", "gentile"],
+          en: "Our family doctor is a kind man.",
+          g: 2,
+          base: "gentile",
+          typed: true
+        },
+        {
+          q: "La strada per l'ospedale è ___: sempre dritto.",
+          a: "facile",
+          options: ["facilemente", "facile", "facilmente"],
+          en: "The way to the hospital is easy: straight on.",
+          g: 2,
+          base: "facile",
+          typed: true
+        },
+        {
+          q: "Efisio adesso sta ___: non ha più la febbre.",
+          a: "bene",
+          options: ["buonamente", "buono", "bene"],
+          en: "Efisio is well now: he doesn't have a fever any more.",
+          g: 2,
+          base: "buono",
+          typed: true
+        },
+        {
+          q: "Questa minestra di verdura è molto ___!",
+          a: "buona",
+          options: ["bene", "buonamente", "buona"],
+          en: "This vegetable soup is very good!",
+          g: 2,
+          base: "buono",
+          typed: true
+        },
+        {
+          q: "Gavino cucina molto ___ il pesce.",
+          a: "bene",
+          options: ["buonamente", "buono", "bene"],
+          en: "Gavino cooks fish very well.",
+          g: 2,
+          base: "buono",
+          typed: true
+        },
+        {
+          q: "Questa notte ho dormito ___ per la tosse.",
+          a: "male",
+          options: ["cattivo", "cattivamente", "male"],
+          en: "Last night I slept badly because of the cough.",
+          g: 2,
+          base: "cattivo",
+          typed: true
+        },
+        {
+          q: "Questo sciroppo ha un sapore ___.",
+          a: "cattivo",
+          options: ["male", "cattivo", "cattivamente"],
+          en: "This syrup has a bad taste.",
+          g: 2,
+          base: "cattivo",
+          typed: true
+        },
+        {
+          q: "Scusi, può guidare più ___? Ho paura.",
+          a: "lentamente",
+          options: ["lenta", "lentomente", "lentamente"],
+          en: "Excuse me, can you drive more slowly? I'm scared.",
+          g: 2
+        },
+        {
+          q: "Il mare oggi è ___: possiamo uscire in barca.",
+          a: "tranquillo",
+          options: ["tranquillomente", "tranquillo", "tranquillamente"],
+          en: "The sea is calm today: we can go out in the boat.",
+          g: 2,
+          base: "tranquillo",
+          typed: true
+        },
+        {
+          q: "Mia nonna ha sempre ___ di insonnia: dorme poco.",
+          a: "sofferto",
+          options: ["soffrendo", "soffrito", "sofferto"],
+          en: "My grandmother has always suffered from insomnia: she sleeps little.",
+          g: 0
+        },
+        {
+          q: "Quest'inverno mio figlio ha ___ molto di mal di gola.",
+          a: "sofferto",
+          options: ["soffruto", "sofferto", "soffre"],
+          en: "This winter my son has suffered a lot from sore throats.",
+          g: 0
+        },
+        {
+          q: "Il medico ___ visitando un altro paziente: aspetti, per favore.",
+          a: "sta",
+          options: ["è", "stanno", "sta"],
+          en: "The doctor is examining another patient: please wait. (formal)",
+          g: 0
+        }
+      ],
+      pratica: {
+        title: "Una chiamata alla guardia medica",
+        setting: "Tuesday 3 December, 23:35, in Efisio's flat. After the recorded message, Ingrid speaks to the doctor on duty at the out-of-hours service from her mobile.",
+        cast: { "Medico di guardia": "m", Ingrid: "f" },
+        learner: "Ingrid",
+        lines: [
+          ["Medico di guardia", "Guardia medica, buonasera. Mi dica.", "Out-of-hours doctor service, good evening. How can I help?"],
+          [
+            "Ingrid",
+            "Buonasera. Chiamo per il mio vicino di casa: non sta bene. Io abito al terzo piano, sopra di lui, e ho la sua chiave.",
+            "Good evening. I'm calling about my neighbour: he isn't well. I live on the third floor, above him, and I have his key."
+          ],
+          ["Medico di guardia", "Che problema ha il paziente? E quanti anni ha?", "What's the patient's problem? And how old is he?"],
+          [
+            "Ingrid",
+            "Settantuno. La febbre è a trentanove e quattro: l'ho misurata pochi minuti fa con il suo termometro. Sta male da oggi pomeriggio: ha i brividi, tossisce molto ed è molto debole.",
+            "Seventy-one. His temperature is thirty-nine point four: I took it a few minutes ago with his thermometer. He has been ill since this afternoon: he has shivers, he's coughing a lot and he's very weak."
+          ],
+          ["Medico di guardia", "E adesso che cosa sta facendo? Respira bene? Sente dolore al petto?", "And what is he doing now? Is he breathing well? Does he feel any pain in his chest?"],
+          [
+            "Ingrid",
+            "È a letto e sta bevendo un po' d'acqua. Prima stava tossendo molto. Respira bene, e dolore al petto no.",
+            "He's in bed and he's drinking a little water. Before, he was coughing a lot. He's breathing well, and no, no pain in his chest."
+          ],
+          [
+            "Medico di guardia",
+            "Prende dei farmaci tutti i giorni? È allergico a qualcosa? E in casa c'è una medicina per la febbre?",
+            "Does he take any medicines every day? Is he allergic to anything? And is there a medicine for fever in the house?"
+          ],
+          [
+            "Ingrid",
+            "No, non prende niente e non è allergico. In bagno ci sono delle compresse di paracetamolo. Che cosa gli posso dare?",
+            "No, he doesn't take anything and he isn't allergic. In the bathroom there are some paracetamol tablets. What can I give him?"
+          ],
+          [
+            "Medico di guardia",
+            "Probabilmente è l'influenza, niente di grave. Gli dia subito una compressa e lo faccia bere molto. Gli misuri di nuovo la febbre tra due ore. Se respira male o ha dolore al petto, chiami subito il centodiciotto. Domani, se ha ancora la febbre, chiami il suo medico.",
+            "It's probably the flu, nothing serious. Give him a tablet straight away and make him drink a lot. Take his temperature again in two hours. If he breathes badly or has a pain in his chest, call 118 at once. Tomorrow, if he still has a fever, call his doctor."
+          ],
+          ["Ingrid", "D'accordo. Devo restare con lui questa notte?", "All right. Should I stay with him tonight?"],
+          ["Medico di guardia", "Se può, stia con lui per qualche ora. Non si preoccupi: per questa notte non serve una visita.", "If you can, stay with him for a few hours. Don't worry: tonight there's no need for a visit."],
+          ["Ingrid", "Grazie mille, dottore. Buonanotte.", "Thank you very much, doctor. Good night."]
+        ],
+        phrases: [
+          ["Saying you are calling for someone else", "Chiamo per un vicino di casa.", "I'm calling about a neighbour."],
+          ["Giving the patient's age", "Il paziente ha settantun anni.", "The patient is seventy-one."],
+          ["Giving the temperature", "Ha la febbre a trentanove e quattro.", "He has a temperature of thirty-nine point four."],
+          ["Saying since when", "Ha la febbre da oggi pomeriggio.", "He has had a fever since this afternoon."],
+          ["Describing the symptoms", "Ha i brividi e tossisce molto.", "He has shivers and he's coughing a lot."],
+          ["Saying what he is doing now", "Adesso sta bevendo un po' d'acqua.", "Now he's drinking a little water."],
+          ["Saying he takes no medicines and has no allergies", "Non prende farmaci e non è allergico.", "He doesn't take any medicines and he isn't allergic."],
+          ["Asking what to give him", "Che cosa gli do?", "What should I give him?"],
+          ["Asking whether to stay with him", "Devo restare con lui?", "Should I stay with him?"]
+        ],
+        tf: [
+          ["Ingrid chiama per il suo vicino di casa.", true, "Ingrid is calling about her neighbour.", 1],
+          ["Ingrid abita al primo piano.", false, "Ingrid lives on the first floor.", 1],
+          ["Il vicino di Ingrid ha più di settant'anni.", true, "Ingrid's neighbour is over seventy.", 3],
+          ["Ingrid ha misurato la febbre con il termometro del vicino.", true, "Ingrid took the temperature with the neighbour's thermometer.", 3],
+          ["Il vicino sta male da ieri sera.", false, "The neighbour has been ill since yesterday evening.", 3],
+          ["In questo momento il vicino sta dormendo.", false, "At this moment the neighbour is sleeping.", 5],
+          ["Il vicino ha dolore al petto.", false, "The neighbour has a pain in his chest.", 5],
+          ["Il vicino prende farmaci tutti i giorni.", false, "The neighbour takes medicines every day.", 7]
+        ],
+        order: [[6, 10]]
+      },
+      realia: [
+        {
+          type: "table",
+          title: "Banca del tempo Lumarina - Chi chiamare? Quale servizio, quando",
+          head: ["Servizio", "Quando", "Per che cosa"],
+          rows: [
+            ["Medico di famiglia", "Dal lunedì al venerdì, di giorno", "Visite, ricette, certificato medico. Telefonare allo studio per un appuntamento."],
+            ["Guardia medica", "Di notte (20:00-8:00); sabato, domenica e giorni di festa tutto il giorno", "Problemi che non possono aspettare, ma non sono gravi. Tel. 070 555 0150"],
+            ["Farmacia di turno", "Di notte e nei giorni di festa", "Farmaci e consigli. La lista è sulla porta di ogni farmacia."],
+            [
+              "Pronto soccorso",
+              "Sempre, 24 ore su 24",
+              "Solo problemi urgenti e gravi. Ogni paziente riceve un codice: rosso, arancione, azzurro, verde o bianco. Prima i pazienti con il codice rosso. Con un codice bianco o verde, il tempo in sala d'attesa può essere lungo."
+            ],
+            ["Ambulanza", "Sempre", "Solo per le emergenze: 118"]
+          ],
+          en: "Lumarina time bank - Who to call? Which service, when\nService | When | What for\nFamily doctor | Monday to Friday, during the day | Visits, prescriptions, medical certificate. Phone the surgery for an appointment.\nOut-of-hours doctor service | At night (20:00-8:00); Saturday, Sunday and holidays all day | Problems that can't wait but are not serious. Tel. 070 555 0150\nDuty pharmacy | At night and on holidays | Medicines and advice. The list is on the door of every pharmacy.\nEmergency department | Always, 24 hours a day | Only urgent and serious problems. Every patient gets a code: red, orange, light blue, green or white. Patients with a red code go first. With a white or green code, the time in the waiting room can be long.\nAmbulance | Always | Only for emergencies: 118",
+          tf: [
+            ["Il medico di famiglia lavora anche il sabato.", false, "The family doctor also works on Saturdays.", "Dal lunedì al venerdì, di giorno"],
+            ["Il medico di famiglia fa anche i certificati medici.", true, "The family doctor also writes medical certificates.", "Visite, ricette, certificato medico."],
+            ["La guardia medica risponde di notte dalle 20:00 alle 8:00.", true, "The out-of-hours service answers at night from 20:00 to 8:00.", "Di notte (20:00-8:00)"],
+            ["La guardia medica è per i problemi molto gravi.", false, "The out-of-hours service is for very serious problems.", "Problemi che non possono aspettare, ma non sono gravi."],
+            ["La domenica la guardia medica è aperta tutto il giorno.", true, "On Sundays the out-of-hours service is open all day.", "sabato, domenica e giorni di festa tutto il giorno"],
+            ["Il pronto soccorso è aperto solo di giorno.", false, "The emergency department is open only during the day.", "Sempre, 24 ore su 24"],
+            ["Al pronto soccorso i pazienti con il codice bianco entrano per primi.", false, "At the emergency department patients with a white code go in first.", "Prima i pazienti con il codice rosso."],
+            ["Il numero della guardia medica è 118.", false, "The number of the out-of-hours service is 118.", "Tel. 070 555 0150"]
+          ]
+        },
+        {
+          type: "card",
+          title: "Foglietto illustrativo - Paracetamolo 500 mg, compresse",
+          rows: [
+            ["Che cos'è", "Un antidolorifico: fa scendere la febbre e toglie il dolore."],
+            ["Per chi", "Adulti e ragazzi sopra i 12 anni. Per i bambini ci sono bustine e supposte: chiedere al medico o al farmacista."],
+            ["Dose", "1 o 2 compresse alla volta."],
+            ["Quante volte", "Tra due dosi, aspettare 4 ore o più. Non più di 6 compresse in 24 ore."],
+            ["Come", "Con un bicchiere d'acqua, anche a digiuno."],
+            ["Attenzione", "Non prendere insieme ad altri farmaci con paracetamolo."],
+            ["Quando chiamare il medico", "Se la febbre dura più di 3 giorni o il dolore più di 5."],
+            ["Conservare", "Lontano dai bambini, sotto i 25 °C."]
+          ],
+          en: "Package leaflet - Paracetamol 500 mg, tablets\nWhat it is: A painkiller: it brings the fever down and takes the pain away.\nFor whom: Adults and young people over 12. For children there are sachets and suppositories: ask the doctor or the pharmacist.\nDose: 1 or 2 tablets at a time.\nHow often: Between two doses, wait 4 hours or more. No more than 6 tablets in 24 hours.\nHow: With a glass of water, also on an empty stomach.\nWarning: Do not take together with other medicines with paracetamol.\nWhen to call the doctor: If the fever lasts more than 3 days or the pain more than 5.\nStore: Away from children, below 25 °C.",
+          tf: [
+            ["Queste compresse fanno scendere la febbre.", true, "These tablets bring the fever down.", "fa scendere la febbre"],
+            ["Queste compresse sono anche per i bambini di 6 anni.", false, "These tablets are also for children of 6.", "Adulti e ragazzi sopra i 12 anni."],
+            ["Per i bambini ci sono le bustine e le supposte.", true, "For children there are sachets and suppositories.", "Per i bambini ci sono bustine e supposte"],
+            ["Un adulto può prendere 3 compresse alla volta.", false, "An adult can take 3 tablets at a time.", "1 o 2 compresse alla volta."],
+            ["Un adulto può prendere una nuova dose dopo 2 ore.", false, "An adult can take a new dose after 2 hours.", "Tra due dosi, aspettare 4 ore o più."],
+            ["In 24 ore un adulto non deve prendere più di 6 compresse.", true, "In 24 hours an adult must not take more than 6 tablets.", "Non più di 6 compresse in 24 ore."],
+            ["Il foglietto dice di prendere le compresse con un bicchiere di latte.", false, "The leaflet says to take the tablets with a glass of milk.", "Con un bicchiere d'acqua"],
+            ["Con queste compresse il paziente può prendere tutti gli altri farmaci.", false, "With these tablets the patient can take all the other medicines.", "Non prendere insieme ad altri farmaci con paracetamolo."]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "machine",
+          voice: "f",
+          title: "Guardia medica, di notte",
+          text: "Guardia medica, buonasera. Il servizio è aperto la notte, dalle otto di sera alle otto di mattina, e il sabato, la domenica e i giorni di festa tutto il giorno. Se il problema è urgente, come un dolore al petto o una persona che non respira bene, chiami subito il centodiciotto per un'ambulanza. In questo momento i medici stanno rispondendo ad altre chiamate. Aspetti, per favore, e prepari la tessera sanitaria del paziente. Un medico Le risponderà tra pochi minuti.",
+          en: "Out-of-hours doctor service, good evening. The service is open at night, from eight in the evening to eight in the morning, and on Saturdays, Sundays and holidays all day. If the problem is urgent, like a pain in the chest or a person who is not breathing well, call 118 at once for an ambulance. At the moment the doctors are answering other calls. Please wait, and get the patient's health card ready. A doctor will answer you in a few minutes.",
+          questions: [
+            {
+              q: "Quando è aperta la guardia medica il sabato?",
+              options: ["Solo la mattina", "Solo di notte", "Tutto il giorno"],
+              a: 2,
+              en: "When is the out-of-hours service open on Saturdays?"
+            },
+            {
+              q: "A che ora apre la guardia medica la sera?",
+              options: ["Alle otto", "Alle sei", "Alle dieci"],
+              a: 0,
+              en: "What time does the out-of-hours service open in the evening?"
+            },
+            {
+              q: "Se una persona non respira bene, che cosa deve fare chi telefona?",
+              options: ["Andare in farmacia", "Chiamare il centodiciotto", "Aspettare il medico"],
+              a: 1,
+              evidence: "chiami subito il centodiciotto",
+              why: {
+                "Aspettare il medico": "Waiting is for problems that are not urgent; for someone who does not breathe well the message says to call 118 at once.",
+                "Andare in farmacia": "The message does not mention the pharmacy."
+              },
+              en: "If a person is not breathing well, what must the caller do?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "L'influenza nel quartiere",
+        text: "Da: bancadeltempo.lumarina@example.com\nData: mercoledì 4 dicembre\n\nCare amiche e cari amici della banca del tempo,\n\nquesta settimana molti di noi si sono ammalati. I sintomi sono la febbre, la tosse e i brividi. Anche Efisio martedì notte ha avuto la febbre alta: adesso si sta riposando a casa.\n\nLa banca del tempo vi aiuta. Michele sta facendo la spesa e va in farmacia per le persone che sono a casa con la febbre. Venerdì Gavino prepara una zuppa di pesce per chi sta male. Scrivete a Gavino se siete intolleranti al glutine o ai latticini.\n\nEcco qualche consiglio: laviamoci spesso le mani, riposiamoci e mangiamo regolarmente. Non andiamo a trovare chi è malato senza telefonare prima. Per l'insonnia, una camomilla calda prima di andare a letto.\n\nVi mando anche un foglio utile: chi chiamare e quando.\n\nRiguardatevi!\nUn abbraccio,\nGrazia",
+        en: "From: bancadeltempo.lumarina@example.com\nDate: Wednesday 4 December\n\nDear friends of the time bank,\n\nthis week many of us have fallen ill. The symptoms are fever, a cough and shivers. Efisio too had a high fever on Tuesday night: now he is resting at home.\n\nThe time bank is helping you. Michele is doing the shopping and going to the pharmacy for people who are at home with a fever. On Friday Gavino is making a fish soup for those who are unwell. Write to Gavino if you are intolerant to gluten or dairy products.\n\nHere is some advice: let's wash our hands often, let's rest and let's eat regularly. Let's not visit anyone who is ill without phoning first. For insomnia, a hot camomile tea before going to bed.\n\nI'm also sending you a useful sheet: who to call and when.\n\nLook after yourselves!\nA hug,\nGrazia",
+        tf: [
+          ["Questa settimana molte persone della banca del tempo si sono ammalate.", true, "This week many people of the time bank have fallen ill.", "molti di noi si sono ammalati"],
+          ["Efisio ha avuto la febbre alta martedì notte.", true, "Efisio had a high fever on Tuesday night.", "Anche Efisio martedì notte ha avuto la febbre alta"],
+          ["Per chi non riesce a dormire Grazia consiglia una camomilla calda.", true, "For those who cannot sleep Grazia recommends a hot camomile tea.", "Per l'insonnia, una camomilla calda prima di andare a letto"],
+          ["Michele fa la spesa per le persone con la febbre.", true, "Michele does the shopping for people with a fever.", "Michele sta facendo la spesa"],
+          ["Grazia dice di non mangiare quando abbiamo la febbre.", false, "Grazia says not to eat when we have a fever.", "riposiamoci e mangiamo regolarmente"],
+          ["Grazia scrive l'e-mail giovedì 5 dicembre.", false, "Grazia writes the e-mail on Thursday 5 December.", "Data: mercoledì 4 dicembre"],
+          ["Grazia dice di andare a trovare i malati senza telefonare.", false, "Grazia says to visit ill people without phoning.", "Non andiamo a trovare chi è malato senza telefonare prima"],
+          ["Con l'e-mail Grazia manda anche un foglio utile.", true, "With the e-mail Grazia also sends a useful sheet.", "Vi mando anche un foglio utile"]
+        ],
+        questions: [
+          {
+            q: "Quali sono i sintomi dell'influenza nel quartiere?",
+            options: ["Mal di stomaco e nausea", "Febbre, tosse e brividi", "Mal di testa e mal di gola"],
+            a: 1,
+            en: "What are the symptoms of the flu in the neighbourhood?"
+          },
+          { q: "Dove si sta riposando Efisio?", options: ["In ospedale", "Da Bonaria", "A casa"], a: 2, en: "Where is Efisio resting?" },
+          {
+            q: "Che cosa fa Michele per le persone con la febbre?",
+            options: ["Fa la spesa e va in farmacia", "Prepara una zuppa", "Misura la febbre"],
+            a: 0,
+            en: "What does Michele do for people with a fever?"
+          },
+          { q: "Quando prepara la zuppa Gavino?", options: ["Sabato", "Venerdì", "Domenica"], a: 1, en: "When is Gavino making the soup?" },
+          {
+            q: "Chi deve scrivere a Gavino?",
+            options: ["Le persone intolleranti al glutine o ai latticini", "Le persone senza medico", "Le persone che vogliono aiutare"],
+            a: 0,
+            en: "Who should write to Gavino?"
+          },
+          {
+            q: "Quale di questi consigli dà Grazia?",
+            options: ["Usciamo spesso a fare due passi", "Andiamo in farmacia ogni giorno", "Laviamoci spesso le mani"],
+            a: 2,
+            en: "Which of these pieces of advice does Grazia give?"
+          }
+        ]
+      },
+      writing: {
+        prompt: "You are Ingrid. It is Wednesday 4 December, 7:00. Write a message to Bonaria, Efisio's daughter (use Lei): what happened last night, what the doctor said, how her father is now and what he is doing, and what you will do today.",
+        words: [40, 60],
+        model: "Buongiorno, signora Pala. Ieri sera alle 23:20 Suo padre mi ha telefonato: aveva la febbre a 39,4. Ho chiamato la guardia medica: secondo il medico è l'influenza, niente di grave. All'1:45 la febbre era a 38,2. Adesso sta dormendo. Stamattina gli do una compressa, poi vado al lavoro. Stasera passo da lui. Ingrid"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "You are Ingrid. Before going to work you leave a note on Efisio's kitchen table. He took a tablet at 7:30. Say when he may take the next one (look at the leaflet), at least two things to do and one not to do (reflexive tu imperatives such as riposati, non ti alzare), and when you will come back (25-40 words).",
+        words: [25, 40],
+        model: "Efisio, la prossima compressa di paracetamolo non prima delle 11:30. Riposati, bevi molto e misurati la febbre alle 12. Non ti alzare per cucinare: stasera porto io la cena. Torno alle 18. Ingrid"
+      },
+      speaking: {
+        prompt: "Talk about how you look after yourself when you have flu or a cold.",
+        points: ["what you do", "what you take, eat and drink", "who you call", "what you are doing these days to stay well"],
+        model: "Quando ho l'influenza o il raffreddore, resto a casa e mi riposo. Misuro la temperatura la mattina e la sera. Bevo molta acqua e, la sera, una camomilla calda. Se ho mal di testa prendo una pastiglia. Se la febbre dura più di tre giorni, chiamo il medico. In questo periodo sto lavorando molto e non voglio ammalarmi, così sto cercando di dormire di più e sto andando in ufficio a piedi."
+      },
+      roleplay: {
+        scenario: "A friend (tu) phones you: they are ill. Ask what they have and what they are doing now, give advice with reflexive imperatives (riposati, non ti alzare), and propose something with a noi imperative (for example: Facciamo così: vado io in farmacia.).",
+        role: "a friend who is ill at home",
+        starter: "Ciao, sono io. Sai, oggi sto male: ho la febbre."
+      },
+      culture: "In Italy the out-of-hours doctor service (la guardia medica, officially continuità assistenziale) is free. It answers at night, at weekends and on holidays, for problems that cannot wait for your own doctor but are not emergencies: a doctor gives advice on the phone and can also visit you at home. Pharmacies take turns to stay open at night and on holidays (la farmacia di turno): the list for the week is on the door of every pharmacy, and the pharmacist can also give advice. In an emergency, call 118 or 112.",
+      tasks: [
+        {
+          t: "match",
+          kind: "colloc",
+          pairs: [["la compressa", "con un bicchiere d'acqua"], ["la pomata", "sulla pelle"], ["lo sciroppo", "con il cucchiaio"], ["il termometro", "per misurare la febbre"]]
+        },
+        {
+          t: "match",
+          kind: "colloc",
+          pairs: [["gentile", "gentilmente"], ["facile", "facilmente"], ["buono", "bene"], ["cattivo", "male"], ["veloce", "velocemente"], ["tranquillo", "tranquillamente"]]
+        },
+        {
+          t: "sort",
+          ask: "Which service do you call or go to?",
+          bins: ["il medico di famiglia", "la guardia medica", "il 118 (ambulanza)"],
+          items: [
+            ["Martedì mattina: mi serve un certificato medico per il lavoro.", 0],
+            ["Giovedì pomeriggio: ho bisogno di una ricetta per le mie compresse.", 0],
+            ["Mercoledì: vorrei un appuntamento per il mal di schiena.", 0],
+            ["Sono le undici di sera e mio figlio ha la febbre a trentotto.", 1],
+            ["È domenica e ho un forte mal di gola da stamattina.", 1],
+            ["È Natale e mia madre ha la tosse e i brividi.", 1],
+            ["Una signora sta molto male: non risponde e non apre gli occhi.", 2],
+            ["Mio nonno ha un forte dolore al petto e respira male.", 2]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Where does the reflexive pronoun go?",
+          bins: ["joined to the verb (tu, noi, voi)", "before the verb (Lei)"],
+          items: [["Riguardati!", 0], ["Si riposi!", 1], ["Lavatevi le mani!", 0], ["Si alzi, per favore.", 1], ["Fermiamoci qui!", 0], ["Non si preoccupi!", 1], ["Svegliati!", 0], ["Si ricordi la ricetta!", 1]]
+        },
+        {
+          t: "passage",
+          title: "Martedì notte",
+          text: "Martedì sera ___ leggendo un libro quando ha telefonato Efisio: aveva la febbre alta. Sono scesa da lui con la sua chiave. Efisio era a letto, aveva i brividi e ___. Mentre parlavo al telefono con la guardia medica, il gatto ___ dormendo sulla sedia. Verso l'una stavo ___ addormentarmi sul divano, ma Efisio mi ha chiamato: voleva un po' d'acqua. Alle due lui ___ tranquillamente e io sono tornata a casa.",
+          gaps: [
+            { a: "stavo", options: ["stavo", "sono stata", "sto"] },
+            { a: "stava tossendo", options: ["stava tossendo", "è stato tossendo", "sta tossendo"] },
+            { a: "stava", options: ["stava", "era", "stavo"] },
+            { a: "per", options: ["per", "a", "di"] },
+            { a: "stava dormendo", options: ["stava dormendo", "sta dormendo", "è stato dormendo"] }
+          ],
+          en: "On Tuesday evening I was reading a book when Efisio phoned: he had a high fever. I went down to his flat with his key. Efisio was in bed, he had shivers and he was coughing. While I was talking on the phone to the out-of-hours doctor service, the cat was sleeping on the chair. At around one I was about to fall asleep on the sofa, but Efisio called me: he wanted a little water. At two he was sleeping peacefully and I went back home."
+        },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Fermati qui, Michele!",
+          a: "Non fermarti qui, Michele!",
+          also: ["Non ti fermare qui, Michele!"],
+          en: "Don't stop here, Michele!"
+        },
+        {
+          t: "transform",
+          how: "negative",
+          from: "Svegliati presto domani!",
+          a: "Non svegliarti presto domani!",
+          also: ["Non ti svegliare presto domani!"],
+          en: "Don't wake up early tomorrow!"
+        },
+        { t: "transform", how: "negative", from: "Alzatevi, ragazzi!", a: "Non alzatevi, ragazzi!", also: ["Non vi alzate, ragazzi!"], en: "Don't get up, guys!" },
+        { t: "transform", how: "plural", from: "Riposati un po'!", a: "Riposatevi un po'!", en: "Rest a bit! (plural)" },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Ricordati di bere molta acqua!",
+          a: "Ricordatevi di bere molta acqua!",
+          en: "Remember to drink plenty of water! (plural)"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Non ti preoccupare, è solo un raffreddore!",
+          a: "Non si preoccupi, è solo un raffreddore!",
+          en: "Don't worry, it's only a cold! (formal)"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Riguardati e bevi molta acqua!",
+          a: "Si riguardi e beva molta acqua!",
+          en: "Look after yourself and drink plenty of water! (formal)"
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Non si muova, per favore!",
+          a: "Non muoverti, per favore!",
+          also: ["Non ti muovere, per favore!"],
+          en: "Please don't move! (informal)"
+        }
+      ]
     }
   ]
 });
