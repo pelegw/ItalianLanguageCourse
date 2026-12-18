@@ -585,6 +585,7 @@ ITALIANO.addLanguage({
   "Make it negative": "הפכו את המשפט לשלילי",
   "Put it in the passato prossimo": "העבירו ל-passato prossimo",
   "Put it in the imperfetto": "העבירו ל-imperfetto",
+  "Put it in the futuro semplice": "העבירו ל-futuro semplice",
   "Rewrite it with a pronoun": "כתבו מחדש עם כינוי גוף",
   "Make it a question": "הפכו את זה לשאלה",
   "Put the sentences in order": "סדרו את המשפטים לפי הסדר",

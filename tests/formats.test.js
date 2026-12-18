@@ -244,7 +244,7 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       ['passage typed gap without base', (u) => { delete task(u, 'passage').gaps.find((g) => !g.options).base; }, /base form/],
       ['passage without en', (u) => { delete task(u, 'passage').en; }, /en \(its English translation\)/],
       ['transform without answer', (u) => { delete task(u, 'transform').a; }, /from, a \(the answer\) and en/],
-      ['transform how', (u) => { task(u, 'transform').how = 'future'; }, /how must be one of/],
+      ['transform how', (u) => { task(u, 'transform').how = 'passive'; }, /how must be one of/],
       ['transform also repeats the answer', (u) => { const x = task(u, 'transform'); x.also = [x.a]; }, /also must be other answers/],
       ['transform answer is the sentence', (u) => { const x = task(u, 'transform'); x.a = x.from; }, /the answer is the sentence given/],
       ['tf all true', (u) => { u.dialogue.tf.forEach((x) => { x[1] = true; }); }, /both true and false/],

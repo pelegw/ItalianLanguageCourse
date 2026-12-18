@@ -7626,6 +7626,1131 @@ ITALIANO.register({
           en: "My father lived in Milan from 1980 to 1995."
         }
       ]
+    },
+    {
+      id: "a2-09",
+      title: "In nave per le feste",
+      subtitle: "Booking a crossing, journeys and guesses",
+      goals: [
+        "Talk about plans and predictions with the future",
+        "Book a crossing or a ticket at a counter: dates, seat or cabin, price, boarding",
+        "Say how long a journey takes and when something will happen (`tra`, `fa`)",
+        "Make a guess about now and about the days ahead",
+        "Read a booking confirmation and a timetable"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "the port and ferries", from: 0, to: 12 },
+        { en: "flying and the airport", from: 13, to: 24 },
+        { en: "trains", from: 25, to: 32 },
+        { en: "plans", from: 33, to: 41 }
+      ],
+      vocab: [
+        ["la coda", "queue / line", "Abbiamo fatto la coda per un'ora.", "We queued for an hour."],
+        ["il traghetto", "ferry", "Il traghetto per Civitavecchia parte ogni sera.", "The ferry to Civitavecchia leaves every evening."],
+        ["la traversata", "crossing", "La traversata durerà tutta la notte.", "The crossing will last all night."],
+        ["la cabina", "cabin", "La nostra cabina ha una finestra sul mare.", "Our cabin has a window onto the sea."],
+        ["la cuccetta", "berth, couchette", "In cabina ci sono due cuccette.", "There are two berths in the cabin."],
+        ["la poltrona", "reclining seat (on a ferry)", "Una poltrona costa meno di una cabina.", "A seat costs less than a cabin."],
+        ["l'imbarco", "boarding", "L'imbarco comincia due ore prima della partenza.", "Boarding begins two hours before departure."],
+        ["imbarcarsi", "to board", "Ci imbarcheremo alle sei di sera.", "We'll board at six in the evening."],
+        ["sbarcare", "to disembark", "Sbarcheremo a Napoli domani mattina.", "We'll disembark in Naples tomorrow morning."],
+        ["il molo", "pier, quay", "Il traghetto per Palermo parte dal molo tre.", "The ferry to Palermo leaves from pier three."],
+        ["il passeggero", "passenger (f. la passeggera)", "I passeggeri a piedi salgono per primi.", "Passengers on foot board first."],
+        ["il veicolo", "vehicle", "Con un veicolo il biglietto costa di più.", "With a vehicle the ticket costs more."],
+        ["il mal di mare", "seasickness", "Con il vento forte molti passeggeri hanno il mal di mare.", "With a strong wind many passengers are seasick."],
+        ["il volo", "flight", "Il volo per Palermo partirà alle dieci.", "The flight to Palermo will leave at ten."],
+        ["il bagaglio a mano", "hand luggage", "Porterò solo il bagaglio a mano.", "I'll take hand luggage only."],
+        ["la carta d'imbarco", "boarding pass", "Ho la carta d'imbarco sul cellulare.", "I've got the boarding pass on my mobile."],
+        ["il check-in", "check-in", "Il check-in chiude quaranta minuti prima del volo.", "Check-in closes forty minutes before the flight."],
+        ["il gate", "gate (at an airport)", "Il volo per Roma parte dal gate dodici.", "The flight to Rome leaves from gate twelve."],
+        ["decollare", "to take off", "L'aereo decollerà con venti minuti di ritardo.", "The plane will take off twenty minutes late."],
+        ["atterrare", "to land", "Atterreremo a Roma alle undici.", "We'll land in Rome at eleven."],
+        ["lo scalo", "stopover", "Il mio volo fa scalo a Roma.", "My flight has a stopover in Rome."],
+        ["la destinazione", "destination", "Qual è la destinazione di questo pullman?", "What is this coach's destination?"],
+        ["il bagaglio da stiva", "checked luggage", "Il bagaglio da stiva non deve pesare più di venti chili.", "Checked luggage must not weigh more than twenty kilos."],
+        ["l'ultima chiamata", "last call", "Corri, è l'ultima chiamata per il nostro volo!", "Run, it's the last call for our flight!"],
+        ["il controllo di sicurezza", "security check", "Al controllo di sicurezza c'era una fila lunghissima.", "At the security check there was a very long queue."],
+        ["l'andata e ritorno", "round trip / return", "Un biglietto di andata e ritorno per Napoli, per favore.", "A return ticket to Naples, please."],
+        ["la coincidenza", "connection (transport)", "A Bologna avremo una coincidenza per Venezia.", "In Bologna we'll have a connection for Venice."],
+        ["l'alta velocità", "high-speed train", "Da Roma a Milano con l'alta velocità ci vogliono tre ore.", "From Rome to Milan it takes three hours by high-speed train."],
+        ["il treno regionale", "regional train", "Il treno regionale si ferma in tutte le stazioni.", "The regional train stops at every station."],
+        ["convalidare", "to validate (a ticket)", "Devi convalidare il biglietto prima di salire.", "You have to validate the ticket before you get on."],
+        ["il supplemento", "supplement", "Per la cabina c'è un supplemento di settanta euro.", "For the cabin there is a supplement of seventy euros."],
+        ["in partenza", "departing", "Il treno in partenza dal binario due va a Olbia.", "The train departing from platform two goes to Olbia."],
+        ["in arrivo", "arriving", "Il treno in arrivo da Roma è in ritardo.", "The train arriving from Rome is late."],
+        ["il progetto", "plan / project", "Che progetti hai per l'estate?", "What plans do you have for the summer?"],
+        ["dopodomani", "the day after tomorrow", "Dopodomani sarò a Torino per lavoro.", "The day after tomorrow I'll be in Turin for work."],
+        ["sperare", "to hope", "Spero di trovare un volo economico.", "I hope to find a cheap flight."],
+        ["risparmiare", "to save (money)", "Quest'anno risparmierò per le vacanze.", "This year I'll save up for the holidays."],
+        ["all'estero", "abroad", "Mio figlio studierà all'estero.", "My son will study abroad."],
+        ["probabilmente", "probably", "Probabilmente arriveremo tardi.", "We'll probably arrive late."],
+        ["organizzare", "to organise", "Organizzeremo una cena per Capodanno.", "We'll organise a dinner for New Year."],
+        ["le ferie", "holidays from work", "Quest'anno prenderò le ferie a dicembre.", "This year I'll take my holidays in December."],
+        ["l'agenzia di viaggi", "travel agency", "Ho prenotato i voli in un'agenzia di viaggi.", "I booked the flights at a travel agency."]
+      ],
+      grammar: [
+        {
+          h: "The future: regular forms",
+          table: [
+            ["io", "parlerò", "prenderò", "partirò"],
+            ["tu", "parlerai", "prenderai", "partirai"],
+            ["lui / lei / Lei", "parlerà", "prenderà", "partirà"],
+            ["noi", "parleremo", "prenderemo", "partiremo"],
+            ["voi", "parlerete", "prenderete", "partirete"],
+            ["loro", "parleranno", "prenderanno", "partiranno"]
+          ],
+          tcols: "siii",
+          verb: ["parlare", "prendere", "partire"],
+          body: "The future is one word in Italian, where English uses 'will' or 'going to'. Take the infinitive, drop its final **-e** and add **-ò, -ai, -à, -emo, -ete, -anno**: **prendere** → **prenderò**, **partire** → **partirò**. Verbs in **-are** also change the **a** to **e**: **parlare** → **parlerò**, never *parlarò*. The accent on **-ò** and **-à** is written. The noi form ends in **-emo**: **partiremo**, not *partiriamo*.\n\nSpelling keeps the sound. Verbs in **-care** and **-gare** add an **h** (**cercherò**, **pagherò**); verbs in **-ciare** and **-giare** drop the **i** (**comincerò**, **mangerò**):\n**cercare**: cercherò, cercherai, cercherà, cercheremo, cercherete, cercheranno\n**mangiare**: mangerò, mangerai, mangerà, mangeremo, mangerete, mangeranno\n\nA reflexive verb keeps its pronoun before the verb: **mi imbarcherò**, **ci imbarcheremo**.\n\nUse the future for plans, predictions and promises: **Partirò il ventidue**, **Il traghetto arriverà alle nove**. For a fixed arrangement close in time, the present with a time word is also correct and very common: **Domenica parto alle sette**. Where the time word is there, neither is wrong.",
+          examples: [
+            ["Il traghetto partirà alle diciannove e arriverà a Civitavecchia alle nove.", "The ferry will leave at 7 p.m. and arrive in Civitavecchia at nine."],
+            ["A Roma Efisio prenderà l'alta velocità per Torino.", "In Rome Efisio will take the high-speed train to Turin."],
+            ["Domani cercherò un volo più economico.", "Tomorrow I'll look for a cheaper flight."],
+            ["Il ventiquattro dicembre Kenji, Nour e Tiago mangeranno insieme.", "On the twenty-fourth of December Kenji, Nour and Tiago will eat together."]
+          ]
+        },
+        {
+          h: "The future: irregular and contracted forms",
+          table: [
+            ["io", "avrò", "farò", "verrò"],
+            ["tu", "avrai", "farai", "verrai"],
+            ["lui / lei / Lei", "avrà", "farà", "verrà"],
+            ["noi", "avremo", "faremo", "verremo"],
+            ["voi", "avrete", "farete", "verrete"],
+            ["loro", "avranno", "faranno", "verranno"]
+          ],
+          tcols: "siii",
+          verb: ["avere", "fare", "venire"],
+          body: "The endings of the future never change (**-ò, -ai, -à, -emo, -ete, -anno**); only the stem does. **Essere** has its own stem, **sar-**. Some verbs lose the vowel before the **r**: **avere** → **avr-**, **andare** → **andr-**, **dovere** → **dovr-**, **potere** → **potr-**, **sapere** → **sapr-**, **vedere** → **vedr-**, **vivere** → **vivr-**. **Fare**, **dare** and **stare** keep their **a**: **farò**, **darò**, **starò**. Some have a double **r**: **venire** → **verr-**, **volere** → **vorr-**, **rimanere** → **rimarr-**, **bere** → **berr-**. So it is **andrò**, never *anderò*, and **verrò**, never *venirò*.\n\n**essere**: sarò, sarai, sarà, saremo, sarete, saranno\n**andare**: andrò, andrai, andrà, andremo, andrete, andranno\n**volere**: vorrò, vorrai, vorrà, vorremo, vorrete, vorranno\n**potere**: potrò, potrai, potrà, potremo, potrete, potranno\n**dovere**: dovrò, dovrai, dovrà, dovremo, dovrete, dovranno\n**sapere**: saprò, saprai, saprà, sapremo, saprete, sapranno\n**vedere**: vedrò, vedrai, vedrà, vedremo, vedrete, vedranno\n**vivere**: vivrò, vivrai, vivrà, vivremo, vivrete, vivranno\n**bere**: berrò, berrai, berrà, berremo, berrete, berranno\n**rimanere**: rimarrò, rimarrai, rimarrà, rimarremo, rimarrete, rimarranno\n\n**C'è** and **ci sono** become **ci sarà** (with a singular noun) and **ci saranno** (with a plural noun): **ci sarà il maestrale**, **ci saranno molti passeggeri**. A modal keeps the infinitive after it: **dovrò partire**, **potrò venire**.\n\nLearn these stems well: the condizionale (unit a2-10) is built on the same ones.",
+          examples: [
+            ["Il giorno di Natale Efisio sarà a Torino con suo figlio.", "On Christmas Day Efisio will be in Turin with his son."],
+            ["Kenji rimarrà a Cagliari per le feste.", "Kenji will stay in Cagliari for the holidays."],
+            ["Prima di partire dovrò fare la valigia.", "Before leaving I'll have to pack my suitcase."],
+            ["Al porto ci saranno tantissime persone.", "There will be lots and lots of people at the port."]
+          ]
+        },
+        {
+          h: "Tra / fra + time, se + future, the future of supposition; metterci, volerci",
+          table: [
+            ["tra / fra + time", "Il traghetto parte tra un mese.", "The ferry leaves in a month."],
+            ["fa (recalled)", "Ho prenotato due giorni fa.", "I booked two days ago."],
+            ["se + future", "Se ci sarà il maestrale, arriveremo in ritardo.", "If the mistral blows, we'll arrive late."],
+            ["quando + future", "Quando arriverò a Torino, ti chiamerò.", "When I get to Turin, I'll call you."],
+            ["supposition", "Dov'è Kenji? Sarà al lavoro.", "Where's Kenji? He must be at work."],
+            ["supposition", "Saranno le sette.", "It must be about seven."],
+            ["metterci", "Il traghetto ci mette quattordici ore.", "The ferry takes fourteen hours."],
+            ["metterci (past)", "Ci ho messo sei ore.", "It took me six hours."],
+            ["volerci", "Per Torino ci vuole un giorno.", "It takes a day to get to Turin."],
+            ["volerci (future)", "Ci vorranno due ore.", "It will take two hours."]
+          ],
+          tcols: "eie",
+          body: "**Tra** or **fra** (the same word) + an amount of time says when something will happen, counted from now: **tra un mese**, **fra due settimane**, **tra poco**. **Fa** comes after an amount of time and says how long ago, with a past tense: **Ho prenotato due giorni fa**.\n\n**Se** + future: when both parts of the sentence are in the future, Italian usually puts the future in both, where English has the present after 'if': **Se ci sarà il maestrale, il traghetto arriverà in ritardo**. **Quando** and **appena** (as soon as) work the same way: **Quando arriverò, ti chiamerò**. The present after **se** is also heard and is not wrong: **Se c'è il maestrale, il traghetto arriva in ritardo**.\n\nThe future of supposition: the future of **essere** or **avere** can make a guess about now. **Dov'è Kenji? - Sarà al lavoro** ('he must be at work'); **Che ore sono? - Saranno le sette** ('it must be about seven'); **Avrà settant'anni** ('he must be about seventy').\n\n**Metterci** + time says how long a person or a vehicle takes. It is conjugated, with the person or the vehicle as subject: **ci metto, ci metti, ci mette, ci mettiamo, ci mettete, ci mettono**; in the past **ci ho messo**, in the future **ci metterò**: **Il traghetto ci mette quattordici ore**, **Quanto ci metti?**\n\n**Volerci** (A1) is impersonal: **ci vuole** + a singular, **ci vogliono** + a plural, with no person as subject: **Per Torino ci vuole un giorno**, **Ci vogliono quattordici ore**. In the future: **ci vorrà**, **ci vorranno**.",
+          examples: [
+            ["Partiamo per la montagna fra tre giorni.", "We leave for the mountains in three days."],
+            ["Ho comprato i biglietti tre settimane fa.", "I bought the tickets three weeks ago."],
+            ["Tiago non è a casa: sarà al ristorante.", "Tiago isn't at home: he must be at the restaurant."],
+            ["Con lo scalo a Roma ci metterò sei ore.", "With the stopover in Rome it will take me six hours."]
+          ]
+        }
+      ],
+      phrases: [
+        ["A chi tocca?", "Whose turn is it?"],
+        ["Chi è il prossimo?", "Who's next?"],
+        ["Scusi, c'ero prima io.", "Excuse me, I was here first."],
+        ["Ha ragione, prego.", "You're right, go ahead."],
+        ["Sono in fila da dieci minuti.", "I've been in the queue for ten minutes."],
+        ["Quanto ci mette il treno per Roma?", "How long does the train to Rome take?"],
+        ["Chissà se ci sarà il maestrale!", "Who knows whether there'll be a mistral!"],
+        ["Buone feste a tutta la famiglia!", "Happy holidays to the whole family!"],
+        ["Sarà in ritardo per il vento.", "It must be late because of the wind."],
+        ["Che progetti hai per le feste?", "What plans do you have for the holidays?"],
+        ["Dove passerete il Natale?", "Where will you spend Christmas?"],
+        ["Quanto ci vuole per arrivare a Torino?", "How long does it take to get to Turin?"],
+        ["Che cosa dicono le previsioni del tempo?", "What does the weather forecast say?"],
+        ["Ho prenotato il volo un mese fa.", "I booked the flight a month ago."],
+        ["Tra una settimana andrò a sciare.", "In a week I'll go skiing."],
+        ["Hai il mal di mare?", "Are you seasick?"],
+        ["L'aeroporto sarà affollatissimo.", "The airport will be packed."],
+        ["Che tempo farà domenica?", "What will the weather be like on Sunday?"],
+        ["Domani probabilmente nevicherà.", "It will probably snow tomorrow."],
+        ["Speriamo nel bel tempo!", "Let's hope for good weather!"]
+      ],
+      dialogue: {
+        title: "Due viaggi per le feste",
+        setting: "Wednesday 13 November, about 6:30 p.m., in the courtyard of vico Lumarina 7. Ingrid is coming home from the institute; Efisio has the ferry booking confirmation he got yesterday.",
+        cast: { Efisio: "m", Ingrid: "f" },
+        lines: [
+          ["Efisio", "Ciao, Ingrid! Sai, ieri ho prenotato il traghetto per le feste.", "Hi, Ingrid! You know, yesterday I booked the ferry for the holidays."],
+          ["Ingrid", "Che bello! E dove andrai?", "How nice! And where will you go?"],
+          ["Efisio", "Andrò a Torino da mio figlio. Partirò domenica ventidue dicembre con il traghetto della notte.", "I'll go to Turin, to my son's. I'll leave on Sunday the twenty-second of December on the night ferry."],
+          [
+            "Ingrid",
+            "Anch'io partirò quel giorno, ma in aereo, con uno scalo a Roma. Nel pomeriggio sarò già a Bergen. Quanto ci mette il traghetto?",
+            "I'll leave that day too, but by plane, with a stopover in Rome. In the afternoon I'll already be in Bergen. How long does the ferry take?"
+          ],
+          [
+            "Efisio",
+            "Quattordici ore. Poi da Civitavecchia a Torino ci vogliono più di sei ore di treno. In tutto ci metterò ventuno ore.",
+            "Fourteen hours. Then from Civitavecchia to Turin it takes more than six hours by train. In all it will take me twenty-one hours."
+          ],
+          ["Ingrid", "Io con lo scalo ci metto sei ore. Ma non avrai il mal di mare?", "With the stopover it takes me six hours. But won't you be seasick?"],
+          ["Efisio", "Io? Ho lavorato quarant'anni su quelle navi e non ho mai avuto il mal di mare!", "Me? I worked forty years on those ships and I've never been seasick!"],
+          ["Ingrid", "Prima di Natale ci saranno tantissimi passeggeri, eh?", "Before Christmas there'll be lots and lots of passengers, eh?"],
+          ["Efisio", "Sì, i traghetti saranno pieni. E il tempo? Chissà! Se soffierà il maestrale, arriveremo in ritardo.", "Yes, the ferries will be full. And the weather? Who knows! If the mistral blows, we'll arrive late."],
+          ["Ingrid", "Speriamo di no! Senti, Kenji è già a casa?", "Let's hope not! Listen, is Kenji home already?"],
+          ["Efisio", "Non lo so, non vedo la sua bicicletta.", "I don't know, I don't see his bicycle."],
+          ["Ingrid", "Allora sarà ancora al lavoro. Lui rimarrà a Cagliari per le feste.", "Then he must still be at work. He'll stay in Cagliari for the holidays."],
+          ["Efisio", "Sì. E noi tra un mese saremo in viaggio! Io tornerò domenica cinque gennaio, la mattina.", "Yes. And in a month we'll be travelling! I'll come back on Sunday the fifth of January, in the morning."],
+          [
+            "Ingrid",
+            "Anch'io spero di tornare quella domenica: oggi ho scritto all'agenzia di viaggi. Quando tornerai, mi racconterai tutto.",
+            "I hope to come back that Sunday too: today I wrote to the travel agency. When you come back, you'll tell me everything."
+          ]
+        ],
+        questions: [
+          { q: "Quando ha prenotato il traghetto Efisio?", options: ["Una settimana fa", "Oggi", "Ieri"], a: 2, en: "When did Efisio book the ferry?" },
+          { q: "Dove andrà Efisio per le feste?", options: ["A Torino da suo figlio", "A Roma", "A Bergen"], a: 0, en: "Where will Efisio go for the holidays?" },
+          { q: "Come partirà Ingrid?", options: ["In traghetto", "In aereo, con uno scalo a Roma", "In treno"], a: 1, en: "How will Ingrid travel?" },
+          { q: "Quanto ci metterà Efisio in tutto?", options: ["Ventuno ore", "Quattordici ore", "Sei ore"], a: 0, en: "How long will it take Efisio in all?" },
+          {
+            q: "Perché Efisio non avrà il mal di mare?",
+            options: ["Perché prenderà una medicina", "Perché ha lavorato tanti anni sulle navi", "Perché il viaggio è corto"],
+            a: 1,
+            en: "Why won't Efisio be seasick?"
+          },
+          {
+            q: "Che cosa succederà se soffierà il maestrale?",
+            options: ["Il traghetto non partirà", "I traghetti saranno vuoti", "Arriveranno in ritardo"],
+            a: 2,
+            en: "What will happen if the mistral blows?"
+          }
+        ],
+        order: [[9, 13]]
+      },
+      drills: [
+        {
+          q: "L'anno prossimo mia sorella ___ all'estero.",
+          a: "lavorerà",
+          options: ["lavoreranno", "lavorerà", "lavorarà"],
+          en: "Next year my sister will work abroad.",
+          g: 0,
+          base: "lavorare",
+          also: ["lavora"],
+          typed: true
+        },
+        {
+          q: "Sabato io ___ il treno regionale per Oristano.",
+          a: "prenderò",
+          options: ["prenderò", "prenderà", "prendrò"],
+          en: "On Saturday I'll take the regional train to Oristano.",
+          g: 0,
+          base: "prendere",
+          also: ["prendo"],
+          typed: true
+        },
+        {
+          q: "Domani tu ___ con il direttore?",
+          a: "parlerai",
+          options: ["parlarai", "parlerà", "parlerai"],
+          en: "Will you talk to the director tomorrow? (informal)",
+          g: 0,
+          base: "parlare",
+          also: ["parli"],
+          typed: true
+        },
+        {
+          q: "Voi dove ___ le vacanze quest'estate?",
+          a: "passerete",
+          options: ["passerete", "passarete", "passeranno"],
+          en: "Where will you (plural) spend the holidays this summer?",
+          g: 0,
+          base: "passare",
+          also: ["passate"],
+          typed: true
+        },
+        {
+          q: "Noi ___ i biglietti la settimana prossima.",
+          a: "pagheremo",
+          options: ["pageremo", "pagheremo", "pagheranno"],
+          en: "We'll pay for the tickets next week.",
+          g: 0,
+          base: "pagare",
+          also: ["paghiamo"],
+          typed: true
+        },
+        {
+          q: "I miei cugini ___ un appartamento a Sassari.",
+          a: "cercheranno",
+          options: ["cerceranno", "cercherà", "cercheranno"],
+          en: "My cousins will look for a flat in Sassari.",
+          g: 0,
+          base: "cercare",
+          typed: true
+        },
+        {
+          q: "Dopodomani io ___ la cena per tutta la famiglia.",
+          a: "preparerò",
+          options: ["preparerai", "preparerò", "prepararò"],
+          en: "The day after tomorrow I'll make dinner for the whole family.",
+          g: 0,
+          base: "preparare",
+          also: ["preparo"],
+          typed: true
+        },
+        {
+          q: "Stasera voi ___ in pizzeria?",
+          a: "mangerete",
+          options: ["mangeremo", "mangierete", "mangerete"],
+          en: "Will you (plural) eat at the pizzeria tonight?",
+          g: 0,
+          base: "mangiare",
+          also: ["mangiate"],
+          typed: true
+        },
+        {
+          q: "Il corso di sci ___ a gennaio.",
+          a: "comincerà",
+          options: ["comincierà", "comincerà", "cominceranno"],
+          en: "The ski course will start in January.",
+          g: 0,
+          base: "cominciare",
+          also: ["comincia"],
+          typed: true
+        },
+        {
+          q: "Martedì prossimo io ___ per Napoli con il traghetto.",
+          a: "partirò",
+          options: ["partirai", "partiro", "partirò"],
+          en: "Next Tuesday I'll leave for Naples on the ferry.",
+          g: 0,
+          base: "partire",
+          also: ["parto"],
+          typed: true
+        },
+        {
+          q: "Domenica noi ___ alle otto.",
+          a: "partiremo",
+          options: ["partiriamo", "partirete", "partiremo"],
+          en: "On Sunday we'll leave at eight.",
+          g: 0,
+          base: "partire",
+          also: ["partiamo"],
+          typed: true
+        },
+        {
+          q: "Gli ospiti ___ in albergo dopo le tre.",
+          a: "arriveranno",
+          options: ["arriverà", "arriveranno", "arrivaranno"],
+          en: "The guests will arrive at the hotel after three.",
+          g: 0,
+          base: "arrivare",
+          also: ["arrivano"],
+          typed: true
+        },
+        {
+          q: "A Natale tu ___ da tua madre?",
+          a: "mangerai",
+          options: ["mangierai", "mangerai", "mangerete"],
+          en: "At Christmas will you eat at your mother's? (informal)",
+          g: 0,
+          base: "mangiare",
+          also: ["mangi"],
+          typed: true
+        },
+        {
+          q: "Voi ___ a tennis domani?",
+          a: "giocherete",
+          options: ["giocerete", "giocherete", "giocheremo"],
+          en: "Will you (plural) play tennis tomorrow?",
+          g: 0,
+          base: "giocare",
+          also: ["giocate"],
+          typed: true
+        },
+        {
+          q: "Domani Michele ___ alle sei per andare al porto.",
+          a: "si sveglierà",
+          options: ["si sveglierà", "ci sveglieremo", "si svegliarà"],
+          en: "Tomorrow Michele will wake up at six to go to the port.",
+          g: 0,
+          base: "svegliarsi",
+          also: ["si sveglia"],
+          typed: true
+        },
+        {
+          q: "Stasera i passeggeri ___ al molo due.",
+          a: "si imbarcheranno",
+          options: ["si imbarcherà", "si imbarceranno", "si imbarcheranno"],
+          en: "Tonight the passengers will board at pier two.",
+          g: 0,
+          base: "imbarcarsi",
+          also: ["si imbarcano"],
+          typed: true
+        },
+        {
+          q: "Tu ___ a Civitavecchia o a Napoli?",
+          a: "sbarcherai",
+          options: ["sbarcherai", "sbarcherò", "sbarcerai"],
+          en: "Will you disembark in Civitavecchia or in Naples? (informal)",
+          g: 0,
+          base: "sbarcare",
+          also: ["sbarchi"],
+          typed: true
+        },
+        {
+          q: "Quest'anno noi ___ per un viaggio in Giappone.",
+          a: "risparmieremo",
+          options: ["risparmieremo", "risparmierete", "risparmiaremo"],
+          en: "This year we'll save up for a trip to Japan.",
+          g: 0,
+          base: "risparmiare",
+          also: ["risparmiamo"],
+          typed: true
+        },
+        {
+          q: "Voi ___ la poltrona o la cabina?",
+          a: "prenderete",
+          options: ["prenderanno", "prendrete", "prenderete"],
+          en: "Will you (plural) take a seat or a cabin?",
+          g: 0,
+          base: "prendere",
+          also: ["prendete"],
+          typed: true
+        },
+        {
+          q: "Gavino ___ il pesce al mercato domani mattina.",
+          a: "porterà",
+          options: ["porterà", "porterò", "portarà"],
+          en: "Gavino will bring the fish to the market tomorrow morning.",
+          g: 0,
+          base: "portare",
+          also: ["porta"],
+          typed: true
+        },
+        {
+          q: "Domani sera noi ___ a cena da Gavino.",
+          a: "andremo",
+          options: ["andremo", "anderemo", "andranno"],
+          en: "Tomorrow evening we'll go to dinner at Gavino's.",
+          g: 1,
+          base: "andare",
+          also: ["andiamo"],
+          typed: true
+        },
+        {
+          q: "A Natale io ___ a Roma con i miei genitori.",
+          a: "sarò",
+          options: ["sarò", "sarerò", "sarà"],
+          en: "At Christmas I'll be in Rome with my parents.",
+          g: 1,
+          base: "essere",
+          also: ["sono"],
+          typed: true
+        },
+        {
+          q: "Domenica sul traghetto ci ___ molti passeggeri.",
+          a: "saranno",
+          options: ["saremo", "saranno", "sarà"],
+          en: "On Sunday there will be lots of passengers on the ferry.",
+          g: 1,
+          base: "essere",
+          also: ["sono"],
+          typed: true
+        },
+        {
+          q: "Stasera ci ___ un concerto in piazza.",
+          a: "sarà",
+          options: ["sarà", "saranno", "sarai"],
+          en: "Tonight there will be a concert in the square.",
+          g: 1,
+          base: "essere",
+          typed: true
+        },
+        {
+          q: "Tu ___ tempo domani pomeriggio?",
+          a: "avrai",
+          options: ["avrà", "avrai", "averai"],
+          en: "Will you have time tomorrow afternoon? (informal)",
+          g: 1,
+          base: "avere",
+          also: ["hai"],
+          typed: true
+        },
+        {
+          q: "Domani Rosalba non ___ lavorare: ha la febbre.",
+          a: "potrà",
+          options: ["potrà", "potrò", "poterà"],
+          en: "Tomorrow Rosalba won't be able to work: she has a temperature.",
+          g: 1,
+          base: "potere",
+          also: ["può"],
+          typed: true
+        },
+        {
+          q: "Sabato i ragazzi ___ alzarsi presto per il traghetto.",
+          a: "dovranno",
+          options: ["dovranno", "dovrà", "doveranno"],
+          en: "On Saturday the boys will have to get up early for the ferry.",
+          g: 1,
+          base: "dovere",
+          also: ["devono"],
+          typed: true
+        },
+        {
+          q: "Domani noi ___ la coda alla biglietteria.",
+          a: "faremo",
+          options: ["faranno", "fareremo", "faremo"],
+          en: "Tomorrow we'll queue at the ticket office.",
+          g: 1,
+          base: "fare",
+          also: ["facciamo"],
+          typed: true
+        },
+        {
+          q: "Stasera io ___ la valigia.",
+          a: "farò",
+          options: ["farà", "farò", "farerò"],
+          en: "Tonight I'll pack my suitcase.",
+          g: 1,
+          base: "fare",
+          also: ["faccio"],
+          typed: true
+        },
+        {
+          q: "A Natale voi ___ in albergo o da amici?",
+          a: "starete",
+          options: ["staranno", "sterete", "starete"],
+          en: "At Christmas will you (plural) stay in a hotel or with friends?",
+          g: 1,
+          base: "stare",
+          also: ["state"],
+          typed: true
+        },
+        {
+          q: "Domani io ti ___ le chiavi di casa.",
+          a: "darò",
+          options: ["derò", "darò", "darai"],
+          en: "Tomorrow I'll give you the house keys.",
+          g: 1,
+          base: "dare",
+          also: ["do"],
+          typed: true
+        },
+        {
+          q: "Domenica i miei suoceri ___ a pranzo da noi.",
+          a: "verranno",
+          options: ["verranno", "veniranno", "verrà"],
+          en: "On Sunday my parents-in-law will come to lunch at our place.",
+          g: 1,
+          base: "venire",
+          also: ["vengono"],
+          typed: true
+        },
+        {
+          q: "Io ___ al porto con te.",
+          a: "verrò",
+          options: ["venirò", "verrò", "verrai"],
+          en: "I'll come to the port with you.",
+          g: 1,
+          base: "venire",
+          also: ["vengo"],
+          typed: true
+        },
+        {
+          q: "Stasera i ragazzi non ___ uscire con questo freddo.",
+          a: "vorranno",
+          options: ["vorranno", "voreranno", "vorrà"],
+          en: "Tonight the boys won't want to go out in this cold.",
+          g: 1,
+          base: "volere",
+          also: ["vogliono"],
+          typed: true
+        },
+        {
+          q: "Tu ___ a casa a Capodanno?",
+          a: "rimarrai",
+          options: ["rimanerai", "rimarrà", "rimarrai"],
+          en: "Will you stay at home at New Year? (informal)",
+          g: 1,
+          base: "rimanere",
+          also: ["rimani"],
+          typed: true
+        },
+        {
+          q: "Domani i negozi ___ chiusi.",
+          a: "saranno",
+          options: ["sarà", "sareranno", "saranno"],
+          en: "Tomorrow the shops will be closed.",
+          g: 1,
+          base: "essere",
+          also: ["sono"],
+          typed: true
+        },
+        {
+          q: "Domani io non ___ la macchina: prenderò l'autobus.",
+          a: "avrò",
+          options: ["avrà", "avrò", "averò"],
+          en: "Tomorrow I won't have the car: I'll take the bus.",
+          g: 1,
+          base: "avere",
+          also: ["ho"],
+          typed: true
+        },
+        { q: "Il volo per Roma partirà ___ un'ora.", a: "tra", options: ["da", "fa", "tra"], en: "The flight to Rome will leave in an hour.", g: 2, also: ["fra"] },
+        { q: "Mia sorella si è sposata due anni ___.", a: "fa", options: ["da", "fa", "tra"], en: "My sister got married two years ago.", g: 2 },
+        { q: "___ una settimana saremo in montagna.", a: "Fra", options: ["Da", "Fa", "Fra"], en: "In a week we'll be in the mountains.", g: 2, also: ["Tra"] },
+        { q: "Ho comprato la valigia nuova un mese ___.", a: "fa", options: ["fra", "fa", "da"], en: "I bought the new suitcase a month ago.", g: 2 },
+        {
+          q: "Partirò per Torino ___.",
+          a: "tra due giorni",
+          options: ["due giorni fa", "tra due giorni", "fa due giorni"],
+          en: "I'll leave for Turin in two days.",
+          g: 2
+        },
+        {
+          q: "Ho prenotato la cabina ___.",
+          a: "dieci giorni fa",
+          options: ["tra dieci giorni fa", "fa dieci giorni", "dieci giorni fa"],
+          en: "I booked the cabin ten days ago.",
+          g: 2
+        },
+        {
+          q: "Quanto ___ il treno da Cagliari a Olbia?",
+          a: "ci mette",
+          options: ["ci vuole", "ci vogliono", "ci mette"],
+          en: "How long does the train from Cagliari to Olbia take?",
+          g: 2
+        },
+        {
+          q: "Da Cagliari a Sassari ___ tre ore in macchina.",
+          a: "ci vogliono",
+          options: ["ci vuole", "ci vogliono", "ci voglio"],
+          en: "From Cagliari to Sassari it takes three hours by car.",
+          g: 2
+        },
+        {
+          q: "Per arrivare al porto a piedi ___ un'ora.",
+          a: "ci vuole",
+          options: ["ci vogliono", "ci vuoi", "ci vuole"],
+          en: "To get to the port on foot it takes an hour.",
+          g: 2
+        },
+        {
+          q: "Con la macchina io ___ quaranta minuti per arrivare in ufficio.",
+          a: "ci metto",
+          options: ["ci voglio", "ci metto", "ci vogliono"],
+          en: "By car it takes me forty minutes to get to the office.",
+          g: 2
+        },
+        {
+          q: "Domani con il traffico noi ___ un'ora per arrivare all'aeroporto.",
+          a: "ci metteremo",
+          options: ["ci vorrà", "ci metteremo", "ci vorranno"],
+          en: "Tomorrow with the traffic it will take us an hour to get to the airport.",
+          g: 2
+        },
+        {
+          q: "Per costruire il nuovo ponte ___ tre anni.",
+          a: "ci vorranno",
+          options: ["ci vorranno", "ci vorremo", "ci vorrà"],
+          en: "It will take three years to build the new bridge.",
+          g: 2
+        },
+        {
+          q: "Se ___ bel tempo, domenica andremo al mare.",
+          a: "farà",
+          options: ["farà", "ha fatto", "faceva"],
+          en: "If the weather is nice, on Sunday we'll go to the seaside.",
+          g: 2
+        },
+        {
+          q: "Se i miei genitori ___ a Cagliari, organizzeremo una cena per tutti.",
+          a: "verranno",
+          options: ["verranno", "venivano", "verrà"],
+          en: "If my parents come to Cagliari, we'll organise a dinner for everyone.",
+          g: 2
+        },
+        {
+          q: "Quando ___ a Civitavecchia, prenderò il treno per Roma.",
+          a: "arriverò",
+          options: ["sono arrivato", "arriverò", "arrivavo"],
+          en: "When I get to Civitavecchia, I'll take the train to Rome.",
+          g: 2
+        },
+        {
+          q: "Appena Michele ___ l'esame, partirà per le vacanze.",
+          a: "finirà",
+          options: ["finiranno", "finiva", "finirà"],
+          en: "As soon as Michele finishes the exam, he'll leave for the holidays.",
+          g: 2
+        },
+        {
+          q: "Ottavio non risponde al telefono: ___ in panetteria.",
+          a: "sarà",
+          options: ["sarò", "sarà", "saranno"],
+          en: "Ottavio isn't answering the phone: he must be at the bakery.",
+          g: 2
+        },
+        { q: "Il nuovo vicino di casa ___ trent'anni.", a: "avrà", options: ["avrò", "avranno", "avrà"], en: "The new neighbour must be about thirty.", g: 2 },
+        {
+          q: "Che ore sono? - Non lo so, ___ le dieci.",
+          a: "saranno",
+          options: ["saremo", "sarà", "saranno"],
+          en: "What time is it? - I don't know, it must be about ten.",
+          g: 2
+        },
+        {
+          q: "A Capodanno Ilenia ___ a Nuoro con la sua famiglia.",
+          a: "sarà",
+          options: ["sarò", "sarà", "saranno"],
+          en: "At New Year Ilenia will be in Nuoro with her family.",
+          g: 2
+        },
+        {
+          q: "Alla cena di sabato io ___ solo acqua.",
+          a: "berrò",
+          options: ["beverò", "berrai", "berrò"],
+          en: "At Saturday's dinner I'll drink only water.",
+          g: 1,
+          base: "bere",
+          also: ["bevo"],
+          typed: true
+        },
+        {
+          q: "A cena voi ___ acqua o vino?",
+          a: "berrete",
+          options: ["berremo", "berrete", "beverete"],
+          en: "Will you (plural) drink water or wine at dinner?",
+          g: 1,
+          base: "bere",
+          also: ["bevete"],
+          typed: true
+        },
+        {
+          q: "Dopodomani io ___ il prezzo del biglietto.",
+          a: "saprò",
+          options: ["saprà", "saprò", "saperò"],
+          en: "The day after tomorrow I'll know the price of the ticket.",
+          g: 1,
+          base: "sapere",
+          also: ["so"],
+          typed: true
+        },
+        {
+          q: "A Natale tu ___ i tuoi nonni?",
+          a: "vedrai",
+          options: ["vederai", "vedrai", "vedrà"],
+          en: "Will you (informal) see your grandparents at Christmas?",
+          g: 1,
+          base: "vedere",
+          also: ["vedi"],
+          typed: true
+        },
+        {
+          q: "Quando andranno in pensione, i miei genitori ___ in campagna.",
+          a: "vivranno",
+          options: ["vivrà", "viveranno", "vivranno"],
+          en: "When they retire, my parents will live in the country.",
+          g: 1,
+          base: "vivere",
+          typed: true
+        },
+        {
+          q: "L'aereo per Palermo ___ tra dieci minuti.",
+          a: "decollerà",
+          options: ["decollarà", "decolleranno", "decollerà"],
+          en: "The plane to Palermo will take off in ten minutes.",
+          g: 0,
+          base: "decollare",
+          also: ["decolla"],
+          typed: true
+        },
+        {
+          q: "Voi ___ a Bergen nel pomeriggio?",
+          a: "atterrerete",
+          options: ["atterrarete", "atterrerete", "atterreremo"],
+          en: "Will you (plural) land in Bergen in the afternoon?",
+          g: 0,
+          base: "atterrare",
+          also: ["atterrate"],
+          typed: true
+        },
+        {
+          q: "Tu ___ al gate un'ora prima del volo?",
+          a: "arriverai",
+          options: ["arriverà", "arriverai", "arrivarai"],
+          en: "Will you (informal) get to the gate an hour before the flight?",
+          g: 0,
+          base: "arrivare",
+          also: ["arrivi"],
+          typed: true
+        },
+        {
+          q: "Dopo il check-in noi ___ il controllo di sicurezza.",
+          a: "passeremo",
+          options: ["passerete", "passaremo", "passeremo"],
+          en: "After check-in we'll go through the security check.",
+          g: 0,
+          base: "passare",
+          also: ["passiamo"],
+          typed: true
+        },
+        {
+          q: "Tra poco i passeggeri ___ l'ultima chiamata per il volo di Roma.",
+          a: "sentiranno",
+          options: ["sentiremo", "sentirà", "sentiranno"],
+          en: "Soon the passengers will hear the last call for the Rome flight.",
+          g: 0,
+          base: "sentire",
+          also: ["sentono"],
+          typed: true
+        },
+        {
+          q: "Il traghetto per Civitavecchia partirà ___ due ore.",
+          a: "tra",
+          options: ["per", "tra", "fa"],
+          en: "The ferry to Civitavecchia will leave in two hours.",
+          g: 2,
+          also: ["fra"]
+        },
+        {
+          q: "Il traghetto arriverà al molo ___ mezz'ora.",
+          a: "fra",
+          options: ["fa", "per", "fra"],
+          en: "The ferry will reach the pier in half an hour.",
+          g: 2,
+          also: ["tra"]
+        },
+        { q: "Ho comprato il biglietto del treno tre giorni ___.", a: "fa", options: ["per", "fra", "fa"], en: "I bought the train ticket three days ago.", g: 2 },
+        {
+          q: "Il volo per Bergen è decollato venti minuti ___.",
+          a: "fa",
+          options: ["tra", "per", "fa"],
+          en: "The flight to Bergen took off twenty minutes ago.",
+          g: 2
+        }
+      ],
+      pratica: {
+        title: "Alla biglietteria del porto",
+        setting: "Tuesday morning, 12 November, about 10:30: a queue at the port's ticket office in Cagliari. Efisio buys a return crossing with a cabin for his holidays in Turin.",
+        cast: { Bigliettaia: "f", Efisio: "m" },
+        learner: "Efisio",
+        lines: [
+          ["Bigliettaia", "Buongiorno. A chi tocca?", "Good morning. Whose turn is it?"],
+          [
+            "Efisio",
+            "Tocca a me. Sono in fila da venti minuti: oggi c'è tanta gente! Vorrei un'andata e ritorno per Civitavecchia.",
+            "It's my turn. I've been in the queue for twenty minutes: there are a lot of people today! I'd like a return to Civitavecchia."
+          ],
+          ["Bigliettaia", "Mi dica: quando parte e quando torna? Ha un veicolo?", "Tell me: when are you leaving and when are you coming back? Do you have a vehicle?"],
+          [
+            "Efisio",
+            "Parto domenica ventidue dicembre con il traghetto della notte e torno sabato quattro gennaio. No, nessun veicolo: sono a piedi.",
+            "I'm leaving on Sunday the twenty-second of December on the night ferry and coming back on Saturday the fourth of January. No, no vehicle: I'm on foot."
+          ],
+          [
+            "Bigliettaia",
+            "Preferisce una poltrona o una cabina? Una poltrona costa dodici euro. Le cabine con la finestra sono finite, ma ne ho ancora alcune senza finestra.",
+            "Do you prefer a seat or a cabin? A seat costs twelve euros. The cabins with a window are gone, but I still have some without a window."
+          ],
+          [
+            "Efisio",
+            "Va bene una cabina senza finestra. Sono solo, ma preferisco dormire in una cuccetta. Quant'è in tutto?",
+            "A cabin without a window is fine. I'm on my own, but I prefer to sleep in a berth. How much is it in all?"
+          ],
+          [
+            "Bigliettaia",
+            "Il biglietto costa cinquantacinque euro e il supplemento per la cabina settanta, sia all'andata che al ritorno: in tutto duecentocinquanta euro. Come paga? E ho bisogno di un documento, per favore.",
+            "The ticket costs fifty-five euros and the cabin supplement seventy, both on the way there and on the way back: two hundred and fifty euros in all. How are you paying? And I need a document, please."
+          ],
+          ["Efisio", "Con la carta. Ecco la carta d'identità. Senta, a che ora chiude l'imbarco?", "By card. Here's my identity card. Excuse me, what time does boarding close?"],
+          ["Bigliettaia", "Apre alle cinque e chiude alle sei e un quarto. Il traghetto partirà alle diciannove.", "It opens at five and closes at a quarter past six. The ferry will leave at 7 p.m."],
+          [
+            "Efisio",
+            "E il ritorno a che ora arriva a Cagliari? Quante ore ci mette? Ho fatto questa traversata tante volte, ma sempre per lavoro!",
+            "And what time does the return ferry arrive in Cagliari? How many hours does it take? I've made this crossing many times, but always for work!"
+          ],
+          [
+            "Bigliettaia",
+            "Domenica alle otto e mezza: ci mette quattordici ore. Questa è la conferma della prenotazione. Buon viaggio e buone feste!",
+            "On Sunday at half past eight: it takes fourteen hours. This is the booking confirmation. Have a good journey and happy holidays!"
+          ],
+          ["Efisio", "Grazie mille! Buone feste anche a Lei.", "Thank you very much! Happy holidays to you too."]
+        ],
+        phrases: [
+          ["Saying it is your turn", "Adesso tocca a me.", "Now it's my turn."],
+          ["Saying how long you have been in the queue", "Sono in fila da molto tempo.", "I've been in the queue for a long time."],
+          ["Asking for a return ticket for a date", "Un'andata e ritorno per domenica, per favore.", "A return for Sunday, please."],
+          ["Giving the return date", "Torno sabato quattro gennaio.", "I'm coming back on Saturday the fourth of January."],
+          ["Saying you have no vehicle", "Non ho la macchina, sono a piedi.", "I don't have the car, I'm on foot."],
+          ["Asking for a cabin", "Vorrei una cabina con due cuccette.", "I'd like a cabin with two berths."],
+          ["Asking what is left", "Quali posti ci sono ancora?", "Which seats are there still?"],
+          ["Asking the total", "Quant'è in tutto?", "How much is it in all?"],
+          ["Asking when boarding closes", "Fino a che ora posso imbarcarmi?", "Until what time can I board?"],
+          ["Asking when the ferry arrives", "Quando arriva il traghetto a Civitavecchia?", "When does the ferry arrive in Civitavecchia?"]
+        ],
+        tf: [
+          ["Efisio aspetta da venti minuti.", true, "Efisio has been waiting for twenty minutes.", 1],
+          ["Efisio vuole solo il biglietto di andata.", false, "Efisio only wants a one-way ticket.", 1],
+          ["Efisio porterà la sua macchina sul traghetto.", false, "Efisio will take his car on the ferry.", 3],
+          ["Le cabine con la finestra non ci sono più.", true, "There are no cabins with a window left.", 4],
+          ["Una poltrona costa settanta euro.", false, "A seat costs seventy euros.", 4],
+          ["Efisio paga in contanti.", false, "Efisio pays cash.", 7],
+          ["Efisio potrà imbarcarsi dalle cinque.", true, "Efisio will be able to board from five o'clock.", 8],
+          ["Il traghetto dell'andata partirà alle sei di sera.", false, "The outward ferry will leave at six in the evening.", 8]
+        ],
+        order: [[6, 10]]
+      },
+      realia: [
+        {
+          type: "ticket",
+          title: "Conferma di prenotazione",
+          rows: [
+            ["Prenotazione n.", "48217"],
+            ["Passeggero", "PALA EFISIO"],
+            ["Andata", "Cagliari → Civitavecchia, domenica 22 dicembre, ore 19:00"],
+            ["Arrivo a Civitavecchia", "lunedì 23 dicembre, ore 9:00"],
+            ["Ritorno", "Civitavecchia → Cagliari, sabato 4 gennaio, ore 18:30"],
+            ["Arrivo a Cagliari", "domenica 5 gennaio, ore 8:30"],
+            ["Posto", "cabina con 2 cuccette, senza finestra, per 1 passeggero"],
+            ["Veicolo", "nessuno"],
+            ["Imbarco", "dalle 17:00; chiude alle 18:15"],
+            ["Prezzo", "biglietto 2 x 55,00 € + supplemento cabina 2 x 70,00 €"],
+            ["Totale", "250,00 €, pagato con carta"],
+            ["Biglietteria del porto", "Cagliari - 070 555 0146"]
+          ],
+          en: "Booking confirmation\nBooking no.: 48217\nPassenger: PALA EFISIO\nOutward: Cagliari → Civitavecchia, Sunday 22 December, at 19:00\nArrival in Civitavecchia: Monday 23 December, at 9:00\nReturn: Civitavecchia → Cagliari, Saturday 4 January, at 18:30\nArrival in Cagliari: Sunday 5 January, at 8:30\nSeat: cabin with 2 berths, without a window, for 1 passenger\nVehicle: none\nBoarding: from 17:00; closes at 18:15\nPrice: ticket 2 x 55,00 € + cabin supplement 2 x 70,00 €\nTotal: 250,00 €, paid by card\nPort ticket office: Cagliari - 070 555 0146",
+          tf: [
+            ["Il traghetto arriverà a Civitavecchia di lunedì.", true, "The ferry will arrive in Civitavecchia on a Monday.", "Arrivo a Civitavecchia lunedì 23 dicembre, ore 9:00"],
+            ["Il traghetto del ritorno parte da Civitavecchia la mattina.", false, "The return ferry leaves Civitavecchia in the morning.", "Ritorno Civitavecchia → Cagliari, sabato 4 gennaio, ore 18:30"],
+            ["Efisio tornerà a Cagliari di domenica.", true, "Efisio will get back to Cagliari on a Sunday.", "Arrivo a Cagliari domenica 5 gennaio, ore 8:30"],
+            ["Efisio porterà un veicolo sul traghetto.", false, "Efisio will take a vehicle on the ferry.", "Veicolo nessuno"],
+            ["L'imbarco apre alle 18:15.", false, "Boarding opens at 18:15.", "Imbarco dalle 17:00; chiude alle 18:15"],
+            ["Il supplemento per la cabina costa 70 euro a traversata.", true, "The cabin supplement costs 70 euros per crossing.", "Prezzo biglietto 2 x 55,00 € + supplemento cabina 2 x 70,00 €"],
+            ["Efisio ha pagato in contanti.", false, "Efisio paid cash.", "Totale 250,00 €, pagato con carta"],
+            ["In tutto Efisio ha pagato più di trecento euro.", false, "In all Efisio paid more than three hundred euros.", "Totale 250,00 €, pagato con carta"]
+          ]
+        },
+        {
+          type: "table",
+          title: "Partenze da Cagliari - dicembre",
+          head: ["Destinazione", "Giorni", "Partenza", "Arrivo (il giorno dopo)", "Molo"],
+          rows: [
+            ["Civitavecchia", "tutti i giorni", "19:00", "9:00", "2"],
+            ["Napoli", "martedì, giovedì e sabato", "18:30", "8:00", "3"],
+            ["Palermo", "domenica", "19:30", "7:30", "3"],
+            ["24 e 31 dicembre", "nessuna partenza", "", "", ""]
+          ],
+          en: "Departures from Cagliari - December\nDestination | Days | Departure | Arrival (the next day) | Pier\nCivitavecchia | every day | 19:00 | 9:00 | 2\nNaples | Tuesday, Thursday and Saturday | 18:30 | 8:00 | 3\nPalermo | Sunday | 19:30 | 7:30 | 3\n24 and 31 December | no departures |  |  | ",
+          tf: [
+            ["Il traghetto per Civitavecchia ci mette quattordici ore.", true, "The ferry to Civitavecchia takes fourteen hours.", "Civitavecchia tutti i giorni 19:00 9:00 2"],
+            ["Il traghetto per Palermo ci mette quindici ore.", false, "The ferry to Palermo takes fifteen hours.", "Palermo domenica 19:30 7:30 3"],
+            ["Il traghetto per Napoli ci mette tredici ore e mezza.", true, "The ferry to Naples takes thirteen and a half hours.", "Napoli martedì, giovedì e sabato 18:30 8:00 3"],
+            ["Per Napoli c'è un traghetto anche il lunedì.", false, "There is a ferry to Naples on Mondays too.", "Napoli martedì, giovedì e sabato 18:30 8:00 3"],
+            ["Il traghetto per Palermo parte una volta alla settimana.", true, "The ferry to Palermo leaves once a week.", "Palermo domenica 19:30 7:30 3"],
+            ["Il traghetto per Civitavecchia parte dal molo tre.", false, "The ferry to Civitavecchia leaves from pier three.", "Civitavecchia tutti i giorni 19:00 9:00 2"],
+            ["Il traghetto per Napoli arriva alle otto di sera.", false, "The ferry to Naples arrives at eight in the evening.", "Napoli martedì, giovedì e sabato 18:30 8:00 3"],
+            ["Il traghetto per Civitavecchia non parte la domenica.", false, "The ferry to Civitavecchia does not leave on Sundays.", "Civitavecchia tutti i giorni 19:00 9:00 2"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "voicemail",
+          voice: "f",
+          title: "Messaggio dall'agenzia di viaggi",
+          text: "Buongiorno, signora Solberg, La chiamo dall'agenzia di viaggi per la Sua e-mail di ieri. Il cambio è fatto: tornerà domenica cinque gennaio. Partirà da Bergen alle undici e venti, farà scalo a Roma e arriverà a Cagliari alle diciannove e cinque. Il volo del ventidue dicembre non cambia, e il bagaglio da stiva è ancora incluso. Il cambio costa trentacinque euro: può pagare con la carta al telefono o in agenzia. Riceverà i nuovi biglietti per e-mail domani. Può chiamarci allo zero settanta, cinque cinque cinque, zero uno quattro tre. Buona giornata!",
+          en: "Good morning, Ms Solberg, I'm calling you from the travel agency about your e-mail of yesterday. The change is done: you'll come back on Sunday 5 January. You'll leave Bergen at eleven twenty, have a stopover in Rome and arrive in Cagliari at 19:05. The flight of 22 December doesn't change, and the checked bag is still included. The change costs thirty-five euros: you can pay by card on the phone or at the agency. You'll receive the new tickets by e-mail tomorrow. You can call us on 070 555 0143. Have a good day!",
+          questions: [
+            {
+              q: "Quando tornerà la signora Solberg?",
+              options: ["Lunedì sei gennaio", "Sabato quattro gennaio", "Domenica cinque gennaio"],
+              a: 2,
+              en: "When will Ms Solberg come back?"
+            },
+            {
+              q: "A che ora arriverà a Cagliari?",
+              options: ["Alle diciannove e cinque", "Alle undici e venti", "Alle diciassette e cinque"],
+              a: 0,
+              en: "What time will she arrive in Cagliari?"
+            },
+            { q: "Quanto costa il cambio?", options: ["Venticinque euro", "Trentacinque euro", "Niente"], a: 1, en: "How much does the change cost?" }
+          ]
+        }
+      ],
+      reading: {
+        title: "Tutto pronto per Torino",
+        text: "Ciao,\n\nfinalmente ho prenotato tutto per il mio viaggio a Torino! Partirò domenica 22 dicembre. Il traghetto per Civitavecchia parte alle 19:00, quindi dovrò essere al porto alle cinque e mezza. Porterò solo il bagaglio a mano, così non perderò tempo all'arrivo.\n\nA Civitavecchia comprerò il biglietto del treno regionale, lo convaliderò e andrò subito a Roma, dove avrò la coincidenza con l'alta velocità delle 11:50. Grazie per il biglietto! Ho prenotato una cabina con due cuccette, tutta per me. Arriverò a Torino alle 16:10: ci metterò ventuno ore.\n\nSe ci sarà il maestrale, il traghetto arriverà in ritardo, ma probabilmente andrà tutto bene. Se avremo tempo, l'ultimo giorno andremo anche in montagna.\n\nTornerò sabato 4 gennaio con il traghetto della notte. Quando arriverò a Torino lunedì, mi verrai a prendere alla stazione?\n\nA presto,\npapà",
+        en: "Hi,\n\nI've finally booked everything for my trip to Turin! I'll leave on Sunday 22 December. The ferry to Civitavecchia leaves at 19:00, so I'll have to be at the port at half past five. I'll take hand luggage only, so I won't waste time on arrival.\n\nIn Civitavecchia I'll buy the ticket for the regional train, validate it and go straight to Rome, where I'll have the connection with the 11:50 high-speed train. Thanks for the ticket! I've booked a cabin with two berths, all to myself. I'll arrive in Turin at 16:10: it will take me twenty-one hours.\n\nIf the mistral blows, the ferry will arrive late, but everything will probably be fine. If we have time, on the last day we'll go to the mountains as well.\n\nI'll come back on Saturday 4 January on the night ferry. When I arrive in Turin on Monday, will you come and pick me up at the station?\n\nSee you soon,\nDad",
+        questions: [
+          {
+            q: "A che ora parte il traghetto per Civitavecchia?",
+            options: ["Alle 17:30", "Alle 11:50", "Alle 19:00"],
+            a: 2,
+            en: "What time does the ferry to Civitavecchia leave?"
+          },
+          {
+            q: "Perché il papà porterà solo il bagaglio a mano?",
+            options: ["Perché costa meno", "Per non perdere tempo all'arrivo", "Perché la cabina è piccola"],
+            a: 1,
+            en: "Why will Dad take hand luggage only?"
+          },
+          {
+            q: "Che cosa comprerà il papà a Civitavecchia?",
+            options: ["Il biglietto del treno regionale", "Il biglietto del pullman", "La carta d'imbarco"],
+            a: 0,
+            en: "What will Dad buy in Civitavecchia?"
+          },
+          {
+            q: "Dove avrà la coincidenza con l'alta velocità?",
+            options: ["A Civitavecchia", "A Torino", "A Roma"],
+            a: 2,
+            en: "Where will he have the connection with the high-speed train?"
+          },
+          { q: "A che ora parte l'alta velocità?", options: ["Alle 9:00", "Alle 11:50", "Alle 16:10"], a: 1, en: "What time does the high-speed train leave?" },
+          { q: "Per che cosa dice grazie il papà?", options: ["Per il biglietto", "Per la valigia", "Per la cabina"], a: 0, en: "What does Dad say thank you for?" }
+        ],
+        tf: [
+          ["Il papà partirà prima di Natale.", true, "Dad will leave before Christmas.", "Partirò domenica 22 dicembre"],
+          ["Il papà dovrà essere al porto alle sette di sera.", false, "Dad will have to be at the port at seven in the evening.", "dovrò essere al porto alle cinque e mezza"],
+          ["Il papà porterà anche il bagaglio da stiva.", false, "Dad will take checked luggage as well.", "Porterò solo il bagaglio a mano"],
+          ["Il papà convaliderà il biglietto del treno regionale.", true, "Dad will validate the regional train ticket.", "lo convaliderò e andrò subito a Roma"],
+          ["Nella cabina del papà dormirà anche un'altra persona.", false, "Another person will also sleep in Dad's cabin.", "una cabina con due cuccette, tutta per me"],
+          ["Il papà arriverà a Torino la mattina.", false, "Dad will arrive in Turin in the morning.", "Arriverò a Torino alle 16:10"],
+          ["Il viaggio di andata durerà ventuno ore.", true, "The outward journey will last twenty-one hours.", "ci metterò ventuno ore"],
+          ["Il papà tornerà in aereo.", false, "Dad will come back by plane.", "Tornerò sabato 4 gennaio con il traghetto della notte"]
+        ]
+      },
+      writing: {
+        prompt: "Write an e-mail to a friend about your plans for the holidays: where you will go and how, how long the journey takes (use ci metto or ci vuole / ci vogliono), what you will do there, and one guess (se + future, or probabilmente). 40-60 words.",
+        words: [40, 60],
+        model: "Ciao! Per le feste andrò dai miei genitori a Bologna. Partirò il ventitré dicembre in treno: con l'alta velocità ci vogliono sei ore. A Natale mangeremo tutti insieme e il ventisei andremo a sciare in montagna. Se nevicherà, sarà bellissimo! Tornerò il due gennaio, probabilmente con il treno della sera. A presto!"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "It is Wednesday 13 November and you are Ingrid. Write an e-mail to the travel agency where you booked your flights. Your return flight from Bergen is on Monday 6 January; you want to come back on Sunday 5 January instead, to have a free day at home before work. Ask how much the change costs. 25-40 words.",
+        words: [25, 40],
+        model: "Buongiorno, il mio volo di ritorno da Bergen è lunedì 6 gennaio. Vorrei tornare domenica 5 gennaio, così avrò un giorno libero a casa prima del lavoro. Quanto costa il cambio? Grazie, Ingrid Solberg"
+      },
+      speaking: {
+        prompt: "Talk about your plans for the next holidays.",
+        points: ["where you will go", "how you will travel and how long it takes", "what you will do there", "what the weather will probably be like", "who will stay at home"],
+        model: "Per le prossime vacanze andrò in Sicilia con mia sorella. Prenderemo il traghetto della notte da Napoli: ci mette dieci ore. A Palermo visiteremo il centro storico e faremo lunghe passeggiate al mare. Probabilmente farà ancora caldo, ma se pioverà, andremo al museo. Mio fratello invece rimarrà a casa, perché avrà molto lavoro."
+      },
+      roleplay: {
+        scenario: "A friend asks about your journey home for the holidays. Say when you leave and come back, how you travel and how long it takes, make one guess about the crowds or the weather, and ask about your friend's plans. Use tu.",
+        role: "a friend who asks about the learner's journey home for the holidays (tu)",
+        starter: "Ciao! Allora, quando parti per le feste?"
+      },
+      culture: "Sardinia is linked to the mainland by ferries, many of them overnight, from Cagliari, Olbia and other ports, and by flights. Before Christmas and in summer the crossings fill up early, because many Sardinians who work on the mainland or abroad come home for the holidays; a strong maestrale, the cold north-west wind, can delay or stop a crossing. On many regional trains a paper ticket must be validated before you get on (convalidare il biglietto).",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["A chi tocca?", "Tocca a me."],
+            ["Ha un veicolo?", "No, sono a piedi."],
+            ["Come paga?", "Con la carta."],
+            ["Preferisce una poltrona o una cabina?", "Una cabina con due cuccette."],
+            ["A che ora chiude l'imbarco?", "Alle sei e un quarto."],
+            ["Quanto ci mette il traghetto?", "Quattordici ore."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Se troverò i biglietti per il concerto,", "li comprerò subito."],
+            ["Se il negozio sarà chiuso,", "ci tornerò domani."],
+            ["Se la valigia peserà più di venti chili,", "pagherò un supplemento."],
+            ["Se ci sarà il maestrale,", "il traghetto arriverà in ritardo."],
+            ["Se avrai freddo,", "ti darò la mia giacca."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Which word goes in the gap: tra / fra or fa?",
+          bins: ["tra / fra", "fa"],
+          items: [
+            ["Ho prenotato il traghetto due giorni ___.", 1],
+            ["Il volo partirà ___ un'ora.", 0],
+            ["Siamo arrivati a Cagliari un anno ___.", 1],
+            ["___ tre settimane andrò in ferie.", 0],
+            ["Michele ha finito l'esame un'ora ___.", 1],
+            ["Il treno arriverà ___ dieci minuti.", 0],
+            ["Ho visto Kenji poco ___.", 1],
+            ["___ poco comincerà il film.", 0]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Which stem does this future have: regular, lost vowel or double r?",
+          bins: ["regular", "lost vowel", "double r"],
+          items: [["partirò", 0], ["cercheremo", 0], ["prenderai", 0], ["andrò", 1], ["potrai", 1], ["vedrà", 1], ["verrò", 2], ["rimarrà", 2], ["berremo", 2]]
+        },
+        {
+          t: "passage",
+          title: "Il viaggio di Ingrid",
+          text: "Domenica ventidue dicembre Ingrid ___ in aereo per Bergen. Il suo volo ___ scalo a Roma e nel pomeriggio lei ___ già a Bergen. Con lo scalo ci ___ sei ore. Ingrid ___ a Cagliari domenica cinque gennaio.",
+          gaps: [
+            { a: "partirà", base: "partire", also: ["parte"] },
+            { a: "farà", base: "fare", also: ["fa"] },
+            { a: "sarà", base: "essere", also: ["è"] },
+            { a: "metterà", base: "mettere", also: ["mette"] },
+            { a: "tornerà", base: "tornare", also: ["torna"] }
+          ],
+          en: "On Sunday the twenty-second of December Ingrid will leave for Bergen by plane. Her flight will have a stopover in Rome and in the afternoon she will already be in Bergen. With the stopover it will take her six hours. Ingrid will come back to Cagliari on Sunday the fifth of January."
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Partirò domani mattina.",
+          a: "Partiremo domani mattina.",
+          en: "We'll leave tomorrow morning.",
+          also: ["Noi partiremo domani mattina."]
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Mio figlio verrà a Cagliari a Pasqua.",
+          a: "I miei figli verranno a Cagliari a Pasqua.",
+          en: "My children will come to Cagliari at Easter."
+        },
+        {
+          t: "transform",
+          how: "future",
+          from: "Dopodomani prenoto il traghetto.",
+          a: "Dopodomani prenoterò il traghetto.",
+          also: ["Prenoterò il traghetto dopodomani."],
+          en: "The day after tomorrow I'll book the ferry."
+        },
+        {
+          t: "transform",
+          how: "future",
+          from: "La settimana prossima compriamo i biglietti.",
+          a: "La settimana prossima compreremo i biglietti.",
+          also: ["Compreremo i biglietti la settimana prossima."],
+          en: "Next week we'll buy the tickets."
+        },
+        { t: "transform", how: "negative", from: "Domani farà freddo.", a: "Domani non farà freddo.", en: "It won't be cold tomorrow." },
+        {
+          t: "transform",
+          how: "future",
+          from: "A Natale siamo a Torino.",
+          a: "A Natale saremo a Torino.",
+          also: ["Saremo a Torino a Natale."],
+          en: "At Christmas we'll be in Turin."
+        },
+        {
+          t: "transform",
+          how: "future",
+          from: "Signora, domani viene in agenzia?",
+          a: "Signora, domani verrà in agenzia?",
+          also: ["Signora, verrà in agenzia domani?", "Signora, verrà domani in agenzia?"],
+          en: "Madam, will you come to the agency tomorrow?"
+        }
+      ]
     }
   ]
 });

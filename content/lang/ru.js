@@ -585,6 +585,7 @@ ITALIANO.addLanguage({
   "Make it negative": "Сделайте предложение отрицательным",
   "Put it in the passato prossimo": "Поставьте в passato prossimo",
   "Put it in the imperfetto": "Поставьте в imperfetto",
+  "Put it in the futuro semplice": "Поставьте в futuro semplice",
   "Rewrite it with a pronoun": "Перепишите с местоимением",
   "Make it a question": "Сделайте из этого вопрос",
   "Put the sentences in order": "Расставьте предложения по порядку",

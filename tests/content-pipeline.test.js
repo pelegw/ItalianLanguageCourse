@@ -1241,7 +1241,7 @@ put(F("raw/fix/a1-01.r3.json"), { unit: "a1-01", changes: [{ id: iPh, action: "r
     "the leak filter takes runs from the scene only, and a run of grammar talk and stop words (\"tu and Lei\", \"the passato prossimo\") holds nothing back");
   // 8. the transformations' `how`: the packets' list is validate.js's, and the gate refuses another with that list
   const why8 = []; V.checkFormats({ tasks: [{ t: "transform", how: "tense", from: "Mi alzo alle sei.", a: "Mi sono alzata alle sei.", en: "I got up at six." }] }, (m) => why8.push(m));
-  ok(V.HOW.every((h) => N._internals.HOW_RULE.includes("`" + h + "` (")) && V.HOW.every((h) => N._internals.HOW_SAYS[h]) && /how must be one of formal, informal, plural, singular, negative, past, imperfect, pronoun, question/.test(why8.join()),
+  ok(V.HOW.every((h) => N._internals.HOW_RULE.includes("`" + h + "` (")) && V.HOW.every((h) => N._internals.HOW_SAYS[h]) && /how must be one of formal, informal, plural, singular, negative, past, imperfect, future, pronoun, question/.test(why8.join()),
     "every `how` validate.js accepts is in the packets' rule, and another is refused with the list: " + why8.join()); }
 
 /* ---------------------------------------------------------------- fix-step rules of 2026-12-17 (the a2-01 pilot's backlog) */

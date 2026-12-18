@@ -42,7 +42,7 @@ const KNOWN_A1_1 = new Set(["a1-01|Come ti chiami?", "a1-01|Sto molto bene, graz
 // `order` (F6) on its dialogue and reading. p(message) reports a problem. Exported for tests/formats.test.js.
 // a reading's length in words by level (the content pipeline's fix gate keeps a rebuilt reading within it)
 const READING_WORDS = { A1: [50, 100], A2: [90, 155], B1: [155, 240], B2: [220, 320] };
-const MATCH = ["qa", "halves", "colloc", "opposites", "signs"], HOW = ["formal", "informal", "plural", "singular", "negative", "past", "imperfect", "pronoun", "question"];
+const MATCH = ["qa", "halves", "colloc", "opposites", "signs"], HOW = ["formal", "informal", "plural", "singular", "negative", "past", "imperfect", "future", "pronoun", "question"];
 // a text's sentences as `order` on a reading counts them: the same rule as Pool.textSentences in js/exercises.js
 const textSentences = (text) => String(text).split(/\n{2,}/).flatMap((x) => x.trim().split(/(?<=[.!?])\s+(?=\p{Lu})/u)).filter(Boolean);
 function checkFormats(u, p) {
