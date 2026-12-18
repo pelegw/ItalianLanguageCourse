@@ -14946,6 +14946,885 @@ ITALIANO.register({
           en: "Last Saturday Gavino shared the fish with the neighbours."
         }
       ]
+    },
+    {
+      id: "a2-16",
+      title: "Benvenuta, Lia!",
+      subtitle: "A new baby in the building",
+      goals: [
+        "Congratulate, and announce or ask about a birth",
+        "Say what someone looks like and whom they look like, with bello and with -ino, -etto, -one",
+        "Use irregular plurals and say hundreds and thousands",
+        "Say I'll see to it, I don't believe it, I can't manage it, it matters to me (ci)",
+        "Choose and buy a present from a gift list, have it wrapped and delivered"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "birth and babies", from: 0, to: 13 },
+        { en: "relatives and godparents", from: 14, to: 24 },
+        { en: "looks", from: 25, to: 38 },
+        { en: "presents and wishes", from: 39, to: 47 },
+        { en: "star signs", from: 48, to: 51 }
+      ],
+      vocab: [
+        ["il neonato", "newborn baby (f. la neonata)", "I neonati dormono molto e crescono velocemente.", "Newborn babies sleep a lot and grow fast."],
+        ["incinta", "pregnant", "Quando era incinta, Nour non mangiava il prosciutto crudo.", "When she was pregnant, Nour didn't eat cured ham."],
+        ["partorire", "to give birth", "Nour ha partorito lunedì mattina.", "Nour gave birth on Monday morning."],
+        ["il parto", "birth, delivery", "Il parto è andato bene e la mamma sta bene.", "The delivery went well and the mother is fine."],
+        ["la culla", "cradle", "La culla è in legno bianco.", "The cradle is made of white wood."],
+        ["il passeggino", "pushchair", "Tiago lascia il passeggino sul pianerottolo.", "Tiago leaves the pushchair on the landing."],
+        ["la carrozzina", "pram", "La carrozzina non è sulla lista nascita.", "The pram isn't on the gift list."],
+        ["il pannolino", "nappy", "Per un neonato ci vogliono molti pannolini.", "You need a lot of nappies for a newborn baby."],
+        ["il ciuccio", "dummy", "La bambina dorme con il ciuccio.", "The baby girl sleeps with a dummy."],
+        ["il biberon", "baby's bottle (plural i biberon)", "Ho lavato i biberon.", "I've washed the baby's bottles."],
+        ["allattare", "to breastfeed", "La mamma allatta la bambina ogni tre ore.", "The mother breastfeeds the baby every three hours."],
+        ["il bavaglino", "bib", "Il bavaglino è già sporco di latte.", "The bib is already dirty with milk."],
+        ["somigliare", "to look like (somigliare a)", "Lia somiglia molto al papà.", "Lia looks a lot like her dad."],
+        ["il fiocco", "ribbon, bow (on the door for a birth)", "Sul portone c'è un fiocco rosa.", "There's a pink ribbon on the main door."],
+        ["il patrigno", "stepfather", "Il mio patrigno mi ha insegnato a guidare.", "My stepfather taught me to drive."],
+        ["la matrigna", "stepmother", "La mia matrigna cucina benissimo.", "My stepmother cooks really well."],
+        ["il fratellastro", "stepbrother, half-brother", "Ho un fratellastro più giovane di me.", "I have a half-brother who is younger than me."],
+        ["la sorellastra", "stepsister, half-sister", "La mia sorellastra abita a Milano con suo padre.", "My stepsister lives in Milan with her father."],
+        ["il genero", "son-in-law", "Efisio ha un solo genero: il marito di Bonaria.", "Efisio has only one son-in-law: Bonaria's husband."],
+        ["la nuora", "daughter-in-law", "Mia madre telefona spesso a sua nuora.", "My mother often phones her daughter-in-law."],
+        ["il compagno", "partner (f. la compagna)", "Tiago è il compagno di Nour: non sono sposati.", "Tiago is Nour's partner: they aren't married."],
+        ["il figlio unico", "only child (f. la figlia unica)", "Nour è figlia unica: non ha fratelli.", "Nour is an only child: she has no brothers or sisters."],
+        ["il bisnonno", "great-grandfather (f. la bisnonna)", "Il mio bisnonno faceva il pescatore.", "My great-grandfather was a fisherman."],
+        ["il padrino", "godfather", "Il padrino del bambino è suo zio.", "The little boy's godfather is his uncle."],
+        ["la madrina", "godmother", "Mia zia è anche la mia madrina.", "My aunt is also my godmother."],
+        ["il viso", "face", "Il neonato ha il viso piccolo e rotondo.", "The newborn baby has a small, round face."],
+        ["la fronte", "forehead", "Lia ha la fronte del papà.", "Lia has her dad's forehead."],
+        ["la guancia", "cheek (plural le guance)", "Le guance del neonato sono morbide.", "The newborn baby's cheeks are soft."],
+        ["il mento", "chin", "Lia ha il mento di Tiago.", "Lia has Tiago's chin."],
+        ["il labbro", "lip (plural le labbra)", "Il bambino ha le labbra rosse.", "The little boy has red lips."],
+        ["le sopracciglia", "eyebrows", "Il signore ha le sopracciglia bianche.", "The gentleman has white eyebrows."],
+        ["le ciglia", "eyelashes", "Nour ha le ciglia lunghe.", "Nour has long eyelashes."],
+        ["i baffi", "moustache", "Efisio ha i baffi bianchi.", "Efisio has a white moustache."],
+        ["le lentiggini", "freckles", "Ingrid ha i capelli chiari e le lentiggini.", "Ingrid has fair hair and freckles."],
+        ["chiaro", "light, fair", "Questa coperta è azzurro chiaro.", "This blanket is light blue."],
+        ["scuro", "dark", "Tiago ha i capelli scuri e ricci.", "Tiago has dark curly hair."],
+        ["calvo", "bald", "Efisio è quasi calvo.", "Efisio is almost bald."],
+        ["liscio", "smooth; of hair, straight", "Mia sorella ha i capelli lunghi e lisci.", "My sister has long straight hair."],
+        ["ruvido", "rough", "Il pescatore ha le mani ruvide.", "The fisherman has rough hands."],
+        ["regalare", "to give (as a present)", "Che cosa gli regali per il compleanno?", "What are you giving him for his birthday?"],
+        ["il mazzo di fiori", "bunch of flowers", "Le ho portato un mazzo di fiori.", "I brought her a bunch of flowers."],
+        ["il biglietto di auguri", "greetings card", "Ti ho scritto un biglietto di auguri.", "I wrote you a card."],
+        ["il pensiero", "small gift (literally: thought)", "È solo un pensiero per te.", "It's just a little something for you."],
+        ["l'anniversario", "anniversary", "Oggi è il nostro anniversario di matrimonio.", "Today is our wedding anniversary."],
+        ["il profumo", "perfume", "Questo profumo le piace molto.", "She really likes this perfume."],
+        ["la candelina", "birthday candle", "Sulla torta ci sono trenta candeline.", "There are thirty candles on the cake."],
+        ["incartare", "to wrap (a present)", "Il commesso incarta i bavaglini con un fiocco rosa.", "The shop assistant wraps the bibs with a pink ribbon."],
+        ["le congratulazioni", "congratulations", "Abbiamo mandato le congratulazioni a Nour e Tiago.", "We sent our congratulations to Nour and Tiago."],
+        ["il segno zodiacale", "star sign", "Qual è il tuo segno zodiacale?", "What's your star sign?"],
+        ["il Capricorno", "Capricorn", "Lia è nata il tredici gennaio: è del Capricorno.", "Lia was born on the thirteenth of January: she's a Capricorn."],
+        ["i Gemelli", "Gemini", "Chi è nato all'inizio di giugno è dei Gemelli.", "Anyone born at the beginning of June is a Gemini."],
+        ["la Bilancia", "Libra", "Chi è nato all'inizio di ottobre è della Bilancia.", "Anyone born at the beginning of October is a Libra."]
+      ],
+      grammar: [
+        {
+          h: "Bello before a noun; -ino, -etto, -one",
+          table: [
+            ["bel (il)", "Che bel regalo!", "What a lovely present!"],
+            ["bello (lo)", "È un bello zaino.", "It's a nice rucksack."],
+            ["bell' (l')", "È un bell'anello.", "It's a beautiful ring."],
+            ["bella (la)", "Lia è una bella bambina.", "Lia is a beautiful baby girl."],
+            ["bei (i)", "Kenji ha portato dei bei fiori.", "Kenji brought some lovely flowers."],
+            ["begli (gli)", "Lia ha dei begli occhi.", "Lia has beautiful eyes."],
+            ["belle (le)", "Tiago ha fatto delle belle foto.", "Tiago took some lovely photos."],
+            ["-ino", "la mano → la manina", "a little hand"],
+            ["-ino", "la scarpa → le scarpine", "little shoes"],
+            ["-etto", "il pacco → il pacchetto", "a small parcel"],
+            ["-one", "il letto → il lettone", "the big bed (the parents' bed)"]
+          ],
+          tcols: "eie",
+          body: "Before a noun, **bello** changes its ending like the article, as **quello** does: it takes the ending the article of that noun would take. **il** → **bel** (**un bel regalo**), **lo** → **bello** (**un bello zaino**), **l'** → **bell'** (**un bell'anello**), **la** → **bella** (**una bella bambina**), **i** → **bei** (**dei bei fiori**), **gli** → **begli** (**dei begli occhi**), **le** → **belle** (**delle belle foto**). Before a feminine noun that starts with a vowel both are written: **una bella idea** and **una bell'idea**.\n\nAfter the noun, or after **essere**, **bello** is an ordinary adjective with the four endings **-o, -a, -i, -e**: **una bambina bella**, **Lia è bella**, **gli occhi sono belli**.\n\nIn exclamations, **Che** goes with a noun (**Che sorpresa!**), with an adjective, which agrees with the person or thing you mean (**Che carina!** of a girl, **Che belli!** of eyes or flowers), or with **bel**, **bella** ... and a noun (**Che bel nome!**, **Che bella notizia!**).\n\nA suffix on a noun adds an idea of size or feeling. **-ino / -ina**: small and dear (**la mano** → **la manina**, **il piede** → **il piedino**, **il naso** → **il nasino**, **la scarpa** → **la scarpina**, **il regalo** → **il regalino**). **-etto / -etta**: small (**il pacco** → **il pacchetto**, **la casa** → **la casetta**, **la borsa** → **la borsetta**). **-one**: big (**il letto** → **il lettone**, the parents' big bed; **il libro** → **il librone**; **il ragazzo** → **il ragazzone**). With **-ino** and **-etto** the noun keeps its gender (**la manina**, **la casetta**), and a noun in **-co** or **-ca** keeps its hard sound with **h** (**pacco** → **pacchetto**). Not every noun takes every suffix, and with **-one** a feminine noun often becomes a masculine word of its own (**la porta** → **il portone**): use only the forms you meet here.\n\nMany altered forms have become words in their own right: they have a meaning of their own and are learned whole (**il panino** is not a small **pane**), such as **il cornetto**, **il biglietto**, **il cartone**, **il vasetto**, **il portone** above, and this unit's **il pannolino**, **il passeggino**, **il bavaglino** and **la candelina**.",
+          examples: [
+            ["Lia ha le manine e i piedini piccolissimi.", "Lia has tiny little hands and feet."],
+            ["Per ora Lia dorme nel lettone, tra mamma e papà.", "For now Lia sleeps in the big bed, between mum and dad."],
+            ["Il commesso ha incartato il regalino con un bel fiocco rosa.", "The shop assistant wrapped the little present with a lovely pink ribbon."],
+            ["Che bel viso! E che begli occhi!", "What a lovely face! And what beautiful eyes!"]
+          ]
+        },
+        {
+          h: "Irregular plurals: le ossa, gli uomini, paio / paia, centinaia, migliaia; -cia / -gia; il problema, la foto, la bici",
+          table: [
+            ["l'osso", "le ossa", "bone / bones"],
+            ["il labbro", "le labbra", "lip / lips"],
+            ["il ciglio", "le ciglia", "eyelash / eyelashes"],
+            ["il sopracciglio", "le sopracciglia", "eyebrow / eyebrows"],
+            ["l'uomo", "gli uomini", "man / men"],
+            ["il paio", "le paia", "pair / pairs"],
+            ["il centinaio", "le centinaia", "about a hundred / hundreds"],
+            ["il migliaio", "le migliaia", "about a thousand / thousands"],
+            ["la camicia", "le camicie", "shirt / shirts"],
+            ["la valigia", "le valigie", "suitcase / suitcases"],
+            ["l'arancia", "le arance", "orange / oranges"],
+            ["la spiaggia", "le spiagge", "beach / beaches"],
+            ["il problema", "i problemi", "problem / problems"],
+            ["la foto", "le foto", "photo / photos"],
+            ["la bici", "le bici", "bike / bikes"]
+          ],
+          tcols: "iie",
+          pairs: "plural",
+          body: "Some masculine nouns, most of them parts of the body, have a feminine plural in **-a**, like **il braccio** → **le braccia**: **l'osso** → **le ossa**, **il labbro** → **le labbra**, **il ciglio** → **le ciglia**, **il sopracciglio** → **le sopracciglia** (**i sopraccigli** is also said), **il lenzuolo** → **le lenzuola**. An adjective with them is feminine plural: **le ciglia lunghe**, **le ossa stanche**. (**Gli ossi** also exists, for bones in meat or for a dog; the bones of a person are **le ossa**.)\n\n**L'uomo** has the plural **gli uomini**. **Il paio** becomes feminine in the plural, **le paia**: **un paio di scarpe**, **due paia di scarpine**.\n\n**Il centinaio** (about a hundred) and **il migliaio** (about a thousand) are feminine in the plural, **le centinaia** and **le migliaia**, and take **di**: **centinaia di foto**, **migliaia di persone**. They are not exact numbers: for an exact number you say **cento foto**, **mille euro**.\n\nNouns in **-cia** and **-gia** with an unstressed **i**: when a vowel comes before, the plural keeps the **i** (**la camicia** → **le camicie**, **la valigia** → **le valigie**, **la ciliegia** → **le ciliegie**; **le valige** and **le ciliege** are also written); when a consonant comes before, it drops it (**l'arancia** → **le arance**, **la spiaggia** → **le spiagge**, **la pioggia** → **le piogge**). When the **i** is stressed, it always stays: **la farmacia** → **le farmacie**.\n\n**Il problema** is masculine although it ends in **-a**, and its plural is **i problemi**; so is **il programma** → **i programmi**. **La foto** (from **la fotografia**) and **la bici** (from **la bicicletta**) are short forms: they stay feminine and do not change in the plural (**le foto**, **le bici**), like **il cinema** → **i cinema**.",
+          examples: [
+            ["Quando fa freddo, a Efisio fanno male le ossa.", "When it's cold, Efisio's bones ache."],
+            ["Al negozio per neonati ho visto due paia di scarpine bianche.", "At the baby shop I saw two pairs of little white shoes."],
+            ["Sul cellulare Tiago ha già centinaia di foto di Lia.", "Tiago already has hundreds of photos of Lia on his phone."],
+            ["In cortile ci sono sempre tre o quattro bici di Kenji.", "There are always three or four of Kenji's bikes in the courtyard."]
+          ]
+        },
+        {
+          h: "Ci for a + something: ci penso io, non ci credo, ci riesco",
+          table: [
+            ["Chi pensa al regalo?", "Ci penso io.", "I'll take care of it."],
+            ["Lia è già nata!", "Non ci credo!", "I can't believe it!"],
+            ["Riesci a dormire con il rumore?", "No, non ci riesco.", "No, I can't manage it."],
+            ["Vieni domenica a conoscere Lia?", "Sì, ci tengo.", "Yes, it matters to me."],
+            ["Hai pensato ai fiori?", "Sì, ci ho pensato io.", "Yes, I took care of it."],
+            ["Sei riuscita a parlare con Nour?", "No, non ci sono riuscita.", "No, I didn't manage to."],
+            ["Vai spesso al negozio per neonati?", "No, ci vado oggi per la prima volta.", "No, I'm going there today for the first time."],
+            ["Hai parlato del regalo con Tiago?", "Sì, ne ho parlato ieri.", "Yes, I talked about it yesterday."]
+          ],
+          tcols: "iie",
+          body: "You know **ci** for a place (**Ci vado ogni giorno**) and in **c'è**, **ci vuole** and **ce l'ho**. **Ci** also stands for **a** + a thing or an idea after verbs that take **a**: **pensare a** → **Ci penso io** (I'll take care of it), **Ci hai pensato?**; **credere a** → **Non ci credo!** (I can't believe it); **riuscire a** → **Ci riesco** / **Non ci riesco** (I can / can't manage it); **tenere a** → **Ci tengo** (it matters to me); **provare a** → **Ci provo** (I'll try).\n\nWhen you think about a person or believe a person, you do not use **ci**: after **pensare a** you use the stressed pronoun (**Penso a Lia** → **Penso a lei**), after **credere a** the indirect pronoun (**Credo a Nour** → **Le credo**). In **Ci penso io** (I'll see to it), **ci** can also be a person: **Ai bambini ci penso io**.\n\n**Ci** goes where every pronoun goes: before the verb, joined to an infinitive (**Devo pensarci**), and before the auxiliary in the passato prossimo (**Ci ho pensato io**; **Non ci sono riuscita**, because **riuscire** takes **essere**).\n\n**Ci or ne?** **Ci** stands for **a** + something, **ne** for **di** + something: **Ci penso io** (pensare a: I'll see to it) but **Che ne pensi?** (pensare di: what do you think of it?); **Ci credo** but **Ne parlo con Tiago** (parlare di: I'll talk about it with Tiago).",
+          examples: [
+            ["Il fiocco per il portone? Ci pensa Kenji.", "The ribbon for the main door? Kenji is taking care of it."],
+            ["Quando ha sentito la notizia, Efisio non ci credeva.", "When he heard the news, Efisio couldn't believe it."],
+            ["Nour è stanca: vuole dormire, ma non ci riesce.", "Nour is tired: she wants to sleep, but she can't manage it."],
+            ["Grazia viene domenica: ci tiene molto.", "Grazia is coming on Sunday: it really matters to her."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Congratulazioni a tutti e due!", "Congratulations to you both!"],
+        ["Tante felicitazioni ai genitori!", "Warmest congratulations to the parents!"],
+        ["Che carina, la bambina!", "How sweet the baby girl is!"],
+        ["Venite domenica, ci tengo.", "Come on Sunday, it matters to me."],
+        ["Sono felice per voi.", "I'm happy for you."],
+        ["Somiglia al papà.", "She looks like her dad."],
+        ["Ha gli occhi della mamma.", "She has her mum's eyes."],
+        ["Ci penso io.", "I'll take care of it."],
+        ["Non ci credo!", "I can't believe it!"],
+        ["È nata una bambina!", "A baby girl has been born!"],
+        ["Come l'avete chiamata?", "What did you call her?"],
+        ["Quanto pesava quando è nata?", "How much did she weigh when she was born?"],
+        ["A chi somiglia la bambina?", "Who does the baby girl look like?"],
+        ["Se vi serve qualcosa, chiamatemi.", "If you need anything, call me."],
+        ["Posso fare io la spesa per voi?", "Can I do the shopping for you?"],
+        ["È solo un pensiero.", "It's just a little something."],
+        ["Di che segno sei?", "What's your star sign?"],
+        ["Sono della Bilancia.", "I'm a Libra."],
+        ["Sta dormendo nella culla.", "She's sleeping in the cradle."],
+        ["Tanti auguri alla bambina!", "All the best to the baby girl!"]
+      ],
+      dialogue: {
+        title: "Un regalo per Lia",
+        setting: "Tuesday 14 January, about half past seven in the evening. Ingrid comes home from work and meets Kenji on the second-floor landing; Nour and Tiago's daughter was born the day before.",
+        cast: { Kenji: "m", Ingrid: "f" },
+        lines: [
+          ["Kenji", "Ieri è nata Lia. Che cosa le regaliamo?", "Lia was born yesterday. What shall we give her?"],
+          ["Ingrid", "Non lo so. È ancora così piccola! Che cosa serve a una neonata?", "I don't know. She's still so little! What does a newborn baby need?"],
+          ["Kenji", "Un profumo per Nour? A Natale le ho regalato un profumo e le è piaciuto molto.", "A perfume for Nour? At Christmas I gave her a perfume and she really liked it."],
+          ["Ingrid", "Allora questa volta cambiamo. Una culla?", "Then let's do something different this time. A cradle?"],
+          ["Kenji", "Mm, mi sembra un regalo troppo caro. Ci servono almeno cento euro.", "Hmm, that seems too expensive a present to me. We need at least a hundred euros."],
+          ["Ingrid", "Hai ragione. Ma la culla non ce l'hanno ancora: è sulla loro lista nascita.", "You're right. But they don't have a cradle yet: it's on their baby gift list."],
+          ["Kenji", "Bella idea! Allora la paghiamo in cinque, con Efisio, Grazia e Agnieszka.", "Good idea! Then the five of us pay for it, with Efisio, Grazia and Agnieszka."],
+          ["Ingrid", "Perfetto. La compro io domani al negozio per neonati.", "Perfect. I'll buy it tomorrow at the baby shop."],
+          ["Kenji", "Grazie. Io scrivo un biglietto di auguri e prendo un mazzo di fiori per Nour.", "Thanks. I'll write a greetings card and get a bunch of flowers for Nour."],
+          ["Ingrid", "E a Tiago che cosa diciamo? È una sorpresa?", "And what do we tell Tiago? Is it a surprise?"],
+          ["Kenji", "Gli telefono domani e gli spiego tutto.", "I'll phone him tomorrow and explain everything to him."],
+          ["Ingrid", "Ottimo! E il fiocco rosa per il portone? Chi ci pensa?", "Excellent! And the pink ribbon for the main door? Who's seeing to that?"],
+          ["Kenji", "Ci penso io: domani mattina lo metto sul portone.", "I'll see to it: tomorrow morning I'll put it on the main door."],
+          ["Ingrid", "Che bella sorpresa! Nour non ci crederà.", "What a lovely surprise! Nour won't believe it."]
+        ],
+        questions: [
+          { q: "Quando è nata Lia?", options: ["La settimana scorsa", "Oggi", "Ieri"], a: 2, en: "When was Lia born?" },
+          {
+            q: "Che cosa pensa Kenji della culla, all'inizio?",
+            options: ["Che è brutta", "Che è troppo cara", "Che è piccola"],
+            a: 1,
+            en: "What does Kenji think of the cradle at first?"
+          },
+          {
+            q: "Perché la culla è un buon regalo?",
+            options: ["Perché Nour e Tiago non ce l'hanno ancora", "Perché Nour l'ha chiesta a Kenji", "Perché costa poco"],
+            a: 0,
+            en: "Why is the cradle a good present?"
+          },
+          { q: "In quanti pagano la culla?", options: ["In due", "In tre", "In cinque"], a: 2, en: "How many people pay for the cradle?" },
+          {
+            q: "Chi compra la culla, e dove?",
+            options: ["Ingrid, al negozio per neonati", "Kenji, al mercato", "Efisio, al centro commerciale"],
+            a: 0,
+            en: "Who buys the cradle, and where?"
+          },
+          { q: "Che cosa prende Kenji per Nour?", options: ["Un profumo", "Un mazzo di fiori", "Una torta"], a: 1, en: "What is Kenji getting for Nour?" }
+        ],
+        order: [[10, 13]]
+      },
+      drills: [
+        {
+          q: "Kenji ha comprato un ___ mazzo di fiori per Nour.",
+          a: "bel",
+          options: ["bell'", "bel", "bello"],
+          en: "Kenji bought a lovely bunch of flowers for Nour.",
+          g: 0
+        },
+        { q: "Per Lia la culla è un ___ regalo.", a: "bel", options: ["bel", "bello", "bella"], en: "For Lia the cradle is a lovely present.", g: 0 },
+        { q: "Michele ha un ___ zaino rosso.", a: "bello", options: ["bello", "bell'", "bel"], en: "Michele has a nice red rucksack.", g: 0 },
+        { q: "Grazia porta sempre un ___ orologio antico.", a: "bell'", options: ["bello", "bel", "bell'"], en: "Grazia always wears a beautiful old watch.", g: 0 },
+        {
+          q: "Kenji, che ___ ombrello! Dove l'hai comprato?",
+          a: "bell'",
+          options: ["bell'", "bel", "bella"],
+          en: "Kenji, what a lovely umbrella! Where did you buy it? (informal)",
+          g: 0
+        },
+        { q: "Stamattina Gavino ha preso dei ___ pesci.", a: "bei", options: ["belli", "bei", "begli"], en: "This morning Gavino caught some fine fish.", g: 0 },
+        { q: "Tiago ha dei ___ capelli ricci.", a: "bei", options: ["belli", "begli", "bei"], en: "Tiago has lovely curly hair.", g: 0 },
+        { q: "Che ___ occhi ha la bambina!", a: "begli", options: ["belli", "bei", "begli"], en: "What beautiful eyes the baby girl has!", g: 0 },
+        { q: "Ingrid porta dei ___ orecchini blu.", a: "begli", options: ["belle", "begli", "bei"], en: "Ingrid is wearing some lovely blue earrings.", g: 0 },
+        {
+          q: "In vetrina ci sono dei ___ zaini per la scuola.",
+          a: "begli",
+          options: ["belli", "begli", "bei"],
+          en: "In the shop window there are some nice rucksacks for school.",
+          g: 0
+        },
+        { q: "Lia ha delle ___ guance rosa.", a: "belle", options: ["belle", "bei", "begli"], en: "Lia has lovely pink cheeks.", g: 0 },
+        {
+          q: "Per la culla ci vuole una ___ coperta morbida.",
+          a: "bella",
+          options: ["bella", "belle", "bel"],
+          en: "For the cradle you need a nice soft blanket.",
+          g: 0
+        },
+        {
+          q: "Gli occhi di Lia sono ___ come quelli della mamma.",
+          a: "belli",
+          options: ["bei", "belli", "begli"],
+          en: "Lia's eyes are beautiful like her mum's.",
+          g: 0
+        },
+        { q: "È un regalo ___, ma costa troppo.", a: "bello", options: ["belli", "bello", "bel"], en: "It's a nice present, but it costs too much.", g: 0 },
+        {
+          q: "Guarda quel bambino nel passeggino: che ___!",
+          a: "bello",
+          options: ["bei", "bello", "bella"],
+          en: "Look at that little boy in the pushchair: how lovely he is!",
+          g: 0
+        },
+        {
+          q: "Nour guarda la ___ di Lia: è piccolissima!",
+          a: "manina",
+          options: ["manina", "manine", "manino"],
+          en: "Nour looks at Lia's little hand: it's tiny!",
+          g: 0
+        },
+        {
+          q: "All'ufficio postale Mirella spedisce un ___ per il compleanno di un'amica.",
+          a: "pacchetto",
+          options: ["lettone", "pacchetto", "paccoetto"],
+          en: "At the post office Mirella sends a small parcel for a friend's birthday.",
+          g: 0
+        },
+        {
+          q: "Quando ha paura di notte, il bambino dorme nel ___ dei genitori.",
+          a: "lettone",
+          options: ["pacchetto", "lettoni", "lettone"],
+          en: "When he's scared at night, the little boy sleeps in his parents' big bed.",
+          g: 0
+        },
+        {
+          q: "In questo pacchetto c'è un ___ per Lia: un bavaglino rosa.",
+          a: "regalino",
+          options: ["regalina", "regalini", "regalino"],
+          en: "In this small parcel there's a little present for Lia: a pink bib.",
+          g: 0
+        },
+        {
+          q: "Kenji fa colazione al bar con un cappuccino e un ___.",
+          a: "cornetto",
+          options: ["cornetta", "cornetto", "cornetti"],
+          en: "Kenji has breakfast at the bar with a cappuccino and a croissant.",
+          g: 0
+        },
+        {
+          q: "Kenji ha portato su gli scatoloni di Ingrid e adesso gli fanno male tutte le ___.",
+          a: "ossa",
+          options: ["osse", "ossa", "osso"],
+          en: "Kenji carried Ingrid's boxes upstairs and now all his bones ache.",
+          g: 1,
+          base: "osso",
+          typed: true
+        },
+        {
+          q: "Dopo tre notti quasi senza dormire, Tiago ha le ossa ___.",
+          a: "rotte",
+          options: ["rotta", "rotte", "rotti"],
+          en: "After three nights with almost no sleep, Tiago is completely worn out.",
+          g: 1
+        },
+        {
+          q: "La neonata ha le ___ piccole e rosa.",
+          a: "labbra",
+          options: ["labbre", "labbro", "labbra"],
+          en: "The newborn baby girl has small pink lips.",
+          g: 1,
+          base: "labbro",
+          typed: true
+        },
+        { q: "Le labbra di un neonato sono ___.", a: "morbide", options: ["morbide", "morbida", "morbidi"], en: "A newborn baby's lips are soft.", g: 1 },
+        {
+          q: "Al bar ci sono due ___ che parlano di calcio.",
+          a: "uomini",
+          options: ["uomini", "uomi", "uomo"],
+          en: "At the bar there are two men talking about football.",
+          g: 1,
+          base: "uomo",
+          typed: true
+        },
+        {
+          q: "Gli ___ in questa vecchia foto erano marinai del porto.",
+          a: "uomini",
+          options: ["uomo", "uomi", "uomini"],
+          en: "The men in this old photo were sailors from the port.",
+          g: 1,
+          base: "uomo",
+          typed: true
+        },
+        {
+          q: "Ho comprato un ___ di scarpine per la bambina dei vicini.",
+          a: "paio",
+          options: ["paio", "pai", "paia"],
+          en: "I bought a pair of little shoes for the neighbours' baby girl.",
+          g: 1
+        },
+        {
+          q: "Al concerto c'erano ___ di persone.",
+          a: "centinaia",
+          options: ["cento", "centinaie", "centinaia"],
+          en: "There were hundreds of people at the concert.",
+          g: 1
+        },
+        {
+          q: "Ogni estate ___ di turisti visitano Cagliari.",
+          a: "migliaia",
+          options: ["migliaia", "migliaie", "mille"],
+          en: "Every summer thousands of tourists visit Cagliari.",
+          g: 1
+        },
+        { q: "La culla costa più di ___ euro.", a: "cento", options: ["centinaio", "cento", "centinaia"], en: "The cradle costs more than a hundred euros.", g: 1 },
+        {
+          q: "Per il trasloco ho speso quasi ___ euro.",
+          a: "mille",
+          options: ["mille", "migliaia", "migliaio"],
+          en: "I spent almost a thousand euros on the move.",
+          g: 1
+        },
+        {
+          q: "Nell'album della nonna ci sono ___ di vecchie foto.",
+          a: "centinaia",
+          options: ["i centinaia", "centinaia", "centinaio"],
+          en: "In grandma's album there are hundreds of old photos.",
+          g: 1
+        },
+        {
+          q: "Tiago ha stirato tre ___ bianche.",
+          a: "camicie",
+          options: ["camicia", "camice", "camicie"],
+          en: "Tiago ironed three white shirts.",
+          g: 1,
+          base: "camicia",
+          typed: true
+        },
+        {
+          q: "All'aeroporto Jonas ha perso due ___.",
+          a: "valigie",
+          options: ["valigia", "valigi", "valigie"],
+          en: "At the airport Jonas lost two suitcases.",
+          g: 1,
+          base: "valigia",
+          also: ["valige"],
+          typed: true
+        },
+        {
+          q: "Al mercato ho comprato un chilo di ___.",
+          a: "arance",
+          options: ["arance", "arancie", "arancia"],
+          en: "At the market I bought a kilo of oranges.",
+          g: 1,
+          base: "arancia",
+          typed: true
+        },
+        {
+          q: "In Sardegna ci sono molte ___ bellissime.",
+          a: "spiagge",
+          options: ["spiaggie", "spiaggia", "spiagge"],
+          en: "In Sardinia there are many very beautiful beaches.",
+          g: 1,
+          base: "spiaggia",
+          typed: true
+        },
+        {
+          q: "Oggi al lavoro ho avuto tanti ___.",
+          a: "problemi",
+          options: ["problema", "problemi", "probleme"],
+          en: "Today at work I had lots of problems.",
+          g: 1,
+          base: "problema",
+          typed: true
+        },
+        { q: "___ problemi del condominio non finiscono mai.", a: "I", options: ["I", "Gli", "Le"], en: "The building's problems never end.", g: 1 },
+        {
+          q: "Al matrimonio di mio cugino ho fatto molte ___.",
+          a: "foto",
+          options: ["foti", "fote", "foto"],
+          en: "At my cousin's wedding I took lots of photos.",
+          g: 1,
+          base: "foto",
+          typed: true
+        },
+        {
+          q: "Michele e i suoi amici hanno lasciato le ___ davanti alla scuola.",
+          a: "bici",
+          options: ["bice", "bicie", "bici"],
+          en: "Michele and his friends left their bikes in front of the school.",
+          g: 1,
+          base: "bici",
+          typed: true
+        },
+        {
+          q: "Kenji, hai pensato al biglietto di auguri? Sì, ___ penso io stasera.",
+          a: "ci",
+          options: ["ne", "ci", "lo"],
+          en: "Kenji, have you thought about the greetings card? Yes, I'll take care of it this evening.",
+          g: 2
+        },
+        {
+          q: "Ingrid, hai parlato a qualcuno della culla? No, non ___ ho parlato con nessuno: è una sorpresa.",
+          a: "ne",
+          options: ["ci", "ne", "la"],
+          en: "Ingrid, have you told anyone about the cradle? No, I haven't talked about it with anyone: it's a surprise.",
+          g: 2
+        },
+        {
+          q: "Hai bisogno della carta per incartare il regalo? No, non ___ ho bisogno.",
+          a: "ne",
+          options: ["ci", "ne", "la"],
+          en: "Do you need the paper to wrap the present? No, I don't need it.",
+          g: 2
+        },
+        {
+          q: "Riesci a montare la culla da solo? No, non ___ riesco.",
+          a: "ci",
+          options: ["ne", "la", "ci"],
+          en: "Can you put the cradle together by yourself? (informal) No, I can't manage it.",
+          g: 2
+        },
+        {
+          q: "Hai voglia di un caffè? Sì, ___ ho proprio voglia.",
+          a: "ne",
+          options: ["ne", "ci", "lo"],
+          en: "Do you feel like a coffee? Yes, I really feel like one.",
+          g: 2
+        },
+        {
+          q: "Pensi ancora alle vacanze? Sì, ___ penso ogni giorno.",
+          a: "ci",
+          options: ["ci", "ne", "lo"],
+          en: "Are you still thinking about the holidays? Yes, I think about them every day.",
+          g: 2
+        },
+        {
+          q: "Che ___ pensi della culla bianca? Io la trovo bellissima.",
+          a: "ne",
+          options: ["lo", "ci", "ne"],
+          en: "What do you think of the white cradle? I find it beautiful.",
+          g: 2
+        },
+        {
+          q: "Pensi spesso alla tua bisnonna? Sì, penso molto a ___.",
+          a: "lei",
+          options: ["lei", "la", "ci"],
+          en: "Do you often think about your great-grandmother? Yes, I think about her a lot.",
+          g: 2
+        },
+        {
+          q: "Il mio patrigno abita lontano, ma penso spesso a ___.",
+          a: "lui",
+          options: ["ci", "gli", "lui"],
+          en: "My stepfather lives far away, but I often think about him.",
+          g: 2
+        },
+        {
+          q: "E il fiocco per il portone? Kenji deve ___ entro mercoledì.",
+          a: "pensarci",
+          options: ["pensarne", "pensarlo", "pensarci"],
+          en: "And the ribbon for the main door? Kenji has to see to it by Wednesday.",
+          g: 2
+        },
+        {
+          q: "La torta per domenica? Puoi ___ tu?",
+          a: "pensarci",
+          options: ["ci pensare", "pensarne", "pensarci"],
+          en: "The cake for Sunday? Can you see to it? (informal)",
+          g: 2
+        },
+        {
+          q: "Hai pensato alla consegna? Sì, ___ ieri.",
+          a: "ci ho pensato",
+          options: ["ne ho pensato", "ci ho pensato", "ho ci pensato"],
+          en: "Have you thought about the delivery? Yes, I saw to it yesterday.",
+          g: 2
+        },
+        {
+          q: "Kenji, sei riuscito a parlare con Tiago? Sì, ___ stamattina.",
+          a: "ci sono riuscito",
+          options: ["ne sono riuscito", "ci ho riuscito", "ci sono riuscito"],
+          en: "Kenji, did you manage to talk to Tiago? Yes, I managed it this morning.",
+          g: 2
+        },
+        {
+          q: "La culla è grande: Ingrid vuole portarla a casa da sola, ma non ___ riesce.",
+          a: "ci",
+          options: ["ci", "la", "ne"],
+          en: "The cradle is big: Ingrid wants to take it home by herself, but she can't manage it.",
+          g: 2
+        },
+        {
+          q: "Vieni alla festa di Michele? Sì, vengo: ___ tengo molto.",
+          a: "ci",
+          options: ["ci", "lo", "ne"],
+          en: "Are you coming to Michele's party? Yes, I'm coming: it really matters to me.",
+          g: 2
+        },
+        { q: "Il negozio per neonati? Ingrid ___ va domani.", a: "ci", options: ["lo", "ci", "ne"], en: "The baby shop? Ingrid is going there tomorrow.", g: 2 },
+        {
+          q: "Chi porta il vino alla festa? ___ penso io.",
+          a: "Ci",
+          options: ["Ne", "La", "Ci"],
+          en: "Who's bringing the wine to the party? I'll take care of it.",
+          g: 2
+        },
+        {
+          q: "Vai al mercato oggi? Sì, ___ vado adesso.",
+          a: "ci",
+          options: ["lo", "ne", "ci"],
+          en: "Are you going to the market today? Yes, I'm going there now.",
+          g: 2
+        },
+        { q: "Il cinema è vicino: ___ andiamo a piedi.", a: "ci", options: ["ne", "ci", "le"], en: "The cinema is close: we're walking there.", g: 2 },
+        {
+          q: "Sulla bacheca dell'ingresso ci sono delle ___ foto di Lia.",
+          a: "belle",
+          options: ["begli", "bei", "belle"],
+          en: "On the noticeboard in the entrance hall there are some lovely photos of Lia.",
+          g: 0
+        },
+        {
+          q: "Al negozio per neonati Ingrid vede tre ___ di scarpine rosa.",
+          a: "paia",
+          options: ["paii", "paio", "paia"],
+          en: "At the baby shop Ingrid sees three pairs of little pink shoes.",
+          g: 1
+        },
+        {
+          q: "Ho letto nella chat che è nata Lia: non ___ credo ancora!",
+          a: "ci",
+          options: ["ne", "ci", "si"],
+          en: "I read in the chat that Lia has been born: I still can't believe it!",
+          g: 2
+        }
+      ],
+      pratica: {
+        title: "Un regalo dalla lista nascita",
+        setting: "Wednesday 15 January, about six in the evening, at a baby shop in Cagliari. Ingrid buys the neighbours' present for Lia from the parents' gift list.",
+        cast: { Commesso: "m", Ingrid: "f" },
+        learner: "Ingrid",
+        lines: [
+          ["Commesso", "Buonasera, mi dica: cerca qualcosa per un neonato?", "Good evening, how can I help? Are you looking for something for a newborn baby?"],
+          [
+            "Ingrid",
+            "Sì, cerco un regalo per una neonata, la figlia dei miei vicini. È nata lunedì. I genitori hanno una lista nascita qui, a nome Haddad e Moreira: che cosa c'è ancora?",
+            "Yes, I'm looking for a present for a newborn girl, my neighbours' daughter. She was born on Monday. The parents have a gift list here, under the names Haddad and Moreira: what's still on it?"
+          ],
+          [
+            "Commesso",
+            "Che bello! Vediamo: il passeggino e i biberon li hanno già regalati, ma ci sono ancora la culla e tre bavaglini. La culla è in legno bianco, con il materasso, ed è la più comoda del negozio. Costa centodiciotto euro.",
+            "How lovely! Let's see: the pushchair and the bottles have already been given, but the cradle and three bibs are still there. The cradle is white wood, with the mattress, and it's the most comfortable one in the shop. It costs a hundred and eighteen euros."
+          ],
+          [
+            "Ingrid",
+            "È proprio un bel regalo: la prendo. E prendo anche i tre bavaglini. Me li può incartare con un fiocco rosa?",
+            "It's a really lovely present: I'll take it. And I'll take the three bibs too. Could you wrap them for me with a pink ribbon?"
+          ],
+          ["Commesso", "Certo. I bavaglini sono quattro euro l'uno. E il biglietto di auguri glielo regaliamo noi.", "Of course. The bibs are four euros each. And the greetings card is our present to you."],
+          ["Ingrid", "Grazie! La culla però è grande: me la consegnate a casa?", "Thank you! The cradle is big, though: will you deliver it to my home?"],
+          ["Commesso", "Sì, e in città la consegna è gratis. Venerdì mattina, tra le nove e l'una, va bene?", "Yes, and delivery in town is free. Friday morning, between nine and one, is that all right?"],
+          ["Ingrid", "Va bene, in vico Lumarina sette. Io sono al lavoro, ma ci pensa il mio vicino del piano terra.", "That's fine, at vico Lumarina seven. I'm at work, but my neighbour on the ground floor will see to it."],
+          ["Commesso", "Benissimo. Allora, tra culla e bavaglini, sono centotrenta euro.", "Very good. So, with the cradle and the bibs, that's a hundred and thirty euros."],
+          ["Ingrid", "Pago la culla e i bavaglini con la carta.", "I'll pay for the cradle and the bibs by card."],
+          ["Commesso", "Ecco lo scontrino, e tanti auguri alla bambina!", "Here's the receipt, and all the best to the baby girl!"],
+          ["Ingrid", "Grazie mille! È una bambina bellissima.", "Thank you very much! She's a beautiful baby girl."]
+        ],
+        phrases: [
+          ["Saying what you are looking for", "Cerco un regalo per una neonata.", "I'm looking for a present for a newborn girl."],
+          ["Saying there is a gift list", "I genitori hanno una lista nascita qui.", "The parents have a gift list here."],
+          ["Asking what is still on the list", "Che cosa c'è ancora sulla lista?", "What's still on the list?"],
+          ["Asking the price of something", "Quanto costa la culla?", "How much is the cradle?"],
+          ["Asking to have something wrapped", "Me li può incartare?", "Could you wrap them for me?"],
+          ["Asking whether they deliver", "Fate anche la consegna della culla?", "Do you deliver the cradle too?"],
+          ["Giving the place and the time for the delivery", "Venerdì mattina va bene, in vico Lumarina sette.", "Friday morning is fine, at vico Lumarina seven."],
+          ["Saying who will take it in", "Ci pensa il mio vicino.", "My neighbour will see to it."],
+          ["Asking to pay by card", "Posso pagare il regalo con la carta?", "Can I pay for the present by card?"]
+        ],
+        tf: [
+          ["Ingrid cerca un regalo per la figlia dei suoi vicini.", true, "Ingrid is looking for a present for her neighbours' daughter.", 1],
+          ["La bambina è nata domenica.", false, "The baby girl was born on Sunday.", 1],
+          ["Il passeggino è ancora da regalare.", false, "The pushchair is still to be given.", 2],
+          ["La culla costa centodiciotto euro.", true, "The cradle costs a hundred and eighteen euros.", 2],
+          ["Ingrid prende due bavaglini.", false, "Ingrid takes two bibs.", 3],
+          ["Ingrid vuole i bavaglini incartati con un fiocco rosa.", true, "Ingrid wants the bibs wrapped with a pink ribbon.", 3],
+          ["Il biglietto di auguri costa quattro euro.", false, "The greetings card costs four euros.", 4],
+          ["Il negozio porta la culla sabato mattina.", false, "The shop brings the cradle on Saturday morning.", 6]
+        ],
+        order: [[3, 7]]
+      },
+      realia: [
+        {
+          type: "card",
+          title: "È nata Lia!",
+          rows: [
+            ["Nome", "Lia"],
+            ["Nata il", "lunedì 13 gennaio, alle 6.40"],
+            ["Peso", "3,2 kg"],
+            ["Lunghezza", "50 cm"],
+            ["Segno zodiacale", "Capricorno"],
+            ["Somiglia a", "papà Tiago, ma ha gli occhi della mamma"],
+            ["Mamma e papà", "Nour e Tiago, interno 2B"],
+            ["Come stanno", "mamma e bambina stanno benissimo; a casa da mercoledì"],
+            ["Grazie", "a tutti per gli auguri!"]
+          ],
+          en: "Lia is born!\nName: Lia\nBorn on: Monday 13 January, at 6.40\nWeight: 3.2 kg\nLength: 50 cm\nStar sign: Capricorn\nLooks like: daddy Tiago, but she has her mummy's eyes\nMum and dad: Nour and Tiago, flat 2B\nHow they are: mum and baby are very well; at home since Wednesday\nThank you: to everyone for the good wishes!",
+          tf: [
+            ["Lia è nata di lunedì.", true, "Lia was born on a Monday.", "Nata il lunedì 13 gennaio, alle 6.40"],
+            ["Lia è nata di sera.", false, "Lia was born in the evening.", "Nata il lunedì 13 gennaio, alle 6.40"],
+            ["Lia pesava più di tre chili.", true, "Lia weighed more than three kilos.", "Peso 3,2 kg"],
+            ["Lia è lunga sessanta centimetri.", false, "Lia is sixty centimetres long.", "Lunghezza 50 cm"],
+            ["Lia è dei Gemelli.", false, "Lia is a Gemini.", "Segno zodiacale Capricorno"],
+            ["Lia somiglia a Tiago.", true, "Lia looks like Tiago.", "Somiglia a papà Tiago, ma ha gli occhi della mamma"],
+            ["Lia ha gli occhi del papà.", false, "Lia has her dad's eyes.", "Somiglia a papà Tiago, ma ha gli occhi della mamma"],
+            ["Nour e Tiago abitano all'interno 3B.", false, "Nour and Tiago live in flat 3B.", "Mamma e papà Nour e Tiago, interno 2B"]
+          ]
+        },
+        {
+          type: "table",
+          title: "Lista nascita: Nour Haddad e Tiago Moreira - Negozio per neonati, Cagliari, 070 555 0177",
+          head: ["Articolo", "Prezzo", "Stato"],
+          rows: [
+            ["passeggino", "239 €", "regalato"],
+            ["culla in legno bianca con materasso", "118 €", "da regalare"],
+            ["biberon (2)", "18 €", "regalato"],
+            ["ciucci (2)", "9 €", "da regalare"],
+            ["bavaglini (3)", "12 €", "da regalare"],
+            ["coperta per la culla", "25 €", "da regalare"],
+            ["pannolini (confezione da 50)", "14 €", "regalato"]
+          ],
+          en: "Baby gift list: Nour Haddad and Tiago Moreira - Baby shop, Cagliari, 070 555 0177\nItem | Price | Status\npushchair | 239 € | given\nwhite wooden cradle with mattress | 118 € | still to be given\nbaby's bottles (2) | 18 € | given\ndummies (2) | 9 € | still to be given\nbibs (3) | 12 € | still to be given\nblanket for the cradle | 25 € | still to be given\nnappies (pack of 50) | 14 € | given",
+          tf: [
+            ["Il passeggino costa più di duecento euro.", true, "The pushchair costs more than two hundred euros.", "passeggino 239 € regalato"],
+            ["Qualcuno ha già regalato la culla.", false, "Someone has already given the cradle.", "culla in legno bianca con materasso 118 € da regalare"],
+            ["Il prezzo della culla supera i cento euro.", true, "The price of the cradle is over a hundred euros.", "culla in legno bianca con materasso 118 € da regalare"],
+            ["I biberon sono ancora da regalare.", false, "The baby's bottles are still to be given.", "biberon (2) 18 € regalato"],
+            ["Sulla lista c'è anche una coperta per la culla.", true, "There is also a blanket for the cradle on the list.", "coperta per la culla 25 € da regalare"],
+            ["Sulla lista ci sono tre ciucci.", false, "There are three dummies on the list.", "ciucci (2) 9 € da regalare"],
+            ["I bavaglini costano venti euro.", false, "The bibs cost twenty euros.", "bavaglini (3) 12 € da regalare"],
+            ["I pannolini sono in una confezione da cento.", false, "The nappies are in a pack of a hundred.", "pannolini (confezione da 50) 14 € regalato"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "message",
+          voice: "f",
+          title: "Un messaggio da Beirut",
+          text: "Nour, sono la mamma. Non ci credo: sono nonna! È la mia prima nipote! Ho appena visto le foto che ha mandato Tiago. Che bella bambina! Somiglia al papà, ma ha gli occhi della sua mamma, grandi e scuri. E che manine! È del Capricorno, come la nonna. Tante congratulazioni a voi due, e tanti saluti a Tiago. Tu adesso riposati, va bene? A marzo verrò a Cagliari e vi aiuterò io. Vi voglio tanto bene!",
+          en: "Nour, it's Mum. I can't believe it: I'm a grandmother! She's my first grandchild! I've just seen the photos Tiago sent. What a beautiful baby girl! She looks like her dad, but she has her mum's eyes, big and dark. And what little hands! She's a Capricorn, like her grandma. Many congratulations to you both, and best wishes to Tiago. Now you rest, all right? In March I'll come to Cagliari and I'll help you myself. I love you both so much!",
+          questions: [
+            { q: "Chi lascia il messaggio?", options: ["La mamma di Tiago", "La mamma di Nour", "Una vicina di Nour"], a: 1, en: "Who leaves the message?" },
+            {
+              q: "La nonna come ha visto la bambina?",
+              options: ["Nelle foto di Tiago", "In ospedale", "Al telefono con Nour"],
+              a: 0,
+              evidence: "Ho appena visto le foto che ha mandato Tiago",
+              why: { "In ospedale": "She is in Beirut and comes only in March.", "Al telefono con Nour": "She has seen the photos Tiago sent, not spoken to Nour." },
+              en: "How has the grandmother seen the baby?"
+            },
+            {
+              q: "Che cosa ha preso la bambina dalla mamma?",
+              options: ["Le manine", "Il viso", "Gli occhi"],
+              a: 2,
+              evidence: "ha gli occhi della sua mamma",
+              why: { "Le manine": "The little hands are mentioned, but not as her mother's.", "Il viso": "She looks like her father, not her mother." },
+              en: "What has the baby got from her mother?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Grazie a tutti!",
+        text: "Cari vicini,\n\nvi scrivo per ringraziarvi della sorpresa di mercoledì. Mi è piaciuta molto! Non sapevo niente: che bella sorpresa! Quando sono entrata con Lia e ho visto il fiocco rosa sul portone e tutti voi nell'ingresso, ero senza parole.\n\nAnche i regali mi sono piaciuti molto. La culla è un'idea perfetta: Tiago è contento perché adesso Lia non dorme più nel lettone. I fiori di Kenji sono molto belli: li ho messi in soggiorno. E la torta al cioccolato? Buona davvero! Chi l'ha fatta?\n\nMia madre vi manda tanti saluti. Le ho mandato le foto di mercoledì e le sembrano tutte belle.\n\nDomenica pomeriggio vi invito a casa nostra: così state un po' con Lia. Vi va bene alle cinque? Ci tengo!\n\nUn abbraccio,\nNour",
+        en: "Dear neighbours,\n\nI'm writing to thank you for the surprise on Wednesday. I really enjoyed it! I knew nothing about it: what a lovely surprise! When I came in with Lia and saw the pink ribbon on the main door and all of you in the entrance hall, I was speechless.\n\nI really liked the presents too. The cradle is a perfect idea: Tiago is pleased because now Lia doesn't sleep in the big bed any more. Kenji's flowers are lovely: I've put them in the living room. And the chocolate cake? Really good! Who made it?\n\nMy mother sends you all her best wishes. I sent her Wednesday's photos and she thinks they're all lovely.\n\nOn Sunday afternoon I'm inviting you to our home: that way you can spend some time with Lia. Does five o'clock suit you? It really matters to me!\n\nA hug,\nNour",
+        tf: [
+          ["Nour non sapeva niente della sorpresa.", true, "Nour knew nothing about the surprise.", "Non sapevo niente"],
+          ["Sul portone c'era un fiocco azzurro.", false, "There was a light blue ribbon on the main door.", "il fiocco rosa sul portone"],
+          ["I vicini aspettavano Nour nell'ingresso.", true, "The neighbours were waiting for Nour in the entrance hall.", "tutti voi nell'ingresso"],
+          ["Nour è entrata senza Lia.", false, "Nour came in without Lia.", "sono entrata con Lia"],
+          ["A Nour i regali non sono piaciuti.", false, "Nour didn't like the presents.", "Anche i regali mi sono piaciuti molto"],
+          ["I fiori sono un regalo di Kenji.", true, "The flowers are a present from Kenji.", "I fiori di Kenji sono molto belli"],
+          ["La torta era alla frutta.", false, "The cake was a fruit cake.", "la torta al cioccolato"],
+          ["Nour sa chi ha fatto la torta.", false, "Nour knows who made the cake.", "Buona davvero! Chi l'ha fatta?"]
+        ],
+        questions: [
+          { q: "Quando c'è stata la sorpresa?", options: ["Lunedì", "Domenica", "Mercoledì"], a: 2, en: "When was the surprise?" },
+          {
+            q: "Come si è sentita Nour quando ha visto tutti?",
+            options: ["Era stanca", "Era senza parole", "Era arrabbiata"],
+            a: 1,
+            en: "How did Nour feel when she saw everyone?"
+          },
+          {
+            q: "Che cosa pensa Nour della culla?",
+            options: ["Che è un'idea perfetta", "Che è troppo grande", "Che è scomoda"],
+            a: 0,
+            en: "What does Nour think of the cradle?"
+          },
+          {
+            q: "Perché Tiago è contento?",
+            options: ["Perché la culla era gratis", "Perché Lia dorme tutta la notte", "Perché Lia non dorme più nel lettone"],
+            a: 2,
+            en: "Why is Tiago pleased?"
+          },
+          { q: "Dove sono adesso i fiori di Kenji?", options: ["In soggiorno", "In cucina", "Nell'ingresso"], a: 0, en: "Where are Kenji's flowers now?" },
+          {
+            q: "Che cosa manda ai vicini la madre di Nour?",
+            options: ["Una torta", "Tanti saluti", "Delle foto"],
+            a: 1,
+            en: "What does Nour's mother send the neighbours?"
+          }
+        ]
+      },
+      writing: {
+        prompt: "Write a thank-you message to an Italian friend or neighbour who gave you a present (for your birthday, or for a new baby in your family). Say what you like about it, how you have used it, and invite your friend to do something with you.",
+        words: [40, 60],
+        model: "Cara Grazia,\ngrazie mille per la coperta! È morbidissima e il colore è bellissimo. Venerdì è arrivata la culla, e adesso Lia ci dorme tranquilla, sotto la tua coperta. Sei stata davvero gentile. Vieni a prendere un caffè da noi la settimana prossima? Lia ti aspetta!\nUn abbraccio,\nNour"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write a message in the group chat of the five friends who share the present (25-40 words). You have bought the present for the new baby: a cradle and three bibs, 130 euros in all. Five people share it, so each pays 26 euros. Ask them to bring the money to your flat (3B) by Sunday, and to come and sign the shop's greetings card for the parents, Nour and Tiago, which is in your flat.",
+        words: [25, 40],
+        model: "Ciao a tutti! Ho comprato la culla e tre bavaglini: 130 euro. Siamo in cinque: 26 euro a persona. Portatemi i soldi al 3B entro domenica. Il biglietto per Nour e Tiago è da me: venite a firmarlo!"
+      },
+      speaking: {
+        prompt: "Talk about a family celebration you remember: a birth, a birthday or an anniversary.",
+        points: ["who was there", "who looks like whom in your family", "what presents people gave", "what you liked most"],
+        model: "Mi ricordo bene quando abbiamo festeggiato la nascita di mio nipote, tre anni fa. C'era tutta la mia famiglia: i genitori, i nonni, gli zii e i cugini. Il bambino somiglia a sua madre, mia sorella: ha il nasino e i capelli lisci della mamma. Io gli ho regalato un paio di scarpine e un bel biglietto di auguri. Le foto con la nonna sono il mio ricordo più bello."
+      },
+      roleplay: {
+        scenario: "Your neighbour has just come home with a new baby girl. Congratulate them, ask the baby's name, how much she weighed and whom she looks like, and offer to help (Ci penso io a ..., Se vi serve qualcosa ...).",
+        role: "a neighbour who has just had a baby girl (you say tu to each other)",
+        starter: "Ciao! Siamo appena tornati a casa con la nostra bambina!"
+      },
+      culture: "In Italy a birth is announced with a ribbon on the front door of the home or of the building: pink for a girl (il fiocco rosa) and light blue for a boy (il fiocco azzurro). Friends and neighbours who visit a newborn baby bring a small present (un pensiero), and many parents leave a gift list (la lista nascita) at a baby shop, so that nobody gives the same present twice.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Come l'avete chiamata?", "L'abbiamo chiamata Lia."],
+            ["Quanto pesava quando è nata?", "Tre chili e duecento grammi."],
+            ["A chi somiglia la bambina?", "Al papà, ma ha gli occhi della mamma."],
+            ["Di che segno è?", "È del Capricorno."],
+            ["Se vi serve qualcosa, chiamatemi.", "Grazie, sei molto gentile!"]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["il lettone", "dove dormono mamma e papà"],
+            ["il pacchetto", "un regalo piccolo con un fiocco"],
+            ["la manina", "ha cinque dita piccolissime"],
+            ["il ragazzone", "ha diciotto anni ed è alto quasi due metri"],
+            ["la casetta", "ha solo due stanze e un piccolo giardino"]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Which pronoun replaces the words after the verb: ci or ne?",
+          bins: ["ci", "ne"],
+          items: [
+            ["Penso io alla torta.", 0],
+            ["Riesco a finire il lavoro.", 0],
+            ["Tengo molto alla festa.", 0],
+            ["Non credo a questa notizia.", 0],
+            ["Parlo della culla con Efisio.", 1],
+            ["Ho bisogno di un passeggino.", 1],
+            ["Ho voglia di un gelato.", 1],
+            ["Che cosa pensi della culla?", 1]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Small or big?",
+          bins: ["small (-ino, -etto)", "big (-one)"],
+          items: [["la manina", 0], ["il lettone", 1], ["il pacchetto", 0], ["il librone", 1], ["la casetta", 0], ["il ragazzone", 1], ["il piedino", 0], ["la borsetta", 0], ["il nasino", 0]]
+        },
+        {
+          t: "passage",
+          title: "Com'è Lia?",
+          text: "Lia ha un ___ viso rotondo e dei ___ occhi scuri, come la mamma. Ha le ___ morbide, le ciglia ___ e due ___ piccolissime.",
+          gaps: [
+            { a: "bel", options: ["bel", "bello", "bell'"] },
+            { a: "begli", options: ["bei", "begli", "belli"] },
+            { a: "guance", base: "guancia" },
+            { a: "lunghe", options: ["lunghi", "lunghe", "lunga"] },
+            { a: "manine", options: ["manine", "manini", "manina"] }
+          ],
+          en: "Lia has a lovely round face and beautiful dark eyes, like her mum. She has soft cheeks, long eyelashes and two tiny little hands."
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "L'osso del braccio è rotto.",
+          a: "Le ossa del braccio sono rotte.",
+          also: ["Le ossa delle braccia sono rotte."],
+          en: "The bones of the arm are broken."
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Questo paio di scarpine è per Lia.",
+          a: "Queste paia di scarpine sono per Lia.",
+          en: "These pairs of little shoes are for Lia."
+        },
+        { t: "transform", how: "plural", from: "La camicia bianca è sporca.", a: "Le camicie bianche sono sporche.", en: "The white shirts are dirty." },
+        { t: "transform", how: "plural", from: "Il problema è grave.", a: "I problemi sono gravi.", en: "The problems are serious." },
+        { t: "transform", how: "singular", from: "Le valigie sono pronte.", a: "La valigia è pronta.", en: "The suitcase is ready." },
+        {
+          t: "transform",
+          how: "singular",
+          from: "Questi uomini sono molto gentili.",
+          a: "Quest'uomo è molto gentile.",
+          also: ["Questo uomo è molto gentile."],
+          en: "This man is very kind."
+        },
+        { t: "transform", how: "pronoun", from: "Penso io al fiocco.", a: "Ci penso io.", en: "I'll see to it." },
+        { t: "transform", how: "pronoun", from: "Non riesco a dormire.", a: "Non ci riesco.", en: "I can't manage it." },
+        { t: "transform", how: "pronoun", from: "Ho pensato io al biglietto di auguri.", a: "Ci ho pensato io.", en: "I saw to it." }
+      ]
     }
   ]
 });
