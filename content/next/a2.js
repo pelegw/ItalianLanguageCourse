@@ -8751,6 +8751,986 @@ ITALIANO.register({
           en: "Madam, will you come to the agency tomorrow?"
         }
       ]
+    },
+    {
+      id: "a2-10",
+      title: "Mi faresti un favore?",
+      subtitle: "Favours for while people are away",
+      goals: [
+        "Ask for a favour politely and answer, in tu and in Lei",
+        "Give and ask for advice (`dovresti`, `al posto tuo`, `io` + condizionale)",
+        "Say by when something must be done (`entro`) and when it will happen (`tra`)",
+        "Say what you need, miss, like, find interesting or annoying, now and in the past",
+        "Read care instructions and say what a pot is like: material, shape and size"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "plants, pets and a flat while away", from: 0, to: 13 },
+        { en: "pots and materials", from: 14, to: 20 },
+        { en: "Christmas and the holidays", from: 21, to: 34 }
+      ],
+      vocab: [
+        ["la pianta", "plant", "Questa pianta ha bisogno di luce.", "This plant needs light."],
+        ["il fiore", "flower", "Al mercato ci sono fiori di tutti i colori.", "At the market there are flowers of every colour."],
+        ["il vaso", "pot, vase", "Il vaso di Ingrid è troppo piccolo.", "Ingrid's pot is too small."],
+        ["la foglia", "leaf", "La pianta ha le foglie grandi e verdi.", "The plant has big green leaves."],
+        ["annaffiare", "to water", "Kenji annaffierà le piante di Ingrid il sabato.", "Kenji will water Ingrid's plants on Saturdays."],
+        ["il terriccio", "potting soil", "Per il vaso nuovo serve un sacchetto di terriccio.", "For the new pot you need a bag of potting soil."],
+        ["il vivaio", "plant nursery", "Il vivaio Le Tre Agavi apre anche il sabato.", "The Le Tre Agavi nursery opens on Saturdays too."],
+        ["dare da mangiare", "to feed", "Nour darà da mangiare al gatto di Efisio.", "Nour will feed Efisio's cat."],
+        ["la ciotola", "bowl", "La ciotola dell'acqua è vicino alla finestra.", "The water bowl is near the window."],
+        ["la lettiera", "litter tray", "Tiago pulirà la lettiera ogni due giorni.", "Tiago will clean the litter tray every two days."],
+        ["il guinzaglio", "lead, for a dog", "Rosalba mette il guinzaglio al suo cane.", "Rosalba puts the lead on her dog."],
+        ["il veterinario", "vet", "Rosalba porta il cane dal veterinario.", "Rosalba takes the dog to the vet."],
+        ["prendersi cura di", "to take care of", "Chi si prenderà cura delle tue piante a Natale?", "Who will take care of your plants at Christmas?"],
+        ["il consiglio", "piece of advice", "Grazie del consiglio, lo seguirò.", "Thanks for the advice, I'll follow it."],
+        ["il materiale", "material", "Il legno è un materiale caldo.", "Wood is a warm material."],
+        ["il legno", "wood", "Il presepe di Efisio è di legno.", "Efisio's nativity scene is made of wood."],
+        ["il metallo", "metal", "Questa ciotola è di metallo.", "This bowl is made of metal."],
+        ["rotondo", "round", "Vorrei un tavolo rotondo per la cucina.", "I'd like a round table for the kitchen."],
+        ["quadrato", "square", "La finestra del bagno è piccola e quadrata.", "The bathroom window is small and square."],
+        ["il centimetro", "centimetre", "Il vaso nuovo è di trenta centimetri.", "The new pot is thirty centimetres."],
+        ["la spugna", "sponge", "Pulisco le foglie con una spugna bagnata.", "I clean the leaves with a wet sponge."],
+        ["sembrare", "to seem", "Questo regalo mi sembra perfetto.", "This present seems perfect to me."],
+        ["l'albero di Natale", "Christmas tree", "Quest'anno facciamo un albero di Natale piccolo.", "This year we're putting up a small Christmas tree."],
+        ["il presepe", "nativity scene", "Efisio ha fatto il presepe quando lavorava sulle navi.", "Efisio made the nativity scene when he worked on the ships."],
+        ["la Vigilia", "Christmas Eve", "La Vigilia Kenji cenerà da Nour e Tiago.", "On Christmas Eve Kenji will have dinner at Nour and Tiago's."],
+        ["Santo Stefano", "Boxing Day, 26 December", "Anche Santo Stefano è un giorno di festa.", "Boxing Day is a holiday too."],
+        ["il panettone", "panettone, Christmas cake", "Il panettone viene da Milano.", "Panettone comes from Milan."],
+        ["il torrone", "nougat", "A Natale mangiamo sempre il torrone.", "At Christmas we always eat nougat."],
+        ["il cenone", "big dinner on Christmas Eve or New Year's Eve", "Il cenone della Vigilia comincia alle otto.", "The big Christmas Eve dinner starts at eight."],
+        ["la tombola", "tombola, a bingo game", "Dopo cena giochiamo a tombola.", "After dinner we play tombola."],
+        ["gli addobbi", "decorations", "Dove sono gli addobbi dell'anno scorso?", "Where are last year's decorations?"],
+        ["addobbare", "to decorate", "Domenica addobbiamo l'albero insieme.", "On Sunday we're decorating the tree together."],
+        ["augurare", "to wish", "Efisio augura buone feste a tutti i vicini.", "Efisio wishes all the neighbours happy holidays."],
+        ["interessare", "to interest", "A Kenji interessano le biciclette giapponesi.", "Japanese bicycles interest Kenji."],
+        ["dare fastidio", "to bother", "La musica alta mi dà fastidio.", "Loud music bothers me."]
+      ],
+      grammar: [
+        {
+          h: "The condizionale: regular forms and uses",
+          table: [
+            ["io", "parlerei", "prenderei", "preferirei"],
+            ["tu", "parleresti", "prenderesti", "preferiresti"],
+            ["lui / lei / Lei", "parlerebbe", "prenderebbe", "preferirebbe"],
+            ["noi", "parleremmo", "prenderemmo", "preferiremmo"],
+            ["voi", "parlereste", "prendereste", "preferireste"],
+            ["loro", "parlerebbero", "prenderebbero", "preferirebbero"]
+          ],
+          tcols: "siii",
+          verb: ["parlare", "prendere", "preferire"],
+          body: "The **condizionale** is built on the same stem as the future (a2-09): regular **-are** verbs change the **a** of the infinitive to **e** (**parlare**, **parlerei**), while regular **-ere** and **-ire** verbs keep their vowel (**prenderei**, **preferirei**). Verbs in **-care** and **-gare** add an **h** to keep the hard sound (**cercherei**, **pagherei**); verbs in **-ciare** and **-giare** drop the **i** (**mangerei**, **comincerei**). Its endings are **-ei**, **-esti**, **-ebbe**, **-emmo**, **-este**, **-ebbero**.\n\n**cercare**: **cercherei**, **cercheresti**, **cercherebbe**, **cercheremmo**, **cerchereste**, **cercherebbero**\n\nMind the **noi** form: the condizionale has a double **m** (**parleremmo**, 'we would speak'), the future a single one (**parleremo**, 'we will speak'); in the same way **cercheremmo** against **cercheremo**, **prenderemmo** against **prenderemo**.\n\nIts uses. **A polite request**, as a question: **Mi presteresti la tua bicicletta?** ('Would you lend me your bicycle?'); **Ti dispiacerebbe** + infinitive? means 'would you mind ...?'. **A wish**, softer than the present: **vorrei** (A1), **mi piacerebbe** + infinitive or noun, **preferirei**. With **piacerebbe** the thing you would like is the subject, so the verb agrees with it (**mi piacerebbe un caffè**, **mi piacerebbero due vasi**) and the pronoun changes with the person (**ti piacerebbe**, **Le piacerebbe**); for 'I would like' you never say **io piacerei**. **Advice**: **Dovresti** + infinitive ('you should'), **Al posto tuo** or **Al posto Suo** + condizionale ('if I were you'), or simply **io** + condizionale: **Io cambierei il vaso** ('I'd change the pot').\n\nThe **Lei** forms are the third person: **Mi consiglierebbe un vaso?** ('Would you recommend a pot?'). The most frequent requests use irregular forms (**potresti**, **potrebbe**, **faresti**), and so does the advice form **dovresti**: they are in the next section.",
+          examples: [
+            ["Ti dispiacerebbe annaffiare i miei fiori sabato?", "Would you mind watering my flowers on Saturday?"],
+            ["Per le feste mi piacerebbe dormire fino a tardi.", "For the holidays I'd like to sleep late."],
+            ["Al posto tuo, comprerei un vaso più grande.", "If I were you, I'd buy a bigger pot."],
+            ["Preferirei quello di legno: il metallo è freddo.", "I'd prefer the wooden one: metal is cold."]
+          ]
+        },
+        {
+          h: "The condizionale: irregular forms; entro + date",
+          table: [
+            ["io", "avrei", "farei", "verrei"],
+            ["tu", "avresti", "faresti", "verresti"],
+            ["lui / lei / Lei", "avrebbe", "farebbe", "verrebbe"],
+            ["noi", "avremmo", "faremmo", "verremmo"],
+            ["voi", "avreste", "fareste", "verreste"],
+            ["loro", "avrebbero", "farebbero", "verrebbero"]
+          ],
+          tcols: "siii",
+          verb: ["avere", "fare", "venire"],
+          body: "The verbs with an irregular future (a2-09) keep the same stem in the condizionale and take its endings: **sarò** / **sarei**, **avrò** / **avrei**, **farò** / **farei**, **darò** / **darei**, **starò** / **starei**, **andrò** / **andrei**, **verrò** / **verrei**, **vorrò** / **vorrei**, **potrò** / **potrei**, **dovrò** / **dovrei**, **saprò** / **saprei**, **vedrò** / **vedrei**, **vivrò** / **vivrei**, **berrò** / **berrei** (and **rimarrei**). So it is **andrei**, **potrei**, **verrei**, **avrei**, never **anderei**, **poterei**, **venirei**, **averei**: these verbs lose a vowel or change their stem, while **dare**, **fare** and **stare** simply keep their **a** (**darei**, **farei**, **starei**).\n\n**essere**: **sarei**, **saresti**, **sarebbe**, **saremmo**, **sareste**, **sarebbero**\n**dare**: **darei**, **daresti**, **darebbe**, **daremmo**, **dareste**, **darebbero**\n**stare**: **starei**, **staresti**, **starebbe**, **staremmo**, **stareste**, **starebbero**\n**andare**: **andrei**, **andresti**, **andrebbe**, **andremmo**, **andreste**, **andrebbero**\n**volere**: **vorrei**, **vorresti**, **vorrebbe**, **vorremmo**, **vorreste**, **vorrebbero**\n**potere**: **potrei**, **potresti**, **potrebbe**, **potremmo**, **potreste**, **potrebbero**\n**dovere**: **dovrei**, **dovresti**, **dovrebbe**, **dovremmo**, **dovreste**, **dovrebbero**\n**sapere**: **saprei**, **sapresti**, **saprebbe**, **sapremmo**, **sapreste**, **saprebbero**\n**vedere**: **vedrei**, **vedresti**, **vedrebbe**, **vedremmo**, **vedreste**, **vedrebbero**\n**vivere**: **vivrei**, **vivresti**, **vivrebbe**, **vivremmo**, **vivreste**, **vivrebbero**\n**bere**: **berrei**, **berresti**, **berrebbe**, **berremmo**, **berreste**, **berrebbero**\n\nThe ones you will meet most often: **Potresti ...?** and **Potrebbe ...?** to ask, **Mi faresti un favore?**, **Dovresti ...** to give advice, **Sarebbe bello ...**, **Verresti ...?**, **Sapresti ...?**. **Ci mancherebbe!** is a fixed reply to thanks or to a request: 'of course, don't mention it'.\n\n**Entro** + a day, a date or a time says by when, at the latest: **entro venerdì** (by Friday), **entro il 20 dicembre** (by 20 December), **entro le sei** (by six). With an amount of time it means 'within': **entro due giorni** (within two days). Keep it apart from **tra** / **fra** + time, which says when, counted from now (**tra due giorni**, 'in two days'), and from **fino a**, 'until' (**resto fino al 5 gennaio**, 'I'm staying until 5 January').",
+          examples: [
+            ["Potresti lasciare la chiave a Nour?", "Could you leave the key with Nour?"],
+            ["Dovresti annaffiare la pianta ogni dieci giorni.", "You should water the plant every ten days."],
+            ["Mi mandi le foto entro sabato?", "Will you send me the photos by Saturday?"],
+            ["Partiamo tra due settimane: le valigie devono essere pronte entro venerdì.", "We're leaving in two weeks: the suitcases must be ready by Friday."]
+          ]
+        },
+        {
+          h: "Verbs like piacere: servire a, mancare, sembrare, interessare, dare fastidio; piacere in the past",
+          table: [
+            ["piacere", "Mi piace il presepe.", "Mi piacciono gli addobbi.", "I like the nativity scene. / I like the decorations."],
+            ["servire", "Ti serve un vaso?", "Ti servono due vasi?", "Do you need a pot? / Do you need two pots?"],
+            ["servire a", "A che cosa serve la spugna?", "Le spugne servono a dare acqua alla pianta.", "What is the sponge for? / The sponges are for giving the plant water."],
+            ["mancare", "Le manca sua madre.", "Le mancano i suoi amici di Beirut.", "She misses her mother. / She misses her friends in Beirut."],
+            ["sembrare", "Questo vaso mi sembra caro.", "Questi vasi mi sembrano cari.", "This pot seems expensive to me. / These pots seem expensive to me."],
+            ["interessare", "Ti interessa la tombola?", "Ti interessano le piante?", "Are you interested in tombola? / Are you interested in plants?"],
+            ["dare fastidio", "Al gatto dà fastidio l'aspirapolvere.", "Al gatto danno fastidio i rumori.", "The vacuum cleaner bothers the cat. / Noises bother the cat."],
+            ["piacere (past)", "Mi è piaciuto il panettone.", "Mi sono piaciuti gli addobbi.", "I liked the panettone. / I liked the decorations."],
+            ["piacere (past)", "Ci è piaciuta la tombola.", "Ci sono piaciute le foto.", "We liked the tombola. / We liked the photos."],
+            ["mancare (past)", "Mi è mancata la mia famiglia.", "Mi sono mancati i miei amici.", "I missed my family. / I missed my friends."]
+          ],
+          tcols: "eiie",
+          body: "With **piacere** and the verbs like it, the thing is the subject and the person is the indirect object: a pronoun (**mi**, **ti**, **gli**, **le**, **Le**, **ci**, **vi**, **gli**) or **a** + a name or noun: **Mi piace il presepe**, **A Nour manca sua madre**. So the verb is singular or plural according to the thing: **mi piace** / **mi piacciono**, **ti serve** / **ti servono**, **gli dà fastidio** / **gli danno fastidio**. In writing and in careful speech say **a me** or **mi**, not both together: **A me piace**, **Mi piace**. You will hear **a me mi piace** in everyday talk, but in writing and in an exam it counts as a mistake.\n\n**servire** means 'to be needed' (**Mi serve un vaso**: I need a pot), and **servire a** + infinitive means 'to be for' (**La spugna serve a dare acqua alla pianta**: the sponge is for giving the plant water). **mancare** means 'to be missed' and 'to be missing', and the one who is missed is the subject: **Mi manchi** is 'I miss you', **Mi mancano i miei genitori** is 'I miss my parents', and **Manca il terriccio** is 'there's no soil left'. **sembrare** is 'to seem' (**Mi sembra una buona idea**, **Mi sembrano cari**), **interessare** is 'to interest' (**Ti interessa il presepe?**: are you interested in the nativity scene?), and **dare fastidio** is 'to bother' (**Al gatto dà fastidio l'aspirapolvere**: the vacuum cleaner bothers the cat).\n\nIn the passato prossimo **piacere**, **mancare**, **sembrare** and **servire** take **essere**, and the participle agrees with the thing: **mi è piaciuto il panettone**, **mi è piaciuta la tombola**, **mi sono piaciuti gli addobbi**, **ci sono piaciute le foto**, **mi è mancata la mia famiglia**. The participle of **piacere** is **piaciuto**. **dare fastidio** takes **avere**: **mi ha dato fastidio** (it bothered me).\n\nThe condizionale of these verbs is very common: **mi piacerebbe** (I would like), **mi servirebbe** (I would need).",
+          examples: [
+            ["Lontano da casa, a Tiago mancano molto i suoi genitori.", "Far from home, Tiago misses his parents a lot."],
+            ["Questa spugna serve a pulire le foglie.", "This sponge is for cleaning the leaves."],
+            ["Al cane di Rosalba danno fastidio i temporali.", "Storms bother Rosalba's dog."],
+            ["Alla cena in cortile ci sono piaciute molto le melanzane.", "At the dinner in the courtyard we really liked the aubergines."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Mi faresti un favore? È per sabato.", "Would you do me a favour? It's for Saturday."],
+        ["Ti dispiacerebbe annaffiare le mie piante?", "Would you mind watering my plants?"],
+        ["Potresti dare da mangiare al gatto?", "Could you feed the cat?"],
+        ["Al posto tuo, prenderei un vaso di legno.", "If I were you, I'd take a wooden pot."],
+        ["Ci mancherebbe, lo faccio volentieri!", "Don't mention it, I'm glad to do it!"],
+        ["Mi manchi. Quando torni a Cagliari?", "I miss you. When are you coming back to Cagliari?"],
+        ["Ti devo un favore, grazie di cuore.", "I owe you a favour, thank you from the bottom of my heart."],
+        ["Ti faccio sapere entro domani sera.", "I'll let you know by tomorrow evening."],
+        ["Dovresti mettere la pianta in un vaso più grande.", "You should put the plant in a bigger pot."],
+        ["Io resterei a casa, con questo vento.", "I'd stay at home, with this wind."],
+        ["Ti lascio la chiave entro venerdì.", "I'll leave you the key by Friday."],
+        ["Devo pagare l'affitto entro il cinque.", "I have to pay the rent by the fifth."],
+        ["Il traghetto per Civitavecchia parte tra due ore.", "The ferry to Civitavecchia leaves in two hours."],
+        ["Mi piacerebbe passare il Natale al mare.", "I'd like to spend Christmas by the sea."],
+        ["Vorresti venire al cenone della Vigilia?", "Would you like to come to the big Christmas Eve dinner?"],
+        ["A Natale mi mancano i miei genitori.", "At Christmas I miss my parents."],
+        ["Ti è piaciuto il presepe di Efisio?", "Did you like Efisio's nativity scene?"],
+        ["Al cane di Rosalba serve un guinzaglio nuovo.", "Rosalba's dog needs a new lead."],
+        ["Ti interessano i presepi di legno?", "Are you interested in wooden nativity scenes?"],
+        ["Il rumore della strada mi dà fastidio.", "The noise from the street bothers me."]
+      ],
+      dialogue: {
+        title: "Un favore per il gatto",
+        setting: "Tuesday 19 November, about six in the evening, in the entrance hall of vico Lumarina 7, by the letterboxes. Nour is coming home from work; Efisio has come out to collect his post.",
+        cast: { Efisio: "m", Nour: "f" },
+        lines: [
+          ["Efisio", "Ciao! Nour, mi faresti un favore?", "Hi! Nour, would you do me a favour?"],
+          ["Nour", "Certo, Efisio. Che cosa c'è?", "Of course, Efisio. What is it?"],
+          [
+            "Efisio",
+            "Dal ventidue dicembre al cinque gennaio sarò a Torino, da mio figlio. Tu e Tiago potreste dare da mangiare al gatto?",
+            "From the twenty-second of December to the fifth of January I'll be in Turin, at my son's. Could you and Tiago feed the cat?"
+          ],
+          ["Nour", "Ma certo, ci mancherebbe! Che cosa gli serve?", "But of course, that goes without saying! What does it need?"],
+          ["Efisio", "Mangia due volte al giorno, la mattina e la sera. Poi c'è la ciotola dell'acqua.", "It eats twice a day, in the morning and in the evening. Then there's the water bowl."],
+          ["Nour", "Mi scriveresti tutto su un foglio? E per la chiave come facciamo?", "Would you write it all down on a sheet for me? And what do we do about the key?"],
+          [
+            "Efisio",
+            "Sì, scriverò tutto e ti darò la chiave entro venerdì venti dicembre. C'è anche la lettiera, ma al posto tuo non la pulirei: per una donna che aspetta un bambino non va bene.",
+            "Yes, I'll write everything down and I'll give you the key by Friday the twentieth of December. There's the litter tray too, but if I were you, I wouldn't clean it: it isn't good for a woman who is expecting a baby."
+          ],
+          ["Nour", "Hai ragione: della lettiera si occupa Tiago.", "You're right: Tiago will take care of the litter tray."],
+          ["Efisio", "E voi, per le feste, andrete a Beirut o a Salvador?", "And what about you two, will you go to Beirut or to Salvador for the holidays?"],
+          [
+            "Nour",
+            "No, il bambino arriverà a gennaio: restiamo a Cagliari. Però mi manca mia madre, e a Tiago mancano i suoi genitori. Mi piacerebbe fare l'albero di Natale, come a casa.",
+            "No, the baby will arrive in January: we're staying in Cagliari. But I miss my mother, and Tiago misses his parents. I'd like to put up a Christmas tree, like at home."
+          ],
+          [
+            "Efisio",
+            "Ti presterei il mio vecchio presepe. L'ho fatto io, di legno, quando lavoravo sulle navi. Ti interessa? Ai miei figli è sempre piaciuto tanto.",
+            "I'd lend you my old nativity scene. I made it myself, out of wood, when I worked on the ships. Are you interested? My children always liked it so much."
+          ],
+          [
+            "Nour",
+            "Sì, sarebbe bellissimo, grazie! Ma al gatto dà fastidio la musica? Tiago suona la chitarra la sera.",
+            "Yes, that would be lovely, thank you! But does music bother the cat? Tiago plays the guitar in the evening."
+          ],
+          ["Efisio", "No, la musica no: gli dà fastidio solo l'aspirapolvere. Grazie, Nour. Ti devo un favore.", "No, not music: only the vacuum cleaner bothers it. Thank you, Nour. I owe you a favour."],
+          ["Nour", "Figurati! Per noi è un piacere.", "Don't mention it! It's a pleasure for us."]
+        ],
+        questions: [
+          {
+            q: "Dove sarà Efisio dal ventidue al cinque?",
+            options: ["A Torino, da sua figlia", "A Cagliari, da Nour", "A Torino, da suo figlio"],
+            a: 2,
+            en: "Where will Efisio be from the twenty-second to the fifth?"
+          },
+          {
+            q: "Che cosa chiede Efisio a Nour e Tiago?",
+            options: ["Di dare da mangiare al gatto", "Di pulire la sua casa", "Di annaffiare le sue piante"],
+            a: 0,
+            en: "What does Efisio ask Nour and Tiago?"
+          },
+          { q: "Quante volte al giorno mangia il gatto?", options: ["Una volta", "Due volte", "Tre volte"], a: 1, en: "How many times a day does the cat eat?" },
+          {
+            q: "Entro quando Efisio darà la chiave a Nour?",
+            options: ["Entro domenica ventidue dicembre", "Entro venerdì venti dicembre", "Entro il cinque gennaio"],
+            a: 1,
+            en: "By when will Efisio give Nour the key?"
+          },
+          {
+            q: "Perché, secondo Efisio, Nour non dovrebbe pulire la lettiera?",
+            options: ["Perché lavora tutto il giorno", "Perché non le piacciono i gatti", "Perché aspetta un bambino"],
+            a: 2,
+            en: "Why, according to Efisio, shouldn't Nour clean the litter tray?"
+          },
+          { q: "Chi si occupa della lettiera?", options: ["Tiago", "Efisio", "Nour"], a: 0, en: "Who takes care of the litter tray?" }
+        ],
+        order: [[0, 4]]
+      },
+      drills: [
+        {
+          q: "Io ___ volentieri con il direttore, ma non ho tempo.",
+          a: "parlerei",
+          options: ["parleresti", "parlarei", "parlerei"],
+          en: "I'd gladly speak with the director, but I don't have time.",
+          g: 0
+        },
+        {
+          q: "Al posto tuo, ___ un appartamento più vicino al lavoro.",
+          a: "cercherei",
+          options: ["cercherei", "cercerei", "cercherò"],
+          en: "If I were you, I'd look for a flat closer to work.",
+          g: 0,
+          base: "cercare",
+          typed: true
+        },
+        {
+          q: "Io non ___ altro torrone: abbiamo già mangiato tanto.",
+          a: "mangerei",
+          options: ["mangerei", "mangierei", "mangeresti"],
+          en: "I wouldn't eat any more nougat: we've already eaten so much.",
+          g: 0
+        },
+        {
+          q: "Papà, ___ la finestra, per favore? Ho freddo.",
+          a: "chiuderesti",
+          options: ["chiudereste", "chiuderebbe", "chiuderesti"],
+          en: "Dad, would you close the window, please? I'm cold.",
+          g: 0
+        },
+        {
+          q: "Tu che cosa ___ per cena, il pesce o la carne?",
+          a: "preferiresti",
+          options: ["preferirebbe", "preferiresti", "preferirei"],
+          en: "What would you prefer for dinner, fish or meat?",
+          g: 0,
+          base: "preferire",
+          typed: true
+        },
+        {
+          q: "Al posto mio, tu quale vaso ___?",
+          a: "prenderesti",
+          options: ["prenderesti", "prenderei", "prenderai"],
+          en: "If you were me, which pot would you take?",
+          g: 0,
+          base: "prendere",
+          typed: true
+        },
+        {
+          q: "Mirella ___ volentieri a tombola, ma i suoi amici non giocano mai.",
+          a: "giocherebbe",
+          options: ["giocherebbe", "giocheresti", "giocerebbe"],
+          en: "Mirella would gladly play tombola, but her friends never play.",
+          g: 0
+        },
+        {
+          q: "Scusi, che terriccio mi ___ per i fiori del balcone?",
+          a: "consiglierebbe",
+          options: ["consiglierebbe", "consiglieresti", "consigliarebbe"],
+          en: "Excuse me, what potting soil would you recommend for the flowers on the balcony?",
+          g: 0
+        },
+        {
+          q: "Al posto vostro, ___ il treno: è più veloce.",
+          a: "prenderemmo",
+          options: ["prenderemo", "prenderemmo", "prendereste"],
+          en: "If we were you (plural), we'd take the train: it's faster.",
+          g: 0
+        },
+        {
+          q: "Noi, al posto tuo, ___ a casa: c'è il maestrale.",
+          a: "resteremmo",
+          options: ["resteremo", "restaremmo", "resteremmo"],
+          en: "If we were you, we'd stay at home: the mistral is blowing.",
+          g: 0,
+          base: "restare",
+          typed: true
+        },
+        {
+          q: "Ragazzi, mi ___ il numero del veterinario?",
+          a: "scrivereste",
+          options: ["scriveresti", "scrivereste", "scriverebbero"],
+          en: "Guys, would you write me the vet's number?",
+          g: 0,
+          base: "scrivere",
+          typed: true
+        },
+        {
+          q: "Voi ___ passare la Vigilia a casa o al ristorante?",
+          a: "preferireste",
+          options: ["preferiremmo", "preferiresti", "preferireste"],
+          en: "Would you (plural) prefer to spend Christmas Eve at home or at a restaurant?",
+          g: 0
+        },
+        {
+          q: "I miei genitori ___ una casa in campagna, ma costa troppo.",
+          a: "comprerebbero",
+          options: ["comprarebbero", "comprerebbero", "comprerebbe"],
+          en: "My parents would buy a house in the countryside, but it costs too much.",
+          g: 0
+        },
+        {
+          q: "Per Natale mi ___ un libro di cucina.",
+          a: "piacerebbe",
+          options: ["piacerebbero", "piacerebbe", "piacerei"],
+          en: "For Christmas I'd like a cookery book.",
+          g: 0
+        },
+        {
+          q: "Quando ___ a Cagliari, ti telefonerò.",
+          a: "arriverò",
+          options: ["arriverò", "arrivarò", "arriverei"],
+          en: "When I get to Cagliari, I'll phone you.",
+          g: 0
+        },
+        {
+          q: "Se ___ presto, passerò da te.",
+          a: "finirò",
+          options: ["finirei", "finiremmo", "finirò"],
+          en: "If I finish early, I'll come by your place.",
+          g: 0,
+          base: "finire",
+          also: ["finisco"],
+          typed: true
+        },
+        {
+          q: "Quando ___ l'albero, ti manderemo una foto.",
+          a: "addobberemo",
+          options: ["addobbaremo", "addobberemmo", "addobberemo"],
+          en: "When we decorate the tree, we'll send you a photo.",
+          g: 0
+        },
+        {
+          q: "Quando i miei figli ___ il treno, mi telefoneranno.",
+          a: "prenderanno",
+          options: ["prenderemmo", "prenderebbero", "prenderanno"],
+          en: "When my children get on the train, they'll phone me.",
+          g: 0
+        },
+        {
+          q: "Quando ___ la casa nuova, mi inviterai a cena?",
+          a: "comprerai",
+          options: ["compreresti", "comprarai", "comprerai"],
+          en: "When you buy the new house, will you invite me to dinner?",
+          g: 0
+        },
+        {
+          q: "Se domani Ottavio ___ presto, preparerà anche i cornetti.",
+          a: "comincerà",
+          options: ["comincierà", "comincerebbe", "comincerà"],
+          en: "If Ottavio starts early tomorrow, he'll make croissants too.",
+          g: 0,
+          base: "cominciare",
+          also: ["comincia"],
+          typed: true
+        },
+        {
+          q: "Al posto tuo, ___ subito dal veterinario: il gatto non mangia da due giorni.",
+          a: "andrei",
+          options: ["andrò", "andrei", "anderei"],
+          en: "If I were you, I'd go to the vet straight away: the cat hasn't eaten for two days.",
+          g: 1,
+          base: "andare",
+          typed: true
+        },
+        {
+          q: "Se vuoi, ___ annaffiare io le tue piante.",
+          a: "potrei",
+          options: ["potrei", "potresti", "poterei"],
+          en: "If you want, I could water your plants myself.",
+          g: 1
+        },
+        {
+          q: "___ volentieri alla tua festa, ma sabato lavoro.",
+          a: "Verrei",
+          options: ["Verrei", "Venirei", "Verresti"],
+          en: "I'd gladly come to your party, but I'm working on Saturday.",
+          g: 1
+        },
+        {
+          q: "Scusi, ___ bisogno di un consiglio per la mia pianta.",
+          a: "avrei",
+          options: ["avrei", "averei", "avresti"],
+          en: "Excuse me, I'd need some advice for my plant.",
+          g: 1
+        },
+        {
+          q: "Domenica ___ felice di aiutarti con il trasloco.",
+          a: "sarei",
+          options: ["sarei", "essererei", "saresti"],
+          en: "On Sunday I'd be happy to help you with the move.",
+          g: 1
+        },
+        {
+          q: "___ venire al mare con noi domenica?",
+          a: "Vorresti",
+          options: ["Vorresti", "Vorrei", "Vorrebbi"],
+          en: "Would you (informal) like to come to the sea with us on Sunday?",
+          g: 1
+        },
+        {
+          q: "Che cosa ___ al posto mio? Il vaso è troppo piccolo.",
+          a: "faresti",
+          options: ["farai", "faresti", "fareresti"],
+          en: "What would you (informal) do if you were me? The pot is too small.",
+          g: 1,
+          base: "fare",
+          typed: true
+        },
+        {
+          q: "Jonas ___ volentieri in Sardegna a Natale, ma non ha ferie.",
+          a: "verrebbe",
+          options: ["venirebbe", "verrebbe", "verrei"],
+          en: "Jonas would gladly come to Sardinia at Christmas, but he has no holidays.",
+          g: 1
+        },
+        {
+          q: "Al posto tuo, noi ___ paura di uscire con questo temporale.",
+          a: "avremmo",
+          options: ["avremo", "avremmo", "averemmo"],
+          en: "If we were you, we'd be afraid to go out in this storm.",
+          g: 1,
+          base: "avere",
+          typed: true
+        },
+        {
+          q: "Ragazzi, ___ con noi alla sagra domenica?",
+          a: "verreste",
+          options: ["verreste", "verresti", "venireste"],
+          en: "Guys, would you come to the festival with us on Sunday?",
+          g: 1
+        },
+        {
+          q: "Secondo te, i tuoi genitori ___ un viaggio in Sardegna?",
+          a: "farebbero",
+          options: ["farebbero", "farebbe", "fareste"],
+          en: "In your opinion, would your parents take a trip to Sardinia?",
+          g: 1
+        },
+        {
+          q: "Quando ___ il tecnico, gli daremo la chiave.",
+          a: "verrà",
+          options: ["verrebbe", "verrà", "venirà"],
+          en: "When the technician comes, we'll give him the key.",
+          g: 1
+        },
+        {
+          q: "Se domani Gavino ___ lavorare, ti porterà il pesce.",
+          a: "potrà",
+          options: ["potrebbe", "poterà", "potrà"],
+          en: "If Gavino can work tomorrow, he'll bring you fish.",
+          g: 1,
+          base: "potere",
+          also: ["può"],
+          typed: true
+        },
+        {
+          q: "Quando ___ i miei cugini, faremo una festa.",
+          a: "verranno",
+          options: ["veniranno", "verranno", "verrebbero"],
+          en: "When my cousins come, we'll have a party.",
+          g: 1
+        },
+        { q: "Devo finire questo lavoro ___ venerdì.", a: "entro", options: ["fino a", "entro", "tra"], en: "I have to finish this job by Friday.", g: 1 },
+        {
+          q: "Devo pagare la bolletta del gas ___.",
+          a: "entro una settimana",
+          options: ["fino a una settimana", "entro una settimana", "entro una settimana fa"],
+          en: "I have to pay the gas bill within a week.",
+          g: 1
+        },
+        { q: "Sono le otto: ___ un'ora saranno le nove.", a: "tra", options: ["fino a", "entro", "tra"], en: "It's eight o'clock: in an hour it will be nine.", g: 1 },
+        { q: "Oggi è lunedì: ___ due giorni è mercoledì.", a: "tra", options: ["fino a", "entro", "tra"], en: "Today is Monday: in two days it's Wednesday.", g: 1 },
+        {
+          q: "Il museo è aperto ___ sette di sera.",
+          a: "fino alle",
+          options: ["tra le", "entro le", "fino alle"],
+          en: "The museum is open until seven in the evening.",
+          g: 1
+        },
+        { q: "Domenica resto a casa ___ sera.", a: "fino a", options: ["fino a", "entro", "tra"], en: "On Sunday I'm staying at home until the evening.", g: 1 },
+        { q: "Mi ___ molto i tuoi regali.", a: "piacciono", options: ["piace", "piacciono", "piaccio"], en: "I really like your presents.", g: 2 },
+        { q: "Ai bambini ___ i cartoni animati.", a: "piacciono", options: ["piacete", "piace", "piacciono"], en: "Children like cartoons.", g: 2 },
+        { q: "A me ___ il panettone.", a: "piace", options: ["piaccio", "mi piace", "piace"], en: "I like panettone.", g: 2 },
+        {
+          q: "A Lucrezia non ___ il caffè senza zucchero.",
+          a: "piace",
+          options: ["piacciono", "piace", "piaci"],
+          en: "Lucrezia doesn't like coffee without sugar.",
+          g: 2
+        },
+        { q: "Ci ___ due sedie per gli ospiti.", a: "servono", options: ["serve", "serviamo", "servono"], en: "We need two chairs for the guests.", g: 2 },
+        {
+          q: "Signora, Le ___ due sacchetti per i vasi?",
+          a: "servono",
+          options: ["serve", "servono", "servite"],
+          en: "Madam, do you need two bags for the pots?",
+          g: 2
+        },
+        {
+          q: "A Rosalba ___ un guinzaglio più lungo per il suo cane.",
+          a: "serve",
+          options: ["servono", "serve", "servi"],
+          en: "Rosalba needs a longer lead for her dog.",
+          g: 2
+        },
+        {
+          q: "Per pulire le foglie ti ___ una spugna bagnata.",
+          a: "serve",
+          options: ["serve", "servi", "servono"],
+          en: "To clean the leaves you need a wet sponge.",
+          g: 2
+        },
+        { q: "Vivo a Londra e mi ___ la mia famiglia.", a: "manca", options: ["manca", "manco", "mancano"], en: "I live in London and I miss my family.", g: 2 },
+        {
+          q: "Mia sorella vive in Spagna e mi ___ molto.",
+          a: "manca",
+          options: ["mancano", "manca", "manco"],
+          en: "My sister lives in Spain and I miss her a lot.",
+          g: 2
+        },
+        { q: "Quando sono in viaggio, mi ___ i miei gatti.", a: "mancano", options: ["mancano", "mancate", "manca"], en: "When I'm travelling, I miss my cats.", g: 2 },
+        { q: "A Oksana ___ molto i suoi genitori.", a: "mancano", options: ["mancano", "manca", "mancate"], en: "Oksana misses her parents a lot.", g: 2 },
+        {
+          q: "Ieri sera la musica dei vicini mi ___ fastidio.",
+          a: "ha dato",
+          options: ["è dato", "è data", "ha dato"],
+          en: "Last night the neighbours' music bothered me.",
+          g: 2
+        },
+        { q: "Ti ___ il film di ieri sera?", a: "è piaciuto", options: ["hai piaciuto", "è piaciuta", "è piaciuto"], en: "Did you like last night's film?", g: 2 },
+        {
+          q: "A Gavino è ___ molto il cenone della Vigilia.",
+          a: "piaciuto",
+          options: ["piaciuti", "piaciuta", "piaciuto"],
+          en: "Gavino really liked the big Christmas Eve dinner.",
+          g: 2
+        },
+        { q: "Mi è ___ molto la tua torta.", a: "piaciuta", options: ["piaciuto", "piaciute", "piaciuta"], en: "I really liked your cake.", g: 2 },
+        { q: "Signora, Le è ___ la visita guidata?", a: "piaciuta", options: ["piaciuti", "piaciuta", "piaciuto"], en: "Madam, did you like the guided tour?", g: 2 },
+        { q: "Ti sono ___ i miei biscotti?", a: "piaciuti", options: ["piaciuto", "piaciuti", "piaciute"], en: "Did you like my biscuits?", g: 2 },
+        {
+          q: "Al concerto ci ___ molto i musicisti.",
+          a: "sono piaciuti",
+          options: ["sono piaciuti", "è piaciuto", "abbiamo piaciuto"],
+          en: "At the concert we really liked the musicians.",
+          g: 2
+        },
+        { q: "A Jonas sono ___ le spiagge della Sardegna.", a: "piaciute", options: ["piaciuti", "piaciuta", "piaciute"], en: "Jonas liked Sardinia's beaches.", g: 2 },
+        {
+          q: "Ho telefonato a Tiago: ___ mancano molto i suoi genitori.",
+          a: "gli",
+          options: ["lo", "gli", "le"],
+          en: "I phoned Tiago: he misses his parents a lot.",
+          g: 2
+        },
+        {
+          q: "Ho chiesto a Nour se ___ interessa il presepe di Efisio.",
+          a: "le",
+          options: ["la", "gli", "le"],
+          en: "I asked Nour whether she is interested in Efisio's nativity scene.",
+          g: 2
+        },
+        {
+          q: "Signora, ___ interessano anche i fiori per il balcone?",
+          a: "Le",
+          options: ["Ti", "La", "Le"],
+          en: "Madam, are you also interested in flowers for the balcony? (formal)",
+          g: 2
+        },
+        { q: "Ragazzi, ___ sembra caro questo vaso?", a: "vi", options: ["ti", "voi", "vi"], en: "Guys, does this pot seem expensive to you (plural)?", g: 2 },
+        {
+          q: "Io e mia sorella abitiamo vicino al porto: ___ danno fastidio i rumori delle navi.",
+          a: "ci",
+          options: ["gli", "ci", "vi"],
+          en: "My sister and I live near the port: the noises of the ships bother us.",
+          g: 2
+        },
+        {
+          q: "Sei lontano da tre mesi: mi ___ tanto!",
+          a: "manchi",
+          options: ["manco", "manchi", "manca"],
+          en: "You've been away for three months: I miss you so much!",
+          g: 2
+        },
+        {
+          q: "Ai bambini sono ___ molto le ciliegie.",
+          a: "piaciute",
+          options: ["piaciuto", "piaciuti", "piaciute"],
+          en: "The children liked the cherries a lot.",
+          g: 2
+        },
+        {
+          q: "I miei vicini ___ un albero di Natale più piccolo: il loro soggiorno non è grande.",
+          a: "preferirebbero",
+          options: ["preferireste", "preferirebbe", "preferirebbero"],
+          en: "My neighbours would prefer a smaller Christmas tree: their living room isn't big.",
+          g: 0
+        },
+        {
+          q: "Kenji deve dire a Ingrid ___ mercoledì se può annaffiare le piante.",
+          a: "entro",
+          options: ["fino a", "tra", "entro"],
+          en: "Kenji has to tell Ingrid by Wednesday whether he can water the plants.",
+          g: 1
+        },
+        {
+          q: "Ingrid deve dare la chiave a Kenji ___ il 20 dicembre.",
+          a: "entro",
+          options: ["tra", "fino a", "entro"],
+          en: "Ingrid has to give Kenji the key by 20 December.",
+          g: 1
+        },
+        { q: "Oggi la biblioteca è aperta ___ mezzogiorno.", a: "fino a", options: ["entro", "fino a", "tra"], en: "Today the library is open until midday.", g: 1 }
+      ],
+      pratica: {
+        title: "Un consiglio al vivaio",
+        setting: "Saturday 23 November, about eleven in the morning, at the Vivaio Le Tre Agavi plant nursery. Ingrid has come straight from her swimming lesson.",
+        cast: { Vivaista: "m", Ingrid: "f" },
+        learner: "Ingrid",
+        lines: [
+          ["Vivaista", "Buongiorno, signora. Mi dica.", "Good morning, madam. How can I help?"],
+          [
+            "Ingrid",
+            "Buongiorno. Mi potrebbe dare un consiglio? Il ventidue dicembre parto per due settimane, e un amico annaffierà le mie piante una volta alla settimana.",
+            "Good morning. Could you give me some advice? On the twenty-second of December I'm going away for two weeks, and a friend will water my plants once a week."
+          ],
+          ["Vivaista", "Volentieri. Che piante ha?", "Gladly. What plants do you have?"],
+          ["Ingrid", "Una pianta verde grande, in soggiorno, vicino al riscaldamento. Poi tre vasi di fiori sul balcone.", "A big green plant, in the living room, near the heating. Then three pots of flowers on the balcony."],
+          [
+            "Vivaista",
+            "Al posto Suo, metterei la pianta lontano dal riscaldamento, vicino a una finestra, ma non al sole. D'inverno basta annaffiarla ogni dieci giorni. Per le due settimane, poi, può mettere sotto il vaso un piatto con una spugna bagnata.",
+            "If I were you, I'd put the plant away from the heating, near a window, but not in the sun. In winter it's enough to water it every ten days. And for the two weeks you can put a plate with a wet sponge under the pot."
+          ],
+          [
+            "Ingrid",
+            "Va bene. Il vaso, però, mi sembra troppo piccolo. Lei quale prenderebbe, quello quadrato o quello rotondo?",
+            "All right. The pot, though, seems too small to me. Which one would you take, the square one or the round one?"
+          ],
+          [
+            "Vivaista",
+            "Quello quadrato è di metallo, e d'inverno il metallo diventa freddo. Io prenderei quello rotondo di legno, di trenta centimetri.",
+            "The square one is metal, and in winter metal gets cold. I'd take the round wooden one, thirty centimetres."
+          ],
+          ["Ingrid", "Sì, preferirei quello rotondo. Quanto costa?", "Yes, I'd prefer the round one. How much is it?"],
+          ["Vivaista", "Ventiquattro euro. Le servirebbe anche il terriccio? Un sacchetto da dieci litri costa sei euro.", "Twenty-four euros. Would you need potting soil too? A ten-litre bag costs six euros."],
+          ["Ingrid", "Sì, lo prendo. Pago con la carta, va bene? E mi potrebbe scrivere che cosa devo fare?", "Yes, I'll take it. I'll pay by card, is that all right? And could you write down what I have to do?"],
+          [
+            "Vivaista",
+            "Certo. Ventiquattro e sei: sono trenta euro. Ecco questo foglio, c'è scritto tutto. Per i fiori sul balcone, invece, basta una volta alla settimana.",
+            "Of course. Twenty-four and six: that's thirty euros. Here's this sheet, everything is written on it. For the flowers on the balcony, on the other hand, once a week is enough."
+          ],
+          ["Ingrid", "Perfetto, grazie mille. Buona giornata!", "Perfect, thanks a lot. Have a nice day!"]
+        ],
+        phrases: [
+          ["Asking for advice", "Scusi, mi darebbe un consiglio?", "Excuse me, would you give me some advice?"],
+          ["Saying you will be away and for how long", "Sarò fuori casa per due settimane.", "I'll be away from home for two weeks."],
+          ["Saying where a plant is", "La pianta grande è vicino al riscaldamento.", "The big plant is near the heating."],
+          ["Asking how often to water", "Ogni quanto dovrei annaffiare la pianta?", "How often should I water the plant?"],
+          ["Asking where to put a plant", "Dove metterebbe questa pianta, al posto mio?", "Where would you put this plant, if you were me?"],
+          ["Asking which pot he would take", "Lei quale vaso prenderebbe?", "Which pot would you take?"],
+          ["Saying which you would prefer", "Preferirei un vaso rotondo, non quadrato.", "I'd prefer a round pot, not a square one."],
+          ["Asking about size or material", "Di che materiale è questo vaso?", "What material is this pot made of?"],
+          ["Asking the total", "Quanto pago in tutto?", "How much do I pay altogether?"],
+          ["Asking for what to do in writing", "Mi scriverebbe tutto su un foglio, per favore?", "Would you write it all down on a sheet for me, please?"]
+        ],
+        tf: [
+          ["Ingrid chiede un consiglio al vivaista.", true, "Ingrid asks the nursery man for advice.", 1],
+          ["Ingrid parte per un mese.", false, "Ingrid is going away for a month.", 1],
+          ["Un amico annaffierà le piante di Ingrid ogni giorno.", false, "A friend will water Ingrid's plants every day.", 1],
+          ["La pianta verde grande è in cucina.", false, "The big green plant is in the kitchen.", 3],
+          ["Sul balcone Ingrid ha tre vasi di fiori.", true, "On the balcony Ingrid has three pots of flowers.", 3],
+          ["Il vivaista metterebbe la pianta al sole.", false, "The nursery man would put the plant in the sun.", 4],
+          ["Secondo il vivaista, d'inverno basta annaffiare la pianta ogni dieci giorni.", true, "According to the nursery man, in winter it's enough to water the plant every ten days.", 4],
+          ["Il vaso quadrato è di legno.", false, "The square pot is made of wood.", 6]
+        ],
+        order: [[0, 4]]
+      },
+      realia: [
+        {
+          type: "steps",
+          title: "Vivaio Le Tre Agavi - Come prendersi cura della pianta verde",
+          lines: [
+            "Luce: mettere la pianta vicino a una finestra, ma non al sole.",
+            "Acqua: annaffiare una volta alla settimana da aprile a settembre, ogni dieci giorni da ottobre a marzo.",
+            "Foglie: pulire le foglie una volta al mese con una spugna bagnata.",
+            "Temperatura: tra 15 e 25 gradi; non mettere la pianta vicino al riscaldamento.",
+            "Vaso: cambiare il vaso ogni due anni, con terriccio nuovo; il vaso nuovo deve essere 5 centimetri più grande.",
+            "Vacanze: per due settimane, mettere sotto il vaso un piatto con una spugna bagnata.",
+            "Attenzione: le foglie fanno male a cani e gatti.",
+            "Telefono: 070 555 0153"
+          ],
+          en: "The Le Tre Agavi nursery - How to take care of the green plant\nLight: put the plant near a window, but not in the sun.\nWater: water once a week from April to September, every ten days from October to March.\nLeaves: clean the leaves once a month with a wet sponge.\nTemperature: between 15 and 25 degrees; do not put the plant near the heating.\nPot: change the pot every two years, with new potting soil; the new pot must be 5 centimetres bigger.\nHolidays: for two weeks, put a plate with a wet sponge under the pot.\nWarning: the leaves are bad for dogs and cats.\nTelephone: 070 555 0153",
+          tf: [
+            ["La pianta deve stare vicino a una finestra.", true, "The plant has to be near a window.", "Luce: mettere la pianta vicino a una finestra, ma non al sole."],
+            [
+              "Per le vacanze serve un piatto con una spugna bagnata sotto il vaso.",
+              true,
+              "For the holidays you need a plate with a wet sponge under the pot.",
+              "Vacanze: per due settimane, mettere sotto il vaso un piatto con una spugna bagnata."
+            ],
+            [
+              "Da aprile a settembre la pianta ha bisogno di acqua una volta alla settimana.",
+              true,
+              "From April to September the plant needs water once a week.",
+              "Acqua: annaffiare una volta alla settimana da aprile a settembre, ogni dieci giorni da ottobre a marzo."
+            ],
+            [
+              "Da ottobre a marzo la pianta ha bisogno di acqua ogni giorno.",
+              false,
+              "From October to March the plant needs water every day.",
+              "Acqua: annaffiare una volta alla settimana da aprile a settembre, ogni dieci giorni da ottobre a marzo."
+            ],
+            ["Devi pulire le foglie ogni giorno.", false, "You have to clean the leaves every day.", "Foglie: pulire le foglie una volta al mese con una spugna bagnata."],
+            ["La pianta sta bene a 30 gradi.", false, "The plant is fine at 30 degrees.", "Temperatura: tra 15 e 25 gradi; non mettere la pianta vicino al riscaldamento."],
+            ["La pianta può stare vicino al riscaldamento.", false, "The plant can be near the heating.", "Temperatura: tra 15 e 25 gradi; non mettere la pianta vicino al riscaldamento."],
+            ["Devi cambiare il vaso ogni anno.", false, "You have to change the pot every year.", "Vaso: cambiare il vaso ogni due anni, con terriccio nuovo; il vaso nuovo deve essere 5 centimetri più grande."]
+          ]
+        },
+        {
+          type: "card",
+          title: "Banca del tempo Lumarina - Un pomeriggio insieme",
+          rows: [
+            ["Che cos'è", "un'ora o due con un iscritto anziano che vive da solo"],
+            ["Quando", "dal 14 dicembre al 6 gennaio"],
+            ["Idee", "un caffè, una passeggiata, un libro letto insieme, una tombola"],
+            ["Regali", "niente regali e niente soldi: solo un po' di tempo"],
+            ["Iscrizioni entro", "venerdì 13 dicembre, allo sportello"],
+            ["Nome", "Ingrid Solberg"],
+            ["Sarei libera", "sabato 14 dicembre, pomeriggio; domenica 15 dicembre, mattina"],
+            ["Potrei", "fare una passeggiata al mare, leggere insieme, giocare a tombola"],
+            ["Lingue", "norvegese, inglese, italiano"],
+            ["Mi piacerebbe", "conoscere qualcuno che abita vicino a vico Lumarina"]
+          ],
+          en: "Lumarina Time Bank - An afternoon together\nWhat it is: an hour or two with an older member who lives alone\nWhen: from 14 December to 6 January\nIdeas: a coffee, a walk, a book read together, a game of tombola\nPresents: no presents and no money: just a little time\nSign up by: Friday 13 December, at the desk\nName: Ingrid Solberg\nI would be free: Saturday 14 December, afternoon; Sunday 15 December, morning\nI could: go for a walk by the sea, read together, play tombola\nLanguages: Norwegian, English, Italian\nI would like: to meet someone who lives near vico Lumarina",
+          tf: [
+            ["Le visite sono dal 14 dicembre al 6 gennaio.", true, "The visits are from 14 December to 6 January.", "Quando dal 14 dicembre al 6 gennaio"],
+            ["L'iscritto anziano vive con la sua famiglia.", false, "The older member lives with his family.", "Che cos'è un'ora o due con un iscritto anziano che vive da solo"],
+            ["Ogni visita dura una settimana.", false, "Each visit lasts a week.", "Che cos'è un'ora o due con un iscritto anziano che vive da solo"],
+            ["Per la visita serve un regalo.", false, "You need a present for the visit.", "Regali niente regali e niente soldi: solo un po' di tempo"],
+            ["Le iscrizioni sono allo sportello.", true, "Sign-up is at the desk.", "Iscrizioni entro venerdì 13 dicembre, allo sportello"],
+            ["Le iscrizioni finiscono sabato 14 dicembre.", false, "Sign-up ends on Saturday 14 December.", "Iscrizioni entro venerdì 13 dicembre, allo sportello"],
+            ["Ingrid sarebbe libera domenica 15 dicembre di pomeriggio.", false, "Ingrid would be free on Sunday 15 December in the afternoon.", "Sarei libera sabato 14 dicembre, pomeriggio; domenica 15 dicembre, mattina"],
+            ["Ingrid potrebbe giocare a tombola.", true, "Ingrid could play tombola.", "Potrei fare una passeggiata al mare, leggere insieme, giocare a tombola"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "message",
+          voice: "f",
+          title: "Un messaggio per Kenji",
+          text: "Ciao Kenji, sono Ingrid. Senti, mi faresti un favore? Dal ventidue dicembre al cinque gennaio sarò a Bergen. Ti dispiacerebbe annaffiare le mie piante? Sono la pianta grande in soggiorno e i fiori sul balcone. Potresti passare una volta alla settimana, il sabato: il ventotto dicembre e il quattro gennaio? Entro venerdì venti dicembre ti darò la copia della chiave che ho in ufficio, e ti scriverò tutto su un foglio. Se non puoi, capisco. Mi fai sapere entro mercoledì? Grazie, a presto!",
+          en: "Hi Kenji, it's Ingrid. Listen, would you do me a favour? From the twenty-second of December to the fifth of January I'll be in Bergen. Would you mind watering my plants? They're the big plant in the living room and the flowers on the balcony. Could you come by once a week, on Saturday: the twenty-eighth of December and the fourth of January? By Friday the twentieth of December I'll give you the copy of the key that I have at the office, and I'll write everything down for you on a sheet. If you can't, I understand. Will you let me know by Wednesday? Thanks, talk soon!",
+          questions: [
+            {
+              q: "Dove sarà Ingrid dal ventidue dicembre al cinque gennaio?",
+              options: ["A Bergen", "A Torino", "A Cagliari"],
+              a: 0,
+              en: "Where will Ingrid be from 22 December to 5 January?"
+            },
+            {
+              q: "Che cosa chiede Ingrid a Kenji?",
+              options: ["Di dare da mangiare al gatto", "Di andare a prendere la chiave in ufficio", "Di annaffiare le sue piante"],
+              a: 2,
+              en: "What does Ingrid ask Kenji?"
+            },
+            {
+              q: "Quando dovrebbe passare Kenji?",
+              options: ["Ogni giorno", "Una volta alla settimana, il sabato", "Due volte alla settimana"],
+              a: 1,
+              en: "When should Kenji come by?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Un biglietto nella cassetta della posta",
+        text: "Cari Nour e Tiago,\n\nparto domenica 22 dicembre e torno domenica 5 gennaio. Vi chiedo di pensare al gatto dalla sera del 22 alla mattina del 5. Vive in casa e non deve mai uscire: chiudete la porta e le finestre.\n\nIl suo cibo è in un sacchetto, nell'armadio della cucina. Mettete due cucchiai nella ciotola alle otto di mattina e alle sette di sera. Niente latte: gli fa male! Cambiate ogni giorno l'acqua nella seconda ciotola, vicino alla finestra della cucina.\n\nTiago, potresti pulire la lettiera ogni due giorni? È in bagno. Il sacchetto per la lettiera è sotto il lavandino, e tutto va nell'indifferenziato.\n\nIl gatto dorme sul divano. Al posto vostro non passerei l'aspirapolvere: gli dà fastidio. Se per due giorni non mangia, chiamate il veterinario: il suo numero è sul frigorifero.\n\nGrazie di cuore, vi devo un favore! Vi porterò un regalo da Torino. Buone feste!\n\nEfisio",
+        en: "Dear Nour and Tiago,\n\nI'm leaving on Sunday 22 December and I'm coming back on Sunday 5 January. I'm asking you to look after the cat from the evening of the 22nd to the morning of the 5th. It lives indoors and must never go out: close the door and the windows.\n\nIts food is in a bag, in the kitchen cupboard. Put two spoonfuls in the bowl at eight in the morning and at seven in the evening. No milk: it's bad for it! Change the water in the second bowl, near the kitchen window, every day.\n\nTiago, could you clean the litter tray every two days? It's in the bathroom. The bag for the litter tray is under the sink, and it all goes in the general waste.\n\nThe cat sleeps on the sofa. If I were you, I wouldn't vacuum: the vacuum cleaner bothers it. If it doesn't eat for two days, call the vet: the number is on the fridge.\n\nThank you from the bottom of my heart, I owe you a favour! I'll bring you a present from Turin. Happy holidays!\n\nEfisio",
+        questions: [
+          { q: "Quando parte Efisio?", options: ["Domenica 5 gennaio", "Domenica 22 dicembre", "Sabato 21 dicembre"], a: 1, en: "When is Efisio leaving?" },
+          {
+            q: "Fino a quando Nour e Tiago devono pensare al gatto?",
+            options: ["Fino alla sera del 5", "Fino alla sera del 22", "Fino alla mattina del 5"],
+            a: 2,
+            en: "Until when do Nour and Tiago have to look after the cat?"
+          },
+          {
+            q: "Che cosa devono chiudere Nour e Tiago?",
+            options: ["La porta e le finestre", "Solo la porta", "L'armadio della cucina"],
+            a: 0,
+            en: "What do Nour and Tiago have to close?"
+          },
+          {
+            q: "A che ora mangia il gatto?",
+            options: ["Alle sette di mattina e alle otto di sera", "Solo alle otto di mattina", "Alle otto di mattina e alle sette di sera"],
+            a: 2,
+            en: "What time does the cat eat?"
+          },
+          { q: "Dov'è la seconda ciotola?", options: ["Sotto il lavandino", "Vicino alla finestra della cucina", "In bagno"], a: 1, en: "Where is the second bowl?" },
+          {
+            q: "Che cosa chiede Efisio a Tiago?",
+            options: ["Di pulire la lettiera ogni due giorni", "Di passare l'aspirapolvere", "Di chiamare il veterinario ogni giorno"],
+            a: 0,
+            en: "What does Efisio ask Tiago?"
+          }
+        ],
+        tf: [
+          ["Efisio torna domenica 5 gennaio.", true, "Efisio is coming back on Sunday 5 January.", "torno domenica 5 gennaio"],
+          ["Il gatto può uscire in cortile.", false, "The cat can go out into the courtyard.", "non deve mai uscire"],
+          ["Il cibo del gatto è nell'armadio della cucina.", true, "The cat's food is in the kitchen cupboard.", "nell'armadio della cucina"],
+          ["Nella ciotola vanno tre cucchiai di cibo.", false, "Three spoonfuls of food go in the bowl.", "Mettete due cucchiai nella ciotola"],
+          ["Il gatto può bere il latte.", false, "The cat can drink milk.", "Niente latte: gli fa male!"],
+          ["Nour e Tiago devono cambiare l'acqua ogni giorno.", true, "Nour and Tiago have to change the water every day.", "Cambiate ogni giorno l'acqua"],
+          ["La lettiera è in cucina.", false, "The litter tray is in the kitchen.", "È in bagno"],
+          ["Il gatto dorme sul letto.", false, "The cat sleeps on the bed.", "Il gatto dorme sul divano"]
+        ]
+      },
+      writing: {
+        prompt: "Write a message (40-60 words) to a friend who lives far away, before the holidays: say what you will do for Christmas, what or whom you miss, one thing you liked this autumn and what you would like; end with your wishes.",
+        words: [40, 60],
+        model: "Ciao! Come va? Quest'anno a Natale non torno a casa: il volo costa troppo, e resterò qui fino all'Epifania. Mi manca molto mia madre, e mi mancano i miei amici. Quest'autunno mi è piaciuta tanto la sagra del paese. Mi piacerebbe vederti presto, a primavera. Ti auguro buone feste: tanti auguri anche alla tua famiglia!"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "You will be away over the holidays. Write a note (25-40 words) to a neighbour who will look after your flat: ask politely whether they could water your plants and check your letterbox, say that you will leave them the key by Friday 20 December, and thank them.",
+        words: [25, 40],
+        model: "Ciao! Parto sabato 21 dicembre e torno il 4 gennaio. Potresti annaffiare le mie piante una volta alla settimana? Ti dispiacerebbe guardare anche nella cassetta della posta? Ti lascio la chiave entro venerdì 20 dicembre. Grazie mille!"
+      },
+      speaking: {
+        prompt: "Talk about the holidays: where you will be, what you would like to do or to receive, what you miss of home, and what you liked or did not like last year.",
+        points: ["where you will be for the holidays", "what you would like to do or to receive", "what you miss of home", "what you liked or did not like last year"],
+        model: "Per le feste resterò in Italia, a casa di amici. Mi piacerebbe fare un presepe e giocare a tombola la sera della Vigilia. Come regalo vorrei un buon libro. Mi manca la mia famiglia, e mi mancano i piatti di mia madre. L'anno scorso mi è piaciuto molto il cenone: il mio dolce preferito è il panettone. Non mi sono piaciuti i giorni dopo Natale: ero sempre stanco."
+      },
+      roleplay: {
+        scenario: "You will be away for two weeks. Ask a friend (tu) to look after your plants or your pet: ask politely, explain what to do and how often, say by when you will give them the key, and thank them. Your friend asks you questions and gives you one piece of advice.",
+        role: "a friend and neighbour who will look after the learner's flat; speaks in tu, asks questions about what to do and gives one piece of advice",
+        starter: "Ciao! Che cosa c'è? Hai bisogno di qualcosa?"
+      },
+      culture: "The Italian Christmas season runs from the Vigilia (Christmas Eve, 24 December), when many families have a big dinner, il cenone, often of fish, through Natale and Santo Stefano (26 December, also a public holiday), to the Epifania on 6 January. Many families set up a presepe, a nativity scene, beside the Christmas tree or instead of it, and play tombola after dinner. The panettone comes from Milan and is now eaten all over Italy; in Sardinia torrone made with honey and almonds is a tradition of the season.",
+      tasks: [
+        {
+          t: "match",
+          kind: "colloc",
+          pairs: [["annaffiare", "i fiori sul balcone"], ["dare da mangiare", "al gatto"], ["addobbare", "l'albero di Natale"], ["pulire", "la lettiera"], ["mettere al cane", "il guinzaglio"]]
+        },
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Ti dispiacerebbe annaffiare le mie piante?", "No, per niente: quante volte alla settimana?"],
+            ["Potresti dare da mangiare al gatto?", "Sì, quante volte al giorno mangia?"],
+            ["Quando mi daresti la chiave?", "Entro venerdì."],
+            ["Al posto mio, quale vaso prenderesti?", "Quello rotondo di legno."],
+            ["Verresti al cenone della Vigilia?", "Volentieri! Porto io il panettone."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "What is the condizionale used for here: a request, a wish or advice?",
+          bins: ["request", "wish", "advice"],
+          items: [
+            ["Potresti chiudere la finestra, per favore?", 0],
+            ["Mi piacerebbe imparare a cucire.", 1],
+            ["Al posto tuo, andrei dal veterinario.", 2],
+            ["Ti dispiacerebbe dare da mangiare al gatto stasera?", 0],
+            ["Un giorno mi piacerebbe vivere al mare.", 1],
+            ["Hai mal di testa? Dovresti riposare un po'.", 2],
+            ["Mi presteresti la tua bicicletta domani?", 0],
+            ["Sarebbe bello passare il Natale con la mia famiglia.", 1],
+            ["Il tuo vaso è troppo piccolo: dovresti cambiarlo.", 2]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "In the passato prossimo, does the verb take essere or avere?",
+          bins: ["essere", "avere"],
+          items: [
+            ["Mi ___ piaciuta la cena.", 0],
+            ["Ci ___ mancati i nostri amici.", 0],
+            ["Il vaso mi ___ sembrato troppo piccolo.", 0],
+            ["A Natale ci ___ piaciuti molto gli addobbi.", 0],
+            ["Questa musica ci ___ dato fastidio.", 1],
+            ["Ieri ___ annaffiato i fiori del balcone.", 1],
+            ["Domenica ___ addobbato l'albero.", 1],
+            ["Mia madre ___ comprato il panettone.", 1]
+          ]
+        },
+        {
+          t: "passage",
+          title: "Un biglietto per Kenji",
+          text: "Ciao Kenji! Grazie ancora, ti devo un favore. Sabato 28 dicembre e sabato 4 gennaio ___ annaffiare la pianta grande e i fiori sul balcone. La pianta grande è in soggiorno, vicino alla finestra. Ti ___ mettere anche una spugna bagnata sotto il vaso? Al posto tuo, ___ la mattina: c'è più luce. Io ___ domenica 5 gennaio: il mio volo ___ a Cagliari alle 19:05. A presto! Ingrid",
+          gaps: [
+            { a: "dovresti", options: ["dovresti", "doveresti", "dovrebbi"] },
+            { a: "dispiacerebbe", base: "dispiacere", also: ["dispiace"] },
+            { a: "passerei", base: "passare" },
+            { a: "tornerò", base: "tornare", also: ["torno"] },
+            { a: "arriverà", base: "arrivare", also: ["arriva"] }
+          ],
+          en: "Hi Kenji! Thanks again, I owe you a favour. On Saturday 28 December and Saturday 4 January you should water the big plant and the flowers on the balcony. The big plant is in the living room, near the window. Would you mind putting a wet sponge under the pot too? If I were you, I'd come by in the morning: there's more light. I'll be back on Sunday 5 January: my flight will arrive in Cagliari at 19:05. See you soon! Ingrid"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Potresti chiudere la porta?",
+          a: "Potrebbe chiudere la porta?",
+          also: ["Lei potrebbe chiudere la porta?"],
+          en: "Could you close the door? (formal)"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Potresti scrivermi il tuo numero di telefono?",
+          a: "Potrebbe scrivermi il Suo numero di telefono?",
+          also: [
+            "Mi potrebbe scrivere il Suo numero di telefono?",
+            "Mi potrebbe scrivere il suo numero di telefono?",
+            "Lei potrebbe scrivermi il Suo numero di telefono?",
+            "Lei potrebbe scrivermi il suo numero di telefono?",
+            "Lei mi potrebbe scrivere il Suo numero di telefono?",
+            "Lei mi potrebbe scrivere il suo numero di telefono?"
+          ],
+          en: "Could you write me your phone number? (formal)"
+        },
+        {
+          t: "transform",
+          how: "informal",
+          from: "Potrebbe aspettare un momento?",
+          a: "Potresti aspettare un momento?",
+          also: ["Tu potresti aspettare un momento?"],
+          en: "Could you wait a moment? (informal)"
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Ci piacciono molto le foto della festa.",
+          a: "Ci sono piaciute molto le foto della festa.",
+          also: ["Ci sono molto piaciute le foto della festa."],
+          en: "We really liked the photos of the party."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Al gatto non piace la nuova ciotola.",
+          a: "Al gatto non è piaciuta la nuova ciotola.",
+          en: "The cat didn't like the new bowl."
+        },
+        { t: "transform", how: "plural", from: "Mi piace il fiore giallo.", a: "Mi piacciono i fiori gialli.", en: "I like the yellow flowers." },
+        { t: "transform", how: "plural", from: "Questa pianta mi sembra cara.", a: "Queste piante mi sembrano care.", en: "These plants seem expensive to me." },
+        { t: "transform", how: "negative", from: "A Ottavio piace il torrone.", a: "A Ottavio non piace il torrone.", en: "Ottavio doesn't like nougat." },
+        {
+          t: "sort",
+          ask: "Which word completes the sentence: entro, tra or fino a?",
+          bins: ["entro", "tra", "fino a"],
+          items: [
+            ["Devo pagare l'affitto ___ il cinque del mese.", 0],
+            ["Mi fai sapere ___ mercoledì?", 0],
+            ["Devi finire il lavoro ___ le sei.", 0],
+            ["Sono le tre: ___ due ore saranno le cinque.", 1],
+            ["Oggi è il 20 dicembre: ___ cinque giorni è Natale.", 1],
+            ["Resto a casa ___ domenica.", 2],
+            ["Oggi la biblioteca è aperta ___ mezzogiorno.", 2],
+            ["Nour lavora ___ venerdì, poi resta a casa.", 2]
+          ]
+        }
+      ]
     }
   ]
 });
