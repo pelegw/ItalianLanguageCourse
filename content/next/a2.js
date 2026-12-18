@@ -6642,6 +6642,990 @@ ITALIANO.register({
           en: "Today Rosalba chose a new plan."
         }
       ]
+    },
+    {
+      id: "a2-08",
+      title: "Una targa per Assunta",
+      subtitle: "A plaque for the neighbourhood's midwife",
+      goals: [
+        "Tell the life of a person: born, grew up, became, worked, lived, died, with dates",
+        "Say what you knew and what you found out; say whom you knew and whom you met",
+        "Link and contrast ideas: but, however, instead, whereas, anyway, moreover, first of all",
+        "Propose something at a meeting, agree and disagree, vote",
+        "Ask an archive or an office for documents and copies"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "a life", from: 0, to: 14 },
+        { en: "couples and family events", from: 15, to: 26 },
+        { en: "the residents' meeting", from: 27, to: 35 },
+        { en: "music and festivities", from: 36, to: 45 }
+      ],
+      vocab: [
+        ["andare in pensione", "to retire", "Assunta è andata in pensione nel 1987.", "Assunta retired in 1987."],
+        ["morire", "to die", "Assunta Melis è morta a ottantatré anni.", "Assunta Melis died at eighty-three."],
+        ["la nascita", "birth", "Per la nascita di Efisio, Assunta è venuta al piano terra.", "For Efisio's birth, Assunta came to the ground floor."],
+        ["la morte", "death", "Assunta ha vissuto qui fino alla sua morte, nel 2004.", "Assunta lived here until her death, in 2004."],
+        ["la carriera", "career", "Assunta ha avuto una lunga carriera: quarantadue anni.", "Assunta had a long career: forty-two years."],
+        ["l'ostetrica", "midwife", "L'ostetrica andava dalle mamme di giorno e di notte.", "The midwife went to the mothers by day and by night."],
+        ["il secolo", "century", "Assunta è nata nel secolo scorso, nel 1921.", "Assunta was born in the last century, in 1921."],
+        ["la guerra", "war", "Assunta ha studiato durante la guerra.", "Assunta studied during the war."],
+        ["diventare", "to become", "Kenji è diventato socio della banca del tempo.", "Kenji became a member of the time bank."],
+        ["emigrare", "to emigrate", "Negli anni Sessanta molti giovani del quartiere sono emigrati.", "In the sixties many young people from the neighbourhood emigrated."],
+        ["la targa", "plaque", "La nuova targa è accanto al portone.", "The new plaque is beside the main door."],
+        ["la biografia", "biography", "Grazia scrive una breve biografia di Assunta per la banca del tempo.", "Grazia is writing a short biography of Assunta for the time bank."],
+        ["vivere", "to live", "Efisio ha sempre vissuto in questo palazzo.", "Efisio has always lived in this building."],
+        ["decidere", "to decide", "Ingrid ha deciso di venire all'assemblea.", "Ingrid has decided to come to the meeting."],
+        ["scoprire", "to discover, to find out", "Efisio ha scoperto una foto del 1958: il bambino era lui!", "Efisio discovered a photo from 1958: the boy was him!"],
+        ["innamorarsi", "to fall in love", "Molte persone si innamorano in vacanza.", "Many people fall in love on holiday."],
+        ["fidanzarsi", "to get engaged", "Efisio e sua moglie si sono fidanzati nel 1979.", "Efisio and his wife got engaged in 1979."],
+        ["mettersi insieme", "to get together", "Molte coppie si mettono insieme all'università.", "Many couples get together at university."],
+        ["sposarsi", "to get married", "Efisio e sua moglie si sono sposati nel 1980.", "Efisio and his wife got married in 1980."],
+        ["il matrimonio", "wedding, marriage", "Il matrimonio in chiesa è una tradizione antica.", "A church wedding is an old tradition."],
+        ["le nozze", "wedding", "Assunta è venuta alle nozze di Efisio.", "Assunta came to Efisio's wedding."],
+        ["la coppia", "couple", "Molte giovani coppie cercano casa in periferia.", "Many young couples look for a home on the outskirts."],
+        ["la relazione", "relationship", "Una lunga relazione non è sempre facile.", "A long relationship is not always easy."],
+        ["lasciarsi", "to split up", "Oggi molte coppie si lasciano dopo pochi anni.", "Today many couples split up after a few years."],
+        ["divorziare", "to divorce", "In Italia le coppie possono divorziare dal 1970.", "In Italy couples have been able to divorce since 1970."],
+        ["volere bene", "to love (family, friends)", "Nel quartiere tutti volevano bene ad Assunta.", "In the neighbourhood everyone loved Assunta."],
+        ["il vedovo", "widower", "Efisio è vedovo e vive con il suo gatto.", "Efisio is a widower and lives with his cat."],
+        ["l'assemblea", "meeting of residents or owners", "L'assemblea del condominio è a casa di Efisio.", "The owners' meeting is at Efisio's home."],
+        ["la riunione", "meeting", "Lunedì mattina all'istituto c'è una riunione.", "On Monday morning there is a meeting at the institute."],
+        ["il verbale", "minutes", "Bonaria scrive il verbale dell'assemblea.", "Bonaria writes the minutes of the meeting."],
+        ["l'ordine del giorno", "agenda", "All'ordine del giorno ci sono tre punti.", "There are three items on the agenda."],
+        ["la proposta", "proposal", "La proposta di Grazia è una targa per Assunta.", "Grazia's proposal is a plaque for Assunta."],
+        ["proporre", "to propose", "Bonaria propone un nuovo giorno per la pulizia delle scale.", "Bonaria proposes a new day for cleaning the stairs."],
+        ["votare", "to vote", "Gli inquilini non possono votare.", "The tenants cannot vote."],
+        ["la maggioranza", "majority", "La maggioranza dei proprietari è favorevole.", "The majority of the owners are in favour."],
+        ["discutere", "to discuss, to argue", "Mercoledì sera i vicini discutono della targa.", "On Wednesday evening the neighbours discuss the plaque."],
+        ["la banda", "brass band", "Sabato la banda del quartiere suona in cortile.", "On Saturday the neighbourhood band plays in the courtyard."],
+        ["lo strumento", "instrument", "Quale strumento suoni?", "Which instrument do you play?"],
+        ["la chitarra", "guitar", "Tiago suona la chitarra dopo cena.", "Tiago plays the guitar after dinner."],
+        ["il cantautore", "singer-songwriter", "Un cantautore scrive la musica e le parole.", "A singer-songwriter writes the music and the words."],
+        ["la musica classica", "classical music", "Stasera al teatro c'è un concerto di musica classica.", "This evening there is a classical music concert at the theatre."],
+        ["la musica leggera", "pop music", "Alla festa la banda suona anche musica leggera.", "At the party the band also plays pop music."],
+        ["il festival", "festival", "D'estate in Sardegna ci sono molti festival di musica.", "In summer there are many music festivals in Sardinia."],
+        ["la sagra", "local food festival", "In autunno ogni paese ha la sua sagra.", "In autumn every village has its food festival."],
+        ["il centinaio", "about a hundred", "Sabato davanti al portone c'era un centinaio di persone.", "On Saturday there were about a hundred people in front of the main door."],
+        ["il migliaio", "about a thousand", "L'archivio ha un migliaio di foto del porto.", "The archive has about a thousand photos of the port."]
+      ],
+      grammar: [
+        {
+          h: "Telling a life: nascere, morire, nel + year, dal ... al, a ... anni",
+          table: [
+            ["nascere: è nato / è nata", "Assunta è nata a Cagliari nel 1921.", "Assunta was born in Cagliari in 1921."],
+            ["crescere: è cresciuto / è cresciuta", "È cresciuta vicino al porto.", "She grew up near the port."],
+            ["decidere di: ha deciso", "A vent'anni ha deciso di diventare ostetrica.", "At twenty she decided to become a midwife."],
+            ["diventare: è diventato / è diventata", "Nel 1945, a ventiquattro anni, è diventata ostetrica.", "In 1945, at twenty-four, she became a midwife."],
+            ["dal ... al", "Ha lavorato per il Comune dal 1945 al 1987.", "She worked for the town council from 1945 to 1987."],
+            ["vivere: ha vissuto", "Ha vissuto in questa casa per cinquantaquattro anni.", "She lived in this house for fifty-four years."],
+            ["dopo", "Dopo quarantadue anni di lavoro è andata in pensione.", "After forty-two years of work she retired."],
+            ["morire: è morto / è morta", "È morta nel 2004, a ottantatré anni.", "She died in 2004, at eighty-three."],
+            ["nasce (historic present)", "Assunta Melis nasce nel 1921.", "Assunta Melis was born in 1921."]
+          ],
+          tcols: "iie",
+          body: "The events of a life are told in the **passato prossimo**. **Nascere**, **morire**, **crescere** (to grow up), **diventare**, **emigrare**, **andare in pensione** and **sposarsi** take **essere**, so the participle agrees with the subject: **è nato**, **è nata**, **è morto**, **è morta**, **è cresciuta**, **sono emigrati**. **Decidere di** + infinitive takes **avere**: **ha deciso di diventare ostetrica**.\n\nFive participles of this section are irregular: **nato** (nascere), **morto** (morire), **cresciuto** (crescere), **deciso** (decidere) and **vissuto** (vivere); **diventato** and **emigrato** are regular. **Vivere** used without an object is right with both auxiliaries: **ha vissuto a Cagliari** and **è vissuta a Cagliari** are both good Italian. This course writes **ha vissuto** and does not mark **è vissuta** wrong.\n\nDates: **nel** + year (**nel 1921**, said **nel millenovecentoventuno**); **dal ... al** + years for a period (**dal 1945 al 1987**); **fino al** + year (until); **per** + length (**per quarantadue anni**); **a** + age + **anni** for 'at the age of' (**a ventiquattro anni**); **dopo** + length for '... later' (**dopo due anni**: two years later), and **dopo la guerra** (after the war). A century is **il secolo**: **nel secolo scorso** (in the last century); **il Novecento** is the 1900s.\n\nWhat someone used to do is in the **imperfetto**, as in a2-05: **andava in bicicletta** (she used to go by bicycle). In a biography, on a plaque, in a speech or under a photo, the present often tells past events: **Assunta nasce nel 1921. Nel 1945 diventa ostetrica.** This is the historic present: recognise it when you read it, and write the passato prossimo yourself. **Morire** has an irregular present: **muore** (she dies, he dies), as in **muore nel 2004**.",
+          examples: [
+            ["Efisio è cresciuto in vico Lumarina, vicino al porto.", "Efisio grew up in vico Lumarina, near the port."],
+            ["A diciannove anni Kenji ha deciso di lavorare in un negozio di biciclette.", "At nineteen Kenji decided to work in a bicycle shop."],
+            ["Assunta ha vissuto al primo piano dal 1950 al 2004.", "Assunta lived on the first floor from 1950 to 2004."],
+            ["Molti amici di Efisio sono emigrati; lui invece è rimasto a Cagliari.", "Many of Efisio's friends emigrated; he, on the other hand, stayed in Cagliari."]
+          ]
+        },
+        {
+          h: "Sapere and conoscere: passato prossimo or imperfetto",
+          table: [
+            ["sapevo", "Non sapevo che Assunta abitava qui.", "I didn't know that Assunta lived here."],
+            ["Non lo sapevo!", "Davvero? Non lo sapevo!", "Really? I didn't know!"],
+            ["ho saputo", "L'ho saputo da Efisio.", "I heard it from Efisio."],
+            ["Lo sapevi?", "Sapevi che Efisio è nato in questa casa?", "Did you know that Efisio was born in this house?"],
+            ["conoscevo", "Efisio la conosceva bene.", "Efisio knew her well."],
+            ["ho conosciuto", "Efisio ha conosciuto sua moglie a una sagra.", "Efisio met his wife at a village festival."],
+            ["ho conosciuto (no)", "Hai conosciuto Assunta? - No, sono arrivata a settembre.", "Did you meet Assunta? - No, I arrived in September."]
+          ],
+          tcols: "iie",
+          body: "**Sapere** is knowing a fact; **conoscere** is knowing a person or a place (A1). In the **imperfetto** they describe a state that went on: **sapevo** (I knew, I had the information), **conoscevo** (I knew someone, I was acquainted with them).\n\nIn the **passato prossimo** they usually mark the moment the knowing began: **ho saputo** (I found out, I heard: news, often **ho saputo da** + person) and **ho conosciuto** (I met, for the first time). **Non lo sapevo!** is the everyday way to say 'I didn't know (that)!', and **Lo sapevi?** asks 'Did you know?'. When a direct object pronoun **lo**, **la**, **li** or **le** comes before the verb, the participle agrees with it, as in a2-02: **l'ho conosciuta** (I met her).\n\nClose to **ho saputo** is **scoprire** (to discover, to find out by looking yourself). Its participle is irregular: **scoperto** (**All'archivio Grazia ha scoperto una vecchia foto.**). After **non sapevo che** everyday Italian often uses the indicative (**Non sapevo che abitava qui.**); this course writes the indicative.",
+          examples: [
+            ["Ho saputo da Kenji che mercoledì c'è l'assemblea.", "I heard from Kenji that the meeting is on Wednesday."],
+            ["Da bambina Grazia conosceva bene zia Assunta.", "As a child Grazia knew Auntie Assunta well."],
+            ["Ingrid ha conosciuto Agnieszka all'istituto.", "Ingrid met Agnieszka at the institute."],
+            ["Fino a questa settimana Ingrid non sapeva chi era Assunta.", "Until this week Ingrid didn't know who Assunta was."]
+          ]
+        },
+        {
+          h: "Ma, però, invece, mentre, comunque, inoltre, prima di tutto",
+          table: [
+            ["ma", "La targa è piccola, ma è bella.", "The plaque is small, but it's lovely."],
+            ["però", "È una bella idea, però costa trecentoventi euro.", "It's a nice idea, but it costs three hundred and twenty euros."],
+            ["invece", "Molti giovani sono emigrati; Assunta invece è rimasta.", "Many young people emigrated; Assunta, on the other hand, stayed."],
+            ["mentre", "Efisio è favorevole, mentre un proprietario è contrario.", "Efisio is in favour, whereas one owner is against."],
+            ["comunque", "Non posso venire; comunque sono d'accordo.", "I can't come; anyway, I agree."],
+            ["inoltre", "Assunta era brava; inoltre era molto gentile.", "Assunta was good at her job; moreover, she was very kind."],
+            ["prima di tutto", "Prima di tutto, grazie di essere qui.", "First of all, thank you for being here."],
+            ["proporre: ha proposto", "Grazia ha proposto una targa per Assunta.", "Grazia proposed a plaque for Assunta."],
+            ["discutere: abbiamo discusso", "Abbiamo discusso per un'ora.", "We discussed it for an hour."]
+          ],
+          tcols: "iie",
+          body: "**Ma** (but) joins two clauses and comes first in the second: **La targa è piccola, ma è bella.** **Però** (but, however) means the same and is a little stronger. It can come first in its clause or after the first words: **È una bella idea, però costa.** / **La targa, però, costa trecentoventi euro.** In writing, do not put the two together (**ma però**); some people say it in speech, for emphasis.\n\n**Invece** (on the other hand, instead) usually comes after the word it sets against something said before: **Molti giovani sono emigrati; Assunta invece è rimasta.** At the start (**Invece Assunta è rimasta.**) it is right too, and this course marks neither order wrong. **Mentre** also means 'whereas': it sets one fact against another (**Efisio è favorevole, mentre un proprietario è contrario.**). When it places one action in the time of another, it is the 'while' of a2-06 (**Mentre Efisio parlava, Ingrid ascoltava.**). The meaning decides, not the number of people, and the English shows it.\n\n**Comunque** (anyway, in any case) closes a doubt or an objection and goes on: **Non posso venire; comunque sono d'accordo.** **Inoltre** (moreover, also) adds a further reason: **La targa non costa niente al condominio; inoltre è bella.** **Prima di tutto** (first of all) opens a list, followed by **poi** and **alla fine**.\n\nAt a meeting: **Propongo di** + infinitive, **Sono d'accordo** / **Non sono d'accordo**, **Hai ragione, però ...**, **Chi è favorevole? Chi è contrario?** **Proporre** goes like **porre**: **propongo, proponi, propone, proponiamo, proponete, propongono**; its participle is **proposto** (**Grazia ha proposto una targa**). **Discutere** has the participle **discusso** (**Abbiamo discusso per un'ora**).",
+          examples: [
+            ["Non tutti sono d'accordo; comunque la proposta è approvata.", "Not everyone agrees; anyway, the proposal is approved."],
+            ["Kenji preferisce la musica leggera, mentre Efisio ama la musica classica.", "Kenji prefers pop music, whereas Efisio loves classical music."],
+            ["Una volta nel cortile c'era una fontana; adesso invece non c'è più.", "Once there was a fountain in the courtyard; now, on the other hand, it isn't there any more."],
+            [
+              "Prima di tutto la targa è bella; poi non costa niente al condominio; inoltre è per tutto il quartiere.",
+              "First of all, the plaque is lovely; then, it costs the building nothing; moreover, it is for the whole neighbourhood."
+            ]
+          ]
+        }
+      ],
+      phrases: [
+        ["Sono d'accordo con la proposta.", "I agree with the proposal."],
+        ["Mi dispiace, non sono d'accordo.", "I'm sorry, I don't agree."],
+        ["Hai ragione, però costa troppo.", "You're right, but it costs too much."],
+        ["Prima di tutto, grazie a tutti voi.", "First of all, thank you all."],
+        ["Propongo di mettere una targa accanto al portone.", "I propose putting a plaque beside the main door."],
+        ["Chi è favorevole? Alzate la mano, per favore.", "Who is in favour? Raise your hand, please."],
+        ["E chi è contrario? Nessuno?", "And who is against? Nobody?"],
+        ["Non lo sapevo! Grazie dell'informazione.", "I didn't know! Thanks for the information."],
+        ["Chi era la signora della foto?", "Who was the lady in the photo?"],
+        ["Mio padre è nato nel millenovecentocinquanta.", "My father was born in 1950."],
+        ["Mio zio è morto nel duemilasedici, a ottantanove anni.", "My uncle died in 2016, at eighty-nine."],
+        ["Ha lavorato lì dal millenovecentosettanta al duemila.", "He worked there from 1970 to 2000."],
+        ["Sono cresciuta in un piccolo paese.", "I grew up in a small village."],
+        ["A diciotto anni ho deciso di partire.", "At eighteen I decided to leave."],
+        ["La conoscevo bene da bambina.", "I knew her well as a child."],
+        ["Ho conosciuto Grazia alla banca del tempo.", "I met Grazia at the time bank."],
+        ["L'ho saputo da una vicina.", "I heard it from a neighbour."],
+        ["Tutti gli volevano bene.", "Everyone loved him."],
+        ["Bene, la proposta è approvata a maggioranza.", "Good, the proposal is approved by a majority."],
+        ["Scusate, posso dire una cosa?", "Excuse me, may I say something?"]
+      ],
+      dialogue: {
+        title: "Chi era Assunta?",
+        setting: "Monday 4 November, about half past six in the evening, in the entrance hall of vico Lumarina 7. Ingrid comes home from the institute and reads the meeting notice on the noticeboard; Efisio is collecting his post.",
+        cast: { Ingrid: "f", Efisio: "m" },
+        lines: [
+          ["Ingrid", "Ciao, Efisio! Ho letto in bacheca l'ordine del giorno dell'assemblea. Chi era Assunta Melis?", "Hi, Efisio! I've read the agenda of the meeting on the noticeboard. Who was Assunta Melis?"],
+          ["Efisio", "Era l'ostetrica del quartiere. Non lo sapevi?", "She was the neighbourhood's midwife. Didn't you know?"],
+          ["Ingrid", "No, non lo sapevo! E che cosa sai di lei?", "No, I didn't know! And what do you know about her?"],
+          [
+            "Efisio",
+            "È nata qui a Cagliari nel millenovecentoventuno. Ha lavorato come ostetrica dal millenovecentoquarantacinque al millenovecentottantasette: più di quarant'anni!",
+            "She was born here in Cagliari in 1921. She worked as a midwife from 1945 to 1987: more than forty years!"
+          ],
+          ["Ingrid", "E abitava in questo palazzo?", "And did she live in this building?"],
+          [
+            "Efisio",
+            "Sì, al primo piano. Ha vissuto qui dal millenovecentocinquanta fino alla sua morte. È morta nel duemilaquattro, a ottantatré anni.",
+            "Yes, on the first floor. She lived here from 1950 until her death. She died in 2004, at eighty-three."
+          ],
+          ["Ingrid", "L'hai conosciuta?", "Did you know her?"],
+          [
+            "Efisio",
+            "Certo, la conoscevo molto bene! Quando sono nato, nel millenovecentocinquantacinque, lei ha aiutato mia madre, qui al piano terra. L'ho saputo da mia madre. Per noi bambini era zia Assunta.",
+            "Of course, I knew her very well! When I was born, in 1955, she helped my mother, here on the ground floor. I found that out from my mother. To us children she was Auntie Assunta."
+          ],
+          ["Ingrid", "Zia Assunta! Che bello. E com'era?", "Auntie Assunta! How lovely. And what was she like?"],
+          [
+            "Efisio",
+            "A quei tempi andava dalle mamme in bicicletta, di giorno e di notte. Non aveva né marito né figli, però diceva sempre che i bambini del quartiere erano tutti suoi. Tutti le volevano bene.",
+            "In those days she went to the mothers by bicycle, by day and by night. She had neither a husband nor children, but she always said that the neighbourhood's children were all hers. Everyone loved her."
+          ],
+          ["Ingrid", "Allora la targa è una bella idea. Posso votare anch'io?", "So the plaque is a lovely idea. Can I vote too?"],
+          [
+            "Efisio",
+            "No, votano i proprietari, mentre gli inquilini possono parlare, ma non votare. Comunque mercoledì puoi venire anche tu. Un proprietario non è d'accordo: preferisce la targa nell'ingresso. Ma per me la maggioranza è favorevole.",
+            "No, the owners vote, whereas the tenants can speak but not vote. Anyway, you can come on Wednesday too. One owner doesn't agree: he prefers the plaque in the entrance hall. But in my view the majority is in favour."
+          ],
+          ["Ingrid", "Sono d'accordo con te. Allora mercoledì vengo anch'io!", "I agree with you. So I'm coming on Wednesday too!"]
+        ],
+        questions: [
+          {
+            q: "Dove ha letto Ingrid l'ordine del giorno?",
+            options: ["Su un giornale", "Nella cassetta della posta", "In bacheca"],
+            a: 2,
+            en: "Where did Ingrid read the agenda?"
+          },
+          { q: "Che lavoro faceva Assunta?", options: ["L'amministratrice", "L'ostetrica", "L'insegnante"], a: 1, en: "What job did Assunta do?" },
+          { q: "Dove è nata Assunta?", options: ["A Cagliari", "A Sassari", "A Nuoro"], a: 0, en: "Where was Assunta born?" },
+          { q: "A che piano abitava Assunta?", options: ["Al primo piano", "Al piano terra", "Al secondo piano"], a: 0, en: "Which floor did Assunta live on?" },
+          { q: "Quanti anni aveva Assunta quando è morta?", options: ["Settantatré", "Ottantatré", "Novantatré"], a: 1, en: "How old was Assunta when she died?" },
+          {
+            q: "Da chi ha saputo Efisio che Assunta ha aiutato sua madre?",
+            options: ["Da Grazia", "Dall'archivio", "Da sua madre"],
+            a: 2,
+            en: "Who did Efisio find out from that Assunta helped his mother?"
+          }
+        ],
+        order: [[4, 8]]
+      },
+      drills: [
+        {
+          q: "Mia nonna è ___ a Nuoro nel 1938.",
+          a: "nata",
+          options: ["nata", "nato", "nate"],
+          en: "My grandmother was born in Nuoro in 1938.",
+          g: 0,
+          base: "nascere",
+          typed: true
+        },
+        {
+          q: "I miei nonni sono ___ in Germania negli anni Sessanta.",
+          a: "emigrati",
+          options: ["emigrate", "emigrati", "emigrato"],
+          en: "My grandparents emigrated to Germany in the sixties.",
+          g: 0,
+          base: "emigrare",
+          typed: true
+        },
+        {
+          q: "Le mie sorelle sono ___ nel 1990 e nel 1993.",
+          a: "nate",
+          options: ["nata", "nate", "nati"],
+          en: "My sisters were born in 1990 and in 1993.",
+          g: 0,
+          base: "nascere",
+          typed: true
+        },
+        {
+          q: "Mio nonno è ___ nel 2010, a novant'anni.",
+          a: "morto",
+          options: ["morto", "morito", "morta"],
+          en: "My grandfather died in 2010, at ninety.",
+          g: 0,
+          base: "morire",
+          typed: true
+        },
+        { q: "Lo zio di Gavino ___ morto l'anno scorso.", a: "è", options: ["è", "sono", "ha"], en: "Gavino's uncle died last year.", g: 0 },
+        {
+          q: "A trent'anni Ilenia ___ deciso di aprire uno studio a Nuoro.",
+          a: "ha",
+          options: ["ha", "è", "hanno"],
+          en: "At thirty Ilenia decided to open a practice in Nuoro.",
+          g: 0
+        },
+        {
+          q: "Dopo la scuola Michele ha ___ di studiare all'università.",
+          a: "deciso",
+          options: ["decidito", "decisa", "deciso"],
+          en: "After school Michele decided to study at university.",
+          g: 0,
+          base: "decidere",
+          typed: true
+        },
+        {
+          q: "Mirella è ___ in un vicolo del centro storico.",
+          a: "cresciuta",
+          options: ["crescita", "cresciuto", "cresciuta"],
+          en: "Mirella grew up in an alley in the old town.",
+          g: 0,
+          base: "crescere",
+          typed: true
+        },
+        {
+          q: "Dario è ___ a Iglesias con i nonni.",
+          a: "cresciuto",
+          options: ["crescito", "cresciuto", "cresciuti"],
+          en: "Dario grew up in Iglesias with his grandparents.",
+          g: 0,
+          base: "crescere",
+          typed: true
+        },
+        {
+          q: "Mia zia ha ___ a Roma per dieci anni.",
+          a: "vissuto",
+          options: ["vivuto", "viveto", "vissuto"],
+          en: "My aunt lived in Rome for ten years.",
+          g: 0,
+          base: "vivere",
+          typed: true
+        },
+        {
+          q: "Nel 2015 Rahul è ___ ingegnere.",
+          a: "diventato",
+          options: ["diventati", "diventata", "diventato"],
+          en: "In 2015 Rahul became an engineer.",
+          g: 0,
+          base: "diventare",
+          typed: true
+        },
+        { q: "Mia madre ___ andata in pensione nel 2019.", a: "è", options: ["sono", "è", "ha"], en: "My mother retired in 2019.", g: 0 },
+        { q: "Oksana è arrivata a Cagliari ___ 2014.", a: "nel", options: ["nel", "al", "in"], en: "Oksana arrived in Cagliari in 2014.", g: 0 },
+        {
+          q: "Rosalba ha lavorato in una fabbrica ___ 1998 al 2005.",
+          a: "dal",
+          options: ["dal", "da", "nel"],
+          en: "Rosalba worked in a factory from 1998 to 2005.",
+          g: 0
+        },
+        {
+          q: "Gavino ha cominciato a lavorare come pescatore ___ sedici anni.",
+          a: "a",
+          options: ["nel", "con", "a"],
+          en: "Gavino started working as a fisherman at sixteen.",
+          g: 0
+        },
+        { q: "Mio zio ha lavorato in Germania ___ vent'anni.", a: "per", options: ["per", "nel", "dal"], en: "My uncle worked in Germany for twenty years.", g: 0 },
+        {
+          q: "Il nonno di Ottavio è emigrato in Francia nel 1956; ___ dieci anni è tornato a Oristano.",
+          a: "dopo",
+          options: ["nel", "per", "dopo"],
+          en: "Ottavio's grandfather emigrated to France in 1956; ten years later he came back to Oristano.",
+          g: 0
+        },
+        { q: "La nonna di Ottavio è nata ___ anni Quaranta.", a: "negli", options: ["nel", "in", "negli"], en: "Ottavio's grandmother was born in the forties.", g: 0 },
+        {
+          q: "I miei nonni si sono ___ nel 1960.",
+          a: "sposati",
+          options: ["sposate", "sposati", "sposato"],
+          en: "My grandparents got married in 1960.",
+          g: 0,
+          base: "sposarsi",
+          typed: true
+        },
+        {
+          q: "Non ___ che Tiago suonava la chitarra.",
+          a: "sapevo",
+          options: ["sapevo", "ho saputo", "conoscevo"],
+          en: "I didn't know that Tiago played the guitar.",
+          g: 1
+        },
+        {
+          q: "Ieri ___ da Grazia che sabato c'è una festa in cortile.",
+          a: "ho saputo",
+          options: ["sapevo", "ho conosciuto", "ho saputo"],
+          en: "Yesterday I heard from Grazia that there's a party in the courtyard on Saturday.",
+          g: 1
+        },
+        {
+          q: "Il portone è nuovo? ___!",
+          a: "Non lo sapevo",
+          options: ["Non l'ho saputo", "Non lo conoscevo", "Non lo sapevo"],
+          en: "The main door is new? I didn't know!",
+          g: 1
+        },
+        {
+          q: "Lunedì sera Ingrid ___ da Efisio chi era Assunta.",
+          a: "ha saputo",
+          options: ["ha conosciuto", "ha saputo", "sapeva"],
+          en: "On Monday evening Ingrid found out from Efisio who Assunta was.",
+          g: 1
+        },
+        {
+          q: "A quei tempi tutti nel quartiere ___ dove abitava l'ostetrica.",
+          a: "sapevano",
+          options: ["conoscevano", "sapevano", "hanno saputo"],
+          en: "In those days everyone in the neighbourhood knew where the midwife lived.",
+          g: 1
+        },
+        {
+          q: "Fino a ieri Dario non ___ dov'era l'ufficio dell'amministrazione.",
+          a: "sapeva",
+          options: ["ha saputo", "conosceva", "sapeva"],
+          en: "Until yesterday Dario didn't know where the property manager's office was.",
+          g: 1
+        },
+        {
+          q: "Stamattina ___ dalla vicina che l'ascensore è rotto.",
+          a: "ho saputo",
+          options: ["ho saputo", "conoscevo", "sapevo"],
+          en: "This morning I heard from the neighbour that the lift is broken.",
+          g: 1
+        },
+        {
+          q: "A ottobre Rahul ___ Kenji alla banca del tempo.",
+          a: "ha conosciuto",
+          options: ["ha saputo", "conosceva", "ha conosciuto"],
+          en: "In October Rahul met Kenji at the time bank.",
+          g: 1
+        },
+        {
+          q: "___ Oksana in farmacia nel 2019.",
+          a: "Ho conosciuto",
+          options: ["Sapevo", "Conoscevo", "Ho conosciuto"],
+          en: "I met Oksana at the chemist's in 2019.",
+          g: 1
+        },
+        {
+          q: "Da ragazzo Gavino ___ tutti i vicoli del quartiere.",
+          a: "conosceva",
+          options: ["conosceva", "ha conosciuto", "sapeva"],
+          en: "As a boy Gavino knew all the alleys of the neighbourhood.",
+          g: 1
+        },
+        {
+          q: "A quei tempi Mirella ___ bene il proprietario della bottega.",
+          a: "conosceva",
+          options: ["ha conosciuto", "conosceva", "sapeva"],
+          en: "In those days Mirella knew the owner of the shop well.",
+          g: 1
+        },
+        {
+          q: "Lucrezia? L'ho ___ a Sassari, all'università.",
+          a: "conosciuta",
+          options: ["conosciuta", "saputa", "conosciuto"],
+          en: "Lucrezia? I met her at university in Sassari.",
+          g: 1,
+          base: "conoscere",
+          typed: true
+        },
+        {
+          q: "Hai conosciuto la nuova inquilina? - Sì, l'ho ___ ieri sulle scale.",
+          a: "conosciuta",
+          options: ["conosciute", "conosciuto", "conosciuta"],
+          en: "Have you met the new tenant? - Yes, I met her yesterday on the stairs.",
+          g: 1,
+          base: "conoscere",
+          typed: true
+        },
+        {
+          q: "Quando sono arrivato a Cagliari, non ___ nessuno.",
+          a: "conoscevo",
+          options: ["ho conosciuto", "conoscevo", "sapevo"],
+          en: "When I arrived in Cagliari, I didn't know anyone.",
+          g: 1
+        },
+        {
+          q: "Ieri Kenji ha ___ un piccolo ristorante vicino al porto.",
+          a: "scoperto",
+          options: ["scoperto", "saputo", "scoprito"],
+          en: "Yesterday Kenji discovered a little restaurant near the port.",
+          g: 1,
+          base: "scoprire",
+          typed: true
+        },
+        {
+          q: "Ilenia ha ___ una vecchia foto nell'album della nonna.",
+          a: "scoperto",
+          options: ["scoperto", "saputo", "scoprito"],
+          en: "Ilenia discovered an old photo in her grandmother's album.",
+          g: 1,
+          base: "scoprire",
+          typed: true
+        },
+        {
+          q: "Ho ___ da mio cugino che lo zio è in ospedale.",
+          a: "saputo",
+          options: ["conosciuto", "sapito", "saputo"],
+          en: "I heard from my cousin that my uncle is in hospital.",
+          g: 1,
+          base: "sapere",
+          typed: true
+        },
+        {
+          q: "Conoscevo Bonaria, ma non ___ che era l'amministratrice.",
+          a: "sapevo",
+          options: ["sapevo", "conoscevo", "ho conosciuto"],
+          en: "I knew Bonaria, but I didn't know that she was the property manager.",
+          g: 1
+        },
+        {
+          q: "I miei genitori ___ bene l'ostetrica del quartiere.",
+          a: "conoscevano",
+          options: ["sapevano", "hanno saputo", "conoscevano"],
+          en: "My parents knew the neighbourhood midwife well.",
+          g: 1
+        },
+        {
+          q: "Efisio è nato al piano terra: lo ___?",
+          a: "sapevi",
+          options: ["conoscevi", "sapevi", "hai conosciuto"],
+          en: "Efisio was born on the ground floor: did you know? (informal)",
+          g: 1
+        },
+        {
+          q: "La riunione è lunga; il verbale, ___, è breve.",
+          a: "però",
+          options: ["però", "ma", "inoltre"],
+          en: "The meeting is long; the minutes, however, are short.",
+          g: 2
+        },
+        {
+          q: "Questa chitarra è vecchia; suona, ___, molto bene.",
+          a: "però",
+          options: ["ma", "però", "mentre"],
+          en: "This guitar is old; it sounds very good, though.",
+          g: 2
+        },
+        {
+          q: "È una buona proposta, ___ non è facile.",
+          a: "però",
+          options: ["ma però", "però", "prima di tutto"],
+          en: "It's a good proposal, but it isn't easy.",
+          g: 2
+        },
+        {
+          q: "Rosalba guida l'autobus; suo fratello ___ lavora in banca.",
+          a: "invece",
+          options: ["mentre", "ma", "invece"],
+          en: "Rosalba drives a bus; her brother, on the other hand, works in a bank.",
+          g: 2
+        },
+        {
+          q: "A me piace la musica leggera; a mio padre ___ piace la musica classica.",
+          a: "invece",
+          options: ["invece", "ma", "inoltre"],
+          en: "I like pop music; my father, on the other hand, likes classical music.",
+          g: 2
+        },
+        {
+          q: "Di solito l'assemblea è il lunedì; questa volta ___ è il mercoledì.",
+          a: "invece",
+          options: ["inoltre", "invece", "mentre"],
+          en: "Usually the meeting is on Monday; this time, on the other hand, it's on Wednesday.",
+          g: 2
+        },
+        {
+          q: "Io bevo il caffè, ___ mia sorella beve il tè.",
+          a: "mentre",
+          options: ["comunque", "inoltre", "mentre"],
+          en: "I drink coffee, whereas my sister drinks tea.",
+          g: 2
+        },
+        {
+          q: "Ottavio lavora di notte, ___ sua sorella lavora di giorno.",
+          a: "mentre",
+          options: ["prima di tutto", "mentre", "inoltre"],
+          en: "Ottavio works at night, whereas his sister works during the day.",
+          g: 2
+        },
+        {
+          q: "___ Bonaria leggeva l'ordine del giorno, tutti ascoltavano.",
+          a: "Mentre",
+          options: ["Comunque", "Invece", "Mentre"],
+          en: "While Bonaria was reading the agenda, everyone was listening.",
+          g: 2
+        },
+        {
+          q: "___ Tiago suona la chitarra, i bambini ballano.",
+          a: "Mentre",
+          options: ["Inoltre", "Mentre", "Però"],
+          en: "While Tiago plays the guitar, the children dance.",
+          g: 2
+        },
+        { q: "L'appartamento è piccolo, ___ è comodo.", a: "ma", options: ["mentre", "inoltre", "ma"], en: "The flat is small, but it's comfortable.", g: 2 },
+        {
+          q: "Kenji voleva venire alla festa, ___ era stanco.",
+          a: "ma",
+          options: ["invece", "ma", "mentre"],
+          en: "Kenji wanted to come to the party, but he was tired.",
+          g: 2
+        },
+        {
+          q: "Non so se l'assemblea finisce presto; ___ io ci vado.",
+          a: "comunque",
+          options: ["inoltre", "comunque", "mentre"],
+          en: "I don't know if the meeting finishes early; I'm going anyway.",
+          g: 2
+        },
+        {
+          q: "Kenji non sa suonare nessuno strumento; ___ viene alla festa.",
+          a: "comunque",
+          options: ["inoltre", "comunque", "prima di tutto"],
+          en: "Kenji can't play any instrument; he's coming to the party anyway.",
+          g: 2
+        },
+        {
+          q: "Questa palestra è vicina a casa; ___ costa poco.",
+          a: "inoltre",
+          options: ["invece", "mentre", "inoltre"],
+          en: "This gym is close to home; moreover, it costs little.",
+          g: 2
+        },
+        {
+          q: "___, grazie a tutti per la proposta; poi passiamo al secondo punto.",
+          a: "Prima di tutto",
+          options: ["Prima di tutto", "Invece", "Inoltre"],
+          en: "First of all, thank you all for the proposal; then let's move on to the second item.",
+          g: 2
+        },
+        {
+          q: "Per la festa, ___ cerchiamo la banda; poi compriamo le bibite.",
+          a: "prima di tutto",
+          options: ["prima di tutto", "mentre", "comunque"],
+          en: "For the party, first of all we look for the band; then we buy the drinks.",
+          g: 2
+        },
+        {
+          q: "Ieri sera i proprietari hanno ___ della targa per mezz'ora.",
+          a: "discusso",
+          options: ["discussi", "discutito", "discusso"],
+          en: "Yesterday evening the owners discussed the plaque for half an hour.",
+          g: 2,
+          base: "discutere",
+          typed: true
+        },
+        {
+          q: "Voi che cosa ___ per la festa?",
+          a: "proponete",
+          options: ["proponite", "propongono", "proponete"],
+          en: "What do you (plural) propose for the party?",
+          g: 2,
+          base: "proporre",
+          typed: true
+        },
+        {
+          q: "Kenji ha ___ di riparare le biciclette dei bambini del quartiere.",
+          a: "proposto",
+          options: ["proponuto", "proposto", "proposti"],
+          en: "Kenji proposed repairing the bicycles of the neighbourhood's children.",
+          g: 2,
+          base: "proporre",
+          typed: true
+        },
+        {
+          q: "A ottobre Tiago ha ___ una cena in cortile per tutti i vicini.",
+          a: "proposto",
+          options: ["propone", "proposto", "proponuto"],
+          en: "In October Tiago proposed a dinner in the courtyard for all the neighbours.",
+          g: 2,
+          base: "proporre",
+          typed: true
+        },
+        {
+          q: "Al bar Efisio e Grazia hanno ___ della festa di sabato.",
+          a: "discusso",
+          options: ["discuto", "discutito", "discusso"],
+          en: "At the café Efisio and Grazia discussed Saturday's party.",
+          g: 2,
+          base: "discutere",
+          typed: true
+        },
+        {
+          q: "Nel 1978 Efisio ___ sua moglie a una sagra.",
+          a: "ha conosciuto",
+          options: ["sapeva", "conosceva", "ha conosciuto"],
+          en: "In 1978 Efisio met his wife at a village festival.",
+          g: 1
+        },
+        {
+          q: "Quando Grazia ha aperto la banca del tempo, ___ già quasi tutti i soci.",
+          a: "conosceva",
+          options: ["ha conosciuto", "conosceva", "conosce"],
+          en: "When Grazia opened the time bank, she already knew almost all the members.",
+          g: 1
+        }
+      ],
+      pratica: {
+        title: "Una richiesta all'archivio del Comune",
+        setting: "Tuesday 5 November, about ten in the morning, at the counter of the archive of the town council. Grazia is looking for documents and photos of Assunta Melis for the plaque.",
+        cast: { Archivista: "m", Grazia: "f" },
+        learner: "Grazia",
+        lines: [
+          ["Archivista", "Buongiorno, signora. Che cosa cerca?", "Good morning, madam. What are you looking for?"],
+          [
+            "Grazia",
+            "Buongiorno. Cerco documenti e foto su Assunta Melis, l'ostetrica del nostro quartiere: vogliamo mettere una targa per lei.",
+            "Good morning. I'm looking for documents and photos about Assunta Melis, our neighbourhood's midwife: we want to put up a plaque for her."
+          ],
+          ["Archivista", "Una targa, che bella idea! In che anni ha lavorato la signora Melis?", "A plaque, what a lovely idea! In which years did Mrs Melis work?"],
+          ["Grazia", "Ha lavorato per il Comune dal millenovecentoquarantacinque al millenovecentottantasette, più di quarant'anni.", "She worked for the town council from 1945 to 1987, more than forty years."],
+          [
+            "Archivista",
+            "Un momento, guardo... Ecco: ci sono i documenti del suo lavoro, due foto, una del millenovecentocinquantotto e una del millenovecentosettantacinque, e un articolo di giornale del millenovecentottantasette, quando è andata in pensione. Sa, in archivio abbiamo più di ventimila fotografie della città.",
+            "One moment, I'll look... Here: there are the documents of her work, two photos, one from 1958 and one from 1975, and a newspaper article from 1987, when she retired. You know, in the archive we have more than twenty thousand photographs of the city."
+          ],
+          ["Grazia", "Due foto di Assunta? Davvero? Non lo sapevo! Posso portare a casa gli originali?", "Two photos of Assunta? Really? I didn't know! Can I take the originals home?"],
+          [
+            "Archivista",
+            "No, mi dispiace: gli originali non possono uscire dall'archivio. Però può avere le copie: cinque euro per ogni foto e un euro per l'articolo, undici euro in tutto.",
+            "No, I'm sorry: the originals can't leave the archive. But you can have copies: five euros for each photo and one euro for the article, eleven euros in all."
+          ],
+          ["Grazia", "Benissimo. E che cosa devo fare per avere le copie?", "Very good. And what do I have to do to get the copies?"],
+          [
+            "Archivista",
+            "Deve compilare questo modulo di richiesta, scrivere per che cosa sono le copie e farmi vedere un documento d'identità.",
+            "You have to fill in this request form, write what the copies are for and show me an identity document."
+          ],
+          [
+            "Grazia",
+            "Ecco il modulo e la carta d'identità. Le copie sono per la festa della targa e per il discorso di un vicino, sabato: non guadagniamo niente. Quando sono pronte? E posso pagare con la carta?",
+            "Here are the form and my identity card. The copies are for the plaque's celebration and for a neighbour's speech, on Saturday: we don't earn anything. When are they ready? And can I pay by card?"
+          ],
+          [
+            "Archivista",
+            "Certo. Le copie arrivano per e-mail domani mattina, mercoledì, all'indirizzo del modulo. Ecco lo scontrino. Senta, Lei conosceva la signora Melis?",
+            "Of course. The copies arrive by e-mail tomorrow morning, Wednesday, at the address on the form. Here's the receipt. Tell me, did you know Mrs Melis?"
+          ],
+          [
+            "Grazia",
+            "La conoscevo bene: anche io sono nata con il suo aiuto. E oggi ho scoperto due sue foto! Grazie e arrivederci.",
+            "I knew her well: I was born with her help too. And today I've discovered two photos of her! Thank you and goodbye."
+          ]
+        ],
+        phrases: [
+          ["Saying what you are looking for", "Cerco documenti e foto su una persona del quartiere.", "I'm looking for documents and photos about a person from the neighbourhood."],
+          ["Giving the years someone worked", "Ha lavorato dal millenovecentoquarantacinque al millenovecentottantasette.", "She worked from 1945 to 1987."],
+          ["Asking whether they have photos", "Ha anche foto o articoli di giornale?", "Do you also have photos or newspaper articles?"],
+          ["Saying you didn't know", "Delle foto di lei? Non lo sapevo!", "Photos of her? I didn't know!"],
+          ["Asking whether you can take the originals", "Gli originali posso portarli a casa?", "Can I take the originals home?"],
+          ["Asking how much copies cost", "Quanto costa una copia di ogni foto?", "How much does a copy of each photo cost?"],
+          ["Saying what the copies are for", "Sono per una targa e per un discorso.", "They're for a plaque and for a speech."],
+          ["Asking when they are ready", "Quando sono pronte le copie, per favore?", "When are the copies ready, please?"],
+          ["Asking for them by e-mail", "Può mandare le copie per e-mail?", "Can you send the copies by e-mail?"],
+          ["Paying and thanking", "Posso pagare con la carta? Grazie mille.", "Can I pay by card? Thank you so much."]
+        ],
+        tf: [
+          ["Grazia cerca documenti e foto su Assunta Melis.", true, "Grazia is looking for documents and photos about Assunta Melis.", 1],
+          ["L'archivista dice che la targa è una brutta idea.", false, "The archivist says that the plaque is a bad idea.", 2],
+          ["Assunta ha lavorato per il Comune per più di quarant'anni.", true, "Assunta worked for the town council for more than forty years.", 3],
+          ["In archivio ci sono tre foto di Assunta.", false, "In the archive there are three photos of Assunta.", 4],
+          ["L'articolo di giornale è del millenovecentottantasette.", true, "The newspaper article is from 1987.", 4],
+          ["Grazia può portare a casa gli originali.", false, "Grazia can take the originals home.", 6],
+          ["Con le copie Grazia guadagna dei soldi.", false, "Grazia earns some money with the copies.", 9],
+          ["Le copie arrivano per posta venerdì.", false, "The copies arrive by post on Friday.", 10]
+        ],
+        order: [[5, 9]]
+      },
+      realia: [
+        {
+          type: "notice",
+          title: "Assemblea del condominio",
+          lines: [
+            "ASSEMBLEA DEL CONDOMINIO - VICO LUMARINA 7",
+            "Cagliari, 28 ottobre",
+            "Mercoledì 6 novembre, ore 18.30, presso il signor Pala, piano terra.",
+            "Ordine del giorno:",
+            "1. Proposta della signora Grazia Deiana (Banca del tempo Lumarina): una targa per Assunta Melis accanto al portone.",
+            "2. Pulizia delle scale: un nuovo giorno.",
+            "3. Varie.",
+            "Votano i proprietari. Gli inquilini possono partecipare, senza diritto di voto.",
+            "Se non potete partecipare, telefonate all'ufficio dell'amministrazione.",
+            "L'amministratrice, Bonaria Pala - 070 555 0193"
+          ],
+          en: "Owners' meeting\nOWNERS' MEETING - VICO LUMARINA 7\nCagliari, 28 October\nWednesday 6 November, 18.30, at Mr Pala's, ground floor.\nAgenda:\n1. Proposal from Mrs Grazia Deiana (the Lumarina time bank): a plaque for Assunta Melis beside the main door.\n2. Cleaning of the stairs: a new day.\n3. Any other business.\nThe owners vote. Tenants may attend, without the right to vote.\nIf you cannot attend, phone the management office.\nThe property manager, Bonaria Pala - 070 555 0193",
+          tf: [
+            ["L'assemblea è mercoledì 6 novembre.", true, "The meeting is on Wednesday 6 November.", "Mercoledì 6 novembre, ore 18.30, presso il signor Pala, piano terra."],
+            ["L'assemblea comincia alle 19.30.", false, "The meeting starts at 19.30.", "Mercoledì 6 novembre, ore 18.30"],
+            ["L'assemblea è al primo piano.", false, "The meeting is on the first floor.", "presso il signor Pala, piano terra"],
+            ["All'ordine del giorno ci sono tre punti.", true, "There are three items on the agenda.", "3. Varie."],
+            [
+              "Grazia Deiana propone una targa per Assunta Melis.",
+              true,
+              "Grazia Deiana proposes a plaque for Assunta Melis.",
+              "1. Proposta della signora Grazia Deiana (Banca del tempo Lumarina): una targa per Assunta Melis accanto al portone."
+            ],
+            ["Grazia propone di mettere la targa in cortile.", false, "Grazia proposes putting the plaque in the courtyard.", "una targa per Assunta Melis accanto al portone"],
+            ["Gli inquilini possono votare.", false, "The tenants can vote.", "Gli inquilini possono partecipare, senza diritto di voto."],
+            ["Chi non può partecipare deve mandare un'e-mail.", false, "Anyone who cannot attend has to send an e-mail.", "Se non potete partecipare, telefonate all'ufficio dell'amministrazione."]
+          ]
+        },
+        {
+          type: "card",
+          title: "Verbale dell'assemblea",
+          rows: [
+            ["Condominio", "vico Lumarina 7, Cagliari"],
+            ["Data", "mercoledì 6 novembre, ore 18.30-19.45"],
+            ["Luogo", "presso il signor Pala, piano terra"],
+            ["Presidente", "Bonaria Pala, amministratrice"],
+            ["Presenti", "cinque proprietari, incluso il signor Efisio Pala; due inquilini, Ingrid Solberg e Kenji Arai; ospite: Grazia Deiana"],
+            [
+              "Punto 1",
+              "la signora Deiana propone di mettere accanto al portone la targa per Assunta Melis: la targa è già pronta. La signora Deiana porta dall'archivio del Comune le copie di due fotografie e di un articolo di giornale. Il signor Arai chiede chi ha pagato la targa (320 euro); la signora Deiana risponde che la targa è già pagata: i soldi vengono da una raccolta tra i vicini e i soci della banca del tempo, senza costi per il condominio. Un proprietario è contrario e preferisce la targa nell'ingresso, mentre gli altri proprietari sono favorevoli"
+            ],
+            ["Votazione", "favorevoli 4, contrari 1: la proposta è approvata a maggioranza"],
+            ["Testo della targa", "IN QUESTA CASA HA ABITATO DAL 1950 AL 2004 / ASSUNTA MELIS (1921-2004) / OSTETRICA DEL QUARTIERE PER PIÙ DI QUARANT'ANNI / LA RICORDANO I BAMBINI CHE HA AIUTATO A NASCERE E I LORO FIGLI"],
+            ["Punto 2", "dal mese di gennaio la pulizia delle scale è il venerdì invece del lunedì"],
+            ["Punto 3", "sabato 9 novembre, ore 11, davanti al portone: festa per la nuova targa; poi musica in cortile con la banda del quartiere; sono invitati tutti"],
+            ["Firma", "La presidente, Bonaria Pala"]
+          ],
+          en: "Minutes of the meeting\nBuilding: vico Lumarina 7, Cagliari\nDate: Wednesday 6 November, 18.30-19.45\nPlace: at Mr Pala's, ground floor\nChair: Bonaria Pala, property manager\nPresent: five owners, including Mr Efisio Pala; two tenants, Ingrid Solberg and Kenji Arai; guest: Grazia Deiana\nItem 1: Mrs Deiana proposes putting the plaque for Assunta Melis beside the main door: the plaque is already made. Mrs Deiana brings from the town council's archive copies of two photographs and of a newspaper article. Mr Arai asks who paid for the plaque (320 euros); Mrs Deiana answers that the plaque is already paid for: the money comes from a collection among the neighbours and the members of the time bank, at no cost to the building. One owner is against and prefers the plaque in the entrance hall, whereas the other owners are in favour\nVote: in favour 4, against 1: the proposal is approved by a majority\nText of the plaque: IN THIS HOUSE, FROM 1950 TO 2004, LIVED / ASSUNTA MELIS (1921-2004) / MIDWIFE OF THE NEIGHBOURHOOD FOR MORE THAN FORTY YEARS / THE CHILDREN SHE HELPED INTO THE WORLD AND THEIR CHILDREN REMEMBER HER\nItem 2: from the month of January the stairs are cleaned on Friday instead of Monday\nItem 3: Saturday 9 November, 11:00, in front of the main door: a celebration for the new plaque; then music in the courtyard with the neighbourhood band; everyone is invited\nSignature: The chair, Bonaria Pala",
+          tf: [
+            ["L'assemblea finisce alle 19.45.", true, "The meeting ends at 19.45.", "Data mercoledì 6 novembre, ore 18.30-19.45"],
+            ["All'assemblea ci sono tre inquilini.", false, "There are three tenants at the meeting.", "due inquilini, Ingrid Solberg e Kenji Arai"],
+            ["Grazia Deiana è un'ospite.", true, "Grazia Deiana is a guest.", "ospite: Grazia Deiana"],
+            ["Il signor Arai chiede chi ha pagato la targa.", true, "Mr Arai asks who paid for the plaque.", "Il signor Arai chiede chi ha pagato la targa"],
+            ["Il condominio paga la targa.", false, "The building pays for the plaque.", "senza costi per il condominio"],
+            ["La targa costa 230 euro.", false, "The plaque costs 230 euros.", "chi ha pagato la targa (320 euro)"],
+            ["Due proprietari sono contrari.", false, "Two owners are against.", "Votazione favorevoli 4, contrari 1: la proposta è approvata a maggioranza"],
+            ["Da gennaio la pulizia delle scale è il lunedì.", false, "From January the stairs are cleaned on Monday.", "Punto 2 dal mese di gennaio la pulizia delle scale è il venerdì invece del lunedì"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "announcement",
+          voice: "f",
+          title: "Le parole di Grazia",
+          text: "Buongiorno a tutti e benvenuti! Prima di tutto, grazie di essere qui in strada: siete un centinaio! Grazie ai proprietari, che mercoledì hanno votato sì; inoltre grazie all'archivio del Comune per le vecchie foto. Assunta Melis è nata nel millenovecentoventuno ed è stata l'ostetrica del quartiere per più di quarant'anni. Ha vissuto in questa casa dal millenovecentocinquanta al duemilaquattro. Adesso Efisio, che è nato qui, legge qualche parola. Poi la banda fa un piccolo concerto in cortile, Tiago suona la chitarra, e alla fine c'è qualcosa da bere per tutti!",
+          en: "Good morning, everyone, and welcome! First of all, thank you for being here in the street: there are about a hundred of you! Thanks to the owners, who voted yes on Wednesday; moreover, thanks to the town council's archive for the old photos. Assunta Melis was born in 1921 and was the neighbourhood's midwife for more than forty years. She lived in this house from 1950 to 2004. Now Efisio, who was born here, will read a few words. Then the band will give a small concert in the courtyard, Tiago will play the guitar, and at the end there will be something to drink for everyone!",
+          questions: [
+            { q: "Quando hanno votato i proprietari?", options: ["Sabato", "Lunedì", "Mercoledì"], a: 2, en: "When did the owners vote?" },
+            { q: "Chi legge qualche parola?", options: ["Efisio", "Bonaria", "Tiago"], a: 0, en: "Who reads a few words?" },
+            { q: "Che cosa fa Tiago?", options: ["Legge una biografia", "Suona la chitarra", "Canta"], a: 1, en: "What does Tiago do?" }
+          ]
+        }
+      ],
+      reading: {
+        title: "Per Assunta",
+        text: "Prima di tutto, grazie a tutti! Assunta Melis nasce vicino al porto nel 1921. A vent'anni decide di diventare ostetrica, e durante la guerra studia. Nel 1945, a ventiquattro anni, diventa l'ostetrica del quartiere. Dal 1950 vive qui, al primo piano. Non si sposa mai, però dice che tutti i bambini del quartiere sono suoi. A piedi o in bicicletta, di giorno e di notte, aiuta a nascere più di tremila bambini. Va in pensione nel 1987 e muore nel 2004, a ottantatré anni.\n\nNel 1955 sono nato al piano terra, e c'era anche lei. Da bambino la conoscevo come zia Assunta; da mia madre ho saputo come sono nato. Nel 1980 è venuta alle mie nozze. Mercoledì, tra le copie di Grazia, ho scoperto una foto del 1958: Assunta con la bicicletta e un bambino di tre anni. Ero io!\n\nMolti giovani sono emigrati; lei invece è rimasta. Grazie, zia Assunta!",
+        en: "First of all, thank you all! Assunta Melis is born near the port in 1921. At twenty she decides to become a midwife, and during the war she studies. In 1945, at twenty-four, she becomes the neighbourhood's midwife. From 1950 she lives here, on the first floor. She never marries, but she says that all the neighbourhood's children are hers. On foot or by bicycle, by day and by night, she helps more than three thousand children into the world. She retires in 1987 and dies in 2004, at eighty-three.\n\nIn 1955 I was born on the ground floor, and she was there too. As a child I knew her as Auntie Assunta; from my mother I found out how I was born. In 1980 she came to my wedding. On Wednesday, among Grazia's copies, I discovered a photo from 1958: Assunta with her bicycle and a boy of three. It was me!\n\nMany young people emigrated; she, on the other hand, stayed. Thank you, Auntie Assunta!",
+        questions: [
+          { q: "Dove nasce Assunta?", options: ["In montagna", "In campagna", "Vicino al porto"], a: 2, en: "Where is Assunta born?" },
+          {
+            q: "Che cosa fa Assunta durante la guerra?",
+            options: ["Va in pensione", "Studia", "Lavora in un ospedale"],
+            a: 1,
+            en: "What does Assunta do during the war?"
+          },
+          {
+            q: "Di che anno è la foto con Assunta e il bambino?",
+            options: ["Del 1958", "Del 1955", "Del 1980"],
+            a: 0,
+            evidence: "ho scoperto una foto del 1958",
+            why: { "Del 1955": "1955 is the year the speaker is born, not the year of the photo.", "Del 1980": "1980 is the year of the speaker's wedding." },
+            en: "What year is the photo with Assunta and the boy from?"
+          },
+          {
+            q: "Da quando Assunta vive al primo piano?",
+            options: ["Dal 1950", "Dal 1945", "Dal 1955"],
+            a: 0,
+            evidence: "Dal 1950 vive qui, al primo piano",
+            why: { "Dal 1945": "In 1945 she becomes the neighbourhood's midwife; she lives here from 1950.", "Dal 1955": "1955 is the year the speaker is born." },
+            en: "From what year does Assunta live on the first floor?"
+          },
+          {
+            q: "Quanti bambini aiuta a nascere Assunta?",
+            options: ["Meno di mille", "Più di trentamila", "Più di tremila"],
+            a: 2,
+            evidence: "aiuta a nascere più di tremila bambini",
+            why: {
+              "Meno di mille": "She helps more than three thousand, so not fewer than a thousand.",
+              "Più di trentamila": "The text says tremila (three thousand), not trentamila."
+            },
+            en: "How many children does Assunta help into the world?"
+          },
+          { q: "Quando va in pensione Assunta?", options: ["Nel 1980", "Nel 1987", "Nel 2004"], a: 1, en: "When does Assunta retire?" }
+        ],
+        tf: [
+          ["Chi parla è nato al primo piano.", false, "The speaker was born on the first floor.", "Nel 1955 sono nato al piano terra"],
+          ["Assunta decide di diventare ostetrica a vent'anni.", true, "Assunta decides to become a midwife at twenty.", "A vent'anni decide di diventare ostetrica"],
+          ["Come molti giovani, anche Assunta è emigrata.", false, "Like many young people, Assunta emigrated too.", "lei invece è rimasta"],
+          ["Nel 1945 Assunta ha ventiquattro anni.", true, "In 1945 Assunta is twenty-four.", "Nel 1945, a ventiquattro anni"],
+          ["Assunta si sposa nel 1950.", false, "Assunta gets married in 1950.", "Non si sposa mai"],
+          ["Assunta lavora solo di giorno.", false, "Assunta works only by day.", "di giorno e di notte"],
+          ["Mercoledì chi parla ha scoperto una foto del 1958.", true, "On Wednesday the speaker discovered a photo from 1958.", "Mercoledì, tra le copie di Grazia, ho scoperto una foto del 1958"],
+          ["Assunta non è venuta alle nozze di chi parla.", false, "Assunta didn't come to the speaker's wedding.", "Nel 1980 è venuta alle mie nozze"]
+        ]
+      },
+      writing: {
+        prompt: "Efisio's speech is shown above. Using its facts, write a short biography of Assunta Melis for the time bank's leaflet (40-60 words). Use the passato prossimo, not the historic present: when and where she was born, what she decided and became and at what age, how long she worked (dal ... al), where she lived and when she died. Use at least one of però, invece or inoltre.",
+        words: [40, 60],
+        model: "Assunta Melis è nata vicino al porto di Cagliari nel 1921. A vent'anni ha deciso di diventare ostetrica e a ventiquattro anni è diventata l'ostetrica del quartiere: ha lavorato dal 1945 al 1987. Dal 1950 ha vissuto qui, al primo piano. Non si è mai sposata, però diceva che i bambini del quartiere erano suoi. È morta nel 2004."
+      },
+      writing2: {
+        kind: "request",
+        prompt: "Write a note to Bonaria Pala, the property manager (use Lei), before the meeting (25-40 words): say that you cannot come on Wednesday, say whether you agree with the proposal of the plaque and why (use però, inoltre or comunque), and ask her to read your note at the meeting.",
+        words: [25, 40],
+        model: "Gentile signora Pala, purtroppo mercoledì non posso venire. Sono d'accordo con la proposta della targa: Assunta ha aiutato tanti bambini del quartiere; inoltre la targa non costa niente al condominio. Può leggere queste parole all'assemblea? Grazie, Nour Haddad"
+      },
+      speaking: {
+        prompt: "Talk about a person from your town's or your family's past.",
+        points: ["when and where they were born", "where they grew up", "what they did, and from when to when", "what you knew about them as a child (sapevo)", "what you found out later (ho saputo, ho scoperto)"],
+        model: "Voglio parlare di mia nonna. È nata nel millenovecentotrentotto in un piccolo paese di montagna ed è cresciuta lì, con i nonni. Era sposata e aveva tre figli. A diciotto anni ha deciso di diventare maestra e ha insegnato dal millenovecentocinquantotto al millenovecentonovantotto. Da bambino sapevo che amava la musica, ma l'anno scorso ho saputo da mia madre che da giovane suonava la chitarra con i suoi amici. Poi, in una vecchia scatola, ho scoperto una sua foto con la chitarra! È morta nel duemilaquindici, a settantasette anni."
+      },
+      roleplay: {
+        scenario: "You are at a residents' meeting. A neighbour you do not know well proposes something for the building. Object, then discuss it with prima di tutto, inoltre, però and comunque, and at the end vote. Use Lei.",
+        role: "an owner at a residents' meeting who makes a proposal for the building",
+        starter: "Buonasera a tutti. Propongo di fare una festa in cortile ogni estate."
+      },
+      culture: "In a building of several flats (il condominio) the owners meet in an assemblea, called by the property manager with an agenda (l'ordine del giorno), and what they decide is recorded in the minutes (il verbale). Tenants pay their share of some costs, such as cleaning the stairs, but on almost every matter it is the owners who vote. Until the 1960s many Italians were born at home, helped by a midwife paid by the Comune, the ostetrica condotta, who went to the women's homes at any hour of the day or night. In many towns a plaque on a house remembers a person who lived there.",
+      tasks: [
+        {
+          t: "match",
+          kind: "qa",
+          pairs: [
+            ["Quando è nata Assunta?", "Nel 1921."],
+            ["In che anni ha lavorato?", "Dal 1945 al 1987."],
+            ["A che età è morta?", "A ottantatré anni."],
+            ["A che piano abitava?", "Al primo piano."],
+            ["Quanti bambini ha aiutato a nascere?", "Più di tremila."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["il verbale", "il testo che dice che cosa ha deciso l'assemblea"],
+            ["l'ordine del giorno", "la lista dei punti da discutere"],
+            ["il proprietario", "la persona che ha la casa e può votare"],
+            ["l'inquilino", "la persona che paga l'affitto e non può votare"],
+            ["la maggioranza", "più di due voti su cinque"]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Passato prossimo with essere or with avere?",
+          bins: ["essere", "avere"],
+          items: [["nascere", 0], ["morire", 0], ["diventare", 0], ["sposarsi", 0], ["andare in pensione", 0], ["rimanere", 0], ["decidere", 1], ["lavorare", 1], ["studiare", 1], ["aiutare", 1]]
+        },
+        {
+          t: "sort",
+          ask: "Sapere or conoscere?",
+          bins: ["sapere", "conoscere"],
+          items: [["che c'è l'assemblea", 0], ["dove abita Bonaria", 0], ["nuotare", 0], ["a che ora comincia la festa", 0], ["Assunta", 1], ["la città", 1], ["il quartiere", 1], ["il signor Pala", 1]]
+        },
+        {
+          t: "passage",
+          title: "La vita di Mirella",
+          text: "Mirella è nata a Cagliari ___ 1956. ___ diciotto anni ha cominciato a lavorare in un negozio del centro. Ha lavorato lì ___ 1974 ___ 2016. ___ quarantadue anni di lavoro è andata in pensione.",
+          gaps: [
+            { a: "nel", options: ["nel", "in", "al"] },
+            { a: "A", options: ["Con", "A", "Nel"] },
+            { a: "dal", options: ["da", "nel", "dal"] },
+            { a: "al", options: ["a", "al", "nel"] },
+            { a: "Dopo", options: ["Per", "A", "Dopo"] }
+          ],
+          en: "Mirella was born in Cagliari in 1956. At eighteen she started working in a shop in the centre. She worked there from 1974 to 2016. After forty-two years of work she retired."
+        },
+        { t: "transform", how: "imperfect", from: "Conosco bene Assunta.", a: "Conoscevo bene Assunta.", en: "I knew Assunta well." },
+        {
+          t: "transform",
+          how: "imperfect",
+          from: "Non so niente di lei.",
+          a: "Non sapevo niente di lei.",
+          also: ["Non sapevo nulla di lei."],
+          en: "I didn't know anything about her."
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Hai ragione, però è tardi.",
+          a: "Ha ragione, però è tardi.",
+          also: ["Lei ha ragione, però è tardi."],
+          en: "You're right, but it's late. (formal)"
+        },
+        {
+          t: "transform",
+          how: "formal",
+          from: "Sei d'accordo con la proposta?",
+          a: "È d'accordo con la proposta?",
+          also: ["Lei è d'accordo con la proposta?"],
+          en: "Do you agree with the proposal? (formal)"
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "La nonna di Ilenia diventa maestra nel 1960.",
+          a: "La nonna di Ilenia è diventata maestra nel 1960.",
+          en: "Ilenia's grandmother became a teacher in 1960."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Il nonno di Ottavio nasce a Oristano nel 1930.",
+          a: "Il nonno di Ottavio è nato a Oristano nel 1930.",
+          en: "Ottavio's grandfather was born in Oristano in 1930."
+        },
+        {
+          t: "transform",
+          how: "past",
+          from: "Mio padre vive a Milano dal 1980 al 1995.",
+          a: "Mio padre ha vissuto a Milano dal 1980 al 1995.",
+          also: ["Mio padre è vissuto a Milano dal 1980 al 1995."],
+          en: "My father lived in Milan from 1980 to 1995."
+        }
+      ]
     }
   ]
 });

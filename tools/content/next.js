@@ -2094,7 +2094,9 @@ function showView(v, s, alias) {
   const it = v.item, L2 = letters(s);
   if (v.view === "drill") return it.q + "\n\nEnglish: " + it.en + "\n\n" + L.solverOptions(Object.assign({ id: alias, kind: "drills" }, it), s).map((o) => "  " + o.letter + ") " + o.text).join("\n") + (v.point ? "\n\nGrammar point: **" + v.point.label + "**. Answer `point`: `yes` if choosing the right option over the others turns on this point, `no` if the gap tests something else (vocabulary, another form) or the point is only in the words around the gap." : "");
   if (v.view === "open") return it.q.replace("___", "___ (" + it.base + ")") + "\n\nEnglish: " + it.en;
-  if (v.view === "transform") return "Rewrite (" + it.how + "): " + it.from + "\n\nEnglish of the answer: " + it.en;
+  // the solver is told what the learner is told (HOW_SAYS, as js/exercises.js): "past" is the passato prossimo, so a solver
+  // does not also offer the passato remoto, which is right Italian for a life but is not what the task asks
+  if (v.view === "transform") return "Rewrite (" + it.how + ": " + (HOW_SAYS[it.how] || it.how) + "): " + it.from + "\n\nEnglish of the answer: " + it.en;
   if (v.view === "form") return "Text:\n\n" + v.tx.realia.source + "\n\nFields:\n" + it.map((f, j) => "  " + (j + 1) + ". " + f[0]).join("\n");
   if (v.view === "tf") return "Statement: " + it[0];
   if (v.view === "question") return it.q + "\n\n" + L.solverOptions(Object.assign({ id: alias, kind: "dialogueQuestions" }, it), s).map((o) => "  " + o.letter + ") " + o.text).join("\n");

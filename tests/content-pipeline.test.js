@@ -472,7 +472,7 @@ ok(J(F("practice/a1-01.r1.json")).some((x) => x.kind === "tf" && x.item[0] === "
 ok(/on a card or ticket or `Caffè \| 1,10` on a table/.test(pp) && /### realia 0: Tessera\n\n```text\nTessera\nNome: Emma Walker\nCittà: Bologna, in centro/.test(pp), "the practice packet shows a card's rows as \"label: value\", as its rule says");
 must(run("solve", "prepare", "a1-01"), "solve prepare a1-01");
 const sp = fs.readFileSync(F("packets/solve/s1/a1-01.r1.open.md"), "utf8"), sm = fs.readFileSync(F("packets/solve/s1/a1-01.r1.md"), "utf8");
-ok(/___ \(essere\)/.test(sp) && !/options/.test(sp.split("## Items")[1]) && /Rewrite \(negative\)/.test(sp), "the open packet shows typed gaps and transformations without options");
+ok(/___ \(essere\)/.test(sp) && !/options/.test(sp.split("## Items")[1]) && /Rewrite \(negative: make it negative/.test(sp), "the open packet shows typed gaps and transformations without options");
 ok(/### Text T1/.test(sm) && /On text T1/.test(sm) && /Left:/.test(sm) && /Put these in their order/.test(sm), "the main packet shows texts once, then the items");
 refused(run("practice", "import", "a1-01"), /its solve packets are made/, "a round given to the solvers is not gated again");
 solvers("a1-01", { passPlants: "s1" });
