@@ -13876,6 +13876,1076 @@ ITALIANO.register({
           en: "The photo? I sent it to you this morning."
         }
       ]
+    },
+    {
+      id: "a2-15",
+      title: "Coinquilini",
+      subtitle: "A room in a shared flat",
+      goals: [
+        "Read room and flat adverts and ask the right questions about a room",
+        "Say who and what you mean with che and with con cui, in cui, da cui",
+        "Say which is the biggest, the cheapest or the best of a group",
+        "State and understand the rules of a shared home with si",
+        "View a room and agree rent, bills and deposit with its owner"
+      ],
+      qlang: "it",
+      fields: [
+        { en: "room and flat adverts", from: 0, to: 15 },
+        { en: "the flat and furniture beyond A1", from: 16, to: 32 },
+        { en: "living together and house rules", from: 33, to: 42 },
+        { en: "young people and home", from: 43, to: 46 }
+      ],
+      vocab: [
+        ["luminoso", "bright / full of light", "La cucina è la stanza più luminosa della casa.", "The kitchen is the brightest room in the house."],
+        ["spazioso", "spacious", "Il nuovo appartamento è meno spazioso del vecchio.", "The new flat is less spacious than the old one."],
+        ["la vista", "view (from a place)", "Dalla finestra della camera c'è una bella vista sul porto.", "From the bedroom window there's a lovely view of the port."],
+        ["il panorama", "view / panorama", "Dal terrazzo dell'ultimo piano il panorama sulla città è bellissimo.", "From the top-floor terrace the view over the city is gorgeous."],
+        ["il monolocale", "studio flat", "Vivo da solo in un monolocale vicino all'università.", "I live alone in a studio flat near the university."],
+        ["il bilocale", "two-room flat", "Cerchiamo un bilocale in centro, con il balcone.", "We're looking for a two-room flat in the centre, with a balcony."],
+        ["il trilocale", "three-room flat", "Il trilocale ha due camere, un soggiorno, la cucina e il bagno.", "The three-room flat has two bedrooms, a living room, the kitchen and the bathroom."],
+        ["l'attico", "penthouse, top-floor flat", "L'attico è all'ultimo piano e ha un grande terrazzo.", "The penthouse is on the top floor and has a big terrace."],
+        ["la mansarda", "attic flat", "In mansarda d'estate fa molto caldo.", "In the attic flat it's very hot in summer."],
+        ["il posto letto", "bed in a shared room", "Un posto letto in camera doppia costa meno di una camera singola.", "A bed in a double room costs less than a single room."],
+        ["la caparra", "deposit", "Abbiamo pagato due mesi di caparra al proprietario.", "We paid two months' deposit to the owner."],
+        ["le spese", "bills, expenses", "Nell'affitto non sono incluse le spese per la luce e il gas.", "The bills for electricity and gas aren't included in the rent."],
+        ["il metro quadrato", "square metre", "La mia camera misura dodici metri quadrati.", "My room measures twelve square metres."],
+        ["ristrutturato", "renovated", "Il bagno è ristrutturato: è tutto nuovo.", "The bathroom is renovated: everything's new."],
+        ["l'angolo cottura", "kitchenette", "Il monolocale non ha una vera cucina, solo un angolo cottura.", "The studio flat has no real kitchen, just a kitchenette."],
+        ["l'agenzia immobiliare", "estate agency", "Ho trovato l'annuncio sul sito di un'agenzia immobiliare.", "I found the advert on an estate agency's website."],
+        ["la scrivania", "desk", "Studio alla scrivania, davanti alla finestra.", "I study at the desk, in front of the window."],
+        ["la mensola", "shelf", "Metto i libri sulla mensola sopra il letto.", "I put the books on the shelf above the bed."],
+        ["il comodino", "bedside table", "La sera lascio il cellulare sul comodino.", "In the evening I leave my mobile on the bedside table."],
+        ["la cassettiera", "chest of drawers", "Le magliette sono nella cassettiera e le giacche nell'armadio.", "The T-shirts are in the chest of drawers and the jackets in the wardrobe."],
+        ["il materasso", "mattress", "Ho comprato un materasso nuovo per la camera degli ospiti.", "I bought a new mattress for the guest room."],
+        ["la coperta", "blanket", "D'inverno sul letto metto un'altra coperta.", "In winter I put another blanket on the bed."],
+        ["le lenzuola", "sheets", "Le lenzuola si cambiano ogni settimana.", "The sheets are changed every week."],
+        ["la tenda", "curtain", "Chiudi la tenda, c'è troppo sole!", "Close the curtain, there's too much sun!"],
+        ["il tappeto", "rug, carpet", "Sotto il letto c'è un tappeto rosso.", "There's a red rug under the bed."],
+        ["il corridoio", "corridor", "Il bagno è in fondo al corridoio, a destra.", "The bathroom is at the end of the corridor, on the right."],
+        ["il ripostiglio", "storeroom", "La scopa e il detersivo sono nel ripostiglio.", "The broom and the detergent are in the storeroom."],
+        ["la vasca da bagno", "bathtub", "Il bagno non ha la doccia, ma c'è la vasca da bagno.", "The bathroom has no shower, but there's a bathtub."],
+        ["la forma", "shape", "La stanza ha una forma strana, ma è comoda.", "The room has an odd shape, but it's comfortable."],
+        ["rettangolare", "rectangular", "La camera che Agnieszka ha visto è rettangolare.", "The room Agnieszka saw is rectangular."],
+        ["morbido", "soft", "Il materasso della stanza libera è nuovo e morbido.", "The mattress in the free room is new and soft."],
+        ["duro", "hard", "Dormo male: il materasso è troppo duro.", "I'm sleeping badly: the mattress is too hard."],
+        ["smontare", "to take apart", "Per il trasloco abbiamo smontato l'armadio.", "We took the wardrobe apart for the move."],
+        ["il coinquilino", "flatmate (f. la coinquilina)", "Il mio coinquilino lavora di notte e dorme di giorno.", "My flatmate works at night and sleeps during the day."],
+        ["condividere", "to share", "Condivido la cucina e il bagno con due ragazze.", "I share the kitchen and the bathroom with two girls."],
+        ["dividere", "to split, to divide", "Dividiamo la bolletta del gas in tre.", "We split the gas bill three ways."],
+        ["la regola", "rule", "Hai letto le regole sulla porta della cucina?", "Have you read the rules on the kitchen door?"],
+        ["rispettare", "to respect", "Tutti devono rispettare le regole del condominio.", "Everyone must respect the building's rules."],
+        ["disturbare", "to disturb", "Scusa, ti disturbo? Hai un minuto?", "Sorry, am I disturbing you? Have you got a minute?"],
+        ["ospitare", "to have someone to stay", "Questo fine settimana ospito mia sorella.", "This weekend I'm having my sister to stay."],
+        ["il silenzio", "silence", "Dopo mezzanotte nel palazzo c'è silenzio.", "After midnight there's silence in the building."],
+        ["la convivenza", "living together", "La convivenza con un coinquilino non è sempre facile.", "Living with a flatmate isn't always easy."],
+        ["il coniuge", "spouse", "Sul modulo scriva anche il nome del coniuge.", "On the form, also write your spouse's name."],
+        ["lo stereotipo", "stereotype", "È solo uno stereotipo: non tutti gli italiani mangiano la pasta ogni giorno.", "It's just a stereotype: not all Italians eat pasta every day."],
+        ["il luogo comune", "cliché", "Molti luoghi comuni sugli stranieri sono sbagliati.", "Many clichés about foreigners are wrong."],
+        [
+          "mammone",
+          "mummy's boy (f. mammona, rare)",
+          "Mio cugino ha trentacinque anni e vive con i genitori: tutti dicono che è un mammone.",
+          "My cousin is thirty-five and lives with his parents: everyone says he's a mummy's boy."
+        ],
+        ["indipendente", "independent", "A diciotto anni volevo già essere indipendente.", "At eighteen I already wanted to be independent."]
+      ],
+      grammar: [
+        {
+          h: "The relative cui: con cui, in cui, da cui",
+          table: [
+            ["che (who, which, that)", "Il ragazzo che abita in 2A si chiama Kenji.", "The young man who lives in 2A is called Kenji."],
+            ["con cui (with whom, with which)", "È il ragazzo con cui divido la casa.", "He's the young man I share the flat with."],
+            ["in cui (in which)", "Questa è la stanza in cui dormo.", "This is the room I sleep in."],
+            ["da cui (from whom, from which)", "È l'agenzia da cui ho avuto il numero.", "It's the agency I got the number from."],
+            ["di cui (about whom, about which)", "È la stanza di cui ti ho parlato.", "It's the room I told you about."],
+            ["a cui (to whom, to which)", "La proprietaria è la persona a cui paghi l'affitto.", "The owner is the person you pay the rent to."],
+            ["in cui (time)", "Il primo febbraio è il giorno in cui comincia il contratto.", "The first of February is the day the contract starts."]
+          ],
+          tcols: "mie",
+          body: "**Che** (a2-03) joins two sentences when the noun is the subject or the direct object of the second verb: **il ragazzo che abita in 2A**, **la stanza che ho visto**.\n\nWhen the second verb needs a preposition before the noun (**abitare in**, **dividere con**, **parlare di**, **pagare a**, **avere qualcosa da** someone), the preposition comes first and **cui** follows it: **la stanza in cui dormo**, **il ragazzo con cui divido la casa**, **la stanza di cui ti ho parlato**, **la persona a cui paghi l'affitto**, **l'agenzia da cui ho avuto il numero**. The preposition is the one the verb takes: **dividere con** gives **con cui**, **parlare di** gives **di cui**.\n\n**Cui** never changes: masculine or feminine, singular or plural, a person or a thing. In these sentences it takes no article after the preposition: **la stanza in cui dormo**, not \"la stanza nella cui dormo\". Do not repeat the place or the person after **cui** with another word: **la casa in cui abito**, not \"la casa in cui ci abito\".\n\nEnglish can put the preposition at the end, or leave the relative out (the room I sleep in). Italian keeps both, together, at the start: **la stanza in cui dormo**; \"la stanza che dormo\" is wrong.\n\n**In cui** for a place means the same as **dove**, and both are right: **la casa in cui abito** = **la casa dove abito**. After a day or a moment, **in cui** says when: **il giorno in cui comincia il contratto**.",
+          examples: [
+            ["Kenji è il coinquilino con cui Agnieszka dividerà la cucina.", "Kenji is the flatmate Agnieszka will share the kitchen with."],
+            ["Questo è l'appartamento in cui Kenji abita dalla primavera.", "This is the flat Kenji has lived in since the spring."],
+            ["Ecco l'annuncio in cui Agnieszka ha trovato la stanza.", "Here's the advert in which Agnieszka found the room."],
+            ["La signora a cui paghiamo l'affitto abita in un altro quartiere.", "The lady we pay the rent to lives in another neighbourhood."]
+          ]
+        },
+        {
+          h: "The relative superlative: il più ... di, il migliore",
+          table: [
+            ["più + adjective", "È la stanza più luminosa della casa.", "It's the brightest room in the flat."],
+            ["meno + adjective", "È l'annuncio meno caro dei tre.", "It's the least expensive of the three adverts."],
+            ["without the noun", "Questo appartamento è il più bello dei due.", "This flat is the nicer of the two."],
+            ["tra + group", "Il monolocale è il più caro tra gli annunci.", "The studio flat is the most expensive of the adverts."],
+            ["il migliore", "È il migliore dei tre annunci.", "It's the best of the three adverts."],
+            ["il peggiore", "Dal balcone c'è la vista peggiore di tutte.", "From the balcony there's the worst view of all."],
+            ["-issimo (a2-07)", "È una stanza luminosissima.", "It's a really bright room."]
+          ],
+          tcols: "eie",
+          body: "To pick one out of a group, use the article + noun + **più** (or **meno**) + adjective + **di** + the group: **la stanza più grande della casa**, **l'annuncio meno caro dei tre**. The article stands before the noun and is not repeated before **più**: **la stanza più grande**, not \"la stanza la più grande\".\n\nWithout the noun, the article goes before **più**: **È la più luminosa della casa.** **Questo è il più bello dei due.**\n\n**Di** joins the article of the group: **del palazzo**, **dello stadio**, **della casa**, **dell'appartamento**, **dei tre**, **degli annunci**, **delle stanze**; a city takes no article: **il quartiere più tranquillo di Cagliari**. Where English often says 'in' (the biggest room in the flat), Italian says **di**. **Tra** or **fra** + the group says the same: **il più caro tra gli annunci**.\n\n**Buono** gives **il migliore** and **cattivo** gives **il peggiore**, after or before the noun: **la stanza migliore** or **la migliore stanza**, **la vista peggiore di tutte**. **Il più buono** is also said, but only of food and of kind people (**la pizza più buona del quartiere**); for anything else, such as a room, an advert or a choice, say **il migliore**: **la stanza migliore**, not \"la stanza più buona\". **Meglio** and **peggio** (a2-07) are adverbs and do not mean 'the best one': **il migliore dei tre annunci**, not \"il meglio dei tre annunci\".\n\nWith **il più** and **il meno** you compare with a group; **-issimo** (a2-07) compares with nothing: **una stanza luminosissima** is a very bright room, **la stanza più luminosa della casa** is the brightest one in the flat. Floors above the tenth: **l'undicesimo piano**, **il dodicesimo piano** (Le basi).",
+          examples: [
+            ["La stanza libera è la più grande dell'appartamento.", "The free room is the biggest in the flat."],
+            ["Il posto letto in camera doppia è l'offerta più economica dei tre annunci.", "The bed in a double room is the cheapest offer of the three adverts."],
+            ["Il monolocale è all'undicesimo piano: è il piano più alto tra gli annunci.", "The studio flat is on the eleventh floor: it's the highest floor among the adverts."],
+            ["Per Agnieszka la cosa migliore della stanza è la finestra sul porto.", "For Agnieszka the best thing about the room is the window onto the port."]
+          ]
+        },
+        {
+          h: "Si impersonale",
+          table: [
+            ["people in general", "Qui si vive bene.", "People live well here."],
+            ["singular noun", "L'affitto si paga entro il cinque del mese.", "The rent is paid by the fifth of the month."],
+            ["plural noun", "Le spese si dividono a metà.", "The bills are split in half."],
+            ["negative", "In casa non si fuma.", "There's no smoking in the flat."],
+            ["with potere, one thing", "Si può usare la lavatrice la sera?", "Can you use the washing machine in the evening?"],
+            ["with potere, several things", "Si possono ospitare amici per due notti.", "You can have friends to stay for two nights."],
+            ["with dovere", "Dopo le undici si deve fare silenzio.", "After eleven you have to keep quiet."],
+            ["question", "Come si accende il riscaldamento?", "How do you turn the heating on?"]
+          ],
+          tcols: "eie",
+          body: "**Si** + a verb in the third person says what people in general do, or what is done, without saying who. English uses 'you', 'people', 'one' or a passive: **Qui si vive bene.** **In casa non si fuma.**\n\nWhen the verb has a noun as the thing done, the verb agrees with that noun: a singular noun takes a singular verb (**L'affitto si paga entro il cinque del mese.**), a plural noun a plural verb (**Le spese si dividono a metà.**, **Il bagno e la cucina si puliscono a turno.**). With **potere** and **dovere** + infinitive, the modal agrees in the same way: **si può usare la lavatrice**, **si possono ospitare amici**, **si deve fare silenzio**, **si devono pagare le bollette**.\n\nIn the negative, **non** comes before **si**: **non si fuma**. Questions use the same form: **Si può fumare?** **Come si accende il riscaldamento?** You already know it from **Come si dice?** and **si prega di**, and adverts use it too: **Affittasi** is **si affitta** written as one word. Do not mix it up with a reflexive verb: in **Kenji si alza presto** Kenji gets himself up; in **si fa silenzio** nobody is named.\n\nTwo new past participles: **dividere** → **diviso** (**Abbiamo diviso le spese a metà.**) and **condividere** → **condiviso** (**Ho condiviso la camera con mia sorella per dieci anni.**).",
+          examples: [
+            ["A Cagliari d'inverno non si usa molto il riscaldamento.", "In Cagliari people don't use the heating much in winter."],
+            ["In una casa condivisa non si fa rumore di notte, ma si possono invitare amici a cena.", "In a shared home people don't make noise at night, but they can invite friends to dinner."],
+            ["Kenji ha condiviso l'appartamento con un altro ragazzo fino a dicembre.", "Kenji shared the flat with another young man until December."],
+            ["Al ristorante abbiamo diviso il conto a metà.", "At the restaurant we split the bill in half."]
+          ]
+        }
+      ],
+      phrases: [
+        ["Chiamo per l'annuncio della stanza. È ancora disponibile?", "I'm calling about the advert for the room. Is it still available?"],
+        ["Fai come a casa tua.", "Make yourself at home."],
+        ["Posso passare a vederla domani sera?", "Can I come round to see it tomorrow evening?"],
+        ["Perfetto, allora ci sentiamo stasera.", "Perfect, so we'll talk this evening."],
+        ["Fammi sapere entro stasera, per favore.", "Let me know by this evening, please."],
+        ["Cerco una stanza in un appartamento condiviso.", "I'm looking for a room in a shared flat."],
+        ["È la camera più silenziosa della casa.", "It's the quietest room in the flat."],
+        ["Ti presento la ragazza con cui divido la cucina.", "Let me introduce the girl I share the kitchen with."],
+        ["Dividiamo le bollette a metà?", "Shall we split the bills in half?"],
+        ["Di chi è il turno per il bagno?", "Whose turn is it to do the bathroom?"],
+        ["Questa settimana è il mio turno.", "This week it's my turn."],
+        ["Scusa, potresti fare un po' meno rumore?", "Sorry, could you make a bit less noise?"],
+        ["Sabato una mia amica può dormire qui?", "Can a friend of mine sleep here on Saturday?"],
+        ["Mi dà fastidio il rumore della lavatrice.", "The noise of the washing machine bothers me."],
+        ["Benvenuta! Questa è la tua camera.", "Welcome! This is your room."],
+        ["Ti faccio sapere domani.", "I'll let you know tomorrow."],
+        ["Quanti coinquilini ci sono nell'appartamento?", "How many flatmates are there in the flat?"],
+        ["L'appartamento è ristrutturato?", "Is the flat renovated?"],
+        ["La casa è vicina ai mezzi pubblici?", "Is the flat close to public transport?"],
+        ["Purtroppo questa stanza è troppo cara per me.", "Unfortunately this room is too expensive for me."]
+      ],
+      dialogue: {
+        title: "Quale appartamento?",
+        setting: "Thursday 9 January, about 13:00, the kitchen of the Istituto Talassa at lunchtime. Agnieszka has seen two rooms to rent, one in flat 2A of vico Lumarina 7 and one in a flat on the edge of town; she has shown Ingrid her photos of both and told her about them, and now they talk them over.",
+        cast: { Agnieszka: "f", Ingrid: "f" },
+        lines: [
+          ["Agnieszka", "Allora, quale appartamento preferisci? Quello in centro o quello in periferia?", "So, which flat do you prefer? The one in the centre or the one on the outskirts?"],
+          ["Ingrid", "Quello in centro è più piccolo, ma è luminosissimo.", "The one in the centre is smaller, but it's really bright."],
+          ["Agnieszka", "Sì, però l'affitto è più alto: trecentoventi euro invece di duecentosessanta.", "Yes, but the rent is higher: three hundred and twenty euros instead of two hundred and sixty."],
+          ["Ingrid", "È vero, ma in centro non ti serve la macchina. I mezzi pubblici sono migliori.", "True, but in the centre you don't need a car. Public transport is better."],
+          ["Agnieszka", "In periferia però c'è meno traffico e l'aria è più pulita.", "On the outskirts, though, there's less traffic and the air is cleaner."],
+          ["Ingrid", "E il quartiere è tranquillo come un paese. Forse troppo tranquillo!", "And the neighbourhood is as quiet as a village. Maybe too quiet!"],
+          ["Agnieszka", "A me piace. E poi la casa in periferia ha il balcone più grande.", "I like it. And besides, the place on the outskirts has the bigger balcony."],
+          ["Ingrid", "Ma la vista è peggiore: dal balcone vedi solo il parcheggio.", "But the view is worse: from the balcony you only see the car park."],
+          ["Agnieszka", "Hai ragione. Dalla stanza in centro, invece, vedo il porto.", "You're right. From the room in the centre, though, I can see the port."],
+          ["Ingrid", "Secondo me è meglio spendere un po' di più e vivere bene.", "In my opinion it's better to spend a bit more and live well."],
+          ["Agnieszka", "E la casa in cui abita Kenji ha anche la vasca da bagno!", "And the flat Kenji lives in has a bathtub too!"],
+          ["Ingrid", "Vedi? In quel palazzo si vive bene: lo so, abito al piano di sopra.", "See? People live well in that building: I know, I live on the floor above."],
+          ["Agnieszka", "Va bene, d'accordo. Prendo quello in centro: è il più bello dei due.", "All right, agreed. I'll take the one in the centre: it's the nicer of the two."],
+          ["Ingrid", "Benissimo! Chiama subito la proprietaria.", "Great! Call the owner right away."]
+        ],
+        questions: [
+          {
+            q: "Quanto costa l'affitto della stanza in centro?",
+            options: ["Seicento euro", "Trecentoventi euro", "Duecentosessanta euro"],
+            a: 1,
+            en: "How much is the rent of the room in the centre?"
+          },
+          {
+            q: "Com'è l'appartamento in centro, secondo Ingrid?",
+            options: ["Più economico, con un balcone grande", "Più grande e più tranquillo", "Più piccolo, ma luminosissimo"],
+            a: 2,
+            en: "What is the flat in the centre like, according to Ingrid?"
+          },
+          {
+            q: "Perché, secondo Ingrid, in centro non serve la macchina?",
+            options: ["Perché i mezzi pubblici sono migliori", "Perché l'aria è più pulita", "Perché c'è meno traffico"],
+            a: 0,
+            en: "Why, according to Ingrid, don't you need a car in the centre?"
+          },
+          {
+            q: "Secondo Agnieszka, qual è un vantaggio della periferia?",
+            options: ["La vista sul porto", "I mezzi pubblici", "Meno traffico e aria più pulita"],
+            a: 2,
+            evidence: "In periferia però c'è meno traffico e l'aria è più pulita.",
+            why: {
+              "La vista sul porto": "the port is seen from the other flat, not from the one on the edge of town",
+              "I mezzi pubblici": "Ingrid says public transport is better in the centre"
+            },
+            en: "According to Agnieszka, what is an advantage of the edge of town?"
+          },
+          {
+            q: "Che cosa si vede dal balcone della casa in periferia?",
+            options: ["Solo il parcheggio", "Il porto", "Tutta la città"],
+            a: 0,
+            en: "What can you see from the balcony of the place on the outskirts?"
+          },
+          {
+            q: "Che cosa ha di speciale la casa in cui abita Kenji?",
+            options: ["Un grande terrazzo", "La vasca da bagno", "Un balcone sul parcheggio"],
+            a: 1,
+            en: "What is special about the flat Kenji lives in?"
+          }
+        ],
+        order: [[0, 3]]
+      },
+      drills: [
+        {
+          q: "Kenji è il ragazzo ___ abita al secondo piano.",
+          a: "che",
+          options: ["a cui", "di cui", "che"],
+          en: "Kenji is the young man who lives on the second floor.",
+          g: 0
+        },
+        {
+          q: "La stanza ___ Agnieszka ha visto mercoledì è la più luminosa dell'appartamento.",
+          a: "che",
+          options: ["a cui", "che", "con cui"],
+          en: "The room Agnieszka saw on Wednesday is the brightest in the flat.",
+          g: 0
+        },
+        {
+          q: "Ingrid è l'amica ___ Agnieszka parla delle due stanze.",
+          a: "con cui",
+          options: ["in cui", "che", "con cui"],
+          en: "Ingrid is the friend Agnieszka talks with about the two rooms.",
+          g: 0,
+          also: ["a cui"]
+        },
+        {
+          q: "Il ragazzo ___ Agnieszka dividerà il bagno si chiama Kenji.",
+          a: "con cui",
+          options: ["da cui", "in cui", "con cui"],
+          en: "The young man Agnieszka will share the bathroom with is called Kenji.",
+          g: 0
+        },
+        {
+          q: "Ecco il trilocale ___ vivono due studentesse.",
+          a: "in cui",
+          options: ["in cui ci", "in cui", "che"],
+          en: "Here's the three-room flat two female students live in.",
+          g: 0,
+          also: ["dove"]
+        },
+        {
+          q: "Il palazzo ___ abita Ingrid è in vico Lumarina.",
+          a: "in cui",
+          options: ["nella cui", "in cui", "con cui"],
+          en: "The building Ingrid lives in is in vico Lumarina.",
+          g: 0,
+          also: ["dove"]
+        },
+        {
+          q: "Ho chiamato l'agenzia immobiliare ___ ho ricevuto l'annuncio del monolocale.",
+          a: "da cui",
+          options: ["da cui", "con cui", "che"],
+          en: "I called the estate agency I received the advert for the studio flat from.",
+          g: 0
+        },
+        {
+          q: "La finestra ___ Agnieszka vede il porto è nella stanza libera.",
+          a: "da cui",
+          options: ["con cui", "da cui", "che"],
+          en: "The window Agnieszka sees the port from is in the free room.",
+          g: 0
+        },
+        {
+          q: "Kenji è il ragazzo ___ Agnieszka riceve la chiave.",
+          a: "da cui",
+          options: ["a cui", "che", "da cui"],
+          en: "Kenji is the young man Agnieszka gets the key from.",
+          g: 0
+        },
+        {
+          q: "Il monolocale ___ parla l'annuncio dell'agenzia è all'undicesimo piano.",
+          a: "di cui",
+          options: ["in cui", "che", "di cui"],
+          en: "The studio flat the agency's advert talks about is on the eleventh floor.",
+          g: 0
+        },
+        {
+          q: "Il codice fiscale è un documento ___ Agnieszka ha bisogno per il contratto.",
+          a: "di cui",
+          options: ["che", "a cui", "di cui"],
+          en: "The codice fiscale is a document Agnieszka needs for the contract.",
+          g: 0
+        },
+        {
+          q: "La proprietaria è la signora ___ Agnieszka ha telefonato martedì.",
+          a: "a cui",
+          options: ["di cui", "che", "a cui"],
+          en: "The owner is the lady Agnieszka phoned on Tuesday.",
+          g: 0
+        },
+        {
+          q: "La proprietaria è la persona ___ Agnieszka dà la caparra sabato.",
+          a: "a cui",
+          options: ["a cui", "che", "in cui"],
+          en: "The owner is the person Agnieszka gives the deposit to on Saturday.",
+          g: 0
+        },
+        {
+          q: "Venerdì trentuno è il giorno ___ Agnieszka si trasferisce in vico Lumarina.",
+          a: "in cui",
+          options: ["in cui", "con cui", "a cui"],
+          en: "Friday the thirty-first is the day Agnieszka moves to vico Lumarina.",
+          g: 0
+        },
+        {
+          q: "Il lunedì è il giorno ___ cambia il turno delle pulizie.",
+          a: "in cui",
+          options: ["in cui", "con cui", "di cui"],
+          en: "Monday is the day the cleaning turn changes.",
+          g: 0
+        },
+        {
+          q: "L'inquilino ___ abitava in questa stanza è andato via a dicembre.",
+          a: "che",
+          options: ["a cui", "in cui", "che"],
+          en: "The tenant who lived in this room left in December.",
+          g: 0
+        },
+        {
+          q: "Il primo annuncio ___ Agnieszka ha letto martedì è quello della stanza in vico Lumarina.",
+          a: "che",
+          options: ["a cui", "che", "con cui"],
+          en: "The first advert Agnieszka read on Tuesday is the one for the room in vico Lumarina.",
+          g: 0
+        },
+        {
+          q: "Agnieszka è la collega ___ Ingrid è uscita in barca a novembre.",
+          a: "con cui",
+          options: ["di cui", "con cui", "a cui"],
+          en: "Agnieszka is the colleague Ingrid went out on the boat with in November.",
+          g: 0
+        },
+        {
+          q: "Le due studentesse ___ cercano una coinquilina abitano in periferia.",
+          a: "che",
+          options: ["di cui", "che", "in cui"],
+          en: "The two female students who are looking for a flatmate live on the edge of town.",
+          g: 0
+        },
+        {
+          q: "La cucina ___ Agnieszka e Kenji mangeranno ha un balcone.",
+          a: "in cui",
+          options: ["che", "a cui", "in cui"],
+          en: "The kitchen Agnieszka and Kenji will eat in has a balcony.",
+          g: 0,
+          also: ["dove"]
+        },
+        {
+          q: "Centottanta euro al mese per il posto letto: è il prezzo più conveniente ___ tre annunci.",
+          a: "dei",
+          options: ["delle", "dei", "degli"],
+          en: "A hundred and eighty euros a month for the bed: it's the best-value price in the three adverts.",
+          g: 1,
+          also: ["tra i", "fra i"]
+        },
+        {
+          q: "L'attico ha il panorama più bello ___ città.",
+          a: "della",
+          options: ["della", "del", "che la"],
+          en: "The penthouse has the most beautiful view in the city.",
+          g: 1
+        },
+        { q: "Gavino è il pescatore più anziano ___ porto.", a: "del", options: ["del", "dello", "dal"], en: "Gavino is the oldest fisherman in the port.", g: 1 },
+        { q: "Questo è il posto più caro ___ stadio.", a: "dello", options: ["del", "degli", "dello"], en: "This is the most expensive seat in the stadium.", g: 1 },
+        {
+          q: "Rahul è il più giovane ___ ingegneri della sua azienda.",
+          a: "degli",
+          options: ["delle", "dei", "degli"],
+          en: "Rahul is the youngest of the engineers at his company.",
+          g: 1,
+          also: ["tra gli", "fra gli"]
+        },
+        {
+          q: "Lucrezia è la più brava ___ avvocate dello studio.",
+          a: "delle",
+          options: ["degli", "delle", "della"],
+          en: "Lucrezia is the most capable of the lawyers at the practice.",
+          g: 1,
+          also: ["tra le", "fra le"]
+        },
+        { q: "Ottavio fa il pane ___ buono di Oristano.", a: "più", options: ["più", "la più", "il più"], en: "Ottavio makes the tastiest bread in Oristano.", g: 1 },
+        { q: "Ilenia è la veterinaria ___ brava di Nuoro.", a: "più", options: ["più", "il più", "la più"], en: "Ilenia is the most capable vet in Nuoro.", g: 1 },
+        {
+          q: "L'attico costa seicento euro al mese: è ___ caro dei tre annunci.",
+          a: "il più",
+          options: ["più", "la più", "il più"],
+          en: "The penthouse costs six hundred euros a month: it's the most expensive of the three adverts.",
+          g: 1
+        },
+        {
+          q: "Kenji ha ventisette anni e Agnieszka ventiquattro: Kenji è ___ grande di Agnieszka.",
+          a: "più",
+          options: ["più", "la più", "il più"],
+          en: "Kenji is twenty-seven and Agnieszka twenty-four: Kenji is older than Agnieszka.",
+          g: 1
+        },
+        {
+          q: "Agnieszka ha visto due stanze e ha scelto ___ bella delle due.",
+          a: "la più",
+          options: ["la più", "il più", "più"],
+          en: "Agnieszka saw two rooms and chose the nicer of the two.",
+          g: 1
+        },
+        {
+          q: "La stanza in centro costa trecentoventi euro, quella in periferia duecentosessanta: quella in periferia è la ___ cara delle due.",
+          a: "meno",
+          options: ["meno", "più", "molto"],
+          en: "The room in the centre costs three hundred and twenty euros, the one on the edge of town two hundred and sixty: the one on the edge of town is the less expensive of the two.",
+          g: 1
+        },
+        {
+          q: "Per Ingrid, la stanza in centro è la ___ delle due.",
+          a: "migliore",
+          options: ["più buona", "migliore", "meglio"],
+          en: "For Ingrid, the room in the centre is the better of the two.",
+          g: 1
+        },
+        {
+          q: "Questo è il ___ annuncio della settimana: una stanza in centro a duecento euro!",
+          a: "migliore",
+          options: ["più buono", "meglio", "migliore"],
+          en: "This is the best advert of the week: a room in the centre for two hundred euros!",
+          g: 1
+        },
+        {
+          q: "Questo è ___ ristorante di pesce di Cagliari.",
+          a: "il migliore",
+          options: ["il migliore", "il più bene", "il meglio"],
+          en: "This is the best fish restaurant in Cagliari.",
+          g: 1
+        },
+        {
+          q: "In periferia si dorme ___ : il quartiere è meno rumoroso.",
+          a: "meglio",
+          options: ["il migliore", "meglio", "migliore"],
+          en: "People sleep better on the edge of town: the neighbourhood is less noisy.",
+          g: 1
+        },
+        {
+          q: "Il monolocale dell'agenzia ha un grande svantaggio: è ___ .",
+          a: "carissimo",
+          options: ["il più caro di", "carissima", "carissimo"],
+          en: "The agency's studio flat has one big drawback: it's really expensive.",
+          g: 1
+        },
+        {
+          q: "Ti faccio vedere la stanza ___ dell'appartamento.",
+          a: "più grande",
+          options: ["la più grande", "più grande", "grandissima"],
+          en: "I'll show you the biggest room in the flat.",
+          g: 1
+        },
+        {
+          q: "Il bilocale di Rosalba è il più spazioso ___ palazzo.",
+          a: "del",
+          options: ["che il", "del", "dal"],
+          en: "Rosalba's two-room flat is the most spacious in the building.",
+          g: 1
+        },
+        {
+          q: "Le spese della luce e del gas ___ in tre.",
+          a: "si dividono",
+          options: ["si divide", "si dividono", "si dividiamo"],
+          en: "The electricity and gas bills are split three ways.",
+          g: 2,
+          base: "dividere",
+          typed: true
+        },
+        {
+          q: "L'affitto del monolocale ___ all'agenzia.",
+          a: "si paga",
+          options: ["si pagano", "si paghiamo", "si paga"],
+          en: "The rent for the studio flat is paid to the agency.",
+          g: 2,
+          base: "pagare",
+          typed: true
+        },
+        {
+          q: "In questo palazzo le scale ___ ogni venerdì.",
+          a: "si puliscono",
+          options: ["si pulisce", "si puliamo", "si puliscono"],
+          en: "In this building the stairs are cleaned every Friday.",
+          g: 2,
+          base: "pulire",
+          typed: true
+        },
+        {
+          q: "Il bagno si ___ una volta alla settimana.",
+          a: "pulisce",
+          options: ["puliscono", "puliamo", "pulisce"],
+          en: "The bathroom is cleaned once a week.",
+          g: 2,
+          base: "pulire",
+          typed: true
+        },
+        {
+          q: "Il frigorifero ___ con il coinquilino.",
+          a: "si condivide",
+          options: ["si condividono", "si condividiamo", "si condivide"],
+          en: "The fridge is shared with the flatmate.",
+          g: 2,
+          base: "condividere",
+          typed: true
+        },
+        {
+          q: "Le coperte ___ una volta al mese.",
+          a: "si lavano",
+          options: ["si lavano", "si lava", "si laviamo"],
+          en: "The blankets are washed once a month.",
+          g: 2,
+          base: "lavare",
+          typed: true
+        },
+        {
+          q: "Le biciclette ___ mettere nel ripostiglio.",
+          a: "si possono",
+          options: ["si può", "si possono", "si possiamo"],
+          en: "Bicycles can be put in the storeroom.",
+          g: 2,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "La lavatrice ___ usare fino alle dieci di sera.",
+          a: "si può",
+          options: ["si possono", "si può", "si possiamo"],
+          en: "The washing machine can be used until ten in the evening.",
+          g: 2,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "In cucina ___ ascoltare la musica fino alle undici.",
+          a: "si può",
+          options: ["si possono", "si puoi", "si può"],
+          en: "In the kitchen people can listen to music until eleven.",
+          g: 2,
+          base: "potere",
+          typed: true
+        },
+        {
+          q: "In camera ___ : la proprietaria è molto severa.",
+          a: "non si fuma",
+          options: ["si non fuma", "non si fuma", "non si fumano"],
+          en: "There's no smoking in the bedroom: the owner is very strict.",
+          g: 2
+        },
+        {
+          q: "Dopo le undici di sera ___ rumore.",
+          a: "non si fa",
+          options: ["si non fa", "non si fanno", "non si fa"],
+          en: "After eleven in the evening you don't make noise.",
+          g: 2
+        },
+        {
+          q: "Prima di ospitare un amico ___ parlare con il coinquilino.",
+          a: "si deve",
+          options: ["si dobbiamo", "si devono", "si deve"],
+          en: "Before having a friend to stay, one has to talk to the flatmate.",
+          g: 2,
+          base: "dovere",
+          typed: true
+        },
+        {
+          q: "Le bollette ___ pagare entro la fine del mese.",
+          a: "si devono",
+          options: ["si dobbiamo", "si devono", "si deve"],
+          en: "The bills have to be paid by the end of the month.",
+          g: 2,
+          base: "dovere",
+          typed: true
+        },
+        {
+          q: "Scusa, come ___ questo forno?",
+          a: "si usa",
+          options: ["si usiamo", "si usano", "si usa"],
+          en: "Sorry, how is this oven used?",
+          g: 2,
+          base: "usare",
+          typed: true
+        },
+        {
+          q: "A Cagliari ___ bene: c'è il mare e d'inverno non fa molto freddo.",
+          a: "si vive",
+          options: ["si vive", "si viviamo", "si vivono"],
+          en: "People live well in Cagliari: there's the sea and in winter it isn't very cold.",
+          g: 2,
+          base: "vivere",
+          typed: true
+        },
+        {
+          q: "Noi a casa ceniamo alle nove. → A casa ___ alle nove.",
+          a: "si cena",
+          options: ["si ceniamo", "si cena", "si cenano"],
+          en: "At home we have dinner at nine. → At home people have dinner at nine.",
+          g: 2,
+          base: "cenare",
+          typed: true
+        },
+        {
+          q: "Qui la gente paga in contanti. → Qui ___ in contanti.",
+          a: "si paga",
+          options: ["si pagano", "si paga", "si paghiamo"],
+          en: "Here people pay in cash. → Here you pay in cash.",
+          g: 2,
+          base: "pagare",
+          typed: true
+        },
+        {
+          q: "Ieri sera Michele e i suoi amici ___ il conto in tre.",
+          a: "hanno diviso",
+          options: ["hanno dividuto", "sono divisi", "hanno diviso"],
+          en: "Last night Michele and his friends split the bill three ways.",
+          g: 2,
+          base: "dividere",
+          typed: true
+        },
+        {
+          q: "Il mese scorso io e mia sorella ___ le bollette a metà.",
+          a: "abbiamo diviso",
+          options: ["si dividiamo", "abbiamo dividuto", "abbiamo diviso"],
+          en: "Last month my sister and I split the bills in half.",
+          g: 2,
+          base: "dividere",
+          typed: true
+        },
+        {
+          q: "Per tre anni Rahul ___ un bilocale con un collega.",
+          a: "ha condiviso",
+          options: ["ha condivisito", "ha condiviso", "ha condividuto"],
+          en: "For three years Rahul shared a two-room flat with a colleague.",
+          g: 2,
+          base: "condividere",
+          typed: true
+        },
+        {
+          q: "Gennaio è il mese più freddo ___ anno, ma a Cagliari non nevica.",
+          a: "dell'",
+          options: ["del", "dello", "dell'"],
+          en: "January is the coldest month of the year, but it doesn't snow in Cagliari.",
+          g: 1
+        },
+        {
+          q: "Secondo Ingrid, la casa in periferia è la ___ delle due.",
+          a: "peggiore",
+          options: ["più male", "peggio", "peggiore"],
+          en: "According to Ingrid, the place on the edge of town is the worse of the two.",
+          g: 1
+        },
+        {
+          q: "In periferia i mezzi pubblici funzionano ___ che in centro.",
+          a: "peggio",
+          options: ["il peggiore", "peggiore", "peggio"],
+          en: "On the edge of town public transport works worse than in the centre.",
+          g: 1
+        },
+        {
+          q: "Di notte in condominio non si ___: i vicini dormono.",
+          a: "disturba",
+          options: ["disturbano", "disturbiamo", "disturba"],
+          en: "At night in a block of flats nobody makes a disturbance: the neighbours are asleep.",
+          g: 2
+        },
+        {
+          q: "Per una buona convivenza tra coinquilini si ___ sempre le regole.",
+          a: "rispettano",
+          options: ["rispettiamo", "rispetta", "rispettano"],
+          en: "For flatmates to live well together, the rules are always respected.",
+          g: 2
+        },
+        {
+          q: "Per andare in mansarda si ___ a piedi: non c'è l'ascensore.",
+          a: "sale",
+          options: ["salgono", "sale", "saliamo"],
+          en: "To get to the attic flat, people walk up: there's no lift.",
+          g: 2
+        },
+        {
+          q: "Vico Lumarina è la via ___ abitano Kenji e Ingrid.",
+          a: "dove",
+          options: ["che", "dove", "di cui"],
+          en: "Vico Lumarina is the street where Kenji and Ingrid live.",
+          g: 0,
+          also: ["in cui"]
+        },
+        {
+          q: "Da studentessa, Lucrezia ___ un trilocale con due amiche.",
+          a: "ha condiviso",
+          options: ["ha condividuto", "ha condiviso", "è condivisa"],
+          en: "As a student, Lucrezia shared a three-room flat with two friends.",
+          g: 2
+        },
+        {
+          q: "Efisio è il vicino ___ Ingrid ha scambiato le chiavi a settembre.",
+          a: "con cui",
+          options: ["da cui", "in cui", "con cui"],
+          en: "Efisio is the neighbour Ingrid swapped keys with in September.",
+          g: 0
+        },
+        {
+          q: "In questa casa i piatti si ___ subito dopo cena.",
+          a: "lavano",
+          options: ["lava", "lavano", "laviamo"],
+          en: "In this flat the dishes are washed straight after dinner.",
+          g: 2
+        },
+        {
+          q: "In Italia le bollette si ___ anche all'ufficio postale.",
+          a: "pagano",
+          options: ["paghiamo", "pagano", "paga"],
+          en: "In Italy bills are also paid at the post office.",
+          g: 2
+        },
+        {
+          q: "La sera i rifiuti si ___ nei cassonetti del cortile.",
+          a: "buttano",
+          options: ["butta", "buttiamo", "buttano"],
+          en: "In the evening the rubbish is thrown into the bins in the courtyard.",
+          g: 2
+        },
+        {
+          q: "Per il cambio di residenza si ___ anche i dati del coniuge.",
+          a: "danno",
+          options: ["diamo", "dà", "danno"],
+          en: "For a change of residence the spouse's details are also given.",
+          g: 2
+        }
+      ],
+      pratica: {
+        title: "Una visita alla stanza in affitto",
+        setting: "Wednesday evening, 8 January, at half past six: the owner of flat 2A in vico Lumarina 7 opens the door to Agnieszka, who phoned her the day before and has come to view the free room.",
+        cast: { Proprietaria: "f", Agnieszka: "f" },
+        learner: "Agnieszka",
+        lines: [
+          ["Proprietaria", "Buonasera! Lei è la ragazza che mi ha telefonato ieri per l'annuncio?", "Good evening! Are you the young woman who phoned me yesterday about the advert?"],
+          ["Agnieszka", "Sì, sono io, Agnieszka Nowak. Piacere!", "Yes, that's me, Agnieszka Nowak. Nice to meet you!"],
+          ["Proprietaria", "Piacere mio. Prego, si accomodi. Venga, Le faccio vedere la stanza.", "The pleasure's mine. Please come in. Come, I'll show you the room."],
+          ["Agnieszka", "Che bella stanza! Quanti metri quadrati sono?", "What a lovely room! How many square metres is it?"],
+          [
+            "Proprietaria",
+            "Quattordici. Ha una forma rettangolare, è la più grande e la più luminosa dell'appartamento, e ha la finestra sul porto. C'è già tutto: il letto, la scrivania, la cassettiera, il comodino, due mensole, l'armadio, le tende e il tappeto. Il materasso è nuovo: provi, è morbido, non troppo duro. Le lenzuola e le coperte, però, deve portarle Lei.",
+            "Fourteen. It's rectangular in shape, the biggest and brightest in the flat, and its window looks onto the port. Everything is already here: the bed, the desk, the chest of drawers, the bedside table, two shelves, the wardrobe, the curtains and the rug. The mattress is new: try it, it's soft, not too hard. The sheets and blankets, though, you have to bring yourself."
+          ],
+          ["Agnieszka", "D'accordo, le lenzuola le porto io. E il bagno?", "Fine, I'll bring the sheets. And the bathroom?"],
+          [
+            "Proprietaria",
+            "È in fondo al corridoio, con la vasca da bagno. Lì a destra c'è il ripostiglio in cui Kenji, il ragazzo con cui dividerà la cucina, mette i pezzi di ricambio per le biciclette.",
+            "It's at the end of the corridor, with a bathtub. There on the right is the storeroom where Kenji, the young man you'll share the kitchen with, puts the spare parts for bicycles."
+          ],
+          ["Agnieszka", "Nell'annuncio c'è scritto \"più spese\". Che cosa è incluso nell'affitto? E per la caparra?", "The advert says \"plus expenses\". What's included in the rent? And what about the deposit?"],
+          [
+            "Proprietaria",
+            "Nell'affitto ci sono le spese del condominio, ma non le bollette: quelle si dividono a metà con Kenji, circa quaranta euro al mese a testa. L'affitto, trecentoventi euro, si paga entro il cinque. La caparra è di due mesi: seicentoquaranta euro. Il contratto è di un anno, dal primo febbraio.",
+            "The building's charges are in the rent, but not the bills: those are split in half with Kenji, about forty euros a month each. The rent, three hundred and twenty euros, is paid by the fifth. The deposit is two months: six hundred and forty euros. The contract is for one year, from the first of February."
+          ],
+          ["Agnieszka", "E le regole? Si può fumare sul balcone? Si possono ospitare amici?", "And the rules? Can you smoke on the balcony? Can you have friends to stay?"],
+          [
+            "Proprietaria",
+            "Non si fuma, né in casa né sul balcone. Gli ospiti invece possono restare al massimo due notti, ma prima bisogna dirlo al coinquilino.",
+            "There's no smoking, either in the flat or on the balcony. Guests, on the other hand, can stay two nights at most, but you have to tell the flatmate first."
+          ],
+          ["Agnieszka", "Va bene, io non fumo. Le faccio sapere entro venerdì, grazie! Arrivederci.", "All right, I don't smoke. I'll let you know by Friday, thank you! Goodbye."]
+        ],
+        phrases: [
+          ["Saying you phoned about the advert", "Ho telefonato per l'annuncio della stanza.", "I phoned about the advert for the room."],
+          ["Asking how big the room is", "Quanti metri quadrati ha la stanza?", "How many square metres is the room?"],
+          ["Asking what furniture there is", "Che mobili ci sono nella stanza?", "What furniture is there in the room?"],
+          ["Asking whether the bills are included", "Le spese sono incluse?", "Are the bills included?"],
+          ["Asking about the deposit", "Quanto devo pagare di caparra?", "How much do I have to pay as a deposit?"],
+          ["Asking from when the room is free", "Da quando è libera la stanza?", "From when is the room free?"],
+          ["Asking whether you may smoke", "Si può fumare?", "Can you smoke?"],
+          ["Asking whether you may have guests", "Posso ospitare qualche volta un'amica?", "Can I sometimes have a friend to stay?"],
+          ["Asking how long the contract is", "Quanto dura il contratto?", "How long is the contract?"],
+          ["Saying you will let them know", "Le faccio sapere entro venerdì.", "I'll let you know by Friday."]
+        ],
+        tf: [
+          ["Agnieszka ha telefonato alla proprietaria il giorno prima della visita.", true, "Agnieszka phoned the owner the day before the visit.", 0],
+          ["La stanza ha dodici metri quadrati.", false, "The room is twelve square metres.", 4],
+          ["Nella stanza mancano ancora la scrivania e l'armadio.", false, "The desk and the wardrobe are still missing from the room.", 4],
+          ["Agnieszka deve portare le lenzuola e le coperte.", true, "Agnieszka has to bring the sheets and the blankets.", 4],
+          ["Il bagno ha la doccia, ma non la vasca.", false, "The bathroom has a shower, but no bathtub.", 6],
+          ["Kenji mette nel ripostiglio i pezzi di ricambio per le biciclette.", true, "Kenji puts the spare parts for bicycles in the storeroom.", 6],
+          ["Le bollette sono incluse nell'affitto.", false, "The bills are included in the rent.", 8],
+          ["Il contratto dura sei mesi.", false, "The contract lasts six months.", 8]
+        ],
+        order: [[0, 4]]
+      },
+      realia: [
+        {
+          type: "ad",
+          title: "Annunci: stanze e appartamenti in affitto",
+          lines: [
+            "Stanza singola in appartamento condiviso",
+            "Zona porto, vico Lumarina, 2° piano senza ascensore. 14 mq, luminosa, vista sul porto. Bagno con vasca, cucina con balcone.",
+            "Un coinquilino di 27 anni che lavora. 320 €/mese + spese (circa 40 €), caparra 2 mesi. Libera dal 1° febbraio.",
+            "Non si fuma. Niente coppie né ospiti fissi. Tel. 070 555 0174",
+            "Camera singola in trilocale in periferia",
+            "3° piano con ascensore, grande balcone, zona tranquilla.",
+            "Due studentesse cercano una coinquilina. 260 €/mese, spese incluse.",
+            "Anche posto letto in camera doppia: 180 €/mese. Tel. 070 555 0176",
+            "Agenzia immobiliare - Affittasi monolocale",
+            "Attico all'undicesimo piano, con ascensore. 35 mq, ristrutturato, angolo cottura.",
+            "Terrazzo con panorama sulla città. 600 €/mese, spese escluse, caparra 3 mesi.",
+            "Agenzia immobiliare, Cagliari - Tel. 070 555 0175"
+          ],
+          en: "Adverts: rooms and flats to rent\nSingle room in a shared flat\nPort area, vico Lumarina, 2nd floor, no lift. 14 sq m, bright, view of the port. Bathroom with bathtub, kitchen with balcony.\nA 27-year-old flatmate who works. 320 €/month + bills (about 40 €), deposit 2 months. Free from 1 February.\nNo smoking. No couples or permanent guests. Tel. 070 555 0174\nSingle room in a three-room flat on the edge of town\n3rd floor with lift, big balcony, quiet area.\nTwo female students are looking for a female flatmate. 260 €/month, bills included.\nAlso a bed in a double room: 180 €/month. Tel. 070 555 0176\nEstate agency - Studio flat to rent\nPenthouse on the eleventh floor, with lift. 35 sq m, renovated, kitchenette.\nTerrace with a view over the city. 600 €/month, bills not included, deposit 3 months.\nEstate agency, Cagliari - Tel. 070 555 0175",
+          tf: [
+            ["La stanza in vico Lumarina è al secondo piano e il palazzo non ha l'ascensore.", true, "The room in vico Lumarina is on the second floor and the building has no lift.", "2° piano senza ascensore"],
+            ["Dalla stanza in vico Lumarina si vede il porto.", true, "You can see the port from the room in vico Lumarina.", "vista sul porto"],
+            ["Per la stanza in vico Lumarina le spese sono incluse nell'affitto.", false, "For the room in vico Lumarina the bills are included in the rent.", "320 €/mese + spese (circa 40 €)"],
+            ["Il coinquilino dell'appartamento in zona porto non lavora.", false, "The flatmate in the flat in the port area doesn't work.", "Un coinquilino di 27 anni che lavora."],
+            ["Nella stanza in zona porto si può fumare.", false, "You can smoke in the room in the port area.", "Non si fuma."],
+            ["La camera in periferia è al terzo piano e il palazzo ha l'ascensore.", true, "The room on the edge of town is on the third floor and the building has a lift.", "3° piano con ascensore"],
+            ["Il posto letto in camera doppia è l'offerta più economica della pagina.", true, "The bed in a double room is the cheapest offer on the page.", "Anche posto letto in camera doppia: 180 €/mese."],
+            ["L'attico dell'agenzia è la casa al piano più alto.", true, "The agency's penthouse is the home on the highest floor.", "Attico all'undicesimo piano, con ascensore."]
+          ]
+        },
+        {
+          type: "notice",
+          title: "Regole della casa",
+          lines: [
+            "REGOLE DELLA CASA - INTERNO 2A",
+            "In casa e sul balcone non si fuma.",
+            "L'affitto si paga entro il 5 del mese.",
+            "Le bollette si dividono a metà.",
+            "La cucina e il bagno si puliscono a turno: una settimana a testa (il turno cambia il lunedì).",
+            "Dopo le 23 si fa silenzio.",
+            "La lavatrice non si usa dopo le 22.",
+            "Si possono ospitare amici per due notti al massimo: prima si parla con il coinquilino.",
+            "La spazzatura si porta in cortile ogni sera (calendario in bacheca, al piano terra).",
+            "Il ripostiglio si condivide.",
+            "Rispettare i vicini di casa: niente rumore sulle scale.",
+            "La proprietaria - 070 555 0174"
+          ],
+          en: "House rules\nHOUSE RULES - FLAT 2A\nNo smoking in the flat or on the balcony.\nThe rent is paid by the 5th of the month.\nThe bills are split in half.\nThe kitchen and the bathroom are cleaned in turns: one week each (the turn changes on Monday).\nAfter 23:00 everyone keeps quiet.\nThe washing machine isn't used after 22:00.\nFriends can stay for two nights at most: first you talk to the flatmate.\nThe rubbish is taken to the courtyard every evening (calendar on the noticeboard, on the ground floor).\nThe storeroom is shared.\nRespect the neighbours: no noise on the stairs.\nThe owner - 070 555 0174",
+          tf: [
+            ["In casa non si fuma, ma sul balcone sì.", false, "There's no smoking in the flat, but there is on the balcony.", "In casa e sul balcone non si fuma."],
+            ["Bisogna pagare l'affitto entro il cinque del mese.", true, "You have to pay the rent by the fifth of the month.", "L'affitto si paga entro il 5 del mese."],
+            ["Le bollette le paga tutte la proprietaria.", false, "The owner pays all the bills.", "Le bollette si dividono a metà."],
+            ["Il turno delle pulizie cambia ogni lunedì.", true, "The cleaning turn changes every Monday.", "il turno cambia il lunedì"],
+            ["Ogni coinquilino pulisce la cucina e il bagno per un mese.", false, "Each flatmate cleans the kitchen and the bathroom for a month.", "una settimana a testa"],
+            ["Dopo le 23 si può fare rumore.", false, "After 23:00 you can make noise.", "Dopo le 23 si fa silenzio."],
+            ["La lavatrice si può usare fino alle 22.", true, "The washing machine can be used until 22:00.", "La lavatrice non si usa dopo le 22."],
+            ["Gli amici possono dormire in casa al massimo tre notti.", false, "Friends can sleep in the flat for three nights at most.", "per due notti al massimo"]
+          ]
+        }
+      ],
+      listen: [
+        {
+          kind: "voicemail",
+          voice: "f",
+          title: "Messaggio dalla proprietaria",
+          text: "Buonasera Agnieszka, sono la proprietaria dell'appartamento in cui ha visto la stanza ieri sera. Ho sentito il Suo messaggio e sono molto felice: la stanza è Sua! Per il contratto ci vediamo sabato alle dieci, nell'appartamento. Porti un documento d'identità, il codice fiscale e la caparra di seicentoquaranta euro. L'affitto comincia il primo febbraio, ma Lei può trasferirsi già venerdì trentuno, da mezzogiorno: Kenji Le dà una chiave. E si ricordi le lenzuola e le coperte! Il mio numero è zero settanta, cinque cinque cinque, zero uno sette quattro. Mi faccia sapere se sabato va bene. Arrivederci!",
+          en: "Good evening Agnieszka, it's the owner of the flat where you saw the room yesterday evening. I've heard your message and I'm very happy: the room is yours! For the contract let's meet on Saturday at ten, at the flat. Bring an identity document, your codice fiscale and the deposit of six hundred and forty euros. The rent starts on the first of February, but you can move in on Friday the thirty-first already, from midday: Kenji will give you a key. And remember the sheets and blankets! My number is zero seventy, five five five, zero one seven four. Let me know if Saturday is all right. Goodbye!",
+          questions: [
+            {
+              q: "Quando si vedono per il contratto?",
+              options: ["Il primo febbraio", "Venerdì a mezzogiorno", "Sabato alle dieci"],
+              a: 2,
+              en: "When are they meeting for the contract?"
+            },
+            {
+              q: "Che cosa deve portare Agnieszka per il contratto?",
+              options: ["Un documento d'identità, il codice fiscale e la caparra", "Solo il passaporto", "L'affitto di febbraio e il codice fiscale"],
+              a: 0,
+              en: "What does Agnieszka have to bring for the contract?"
+            },
+            {
+              q: "Da quando può trasferirsi Agnieszka?",
+              options: ["Da sabato, dopo il contratto", "Da venerdì trentuno, da mezzogiorno", "Da lunedì tre febbraio"],
+              a: 1,
+              en: "From when can Agnieszka move in?"
+            }
+          ]
+        }
+      ],
+      reading: {
+        title: "Giovani e casa",
+        text: "Sono Michele, ho diciannove anni, studio all'università e abito con i miei genitori a Cagliari.\n\nSecondo un luogo comune, i giovani italiani sono tutti mammoni: è uno stereotipo, ma in Italia molti lasciano la casa dei genitori a circa trent'anni, più tardi che nel nord dell'Europa. Ingrid, che insegna nuoto alla banca del tempo, mi ha detto che in Norvegia molti la lasciano a vent'anni.\n\nPerò non siamo solo mammoni: gli affitti sono alti e l'università dura tanti anni. A Cagliari una stanza costa da meno di duecento euro al mese, per un posto letto in camera doppia, a più di trecento.\n\nL'anno prossimo vorrei dividere un appartamento con due amici con cui studio: sarei più indipendente. La soluzione più economica è un posto letto in camera doppia: il vantaggio è il prezzo, ma non è la sistemazione più comoda del mondo! Qualcuno di voi ha un appartamento in cui possono abitare tre studenti?",
+        en: "I'm Michele, I'm nineteen, I study at the university and I live with my parents in Cagliari.\n\nAccording to a cliché, young Italians are all mummy's boys: it's a stereotype, but in Italy many people leave their parents' home at about thirty, later than in the north of Europe. Ingrid, who teaches swimming at the time bank, has told me that in Norway many leave it at twenty.\n\nBut we aren't just mummy's boys: rents are high and university lasts a lot of years. In Cagliari a room costs from less than two hundred euros a month, for a bed in a double room, to more than three hundred.\n\nNext year I'd like to share a flat with two friends I study with: I'd be more independent. The cheapest solution is a bed in a double room: the advantage is the price, but it isn't the most comfortable place to live in the world! Does any of you have a flat where three students can live?",
+        questions: [
+          { q: "Con chi abita Michele?", options: ["Da solo", "Con due amici", "Con i suoi genitori"], a: 2, en: "Who does Michele live with?" },
+          {
+            q: "Secondo un luogo comune, come sono i giovani italiani?",
+            options: ["Tutti indipendenti", "Tutti mammoni", "Tutti studenti"],
+            a: 1,
+            en: "According to a cliché, what are young Italians like?"
+          },
+          {
+            q: "A che età molti italiani lasciano la casa dei genitori?",
+            options: ["A circa trent'anni", "A vent'anni", "A diciannove anni"],
+            a: 0,
+            en: "At what age do many Italians leave their parents' home?"
+          },
+          {
+            q: "Chi ha parlato a Michele dei giovani in Norvegia?",
+            options: ["Ingrid", "I suoi amici dell'università", "I suoi genitori"],
+            a: 0,
+            en: "Who told Michele about young people in Norway?"
+          },
+          {
+            q: "Che cosa fa Ingrid alla banca del tempo?",
+            options: ["Cerca una stanza", "Insegna nuoto", "Studia italiano"],
+            a: 1,
+            en: "What does Ingrid do at the time bank?"
+          },
+          {
+            q: "Quanto costa a Cagliari un posto letto in camera doppia?",
+            options: ["Circa trecento euro al mese", "Più di trecento euro al mese", "Meno di duecento euro al mese"],
+            a: 2,
+            en: "How much does a bed in a double room cost in Cagliari?"
+          }
+        ],
+        tf: [
+          ["Michele ha diciannove anni.", true, "Michele is nineteen.", "ho diciannove anni"],
+          ["Per Michele, il luogo comune sui mammoni è uno stereotipo.", true, "For Michele, the cliché about mummy's boys is a stereotype.", "è uno stereotipo"],
+          [
+            "In Italia molti giovani lasciano la casa dei genitori prima che nel nord dell'Europa.",
+            false,
+            "In Italy many young people leave their parents' home earlier than in the north of Europe.",
+            "più tardi che nel nord dell'Europa"
+          ],
+          ["In Norvegia molti lasciano la casa dei genitori a trent'anni.", false, "In Norway many leave their parents' home at thirty.", "in Norvegia molti la lasciano a vent'anni"],
+          ["Secondo Michele, gli affitti sono bassi.", false, "According to Michele, rents are low.", "gli affitti sono alti"],
+          ["Secondo Michele, l'università dura tanti anni.", true, "According to Michele, university lasts a lot of years.", "l'università dura tanti anni"],
+          ["Michele vuole dividere un appartamento già quest'anno.", false, "Michele wants to share a flat this year already.", "L'anno prossimo vorrei dividere"],
+          ["Per Michele, la soluzione più economica è una camera singola.", false, "For Michele, the cheapest solution is a single room.", "La soluzione più economica è un posto letto in camera doppia"]
+        ]
+      },
+      writing: {
+        prompt: "Write a message (40-60 words) to the number on this advert: 'Camera singola in trilocale in periferia. 3° piano con ascensore, grande balcone, zona tranquilla. Due studentesse cercano una coinquilina. 260 €/mese, spese incluse. Anche posto letto in camera doppia: 180 €/mese. Tel. 070 555 0176.' Introduce yourself, say why you are looking for a room, ask whether it is still available, ask one question about what the rent includes (for example the wi-fi) and one about a rule of the flat, and ask when you can come to see it.",
+        words: [40, 60],
+        model: "Ciao! Ho letto il vostro annuncio. Mi chiamo Agnieszka, ho ventiquattro anni e sono polacca. Il mio tirocinio a Cagliari finisce il 31 gennaio, ma voglio restare qui: per questo cerco una stanza. La camera singola è ancora libera? Nell'affitto c'è anche il wi-fi? In casa si possono ospitare amici? Quando posso venire a vederla? Grazie! Agnieszka"
+      },
+      writing2: {
+        kind: "request",
+        prompt: "It is Friday 31 January, in the afternoon. Kenji is going to the workshop, and Agnieszka has gone back to the institute for the rest of her things. Write the note Kenji leaves for her on the kitchen table (25-40 words): welcome her; the key of the storeroom is on the shelf in the corridor; her shelf in the kitchen is the top one; her first cleaning turn starts on Monday 3 February; the building's bin calendar is on the noticeboard in the entrance hall. Use at least one si form and one tu imperative.",
+        words: [25, 40],
+        model: "Benvenuta! La chiave del ripostiglio è sulla mensola del corridoio; la tua mensola in cucina è quella in alto. Primo turno di pulizie: lunedì 3 febbraio. La spazzatura si porta in cortile: guarda il calendario in bacheca, nell'ingresso. Kenji"
+      },
+      speaking: {
+        prompt: "Talk about your ideal home: where it is, how big it is, which is its best room and why, who you would live with, and two rules you would have.",
+        points: ["where it is and how big it is", "its best room and why", "who you would live with", "two rules of the house"],
+        model: "Vorrei una casa vicino al mare, non troppo grande: un trilocale di ottanta metri quadrati con un terrazzo. La stanza migliore della casa è la cucina, perché è la più luminosa e lì cucino per gli amici. Vorrei vivere con due amici con cui mi diverto. Le regole? In cucina non si fuma e i piatti si lavano subito dopo cena."
+      },
+      roleplay: {
+        scenario: "You are viewing a room in a shared flat. The owner shows it to you. Ask about its size, the furniture, the bills, the deposit and the house rules, and say when you will let the owner know.",
+        role: "the owner of a shared flat with a room to rent, who speaks Lei",
+        starter: "Buongiorno! Entri, la stanza libera è qui a destra."
+      },
+      culture: "Italian adverts give the size of a home in square metres (mq) and count its rooms without the kitchen and the bathroom: a monolocale has one room, a bilocale two, a trilocale three. Spese incluse or spese escluse tells you whether the bills and the building's charges (le spese del condominio) are in the rent. For a home rented under an ordinary contract, the deposit is at most three months' rent. In university towns many students rent a posto letto, a bed in a double room: it is the cheapest way to live away from home.",
+      tasks: [
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Un monolocale è", "una casa con una sola stanza."],
+            ["Un posto letto è", "un letto in una camera doppia."],
+            ["Un attico è", "un appartamento all'ultimo piano."],
+            ["L'angolo cottura è", "una piccola cucina dentro una stanza."],
+            ["Un coinquilino è", "una persona con cui si divide la casa."]
+          ]
+        },
+        {
+          t: "match",
+          kind: "halves",
+          pairs: [
+            ["Venerdì trentuno è il giorno", "in cui finisce il tirocinio di Agnieszka."],
+            ["Le lenzuola e le coperte sono le cose", "di cui Agnieszka ha bisogno per il letto."],
+            ["La chiave è l'oggetto", "con cui si apre il portone."],
+            ["Il terrazzo dell'attico è il posto", "da cui si vede tutta la città."],
+            ["La proprietaria è la donna", "a cui Agnieszka ha chiesto una visita."]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Che or a preposition + cui?",
+          bins: ["che", "a preposition + cui"],
+          items: [
+            ["la ragazza ___ studia con Michele", 0],
+            ["il coinquilino ___ divido la cucina", 1],
+            ["la stanza ___ ho visto mercoledì", 0],
+            ["la casa ___ vivo", 1],
+            ["l'annuncio ___ ti ho parlato", 1],
+            ["la proprietaria ___ pago l'affitto", 1],
+            ["il materasso ___ è nuovo", 0],
+            ["le regole ___ sono sulla porta", 0]
+          ]
+        },
+        {
+          t: "sort",
+          ask: "Si paga or si pagano?",
+          bins: ["si paga", "si pagano"],
+          items: [["l'affitto", 0], ["le bollette", 1], ["la caparra", 0], ["le spese del condominio", 1], ["il gas", 0], ["i biglietti dell'autobus", 1], ["la luce", 0], ["le pulizie", 1]]
+        },
+        {
+          t: "passage",
+          title: "Le regole di un appartamento per studenti",
+          text: "In questo appartamento per studenti le regole sono poche. L'affitto ___ entro il dieci del mese e le bollette ___ in tre. In cucina ___ mangiare, ma in camera no. La sera ___ fare silenzio dopo le undici. In casa non ___ , ma sul balcone ___ fumare.",
+          gaps: [
+            { a: "si paga", options: ["si paga", "si pagano", "si paghiamo"] },
+            { a: "si dividono", options: ["si dividono", "si divide", "si dividiamo"] },
+            { a: "si può", options: ["si può", "si possono", "si puoi"] },
+            { a: "si deve", options: ["si deve", "si devono", "si dobbiamo"] },
+            { a: "si fuma", options: ["si fuma", "si fumano", "si fumiamo"] },
+            { a: "si può", options: ["si può", "si possono", "si potete"] }
+          ],
+          en: "In this student flat there are few rules. The rent is paid by the tenth of the month and the bills are split three ways. You can eat in the kitchen, but not in the bedroom. In the evening you have to keep quiet after eleven. There's no smoking in the flat, but you can smoke on the balcony."
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "In questa casa si pulisce la camera ogni sabato.",
+          a: "In questa casa si puliscono le camere ogni sabato.",
+          en: "In this house the bedrooms are cleaned every Saturday."
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "Nel ripostiglio si mette la bicicletta.",
+          a: "Nel ripostiglio si mettono le biciclette.",
+          en: "The bicycles are put in the storeroom."
+        },
+        {
+          t: "transform",
+          how: "plural",
+          from: "In camera si chiude la tenda di sera.",
+          a: "In camera si chiudono le tende di sera.",
+          en: "In the bedroom the curtains are closed in the evening.",
+          also: ["Di sera in camera si chiudono le tende.", "In camera di sera si chiudono le tende."]
+        },
+        {
+          t: "transform",
+          how: "singular",
+          from: "Le chiavi si lasciano sul comodino.",
+          a: "La chiave si lascia sul comodino.",
+          en: "The key is left on the bedside table."
+        },
+        { t: "transform", how: "singular", from: "Si possono smontare i letti.", a: "Si può smontare il letto.", en: "The bed can be taken apart." },
+        { t: "transform", how: "negative", from: "In camera si fuma.", a: "In camera non si fuma.", en: "There's no smoking in the bedroom." },
+        { t: "transform", how: "negative", from: "Di notte si fa rumore.", a: "Di notte non si fa rumore.", en: "At night you don't make noise." },
+        {
+          t: "transform",
+          how: "past",
+          from: "Sabato scorso Gavino divide il pesce con i vicini.",
+          a: "Sabato scorso Gavino ha diviso il pesce con i vicini.",
+          en: "Last Saturday Gavino shared the fish with the neighbours."
+        }
+      ]
     }
   ]
 });
