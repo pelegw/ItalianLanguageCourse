@@ -265,8 +265,12 @@ progress; nothing is published there now.
   specifications, each piece read or solved blind by two others, with one whole-unit read per unit: no person has read
   it, it has no Russian or Hebrew and no recordings. Transformation kinds `join` (two sentences into one with a given
   word; six tasks in a2-03, a2-13, a2-15) and `impersonal` (no task yet) are an instruction in the table of
-  js/exercises.js: the automated tests do not play one, and neither was tried in a browser. A true/false third answer
-  ("Non si sa") and Italian instructions for sorts, both in the A2 plan, are not built.
+  js/exercises.js: the automated tests do not play one, and neither was tried in a browser. Its readings offer a third answer,
+  "Non si sa" (a statement keyed `null`, two per reading; the reading's other statements then offer it too), and its
+  33 sorts carry their instruction in Italian (`askIt`, 11 with Italian labels): written by one model, the statements
+  answered blind by two others from the reading alone; six older false statements were reworded so that the third
+  answer cannot be argued for them. The two formats are played by tests/formats.test.js on a2-04 with made-up pieces,
+  not on the staged file. `tools/voice-list.js --next a2` lists the staged level for recording (not covered by a test).
 - The installable site (web manifest, 2026-12-13) was not tried on any phone: installing, Google sign-in and audio inside
   the home-screen app (iPhone above all), and how the maskable icon is cropped, are unchecked.
 - Not yet tried by hand: on an iPhone, Listen on tutor text starts playback after a network round trip, which iOS

@@ -844,10 +844,12 @@ ITALIANO.register({
           ["Ingrid ha imballato tutto a Cagliari.", false, "Ingrid packed everything in Cagliari.", "a Bergen, ho imballato tutto"],
           ["Nel palazzo c'è l'ascensore.", false, "There is a lift in the building.", "Tre piani senza ascensore"],
           ["Sabato hanno portato su tutti gli scatoloni.", false, "On Saturday they carried all the boxes upstairs.", "abbiamo lasciato gli altri sei nell'ingresso"],
-          ["Sabato sera Ingrid è tornata all'istituto.", true, "On Saturday evening Ingrid went back to the institute.", "sono dovuta tornare all'istituto"],
+          ["Sabato Ingrid è tornata all'istituto.", true, "On Saturday Ingrid went back to the institute.", "sono dovuta tornare all'istituto"],
           ["Ingrid ha comprato lo spazzolino in farmacia.", true, "Ingrid bought a toothbrush at a pharmacy.", "erano negli scatoloni: ho dovuto comprare tutto in farmacia"],
           ["Ingrid ha lavato i piatti con l'acqua calda.", false, "Ingrid washed the dishes in hot water.", "lavato i piatti con l'acqua fredda"],
-          ["Ingrid ha già passato l'aspirapolvere.", false, "Ingrid has already vacuumed.", "non ho ancora passato l'aspirapolvere"]
+          ["Ingrid ha già passato l'aspirapolvere.", false, "Ingrid has already vacuumed.", "non ho ancora passato l'aspirapolvere"],
+          ["I due colleghi hanno una macchina.", null, "The two colleagues have a car.", "Con due colleghi ho portato venti scatoloni"],
+          ["Il letto di Ingrid è nuovo.", null, "Ingrid's bed is new.", "Ho già montato il letto"],
         ],
         questions: [
           {
@@ -925,8 +927,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Who says it: the operator or Ingrid?",
-          bins: ["the operator", "Ingrid"],
+          ask: "Who says it: the operator or Ingrid?", askIt: "Chi lo dice: l'operatore o Ingrid?",
+          bins: ["l'operatore", "Ingrid"], binsIt: true,
           items: [
             ["Servizio clienti, mi dica.", 0],
             ["Vorrei attivare la luce.", 1],
@@ -940,7 +942,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which auxiliary does the verb take in the passato prossimo?",
+          ask: "Which auxiliary does the verb take in the passato prossimo?", askIt: "Quale ausiliare prende il verbo al passato prossimo?",
           bins: ["essere", "avere"],
           items: [["alzarsi", 0], ["imballare", 1], ["trasferirsi", 0], ["montare", 1], ["fermarsi", 0], ["stirare", 1], ["sentirsi", 0], ["pulire", 1]]
         },
@@ -1665,7 +1667,9 @@ ITALIANO.register({
           ["Bonaria abita in un altro quartiere.", true, "Bonaria lives in another part of town.", "abita in un altro quartiere"],
           ["Ingrid abita al secondo piano.", false, "Ingrid lives on the second floor.", "Al terzo piano abita Ingrid"],
           ["Chi scrive vede spesso Bonaria.", false, "The writer often sees Bonaria.", "la vedo poco"],
-          ["Tiago ha riparato la bicicletta di chi scrive.", false, "Tiago repaired the writer's bicycle.", "ho riparato la bicicletta"]
+          ["Tiago ha riparato la bicicletta di chi scrive.", false, "Tiago repaired the writer's bicycle.", "ho riparato la bicicletta"],
+          ["Efisio ha una macchina.", null, "Efisio has a car.", "Al piano terra abita Efisio"],
+          ["Chi scrive vede Efisio in cortile alle otto.", null, "The writer sees Efisio in the courtyard at eight o'clock.", "Lo vedo ogni mattina in cortile"],
         ],
         questions: [
           {
@@ -1740,8 +1744,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Who says it: Ingrid or the shop assistant?",
-          bins: ["Ingrid", "the shop assistant"],
+          ask: "Who says it: Ingrid or the shop assistant?", askIt: "Chi lo dice: Ingrid o il commesso?",
+          bins: ["Ingrid", "il commesso"], binsIt: true,
           items: [
             ["Buonasera, mi dica.", 1],
             ["Vorrei una copia di questa chiave.", 0],
@@ -1755,7 +1759,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Your sister: do you say la or le with each verb?",
+          ask: "Your sister: do you say la or le with each verb?", askIt: "Parli di tua sorella: con questi verbi usi la o le?",
           bins: ["la (la chiamo)", "le (le telefono)"],
           items: [["chiamare", 0], ["telefonare", 1], ["aiutare", 0], ["scrivere una lettera", 1], ["invitare a cena", 0], ["rispondere", 1], ["aspettare", 0], ["mandare una foto", 1]]
         },
@@ -2623,7 +2627,9 @@ ITALIANO.register({
           ["Grazia ha lavorato all'ufficio postale per trent'anni.", false, "Grazia worked at the post office for thirty years.", "ha lavorato all'ufficio postale per quarant'anni"],
           ["Grazia ha smesso di lavorare quattro anni fa.", true, "Grazia stopped working four years ago.", "ha smesso di lavorare quattro anni fa"],
           ["Sulla bacheca un ragazzo giapponese offre lezioni di cucina.", false, "On the board a young Japanese man offers cooking lessons.", "un ragazzo giapponese che ripara biciclette"],
-          ["Lo sportello è aperto il lunedì e il giovedì.", false, "The desk is open on Mondays and Thursdays.", "aperto il martedì e il venerdì"]
+          ["Lo sportello è aperto il lunedì e il giovedì.", false, "The desk is open on Mondays and Thursdays.", "aperto il martedì e il venerdì"],
+          ["La donna norvegese ha trent'anni.", null, "The Norwegian woman is thirty years old.", "una donna norvegese che vuole insegnare a nuotare"],
+          ["La bicicletta della signora è rossa.", null, "The lady's bicycle is red.", "Una signora ha una bicicletta da donna"],
         ],
         questions: [
           {
@@ -2704,13 +2710,13 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which word comes before the infinitive: a or di?",
+          ask: "Which word comes before the infinitive: a or di?", askIt: "Quale parola va prima dell'infinito: a o di?",
           bins: ["a", "di"],
           items: [["imparare", 0], ["provare", 0], ["aiutare", 0], ["riuscire", 0], ["insegnare", 0], ["smettere", 1], ["ricordarsi", 1], ["occuparsi", 1]]
         },
         {
           t: "sort",
-          ask: "Which auxiliary fills the gap: avere or essere?",
+          ask: "Which auxiliary fills the gap: avere or essere?", askIt: "Quale ausiliare completa la frase: avere o essere?",
           bins: ["avere", "essere"],
           items: [
             ["La festa ___ finita a mezzanotte.", 1],
@@ -3543,7 +3549,9 @@ ITALIANO.register({
           ["Due chili di uva costano sei euro.", false, "Two kilos of grapes cost six euros.", "se ne comprate due chili, pagate solo cinque euro"],
           ["Le melanzane non sono ancora mature.", false, "The aubergines aren't ripe yet.", "Le melanzane e i peperoni sono maturi e buoni"],
           ["Questa settimana al mercato non ci sono spinaci.", false, "This week there's no spinach at the market.", "Ci sono anche zucchine, spinaci e funghi freschi"],
-          ["Alla festa del mercato non c'è musica.", false, "At the market's party there's no music.", "c'è musica e tutti possono assaggiare gratis"]
+          ["Alla festa del mercato non c'è musica.", false, "At the market's party there's no music.", "c'è musica e tutti possono assaggiare gratis"],
+          ["Un chilo di peperoni costa due euro.", null, "A kilo of peppers costs two euros.", "Le melanzane e i peperoni sono maturi e buoni"],
+          ["Alla festa del mercato c'è anche il vino.", null, "There is wine too at the market's party.", "c'è musica e tutti possono assaggiare gratis"],
         ],
         questions: [
           { q: "Quando c'è il mercato?", options: ["Ogni sabato mattina", "Ogni domenica", "Ogni sera"], a: 0, en: "When is the market on?" },
@@ -3621,7 +3629,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which bin does it go in?",
+          ask: "Which bin does it go in?", askIt: "In quale bidone va?",
           bins: ["umido", "vetro", "plastica e lattine"],
           items: [
             ["il pane vecchio", 0],
@@ -3637,8 +3645,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Proposing, accepting or refusing?",
-          bins: ["proposing", "accepting", "refusing"],
+          ask: "Proposing, accepting or refusing?", askIt: "Chi parla propone, accetta o rifiuta?",
+          bins: ["propone", "accetta", "rifiuta"], binsIt: true,
           items: [
             ["Perché non venite a cena da noi?", 0],
             ["Che ne dici di una pizza stasera?", 0],
@@ -4670,7 +4678,9 @@ ITALIANO.register({
           ["La nonna di Grazia era alta e magra.", false, "Grazia's grandmother was tall and thin.", "Mia nonna invece era piccola e vivace"],
           ["La mattina le bambine andavano in bicicletta fino al fiume.", true, "In the morning the girls cycled to the river.", "andavamo in bicicletta fino al fiume"],
           ["Il pomeriggio Grazia giocava in cortile.", false, "In the afternoon Grazia played in the courtyard.", "così restavamo in casa e leggevamo fumetti"],
-          ["A casa dei nonni c'era la televisione.", false, "There was a television at the grandparents' house.", "Non c'era la televisione"]
+          ["A casa dei nonni c'era la televisione.", false, "There was a television at the grandparents' house.", "Non c'era la televisione"],
+          ["I nonni di Grazia avevano un cane.", null, "Grazia's grandparents had a dog.", "aveva un cortile con molti fiori"],
+          ["Grazia andava dai nonni in treno.", null, "Grazia used to go to her grandparents' by train.", "passavo ogni estate dai miei nonni"],
         ]
       },
       writing: {
@@ -4716,8 +4726,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "A habit or a description?",
-          bins: ["a habit", "a description"],
+          ask: "A habit or a description?", askIt: "È un'abitudine o una descrizione?",
+          bins: ["un'abitudine", "una descrizione"], binsIt: true,
           items: [
             ["Ogni domenica andavamo dai nonni.", 0],
             ["Mia nonna cucinava il pesce ogni venerdì.", 0],
@@ -4731,7 +4741,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which ending in the imperfetto: -avo, -evo or -ivo?",
+          ask: "Which ending in the imperfetto: -avo, -evo or -ivo?", askIt: "Quale desinenza ha l'imperfetto: -avo, -evo o -ivo?",
           bins: ["-avo", "-evo", "-ivo"],
           items: [["giocare", 0], ["abitare", 0], ["lavorare", 0], ["prendere", 1], ["leggere", 1], ["avere", 1], ["dormire", 2], ["capire", 2], ["uscire", 2]]
         },
@@ -5635,7 +5645,9 @@ ITALIANO.register({
           ["Sull'autobus c'erano poche persone.", false, "There were few people on the bus.", "Sull'autobus c'era molta gente"],
           ["Nello zaino c'erano cinquanta euro.", false, "There were fifty euros in the rucksack.", "dentro c'erano i documenti e cento euro"],
           ["Quando è arrivato in officina, Kenji era tranquillo.", false, "When he got to the workshop, Kenji was calm.", "ero stanco e arrabbiato"],
-          ["Tiago ha trovato lo zaino in officina.", false, "Tiago found the rucksack at the workshop.", "lo zaino era a casa sua, sul tavolo della cucina"]
+          ["Lo zaino di Kenji era in officina.", false, "Kenji's rucksack was at the workshop.", "lo zaino era a casa sua, sul tavolo della cucina"],
+          ["L'autobus è arrivato in ritardo.", null, "The bus arrived late.", "correvo verso la fermata dell'autobus"],
+          ["In pizzeria Tiago ha pagato sessanta euro.", null, "At the pizzeria Tiago paid sixty euros.", "siamo andati in pizzeria, e ha pagato Tiago"],
         ],
         questions: [
           { q: "Com'è stata la giornata di mercoledì per Kenji?", options: ["Noiosa", "Tranquilla", "Molto strana"], a: 2, en: "What was Wednesday like for Kenji?" },
@@ -5707,13 +5719,13 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Background (imperfetto) or event (passato prossimo)?",
-          bins: ["background (imperfetto)", "event (passato prossimo)"],
+          ask: "Background (imperfetto) or event (passato prossimo)?", askIt: "È una situazione (imperfetto) o un evento (passato prossimo)?",
+          bins: ["situazione (imperfetto)", "evento (passato prossimo)"], binsIt: true,
           items: [["Soffiava il maestrale.", 0], ["È andata via la luce.", 1], ["Era notte.", 0], ["Ho gridato.", 1], ["Il pavimento era bagnato.", 0], ["Kenji è corso su.", 1], ["Avevo freddo.", 0], ["Ho acceso la torcia.", 1]]
         },
         {
           t: "sort",
-          ask: "Which word goes before it: mentre or durante?",
+          ask: "Which word goes before it: mentre or durante?", askIt: "Quale parola va prima: mentre o durante?",
           bins: ["mentre", "durante"],
           items: [["la notte", 1], ["cucinavo", 0], ["la tempesta", 1], ["Kenji dormiva", 0], ["il viaggio", 1], ["guardavamo un film", 0], ["il temporale", 1], ["pioveva", 0]]
         },
@@ -6506,10 +6518,12 @@ ITALIANO.register({
             "In Milan the rent is more expensive than in other Italian cities.",
             "l'affitto di un piccolo appartamento è più caro che nelle altre città italiane"
           ],
-          ["A Cagliari Rahul va al lavoro in autobus.", false, "In Cagliari Rahul goes to work by bus.", "posso andare al lavoro a piedi"],
+          ["A Cagliari Rahul deve andare al lavoro in autobus.", false, "In Cagliari Rahul has to go to work by bus.", "posso andare al lavoro a piedi"],
           ["Secondo Rahul, a Cagliari la gente è più simpatica.", true, "According to Rahul, in Cagliari people are friendlier.", "la gente è più simpatica"],
           ["Secondo Rahul, d'estate fa meno caldo a Cagliari che a Milano.", false, "According to Rahul, in summer it is less hot in Cagliari than in Milan.", "Ma d'estate fa caldissimo, come a Milano"],
-          ["Rahul spende meno a Cagliari che a Milano.", true, "Rahul spends less in Cagliari than in Milan.", "a Cagliari sto meglio e spendo meno"]
+          ["Rahul spende meno a Cagliari che a Milano.", true, "Rahul spends less in Cagliari than in Milan.", "a Cagliari sto meglio e spendo meno"],
+          ["Rahul ha una macchina.", null, "Rahul has a car.", "posso andare al lavoro a piedi"],
+          ["Rahul paga seicento euro di affitto al mese.", null, "Rahul pays six hundred euros a month in rent.", "l'affitto di un piccolo appartamento è più caro"],
         ]
       },
       writing: {
@@ -6559,7 +6573,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Migliore or meglio?",
+          ask: "Migliore or meglio?", askIt: "Migliore o meglio?",
           bins: ["migliore", "meglio"],
           items: [
             ["una connessione ___ della mia", 0],
@@ -6574,7 +6588,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "For a customer: an advantage or a disadvantage of an offer?",
+          ask: "For a customer: an advantage or a disadvantage of an offer?", askIt: "Per il cliente è un vantaggio o uno svantaggio?",
           bins: ["un vantaggio", "uno svantaggio"],
           items: [
             ["attivazione gratuita", 0],
@@ -7512,7 +7526,9 @@ ITALIANO.register({
           ["Assunta si sposa nel 1950.", false, "Assunta gets married in 1950.", "Non si sposa mai"],
           ["Assunta lavora solo di giorno.", false, "Assunta works only by day.", "di giorno e di notte"],
           ["Chi parla ha saputo da sua madre come è nato.", true, "The speaker found out from his mother how he was born.", "da mia madre ho saputo come sono nato"],
-          ["Assunta non è venuta alle nozze di chi parla.", false, "Assunta didn't come to the speaker's wedding.", "Nel 1980 è venuta alle mie nozze"]
+          ["Assunta non è venuta alle nozze di chi parla.", false, "Assunta didn't come to the speaker's wedding.", "Nel 1980 è venuta alle mie nozze"],
+          ["Durante la guerra Assunta studia a Roma.", null, "During the war Assunta studies in Rome.", "durante la guerra studia"],
+          ["La madre di chi parla abita ancora nel quartiere.", null, "The speaker's mother still lives in the neighbourhood.", "da mia madre ho saputo come sono nato"],
         ]
       },
       writing: {
@@ -7562,13 +7578,13 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Passato prossimo with essere or with avere?",
+          ask: "Passato prossimo with essere or with avere?", askIt: "Passato prossimo con essere o con avere?",
           bins: ["essere", "avere"],
           items: [["nascere", 0], ["morire", 0], ["diventare", 0], ["sposarsi", 0], ["andare in pensione", 0], ["rimanere", 0], ["decidere", 1], ["lavorare", 1], ["studiare", 1], ["aiutare", 1]]
         },
         {
           t: "sort",
-          ask: "Sapere or conoscere?",
+          ask: "Sapere or conoscere?", askIt: "Sapere o conoscere?",
           bins: ["sapere", "conoscere"],
           items: [["che c'è l'assemblea", 0], ["dove abita Bonaria", 0], ["nuotare", 0], ["a che ora comincia la festa", 0], ["Assunta", 1], ["la città", 1], ["il quartiere", 1], ["il signor Pala", 1]]
         },
@@ -8636,7 +8652,9 @@ ITALIANO.register({
           ["Nella cabina del papà dormirà anche un'altra persona.", false, "Another person will also sleep in Dad's cabin.", "una cabina con due cuccette, tutta per me"],
           ["Il papà arriverà a Torino la mattina.", false, "Dad will arrive in Turin in the morning.", "Arriverò a Torino alle 16:10"],
           ["Il viaggio di andata durerà ventuno ore.", true, "The outward journey will last twenty-one hours.", "ci metterò ventuno ore"],
-          ["Il papà tornerà in aereo.", false, "Dad will come back by plane.", "Tornerò sabato 4 gennaio con il traghetto della notte"]
+          ["Il papà tornerà in aereo.", false, "Dad will come back by plane.", "Tornerò sabato 4 gennaio con il traghetto della notte"],
+          ["Il biglietto del treno regionale costa cinque euro.", null, "The regional train ticket costs five euros.", "comprerò il biglietto del treno regionale"],
+          ["Il papà è già stato a Torino.", null, "Dad has already been to Turin.", "ho prenotato tutto per il mio viaggio a Torino"],
         ]
       },
       writing: {
@@ -8687,7 +8705,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which word goes in the gap: tra / fra or fa?",
+          ask: "Which word goes in the gap: tra / fra or fa?", askIt: "Quale parola completa la frase: tra / fra o fa?",
           bins: ["tra / fra", "fa"],
           items: [
             ["Ho prenotato il traghetto due giorni ___.", 1],
@@ -8702,8 +8720,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which stem does this future have: regular, lost vowel or double r?",
-          bins: ["regular", "lost vowel", "double r"],
+          ask: "Which stem does this future have: regular, lost vowel or double r?", askIt: "Il futuro è regolare, perde la vocale o ha la doppia r?",
+          bins: ["è regolare", "perde la vocale", "ha la doppia r"], binsIt: true,
           items: [["partirò", 0], ["cercheremo", 0], ["prenderai", 0], ["andrò", 1], ["potrai", 1], ["vedrà", 1], ["verrò", 2], ["rimarrà", 2], ["berremo", 2]]
         },
         {
@@ -9597,7 +9615,9 @@ ITALIANO.register({
           ["Il gatto può bere il latte.", false, "The cat can drink milk.", "Niente latte: gli fa male!"],
           ["Nour e Tiago devono cambiare l'acqua ogni giorno.", true, "Nour and Tiago have to change the water every day.", "Cambiate ogni giorno l'acqua"],
           ["La lettiera è in cucina.", false, "The litter tray is in the kitchen.", "È in bagno"],
-          ["Il gatto dorme sul letto.", false, "The cat sleeps on the bed.", "Il gatto dorme sul divano"]
+          ["Il gatto dorme sul letto.", false, "The cat sleeps on the bed.", "Il gatto dorme sul divano"],
+          ["Il gatto di Efisio ha cinque anni.", null, "Efisio's cat is five years old.", "Vi chiedo di pensare al gatto"],
+          ["Il veterinario è un amico di Efisio.", null, "The vet is a friend of Efisio's.", "chiamate il veterinario: il suo numero è sul frigorifero"],
         ]
       },
       writing: {
@@ -9641,8 +9661,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "What is the condizionale used for here: a request, a wish or advice?",
-          bins: ["request", "wish", "advice"],
+          ask: "What is the condizionale used for here: a request, a wish or advice?", askIt: "Che cosa esprime qui il condizionale: una richiesta, un desiderio o un consiglio?",
+          bins: ["richiesta", "desiderio", "consiglio"], binsIt: true,
           items: [
             ["Potresti chiudere la finestra, per favore?", 0],
             ["Mi piacerebbe imparare a cucire.", 1],
@@ -9657,7 +9677,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "In the passato prossimo, does the verb take essere or avere?",
+          ask: "In the passato prossimo, does the verb take essere or avere?", askIt: "Al passato prossimo il verbo prende essere o avere?",
           bins: ["essere", "avere"],
           items: [
             ["Mi ___ piaciuta la cena.", 0],
@@ -9734,7 +9754,7 @@ ITALIANO.register({
         { t: "transform", how: "negative", from: "A Ottavio piace il torrone.", a: "A Ottavio non piace il torrone.", en: "Ottavio doesn't like nougat." },
         {
           t: "sort",
-          ask: "Which word completes the sentence: entro, tra or fino a?",
+          ask: "Which word completes the sentence: entro, tra or fino a?", askIt: "Quale parola completa la frase: entro, tra o fino a?",
           bins: ["entro", "tra", "fino a"],
           items: [
             ["Devo pagare l'affitto ___ il cinque del mese.", 0],
@@ -10692,13 +10712,15 @@ ITALIANO.register({
           ["I campioni devono andare subito in frigorifero.", true, "The samples must go into the fridge straight away.", "li metta subito in frigorifero"],
           ["Il microscopio può andare in cabina.", false, "The microscope can go into the cabin.", "non lo porti in cabina"],
           ["Il microscopio resta sul tavolo perché la barca si muove.", true, "The microscope stays on the table because the boat moves.", "perché la barca si muove"],
-          ["Se si rompe un oggetto di vetro, il ricercatore prende i pezzi con le mani.", false, "If a glass object breaks, the researcher picks up the pieces with his hands.", "non tocchi i pezzi con le mani"],
+          ["Se si rompe un oggetto di vetro, il ricercatore può prendere i pezzi con le mani.", false, "If a glass object breaks, the researcher may pick up the pieces with his hands.", "non tocchi i pezzi con le mani"],
           [
             "Se il ricercatore esce dal laboratorio per pochi minuti, il microscopio può restare acceso.",
             false,
             "If the researcher leaves the laboratory for a few minutes, the microscope can stay on.",
             "Lo spenga anche se esce dal laboratorio per pochi minuti"
-          ]
+          ],
+          ["Il microscopio è nuovo.", null, "The microscope is new.", "Il microscopio deve restare sempre sul tavolo"],
+          ["Il laboratorio ha due finestre.", null, "The laboratory has two windows.", "Prima di entrare nel laboratorio"],
         ],
         questions: [
           {
@@ -10802,8 +10824,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Who says it: the officer or the passenger?",
-          bins: ["the officer", "the passenger"],
+          ask: "Who says it: the officer or the passenger?", askIt: "Chi lo dice: l'ufficiale o la passeggera?",
+          bins: ["l'ufficiale", "la passeggera"], binsIt: true,
           items: [
             ["Prenda questo giubbotto.", 0],
             ["Come lo chiudo?", 1],
@@ -10817,8 +10839,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Lei imperative: from an -are verb, or from an -ere / -ire verb?",
-          bins: ["from an -are verb", "from an -ere or -ire verb"],
+          ask: "Lei imperative: from an -are verb, or from an -ere / -ire verb?", askIt: "Imperativo con Lei: verbo in -are o in -ere / -ire?",
+          bins: ["verbo in -are", "verbo in -ere / -ire"], binsIt: true,
           items: [["aspetti", 0], ["paghi", 0], ["cerchi", 0], ["mangi", 0], ["prenda", 1], ["senta", 1], ["finisca", 1], ["apra", 1]]
         },
         {
@@ -11747,10 +11769,12 @@ ITALIANO.register({
           ["Efisio ha avuto la febbre alta martedì notte.", true, "Efisio had a high fever on Tuesday night.", "Anche Efisio martedì notte ha avuto la febbre alta"],
           ["Per chi non riesce a dormire Grazia consiglia una camomilla calda.", true, "For those who cannot sleep Grazia recommends a hot camomile tea.", "Per l'insonnia, una camomilla calda prima di andare a letto"],
           ["Michele fa la spesa per le persone con la febbre.", true, "Michele does the shopping for people with a fever.", "Michele sta facendo la spesa"],
-          ["Grazia dice di non mangiare quando abbiamo la febbre.", false, "Grazia says not to eat when we have a fever.", "riposiamoci e mangiamo regolarmente"],
+          ["Grazia consiglia di non mangiare.", false, "Grazia advises us not to eat.", "riposiamoci e mangiamo regolarmente"],
           ["Grazia scrive l'e-mail giovedì 5 dicembre.", false, "Grazia writes the e-mail on Thursday 5 December.", "Data: mercoledì 4 dicembre"],
           ["Grazia dice di andare a trovare i malati senza telefonare.", false, "Grazia says to visit ill people without phoning.", "Non andiamo a trovare chi è malato senza telefonare prima"],
-          ["Con l'e-mail Grazia manda anche un foglio utile.", true, "With the e-mail Grazia also sends a useful sheet.", "Vi mando anche un foglio utile"]
+          ["Con l'e-mail Grazia manda anche un foglio utile.", true, "With the e-mail Grazia also sends a useful sheet.", "Vi mando anche un foglio utile"],
+          ["Michele va in farmacia in bicicletta.", null, "Michele goes to the pharmacy by bicycle.", "va in farmacia per le persone"],
+          ["Gavino è intollerante al glutine.", null, "Gavino is gluten intolerant.", "Scrivete a Gavino se siete intolleranti al glutine"],
         ],
         questions: [
           {
@@ -11816,7 +11840,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which service do you call or go to?",
+          ask: "Which service do you call or go to?", askIt: "Chi chiami o dove vai?",
           bins: ["il medico di famiglia", "la guardia medica", "il 118 (ambulanza)"],
           items: [
             ["Martedì mattina: mi serve un certificato medico per il lavoro.", 0],
@@ -11831,8 +11855,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Where does the reflexive pronoun go?",
-          bins: ["joined to the verb (tu, noi, voi)", "before the verb (Lei)"],
+          ask: "Where does the reflexive pronoun go?", askIt: "Dove va il pronome riflessivo?",
+          bins: ["unito al verbo (tu, noi, voi)", "prima del verbo (Lei)"], binsIt: true,
           items: [["Riguardati!", 0], ["Si riposi!", 1], ["Lavatevi le mani!", 0], ["Si alzi, per favore.", 1], ["Fermiamoci qui!", 0], ["Non si preoccupi!", 1], ["Svegliati!", 0], ["Si ricordi la ricetta!", 1]]
         },
         {
@@ -12755,7 +12779,9 @@ ITALIANO.register({
           ["Agnieszka ha fatto la barista d'inverno.", false, "Agnieszka worked as a barista in winter.", "luglio e agosto"],
           ["La lingua madre di Agnieszka è il polacco.", true, "Agnieszka's mother tongue is Polish.", "Polacco: lingua madre."],
           ["Agnieszka parla italiano a livello C1.", false, "Agnieszka speaks Italian at level C1.", "Italiano: livello B1"],
-          ["Agnieszka non sa nuotare.", false, "Agnieszka can't swim.", "una bici. So nuotare."]
+          ["Agnieszka non sa nuotare.", false, "Agnieszka can't swim.", "una bici. So nuotare."],
+          ["Nella camera di Agnieszka c'è un bagno.", null, "There is a bathroom in Agnieszka's room.", "camere per gli ospiti dell'Istituto Talassa"],
+          ["Nel bar di Cracovia Agnieszka lavorava anche la sera.", null, "In the bar in Krakow Agnieszka worked in the evening too.", "Barista in un bar di Cracovia per due estati"],
         ]
       },
       writing: {
@@ -12806,11 +12832,11 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Ci vuole or ci vogliono?",
+          ask: "Ci vuole or ci vogliono?", askIt: "Ci vuole o ci vogliono?",
           bins: ["ci vuole", "ci vogliono"],
           items: [["un documento", 0], ["due foto", 1], ["il curriculum", 0], ["venticinque minuti", 1], ["un'ora", 0], ["tre baristi", 1], ["la laurea", 0], ["due giorni", 1]]
         },
-        { t: "sort", ask: "Di or a?", bins: ["di", "a"], items: [["cotone", 0], ["righe", 1], ["lana", 0], ["quadri", 1], ["seta", 0], ["fiori", 1], ["pelle", 0]] },
+        { t: "sort", ask: "Di or a?", askIt: "Di o a?", bins: ["di", "a"], items: [["cotone", 0], ["righe", 1], ["lana", 0], ["quadri", 1], ["seta", 0], ["fiori", 1], ["pelle", 0]] },
         {
           t: "passage",
           title: "Il messaggio di Agnieszka a Ingrid",
@@ -13768,10 +13794,12 @@ ITALIANO.register({
           ["Martedì qualcuno ha suonato a casa di Kenji.", false, "On Tuesday someone rang at Kenji's.", "ma nessuno ha suonato"],
           ["Martedì a pranzo il tracciamento diceva: consegnato.", true, "On Tuesday at lunchtime the tracking said: delivered.", "A pranzo il tracciamento diceva: consegnato"],
           ["Ingrid è la vicina di Kenji.", true, "Ingrid is Kenji's neighbour.", "con Ingrid, la mia vicina"],
-          ["Giovedì Kenji ha chiamato il corriere.", false, "On Thursday Kenji called the courier.", "Giovedì il corriere mi ha richiamato"],
+          ["Giovedì il corriere non ha richiamato Kenji.", false, "On Thursday the courier did not call Kenji back.", "Giovedì il corriere mi ha richiamato"],
           ["Nel pacco mancava qualcosa.", false, "Something was missing from the parcel.", "Dentro c'era tutto"],
           ["Kenji ha parlato del pacco con Ingrid mercoledì mattina.", false, "Kenji talked about the parcel with Ingrid on Wednesday morning.", "La sera ne ho parlato con Ingrid"],
-          ["Secondo Kenji, l'avviso del fattorino non serve: è meglio buttarlo.", false, "According to Kenji, the delivery man's notice is no use: it's better to throw it away.", "E l'avviso del fattorino? Non buttarlo!"]
+          ["Secondo Kenji, l'avviso del fattorino non serve: è meglio buttarlo.", false, "According to Kenji, the delivery man's notice is no use: it's better to throw it away.", "E l'avviso del fattorino? Non buttarlo!"],
+          ["La signora del numero nove abita da sola.", null, "The lady at number nine lives alone.", "Una signora me l'ha dato subito"],
+          ["I pezzi di ricambio costano cento euro.", null, "The spare parts cost a hundred euros.", "un pacco di pezzi di ricambio per bici"],
         ],
         questions: [
           { q: "Che cosa c'era nel pacco?", options: ["Un paio di scarpe", "Pezzi di ricambio per bici", "Libri giapponesi"], a: 1, en: "What was in the parcel?" },
@@ -13861,13 +13889,13 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "What does ne mean here: di + it (about it, of it) or a quantity?",
-          bins: ["di + it (about it, of it)", "a quantity"],
+          ask: "What does ne mean here: di + it (about it, of it) or a quantity?", askIt: "Che cosa indica ne: «di questa cosa» o una quantità?",
+          bins: ["di questa cosa (ne parlo)", "una quantità (ne prendo due)"], binsIt: true,
           items: [["Ne parliamo domani.", 0], ["Non ne so niente.", 0], ["Ne ho bisogno.", 0], ["Che ne pensi?", 0], ["Ne ho presi due.", 1], ["Ce ne sono tre.", 1], ["Ne vorrei un chilo.", 1], ["Ne ho comprate quattro.", 1]]
         },
         {
           t: "sort",
-          ask: "Kenji gives it or them to Ingrid: Kenji ___ dà. Which pronoun?",
+          ask: "Kenji gives it or them to Ingrid: Kenji ___ dà. Which pronoun?", askIt: "Kenji dà qualcosa a Ingrid: Kenji ___ dà. Quale pronome?",
           bins: ["gliela", "glieli", "gliele"],
           items: [["la foto", 0], ["la risposta", 0], ["la carta d'identità", 0], ["i documenti", 1], ["i pezzi di ricambio", 1], ["gli orecchini", 1], ["le cuffie", 2], ["le chiavi", 2], ["le foto", 2]]
         },
@@ -14853,7 +14881,9 @@ ITALIANO.register({
           ["Secondo Michele, gli affitti sono bassi.", false, "According to Michele, rents are low.", "gli affitti sono alti"],
           ["Secondo Michele, l'università dura tanti anni.", true, "According to Michele, university lasts a lot of years.", "l'università dura tanti anni"],
           ["Michele vuole dividere un appartamento già quest'anno.", false, "Michele wants to share a flat this year already.", "L'anno prossimo vorrei dividere"],
-          ["Per Michele, la soluzione più economica è una camera singola.", false, "For Michele, the cheapest solution is a single room.", "La soluzione più economica è un posto letto in camera doppia"]
+          ["Per Michele, la soluzione più economica è una camera singola.", false, "For Michele, the cheapest solution is a single room.", "La soluzione più economica è un posto letto in camera doppia"],
+          ["I genitori di Michele hanno una casa grande.", null, "Michele's parents have a big house.", "abito con i miei genitori a Cagliari"],
+          ["I due amici di Michele hanno vent'anni.", null, "Michele's two friends are twenty years old.", "con due amici con cui studio"],
         ]
       },
       writing: {
@@ -14903,8 +14933,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Che or a preposition + cui?",
-          bins: ["che", "a preposition + cui"],
+          ask: "Che or a preposition + cui?", askIt: "Che o preposizione + cui?",
+          bins: ["che", "preposizione + cui"], binsIt: true,
           items: [
             ["la ragazza ___ studia con Michele", 0],
             ["il coinquilino ___ divido la cucina", 1],
@@ -14918,7 +14948,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Si paga or si pagano?",
+          ask: "Si paga or si pagano?", askIt: "Si paga o si pagano?",
           bins: ["si paga", "si pagano"],
           items: [["l'affitto", 0], ["le bollette", 1], ["la caparra", 0], ["le spese del condominio", 1], ["il gas", 0], ["i biglietti dell'autobus", 1], ["la luce", 0], ["le pulizie", 1]]
         },
@@ -15715,7 +15745,9 @@ ITALIANO.register({
           ["A Nour i regali non sono piaciuti.", false, "Nour didn't like the presents.", "Anche i regali mi sono piaciuti molto"],
           ["I fiori sono un regalo di Kenji.", true, "The flowers are a present from Kenji.", "I fiori di Kenji sono molto belli"],
           ["La torta era alla frutta.", false, "The cake was a fruit cake.", "la torta al cioccolato"],
-          ["Nour sa chi ha fatto la torta.", false, "Nour knows who made the cake.", "Buona davvero! Chi l'ha fatta?"]
+          ["Nour sa chi ha fatto la torta.", false, "Nour knows who made the cake.", "Buona davvero! Chi l'ha fatta?"],
+          ["I fiori di Kenji sono rossi.", null, "Kenji's flowers are red.", "I fiori di Kenji sono molto belli"],
+          ["Nour ha mandato le foto a sua madre giovedì.", null, "Nour sent the photos to her mother on Thursday.", "Le ho mandato le foto di mercoledì"],
         ],
         questions: [
           { q: "Quando c'è stata la sorpresa?", options: ["Lunedì", "Domenica", "Mercoledì"], a: 2, en: "When was the surprise?" },
@@ -15793,7 +15825,7 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Which pronoun replaces the words after the verb: ci or ne?",
+          ask: "Which pronoun replaces the words after the verb: ci or ne?", askIt: "Quale pronome sostituisce le parole dopo il verbo: ci o ne?",
           bins: ["ci", "ne"],
           items: [
             ["Penso io alla torta.", 0],
@@ -15808,8 +15840,8 @@ ITALIANO.register({
         },
         {
           t: "sort",
-          ask: "Small or big?",
-          bins: ["small (-ino, -etto)", "big (-one)"],
+          ask: "Small or big?", askIt: "Piccolo o grande?",
+          bins: ["piccolo (-ino, -etto)", "grande (-one)"], binsIt: true,
           items: [["la manina", 0], ["il lettone", 1], ["il pacchetto", 0], ["il librone", 1], ["la casetta", 0], ["il ragazzone", 1], ["il piedino", 0], ["la borsetta", 0], ["il nasino", 0]]
         },
         {

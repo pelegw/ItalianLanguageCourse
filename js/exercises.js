@@ -485,9 +485,14 @@
     } }, t("Show the route")) : null))) : null;
     return h("div.realia-map", { id }, h("div.map-box", svg), sr, list);
   }
-  const tfItem = (unit, x, context, proof, itAsk, about) => ({ type: "choice", unit: unit.id, ik: "tf", itAsk, ask: t("True or false?"), prompt: x[0], promptIt: true, long: true,
-    options: [{ label: "Vero", it: true }, { label: "Falso", it: true }], answer: x[1] ? 0 : 1, context, after: proof, note: x[2],
-    about: "True or false: \"" + x[0] + "\" Correct answer: " + (x[1] ? "true (Vero)" : "false (Falso)") + ". " + (about || "The text says: \"" + proof + "\".") });
+  // A statement keyed null is one the text leaves open ("Non si sa", on a reading only: tools/SCHEMA.md). A reading with
+  // one offers the third answer on all its statements (`three`), so the option itself gives nothing away.
+  const tfThree = (list) => (list || []).some((x) => x && x[1] === null);
+  const tfItem = (unit, x, context, proof, itAsk, about, three) => Object.assign({ type: "choice", unit: unit.id, ik: "tf", itAsk, ask: three ? t("True, false or not said?") : t("True or false?"), prompt: x[0], promptIt: true, long: true,
+    options: [{ label: "Vero", it: true }, { label: "Falso", it: true }].concat(three ? [{ label: "Non si sa", it: true }] : []), answer: x[1] === null ? 2 : x[1] ? 0 : 1, context,
+    after: x[1] === null ? t("The text does not say. It says only: {q}", { q: proof }) : proof, note: x[2],
+    about: "True or false: \"" + x[0] + "\" Correct answer: " + (x[1] === null ? "the text does not say (Non si sa)" : x[1] ? "true (Vero)" : "false (Falso)") + ". " + (about || "The text says: \"" + proof + "\".") },
+    three ? { askIt: "Vero, falso o non si sa?" } : {});
   const CTX = {}; // the contexts of a unit's practice items, one object per text, so a run of its questions shares one panel
   Object.assign(Q, {
     // One slot of deck "pq". o: { memo (contexts made for this round, the mock exam's own), limit (plays of a listening
@@ -622,7 +627,7 @@
       }
       if (k.t === "sort") {
         const items = shuffle(rk.items.map((x) => ({ text: x[0], bin: x[1] })));
-        return { type: "sort", unit: unit.id, ik: "sort", ask: k.ask, bins: (rk.binsIt ? rk.bins : k.bins).slice(), binsIt: !!rk.binsIt, items,
+        return { type: "sort", unit: unit.id, ik: "sort", itAsk: !!rk.askIt, askIt: rk.askIt, ask: k.ask, bins: (rk.binsIt ? rk.bins : k.bins).slice(), binsIt: !!rk.binsIt, items,
           about: "Sort into groups (" + rk.bins.join(" / ") + "): " + rk.items.map((x) => x[0] + " → " + rk.bins[x[1]]).join("; ") + "." };
       }
       if (k.t === "passage") {
@@ -651,8 +656,7 @@
         const src = m.src === "d" ? r.dialogue : r.reading, x = src.tf[m.j], en = (m.src === "d" ? unit.dialogue : unit.reading).tf[m.j][2];
         const context = m.src === "d" ? { kind: "text", title: r.dialogue.title, text: r.dialogue.lines.map(lineOf).join("\n\n") } : { kind: "text", title: r.reading.title, text: r.reading.text };
         const proof = m.src === "d" ? lineOf(r.dialogue.lines[x[3]]) : x[3];
-        return { type: "choice", unit: unit.id, ik: "tf", itAsk: r.qlang === "it", ask: t("True or false?"), prompt: x[0], promptIt: true, long: true, options: [{ label: "Vero", it: true }, { label: "Falso", it: true }], answer: x[1] ? 0 : 1,
-          context, after: proof, note: en, about: "True or false: \"" + x[0] + "\" Correct answer: " + (x[1] ? "true (Vero)" : "false (Falso)") + ". The text says: \"" + proof + "\"." };
+        return tfItem(unit, [x[0], x[1], en], context, proof, r.qlang === "it", null, m.src === "r" && tfThree(src.tf));
       }
       if (m.kind === "order") {
         const runs = m.src === "d" ? r.dialogue.order : r.reading.order, [from, to] = runs[m.j];
@@ -985,7 +989,7 @@
         // 1: a reading, four questions in Italian (a unit with qlang "it"), else four of its true/false statements
         const rq = units.filter((u) => u.reading && R(u).qlang === "it" && R(u).reading.questions.length >= 4), rt = units.filter((u) => u.reading && (R(u).reading.tf || []).length >= 4);
         if (rq.length) out.push(...Rounds.reading(pick(rq, 1)[0], { free: true }));
-        else if (rt.length) { const u = pick(rt, 1)[0], rd = R(u).reading, c = { kind: "text", title: rd.title, text: rd.text }; out.push(...pick([...rd.tf.keys()], 4).sort(num).map((j) => tfItem(u, u.reading.tf[j], c, rd.tf[j][3], true))); }
+        else if (rt.length) { const u = pick(rt, 1)[0], rd = R(u).reading, c = { kind: "text", title: rd.title, text: rd.text }; out.push(...pick([...rd.tf.keys()], 4).sort(num).map((j) => tfItem(u, u.reading.tf[j], c, rd.tf[j][3], true, null, tfThree(rd.tf)))); }
         // 2: two realia, two true/false statements each
         pick(units.flatMap((u) => (R(u).realia || []).slice(0, 4).map((x, n) => [u, n]).filter(([v, n]) => (R(v).realia[n].tf || []).length >= 2)), 2).forEach(([u, n]) => {
           out.push(...pick(idx(Pool.practice(R(u)), (m) => m.src === "r" && m.k === n && m.kind === "tf"), 2).sort(num).map((i) => Q.pq(u, i, { memo, exam: true })));
@@ -1176,7 +1180,7 @@
   // The instruction: in Italian with the interface language under it when the item is asked in Italian (itAsk: a unit
   // with qlang "it", the mock exam of a level with its own tasks), otherwise in the interface language.
   const askNode = (it, id, fallback) => {
-    const itk = it.itAsk && IT_ASK[it.ik];
+    const itk = it.itAsk && (it.askIt || IT_ASK[it.ik]);
     return h("div.ask", id ? { id, dir: "auto" } : { dir: "auto" }, itk ? [h("span.it.ask-it", { dir: "ltr", lang: "it" }, itk), " ", h("small.ask-tr", { dir: "auto" }, it.ask || fallback)] : it.ask || fallback);
   };
 

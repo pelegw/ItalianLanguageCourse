@@ -214,6 +214,46 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
     }
     return bad;
   }));
+  // A reading statement the text leaves open (null: "Non si sa", the third answer on all that reading's statements) and a
+  // sort's own Italian instruction (askIt): built, drawn and marked
+  await p.evaluate(() => { ITALIANO.Store.setPref('lang', 'en'); ITALIANO.applyLanguage(); });
+  await p.goto(base + '#path'); await p.waitForTimeout(150);
+  {
+    const got = await p.evaluate(() => {
+      const I = ITALIANO, raw = I.unitById('a2-04'), bad = [], si = raw.tasks.findIndex((x) => x.t === 'sort');
+      // (a unit's slots are worked out once, so the open statement takes the place of the reading's last one; the
+      // two-answer case is checked on another unit)
+      const other = I.allUnits().find((x) => x.id !== 'a2-04' && x.reading && (x.reading.tf || []).length), two = I.Q.mark(I.loc(other), I.Pool.marks(other).findIndex((m) => m && m.kind === 'tf' && m.src === 'r'));
+      if (two.options.length !== 2 || two.askIt) bad.push('a reading without an open statement offers ' + two.options.length + ' answers');
+      const near = raw.reading.text.split(/\s+/).slice(0, 3).join(' ');
+      raw.tasks[si].askIt = 'Dove lo butti?'; window.__kept = raw.reading.tf[raw.reading.tf.length - 1]; raw.reading.tf[raw.reading.tf.length - 1] = ['Nessuno lo sa.', null, 'Nobody knows.', near];
+      const u = I.loc(raw), M = I.Pool.marks(raw), all = M.map((m, i) => (m && m.kind === 'tf' && m.src === 'r' ? I.Q.mark(u, i) : null)).filter(Boolean);
+      const open = all[all.length - 1], sort = I.Q.task(u, si);
+      if (!all.every((x) => x.options.length === 3 && x.options[2].label === 'Non si sa' && x.askIt === 'Vero, falso o non si sa?')) bad.push('not every statement of the reading offers Non si sa');
+      if (open.answer !== 2 || !open.after.includes(near) || open.after === near) bad.push('the open statement: answer ' + open.answer + ', after "' + open.after + '"');
+      if (all[0].answer > 1) bad.push('a keyed statement lost its answer');
+      if (!sort.itAsk || sort.askIt !== 'Dove lo butti?') bad.push('the sort does not carry its Italian instruction');
+      const dlg = I.Q.mark(u, M.findIndex((m) => m && m.kind === 'tf' && m.src === 'd'));
+      if (dlg.options.length !== 2) bad.push('a dialogue statement offers ' + dlg.options.length + ' answers');
+      open.itAsk = true; // as in a unit asked in Italian (qlang) and in the mock exam
+      window.__items = [open, sort]; const host = document.getElementById('main'); host.textContent = '';
+      window.__res = null; I.run(host, window.__items, { retry: false, quiet: true, onFinish: (r) => { window.__res = r; } });
+      return bad;
+    });
+    errs.push(...got.map((x) => 'open statement / askIt: ' + x));
+    await p.waitForTimeout(450);
+    const ask1 = await p.evaluate(() => { const a = document.querySelector('.q .ask'); return [a && a.querySelector('.ask-it') && a.querySelector('.ask-it').textContent, a && a.querySelector('.ask-tr') && a.querySelector('.ask-tr').textContent, document.querySelectorAll('.q .opt').length]; });
+    if (ask1[0] !== 'Vero, falso o non si sa?' || ask1[1] !== 'True, false or not said?' || ask1[2] !== 3) errs.push('open statement drawn as ' + JSON.stringify(ask1));
+    await p.keyboard.press('3'); await p.waitForTimeout(150);
+    const fb = await p.evaluate(() => document.getElementById('main').textContent);
+    if (!/The text does not say\. It says only: /.test(fb)) errs.push('open statement: the feedback does not say the text leaves it open');
+    await p.keyboard.press('Enter'); await p.waitForTimeout(450);
+    const ask2 = await p.evaluate(() => { const a = document.querySelector('.q .ask'); return [a && a.querySelector('.ask-it') && a.querySelector('.ask-it').textContent, a && a.querySelector('.ask-tr') && a.querySelector('.ask-tr').textContent]; });
+    const want2 = await p.evaluate(() => window.__items[1].ask);
+    if (ask2[0] !== 'Dove lo butti?' || ask2[1] !== want2) errs.push('sort with askIt drawn as ' + JSON.stringify(ask2));
+    await p.evaluate(() => { const raw = ITALIANO.unitById('a2-04'); delete raw.tasks.find((x) => x.askIt).askIt; raw.reading.tf[raw.reading.tf.length - 1] = window.__kept; });
+    await p.goto(base + '#path'); await p.waitForTimeout(150);
+  }
   // validate.js reports a verb mark that gives no typed form (kept only for "Hide the forms")
   {
     const out = require('child_process').execFileSync('node', [require('path').join(__dirname, '..', 'tools', 'validate.js'), require('path').join(__dirname, '..', 'content', 'a2.js')]).toString();
@@ -253,6 +293,9 @@ const OUT = (process.env.OUT || require('path').join(__dirname, 'out')) + '/'; r
       ['tf dialogue proof', (u) => { u.dialogue.tf[0][3] = 99; }, /not a line index/],
       ['tf reading proof', (u) => { u.reading.tf[0][3] = 'parole che non ci sono'; }, /not three or more words of the text/],
       ['tf too few', (u) => { u.reading.tf.length = 3; }, /4-8 statements/],
+      ['three open statements', (u) => { for (let i = 0; i < 3; i++) u.reading.tf.push(['Non si sa ' + i + '.', null, 'x', u.reading.tf[0][3]]); }, /at most 2/],
+      ['an open statement on a dialogue', (u) => { u.dialogue.tf[0][1] = null; }, /must be \[Italian statement/],
+      ['askIt not a text', (u) => { task(u, 'sort').askIt = true; }, /askIt must be/],
       ['order too short', (u) => { u.dialogue.order[0] = [0, 2]; }, /4-6 lines/],
       ['order overlap', (u) => { u.dialogue.order = [[0, 4], [3, 7]]; }, /overlap/],
       ['order past the end', (u) => { u.reading.order = [[8, 12]]; }, /4-6 sentences/],

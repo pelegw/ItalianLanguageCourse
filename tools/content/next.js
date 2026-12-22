@@ -583,7 +583,7 @@ function publishedItalian(u) {
   [u.dialogue, u.pratica].forEach((x) => ((x && x.lines) || []).forEach((l) => put(l[0])));
   (u.tasks || []).forEach((k) => {
     if (k.t === "match") (k.pairs || []).forEach((p) => { put(p[0]); if (k.kind !== "signs") put(p[1]); });
-    if (k.t === "sort") { (k.items || []).forEach((y) => put(y[0])); (k.binsIt || []).forEach(put); }
+    if (k.t === "sort") { (k.items || []).forEach((y) => put(y[0])); if (k.binsIt) (k.bins || []).forEach(put); put(k.askIt); }
     if (k.t === "passage") { put(k.title); put(String(k.text || "").replace(/___/g, " ")); (k.gaps || []).forEach((g) => { put(g.a); (g.options || []).forEach(put); }); }
     if (k.t === "transform") { put(k.from); put(k.a); (k.also || []).forEach(put); }
   });

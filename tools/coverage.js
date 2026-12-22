@@ -61,7 +61,7 @@ function practiceNeeds(u, t, T) {
   // a text's statements count as many as it can keep balanced (30-70% true): too many true (or false) ones ask for the
   // other kind, so that `hi` balanced ones can be kept
   withTf.forEach((k) => {
-    const l = (holderOf(u, k) || {}).tf || [], T1 = l.filter((x) => x[1] === true).length, F1 = l.length - T1, b = tfBalanced(T1, F1, hi), eff = b.t + b.f;
+    const l = (holderOf(u, k) || {}).tf || [], T1 = l.filter((x) => x[1] === true).length, F1 = l.filter((x) => x[1] === false).length, b = tfBalanced(T1, F1, hi), eff = b.t + b.f;
     if (eff >= lo) return;
     const tT = Math.min(Math.max(T1, Math.ceil(0.3 * hi - 1e-9)), Math.floor(0.7 * hi + 1e-9)), needT = Math.max(0, tT - T1), needF = Math.max(0, hi - tT - F1);
     out.push({ kind: "tf", text: k, have: eff, want: hi, name: name(k), needTrue: needT, needFalse: needF, held: l.length - eff });
@@ -396,7 +396,7 @@ for (const t of T.unitList || []) {
   evidenceProblems(u).forEach((m) => miss(at, m));
   pointGaps(u, T, PL).forEach((g) => miss(at, "point \"" + g.point.label + "\" (s" + g.point.section + "): " + g.have + " drills, want " + g.want + (g.parts.length ? "; no drill yet on " + g.parts.join(", ") : "")));
   ((RP.units || {})[at] || []).forEach((r) => { if (!phraseTaught(u, r)) miss(at, "required phrase \"" + r.it + "\" is not a phrase or useful phrase of the unit"); });
-  tfOf(u).forEach(([w, l]) => { if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
+  tfOf(u).forEach(([w, l0]) => { const l = l0.filter((x) => x[1] !== null); /* statements a reading leaves open stand beside the count */ if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
 }
 // the level's totals
 const all = mod.units;

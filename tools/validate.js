@@ -54,7 +54,7 @@ function checkFormats(u, p) {
       const q = (m) => p("task " + i + " (" + (k && k.t) + "): " + m);
       if (!k || typeof k !== "object") return p("task " + i + " is not an object");
       // only the keys its kind has (a misspelt key would be ignored by the app without a word)
-      const KEYS = { match: ["t", "kind", "pairs"], sort: ["t", "ask", "bins", "binsIt", "items"], passage: ["t", "title", "text", "gaps", "en"], transform: ["t", "how", "from", "a", "also", "en"] }[k.t];
+      const KEYS = { match: ["t", "kind", "pairs"], sort: ["t", "ask", "askIt", "bins", "binsIt", "items"], passage: ["t", "title", "text", "gaps", "en"], transform: ["t", "how", "from", "a", "also", "en"] }[k.t];
       if (KEYS) Object.keys(k).forEach((key) => { if (!KEYS.includes(key)) q("unknown key \"" + key + "\""); });
       if (u.tasks.slice(0, i).some((o) => JSON.stringify(o) === JSON.stringify(k))) q("the same task twice");
       if (k.t === "match") {
@@ -65,6 +65,7 @@ function checkFormats(u, p) {
         if (k.pairs.some((x) => k.pairs.some((y) => norm(x[0]) === norm(y[1])))) q("a text is on both sides");
       } else if (k.t === "sort") {
         if (!isS(k.ask)) q("ask (English instruction) missing");
+        if (k.askIt !== undefined && !isS(k.askIt)) q("askIt must be the instruction in Italian, or absent");
         if (!Array.isArray(k.bins) || k.bins.length < 2 || k.bins.length > 3 || !k.bins.every(isS) || !distinct(k.bins)) return q("bins must be 2-3 different labels");
         if (k.binsIt !== undefined && k.binsIt !== true) q("binsIt must be true or absent");
         if (!Array.isArray(k.items) || k.items.length < 6 || k.items.length > 10 || !k.items.every((x) => Array.isArray(x) && x.length === 2 && isS(x[0]) && Number.isInteger(x[1]) && x[1] >= 0 && x[1] < k.bins.length)) return q("items must be 6-10 of [text, bin index]");
@@ -102,14 +103,17 @@ function checkFormats(u, p) {
   // tf: [statement, true/false, English, proof]: the proof is a line index (dialogue) or words quoted from the text (reading)
   const tf = (list, where, proof) => {
     if (list === undefined) return;
-    if (!Array.isArray(list) || list.length < 4 || list.length > 8) return p(where + " tf must have 4-8 statements");
+    // on a reading a statement may be keyed null: the text does not say ("Non si sa"); at most two, beside the 4-8 others
+    const open = where === "reading" && Array.isArray(list) ? list.filter((x) => Array.isArray(x) && x[1] === null).length : 0, n = Array.isArray(list) ? list.length - open : 0;
+    if (!Array.isArray(list) || n < 4 || n > 8) return p(where + " tf must have 4-8 statements");
+    if (open > 2) p(where + " tf: " + open + " statements the text leaves open (null), at most 2");
     list.forEach((x, i) => {
-      if (!Array.isArray(x) || x.length !== 4 || !isS(x[0]) || typeof x[1] !== "boolean" || !isS(x[2])) return p(where + " tf " + i + " must be [Italian statement, true/false, English, proof]");
+      if (!Array.isArray(x) || x.length !== 4 || !isS(x[0]) || (typeof x[1] !== "boolean" && !(where === "reading" && x[1] === null)) || !isS(x[2])) return p(where + " tf " + i + " must be [Italian statement, true/false, English, proof]");
       if (!proof(x[3])) p(where + " tf " + i + ": the proof " + JSON.stringify(x[3]) + " is not " + (where === "dialogue" ? "a line index" : "three or more words of the text"));
     });
     const yes = list.filter((x) => x && x[1] === true).length;
-    if (!yes || yes === list.length) p(where + " tf needs both true and false statements");
-    else if (yes / list.length < 0.3 || yes / list.length > 0.7) p(where + " tf: " + yes + " of " + list.length + " true, want 30-70%");
+    if (!yes || yes === n) p(where + " tf needs both true and false statements");
+    else if (yes / n < 0.3 || yes / n > 0.7) p(where + " tf: " + yes + " of " + n + " true, want 30-70%");
     if (!distinct(list.filter(Array.isArray).map((x) => String(x[0])))) p(where + " tf: a statement twice");
   };
   tf(d.tf, "dialogue", (x) => Number.isInteger(x) && x >= 0 && x < (d.lines || []).length);
