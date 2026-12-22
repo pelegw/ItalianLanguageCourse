@@ -7026,10 +7026,10 @@ ITALIANO.register({
           g: 1
         },
         {
-          q: "Stamattina ___ dalla vicina che l'ascensore è rotto.",
+          q: "Stamattina ___ dalla vicina che il portone è rotto.",
           a: "ho saputo",
-          options: ["ho saputo", "conoscevo", "sapevo"],
-          en: "This morning I heard from the neighbour that the lift is broken.",
+          options: ["sapevo", "ho saputo", "conoscevo"],
+          en: "This morning I heard from the neighbour that the main door is broken.",
           g: 1
         },
         {
@@ -7304,6 +7304,13 @@ ITALIANO.register({
           options: ["ha conosciuto", "conosceva", "conosce"],
           en: "When Grazia opened the time bank, she already knew almost all the members.",
           g: 1
+        },
+        {
+          q: "Fa freddo, ma noi ceniamo ___ in cortile.",
+          a: "comunque",
+          options: ["però", "mentre", "comunque"],
+          en: "It's cold, but we're having dinner in the courtyard anyway.",
+          g: 2
         }
       ],
       pratica: {
@@ -7360,7 +7367,7 @@ ITALIANO.register({
           ["Saying you didn't know", "Delle foto di lei? Non lo sapevo!", "Photos of her? I didn't know!"],
           ["Asking whether you can take the originals", "Gli originali posso portarli a casa?", "Can I take the originals home?"],
           ["Asking how much copies cost", "Quanto costa una copia di ogni foto?", "How much does a copy of each photo cost?"],
-          ["Saying what the copies are for", "Sono per una targa e per un discorso.", "They're for a plaque and for a speech."],
+          ["Saying what the copies are for", "Sono per una festa e per un discorso.", "They're for a celebration and for a speech."],
           ["Asking when they are ready", "Quando sono pronte le copie, per favore?", "When are the copies ready, please?"],
           ["Asking for them by e-mail", "Può mandare le copie per e-mail?", "Can you send the copies by e-mail?"],
           ["Paying and thanking", "Posso pagare con la carta? Grazie mille.", "Can I pay by card? Thank you so much."]
@@ -7421,7 +7428,7 @@ ITALIANO.register({
             ["Presenti", "cinque proprietari, incluso il signor Efisio Pala; due inquilini, Ingrid Solberg e Kenji Arai; ospite: Grazia Deiana"],
             [
               "Punto 1",
-              "la signora Deiana propone di mettere accanto al portone la targa per Assunta Melis: la targa è già pronta. La signora Deiana porta dall'archivio del Comune le copie di due fotografie e di un articolo di giornale. Il signor Arai chiede chi ha pagato la targa (320 euro); la signora Deiana risponde che la targa è già pagata: i soldi vengono da una raccolta tra i vicini e i soci della banca del tempo, senza costi per il condominio. Un proprietario è contrario e preferisce la targa nell'ingresso, mentre gli altri proprietari sono favorevoli"
+              "la signora Deiana propone di mettere accanto al portone la targa per Assunta Melis: la targa è già pronta. La signora Deiana porta le copie dell'archivio del Comune: due fotografie e un articolo di giornale. Il signor Arai chiede chi ha pagato la targa (320 euro); la signora Deiana risponde che la targa è già pagata: i soldi vengono da una raccolta tra i vicini e i soci della banca del tempo, senza costi per il condominio. Un proprietario è contrario e preferisce la targa nell'ingresso, mentre gli altri proprietari sono favorevoli"
             ],
             ["Votazione", "favorevoli 4, contrari 1: la proposta è approvata a maggioranza"],
             ["Testo della targa", "IN QUESTA CASA HA ABITATO DAL 1950 AL 2004 / ASSUNTA MELIS (1921-2004) / OSTETRICA DEL QUARTIERE PER PIÙ DI QUARANT'ANNI / LA RICORDANO I BAMBINI CHE HA AIUTATO A NASCERE E I LORO FIGLI"],
@@ -7429,7 +7436,7 @@ ITALIANO.register({
             ["Punto 3", "sabato 9 novembre, ore 11, davanti al portone: festa per la nuova targa; poi musica in cortile con la banda del quartiere; sono invitati tutti"],
             ["Firma", "La presidente, Bonaria Pala"]
           ],
-          en: "Minutes of the meeting\nBuilding: vico Lumarina 7, Cagliari\nDate: Wednesday 6 November, 18.30-19.45\nPlace: at Mr Pala's, ground floor\nChair: Bonaria Pala, property manager\nPresent: five owners, including Mr Efisio Pala; two tenants, Ingrid Solberg and Kenji Arai; guest: Grazia Deiana\nItem 1: Mrs Deiana proposes putting the plaque for Assunta Melis beside the main door: the plaque is already made. Mrs Deiana brings from the town council's archive copies of two photographs and of a newspaper article. Mr Arai asks who paid for the plaque (320 euros); Mrs Deiana answers that the plaque is already paid for: the money comes from a collection among the neighbours and the members of the time bank, at no cost to the building. One owner is against and prefers the plaque in the entrance hall, whereas the other owners are in favour\nVote: in favour 4, against 1: the proposal is approved by a majority\nText of the plaque: IN THIS HOUSE, FROM 1950 TO 2004, LIVED / ASSUNTA MELIS (1921-2004) / MIDWIFE OF THE NEIGHBOURHOOD FOR MORE THAN FORTY YEARS / THE CHILDREN SHE HELPED INTO THE WORLD AND THEIR CHILDREN REMEMBER HER\nItem 2: from the month of January the stairs are cleaned on Friday instead of Monday\nItem 3: Saturday 9 November, 11:00, in front of the main door: a celebration for the new plaque; then music in the courtyard with the neighbourhood band; everyone is invited\nSignature: The chair, Bonaria Pala",
+          en: "Minutes of the meeting\nBuilding: vico Lumarina 7, Cagliari\nDate: Wednesday 6 November, 18.30-19.45\nPlace: at Mr Pala's, ground floor\nChair: Bonaria Pala, property manager\nPresent: five owners, including Mr Efisio Pala; two tenants, Ingrid Solberg and Kenji Arai; guest: Grazia Deiana\nItem 1: Mrs Deiana proposes putting the plaque for Assunta Melis beside the main door: the plaque is already made. Mrs Deiana brings the town council archive's copies: two photographs and a newspaper article. Mr Arai asks who paid for the plaque (320 euros); Mrs Deiana answers that the plaque is already paid for: the money comes from a collection among the neighbours and the members of the time bank, at no cost to the building. One owner is against and prefers the plaque in the entrance hall, whereas the other owners are in favour\nVote: in favour 4, against 1: the proposal is approved by a majority\nText of the plaque: IN THIS HOUSE, FROM 1950 TO 2004, LIVED / ASSUNTA MELIS (1921-2004) / MIDWIFE OF THE NEIGHBOURHOOD FOR MORE THAN FORTY YEARS / THE CHILDREN SHE HELPED INTO THE WORLD AND THEIR CHILDREN REMEMBER HER\nItem 2: from the month of January the stairs are cleaned on Friday instead of Monday\nItem 3: Saturday 9 November, 11:00, in front of the main door: a celebration for the new plaque; then music in the courtyard with the neighbourhood band; everyone is invited\nSignature: The chair, Bonaria Pala",
           tf: [
             ["L'assemblea finisce alle 19.45.", true, "The meeting ends at 19.45.", "Data mercoledì 6 novembre, ore 18.30-19.45"],
             ["All'assemblea ci sono tre inquilini.", false, "There are three tenants at the meeting.", "due inquilini, Ingrid Solberg e Kenji Arai"],
@@ -7504,14 +7511,14 @@ ITALIANO.register({
           ["Nel 1945 Assunta ha ventiquattro anni.", true, "In 1945 Assunta is twenty-four.", "Nel 1945, a ventiquattro anni"],
           ["Assunta si sposa nel 1950.", false, "Assunta gets married in 1950.", "Non si sposa mai"],
           ["Assunta lavora solo di giorno.", false, "Assunta works only by day.", "di giorno e di notte"],
-          ["Mercoledì chi parla ha scoperto una foto del 1958.", true, "On Wednesday the speaker discovered a photo from 1958.", "Mercoledì, tra le copie di Grazia, ho scoperto una foto del 1958"],
+          ["Chi parla ha saputo da sua madre come è nato.", true, "The speaker found out from his mother how he was born.", "da mia madre ho saputo come sono nato"],
           ["Assunta non è venuta alle nozze di chi parla.", false, "Assunta didn't come to the speaker's wedding.", "Nel 1980 è venuta alle mie nozze"]
         ]
       },
       writing: {
         prompt: "Efisio's speech is shown above. Using its facts, write a short biography of Assunta Melis for the time bank's leaflet (40-60 words). Use the passato prossimo, not the historic present: when and where she was born, what she decided and became and at what age, how long she worked (dal ... al), where she lived and when she died. Use at least one of però, invece or inoltre.",
         words: [40, 60],
-        model: "Assunta Melis è nata vicino al porto di Cagliari nel 1921. A vent'anni ha deciso di diventare ostetrica e a ventiquattro anni è diventata l'ostetrica del quartiere: ha lavorato dal 1945 al 1987. Dal 1950 ha vissuto qui, al primo piano. Non si è mai sposata, però diceva che i bambini del quartiere erano suoi. È morta nel 2004."
+        model: "Assunta Melis è nata vicino al porto di Cagliari nel 1921. A vent'anni ha deciso di diventare ostetrica e a ventiquattro anni è diventata l'ostetrica del quartiere: ha lavorato dal 1945 al 1987. Non si è mai sposata, però diceva che i bambini del quartiere erano suoi. Ha vissuto in vico Lumarina 7 dal 1950 al 2004, quando è morta."
       },
       writing2: {
         kind: "request",
@@ -7550,7 +7557,7 @@ ITALIANO.register({
             ["l'ordine del giorno", "la lista dei punti da discutere"],
             ["il proprietario", "la persona che ha la casa e può votare"],
             ["l'inquilino", "la persona che paga l'affitto e non può votare"],
-            ["la maggioranza", "più di due voti su cinque"]
+            ["la maggioranza", "le persone che insieme hanno più voti delle altre"]
           ]
         },
         {
@@ -8397,10 +8404,10 @@ ITALIANO.register({
           typed: true
         },
         {
-          q: "Tra poco i passeggeri ___ l'ultima chiamata per il volo di Roma.",
+          q: "Tra poco i passeggeri ___ l'ultima chiamata del volo per Roma.",
           a: "sentiranno",
           options: ["sentiremo", "sentirà", "sentiranno"],
-          en: "Soon the passengers will hear the last call for the Rome flight.",
+          en: "Soon the passengers will hear the last call for the flight to Rome.",
           g: 0,
           base: "sentire",
           also: ["sentono"],
@@ -8429,6 +8436,16 @@ ITALIANO.register({
           options: ["tra", "per", "fa"],
           en: "The flight to Bergen took off twenty minutes ago.",
           g: 2
+        },
+        {
+          q: "Domani io ___ la carta d'imbarco sul cellulare.",
+          a: "scaricherò",
+          options: ["scaricerò", "scaricherò", "scaricherà"],
+          en: "Tomorrow I'll download the boarding pass to my mobile.",
+          g: 0,
+          base: "scaricare",
+          also: ["scarico"],
+          typed: true
         }
       ],
       pratica: {
@@ -9656,7 +9673,7 @@ ITALIANO.register({
         {
           t: "passage",
           title: "Un biglietto per Kenji",
-          text: "Ciao Kenji! Grazie ancora, ti devo un favore. Sabato 28 dicembre e sabato 4 gennaio ___ annaffiare la pianta grande e i fiori sul balcone. La pianta grande è in soggiorno, vicino alla finestra. Ti ___ mettere anche una spugna bagnata sotto il vaso? Al posto tuo, ___ la mattina: c'è più luce. Io ___ domenica 5 gennaio: il mio volo ___ a Cagliari alle 19:05. A presto! Ingrid",
+          text: "Ciao Kenji! Grazie ancora, ti devo un favore. Sabato 28 dicembre e sabato 4 gennaio ___ annaffiare la pianta grande e i fiori sul balcone. La pianta grande è in soggiorno, vicino alla finestra. Ti ___ mettere un po' d'acqua anche sulla spugna sotto il vaso? Al posto tuo, ___ di mattina: il sabato pomeriggio ripari le biciclette. Io ___ domenica 5 gennaio: il mio volo ___ a Cagliari alle 19:05. A presto! Ingrid",
           gaps: [
             { a: "dovresti", options: ["dovresti", "doveresti", "dovrebbi"] },
             { a: "dispiacerebbe", base: "dispiacere", also: ["dispiace"] },
@@ -9664,7 +9681,7 @@ ITALIANO.register({
             { a: "tornerò", base: "tornare", also: ["torno"] },
             { a: "arriverà", base: "arrivare", also: ["arriva"] }
           ],
-          en: "Hi Kenji! Thanks again, I owe you a favour. On Saturday 28 December and Saturday 4 January you should water the big plant and the flowers on the balcony. The big plant is in the living room, near the window. Would you mind putting a wet sponge under the pot too? If I were you, I'd come by in the morning: there's more light. I'll be back on Sunday 5 January: my flight will arrive in Cagliari at 19:05. See you soon! Ingrid"
+          en: "Hi Kenji! Thanks again, I owe you a favour. On Saturday 28 December and Saturday 4 January you should water the big plant and the flowers on the balcony. The big plant is in the living room, near the window. Would you mind putting a little water on the sponge under the pot too? If I were you, I'd come by in the morning: on Saturday afternoons you repair bicycles. I'll be back on Sunday 5 January: my flight will arrive in Cagliari at 19:05. See you soon! Ingrid"
         },
         {
           t: "transform",
@@ -9726,7 +9743,7 @@ ITALIANO.register({
             ["Sono le tre: ___ due ore saranno le cinque.", 1],
             ["Oggi è il 20 dicembre: ___ cinque giorni è Natale.", 1],
             ["Resto a casa ___ domenica.", 2],
-            ["Oggi la biblioteca è aperta ___ mezzogiorno.", 2],
+            ["La mostra dura ___ marzo.", 2],
             ["Nour lavora ___ venerdì, poi resta a casa.", 2]
           ]
         }
@@ -10136,10 +10153,10 @@ ITALIANO.register({
           typed: true
         },
         {
-          q: "L'ufficiale ad Agnieszka: «Signora, ___ qui a poppa: Le do un altro giubbotto.»",
+          q: "In laboratorio, un biologo a una ricercatrice: «Signora, ___ più vicino al microscopio e metta i gomiti sul tavolo.»",
           a: "venga",
-          options: ["venite", "vena", "venga"],
-          en: "The officer to Agnieszka: 'Madam, come here to the stern: I'll give you another life jacket.' (formal)",
+          options: ["vena", "venite", "venga"],
+          en: "In the laboratory, a biologist to a researcher: 'Madam, come closer to the microscope and put your elbows on the table.' (formal)",
           g: 1,
           base: "venire",
           typed: true
@@ -10197,10 +10214,10 @@ ITALIANO.register({
           typed: true
         },
         {
-          q: "L'ufficiale a una ricercatrice: «Signora, ___ tranquilla: questa barca è molto sicura.»",
+          q: "Sul traghetto: «Signora, ___ in cabina: c'è molto vento, e ieri un passeggero è caduto e si è rotto un osso.»",
           a: "stia",
-          options: ["stai", "stia", "stii"],
-          en: "The officer to a researcher: 'Madam, don't worry: this boat is very safe.' (formal)",
+          options: ["stai", "stii", "stia"],
+          en: "On the ferry: 'Madam, stay in the cabin: it's very windy, and yesterday a passenger fell and broke a bone.' (formal)",
           g: 1,
           base: "stare",
           typed: true
@@ -10486,10 +10503,10 @@ ITALIANO.register({
           g: 0
         },
         {
-          q: "L'ufficiale a un ricercatore: «Signore, non si ___: Le chiudo il giubbotto.»",
+          q: "L'ufficiale a un ricercatore: «Signore, non si ___: ha una corda tra le caviglie!»",
           a: "muova",
-          options: ["muovi", "muova", "muovere"],
-          en: "The officer to a researcher: 'Sir, don't move: I'll fasten your life jacket.' (formal)",
+          options: ["muovi", "muovere", "muova"],
+          en: "The officer to a researcher: 'Sir, don't move: there's a rope between your ankles!' (formal)",
           g: 1
         },
         {
@@ -11049,10 +11066,10 @@ ITALIANO.register({
       },
       drills: [
         {
-          q: "Scusa, ti chiamo dopo: ___ mangiando.",
+          q: "Scusa, non posso parlare: ___ mangiando.",
           a: "sto",
-          options: ["stai", "sto", "sono"],
-          en: "Sorry, I'll call you later: I'm eating.",
+          options: ["sono", "sto per", "sto"],
+          en: "Sorry, I can't talk: I'm eating.",
           g: 0,
           base: "stare",
           typed: true
@@ -11852,9 +11869,9 @@ ITALIANO.register({
         {
           t: "transform",
           how: "plural",
-          from: "Ricordati di bere molta acqua!",
-          a: "Ricordatevi di bere molta acqua!",
-          en: "Remember to drink plenty of water! (plural)"
+          from: "Ricordati di chiudere le finestre!",
+          a: "Ricordatevi di chiudere le finestre!",
+          en: "Remember to close the windows! (plural)"
         },
         {
           t: "transform",
@@ -12036,7 +12053,6 @@ ITALIANO.register({
         ["È meglio arrivare un po' prima.", "It's better to arrive a little early."],
         ["Che cosa bisogna portare al colloquio?", "What do you need to bring to the interview?"],
         ["Questo maglione è di lana.", "This sweater is made of wool."],
-        ["Non c'è bisogno di mettere la cravatta.", "There's no need to wear a tie."],
         ["In bocca al lupo, domani andrà benissimo!", "Good luck, tomorrow it'll go really well!"]
       ],
       dialogue: {
@@ -12460,10 +12476,10 @@ ITALIANO.register({
           g: 2
         },
         {
-          q: "Agnieszka parla tre lingue, ha una laurea e ha già lavorato in un bar: ___, è perfetta per il chiosco.",
+          q: "Rahul comincia alle sette, finisce alle otto di sera e lavora anche il sabato: ___, non ha mai tempo libero.",
           a: "insomma",
-          options: ["perché", "infatti", "insomma"],
-          en: "Agnieszka speaks three languages, has a degree and has already worked in a bar: in short, she's perfect for the kiosk.",
+          options: ["perché", "siccome", "insomma"],
+          en: "Rahul starts at seven, finishes at eight in the evening and works on Saturdays too: in short, he never has any free time.",
           g: 2
         },
         {
@@ -12604,7 +12620,7 @@ ITALIANO.register({
           ["Saying what your degree is in", "Ho una laurea in biologia.", "I have a degree in biology."],
           ["Saying which job you are applying for", "Vorrei candidarmi per il noleggio.", "I'd like to apply for the bike hire."],
           ["Saying your mother tongue", "Il polacco è la mia lingua madre.", "Polish is my mother tongue."],
-          ["Saying your level in a language", "Il mio inglese è molto buono.", "My English is very good."],
+          ["Saying your level in a language", "Il mio livello di inglese è molto alto.", "My level of English is very high."],
           ["Saying where you have worked and for how long", "Ho fatto la barista per due estati.", "I worked as a barista for two summers."],
           ["Saying why you want the job", "Mi piace molto lavorare con le persone.", "I really like working with people."],
           ["Asking about the contract", "Il contratto è a tempo pieno?", "Is the contract full-time?"],
@@ -12745,7 +12761,7 @@ ITALIANO.register({
       writing: {
         prompt: "Write Agnieszka's e-mail to Ignazio answering his advert, using her CV.",
         words: [40, 60],
-        model: "Gentile signor Murru,\n\nho letto il Suo annuncio per il noleggio delle bici e mi candido per questo posto. Ho una laurea in biologia e ho lavorato due estati in un bar. Siccome parlo polacco (lingua madre), inglese (C1) e italiano (B1), posso aiutare i turisti. Il mio curriculum è qui sotto.\n\nGrazie e buona giornata,\nAgnieszka Nowak"
+        model: "Gentile signor Murru,\n\nun'amica mi ha mandato una foto del Suo annuncio: mi candido per il noleggio delle bici. Ho una laurea in biologia e ho lavorato due estati in un bar. Siccome parlo polacco (lingua madre), inglese (C1) e italiano (B1), posso aiutare i turisti. Il mio curriculum è qui sotto.\n\nGrazie e buona giornata,\nAgnieszka Nowak"
       },
       writing2: {
         kind: "request",
@@ -12798,16 +12814,16 @@ ITALIANO.register({
         {
           t: "passage",
           title: "Il messaggio di Agnieszka a Ingrid",
-          text: "Ciao Ingrid! Ieri ho fatto il colloquio al chiosco. ___ l'autobus delle 9:20 è passato alle 9:50, sono arrivata alle 10:20, ma Ignazio è stato gentile. Il contratto è a tempo pieno, ___ quaranta ore alla settimana. L'annuncio dice che le lingue sono un vantaggio, e ___ Ignazio mi ha fatto molte domande sulle lingue. Dopo il ritardo pensavo di non avere il posto, ___ oggi Ignazio mi ha telefonato: il lavoro al noleggio è mio! A maggio firmiamo il contratto: ___ portare due documenti. Il tuo maglione di lana mi ___ un po' largo, ma mi piace molto: grazie! Lo stipendio è buono, il chiosco è sulla spiaggia e Ignazio è simpatico: insomma, sono felicissima! Agnieszka",
+          text: "Ciao Ingrid! Ieri ho fatto il colloquio al chiosco. ___ l'autobus delle 9:20 è passato alle 9:50, sono arrivata alle 10:20, ma Ignazio è stato gentile. Il contratto è a tempo pieno, ___ quaranta ore alla settimana. L'annuncio dice che le lingue sono un vantaggio, e ___ Ignazio mi ha chiesto che lingue conosco. Dopo il ritardo pensavo di non avere il posto, invece oggi Ignazio mi ha telefonato: il lavoro al noleggio è mio! A maggio firmiamo il contratto: ___ portare due documenti. Il tuo maglione di lana mi ___ un po' largo, ma mi piace molto: grazie! Lo stipendio è buono, il chiosco è sulla spiaggia e Ignazio è simpatico: ___, sono felicissima! Agnieszka",
           gaps: [
             { a: "Siccome", options: ["Siccome", "Siccome che", "Insomma"] },
             { a: "cioè", options: ["cioè", "infatti", "insomma"] },
-            { a: "infatti", options: ["infatti", "insomma", "cioè"] },
-            { a: "invece", options: ["invece", "infatti", "cioè"] },
+            { a: "infatti", options: ["infatti", "siccome", "cioè"] },
             { a: "bisogna", options: ["bisogna", "bisogna di", "ci vogliono"] },
-            { a: "sta", options: ["sta", "stanno", "sto"] }
+            { a: "sta", options: ["sta", "stanno", "sto"] },
+            { a: "insomma", options: ["insomma", "perché", "siccome"] }
           ],
-          en: "Hi Ingrid! Yesterday I had the interview at the kiosk. As the 9:20 bus came at 9:50, I arrived at 10:20, but Ignazio was kind. The contract is full-time, that is forty hours a week. The advert says that languages are an advantage, and indeed Ignazio asked me lots of questions about languages. After being late I thought I wouldn't get the job; instead, today Ignazio phoned me: the job at the bike hire is mine! In May we sign the contract: you need to bring two documents. Your wool sweater is a bit loose on me, but I like it a lot: thank you! The salary is good, the kiosk is on the beach and Ignazio is nice: in short, I'm really happy! Agnieszka"
+          en: "Hi Ingrid! Yesterday I had the interview at the kiosk. As the 9:20 bus came at 9:50, I arrived at 10:20, but Ignazio was kind. The contract is full-time, that is forty hours a week. The advert says that languages are an advantage, and indeed Ignazio asked me what languages I know. After being late I thought I wouldn't get the job; instead, today Ignazio phoned me: the job at the bike hire is mine! In May we sign the contract: you need to bring two documents. Your wool sweater is a bit loose on me, but I like it a lot: thank you! The salary is good, the kiosk is on the beach and Ignazio is nice: in short, I'm really happy! Agnieszka"
         },
         { t: "transform", how: "plural", from: "Il maglione mi sta largo.", a: "I maglioni mi stanno larghi.", en: "The sweaters are loose on me." },
         { t: "transform", how: "plural", from: "La gonna ti sta stretta.", a: "Le gonne ti stanno strette.", en: "The skirts are tight on you. (informal)" },
@@ -13015,8 +13031,8 @@ ITALIANO.register({
           ["Kenji", "Hai ragione, può succedere. Allora domani chiedo nei palazzi vicini.", "You're right, it can happen. So tomorrow I'll ask in the buildings nearby."],
           [
             "Ingrid",
-            "Sì, vacci domani mattina! E se il pacco non è lì, quelli di Pacco Lampo richiamali subito. Ah, il caricabatterie del cellulare è sul letto: me lo passi?",
-            "Yes, go there tomorrow morning! And if the parcel isn't there, call the people at Pacco Lampo again straight away. Oh, the phone charger is on the bed: can you pass it to me?"
+            "Sì, vacci domani mattina! E quelli di Pacco Lampo? Se il pacco non è lì, richiamali subito! Ah, il caricabatterie del cellulare è sul letto: me lo passi?",
+            "Yes, go there tomorrow morning! And the people at Pacco Lampo? If the parcel isn't there, call them again straight away! Oh, the phone charger is on the bed: can you pass it to me?"
           ],
           [
             "Kenji",
@@ -13402,10 +13418,10 @@ ITALIANO.register({
           g: 2
         },
         {
-          q: "Ingrid, i fazzoletti sono finiti: ___ due confezioni prima del volo!",
+          q: "Ingrid, i fazzoletti nella borsa non bastano: ___ due confezioni prima del volo!",
           a: "comprane",
-          options: ["ne compra", "comprali", "comprane"],
-          en: "Ingrid, the tissues have run out: buy two packs before the flight!",
+          options: ["comprali", "ne compra", "comprane"],
+          en: "Ingrid, the tissues in your bag aren't enough: buy two packs before the flight!",
           g: 2
         },
         {
@@ -13925,7 +13941,7 @@ ITALIANO.register({
         ["il ripostiglio", "storeroom", "La scopa e il detersivo sono nel ripostiglio.", "The broom and the detergent are in the storeroom."],
         ["la vasca da bagno", "bathtub", "Il bagno non ha la doccia, ma c'è la vasca da bagno.", "The bathroom has no shower, but there's a bathtub."],
         ["la forma", "shape", "La stanza ha una forma strana, ma è comoda.", "The room has an odd shape, but it's comfortable."],
-        ["rettangolare", "rectangular", "La camera che Agnieszka ha visto è rettangolare.", "The room Agnieszka saw is rectangular."],
+        ["rettangolare", "rectangular", "La camera che Agnieszka ha visto mercoledì è rettangolare.", "The room Agnieszka saw on Wednesday is rectangular."],
         ["morbido", "soft", "Il materasso della stanza libera è nuovo e morbido.", "The mattress in the free room is new and soft."],
         ["duro", "hard", "Dormo male: il materasso è troppo duro.", "I'm sleeping badly: the mattress is too hard."],
         ["smontare", "to take apart", "Per il trasloco abbiamo smontato l'armadio.", "We took the wardrobe apart for the move."],
@@ -14535,7 +14551,7 @@ ITALIANO.register({
         {
           q: "Gennaio è il mese più freddo ___ anno, ma a Cagliari non nevica.",
           a: "dell'",
-          options: ["del", "dello", "dell'"],
+          options: ["del", "nell'", "dell'"],
           en: "January is the coldest month of the year, but it doesn't snow in Cagliari.",
           g: 1
         },
@@ -14646,7 +14662,7 @@ ITALIANO.register({
             "È in fondo al corridoio, con la vasca da bagno. Lì a destra c'è il ripostiglio in cui Kenji, il ragazzo con cui dividerà la cucina, mette i pezzi di ricambio per le biciclette.",
             "It's at the end of the corridor, with a bathtub. There on the right is the storeroom where Kenji, the young man you'll share the kitchen with, puts the spare parts for bicycles."
           ],
-          ["Agnieszka", "Nell'annuncio c'è scritto \"più spese\". Che cosa è incluso nell'affitto? E per la caparra?", "The advert says \"plus expenses\". What's included in the rent? And what about the deposit?"],
+          ["Agnieszka", "Nell'annuncio c'è scritto \"più spese\". Le spese del condominio sono incluse?", "The advert says \"plus bills\". Are the building's charges included?"],
           [
             "Proprietaria",
             "Nell'affitto ci sono le spese del condominio, ma non le bollette: quelle si dividono a metà con Kenji, circa quaranta euro al mese a testa. L'affitto, trecentoventi euro, si paga entro il cinque. La caparra è di due mesi: seicentoquaranta euro. Il contratto è di un anno, dal primo febbraio.",
@@ -14868,7 +14884,7 @@ ITALIANO.register({
             ["Le lenzuola e le coperte sono le cose", "di cui Agnieszka ha bisogno per il letto."],
             ["La chiave è l'oggetto", "con cui si apre il portone."],
             ["Il terrazzo dell'attico è il posto", "da cui si vede tutta la città."],
-            ["La proprietaria è la donna", "a cui Agnieszka ha chiesto una visita."]
+            ["La proprietaria è la donna", "a cui Agnieszka ha chiesto di vedere la stanza."]
           ]
         },
         {
@@ -15066,7 +15082,7 @@ ITALIANO.register({
           ],
           tcols: "iie",
           pairs: "plural",
-          body: "Some masculine nouns, most of them parts of the body, have a feminine plural in **-a**, like **il braccio** → **le braccia**: **l'osso** → **le ossa**, **il labbro** → **le labbra**, **il ciglio** → **le ciglia**, **il sopracciglio** → **le sopracciglia** (**i sopraccigli** is also said), **il lenzuolo** → **le lenzuola**. An adjective with them is feminine plural: **le ciglia lunghe**, **le ossa stanche**. (**Gli ossi** also exists, for bones in meat or for a dog; the bones of a person are **le ossa**.)\n\n**L'uomo** has the plural **gli uomini**. **Il paio** becomes feminine in the plural, **le paia**: **un paio di scarpe**, **due paia di scarpine**.\n\n**Il centinaio** (about a hundred) and **il migliaio** (about a thousand) are feminine in the plural, **le centinaia** and **le migliaia**, and take **di**: **centinaia di foto**, **migliaia di persone**. They are not exact numbers: for an exact number you say **cento foto**, **mille euro**.\n\nNouns in **-cia** and **-gia** with an unstressed **i**: when a vowel comes before, the plural keeps the **i** (**la camicia** → **le camicie**, **la valigia** → **le valigie**, **la ciliegia** → **le ciliegie**; **le valige** and **le ciliege** are also written); when a consonant comes before, it drops it (**l'arancia** → **le arance**, **la spiaggia** → **le spiagge**, **la pioggia** → **le piogge**). When the **i** is stressed, it always stays: **la farmacia** → **le farmacie**.\n\n**Il problema** is masculine although it ends in **-a**, and its plural is **i problemi**; so is **il programma** → **i programmi**. **La foto** (from **la fotografia**) and **la bici** (from **la bicicletta**) are short forms: they stay feminine and do not change in the plural (**le foto**, **le bici**), like **il cinema** → **i cinema**.",
+          body: "Some masculine nouns, most of them parts of the body, have a feminine plural in **-a**, like **il braccio** → **le braccia**: **l'osso** → **le ossa**, **il labbro** → **le labbra**, **il ciglio** → **le ciglia**, **il sopracciglio** → **le sopracciglia**, **il lenzuolo** → **le lenzuola**. An adjective with them is feminine plural: **le ciglia lunghe**, **le ossa stanche**. (**Gli ossi** also exists, for bones in meat or for a dog; the bones of a person are **le ossa**.)\n\n**L'uomo** has the plural **gli uomini**. **Il paio** becomes feminine in the plural, **le paia**: **un paio di scarpe**, **due paia di scarpine**.\n\n**Il centinaio** (about a hundred) and **il migliaio** (about a thousand) are feminine in the plural, **le centinaia** and **le migliaia**, and take **di**: **centinaia di foto**, **migliaia di persone**. They are not exact numbers: for an exact number you say **cento foto**, **mille euro**.\n\nNouns in **-cia** and **-gia** with an unstressed **i**: when a vowel comes before, the plural keeps the **i** (**la camicia** → **le camicie**, **la valigia** → **le valigie**, **la ciliegia** → **le ciliegie**; **le valige** and **le ciliege** are also written); when a consonant comes before, it drops it (**l'arancia** → **le arance**, **la spiaggia** → **le spiagge**, **la pioggia** → **le piogge**). When the **i** is stressed, it always stays: **la farmacia** → **le farmacie**.\n\n**Il problema** is masculine although it ends in **-a**, and its plural is **i problemi**; so is **il programma** → **i programmi**. **La foto** (from **la fotografia**) and **la bici** (from **la bicicletta**) are short forms: they stay feminine and do not change in the plural (**le foto**, **le bici**), like **il cinema** → **i cinema**.",
           examples: [
             ["Quando fa freddo, a Efisio fanno male le ossa.", "When it's cold, Efisio's bones ache."],
             ["Al negozio per neonati ho visto due paia di scarpine bianche.", "At the baby shop I saw two pairs of little white shoes."],
@@ -15531,10 +15547,10 @@ ITALIANO.register({
           g: 1
         },
         {
-          q: "Ho letto nella chat che è nata Lia: non ___ credo ancora!",
+          q: "È nata Lia! Credi a questa notizia? No, non ___ credo ancora!",
           a: "ci",
-          options: ["ne", "ci", "si"],
-          en: "I read in the chat that Lia has been born: I still can't believe it!",
+          options: ["ne", "lo", "ci"],
+          en: "Lia has been born! Do you believe this news? (informal) No, I still can't believe it!",
           g: 2
         }
       ],
@@ -15552,8 +15568,8 @@ ITALIANO.register({
           ],
           [
             "Commesso",
-            "Che bello! Vediamo: il passeggino e i biberon li hanno già regalati, ma ci sono ancora la culla e tre bavaglini. La culla è in legno bianco, con il materasso, ed è la più comoda del negozio. Costa centodiciotto euro.",
-            "How lovely! Let's see: the pushchair and the bottles have already been given, but the cradle and three bibs are still there. The cradle is white wood, with the mattress, and it's the most comfortable one in the shop. It costs a hundred and eighteen euros."
+            "Che bello! Vediamo: il passeggino e i biberon li hanno già regalati, ma ci sono ancora, tra le altre cose, la culla e tre bavaglini. La culla è in legno bianco, con il materasso, ed è la più comoda del negozio. Costa centodiciotto euro.",
+            "How lovely! Let's see: the pushchair and the bottles have already been given, but, among other things, the cradle and three bibs are still there. The cradle is white wood, with the mattress, and it's the most comfortable one in the shop. It costs a hundred and eighteen euros."
           ],
           [
             "Ingrid",
@@ -15563,7 +15579,7 @@ ITALIANO.register({
           ["Commesso", "Certo. I bavaglini sono quattro euro l'uno. E il biglietto di auguri glielo regaliamo noi.", "Of course. The bibs are four euros each. And the greetings card is our present to you."],
           ["Ingrid", "Grazie! La culla però è grande: me la consegnate a casa?", "Thank you! The cradle is big, though: will you deliver it to my home?"],
           ["Commesso", "Sì, e in città la consegna è gratis. Venerdì mattina, tra le nove e l'una, va bene?", "Yes, and delivery in town is free. Friday morning, between nine and one, is that all right?"],
-          ["Ingrid", "Va bene, in vico Lumarina sette. Io sono al lavoro, ma ci pensa il mio vicino del piano terra.", "That's fine, at vico Lumarina seven. I'm at work, but my neighbour on the ground floor will see to it."],
+          ["Ingrid", "Va bene, in vico Lumarina sette. Io sono al lavoro, ma ci pensa il mio vicino del piano terra.", "That's fine, at vico Lumarina seven. I'll be at work, but my neighbour on the ground floor will see to it."],
           ["Commesso", "Benissimo. Allora, tra culla e bavaglini, sono centotrenta euro.", "Very good. So, with the cradle and the bibs, that's a hundred and thirty euros."],
           ["Ingrid", "Pago la culla e i bavaglini con la carta.", "I'll pay for the cradle and the bibs by card."],
           ["Commesso", "Ecco lo scontrino, e tanti auguri alla bambina!", "Here's the receipt, and all the best to the baby girl!"],
@@ -15770,7 +15786,7 @@ ITALIANO.register({
             ["Riesco a finire il lavoro.", 0],
             ["Tengo molto alla festa.", 0],
             ["Non credo a questa notizia.", 0],
-            ["Parlo della culla con Efisio.", 1],
+            ["Parlo spesso del regalo.", 1],
             ["Ho bisogno di un passeggino.", 1],
             ["Ho voglia di un gelato.", 1],
             ["Che cosa pensi della culla?", 1]
@@ -15811,7 +15827,6 @@ ITALIANO.register({
           en: "These pairs of little shoes are for Lia."
         },
         { t: "transform", how: "plural", from: "La camicia bianca è sporca.", a: "Le camicie bianche sono sporche.", en: "The white shirts are dirty." },
-        { t: "transform", how: "plural", from: "Il problema è grave.", a: "I problemi sono gravi.", en: "The problems are serious." },
         { t: "transform", how: "singular", from: "Le valigie sono pronte.", a: "La valigia è pronta.", en: "The suitcase is ready." },
         {
           t: "transform",
