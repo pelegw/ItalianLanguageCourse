@@ -170,7 +170,9 @@ field (`checkFormats`, also used by tests/formats.test.js); language packs trans
       gaps: [{ a: "abbiamo deciso", options: ["decidevamo", "abbiamo deciso"] }, { a: "prendevamo", base: "prendere" }, ...], en: "..." },
     // F10 transformation, typed, strict (gradeForm): from (Italian) rewritten as a; also: other right answers; en: the
     // English of the answer, shown under the sentence (it decides the answer). how: "formal" | "informal" | "plural" |
-    // "singular" | "negative" | "past" (passato prossimo) | "imperfect" | "future" (futuro semplice) | "pronoun" | "question" (names the instruction).
+    // "singular" | "negative" | "past" (passato prossimo) | "imperfect" | "future" (futuro semplice) | "pronoun" | "question" |
+    // "join" (two sentences made one: from is the two sentences, then the joining word in brackets, "Ho un collega. Il
+    // collega abita a Pula. (che)") | "impersonal" (noi or la gente into si) (names the instruction).
     { t: "transform", how: "past", from: "Ci spaventiamo per il rumore.", a: "Ci siamo spaventati per il rumore.", also: ["Ci siamo spaventate per il rumore."], en: "We got scared because of the noise." }
   ],
   dialogue: { ...,

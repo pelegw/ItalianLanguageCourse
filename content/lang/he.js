@@ -595,6 +595,8 @@ ITALIANO.addLanguage({
   "Put it in the futuro semplice": "העבירו ל-futuro semplice",
   "Rewrite it with a pronoun": "כתבו מחדש עם כינוי גוף",
   "Make it a question": "הפכו את זה לשאלה",
+  "Make one sentence, with the word in brackets": "חברו למשפט אחד בעזרת המילה שבסוגריים",
+  "Say it with si, about people in general": "אמרו זאת עם si, על אנשים באופן כללי",
   "Put the sentences in order": "סדרו את המשפטים לפי הסדר",
   "Masculine or feminine? Sort each noun.": "זכר או נקבה? מיינו כל שם עצם.",
   "Masculine": "זכר",

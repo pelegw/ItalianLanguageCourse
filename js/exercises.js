@@ -632,7 +632,8 @@
       }
       if (k.t === "transform") {
         const HOW = { formal: t("Say it formally, with Lei"), informal: t("Say it informally, with tu"), plural: t("Put it in the plural"), singular: t("Put it in the singular"),
-          negative: t("Make it negative"), past: t("Put it in the passato prossimo"), imperfect: t("Put it in the imperfetto"), future: t("Put it in the futuro semplice"), pronoun: t("Rewrite it with a pronoun"), question: t("Make it a question") };
+          negative: t("Make it negative"), past: t("Put it in the passato prossimo"), imperfect: t("Put it in the imperfetto"), future: t("Put it in the futuro semplice"), pronoun: t("Rewrite it with a pronoun"), question: t("Make it a question"),
+          join: t("Make one sentence, with the word in brackets"), impersonal: t("Say it with si, about people in general") };
         const after = rk.from + " → " + rk.a;
         return { type: "type", form: true, unit: unit.id, ik: "transform", ask: HOW[k.how], prompt: rk.from, promptIt: true, long: true, sub: k.en, answer: rk.a, after, sayAfter: rk.a,
           grade: (x) => I.gradeForm(x, rk.a, rk.also),

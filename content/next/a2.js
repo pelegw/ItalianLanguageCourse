@@ -15826,5 +15826,83 @@ ITALIANO.register({
         { t: "transform", how: "pronoun", from: "Ho pensato io al biglietto di auguri.", a: "Ci ho pensato io.", en: "I saw to it." }
       ]
     }
-  ]
+  ],
+  exam: {
+    writing: [
+      {
+        prompt: "A friend is coming to spend the weekend in your town. Write a message: how to get to you from the station, what you will do together, what to bring.",
+        words: [40, 60],
+        model: "Ciao Dario, che bello, sabato arrivi! Alla stazione prendi l'autobus numero 5 e scendi in piazza: io ti aspetterò lì. Il pomeriggio visiteremo il centro e la sera mangeremo in una trattoria vicino al mare. Domenica, se farà bel tempo, andremo in spiaggia. Porta il costume e un paio di scarpe comode! A presto, Rahul"
+      },
+      {
+        prompt: "You left a piece of clothing in a hotel room. Write an e-mail to the hotel: when you stayed there and in which room, what the piece of clothing is like, what you would like the hotel to do.",
+        words: [40, 60],
+        model: "Buongiorno, la settimana scorsa ho passato due notti nel vostro albergo, nella camera 12. Quando sono tornata a casa, non ho più trovato la mia giacca. È di lana, grigia e nera, a quadri. Forse l'ho lasciata nell'armadio. Potreste controllare e mandarmi la giacca a casa? Pagherò io la spedizione. Grazie e cordiali saluti, Oksana"
+      },
+      {
+        prompt: "You want to sell a piece of furniture. Write an advert for a website: what it is like, why you are selling it, how much it costs, when people can see it.",
+        words: [40, 60],
+        model: "Vendo una scrivania di legno chiaro, rettangolare, lunga 120 centimetri. L'ho comprata due anni fa ed è ancora come nuova. La vendo perché il mese prossimo cambierò casa e la mia nuova camera sarà più piccola. Costa 50 euro. Se vi interessa, potete vederla a casa mia tutti i giorni dopo le 18:00."
+      }
+    ],
+    speaking: [
+      {
+        prompt: "Talk about a friend who is important to you.",
+        points: ["what he or she looks like", "what he or she is like as a person", "how you met", "what you do together"],
+        model: "Il mio migliore amico ha trentacinque anni, è alto e ha i capelli ricci e la barba. È una persona generosa e ottimista, e mi fa sempre ridere. Ci siamo conosciuti dieci anni fa a un corso di nuoto: lui nuotava benissimo e io avevo paura dell'acqua! Adesso abita in un'altra città, ma ci telefoniamo ogni settimana e d'estate andiamo in vacanza insieme."
+      },
+      {
+        prompt: "You are in a clothes shop. You bought something there, but it isn't right. Talk to the shop assistant.",
+        points: ["what you bought and when", "what the problem is", "what you would like"],
+        model: "Buongiorno, sabato scorso ho comprato qui questi pantaloni per mio fratello. Purtroppo sono troppo corti, e il colore non gli piace. Ecco lo scontrino. Vorrei cambiarli con un paio di pantaloni blu, di una taglia più grande. Se non avete la sua taglia, potrei avere il rimborso?"
+      },
+      {
+        prompt: "Is it better to live in a city or in the country? Say what you think.",
+        points: ["where you live now", "what is good and bad about the city", "what is good and bad about the country", "where you would like to live"],
+        model: "Adesso abito in una grande città, in un appartamento al quarto piano. In città ci sono più negozi e più mezzi pubblici che in campagna, però c'è molto traffico e l'aria è inquinata. In campagna la vita è più tranquilla e le case costano meno, ma senza macchina è difficile andare al lavoro. Io vorrei vivere in un paese piccolo, vicino a una città."
+      }
+    ],
+    forms: [
+      {
+        title: "Biblioteca: richiesta della tessera",
+        fields: [
+          ["Cognome", "Nowak"],
+          ["Nome", "Agnieszka"],
+          ["Data di nascita", "21/06/2002", ["21/6/2002", "21 giugno 2002"]],
+          ["Nazionalità", "polacca"],
+          ["Titolo di studio", "laurea in biologia", ["laurea", "una laurea in biologia"]],
+          ["Genere preferito", "fumetti", ["i fumetti"]],
+          ["E-mail", "agnieszka.nowak@example.com"]
+        ],
+        source: "Buongiorno, sono Agnieszka Nowak e vorrei fare la tessera della biblioteca. Sono polacca e sono nata il 21/06/2002. Ho una laurea in biologia e in questo periodo faccio un tirocinio in un laboratorio qui a Cagliari. Mi piace leggere un po' di tutto, ma il mio genere preferito sono i fumetti: ne leggo due o tre al mese. Quando sarà pronta la tessera? Potete rispondere al mio indirizzo e-mail: agnieszka.nowak@example.com. Grazie e cordiali saluti.",
+        en: "Good morning, I'm Agnieszka Nowak and I would like to get a library card. I'm Polish and I was born on 21/06/2002. I have a degree in biology and at the moment I'm doing a placement in a laboratory here in Cagliari. I like reading a bit of everything, but my favourite genre is comics: I read two or three a month. When will the card be ready? You can reply to my e-mail address: agnieszka.nowak@example.com. Thank you and kind regards."
+      },
+      {
+        title: "Servizio riparazioni: richiesta di una visita a casa",
+        fields: [
+          ["Cognome", "Moreira"],
+          ["Nome", "Tiago"],
+          ["Indirizzo", "vico Lumarina 7", ["vico Lumarina 7, Cagliari", "vico Lumarina 7, interno 2B", "vico Lumarina 7, interno 2B, Cagliari"]],
+          ["Elettrodomestico", "lavatrice", ["la lavatrice"]],
+          ["Problema", "non si accende", ["la lavatrice non si accende", "non si accende da ieri", "da ieri non si accende"]],
+          ["Giorno preferito", "venerdì", ["venerdì mattina"]],
+          ["Telefono", "346 555 0178", ["3465550178"]]
+        ],
+        source: "Buongiorno, mi chiamo Tiago Moreira e abito a Cagliari, in vico Lumarina 7, interno 2B. Ho un problema con la lavatrice: da ieri non si accende. Ho già controllato la presa e la corrente, e funziona tutto. Potreste mandare un tecnico questa settimana? Giovedì sono al lavoro tutto il giorno, quindi per me il giorno migliore è venerdì, dalle 9:00 alle 12:00. Potete chiamarmi al 346 555 0178. Grazie mille!",
+        en: "Good morning, my name is Tiago Moreira and I live in Cagliari, at vico Lumarina 7, flat 2B. I have a problem with the washing machine: since yesterday it hasn't been switching on. I have already checked the socket and the power, and everything works. Could you send a technician this week? On Thursday I'm at work all day, so the best day for me is Friday, from 9:00 to 12:00. You can call me on 346 555 0178. Many thanks!"
+      }
+    ],
+    questions: [
+      ["Come si chiama e da dove viene?", "What's your name and where do you come from?", "Mi chiamo Ingrid Solberg e vengo da Bergen, in Norvegia."],
+      ["Dove abita adesso? Com'è la Sua casa?", "Where do you live now? What's your home like?", "Abito a Cagliari, in un appartamento al terzo piano. Ha un piccolo balcone, ma non c'è l'ascensore."],
+      ["Con chi abita?", "Who do you live with?", "Abito da sola, ma ho dei vicini molto gentili."],
+      ["Dove vive la Sua famiglia? Vi vedete spesso?", "Where does your family live? Do you see each other often?", "La mia famiglia vive in Norvegia. Ci vediamo poco, ma ci telefoniamo spesso."],
+      ["Che lavoro fa? Le piace?", "What's your job? Do you like it?", "Sono biologa e lavoro in un istituto vicino al porto. Il lavoro mi piace molto, perché amo il mare."],
+      ["Che cosa fa nel tempo libero?", "What do you do in your free time?", "Nuoto quasi tutti i giorni e il sabato do lezioni di nuoto ad alcuni principianti."],
+      ["Che cosa ha fatto lo scorso fine settimana?", "What did you do last weekend?", "Sabato ho dato una lezione di nuoto e domenica ho fatto una passeggiata con un'amica."],
+      ["Perché studia l'italiano?", "Why are you studying Italian?", "Perché vivo e lavoro in Italia, e voglio parlare bene con i vicini e con i colleghi."],
+      ["Che cosa farà durante le prossime vacanze?", "What will you do during your next holidays?", "A Natale tornerò a Bergen e starò con la mia famiglia."],
+      ["Che cosa Le piacerebbe imparare?", "What would you like to learn?", "Mi piacerebbe imparare a cucire, perché non lo so fare."]
+    ]
+  }
 });

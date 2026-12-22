@@ -595,6 +595,8 @@ ITALIANO.addLanguage({
   "Put it in the futuro semplice": "Поставьте в futuro semplice",
   "Rewrite it with a pronoun": "Перепишите с местоимением",
   "Make it a question": "Сделайте из этого вопрос",
+  "Make one sentence, with the word in brackets": "Составьте одно предложение со словом в скобках",
+  "Say it with si, about people in general": "Скажите это с si, о людях вообще",
   "Put the sentences in order": "Расставьте предложения по порядку",
   "Masculine or feminine? Sort each noun.": "Мужской или женский род? Распределите существительные.",
   "Masculine": "Мужской род",
