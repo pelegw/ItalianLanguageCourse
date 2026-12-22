@@ -1691,7 +1691,8 @@ function client(ua) {
     await e2.c.close();
   }
 
-  // ---- the admins' preview of the rebuilt A1 ended when it became content/a1.js: no switch, and what a browser kept of
+  // ---- the admins' preview of the rebuilt A1 ended when it became content/a1.js (the switch there now is for the
+  // staged A2, off here: tests/preview.test.js), and what a browser kept of
   // it (the flag, its own progress) is dropped at the next load; the real progress is untouched ----
   {
     ok((await boss('GET', '/content/next/a1.js')).status === 404, 'no preview: content/next/a1.js is gone');
@@ -1706,7 +1707,7 @@ function client(ua) {
     await pg.reload(); await pg.waitForSelector('.dot.synced');
     const s = await pg.evaluate(() => ({ n: ITALIANO.levels.A1.units.length, next: !!ITALIANO.levels.A1.next, ep: ITALIANO.levels.A1.epoch, sw: !!document.getElementById('opt-preview'), bar: !!document.getElementById('preview-bar'),
       left: Object.keys(localStorage).filter((k) => /^italiano\.preview/.test(k)), units: Object.keys(ITALIANO.Store.s.units) }));
-    ok(s.n === 20 && !s.next && s.ep === 2 && !s.sw && !s.bar && !s.left.length && !nexts, 'no preview: the admin sees the 20-unit A1 (content number 2), no switch or banner, the preview\'s keys dropped, nothing asked of content/next/: ' + JSON.stringify(s) + ' ' + nexts);
+    ok(s.n === 20 && !s.next && s.ep === 2 && s.sw && !s.bar && !s.left.length && !nexts, 'no preview: the admin sees the 20-unit A1 (content number 2), the A2 switch off and no banner, the old preview\'s keys dropped, nothing asked of content/next/: ' + JSON.stringify(s) + ' ' + nexts);
     ok(s.units.includes('a1-15') && !s.units.includes('a1-03'), 'no preview: the real progress stays, the preview\'s does not come in: ' + JSON.stringify(s.units));
     await c.close();
   }

@@ -151,10 +151,10 @@
         const m = I.levels[Lv], p = Store.levelProgress(Lv), test = Store.s.tests[Lv];
         return h("section.level", { id: "level-" + Lv.toLowerCase() },
           h("header.level-head", h("div.level-code.it", Lv),
-            h("div.level-info", h("h2.it", m.title), h("p", { dir: "auto" }, I.levelBlurb(Lv)),
+            h("div.level-info", h("h2.it", m.title), previewTag(Lv), h("p", { dir: "auto" }, I.levelBlurb(Lv)),
               h("div.meter", { role: "img", "aria-label": t("{d} of {n} weeks done", { d: p.done, n: p.total }) }, h("i", { style: "width:" + (p.total ? (p.done / p.total) * 100 : 0) + "%" })),
               h("small.muted", t("{d} of {n} weeks done", { d: p.done, n: p.total }) + " · " + t("about {n} weeks at 2-3 sessions a week", { n: p.total + 1 }))),
-            link("esame-" + Lv.toLowerCase(), ".btn.ghost", examLabel(test))),
+            I.examReady(Lv) ? link("esame-" + Lv.toLowerCase(), ".btn.ghost", examLabel(test)) : h("small.muted.exam-wait", { dir: "auto" }, t("The mock exam comes when the level is complete."))),
           h("ol.units", m.units.map((raw) => {
             const u = I.loc(raw), pct = unitPct(u), done = Store.isDone(u.id);
             return h("li", link(u.id, ".unit" + (done ? ".done" : pct ? ".going" : "") + (u.id === nu.id ? ".current" : ""),
@@ -170,7 +170,7 @@
     const u = I.loc(raw), L = I.levelOf(u), st = Store.unit(u.id), nb = nextBlock(u);
     return h("div.unit-page",
       link("path", ".back", icon("back"), t("Course")),
-      h("header.unit-head", h("div.eyebrow", L + " · " + t("Week {n}", { n: weekOf(u) })), h("h1.it", u.title), h("p.lead", { dir: "auto" }, u.subtitle),
+      h("header.unit-head", h("div.eyebrow", L + " · " + t("Week {n}", { n: weekOf(u) })), previewTag(L), h("h1.it", u.title), h("p.lead", { dir: "auto" }, u.subtitle),
         h("ul.goals", u.goals.map((g) => h("li", { dir: "auto" }, g))), basicsLink(u.id)),
       h("div.sessions", SESSIONS.filter((s) => s.blocks.some((b) => has(u, b))).map((s, i) => {
         const bs = s.blocks.filter((b) => has(u, b));
@@ -348,6 +348,9 @@
   // pass rule. A result without v: 2 was saved before (every section out of 20, and an unmarked writing or speaking
   // section counted as 12, a pass): it is shown as it was, out of 20, marked as old, and never counts as passed.
   function examView(Lv) {
+    if (!I.examReady(Lv)) return h("div.block-page", link("path", ".back", icon("back"), t("Course")),
+      h("header.block-head", h("div.eyebrow", Lv + " · " + I.levels[Lv].title), previewTag(Lv), h("h1.it", "Esame " + Lv)),
+      h("p.lead.exam-wait", { dir: "auto" }, t("The mock exam comes when the level is complete.")));
     // ex: the level's own exam tasks (`exam` on the level): then the sections are built in the CILS shape from the units'
     // In pratica material, every question in Italian (Rounds.exam), and writing and speaking use the exam's own tasks
     const units = I.levels[Lv].units.map(I.loc), host = h("div.block-body"), prev = Store.s.tests[Lv], sc = I.examScale(Lv), ex = I.levelExam(Lv);
@@ -583,8 +586,29 @@
       h("div.row.wrap", me.role === "admin" && link("people", ".btn.ghost", { id: "opt-people" }, t("People and access")),
         me.role === "admin" && link("access", ".btn.ghost", { id: "opt-access" }, t("Sign-in problems")),
         h("button.btn.ghost", { type: "button", id: "opt-signout", onclick: leave }, t("Sign out"))),
+      me.role === "admin" ? previewField() : null,
       h("div.row.wrap", ["privacy", "terms"].map((page) => h("a.link", { href: page + "?lang=" + I.lang(), target: "_blank", rel: "noopener" }, page === "privacy" ? t("Privacy") : t("Terms of use")))));
   }
+
+  // Admins only: the next A2 (content/next/a2.js) in place of today's, in this browser only, with its own progress (Store.preview).
+  function previewField() {
+    const box = h("input", { type: "checkbox", id: "opt-preview", checked: !!I.preview, onchange: async () => {
+      box.disabled = true;
+      if (await Store.preview(box.checked)) return; // the page reloads
+      box.checked = !!I.preview; box.disabled = false; I.toast(t("That did not work. Check your connection and try again."));
+    } });
+    return h("div.field.opt-preview", h("label", { dir: "auto" }, box, " ", t("Preview the next A2")),
+      h("small.muted", { dir: "auto" }, t("For checking the rebuilt A2 before it is published: only in this browser. Progress made in the preview is kept apart and never saved to your account.")));
+  }
+  // The preview is on: said at the top of every screen, with the way out.
+  function previewBar() {
+    if (!I.preview || document.getElementById("preview-bar")) return;
+    const out = h("button.btn.small.ghost", { type: "button", id: "preview-leave", onclick: async () => { out.disabled = true; if (!(await Store.preview(false))) out.disabled = false; } }, t("Leave the preview"));
+    document.body.insertBefore(h("div#preview-bar.preview-bar", { role: "note" }, h("span", { dir: "auto" }, I.previewing ? t("Preview of the next A2: only in this browser. Progress made here is kept apart and never saved to your account.")
+      : t("The preview is on, but the next A2 could not be loaded: this is today's A2.")), out), document.getElementById("main"));
+  }
+  // A level in the preview (a staged module, `next`): its label on the home screen and on each of its units.
+  const previewTag = (L) => (I.levels[L] && I.levels[L].next ? h("span.pill.warn.preview-tag", { dir: "auto" }, t("Preview: not published yet")) : null);
 
   /* ---------- people: admins see who has joined and can shut an account out ---------- */
   function peopleView() {
@@ -897,6 +921,7 @@
   function start() {
     I.applyLanguage();
     I.boot();
+    previewBar();
     Refresh.safe = idle;
     window.addEventListener("hashchange", onHash);
     Store.onChange(() => {

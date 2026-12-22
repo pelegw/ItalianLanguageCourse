@@ -2,16 +2,28 @@
 (function () {
   "use strict";
   const backend = (() => { const m = document.querySelector('meta[name="italiano-backend"]'); return m ? m.content : ""; })();
+  // The admins' preview of a level being rebuilt, on the self-hosted copy (Options, "Preview the next A2"): this browser only.
+  // The flag is read here, before any content: it makes this script load the staged file (content/next/a2.js, a module with
+  // `next: true`) straight after itself, and the published A2 that registers later is then ignored. Progress made in the
+  // preview lives under its own keys (K_PREV) and is never synced; initServer drops the flag for anyone but the admin who set
+  // it. Without the backend tag the flag means nothing and the staged file is never asked for.
+  const NEXT = "A2", NEXT_UNITS = 16, K_PREVIEW = "italiano.preview.a2.v1"; // NEXT_UNITS: the units the rebuilt level will have
+  const preview = (() => { try { return !!backend && localStorage.getItem(K_PREVIEW) === "on"; } catch (e) { return false; } })();
   const I = (window.ITALIANO = {
     levels: {},
     order: ["A1", "A2", "B1", "B2"],
+    preview: preview ? NEXT : null, // the level previewed, when the flag is on (I.previewing: and its staged file did load)
+    previewing: false,
     register(m) {
-      if (m.next) return; // a staging file of a level being rebuilt (content/next/, tools/content/README.md) is never course content
+      // a staging file of a level being rebuilt (content/next/, tools/content/README.md) counts only in the preview
+      if (m.next) { if (preview && m.level === NEXT) { this.levels[m.level] = m; this.previewing = true; } return; }
+      if (this.levels[m.level] && this.levels[m.level].next) return;
       this.levels[m.level] = m;
     },
   });
+  if (preview) document.write('<script src="content/next/' + NEXT.toLowerCase() + '.js"></script>');
   // The admins' preview of the rebuilt A1 ended when it became content/a1.js: its switch and the progress made in it, if this
-  // browser still holds them, are dropped.
+  // browser still holds them, are dropped (the A2 preview's keys have the level in their names and stay).
   try { ["italiano.preview.v1", "italiano.preview.state.v1", "italiano.preview.srs.v1"].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* storage may be off */ }
 
   /* ---------- DOM helpers ---------- */
@@ -276,10 +288,14 @@
   const behind = (other, doc) => !!other && I.order.some((L) => docEp(other, L) < docEp(doc, L));
 
   /* ---------- saved progress ---------- */
-  const K_STATE = "italiano.state.v1", K_SRS = "italiano.srs.v1", K_OWNER = "italiano.owner.v1", K_BASED = "italiano.based.v1";
+  // In the preview (top of this file) both documents are the preview's own, under K_PREV; the real ones are not read or written.
+  const K_REAL = ["italiano.state.v1", "italiano.srs.v1"], K_PREV = ["italiano.preview.a2.state.v1", "italiano.preview.a2.srs.v1"];
+  const K_STATE = (preview ? K_PREV : K_REAL)[0], K_SRS = (preview ? K_PREV : K_REAL)[1], K_OWNER = "italiano.owner.v1", K_BASED = "italiano.based.v1";
   const blank = () => ({ v: 1, t: 0, xp: 0, streak: { last: "", n: 0, best: 0 }, units: {}, tests: {}, days: {}, prefs: { rate: 0.9, voice: "claude", autoSpeak: true }, ep: nowEp() });
   const read = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" ? v : def; } catch (e) { return def; } };
   let state = Object.assign(blank(), read(K_STATE, {}));
+  // a new preview starts with the settings of the real progress (language, voice), nothing else of it
+  if (preview && !state.t) state.prefs = Object.assign({}, read(K_REAL[0], {}).prefs);
   state.prefs = Object.assign(blank().prefs, state.prefs || {});
   let srs = Object.assign({ t: 0, c: {} }, read(K_SRS, {}));
   const blankSrs = () => ({ t: 0, c: {}, ep: nowEp() });
@@ -295,10 +311,10 @@
     try { localStorage.setItem(which === "srs" ? K_SRS : K_STATE, JSON.stringify(obj)); } catch (e) { /* storage may be off */ }
     pushSoon(which);
   }
-  // Nothing of this learner stays in the browser.
+  // Nothing of this learner stays in the browser: progress, the preview's progress and its switch included.
   function wipeLocal() {
     state = blank(); srs = blankSrs();
-    try { [K_STATE, K_SRS, K_OWNER, K_BASED].forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
+    try { K_REAL.concat(K_PREV, [K_OWNER, K_BASED, K_PREVIEW]).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ }
   }
   // At start, once the content has registered: this browser's copies brought to the content's numbers. Their time is left
   // as it was, so a copy older than the account's still loses to it (newest wins); a wiped copy that is the newest is sent
@@ -378,6 +394,15 @@
   async function initServer() {
     const me = await Account.init();
     if (!me) return setCloud("local");
+    // In the preview nothing is synced; only the admin who switched it on keeps it (anyone else: the switch and the preview's
+    // progress go, and the page reloads).
+    if (preview) {
+      let owner = null; try { owner = localStorage.getItem(K_OWNER); } catch (e) { /* storage may be off */ }
+      if (!Account.admin || owner !== me.email) { try { K_PREV.forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ignore */ } Store.preview(false); return; }
+      Account.api("GET", "speech/config").then((c) => { Speech.remote = c; changed(); }, () => {});
+      Account.api("GET", "tutor/config").then((c) => { if (c && c.on) { AI.kinds = c.kinds || []; AI.fn = remoteTutor; changed(); } }, () => {});
+      return setCloud("local");
+    }
     // One browser, several learners: what is kept here belongs to whoever signed in last, so start
     // clean for anyone else instead of handing them (and saving to their account) another person's progress.
     let owner = null; try { owner = localStorage.getItem(K_OWNER); } catch (e) { /* storage may be off */ }
@@ -438,6 +463,7 @@
       // (the newer copy wins; a newer local copy is then queued for upload below) instead of being wiped unseen.
       // A request that never answers must not leave the button disabled for ever: after SIGNOUT_WAIT the flush counts as failed.
       const flush = async () => {
+        if (preview) return true; // nothing is synced in the preview: what it holds is thrown away
         if (cloud.pull && !loaded()) await cloud.pull();
         let all = loaded();
         for (const which of all ? ["state", "srs"] : []) {
@@ -515,6 +541,16 @@
     },
     card(key) { return srs.c[key]; },
     reset() { state = blank(); srs = blankSrs(); persist("state"); persist("srs"); changed(); },
+    // The admins' preview of the next A2 (top of this file): on, after what is waiting has reached the account, or off.
+    // The page reloads; resolves false when it could not switch (the account out of reach). Leaving keeps the preview's
+    // progress for the next time, unless the one leaving is not an admin.
+    async preview(on) {
+      if (on && !(Account.backend && Account.admin)) return false;
+      if (on && !(await Store.settle(5000))) return false;
+      try { if (on) localStorage.setItem(K_PREVIEW, "on"); else { localStorage.removeItem(K_PREVIEW); if (!Account.admin) K_PREV.forEach((k) => localStorage.removeItem(k)); } } catch (e) { return false; }
+      location.reload();
+      return true;
+    },
     // Before Refresh reloads the page: true when a reload cannot lose progress. Either everything waiting has reached the
     // server within ms, or this browser holds the newest copy of both documents (persist() writes it at once, and after the
     // reload initServer's first pull uploads a browser copy that is newer, as the italiano.based.v1 marker survives a reload).
@@ -996,6 +1032,9 @@
   })();
 
   Object.assign(I, { genderOf, cast, h, add, dirOf, cellKinds, tableSay, spoken, clear, md, toast, shuffle, pick, dayNum, dayKey, norm, strip, grade, gradeForm, ACCENTED, speechMatch, allUnits, unitById, levelOf, Store, Speech, AI, Account, Refresh, levelGuide });
+  // A level's mock exam is offered unless the level is a staged one still being built: that needs its own exam tasks and
+  // all its units first (the preview, top of this file).
+  I.examReady = (L) => { const m = I.levels[L]; return !!m && (!m.next || (!!m.exam && m.units.length >= NEXT_UNITS)); };
   I.boot = function () { localEpochs(); initCloud(); Speech.init(); }; // the tutor, if any, arrives in initServer
   I.epochs = epochs; // for the tests
   // Started here, not from I.boot: a tab whose later scripts failed to load in the middle of a deploy still heals.
