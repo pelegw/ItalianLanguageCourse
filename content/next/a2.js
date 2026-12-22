@@ -2745,18 +2745,18 @@ ITALIANO.register({
         },
         {
           t: "transform",
-          how: "past",
-          from: "Stamattina la lezione di nuoto comincia alle nove.",
-          a: "Stamattina la lezione di nuoto è cominciata alle nove.",
-          en: "This morning the swimming lesson started at nine."
+          how: "join",
+          from: "Ecco l'allenatore. L'allenatore scherza sempre con la squadra. (che)",
+          a: "Ecco l'allenatore che scherza sempre con la squadra.",
+          en: "Here's the coach who always jokes with the team."
         },
         {
           t: "transform",
-          how: "past",
-          from: "Stamattina finisco di lavorare alle undici.",
-          a: "Stamattina ho finito di lavorare alle undici.",
-          also: ["Stamattina io ho finito di lavorare alle undici."],
-          en: "This morning I finished work at eleven."
+          how: "join",
+          from: "Ti piace il vestito? Ho cucito il vestito per Nour. (che)",
+          a: "Ti piace il vestito che ho cucito per Nour?",
+          also: ["Il vestito che ho cucito per Nour ti piace?", "Ti piace il vestito che io ho cucito per Nour?"],
+          en: "Do you like the dress I sewed for Nour?"
         },
         { t: "transform", how: "negative", from: "Mio fratello sa sciare.", a: "Mio fratello non sa sciare.", en: "My brother can't ski." },
         { t: "transform", how: "formal", from: "Sai nuotare?", a: "Sa nuotare?", also: ["Lei sa nuotare?"], en: "Can you swim? (formal)" },
@@ -12826,7 +12826,14 @@ ITALIANO.register({
           en: "Hi Ingrid! Yesterday I had the interview at the kiosk. As the 9:20 bus came at 9:50, I arrived at 10:20, but Ignazio was kind. The contract is full-time, that is forty hours a week. The advert says that languages are an advantage, and indeed Ignazio asked me what languages I know. After being late I thought I wouldn't get the job; instead, today Ignazio phoned me: the job at the bike hire is mine! In May we sign the contract: you need to bring two documents. Your wool sweater is a bit loose on me, but I like it a lot: thank you! The salary is good, the kiosk is on the beach and Ignazio is nice: in short, I'm really happy! Agnieszka"
         },
         { t: "transform", how: "plural", from: "Il maglione mi sta largo.", a: "I maglioni mi stanno larghi.", en: "The sweaters are loose on me." },
-        { t: "transform", how: "plural", from: "La gonna ti sta stretta.", a: "Le gonne ti stanno strette.", en: "The skirts are tight on you. (informal)" },
+        {
+          t: "transform",
+          how: "join",
+          from: "La giacca di lana mi sta stretta. Mi metto il cappotto. (siccome)",
+          a: "Siccome la giacca di lana mi sta stretta, mi metto il cappotto.",
+          also: ["Siccome mi sta stretta la giacca di lana, mi metto il cappotto."],
+          en: "As the wool jacket is tight on me, I'm putting on my coat."
+        },
         {
           t: "transform",
           how: "singular",
@@ -12835,7 +12842,13 @@ ITALIANO.register({
           en: "The silk shirt looks good on you. (informal)"
         },
         { t: "transform", how: "negative", from: "È meglio mettere la cravatta.", a: "È meglio non mettere la cravatta.", en: "It's better not to wear a tie." },
-        { t: "transform", how: "formal", from: "Come ti sta la divisa?", a: "Come Le sta la divisa?", en: "How does the uniform fit you? (formal)" },
+        {
+          t: "transform",
+          how: "join",
+          from: "Non ho esperienza. Cerco un tirocinio in un laboratorio. (siccome)",
+          a: "Siccome non ho esperienza, cerco un tirocinio in un laboratorio.",
+          en: "As I have no experience, I'm looking for a placement in a laboratory."
+        },
         {
           t: "transform",
           how: "past",
@@ -12849,7 +12862,8 @@ ITALIANO.register({
           from: "Oggi la gelateria in piazza assume due ragazzi.",
           a: "Oggi la gelateria in piazza ha assunto due ragazzi.",
           en: "Today the ice-cream shop in the square hired two young people."
-        }
+        },
+        { t: "transform", how: "formal", from: "Come ti sta la divisa?", a: "Come Le sta la divisa?", en: "How does the uniform fit you? (formal)" }
       ]
     },
     {
@@ -14931,18 +14945,18 @@ ITALIANO.register({
         },
         {
           t: "transform",
-          how: "plural",
-          from: "Nel ripostiglio si mette la bicicletta.",
-          a: "Nel ripostiglio si mettono le biciclette.",
-          en: "The bicycles are put in the storeroom."
+          how: "join",
+          from: "Questi sono gli amici. Ho smontato l'armadio con questi amici. (con cui)",
+          a: "Questi sono gli amici con cui ho smontato l'armadio.",
+          en: "These are the friends I took the wardrobe apart with."
         },
         {
           t: "transform",
-          how: "plural",
-          from: "In camera si chiude la tenda di sera.",
-          a: "In camera si chiudono le tende di sera.",
-          en: "In the bedroom the curtains are closed in the evening.",
-          also: ["Di sera in camera si chiudono le tende.", "In camera di sera si chiudono le tende."]
+          how: "join",
+          from: "Ecco le coperte. Agnieszka ha bisogno di queste coperte. (di cui)",
+          a: "Ecco le coperte di cui Agnieszka ha bisogno.",
+          also: ["Ecco le coperte di cui ha bisogno Agnieszka."],
+          en: "Here are the blankets Agnieszka needs."
         },
         {
           t: "transform",
