@@ -261,6 +261,12 @@ progress; nothing is published there now.
 - The admins' preview of the staged A2 (2026-12-17) was tried only in headless Chromium against the in-page backend
   stand-in (tests/preview.test.js), not by hand on the self-hosted site, through nginx or Cloudflare, on a phone, or
   with the real staged file; tests/stack.e2e.js does not cover it.
+- The staged A2 (`content/next/a2.js`, 16 units and its own `exam`, 2026-12-22) was written by model agents from
+  specifications, each piece read or solved blind by two others, with one whole-unit read per unit: no person has read
+  it, it has no Russian or Hebrew and no recordings. Transformation kinds `join` (two sentences into one with a given
+  word; six tasks in a2-03, a2-13, a2-15) and `impersonal` (no task yet) are an instruction in the table of
+  js/exercises.js: the automated tests do not play one, and neither was tried in a browser. A true/false third answer
+  ("Non si sa") and Italian instructions for sorts, both in the A2 plan, are not built.
 - The installable site (web manifest, 2026-12-13) was not tried on any phone: installing, Google sign-in and audio inside
   the home-screen app (iPhone above all), and how the maskable icon is cropped, are unchecked.
 - Not yet tried by hand: on an iPhone, Listen on tutor text starts playback after a network round trip, which iOS

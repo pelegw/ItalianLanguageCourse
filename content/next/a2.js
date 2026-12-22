@@ -3700,7 +3700,7 @@ ITALIANO.register({
     },
     {
       id: "a2-05",
-      title: "Com'era il quartiere",
+      title: "Il vicolo, tanti anni fa",
       subtitle: "How the neighbourhood used to be",
       goals: [
         "Describe a place and people as they were",
@@ -9751,7 +9751,7 @@ ITALIANO.register({
     },
     {
       id: "a2-11",
-      title: "Sicurezza a bordo",
+      title: "Prima di uscire in mare",
       subtitle: "Safety on board",
       goals: [
         "Follow formal spoken instructions and ask about them, in Lei",
