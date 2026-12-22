@@ -681,7 +681,9 @@ document.getElementById("exp").onclick = () => {
 
 /* ------------------------------------------------------------ language packs */
 function packOf(lang) {
-  const file = path.join(ROOT, "content", "lang", lang + ".js");
+  // --pack FILE: another pack file than content/lang/<lang>.js (a rebuilt level's pack before its switch, made by
+  // tools/pack-carry.js --out); --next FILE (pack-todo): that level's staged module, for the Italian beside each slot
+  const file = opt("--pack", "") ? path.resolve(REPO, opt("--pack", "")) : path.join(ROOT, "content", "lang", lang + ".js");
   if (!/^[a-z]{2}$/.test(lang) || !fs.existsSync(file)) stop("no language pack " + rel(file) + " (run tools/make-pack.js " + lang + " first)");
   const src = fs.readFileSync(file, "utf8"), at = src.indexOf("ITALIANO.addLanguage(");
   let pack = null; new Function("ITALIANO", src)({ addLanguage: (p) => { pack = p; } });
@@ -708,6 +710,7 @@ function italianOf(course, p) {
 }
 function packTodo(lang) {
   const k = packOf(lang), course = L.loadCourse(ROOT), slots = [];
+  if (opt("--next", "")) { const m = require("../pack-lib.js").loadLevel(opt("--next", ""), REPO); for (const key of Object.keys(course)) if (course[key].level === m.level) delete course[key]; course[m.level] = m; }
   const walk = (o, p) => {
     if (typeof o === "string") { if (/^EN: /.test(o)) slots.push({ path: p, en: o.slice(4) }); return; }
     if (o && typeof o === "object") for (const key of Object.keys(o)) walk(o[key], p.concat(Array.isArray(o) ? Number(key) : key));

@@ -263,7 +263,14 @@ progress; nothing is published there now.
   with the real staged file; tests/stack.e2e.js does not cover it.
 - The staged A2 (`content/next/a2.js`, 16 units and its own `exam`, 2026-12-22) was written by model agents from
   specifications, each piece read or solved blind by two others, with one whole-unit read per unit: no person has read
-  it, it has no Russian or Hebrew and no recordings. Transformation kinds `join` (two sentences into one with a given
+  it. Its Russian and Hebrew are in `content/next/lang/<code>.js` (a copy of the whole pack with the A2 section
+  made by `tools/pack-carry.js --out`; nothing loads it, and the preview stays English; at the switch the section is
+  carried into `content/lang/` with pack-carry, `--pack` that file): 5,449 texts per language translated by Sonnet
+  agents (`run.js pack-todo/pack-apply --pack ... --next ...`), of which the 1,591 the translators saw without their
+  Italian (transaction lines, everyday texts, monologues, statements, tasks) were read against the Italian by a second
+  model (71 Russian and 90 Hebrew corrections: address, gender, floor numbers); the other 3,858 per language (words,
+  grammar, phrases, drills, dialogue) were not read a second time, and no person has read any. Recordings: 2,417 of its
+  4,347 sentences were made on 2026-12-22 before the ElevenLabs balance ran out; the rest are not made. Transformation kinds `join` (two sentences into one with a given
   word; six tasks in a2-03, a2-13, a2-15) and `impersonal` (no task yet) are an instruction in the table of
   js/exercises.js: the automated tests do not play one, and neither was tried in a browser. Its readings offer a third answer,
   "Non si sa" (a statement keyed `null`, two per reading; the reading's other statements then offer it too), and its
