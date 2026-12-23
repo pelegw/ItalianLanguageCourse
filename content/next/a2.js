@@ -14832,28 +14832,28 @@ ITALIANO.register({
         }
       ],
       reading: {
-        title: "Giovani e casa",
-        text: "Sono Michele, ho diciannove anni, studio all'università e abito con i miei genitori a Cagliari.\n\nSecondo un luogo comune, i giovani italiani sono tutti mammoni: è uno stereotipo, ma in Italia molti lasciano la casa dei genitori a circa trent'anni, più tardi che nel nord dell'Europa. Ingrid, che insegna nuoto alla banca del tempo, mi ha detto che in Norvegia molti la lasciano a vent'anni.\n\nPerò non siamo solo mammoni: gli affitti sono alti e l'università dura tanti anni. A Cagliari una stanza costa da meno di duecento euro al mese, per un posto letto in camera doppia, a più di trecento.\n\nL'anno prossimo vorrei dividere un appartamento con due amici con cui studio: sarei più indipendente. La soluzione più economica è un posto letto in camera doppia: il vantaggio è il prezzo, ma non è la sistemazione più comoda del mondo! Qualcuno di voi ha un appartamento in cui possono abitare tre studenti?",
-        en: "I'm Michele, I'm nineteen, I study at the university and I live with my parents in Cagliari.\n\nAccording to a cliché, young Italians are all mummy's boys: it's a stereotype, but in Italy many people leave their parents' home at about thirty, later than in the north of Europe. Ingrid, who teaches swimming at the time bank, has told me that in Norway many leave it at twenty.\n\nBut we aren't just mummy's boys: rents are high and university lasts a lot of years. In Cagliari a room costs from less than two hundred euros a month, for a bed in a double room, to more than three hundred.\n\nNext year I'd like to share a flat with two friends I study with: I'd be more independent. The cheapest solution is a bed in a double room: the advantage is the price, but it isn't the most comfortable place to live in the world! Does any of you have a flat where three students can live?",
+        title: "Un appartamento per tre",
+        text: "Sono Michele, ho diciannove anni, studio all'università e abito con i miei genitori a Cagliari.\n\nI miei amici dicono che sono un mammone, perché abito con i miei genitori. Secondo un luogo comune, chi abita con i genitori non vuole essere indipendente: è uno stereotipo! Ingrid, che insegna nuoto alla banca del tempo, mi ha detto che in Norvegia lei abitava da sola già a vent'anni.\n\nPerò non sono un mammone: gli affitti sono alti e l'università dura tanti anni. A Cagliari una stanza costa da meno di duecento euro al mese, per un posto letto in camera doppia, a più di trecento.\n\nL'anno prossimo vorrei dividere un appartamento con due amici con cui studio: sarei più indipendente. La soluzione più economica è un posto letto in camera doppia: il vantaggio è il prezzo, ma non è la sistemazione più comoda del mondo! Qualcuno di voi ha un appartamento in cui possono abitare tre studenti?",
+        en: "I'm Michele, I'm nineteen, I study at the university and I live with my parents in Cagliari.\n\nMy friends say I'm a mummy's boy, because I live with my parents. According to a cliché, people who live with their parents don't want to be independent: it's a stereotype! Ingrid, who teaches swimming at the time bank, has told me that in Norway she was already living on her own at twenty.\n\nBut I'm not a mummy's boy: rents are high and university takes many years. In Cagliari a room costs from less than two hundred euros a month, for a bed in a double room, to more than three hundred.\n\nNext year I'd like to share a flat with two friends I study with: I'd be more independent. The cheapest solution is a bed in a double room: the advantage is the price, but it isn't the most comfortable place to live in the world! Do any of you have a flat where three students can live?",
         questions: [
           { q: "Con chi abita Michele?", options: ["Da solo", "Con due amici", "Con i suoi genitori"], a: 2, en: "Who does Michele live with?" },
           {
-            q: "Secondo un luogo comune, come sono i giovani italiani?",
-            options: ["Tutti indipendenti", "Tutti mammoni", "Tutti studenti"],
+            q: "Che cosa dicono di Michele i suoi amici?",
+            options: ["Che è indipendente", "Che è un mammone", "Che studia troppo"],
             a: 1,
-            en: "According to a cliché, what are young Italians like?"
+            en: "What do Michele's friends say about him?"
           },
           {
-            q: "A che età molti italiani lasciano la casa dei genitori?",
-            options: ["A circa trent'anni", "A vent'anni", "A diciannove anni"],
+            q: "A che età Ingrid abitava già da sola?",
+            options: ["A vent'anni", "A trent'anni", "A diciannove anni"],
             a: 0,
-            en: "At what age do many Italians leave their parents' home?"
+            en: "At what age was Ingrid already living on her own?"
           },
           {
-            q: "Chi ha parlato a Michele dei giovani in Norvegia?",
+            q: "Chi ha parlato a Michele della Norvegia?",
             options: ["Ingrid", "I suoi amici dell'università", "I suoi genitori"],
             a: 0,
-            en: "Who told Michele about young people in Norway?"
+            en: "Who told Michele about Norway?"
           },
           {
             q: "Che cosa fa Ingrid alla banca del tempo?",
@@ -14870,16 +14870,16 @@ ITALIANO.register({
         ],
         tf: [
           ["Michele ha diciannove anni.", true, "Michele is nineteen.", "ho diciannove anni"],
-          ["Per Michele, il luogo comune sui mammoni è uno stereotipo.", true, "For Michele, the cliché about mummy's boys is a stereotype.", "è uno stereotipo"],
+          ["Per Michele, il luogo comune su chi abita con i genitori è uno stereotipo.", true, "For Michele, the cliché about people who live with their parents is a stereotype.", "è uno stereotipo"],
           [
-            "In Italia molti giovani lasciano la casa dei genitori prima che nel nord dell'Europa.",
+            "Gli amici di Michele dicono che lui è molto indipendente.",
             false,
-            "In Italy many young people leave their parents' home earlier than in the north of Europe.",
-            "più tardi che nel nord dell'Europa"
+            "Michele's friends say that he is very independent.",
+            "dicono che sono un mammone"
           ],
-          ["In Norvegia molti lasciano la casa dei genitori a trent'anni.", false, "In Norway many leave their parents' home at thirty.", "in Norvegia molti la lasciano a vent'anni"],
+          ["In Norvegia Ingrid abitava ancora con i genitori a vent'anni.", false, "In Norway Ingrid was still living with her parents at twenty.", "abitava da sola già a vent'anni"],
           ["Secondo Michele, gli affitti sono bassi.", false, "According to Michele, rents are low.", "gli affitti sono alti"],
-          ["Secondo Michele, l'università dura tanti anni.", true, "According to Michele, university lasts a lot of years.", "l'università dura tanti anni"],
+          ["Secondo Michele, l'università dura tanti anni.", true, "According to Michele, university takes many years.", "l'università dura tanti anni"],
           ["Michele vuole dividere un appartamento già quest'anno.", false, "Michele wants to share a flat this year already.", "L'anno prossimo vorrei dividere"],
           ["Per Michele, la soluzione più economica è una camera singola.", false, "For Michele, the cheapest solution is a single room.", "La soluzione più economica è un posto letto in camera doppia"],
           ["I genitori di Michele hanno una casa grande.", null, "Michele's parents have a big house.", "abito con i miei genitori a Cagliari"],
