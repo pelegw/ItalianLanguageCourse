@@ -268,8 +268,10 @@ progress; nothing is published there now.
   carried into `content/lang/` with pack-carry, `--pack` that file): 5,449 texts per language translated by Sonnet
   agents (`run.js pack-todo/pack-apply --pack ... --next ...`), of which the 1,591 the translators saw without their
   Italian (transaction lines, everyday texts, monologues, statements, tasks) were read against the Italian by a second
-  model (71 Russian and 90 Hebrew corrections: address, gender, floor numbers); the other 3,858 per language (words,
-  grammar, phrases, drills, dialogue) were not read a second time, and no person has read any. Recordings: all 4,347 of its
+  model (71 Russian and 90 Hebrew corrections: address, gender, floor numbers); the rest (4,083 per language with the carried ones: words, grammar, phrases, drills, dialogue) were read against the
+  Italian and English by a second model on 2026-12-23 (74 Russian and 136 Hebrew corrections: Lei or tu put in the
+  plural, gender, word senses, `entro`, conditionals, names left in Latin script); each text was read once by one
+  checker, quickly, and no person has read any. Recordings: all 4,347 of its
   sentences were made on 2026-12-22 and 23 and are in the bucket with the manifest; none was transcribed back or
   listened to. Transformation kinds `join` (two sentences into one with a given
   word; six tasks in a2-03, a2-13, a2-15) and `impersonal` (no task yet) are an instruction in the table of
