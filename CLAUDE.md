@@ -269,8 +269,9 @@ progress; nothing is published there now.
   agents (`run.js pack-todo/pack-apply --pack ... --next ...`), of which the 1,591 the translators saw without their
   Italian (transaction lines, everyday texts, monologues, statements, tasks) were read against the Italian by a second
   model (71 Russian and 90 Hebrew corrections: address, gender, floor numbers); the other 3,858 per language (words,
-  grammar, phrases, drills, dialogue) were not read a second time, and no person has read any. Recordings: 2,417 of its
-  4,347 sentences were made on 2026-12-22 before the ElevenLabs balance ran out; the rest are not made. Transformation kinds `join` (two sentences into one with a given
+  grammar, phrases, drills, dialogue) were not read a second time, and no person has read any. Recordings: all 4,347 of its
+  sentences were made on 2026-12-22 and 23 and are in the bucket with the manifest; none was transcribed back or
+  listened to. Transformation kinds `join` (two sentences into one with a given
   word; six tasks in a2-03, a2-13, a2-15) and `impersonal` (no task yet) are an instruction in the table of
   js/exercises.js: the automated tests do not play one, and neither was tried in a browser. Its readings offer a third answer,
   "Non si sa" (a statement keyed `null`, two per reading; the reading's other statements then offer it too), and its
