@@ -61,7 +61,7 @@ function practiceNeeds(u, t, T) {
   // a text's statements count as many as it can keep balanced (30-70% true): too many true (or false) ones ask for the
   // other kind, so that `hi` balanced ones can be kept
   withTf.forEach((k) => {
-    const l = (holderOf(u, k) || {}).tf || [], T1 = l.filter((x) => x[1] === true).length, F1 = l.length - T1, b = tfBalanced(T1, F1, hi), eff = b.t + b.f;
+    const l = (holderOf(u, k) || {}).tf || [], T1 = l.filter((x) => x[1] === true).length, F1 = l.filter((x) => x[1] === false).length, b = tfBalanced(T1, F1, hi), eff = b.t + b.f;
     if (eff >= lo) return;
     const tT = Math.min(Math.max(T1, Math.ceil(0.3 * hi - 1e-9)), Math.floor(0.7 * hi + 1e-9)), needT = Math.max(0, tT - T1), needF = Math.max(0, hi - tT - F1);
     out.push({ kind: "tf", text: k, have: eff, want: hi, name: name(k), needTrue: needT, needFalse: needF, held: l.length - eff });
@@ -194,7 +194,25 @@ function pointsLedger(file) { try { return fs.existsSync(file) ? JSON.parse(fs.r
 // Required phrases (specs/<level>/required-phrases.json: { units: { id: [{ it, match? }] } }): taught when a phrase of the
 // unit or a useful phrase of its transaction matches (`match`, a regular expression, or the expression's own words in
 // order, punctuation and case ignored, "..." standing for any words)
-function phraseRe(r) { return r.match ? uniRe(r.match, r.flags !== undefined ? r.flags : "iu") : new RegExp("(^| )" + pnormC(r.it).split(/ ?\.\.\.? ?| … /).map((x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).filter(Boolean).join("( .*)? ") + "( |$)", "u"); }
+// A required phrase that ends in a simple preposition before "..." (`Sono allergico a ...`): the preposition joined to its
+// article counts as well (alle fragole, dell'acqua), in the expression's own words and in a `match` that ends with it.
+// Nothing else is widened (an adjective's agreement only where a `match` allows it).
+const ARTICLED = { a: "al allo alla all' ai agli alle", di: "del dello della dell' dei degli delle", da: "dal dallo dalla dall' dai dagli dalle",
+  in: "nel nello nella nell' nei negli nelle", su: "sul sullo sulla sull' sui sugli sulle", con: "col coi", per: "" };
+function prepTail(it) {
+  const m = /(?:^|\s)(a|di|da|in|su|con|per)\s*(?:\.\.\.|…)\s*$/i.exec(String(it || "")); if (!m) return null;
+  const p = m[1].toLowerCase(), f = ARTICLED[p].split(" ").filter(Boolean), whole = [p].concat(f.filter((x) => !/'$/.test(x))), el = f.filter((x) => /'$/.test(x)).map((x) => x.slice(0, -1));
+  // the preposition as a regular-expression piece, `end` what must follow a whole word
+  return { prep: p, src: (end) => "(?:(?:" + whole.join("|") + ")" + end + (el.length ? "|(?:" + el.join("|") + ")['’]" : "") + ")" };
+}
+function phraseRe(r) {
+  const tail = prepTail(r.it);
+  if (r.match) { let src = r.match; const m = tail && new RegExp("(^|[\\s(|])" + tail.prep + "(\\\\b)?$", "i").exec(src); if (m) src = src.slice(0, m.index + m[1].length) + tail.src("\\b"); return uniRe(src, r.flags !== undefined ? r.flags : "iu"); }
+  const esc = (x) => x.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), ch = pnormC(r.it).split(/ ?\.\.\.? ?| … /).filter((x) => x.trim());
+  if (tail && ch.length) { const last = ch[ch.length - 1].trim().split(" "); if (last[last.length - 1] === tail.prep) { const head = ch.slice(0, -1).map(esc).concat(last.length > 1 ? [esc(last.slice(0, -1).join(" "))] : []);
+    return new RegExp("(^| )" + head.join("( .*)? ") + (head.length ? " " : "") + tail.src("(?= |$)"), "u"); } }
+  return new RegExp("(^| )" + ch.map(esc).join("( .*)? ") + "( |$)", "u");
+}
 function phraseTaught(u, r) { const re = phraseRe(r); return (u.phrases || []).map((p) => p[0]).concat(((u.pratica || {}).phrases || []).map((p) => p[1])).some((t) => re.test(r.match ? t : pnormC(t))); }
 // The quotes of the exercises (validate.js checks a true-or-false proof, not a question's evidence): every question's
 // evidence and every quoted proof must be words of its text, compared with case, punctuation, a table's "|" and spaces
@@ -215,7 +233,80 @@ function evidenceProblems(u) {
   });
   return out;
 }
-module.exports = { uniRe, uniSrc, alternativesOf, answeredWith, nounsOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems };
+/* ---------------- Must recycle: a unit specification's Progression line "Must recycle, each at least once in the new texts
+   or phrases: `la chiave`, `salire`, ...". A word is used when one of its forms is in a text of the unit (the dialogue's and
+   the transaction's lines, the reading, the everyday texts, the monologues) or in a phrase (the phrases and the
+   transaction's useful phrases), by rule: a noun or adjective without its article in either number (and either gender
+   when it has no article: `sporco`, `sporche`; ch/gh before i and e), a verb in any regular form of its conjugation (a few
+   common irregular stems listed), with a pronoun joined to its infinitive (`farmi`), a reflexive with any pronoun (`mi
+   sveglio`); an invariable word (`già`, `l'e-mail`) as it is; several words in order, the first one in any form. A rule,
+   not a lemmatiser: an irregular form it does not list is not found (the word then counts as missing). */
+function recycleList(md) {
+  const line = String(md || "").split("\n").find((l) => /^\s*-\s*Must recycle\b/i.test(l));
+  return line ? [...line.replace(/^[^:]*:/, "").matchAll(/`([^`]+)`/g)].map((m) => m[1].trim()).filter(Boolean) : [];
+}
+const RV_ENDS = {
+  are: ["o", "i", "a", "iamo", "ate", "ano", "ato", "ata", "ati", "ate", "avo", "avi", "ava", "avamo", "avate", "avano", "erò", "erai", "erà", "eremo", "erete", "eranno", "erei", "eresti", "erebbe", "eremmo", "ereste", "erebbero", "ando", "ai", "asti", "ò", "ammo", "aste", "arono", "ino", "iate", "are"],
+  ere: ["o", "i", "e", "iamo", "ete", "ono", "uto", "uta", "uti", "ute", "evo", "evi", "eva", "evamo", "evate", "evano", "erò", "erai", "erà", "eremo", "erete", "eranno", "erei", "eresti", "erebbe", "eremmo", "ereste", "erebbero", "endo", "a", "ano", "iate", "ere"],
+  ire: ["o", "i", "e", "iamo", "ite", "ono", "isco", "isci", "isce", "iscono", "ito", "ita", "iti", "ite", "ivo", "ivi", "iva", "ivamo", "ivate", "ivano", "irò", "irai", "irà", "iremo", "irete", "iranno", "irei", "iresti", "irebbe", "iremmo", "ireste", "irebbero", "endo", "a", "ano", "iate", "ire"],
+};
+// irregular forms the endings do not make (the forms that differ only)
+const RV_IRREG = { fare: ["faccio", "fai", "fa", "facciamo", "fate", "fanno", "fatto", "fatta", "fatti", "fatte", "facevo", "facevi", "faceva", "facevamo", "facevate", "facevano", "farò", "farai", "farà", "faremo", "farete", "faranno", "farei", "faresti", "farebbe", "facendo", "fare"],
+  salire: ["salgo", "salgono", "salga"], andare: ["vado", "vai", "va", "vanno", "andrò", "andrai", "andrà", "andremo", "andrete", "andranno", "andrei", "vada"], venire: ["vengo", "vieni", "viene", "vengono", "venuto", "venuta", "venuti", "venute", "verrò", "verrai", "verrà", "verrei", "venga"],
+  uscire: ["esco", "esci", "esce", "escono", "esca"], dire: ["dico", "dici", "dice", "diciamo", "dite", "dicono", "detto", "detta", "detti", "dette", "dicevo", "diceva", "dire"], stare: ["sto", "stai", "sta", "stanno", "stato", "stata", "stati", "state", "starò", "starà"],
+  dare: ["do", "dai", "dà", "danno", "dato", "data", "dati", "date", "darò", "darà"], avere: ["ho", "hai", "ha", "abbiamo", "avete", "hanno", "avuto", "avevo", "aveva", "avrò", "avrà", "avrei", "abbia"],
+  essere: ["sono", "sei", "è", "siamo", "siete", "stato", "stata", "stati", "state", "ero", "eri", "era", "eravamo", "eravate", "erano", "sarò", "sarà", "sarei", "sia"], potere: ["posso", "puoi", "può", "possiamo", "potete", "possono", "potrò", "potrà", "potrei", "potrebbe", "possa"],
+  volere: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono", "vorrò", "vorrà", "vorrei", "vorrebbe", "voglia"], dovere: ["devo", "devi", "deve", "dobbiamo", "dovete", "devono", "dovrò", "dovrà", "dovrei", "dovrebbe", "debba"],
+  vedere: ["visto", "vista", "visti", "viste", "vedrò", "vedrà"], sapere: ["so", "sai", "sa", "sappiamo", "sanno", "saprò", "saprei"], rimanere: ["rimango", "rimangono", "rimasto", "rimasta", "rimasti", "rimaste"], bere: ["bevo", "bevi", "beve", "beviamo", "bevete", "bevono", "bevuto", "bevuta", "bere"], mettere: ["messo", "messa", "messi", "messe"], prendere: ["preso", "presa", "presi", "prese"] };
+const RV_CLITIC = ["mi", "ti", "si", "ci", "vi", "lo", "la", "li", "le", "ne", "gli"];
+const rvTokens = (t) => String(t || "").normalize("NFC").toLowerCase().replace(/[‘’`´]/g, "'").split(/[^\p{L}\-]+/u).filter(Boolean);
+// the forms of one word: a set of lower-case words
+function recycleForms(w, articled) {
+  const out = new Set([w]);
+  const v = /^(\p{L}+?)(ar|er|ir)(e|si)$/u.exec(w), inf = v ? v[1] + v[2] + "e" : null;
+  if (v && (v[1].length >= 2 || RV_IRREG[inf])) {
+    const stem = v[1], cls = v[2] + "e";
+    RV_ENDS[cls].forEach((e) => { let s = stem; if (/[cg]$/.test(s) && /^[ei]/.test(e)) s += "h"; if (/i$/.test(s) && /^i/.test(e)) s = s.slice(0, -1); out.add(s + e); });
+    (RV_IRREG[inf] || []).forEach((f) => out.add(f));
+    RV_CLITIC.forEach((c) => out.add(stem + v[2] + c));
+    out.add(inf);
+    return out;
+  }
+  const m = /^(\p{L}+?)([oaei])$/u.exec(w); if (!m || w.length < 4) return out;
+  const st = m[1], last = m[2];
+  // -co/-go: both plurals (amici, parchi); -io: one i (negozi)
+  const add = (...e) => e.forEach((x) => { if (/^[ei]/.test(x) && /[cg]$/.test(st)) { out.add(st + "h" + x); out.add(st + x); } else out.add((/i$/.test(st) && x === "i" ? st.slice(0, -1) : st) + x); });
+  if (articled) { if (last === "o") add("i"); else if (last === "a") add("e"); else if (last === "e") add("i"); }
+  else if (last === "o" || last === "a") add("o", "a", "i", "e"); else if (last === "e") add("i");
+  return out;
+}
+// one entry of the list: (tokens of a text) -> true when it uses the entry
+function recycleTest(entry) {
+  const t0 = rvTokens(String(entry).replace(/[?!.]+$/, "")), articled = t0.length > 1 && /^(il|lo|la|i|gli|le|l|un|uno|una)$/.test(t0[0]);
+  const t = articled ? t0.slice(1) : t0; if (!t.length) return () => false;
+  const first = recycleForms(t[0], articled), rest = t.slice(1);
+  // a closing preposition with its article (`accanto a` -> accanto al, accanto alla)
+  const PREP = { a: /^(a|ad|al|allo|alla|ai|agli|alle|all)$/, di: /^(di|d|del|dello|della|dei|degli|delle|dell)$/, da: /^(da|dal|dallo|dalla|dai|dagli|dalle|dall)$/, in: /^(in|nel|nello|nella|nei|negli|nelle|nell)$/, su: /^(su|sul|sullo|sulla|sui|sugli|sulle|sull)$/ };
+  const eq = (r, x, last) => r === x || (last && PREP[r] && PREP[r].test(x || ""));
+  return (toks) => toks.some((x, i) => first.has(x) && rest.every((r, j) => eq(r, toks[i + 1 + j], j === rest.length - 1)));
+}
+// the texts and phrases a must-recycle word may be in, with their paths
+function recyclePlaces(u) {
+  const out = [];
+  ["dialogue", "pratica"].forEach((k) => ((u[k] || {}).lines || []).forEach((l, j) => Array.isArray(l) && out.push([k + ".lines[" + j + "]", String(l[1] || "")])));
+  if (u.reading) out.push(["reading", String(u.reading.text || "")]);
+  (u.realia || []).forEach((r, i) => out.push(["realia[" + i + "]", textOfHolder("realia " + i, r)]));
+  (u.listen || []).forEach((m, i) => out.push(["listen[" + i + "]", String((m || {}).text || "")]));
+  (u.phrases || []).forEach((p, j) => out.push(["phrases[" + j + "]", String((p || [])[0] || "")]));
+  ((u.pratica || {}).phrases || []).forEach((p, j) => out.push(["pratica.phrases[" + j + "]", String((p || [])[1] || "")]));
+  return out;
+}
+// where a unit uses a must-recycle word: the paths (empty: missing)
+function recycleWhere(u, entry, places) { const test = recycleTest(entry); return (places || recyclePlaces(u)).filter(([, s]) => test(rvTokens(s))).map(([p]) => p); }
+// the words of a specification's must-recycle list the unit does not use
+function recycleGaps(u, md) { const places = recyclePlaces(u); return recycleList(md).filter((w) => !recycleWhere(u, w, places).length); }
+module.exports = { prepTail, uniRe, uniSrc, alternativesOf, answeredWith, nounsOf, tfBalanced, practiceNeeds, practiceTargets, needLine, tfKeys, holderOf, onPoint, pointGaps, pointsOf, pointsLedger, drillSig, phraseRe, phraseTaught, evidenceProblems,
+  recycleList, recycleForms, recycleWhere, recycleGaps };
 if (require.main === module) main();
 
 function main() {
@@ -263,7 +354,8 @@ for (const t of T.unitList || []) {
   });
   vocab.forEach((w) => { const k = norm(w); if (heads.has(k)) miss(at, "headword " + w + " is also in " + heads.get(k)); else heads.set(k, at); });
   // grammar sections, exactly as specified
-  const secs = t.sections || [];
+  const md = path.join(path.dirname(tfile), u.id + ".md"); // a section without a table in targets.json: the specification's (A2)
+  const secs = require("./content/lib.js").withSpecTables(t.sections, fs.existsSync(md) ? fs.readFileSync(md, "utf8") : null);
   if ((u.grammar || []).length !== secs.length) miss(at, (u.grammar || []).length + " grammar sections, want " + secs.length);
   secs.forEach((s, i) => {
     const g = (u.grammar || [])[i]; if (!g) return;
@@ -304,7 +396,7 @@ for (const t of T.unitList || []) {
   evidenceProblems(u).forEach((m) => miss(at, m));
   pointGaps(u, T, PL).forEach((g) => miss(at, "point \"" + g.point.label + "\" (s" + g.point.section + "): " + g.have + " drills, want " + g.want + (g.parts.length ? "; no drill yet on " + g.parts.join(", ") : "")));
   ((RP.units || {})[at] || []).forEach((r) => { if (!phraseTaught(u, r)) miss(at, "required phrase \"" + r.it + "\" is not a phrase or useful phrase of the unit"); });
-  tfOf(u).forEach(([w, l]) => { if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
+  tfOf(u).forEach(([w, l0]) => { const l = l0.filter((x) => x[1] !== null); /* statements a reading leaves open stand beside the count */ if (l.length > tfRange(T)[1]) warn.push(at + ": " + textName(u, w) + " has " + l.length + " true-or-false statements (target " + tfRange(T) + ")"); });
 }
 // the level's totals
 const all = mod.units;
@@ -328,8 +420,10 @@ for (const [verb, ref] of Object.entries((tot.irregularParticiples || {}).verbs 
   if (!g) { miss(ref, "no section for the participle of " + verb); continue; }
   if (want && !cells(g).some((c) => c === want || c.split(/\s+/).indexOf(want) >= 0)) miss(ref, "the participle " + want + " (" + verb + ") is not in its table");
 }
-// the parity floor's forms: each in a cell of the table of the section named
-(forms.parity || []).forEach((x) => { const g = sectionOf(x.ref); if (!g) return miss(x.ref, "no section for " + x.forms.join(", ")); x.forms.forEach((f) => { if (!cells(g).some((c) => c === f || c.split(/\s+/).indexOf(f) >= 0)) miss(x.ref, f + " is not in the table (" + x.what + ")"); }); });
+// the parity floor's forms: each in a cell of the table of the section named, or written out in that section's body (a
+// table has at most four columns, validate.js: a fourth verb's six forms go in the body as a line of their own)
+const bodyHas = (g, f) => String(g.body || "").replace(/\*\*|`/g, "").split(/[^\p{L}']+/u).indexOf(f) >= 0;
+(forms.parity || []).forEach((x) => { const g = sectionOf(x.ref); if (!g) return miss(x.ref, "no section for " + x.forms.join(", ")); x.forms.forEach((f) => { if (!cells(g).some((c) => c === f || c.split(/\s+/).indexOf(f) >= 0) && !bodyHas(g, f)) miss(x.ref, f + " is not in the table or the body (" + x.what + ")"); }); });
 // the cast check (tools/content/cast.js on specs/<level>/cast.json): candidates are listed for the fix rounds to judge,
 // so they are counted here, not as missing
 const castFile = path.join(path.dirname(tfile), "cast.json");

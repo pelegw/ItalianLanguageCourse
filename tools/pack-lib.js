@@ -71,7 +71,7 @@ function shape(u, L) {
     reading: u.reading ? Object.assign(u.reading.en ? { en: S(u.reading.en, u.reading.text) } : {}, L[0] === "A" ? { questions: qs(u.reading.questions, u.reading.text) } : {}, u.reading.tf ? { tf: tfs(u.reading.tf) } : {}) : undefined,
     // the written tasks, one entry each by position (an empty object where nothing is English): a sort's ask and bins (not
     // bins marked binsIt, which are Italian), a passage's or a transformation's en, a "signs" match's meanings (right)
-    tasks: u.tasks ? u.tasks.map((k) => (k.t === "sort" ? Object.assign({ ask: S(k.ask) }, k.binsIt ? {} : { bins: k.bins.map((b) => S(b)) })
+    tasks: u.tasks ? u.tasks.map((k) => (k.t === "sort" ? Object.assign({ ask: k.askIt ? S(k.ask, k.askIt) : S(k.ask) }, k.binsIt ? {} : { bins: k.bins.map((b) => S(b)) })
       : k.t === "passage" ? { en: S(k.en, k.text.split("___").map((x, i) => x + (k.gaps[i] ? k.gaps[i].a : "")).join("")) } : k.t === "transform" ? { en: S(k.en, k.a) }
       : k.t === "match" && k.kind === "signs" ? { right: k.pairs.map((x) => S(x[1], x[0])) } : {})) : undefined,
     // In pratica: the transaction (setting, line translations, useful phrases' function and translation, true/false), and

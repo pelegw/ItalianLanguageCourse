@@ -213,6 +213,7 @@ const TAUGHT = {
   reflexive: "a1-09",     // a1-09 "Reflexive verbs: svegliarsi, alzarsi" (lavarti, alzarmi)
   imperfetto: "a2-03",    // a2-03 "The imperfetto: regular forms"
   clitic: "a2-05",        // a2-05 "Direct object pronouns: forms and position" (pronouns joined to an infinitive: farlo)
+  cliticDirect: "a2-05",  // lo, la, li, le joined to an infinitive alone (comprarli); the rebuilt A2 has them from A1's a1-15
   futuro: "a2-07",        // a2-07 "Futuro semplice: regular verbs"
   issimo: "a2-08",        // a2-08 "Superlatives: il più ... and -issimo"
   imperative: "a2-09",    // a2-09 "The informal imperative: tu, noi, voi" (dammi, dimmi, fallo: a one-syllable imperative doubles the pronoun's consonant)
@@ -224,7 +225,7 @@ const TAUGHT = {
   remoto: "b2-03",        // b2-03 "Passato remoto: regular forms"
 };
 const TAUGHT_HEADING = { nominal: /Adjectives agree/, numerals: null, presentAre: /Regular verbs in -are/, presentEreIre: /Regular verbs in -ere and -ire/,
-  isc: /-isc-/, ordinals: /Ordinal numbers/, participle: /passato prossimo with avere/, mente: null, reflexive: /Reflexive verbs: svegliarsi/, imperfetto: /imperfetto: regular forms/, clitic: /Direct object pronouns/,
+  isc: /-isc-/, ordinals: /Ordinal numbers/, participle: /passato prossimo with avere/, mente: null, reflexive: /Reflexive verbs: svegliarsi/, imperfetto: /imperfetto: regular forms/, clitic: /Direct object pronouns/, cliticDirect: /Direct object pronouns/,
   futuro: /Futuro semplice: regular/, issimo: /-issimo/, imperative: /informal imperative/, gerundio: /gerundio/, condizionale: /Condizionale presente: regular/, clitic2: /Combined pronouns/,
   congPres: /Congiuntivo presente: regular/, congImpf: /Congiuntivo imperfetto: forms/, remoto: /Passato remoto: regular/ };
 // verb endings by conjugation, by what teaches them
@@ -343,7 +344,7 @@ function lexicon(course, unitId, opts) {
     if (on("imperative") && DOUBLING.some((b) => DOUBLED.some((c) => w === b + c[0] + c))) return true;
     return false;
   }
-  const clitics = [...new Set([].concat(on("reflexive") ? ["mi", "ti", "si", "ci", "vi"] : [], on("clitic") ? CLITIC : [], on("clitic2") ? CLITIC2 : []))];
+  const clitics = [...new Set([].concat(on("reflexive") ? ["mi", "ti", "si", "ci", "vi"] : [], on("clitic") ? CLITIC : [], on("cliticDirect") ? ["lo", "la", "li", "le"] : [], on("clitic2") ? CLITIC2 : []))];
   const isKnown = (w) => plain(w) || clitics.some((c) => w.length > c.length + 2 && w.endsWith(c) && (plain(w.slice(0, -c.length)) || plain(w.slice(0, -c.length) + "e")));
   return { known, isKnown };
 }
@@ -595,6 +596,16 @@ function uniqueIds(items, where) {
 function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
 const hash = (str) => { let x = 2166136261; for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619) >>> 0; } return x; };
 function shuffled(a, seedText) { const r = rng(hash(seedText)); a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// The options of a question of a set (the questions of one text) placed so that the right answers of the set spread over
+// the positions: the right one goes to a position the fewest of the others (`taken`: their right answers' indexes) use,
+// chosen by the seed among equals, the wrong ones in a seeded order around it. First place is allowed (validate.js counts
+// the right option first only for drills). Returns { options, a }.
+function spreadPlaced(options, a, taken, seedText) {
+  const n = options.length, count = Array.from({ length: n }, (x, i) => (taken || []).filter((t) => t === i).length), min = Math.min(...count);
+  const pos = shuffled(count.map((c, i) => (c === min ? i : -1)).filter((i) => i >= 0), "pos|" + seedText)[0];
+  const out = shuffled(options.filter((o, i) => i !== a), seedText); out.splice(pos, 0, options[a]);
+  return { options: out, a: pos };
+}
 // each solver its own letters, so a verdict file given to the wrong solver (or copied) is refused
 const LETTERS = { s1: ["A", "B", "C", "D"], s2: ["X", "Y", "Z", "W"] };
 const keyIndex = (it) => (it.kind === "drills" ? it.options.indexOf(it.a) : it.a);
@@ -751,6 +762,48 @@ function checkTraps(list, file) {
   return list;
 }
 
-module.exports = { LEVELS, Stop, stop, loadSource, loadFile, loadCourse, norm, fill, sentencesOf, ODD, closeOf, elements, listSpan, unitSpan, appendText, replaceText, tagText, sameAs, clone,
-  unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
+// A grammar section's fixed parts as a specification writes them: "### 1. heading", then a bullet
+// "- Table, exactly these rows (`tcols: "sie"`, `verb: [...]`, `pairs: "plural"`, `beyond: true`) ..." whose flags are
+// read from that one line (`thead: true` may stand after the parenthesis), and the rows indented under it, cells split
+// on " | ". A section with no such bullet gives only its heading; a `tcols` written in prose ("mei" for some rows)
+// gives no tcols. A1's targets.json carries these parts itself; A2's gives headings only and leaves them to the unit .md.
+function specSection(text) {
+  const o = { h: ((/^### (?:\d+\.\s*)?(.+)$/m.exec(text) || [])[1] || "").trim() };
+  const m = /^- Table\b(.*)$/m.exec(text);
+  if (!m) return o;
+  const flag = (k) => { const x = new RegExp("`" + k + ": ([^`]+)`").exec(m[1]); if (!x) return undefined; try { return JSON.parse(x[1]); } catch (e) { return undefined; } };
+  const tcols = flag("tcols"), verb = flag("verb"), pairs = flag("pairs");
+  if (tcols !== undefined) o.tcols = tcols;
+  if (verb) o.verb = verb; if (pairs) o.pairs = pairs; if (flag("beyond") === true) o.beyond = true; if (flag("thead") === true) o.thead = true;
+  const rows = [];
+  for (const line of text.slice(m.index + m[0].length).split("\n").slice(1)) {
+    if (/^\s{4,}\S/.test(line)) rows.push(line.trim().split(/\s+\|\s+/));
+    else if (line.trim() || rows.length) break;
+  }
+  o.table = rows;
+  return o;
+}
+// the "### " parts of a specification's "## Grammar" part
+function specGrammarParts(md) {
+  const at = String(md || "").search(/^## Grammar\b/m);
+  if (at < 0) return [];
+  const rest = md.slice(at + 3), end = rest.search(/^## /m);
+  return (end < 0 ? rest : rest.slice(0, end)).split(/^### /m).slice(1).map((x) => "### " + x.trim());
+}
+// targets.json's sections of a unit, each without a table completed from the unit's specification (md: its text, or
+// null when there is none); the heading stays targets.json's
+function withSpecTables(sections, md) {
+  const secs = sections || [];
+  if (md == null || secs.every((s) => s.table)) return secs;
+  const parts = specGrammarParts(md);
+  return secs.map((s, i) => {
+    if (s.table) return s;
+    const o = specSection(parts[i] || "");
+    for (const [k, v] of Object.entries(s)) if (v != null) o[k] = v;
+    return o;
+  });
+}
+
+module.exports = { specSection, specGrammarParts, withSpecTables, LEVELS, Stop, stop, loadSource, loadFile, loadCourse, norm, fill, sentencesOf, ODD, closeOf, elements, listSpan, unitSpan, appendText, replaceText, tagText, sameAs, clone,
+  unitSentences, courseSentences, knownWords, lexicon, unknownWords, isNumeral, TAUGHT, TAUGHT_HEADING, gate, KINDS, WHERE, SHORT, TRAPS, shuffled, spreadPlaced, solverOptions, keyIndex, checkVerdicts, judge, hash, isS,
   langOf, questionLang, sigOf, qaSig, sententialTokens, unitRank, hintProblem, contentSig, BECAUSE, reasonsOf, noPick, plantCaught, nearCopy, nearSources, trigrams, NEAR, NEAR_STOP, nearWords, nstem, lcsLen, PROPS, questionKind, kindsOf, plantsFor, checkTraps, MUSTS, uniqueIds, LETTERS, tokens };

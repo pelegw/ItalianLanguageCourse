@@ -7,6 +7,7 @@
 
      node tools/voice-list.js > voices.json
      node tools/voice-list.js --level a1 > a1.json     only that level's units and its exam (no Le basi, no other pages)
+     node tools/voice-list.js --level a2 --next a2     the staged content/next/a2.js in place of the published A2
      node tools/voice-list.js | docker compose exec -T app node src/prerecord.js */
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
@@ -14,12 +15,21 @@ const { chromium } = require("playwright");
 const ROOT = path.join(__dirname, "..");
 const LEVEL = (() => { const i = process.argv.indexOf("--level"); return i < 0 ? "" : String(process.argv[i + 1] || "").toLowerCase(); })();
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+// --next a2: list the staged level (content/next/a2.js) in place of the published one, to record it before its switch.
+// The browser is given the staged file where it asks for the level's own, with its staging mark off; nothing is written.
+const NEXT = (() => { const i = process.argv.indexOf("--next"); return i < 0 ? "" : String(process.argv[i + 1] || "").toLowerCase(); })();
+if (NEXT && (!/^[ab][12]$/.test(NEXT) || !fs.existsSync(path.join(ROOT, "content", "next", NEXT + ".js")))) { console.error("voice-list: no staged file content/next/" + NEXT + ".js"); process.exit(1); }
 
 (async () => {
   // the course's own files, served to the browser from this folder
   const server = http.createServer((req, res) => {
     const file = path.join(ROOT, path.normalize(decodeURIComponent(req.url.split("?")[0])).replace(/^([/\\]|\.\.)+/, "") || "index.html");
     if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
+    if (NEXT && path.relative(ROOT, file) === path.join("content", NEXT + ".js")) {
+      const staged = fs.readFileSync(path.join(ROOT, "content", "next", NEXT + ".js"), "utf8");
+      if (!/\bnext: true\b/.test(staged)) throw new Error("content/next/" + NEXT + ".js carries no `next: true` mark");
+      res.writeHead(200, { "Content-Type": "text/javascript" }); return res.end(staged.replace(/\bnext: true\b/, "next: false"));
+    }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" }); fs.createReadStream(file).pipe(res);
   });
   await new Promise((go) => server.listen(0, "127.0.0.1", go));

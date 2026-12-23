@@ -409,7 +409,76 @@ node tools/content/run.js cast identities         (once: the spare names' one id
 node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a packet of exam pieces to replace)
 ```
 
-- **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key) gathers: the
+From A2 on the reads go unit by unit: `node tools/content/run.js unitread prepare <unit>` (same options; `--round N`)
+writes `packets/unitread/<unit>.rN.md` (the staged unit, its specification, a summary of the earlier units, the cast
+sheet and the originality list with its `situations`, which no other packet carries) for one reader, who writes
+`levelread/unit-<unit>.rN.json` in the level-read shape; a check of the fixes against it goes to
+`levelread/check-<unit>.rN.json`. `fix build` and `fix sweep` read every `part*`, `fixcheck*`, `unit-*` and `check-*`
+file there (a `check-*` finding is an item of its own, as fixcheck7 on).
+
+The check of the fixes has its own step: `node tools/content/run.js unitcheck prepare <unit>` (same options; `--round N`,
+else the next free number) writes `packets/unitcheck/<unit>.rN.md` for one independent checker (not a writer, reader or
+solver; like the unit read it carries the originality list): the unit as staged now, its specification, the cast sheet,
+the originality list, every finding of the unit read and of the earlier checks with its item and what was done (the
+changes merged under it by path, old and new; a `resolved` verdict, a keep, a closing decision; a group's changes once),
+the orchestrator's accepted exceptions, and the instructions: A, is each earlier fault gone (the fault, not the
+wording; a finding still there carries `item`); B, every piece the fixes touched, for new faults of the unit read's
+classes; C, a skim of the rest; no matters of taste, `must` only for a real error. The checker writes
+`levelread/check-<unit>.rN.json`. The accepted exceptions are `levelread/accepted-<unit>.json` (made empty, `[]`, by the
+step when absent): a list of `{ "what", "why" }` the checker must not report again; an entry with `finding` (an item id,
+`"a2-01.w19"`, or a finding's file and index, `"unit-a2-01.r1:19"` or `{ "file", "index" }`) also closes that item at
+the next `fix build` (status `closed`, with the entry's why; the build names them), so that no reader's file is edited by
+hand.
+
+Rules of 2026-12-17 (the a2-01 pilot's backlog):
+
+- **Missing-something findings** (`MISSING` in fix.js: a word of the must-recycle list, a required phrase or line that
+  "appears nowhere", "is not used", "has no such" ...). Their quote shows only where the reader looked. A `resolved` on
+  one must say where the thing is now: `"found": [{ "path", "text" }]` (or the paths and the quoted words in `why`); the
+  gate checks, on the unit as the round's other changes leave it, that each named piece holds its words and that the
+  words coverage.js can look for are there; the readers are shown those pieces. When every word or phrase such a finding
+  names is in the unit by coverage.js's rules (`recycleWhere`: the specification's "Must recycle" line, a word in any
+  regular form in a text or phrase; `phraseTaught`), the finding is answered: `fix build` makes its item `done` with no
+  reader (its quote no longer keeps it open, nor reopens it in the sweep), and the writer's packet shows per word where
+  it is or that it is still missing. Only a finding that says a word or phrase is absent from the unit (`ABSENT`: the
+  must-recycle list, a required word or phrase, "appears nowhere", "is not used") or whose `where` names no piece is
+  answered so; a finding on a piece that says something of that piece is missing (a2-03.w14: a form's fields, "the two
+  printed lines are missing") is not, when one of its words turns up elsewhere (2026-12-17).
+- **Required phrases ending in a preposition** (`Sono allergico a ...`, `Non ho voglia di ...`): the preposition joined
+  to its article counts too (al, allo, alla, all', ai, agli, alle; del ...; dal ...; nel ...; sul ...; col, coi), in the
+  expression's own words and in a `match` that ends with the preposition (`prepTail`/`phraseRe` in coverage.js, which
+  the fix gate and the build use too); nothing else is widened (an adjective's agreement only where the `match` allows).
+- **"Still to do"** shows, per piece of an item accepted in part, the latest refusal (a later round may refuse a newer
+  version for another reason) and the earlier ones one line each, so that an old fault is not repeated.
+- **From A2 on, `decide` is only for a finding that says the specification should change** (`SPEC_CHANGE`); a note whose
+  piece is found is an ordinary open item whatever it costs (A1 keeps its rule: a costly note was the owner's, or left out).
+- **The originality list**: every top-level part that holds entries counts, for the leak filter and in the unit-read and
+  unit-check packets (`titles` T, `names` N, `places` P, `situations` S, `devices` D, `real` R: its `items`; another part
+  by its key); runs of three words count for the described parts (S, D, R). The filter reads a finding's own prose: text
+  it copies word for word from the unit (its `quote`, text in quotation marks or backticks found in the unit) does not
+  hold it, so a title that is an everyday phrase of the unit's own text holds only a finding whose own words carry it.
+- **Solver packets** say that some items are known to be faulty, that an answer is worked out before the options are
+  read, and that a true or false is decided by the sentence of the text that proves it. The owner's decisions and rulings in fix.js
+are kept per level, so a level being rebuilt starts with none. A staged A2's word check knows the published A1 whole
+(`lexFor`), Le basi from a2-01, and its own endings from the units in `TAUGHT_NEXT.a2`.
+
+What the fix rounds learned on a2-01 (2026-12-17): a finding's `where` may name a piece inside a text (`listen[0].text`,
+`realia[1].rows[7]`: the whole text, with the exercises on it) and the parts of the role-play and the tasks
+(`roleplay.scenario`/`role`/`starter`, `writing.prompt`/`model`, `speaking.prompt`/`points`/`model`); such a piece stays
+a target even when the finding quotes only another piece. A finding whose fix needs new pieces carries `add` (the
+unit-read packet asks for it: `["drills"]`, `["tasks"]`, `["reading.tf"]`, `["listen[0].questions"]`), or says "Add two
+... drills"; its item carries `adds` (and `addSections`, from the `grammar[N]` or drills its `where` names), and the
+writer may add to those lists up to the unit's maximum (targets.json), through the same gate and solvers. A replaced
+text keeps the core gate's lengths (`textBounds`: countsOf, a reading also within validate.js's range for the level);
+an exercise sent with a refused text is judged against that new text, and its refusal says which wording it was
+judged against. A useful phrase of the transaction is not grouped with the transaction's text. The leak filter takes
+runs of an entry's `scene` only, never a run of grammar talk and stop words ("tu and Lei"). The practice and fix packets
+list every known word (all of the published lower level, as the core packet, then the level's units), every `how` a
+transformation may have, and (practice) the items of earlier rounds dropped at the gate or by the solvers with why.
+
+- **build** (idempotent; keeps each item's id, `accepted`/`done` status and history by its key; an id is never given to
+  another finding: the worklist records every id it gave by key, `ids`, and the highest number, `lastId`, so an item that
+  leaves the list gets its id back with its finding and a new item takes a number past all of them) gathers: the
   whole-level read (`<flow>/levelread/part*.json`: every `must` and `should`, a `note` only when it touches cheap pieces
   such as drills, phrases, lines or statements; a reader's own text kept as `suggestion`; `where` parsed into piece paths,
   the quote found when it names none); `validate.js --full` (content faults open; the rules where the rebuilt level
@@ -418,7 +487,18 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   prices and times, spelling aloud); the parity floor (targets.json `points`, `forms.present`/`presentTables`,
   `forms.parity`, specs/<level>/required-phrases.json: the same rules as coverage.js). Status: `open`, `accepted` (waits
   for merge), `done`, `closed` (by a decision, said why), `decide` (a level-wide finding no decision covers, or one
-  whose piece cannot be found: the owner's). Cast-check items are `candidate`: the writer may `keep` them.
+  whose piece cannot be found: the owner's), `grouped` (answered under the item `groupedInto` names, rule 9).
+  Cast-check items are `candidate`: the writer may `keep` them. When the change of an item with a group goes in whole
+  at `fix merge` (accepted whole, judged by the readers, merged), the items grouped into it are `done` with it
+  (`doneWith: { item, round }`: its change was written against their findings too), whatever the lead's own status
+  after the merge, and every later build keeps them done (the done check and the sweep do not reopen them); the lead's
+  own findings alone decide whether it is done. A group whose lead was refused, not merged or merged in part stays a
+  group while the lead is open (regrouped at each build); if the lead is closed, the others come back open under their own
+  ids (grouped again under the lowest of them where they still share a piece). An item grouped into one that a build makes done follows it in the same build (checked like any done
+  item), so it is never regrouped as an item of its own. An item closed through `accepted-<unit>.json` by its id stays
+  closed at every later build (its id never moves to another finding), whatever its kind: a coverage gap (`phrase:`,
+  `point:`, `need:` ...) closed so is not reopened because coverage still lists it, at build or after a merge, even when
+  a round had made it done (a2-04.w26).
 - **prepare** writes one packet per unit and round with every open item that needs a writer: the finding, the piece as
   it stands with its context (a line within its text, a drill with its section's table), the exercises on a text that
   will be solved again, what to add (drills on a named point, a phrase with an expression, a table column or rows,
@@ -434,15 +514,50 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
 - **read-prepare / read-import**: changed texts to two blind readers (with plants), changed or added exercises to two
   blind solvers (with plants); every exercise on a changed line or text is solved again against the new text, and if
   one no longer holds the text change is refused (send the exercise's replacement or drop with the same item). An item
-  is accepted when all its changes of the round are.
-- **All or nothing.** The changes of one item, and every change on one text with the exercises on it (whichever items
-  they come from), form a group: import, read-import and merge take a group whole or refuse it whole, and check it with
-  all of it applied (validate.js --full and the quotes of the exercises: every question's evidence and every proof must
-  be words of its text). Each addition of drills, phrases or grammar examples stands alone. A dialogue or transaction
+  is accepted when all its changes of the round are (none refused by the gate, the readers or the solvers); an item
+  some of whose groups are accepted and others refused is accepted in part (below).
+- **All or nothing, by text** (2026-12-17; before, by item: on a2-01 one solver unsure of one entry of a sort on the
+  transaction sank sixteen changes of one item over four texts). A group is every change on one text with the exercises
+  on it (a line, the text, its true or false, questions, order runs, a form's fields, and a task tied to the text by
+  `about` or by quoting its lines, `tiedTo`), whichever items they come from, so an exercise never goes in without the
+  text version it was solved against; the parts of one task or of the role-play, and the body and table of one grammar
+  section, are one group; a change that takes away a fact (a day, a time, a price, a place) and the change that brings a
+  piece stating it into step are one group (`ties`); a `resolved` goes with the texts of the pieces holding its quote:
+  it is refused when a change of those texts is, but a refused `resolved` takes nothing with it and ties no two groups
+  together (`goesWith`; a2-04 r3: one refused claim sank a line, a statement and a task both readers and solvers
+  accepted): the item's changes are accepted and merged if they pass on their own, and the item stays open (accepted in
+  part) with its unanswered findings. `fix rejudge` applies the same rule.
+  Every other change (a drill, a phrase, a useful phrase, a vocabulary or grammar example, a task tied to no text) is a
+  group of its own. An item whose findings ask for one answer (`WHOLE_ITEM`: "in one answer", "together", "agree(s)",
+  "everywhere in the unit", "in step", "the same example", "goes with this item": the owner's rulings of A1 that tie
+  pieces) is one group, as
+  before. Import, read-import and merge take a group whole or refuse it whole, and check it with all of it applied
+  (validate.js --full and the quotes of the exercises: every question's evidence and every proof must be words of its
+  text). The groups of one item are independent: an item with some groups accepted and others refused (at the gate, by
+  the readers or by the solvers) is accepted in part (`accepted.part`, `partial.todo`); merge puts in what was accepted,
+  records it (`inParts`), takes those pieces off the item's targets and leaves the item open with what is still to do
+  and why; the next packet shows both ("Already merged ... do NOT send them again", "Still to do") and every reason of
+  the last round. The item is done when every group is in and its finding is answered. `fix rejudge` applies the same
+  groups to a round already read (a change refused only for going with a change of its item on another text is
+  accepted; nothing accepted is taken back).
+- **Two items on one piece** (2026-12-17; a2-01.w20 answered `resolved` because a2-01.w22 replaced the same question with
+  its text, and the readers were shown the unit without that change): build and prepare make one item of open items that
+  may change one piece, including an item on an exercise of a text and an item on that text (`namedKeys`: the text of a
+  question, statement, order run or form is a key); the lower id carries both. Readers of a `resolved` are shown the
+  pieces as this round's changes that passed the gate leave them, and told when the quote is gone; a `resolved` whose
+  quoted texts are all gone once the round's other changes are applied is not sent to the readers: the item waits for
+  those changes (`waitsFor`) and is done when they are merged (merge; prepare finds its pieces gone).
+- A sort entry one solver is unsure of drops the task, and the reason names the entry and its bin, so that the writer
+  replaces that entry. The `past` transformation: a sentence with a time expression that fixes one finished event
+  (ieri, stamattina, sabato scorso); no modal + infinitive unless every valid variant (the imperfetto, the other
+  auxiliary) is in `also` (wording in the practice and fix packets; no gate). A dialogue or transaction
   line may be dropped or joined with the next line of its speaker (`join`); the proofs and order runs after it are
   renumbered and the exercises on the text solved again. An exercise the solvers cannot settle against a changed text in
-  two rounds becomes an item of its own. Drills and questions added or replaced get their options shuffled, the right
-  one never first; options that differ only by a capital letter make a choice drill (`typed: false`).
+  two rounds becomes an item of its own. Drills added or replaced get their options shuffled, the right one never first;
+  a question added or replaced is placed against the other questions of its text (`L.spreadPlaced`, seeded): its right
+  option goes to a position the text's right answers use least, first place included (validate.js's "first too often"
+  counts drills only), so a set's right answers spread and a writer's reorder of a set holds; practice merge places a
+  text's new questions the same way. Options that differ only by a capital letter make a choice drill (`typed: false`).
 - **Coverage.** After each merge the worklist follows coverage.js: every gap it lists (grammar points, required phrases,
   forms, drills of a section, questions, true or false, order runs) is an open addition with what it still lacks; a gap
   gone closes its item. `fix build` does the same and keeps the items the rounds made and the ids it gave.
@@ -484,7 +599,7 @@ node tools/content/run.js exam prepare --round N  (with fix/exam.work.json: a pa
   `è`: `uniRe` in coverage.js). (9) Items that name the same piece, the same text (an item on a line or the setting), or
   a quoted text held by one piece are one item at build: the lowest id carries every finding (each marked with its item)
   and the union of pieces; the others are `grouped` (`groupedInto`), shown as aliases in the packet, and follow their
-  item. Send a path's change once, under that one item. (10) An item on a line or the setting of a text may change any
+  item (done with it once its change merges whole: `doneWith`, under **build**). Send a path's change once, under that one item. (10) An item on a line or the setting of a text may change any
   line of that text (with its dependents). (11) A grammar table is replaced with its `tcols`, `verb` and `pairs`
   (`new: { table, tcols, verb, pairs }`, or the three as their own paths in the same round, folded into it; null
   removes). (12) Facts: a time or price in digits and in words is one fact (`alle 10` = `alle dieci`), a time is the

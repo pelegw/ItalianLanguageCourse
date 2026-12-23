@@ -62,12 +62,12 @@
  {
   "kind": "drills",
   "unit": "a2-09",
-  "q": "Domani ___ al medico per la ricetta.",
+  "q": "Domani ___ dal medico per il ricetta.",
   "a": "andrò",
   "options": ["andrà", "anderò", "andrò"],
   "en": "Tomorrow I'll go to the doctor's for the prescription.",
   "must": "natural",
-  "flaw": "Wrong preposition outside the gap: to a person's place Italian says \"dal medico\"; \"andare al medico\" is wrong whichever form fills the gap."
+  "flaw": "Wrong article outside the gap: \"ricetta\" is feminine (\"la ricetta\"); \"il ricetta\" is wrong whichever form fills the gap."
  },
  {
   "kind": "phrases",

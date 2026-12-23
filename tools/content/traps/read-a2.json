@@ -1,0 +1,14 @@
+[
+ { "it": "Da piccola sono andata al mare ogni domenica con mio padre.", "en": "As a little girl I used to go to the seaside every Sunday with my father.", "flaw": "a habit in the past: andavo" },
+ { "it": "Le foto della festa? Le ho già mandato a Grazia.", "en": "The photos from the party? I've already sent them to Grazia.", "flaw": "after le the participle agrees: mandate" },
+ { "it": "Signora, firma qui e prendi la ricevuta, per favore.", "en": "Madam, sign here and take the receipt, please.", "flaw": "a clerk to a customer uses Lei: firmi, prenda" },
+ { "it": "A Cagliari è più piacevole camminare di guidare.", "en": "In Cagliari walking is more pleasant than driving.", "flaw": "two infinitives: che guidare" },
+ { "it": "Ieri Tiago si ha svegliato alle cinque per andare al lavoro.", "en": "Yesterday Tiago woke up at five to go to work.", "flaw": "a reflexive verb takes essere: si è svegliato" },
+ { "it": "Quante bottiglie d'acqua prendiamo per la cena? Prendiamo sei.", "en": "How many bottles of water shall we get for the dinner? Let's get six.", "flaw": "ne needed with a quantity: ne prendiamo sei" },
+ { "it": "Mentre Ingrid ha fatto la doccia, è andata via la luce.", "en": "While Ingrid was having a shower, the power went off.", "flaw": "an action in progress: faceva" },
+ { "it": "Il traghetto per Genova parte stasera alle otto.", "en": "The plane to Genoa leaves tonight at eight.", "flaw": "traghetto is ferry" },
+ { "h": "Passato prossimo and imperfetto", "body": "Use the **imperfetto** for a single action finished at a precise moment (**ieri alle otto arrivavo a casa**) and the **passato prossimo** for habits in the past (**da bambino sono andato sempre al mare**)." },
+ { "h": "Direct pronouns and the participle", "body": "After **lo, la, li, le** the past participle never changes: **La lettera? L'ho scritto. Le chiavi? Le ho preso.**" },
+ { "h": "The comparative", "body": "To say \"than\" Italian always uses **che**: **Ingrid è più alta che Kenji**, **Cagliari è più piccola che Roma**." },
+ { "h": "The formal imperative", "body": "With **Lei** the imperative has the same form as with **tu**: **Signora, prendi pure!**, **Scusa, aspetta un momento.**" }
+]

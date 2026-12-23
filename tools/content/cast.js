@@ -3,7 +3,8 @@
    (tools/content/specs/<level>/cast.json) contradict, and reserved names used for someone else. Heuristic: it lists
    candidates, each with the rule that fired, for a writer or reviewer to judge; it never changes anything.
 
-     node tools/content/cast.js [content/a1.js] [tools/content/specs/a1/cast.json]          (a report; A1 since the switch)
+     node tools/content/cast.js [--level a2] [content/a2.js] [tools/content/specs/a2/cast.json]   (a report; the level is the
+         file's, else --level, else a1; the defaults are content/<level>.js and tools/content/specs/<level>/cast.json)
      run.js cast --level a2 --file content/next/a2.js                                        (the pipeline's step, on a staged level)
 
    A fact is read clause by clause (a sentence cut at , ; : and before e / ma / però): a clause belongs to the cast member
@@ -145,7 +146,8 @@ function factsIt(P, c) {
   for (const m of t.matchAll(/\b(?:è|sono|sei|siamo|siete)\s+(?:(?:molto|un po'|anche|proprio)\s+)?(\p{Ll}+)\b/gu)) { const w = m[1].toLowerCase(), s = (NAT_RE.exec(w) || [])[1]; if (s) f.push({ kind: "nat", value: s, word: w }); }
   for (const m of t.matchAll(/\b(?:è|sono|sei|siamo|siete|fa|faccio|fai|fanno|lavora come|lavoro come|lavori come|lavorano come)\s+(?:il|la|lo|l'|un|una|un'|uno)?\s*(\p{Ll}+)\b/gu)) { const w = m[1].toLowerCase(); if (JOBS.indexOf(w) >= 0) f.push({ kind: "job", value: w }); }
   for (const m of t.matchAll(/\b(?:ha|ho|hai|hanno)\s+(\S+)\s+anni\b/gu)) { const n = numWord(m[1].replace(/[^\p{L}\d']/gu, "")); if (n) f.push({ kind: "age", value: n }); }
-  for (const m of t.matchAll(/\b(?:sono|è)\s+(?:nella|in)\s+classe\s+(A1|A2)\b|\b(?:nella|della)\s+classe\s+(A1)\b|\bcorso\s+(A1)\b/g)) f.push({ kind: "class", value: "A1" });
+  // the class a text puts someone in (A1 or A2); a cast sheet without classes (A2: nobody is in a class) makes every one a clash
+  for (const m of t.matchAll(/\b(?:sono|è)\s+(?:nella|in)\s+classe\s+(A1|A2)\b|\b(?:nella|della)\s+classe\s+(A1|A2)\b|\bcorso\s+(A1|A2)\b/g)) f.push({ kind: "class", value: m[1] || m[2] || m[3] });
   return f;
 }
 function factsEn(P, c) {
@@ -179,7 +181,7 @@ function conflict(P, who, x) {
   if (x.kind === "work" && !p.work && p.spare && p.job) { const ok = p.job.map((j) => JOB_PLACES[jobKey(j)]).filter(Boolean); if (ok.length && !ok.some((l) => l.includes(x.value))) return who + " is " + p.job.join(" / ") + ": working in a " + x.value + " is another job"; }
   if (x.kind === "work" && p.work && !has(p.work, x.value)) return p.work.length ? who + " works in " + p.work.join(" / ") + ", not in a " + x.value : who + " does not work (in Italy), but works in a " + x.value + " here";
   if (x.kind === "goes" && p.lives && p.lives.length === 1 && has(p.lives, x.value) && !has(p.from || [], x.value)) return who + " lives in " + x.value + " already: going there";
-  if (x.kind === "class" && p.class !== "A1") return who + " is not in the A1 class" + (p.class ? " (" + p.class + ")" : "");
+  if (x.kind === "class" && p.class !== x.value) return who + " is not in the " + x.value + " class" + (p.class ? " (" + p.class + ")" : "");
   return null;
 }
 const RULE = { from: "a: city of origin", lives: "a: city where they live", nat: "c: nationality", natEn: "g/c: nationality (English)", job: "b: job or studies", jobEn: "g/b: job (English)", age: "e: age", class: "f: class membership", studies: "b: what they study", work: "b: workplace", goes: "a: travels to the city they live in" };
@@ -477,11 +479,14 @@ function castCandidatesByUnit(mod, cast, opts) {
 module.exports = { loadCast, withSpare, spareTable, identityTable, identityClashes, adoptNew, pieceClashes, formGender, identityFacts, UNUSED, castCheck, castCandidatesByUnit, _internals: { namesIn, factsIt, factsEn, clauses, numWord, relationsIn, conflict, unitTexts } };
 
 if (require.main === module) {
-  const ROOT = path.join(__dirname, "..", "..");
-  const file = path.resolve(process.argv[2] || path.join(ROOT, "content", "a1.js")), cf = path.resolve(process.argv[3] || path.join(ROOT, "tools", "content", "specs", "a1", "cast.json"));
-  const mod = L.loadFile(file), cast = loadCast(cf), all = castCheck(mod, cast), by = {}, rules = {};
+  const ROOT = path.join(__dirname, "..", ".."), argv = process.argv.slice(2), at = argv.indexOf("--level");
+  const flag = at >= 0 ? String(argv[at + 1] || "").toLowerCase() : null, pos = argv.filter((a, i) => at < 0 || (i !== at && i !== at + 1));
+  if (flag && L.LEVELS.indexOf(flag) < 0) { console.error("--level must be one of " + L.LEVELS.join(", ")); process.exit(2); }
+  const file = path.resolve(pos[0] || path.join(ROOT, "content", (flag || "a1") + ".js")), mod = L.loadFile(file);
+  const lv = String(mod.level || flag || "a1").toLowerCase(), cf = path.resolve(pos[1] || path.join(ROOT, "tools", "content", "specs", lv, "cast.json"));
+  const cast = loadCast(cf), all = castCheck(mod, cast), by = {}, rules = {};
   all.forEach((c) => { by[c.unit] = (by[c.unit] || 0) + 1; const r = c.rule.split(":")[0]; rules[r] = (rules[r] || 0) + 1; });
-  console.log("cast candidates: " + all.length);
+  console.log("cast sheet: " + path.relative(ROOT, cf) + "; cast candidates: " + all.length);
   console.log("by unit: " + Object.entries(by).map(([k, v]) => k + " " + v).join(", "));
   console.log("by rule: " + Object.entries(rules).map(([k, v]) => k + " " + v).join(", "));
   all.slice(0, Number(process.env.CAST_SHOW || 40)).forEach((c) => console.log("- " + c.unit + " " + c.path + " [" + c.rule + "] " + c.detail + "\n    " + c.quote));

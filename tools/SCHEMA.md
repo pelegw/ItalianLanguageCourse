@@ -156,6 +156,7 @@ field (`checkFormats`, also used by tests/formats.test.js); language packs trans
     // F5 sorting: one card at a time, a button (key 1-3) per bin; one scored answer, right with at most one slip.
     // ask: English instruction; bins: 2-3 English labels (translated), or Italian words with binsIt: true (not translated);
     // items: 6-10 [Italian text, bin index], each text once (it belongs to exactly one bin), at least 2 per bin.
+    // askIt (optional): the instruction in Italian, shown above `ask`, which then stands under it as its gloss.
     { t: "sort", ask: "Essere or avere? ...", bins: ["essere", "avere"], binsIt: true, items: [["cadere", 0], ["rompere", 1], ...] },
     // F7 a text with gaps: each ___ in text is one gap, answered in turn and filled in the text; each gap scores one.
     // gaps (4-6, as many as the ___; a gap marker is exactly three underscores): { a, options } (2-4 different options, a
@@ -170,7 +171,9 @@ field (`checkFormats`, also used by tests/formats.test.js); language packs trans
       gaps: [{ a: "abbiamo deciso", options: ["decidevamo", "abbiamo deciso"] }, { a: "prendevamo", base: "prendere" }, ...], en: "..." },
     // F10 transformation, typed, strict (gradeForm): from (Italian) rewritten as a; also: other right answers; en: the
     // English of the answer, shown under the sentence (it decides the answer). how: "formal" | "informal" | "plural" |
-    // "singular" | "negative" | "past" (passato prossimo) | "imperfect" | "pronoun" | "question" (names the instruction).
+    // "singular" | "negative" | "past" (passato prossimo) | "imperfect" | "future" (futuro semplice) | "pronoun" | "question" |
+    // "join" (two sentences made one: from is the two sentences, then the joining word in brackets, "Ho un collega. Il
+    // collega abita a Pula. (che)") | "impersonal" (noi or la gente into si) (names the instruction).
     { t: "transform", how: "past", from: "Ci spaventiamo per il rumore.", a: "Ci siamo spaventati per il rumore.", also: ["Ci siamo spaventate per il rumore."], en: "We got scared because of the noise." }
   ],
   dialogue: { ...,
@@ -178,6 +181,9 @@ field (`checkFormats`, also used by tests/formats.test.js); language packs trans
     // present. [statement, true/false, English (shown after the answer, translated by packs), proof]: on a dialogue the
     // index of the line that proves it, on a reading words quoted exactly from the text; the proof is shown after the answer.
     // A false statement must be plausible and plainly false by the text.
+    // On a reading only, at most two statements beside the 4-8 may be keyed null: the text does not say ("Non si sa").
+    // Their proof is the place where the text comes nearest (shown as "It says only: ..."). A reading with one offers
+    // the third answer on all its statements, in its rounds and in the mock exam.
     tf: [["Marta non ha avuto paura.", false, "Marta wasn't frightened.", 7], ...],
     // F6 ordering: runs [from, to] (inclusive) of 4-6 lines that have one possible order (two blind solvers must rebuild
     // it), not overlapping, at most 8; tapped (or Enter) in order, Backspace takes the last back; one answer, exact.

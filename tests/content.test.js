@@ -77,6 +77,32 @@ const copyCourse = (dir) => copyFrom(FIX, dir);
   for (const [name, f, re] of bad) { const r = run(variant(f)); ok(!r.ok && re.test(r.out), 'validator should refuse: ' + name + '\n' + r.out.slice(-300)); }
 }
 
+/* ---------- validate.js --full: a rebuilt unit after A1 (monologue length, phrases, the weekly check of 20) ---------- */
+{
+  const base = L.loadFile(path.join(ROOT, 'content/a1.js')).units.find((u) => u.id === 'a1-07');
+  const run = (level, f, targets) => {
+    const u = L.clone(base); u.id = level.toLowerCase() + '-01'; if (f) f(u);
+    const file = path.join(tmp, 'r-' + Math.random().toString(36).slice(2) + '.js'), args = ['tools/validate.js', '--full'];
+    fs.writeFileSync(file, 'ITALIANO.register(' + JSON.stringify({ level, title: 'T', blurb: 'B', units: [u] }) + ');\n');
+    if (targets) { const tf = file.replace(/\.js$/, '.targets.json'); fs.writeFileSync(tf, JSON.stringify(targets)); args.push('--targets', tf); }
+    const r = node(args.concat(file)); return { ok: r.status === 0, out: r.stdout };
+  };
+  const NEW = /listen \d+: \d+ words, want|weekly check of 20|In pratica: a rebuilt unit/;
+  const words = (n) => (u) => { u.listen[0].text = Array(n).fill('Buongiorno').join(' ') + '.'; delete u.listen[0].tf; }; // its questions stay
+  const none = { totals: {}, perUnit: {} };
+  ok(run('A1').ok, 'a rebuilt A1 unit passes as A1: ' + run('A1').out.slice(-300));
+  ok(!NEW.test(run('A2', null, none).out), 'the same unit as A2 has none of the new problems: ' + run('A2', null, none).out.slice(-300));
+  ok(run('A1', words(25)).ok && /listen 0: 25 words, want 30-90 \(A2\)/.test(run('A2', words(25), none).out), 'a 25-word monologue passes at A1, not at A2 (default 30-90)');
+  ok(/listen 0: 38 words, want 20-35 \(A2\)/.test(run('A2', null, { totals: { monologues: { words: [20, 35] } } }).out), 'the monologue range comes from the level\'s targets.json');
+  ok(/phrases count \(want 30-40\) 24/.test(run('A2', null, { perUnit: { phrases: [30, 40] } }).out) && /phrases count \(want 26-32\) 24/.test(run('A2', null, { perUnit: { phrases: 26 } }).out), 'the phrase range comes from the level\'s targets.json');
+  const twelve = (u) => { const L0 = u.pratica.lines; while (L0.length < 12) L0.push([L0[L0.length - 2][0], 'Va bene, grazie mille ' + L0.length + '.', 'Fine, thanks ' + L0.length + '.']); };
+  ok(/pratica: lines must be 6-10/.test(run('A2', twelve, none).out) && !/pratica: lines must be/.test(run('A2', twelve, { perUnit: { pratica: { lines: [8, 12] } } }).out) && /pratica: lines must be 6-10/.test(run('A1', twelve).out),
+    'a transaction of 12 lines: the level\'s targets.json decides after A1 (A2: 8-12), A1 keeps 6-10');
+  ok(/weekly check of 20: no sort task/.test(run('A2', (u) => { u.tasks = u.tasks.filter((x) => x.t !== 'sort'); }, none).out), 'a rebuilt A2 unit needs a sort task for its weekly check of 20');
+  ok(/weekly check of 20: no everyday text/.test(run('A2', (u) => { u.realia.forEach((x) => { delete x.tf; if (!x.questions) x.questions = [{ q: 'Che cosa?', options: ['a', 'b', 'c'], a: 0 }]; }); u.pratica.tf = u.pratica.tf.slice(0, 1); }, none).out), 'a rebuilt A2 unit needs two true or false on one everyday text or the transaction');
+  ok(/In pratica: a rebuilt unit needs pratica, realia and listen/.test(run('A2', (u) => { delete u.listen; }, none).out) && run('A1', (u) => { delete u.listen; }).ok, 'after A1 a rebuilt unit has a monologue (A1 need not)');
+}
+
 /* ---------- make-pack.js keeps the translations of a list that grew ---------- */
 {
   const dir = copyCourse(path.join(tmp, 'mp'));

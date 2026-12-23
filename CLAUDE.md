@@ -109,9 +109,16 @@ Interactive Italian course (A1→B2) aimed at the CILS/CELI exams. Plain HTML/CS
   pipeline's tests only). A level's content number (`epoch`, tools/SCHEMA.md): saved progress keeps the number per level
   (`ep`), and a higher one drops that level's unit marks, deal records, misses, mock-exam result and flashcards (`epochs` in
   `js/core.js`, also in the sync merge: the level's part comes from the copy with the higher number; tests/epoch.test.js,
-  tests/stack.e2e.js). The admins' preview of the staged A1 ended with the switch: core.js drops its keys
-  (`italiano.preview.*`) at load, and `ITALIANO.register` ignores a module with `next: true` (a staging file is never
-  course content). nginx's version hash covers every folder under `content/`, so a staging folder would count.
+  tests/stack.e2e.js). The A1 preview's old keys (`italiano.preview.v1`, `.state.v1`, `.srs.v1`) are dropped at load.
+  Admins' preview of the staged A2 (`content/next/a2.js`, top of `js/core.js`, `NEXT`): Options, "Preview the next A2",
+  on the self-hosted copy only; this browser only (flag `italiano.preview.a2.v1`). With it on, core.js loads the staged
+  file right after itself and the published A2 is ignored; progress lives in `italiano.preview.a2.state.v1`/`.srs.v1`
+  (a fresh one takes the real settings), is never synced, and the real keys are not read or written; a bar on every
+  screen says so and leads out (`Store.preview`); the level and its units carry a "Preview" label, packs are not applied
+  to it (English), and its mock exam waits for the level's `exam` and all 16 units (`I.examReady`). A non-admin's flag
+  is dropped at sign-in check (the staged file is then asked for once). Otherwise `ITALIANO.register` ignores a module
+  with `next: true`. Tests: tests/preview.test.js with tests/fixtures/next-a2.js (never the real staged file). nginx's
+  version hash covers every folder under `content/`, so the staging folder counts.
 - `tools/content/` (`run.js`, README.md) — the pipeline for new drills, phrases and comprehension questions written by
   model agents: tag drills with their grammar section (`g`), write, mechanical gate, two blind solvers (accept or drop,
   never rewrite), append by text with reload-and-compare, a review sheet, and pack-todo / pack-apply for translators.
@@ -251,6 +258,29 @@ progress; nothing is published there now.
   amounts are estimates from list prices (a server-side fallback is priced as the requested model; a call cut before the API reports its usage is estimated from its length; deleting a learner also removes their usage from the month's total). The stand-in does not check JSON-schema
   keywords, so a schema the real API would refuse can pass the tests; in the one trial by hand the slowest first event
   (writing feedback, schema and fallback beta together) took about 10 seconds against the 45-second deadline.
+- The admins' preview of the staged A2 (2026-12-17) was tried only in headless Chromium against the in-page backend
+  stand-in (tests/preview.test.js), not by hand on the self-hosted site, through nginx or Cloudflare, on a phone, or
+  with the real staged file; tests/stack.e2e.js does not cover it.
+- The staged A2 (`content/next/a2.js`, 16 units and its own `exam`, 2026-12-22) was written by model agents from
+  specifications, each piece read or solved blind by two others, with one whole-unit read per unit: no person has read
+  it. Its Russian and Hebrew are in `content/next/lang/<code>.js` (a copy of the whole pack with the A2 section
+  made by `tools/pack-carry.js --out`; nothing loads it, and the preview stays English; at the switch the section is
+  carried into `content/lang/` with pack-carry, `--pack` that file): 5,449 texts per language translated by Sonnet
+  agents (`run.js pack-todo/pack-apply --pack ... --next ...`), of which the 1,591 the translators saw without their
+  Italian (transaction lines, everyday texts, monologues, statements, tasks) were read against the Italian by a second
+  model (71 Russian and 90 Hebrew corrections: address, gender, floor numbers); the rest (4,083 per language with the carried ones: words, grammar, phrases, drills, dialogue) were read against the
+  Italian and English by a second model on 2026-12-23 (74 Russian and 136 Hebrew corrections: Lei or tu put in the
+  plural, gender, word senses, `entro`, conditionals, names left in Latin script); each text was read once by one
+  checker, quickly, and no person has read any. Recordings: all 4,347 of its
+  sentences were made on 2026-12-22 and 23 and are in the bucket with the manifest; none was transcribed back or
+  listened to. Transformation kinds `join` (two sentences into one with a given
+  word; six tasks in a2-03, a2-13, a2-15) and `impersonal` (no task yet) are an instruction in the table of
+  js/exercises.js: the automated tests do not play one, and neither was tried in a browser. Its readings offer a third answer,
+  "Non si sa" (a statement keyed `null`, two per reading; the reading's other statements then offer it too), and its
+  33 sorts carry their instruction in Italian (`askIt`, 11 with Italian labels): written by one model, the statements
+  answered blind by two others from the reading alone; six older false statements were reworded so that the third
+  answer cannot be argued for them. The two formats are played by tests/formats.test.js on a2-04 with made-up pieces,
+  not on the staged file. `tools/voice-list.js --next a2` lists the staged level for recording (not covered by a test).
 - The installable site (web manifest, 2026-12-13) was not tried on any phone: installing, Google sign-in and audio inside
   the home-screen app (iPhone above all), and how the maskable icon is cropped, are unchecked.
 - Not yet tried by hand: on an iPhone, Listen on tutor text starts playback after a network round trip, which iOS

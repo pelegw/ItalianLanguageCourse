@@ -28,11 +28,14 @@
     return out;
   };
 
+  // A staged level (the admins' preview, js/core.js) has no translations yet: a pack's entries for its unit ids belong to the
+  // published level, so it is shown in English.
+  const staged = (L) => !!(I.levels[L] && I.levels[L].next);
   const or = (a, b) => (a == null || a === "" || /^EN: /.test(a) ? b : a);
   // A unit with its English replaced by the active pack wherever the pack has a translation.
   I.loc = function (unit) {
     const code = I.lang();
-    if (code === "en") return unit;
+    if (code === "en" || staged(I.levelOf(unit))) return unit;
     const key = code + ":" + unit.id;
     if (cache[key]) return cache[key];
     const p = packs[code].units[unit.id] || {};
@@ -90,7 +93,7 @@
     const ex = I.levels[L] && I.levels[L].exam;
     if (!ex) return null;
     const code = I.lang(), key = code + ":exam:" + L;
-    if (code === "en") return ex;
+    if (code === "en" || staged(L)) return ex;
     if (cache[key]) return cache[key];
     const t = ((packs[code].levels || {})[L] || {}).exam || {}, x = JSON.parse(JSON.stringify(ex));
     (x.writing || []).forEach((w, i) => { w.prompt = or(((t.writing || [])[i] || {}).prompt, w.prompt); });
@@ -99,7 +102,7 @@
     (x.questions || []).forEach((q, i) => { q[1] = or((t.questions || [])[i], q[1]); });
     return (cache[key] = x);
   };
-  I.levelBlurb = (L) => or((I.pack().levels[L] || {}).blurb, I.levels[L].blurb);
+  I.levelBlurb = (L) => (staged(L) ? I.levels[L].blurb : or((I.pack().levels[L] || {}).blurb, I.levels[L].blurb));
   I.applyLanguage = function () {
     const p = I.pack();
     document.documentElement.lang = p.code;
